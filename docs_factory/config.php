@@ -421,6 +421,11 @@ $source_validation_policy = [
     'host_pacing_secs' => (float)(getenv('SOURCE_VALIDATION_HOST_PACING_SECS') ?: 0.4),
     'change_detection_enabled' => strtolower(trim((string)(getenv('SOURCE_VALIDATION_CHANGE_DETECTION_ENABLED') ?: '1'))) !== '0',
     'change_min_word_delta' => (int)(getenv('SOURCE_VALIDATION_CHANGE_MIN_WORD_DELTA') ?: 3),
+    // A site that does not answer says nothing about the law, so silence never overturns a
+    // source whose page last proved out within this many days. After it, three unanswered
+    // screenings in a row are also needed. A page that answers and lacks the section, or is
+    // gone (404), is still reported at once: that is evidence, silence is not.
+    'unanswered_grace_days' => (int)(getenv('SOURCE_VALIDATION_UNANSWERED_GRACE_DAYS') ?: 90),
 ];
 if ($source_validation_policy['fetch_timeout_secs'] < 5) {
     $source_validation_policy['fetch_timeout_secs'] = 5;
@@ -440,6 +445,9 @@ if ($source_validation_policy['host_pacing_secs'] < 0.0) {
 if ($source_validation_policy['change_min_word_delta'] < 1) {
     $source_validation_policy['change_min_word_delta'] = 1;
 }
+if ($source_validation_policy['unanswered_grace_days'] < 0) {
+    $source_validation_policy['unanswered_grace_days'] = 0;
+}
 
 // Curated search-term list size. Separate from SOURCE_SEARCH_TERM_BUDGET above, which caps
 // how many terms reach the query: a list may hold fewer than the budget, never more, so
@@ -457,7 +465,9 @@ if (!defined('SEED_MAX_TERMS')) {
 // only when that list is empty. No rule short-circuits, so none of them "fires first".
 //
 // 'min_confidence' applies ONLY to claims carrying a bootstrap_confidence, meaning claims an
-// AI proposed. A hand-authored claim never had a score and is judged on corroboration alone.
+// AI proposed, and only while their proof does not verify: a passage found word-for-word on
+// the cited page outranks the model's opinion of it. A hand-authored claim never had a score
+// and is judged on corroboration alone.
 // The threshold is deliberately low. Measured against real California runs, self-reported
 // confidence did not separate good answers from bad: one run reported 0.90-0.92 on four
 // citations that were all unreachable, while the run that produced three sound citations

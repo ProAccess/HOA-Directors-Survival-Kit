@@ -2023,6 +2023,7 @@ function sourceValidationPolicy(): array
         'host_pacing_secs' => (float)$source_validation_policy['host_pacing_secs'],
         'change_detection_enabled' => (bool)$source_validation_policy['change_detection_enabled'],
         'change_min_word_delta' => (int)$source_validation_policy['change_min_word_delta'],
+        'unanswered_grace_days' => (int)($source_validation_policy['unanswered_grace_days'] ?? 90),
     ];
 }
 
@@ -3220,6 +3221,9 @@ function screenSourceLink(array $source, int $timeout): array
     return $best;
 }
 
+/** Unanswered screenings in a row needed, once the grace period has passed, before a passing source is reported. */
+const SOURCE_LINK_UNANSWERED_TOLERANCE = 3;
+
 /**
  * Applies a screening verdict to a source record in place.
  *
@@ -3276,6 +3280,22 @@ function applySourceLinkVerdict(array &$source, array $verdict, string $checkedA
         $source['url_rewritten_at'] = $checkedAt;
         $source['url_rewritten_reason'] = 'A session token was removed from the stored address; the stable address was verified to show the same section.';
     }
+
+    // A site that did not answer says nothing about the law. akleg.gov stalled on most requests
+    // for an afternoon (2026-09-27) and every verified Alaska source was reported unusable. A page
+    // that last proved out keeps that result until silence is both long (unanswered_grace_days
+    // since the last good read) and repeated; either alone is not evidence.
+    if ((string)($verdict['status'] ?? '') === 'unreachable' && (string)($source['link_status'] ?? '') === 'ok') {
+        $misses = (int)($source['link_unanswered_count'] ?? 0) + 1;
+        $lastGood = strtotime((string)($source['link_checked_at'] ?? '')) ?: 0;
+        $withinGrace = $lastGood > 0 && (strtotime($checkedAt) - $lastGood) < sourceValidationPolicy()['unanswered_grace_days'] * 86400;
+        if ($withinGrace || $misses < SOURCE_LINK_UNANSWERED_TOLERANCE) {
+            $source['link_unanswered_count'] = $misses;
+            $source['link_unanswered_at'] = $checkedAt;
+            return;
+        }
+    }
+    unset($source['link_unanswered_count'], $source['link_unanswered_at']);
 
     $source['link_status'] = $verdict['status'];
     $source['link_status_detail'] = $verdict['detail'];
@@ -3683,12 +3703,13 @@ function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topic
  * the same citation, and it is admitted, screened, and rejected again - a loop that automatic
  * rejection makes reachable rather than preventing.
  */
-function sourceDiscoveryRejectedCitations(string $jKey, string $layer): array
+function sourceDiscoveryRejectedCitations(string $jKey, string $layer, bool $includeAutoExhausted = true): array
 {
     $out = [];
     foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $source) {
         if (!is_array($source)) continue;
         if ((string)($source['admission_status'] ?? '') !== 'rejected') continue;
+        if (!$includeAutoExhausted && (string)($source['admission_rejected_by'] ?? '') === 'auto_exhausted') continue;
         $key = strtolower(preg_replace('/[^a-z0-9]+/i', '', (string)($source['citation'] ?? '')));
         if ($key !== '') $out[$key] = (string)($source['citation'] ?? '');
     }
@@ -4052,9 +4073,25 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
 
         // A citation this jurisdiction already rejected is not re-admitted. Rejection makes
         // the subject look uncovered, so without this the next search proposes the same
-        // citation, admits it, screens it, and rejects it again on a loop.
+        // citation, admits it, screens it, and rejects it again on a loop. The exception is a
+        // rejection for "page did not show the section": a page shown to display it now is
+        // exactly what reverses that, and admission below restores the record rather than
+        // duplicating it (us/ak § 34.08.190 was rejected during the akleg.gov outage).
         $rejectedKey = strtolower(preg_replace('/[^a-z0-9]+/i', '', $claimedCitation));
-        if ($rejectedKey !== '' && isset(sourceDiscoveryRejectedCitations($jKey, $layer)[$rejectedKey])) {
+        $candidateIdentity = sourceDuplicateGroupKey(['citation' => $claimedCitation, 'url' => $url]);
+        // Also by identity: a reworded citation of the same section on the same page would otherwise
+        // slip past. Not when a record in use shares it (a split's piece), since the admission merges there.
+        $identityRejected = false;
+        $identityInUse = false;
+        foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $existing) {
+            if (!is_array($existing) || !hash_equals($candidateIdentity, sourceDuplicateGroupKey($existing))) continue;
+            if ((string)($existing['admission_status'] ?? '') !== 'rejected') {
+                $identityInUse = true;
+            } elseif ((string)($existing['admission_rejected_by'] ?? '') !== 'auto_exhausted') {
+                $identityRejected = true;
+            }
+        }
+        if (($identityRejected && !$identityInUse) || ($rejectedKey !== '' && isset(sourceDiscoveryRejectedCitations($jKey, $layer, false)[$rejectedKey]))) {
             $base['candidates_tried'][count($base['candidates_tried']) - 1]['passed'] = false;
             $base['candidates_tried'][count($base['candidates_tried']) - 1]['reason'] =
                 'This citation was already set aside for this jurisdiction, so it was not accepted again.';
@@ -4629,6 +4666,10 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         if ($neverMergeIndex !== null && (int)$index === $neverMergeIndex) continue;
         $existingIdentity = sourceDuplicateGroupKey($source);
         if (!hash_equals($identity, $existingIdentity)) continue;
+        // Only a rejection for "page did not show the section" is reversed by this admission's
+        // proof of the opposite. A person's rejection, or an original replaced by a split, stays.
+        $wasRejected = (string)($source['admission_status'] ?? '') === 'rejected';
+        if ($wasRejected && ((string)($source['admission_rejected_by'] ?? '') !== 'auto_exhausted' || empty($verification['contains']))) continue;
 
         $topics = array_values(array_unique(array_merge((array)($source['topic_keys'] ?? []), [$topicKey])));
         sort($topics);
@@ -4644,8 +4685,12 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         $topicDiscovery = is_array($sources[$index]['topic_discovery'] ?? null) ? $sources[$index]['topic_discovery'] : [];
         $topicDiscovery[$topicKey] = $topicEntry;
         $sources[$index]['topic_discovery'] = $topicDiscovery;
-        if (trim((string)($sources[$index]['link_status'] ?? '')) === '') {
-            $sources[$index] = sourceRecordAdmissionScreening($sources[$index], $verification, $now);
+        // A fresh read of the page outranks an older failed screening of it.
+        $sources[$index] = sourceRecordAdmissionScreening($sources[$index], $verification, $now);
+        if ($wasRejected && (string)($sources[$index]['link_status'] ?? '') === 'ok') {
+            unset($sources[$index]['admission_rejected_reason'], $sources[$index]['admission_rejected_at'], $sources[$index]['admission_rejected_by']);
+            $sources[$index]['admission_restored_at'] = $now;
+            $sources[$index]['admission_restored_reason'] = 'A new search found the cited section displayed on its page, so the reason for rejecting it no longer holds.';
         }
         $merged = true;
         break;
@@ -5351,6 +5396,9 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     // here would mean every alternate looked unscreened again on each read,
                     // so they would be re-fetched forever instead of once.
                     'link_url_status'     => is_array($s['link_url_status'] ?? null) ? $s['link_url_status'] : [],
+                    // Outage tolerance (applySourceLinkVerdict()); dropped here, every outage would count as the first.
+                    'link_unanswered_count' => (int)($s['link_unanswered_count'] ?? 0),
+                    'link_unanswered_at'  => (string)($s['link_unanswered_at'] ?? ''),
                     // Why an automatic rejection happened, so a reviewer deciding whether to
                     // restore it is not left guessing. Same preservation risk as the fields
                     // above: absent here means discarded on every read.
@@ -5387,7 +5435,7 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'authority_tier' => ''];
         }, $data['sources']);
     }
 
@@ -7806,12 +7854,18 @@ function fetchAlaskaStatutesSectionText(string $section): string
         'http' => [
             'method' => 'GET',
             'header' => "User-Agent: HOA-Directors-Survival-Kit/1.0\r\n",
-            'timeout' => 8,
+            'timeout' => 5,
             'ignore_errors' => true,
         ],
     ]);
 
-    $raw = @file_get_contents($url, false, $context);
+    // Measured 2026-09-27: 4 of 10 identical requests stalled with no answer, while the rest
+    // answered in under half a second. One long wait failed the source; several short tries do not.
+    $raw = false;
+    for ($attempt = 0; $attempt < 4 && ($raw === false || trim((string)$raw) === ''); $attempt++) {
+        throttleHostRequest('www.akleg.gov');
+        $raw = @file_get_contents($url, false, $context);
+    }
     if ($raw === false || trim((string)$raw) === '') return '';
 
     $text = strip_tags($raw);
@@ -8373,6 +8427,13 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
                     $foundTokens[$token] = true;
                 }
             }
+            continue;
+        }
+
+        // A section-keyed reader that got no answer means the site did not respond. Scraping the
+        // viewer shell instead can only report "section not shown" about a correct link (us/ak).
+        if (sourceUrlUsesSpecializedContentFetcher($url, true)) {
+            if ($unreachableUrls !== null) $unreachableUrls[] = $url;
             continue;
         }
 
@@ -13935,9 +13996,15 @@ switch ($action) {
 
                 $best = screenSourceLink($source, $timeout);
                 applySourceLinkVerdict($sources[$idx], $best, $checkedAt, $jKey, $layer);
+                // Reports what was recorded: a kept result through an outage is not a failure.
+                $kept = !empty($sources[$idx]['link_unanswered_count']) && (string)($sources[$idx]['link_status'] ?? '') === 'ok';
+                $status = $kept ? 'ok' : $best['status'];
+                $detail = $kept
+                    ? 'The site did not answer this time. That says nothing about the law, so the last successful screening (' . substr((string)($sources[$idx]['link_checked_at'] ?? ''), 0, 10) . ') is kept.'
+                    : $best['detail'];
 
-                $summary[$best['status']] = (int)($summary[$best['status']] ?? 0) + 1;
-                $results[] = ['index' => $idx, 'status' => $best['status'], 'detail' => $best['detail'], 'url' => $best['url']];
+                $summary[$status] = (int)($summary[$status] ?? 0) + 1;
+                $results[] = ['index' => $idx, 'status' => $status, 'detail' => $detail, 'url' => $best['url']];
             }
 
             $existing['sources'] = $sources;
@@ -14550,17 +14617,23 @@ switch ($action) {
                     // Retrieval-grounded discovery: search official sources, then admit only
                     // a page that demonstrably contains the cited section. One pass per
                     // declared act, so a parallel-regime state gets a source for each.
-                    foreach (discoveryRegimePasses($jKey) as $regime) {
+                    $regimePasses = discoveryRegimePasses($jKey);
+                    foreach ($regimePasses as $regimeIndex => $regime) {
                         $regimeKey = (string)($regime['key'] ?? '');
-                        $regimeNote = $regimeKey === '' ? '' : ' [' . $regimeKey . ']';
+                        // The act's name, not its key: "[legacy_condominium]" read as law no longer in force.
+                        $regimeNote = $regimeKey === '' ? '' : ' [' . (trim((string)($regime['label'] ?? '')) ?: $regimeKey) . ']';
                         $baseOutcome = [
                             'jurisdiction' => $jKey,
                             'topic_key' => $topicLabel,
                         ] + sourceDiscoveryExistingRegistration($jKey, $layer, $topicLabel);
 
+                        // Names the act pass too: the overall count is subjects x acts, so "topic 18 of 35" alone did not match "36 of 70".
                         $position = 'Jurisdiction ' . $jurisdictionPosition . ' of ' . $jurisdictionTotal
-                            . ' (' . (string)($jurisdiction['label'] ?? $jKey) . '), topic '
-                            . ($topicIndex + 1) . ' of ' . count($topics) . ' — ' . $topicLabel . $regimeNote;
+                            . ' (' . (string)($jurisdiction['label'] ?? $jKey) . '), subject '
+                            . ($topicIndex + 1) . ' of ' . count($topics) . ' — ' . $topicLabel
+                            . (count($regimePasses) > 1
+                                ? ', act ' . ($regimeIndex + 1) . ' of ' . count($regimePasses) . ' (' . (trim((string)($regime['label'] ?? '')) ?: $regimeKey) . ')'
+                                : $regimeNote);
 
                         // A provenance-backed source already covers this topic: searching again
                         // would only spend money to relearn what is already known. A LEGACY

@@ -36,6 +36,26 @@ $check('an act already searched is never searched again', !in_array('tried', $ow
 $check('an act searched by an older method is searched again', in_array('tried_older', $owed, true));
 $check('an act whose only evidence has no quote is owed', in_array('incomplete', $owed, true));
 
+$now = REGIME_EVIDENCE_SEARCH_VERSION;
+$retryEntry = [
+    'ratify_last' => ['acts' => ['unreadable_proof' => 'unreachable', 'unreadable_done' => 'unreadable', 'readable' => 'confirmed']],
+    'regimes' => [
+        ['key' => 'transient_once', 'evidence_search' => ['attempted_on' => '2026-09-27', 'found' => false, 'version' => $now, 'transient' => true, 'retries' => 0]],
+        ['key' => 'transient_twice', 'evidence_search' => ['attempted_on' => '2026-09-27', 'found' => false, 'version' => $now, 'transient' => true, 'retries' => 1]],
+        ['key' => 'unreadable_proof', 'evidence' => [['url' => 'https://publisher.example/1', 'quote' => 'x']], 'evidence_search' => ['attempted_on' => '2026-09-20', 'found' => true, 'version' => $now]],
+        ['key' => 'unreadable_done', 'evidence' => [['url' => 'https://publisher.example/2', 'quote' => 'x']], 'evidence_search' => ['attempted_on' => '2026-09-27', 'found' => false, 'version' => $now, 'for_unreadable_proof' => true]],
+        ['key' => 'readable', 'evidence' => [['url' => 'https://example.gov/3', 'quote' => 'x']]],
+    ],
+];
+$owedRetry = [];
+foreach (regimeEvidenceSearchOwed($retryEntry) as $o) $owedRetry[$o['node']['key']] = $o;
+$check('a search that learned nothing gets one more try', isset($owedRetry['transient_once']));
+$check('but only one', !isset($owedRetry['transient_twice']));
+$check('proof whose page cannot be read owes a search for another page', !empty($owedRetry['unreadable_proof']['replace_unreadable']));
+$check('once searched for that reason, it is settled', !isset($owedRetry['unreadable_done']));
+$check('readable proof owes nothing', !isset($owedRetry['readable']));
+$check('a confirmed state owes nothing for old unreadable results', !regimeEvidenceSearchOwed(['verified' => true] + $retryEntry) || !array_filter(regimeEvidenceSearchOwed(['verified' => true] + $retryEntry), static fn($o) => !empty($o['replace_unreadable'])));
+
 echo "\nB: what a proposal must prove\n";
 $node = ['key' => 'unit_ownership', 'label' => 'Unit Ownership Act'];
 $proposal = ['section' => 'N.C. Gen. Stat. § 47A-2', 'url' => 'https://example.gov/47A-2', 'quote' => 'Unit ownership may be created by an owner'];
@@ -52,6 +72,10 @@ $check('a section of a different act is refused', empty($v['record']) && str_con
 $notOnPage = static fn(array $r): array => ['status' => 'quote_missing', 'detail' => 'quote absent'];
 $v = regimeEvidenceVerify('us/nc', $node, $proposal, $belongs, $notOnPage);
 $check('a quote not on the page is refused', empty($v['record']) && str_contains($v['reason'], 'not found'));
+$check('a page that was read is not a transient failure', empty($v['transient']));
+
+$v = regimeEvidenceVerify('us/nc', $node, $proposal, $belongs, static fn(array $r): array => ['status' => 'unreachable', 'detail' => 'could not fetch']);
+$check('a page that did not answer is a transient failure', !empty($v['transient']));
 
 $onlyOfficial = static fn(array $r): array => str_contains($r['url'], 'ncleg.gov') ? ['status' => 'ok', 'detail' => 'ok'] : ['status' => 'quote_missing', 'detail' => 'absent'];
 $v = regimeEvidenceVerify('us/nc', $node, $proposal, $belongs, $onlyOfficial);

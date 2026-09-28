@@ -110,24 +110,24 @@
     },
     "us/al": {
         "template": "https://alison.legislature.state.al.us/code-of-alabama?section={section}",
-        "support": 18,
+        "support": 28,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "The alison.legislature.state.al.us site does not appear to expose a separate chapter-only table-of-contents URL keyed purely on {chapter} or {chapter_padded3}. Every code page found requires a specific section query parameter (e.g. ?section=28-8A-5), and while that page's rendered content happens to include the full chapter's section list as a sidebar/TOC, the URL itself is anchored to an individu",
+        "ai_notes": "Search results confirm the alison.legislature.state.al.us section pages (e.g. ?section=8-38-3) embed a sidebar listing all section numbers of the current chapter alongside neighboring chapters, but I could not locate a distinct, chapter-only index/table-of-contents URL built solely from {chapter}/{chapter_padded3}/{parent} (i.e., independent of a specific {section} value). Since the task requires",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Ala. Code \u00a7 35-8A-303(a) (Alabama Uniform Condominium Act)",
-                    "section": "35-8A-303",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-303",
+                    "citation": "Ala. Code \u00a7 35-8A-302(a)(1)",
+                    "section": "35-8A-302",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
                     "passed": true
                 },
                 {
-                    "citation": "Ala. Code \u00a7 10A-3-2.06",
-                    "section": "10A-3-2.06",
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.06",
+                    "citation": "Ala. Code \u00a7 10A-3-2.13",
+                    "section": "10A-3-2.13",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.13",
                     "passed": true
                 }
             ],
@@ -137,48 +137,41 @@
             ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-27T12:59:18-07:00"
+            "checked_at": "2026-09-27T15:09:02-07:00"
         },
         "attempt": {
-            "on": "2026-09-27T12:59:18-07:00",
-            "evidence": 21,
+            "on": "2026-09-27T15:09:02-07:00",
+            "evidence": 31,
             "ai_used": true
         }
     },
     "us/ak": {
         "template": "https://www.akleg.gov/basis/statutes.asp#{section}",
-        "support": 15,
+        "support": 21,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "Searched www.akleg.gov for a chapter-index or full-chapter-text page for Title 34, Chapter 08 (AS 34.08). The site's main statutes.asp page only returns the top-level Title list, not chapter contents. A range-based print URL pattern was found (e.g. https://www.akleg.gov/basis/statutes.asp?media=print&secStart=18&secEnd=18.30), which returns full text spanning arbitrary section ranges across a Titl",
+        "ai_notes": "Could not confirm a chapter-level table-of-contents or full-text page on www.akleg.gov listing every section of a chapter (e.g., AS 34.08). The statutes.asp page found only shows a list of Titles, not chapter sections, and no distinct chapter-index URL pattern (e.g., using chapter/parent params) was located. Per instructions, index_template is left empty.",
         "human_confirmed": false,
         "proof": {
-            "passed": true,
-            "reasons": [],
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 34.08.590 (https://www.akleg.gov/basis/statutes.asp#34.08.590)."
+            ],
             "tests": [
                 {
-                    "citation": "Alaska Statutes \u00a7 34.08.390 (Meetings)",
-                    "section": "34.08.390",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.390",
-                    "passed": true
-                },
-                {
-                    "citation": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
-                    "section": "10.20.066",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#10.20.066",
-                    "passed": true
+                    "citation": "Alaska Stat \u00a7 34.08.590",
+                    "section": "34.08.590",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+                    "passed": false
                 }
             ],
-            "proven_chapters": [
-                34,
-                10
-            ],
+            "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-27T13:27:37-07:00"
+            "checked_at": "2026-09-27T17:52:54-07:00"
         },
         "attempt": {
-            "on": "2026-09-27T13:27:38-07:00",
-            "evidence": 19,
+            "on": "2026-09-27T17:53:51-07:00",
+            "evidence": 26,
             "ai_used": true
         }
     },

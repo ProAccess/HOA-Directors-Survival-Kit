@@ -116,6 +116,11 @@ round trip only tests fields someone remembered to add to the fixture.
 Admission runs the same containment test as page screening, so its pass is recorded
 as one. Without it, sources created by a split or repair after the screening step
 read "never screened" and kept a state's Health column off green (us/al, 2026-09-27).
+It also checks outage tolerance: silence never overturns a source whose page last proved
+out within `unanswered_grace_days` (90 by default); after that, three unanswered
+screenings in a row are also needed. A page that answers and shows the section gone is
+still reported at once (akleg.gov stalled on most requests on 2026-09-27 and every
+verified Alaska source was reported unusable).
 
 **`docs_factory/utilities/test_governs_topic_gate.php`** — the admission gate.
 Older than this folder and left where it is, because the Technical Guide links to

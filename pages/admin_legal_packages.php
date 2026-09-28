@@ -868,36 +868,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
            single number rather than a hunt for ad-hoc fa-2x/fa-3x sprinkled through markup.
            Pick by how long the operation runs and how much of the screen it owns:
              sm  inline in small print          md  inside a button
-             lg  a status line beside text      xl  a paid, multi-minute run */
+             lg  a status line beside text      xl  a paid, multi-minute run
+           Sized by font-size, not transform: fa-spin animates transform, which silently
+           discarded a scale() and left every tier at 1x. lg matches processing.gif (32px). */
         :root {
             --lp-spin-sm: 1.2;
             --lp-spin-md: 1.5;
             --lp-spin-lg: 2.2;
-            --lp-spin-xl: 3.6;
+            --lp-spin-xl: 2.6;
         }
 
         .fa-spinner.fa-spin {
-            transform: scale(var(--lp-spin-sm));
-            transform-origin: center center;
+            font-size: calc(var(--lp-spin-sm) * 1em);
+            line-height: 1;
+            vertical-align: middle;
             display: inline-block;
         }
 
         .verify-spinner.fa-spinner.fa-spin {
-            transform: scale(var(--lp-spin-md));
+            font-size: calc(var(--lp-spin-md) * 1em);
         }
 
         .lp-status-spinner.fa-spinner.fa-spin {
-            transform: scale(var(--lp-spin-lg));
-            margin-right: 10px;
+            font-size: calc(var(--lp-spin-lg) * 1em);
+            margin-right: 8px;
             color: #1a5fb4;
         }
 
         /* For a paid, multi-minute operation specifically - bigger still than the standard
            status spinner, so a slow run reads as "working", not "stuck". */
         .lp-status-spinner-xl.fa-spinner.fa-spin {
-            transform: scale(var(--lp-spin-xl));
-            margin-right: 18px;
-            margin-left: 4px;
+            font-size: calc(var(--lp-spin-xl) * 1em);
+            margin-right: 10px;
             color: #1a5fb4;
         }
 
@@ -1259,8 +1261,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             font-style: italic;
         }
 
-        .lp-loading-spinner {
-            font-size: 1.8em;
+        .lp-loading-spinner.fa-spinner.fa-spin {
+            font-size: calc(var(--lp-spin-lg) * 1em);
             vertical-align: middle;
             margin-right: 10px;
         }
@@ -3874,7 +3876,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const status = modalEl.querySelector('[data-role="status"]');
             const decide = async (params) => {
                 modalEl.querySelectorAll('button').forEach(b => b.disabled = true);
-                if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Saving\u2026';
+                if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Saving\u2026';
                 try {
                     const r = await call('reviewActsDecision', Object.assign({
                         jurisdiction: jKey
@@ -6032,7 +6034,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (fullCheckRunning ? 'disabled ' : '') +
                 'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts, rebuilding links from their citations, splitting bundled sources and repairing flagged ones. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
-                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fas fa-briefcase-medical"></i> Check Source Health') + '</button>' +
+                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fas fa-briefcase-medical"></i> Check Source Health') + '</button>' +
                 (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
                         (rules.integrity_last_check && rules.integrity_last_check.checked_at ?
                             _srcHealthBadge(!!rules.integrity_last_check.healthy) :
@@ -6310,6 +6312,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<span id="verify-source-status-' + safeId + '-' + i + '" style="font-size:0.82em;min-width:260px;text-align:right">' +
                     (thisSourceRunning ? '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>' : '') +
                     '</span>' +
+                    (linkIsBad && s.url ? '<button type="button" class="btn btn-sm btn-outline-danger" id="rescreen-' + safeId + '-' + i + '" ' + (isLinkChecking ? 'disabled ' : '') +
+                        'title="Read this source\'s page again now. Free, takes a few seconds. If the page shows the cited section, the flag clears and the Health column updates." ' +
+                        'onclick="_srcRescreenOneSource(\'' + jKey + '\',' + i + ')"><i class="fa fa-redo"></i> Screen this page again</button>' : '') +
                     '<button type="button" class="btn btn-sm btn-outline-info" data-verify-source-j="' + safeId + '" data-verify-source-i="' + i + '" ' + (disableVerifySourceButton ? 'disabled ' : '') + 'title="' + escapeHtml(verifySourceButtonTitle) + '" ' +
                     'onclick="_runSourceCheck(\'' + jKey + '\',' + i + ')">' +
                     (thisSourceRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> Running…' : (verifyBlockedToday ? '<i class="fa fa-check-circle"></i> Verified today' : '<i class="fa fa-search"></i> Verify source relevance')) + '</button>' +
@@ -6688,7 +6693,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!source) return;
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Restoring…';
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Restoring…';
             }
             source.admission_status = 'admitted';
             await _srcPersist(jKey);
@@ -6843,7 +6848,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _srcAcceptChangedText(jKey, sourceIndex, btn) {
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Accepting…';
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Accepting…';
             }
             try {
                 await call('markSourceVerified', {
@@ -9715,7 +9720,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const pane = document.getElementById('integrity-result-' + safeId);
             if (btn) {
                 btn.disabled = true;
-                btn.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Checking…';
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Checking…';
             }
 
             try {
@@ -10079,6 +10084,44 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 delete _linkCheckAbortControllers[jKey];
                 _renderJurisdictionBody(jKey);
                 _loadJurisdictionHealth([{
+                    jurisdiction: jKey
+                }]);
+            }
+        }
+
+        // One page, not the whole library: a site that failed during an outage can be re-read in
+        // seconds. The page itself is the evidence; there is deliberately no "mark reachable" override.
+        async function _srcRescreenOneSource(jKey, index) {
+            const layer = document.getElementById('sourcesLayer').value;
+            const safeId = _safeId(jKey);
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const sources = Array.isArray(state.sources) ? state.sources : [];
+            if (!sources[index] || state.linkCheckRunning) return;
+            const btn = document.getElementById('rescreen-' + safeId + '-' + index);
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa fa-spinner fa-spin verify-spinner"></i> Reading the page\u2026';
+            }
+            try {
+                const r = await call('checkSourceLinks', {
+                    jurisdiction: jKey,
+                    layer,
+                    source_indexes: [index],
+                });
+                const res = ((r || {}).results || [])[0] || {};
+                if (String(res.status || '') !== 'ok') _clearSessionVerifiedSource(jKey, index);
+                // Reloaded rather than patched: screening can also rewrite the link or clear verification stamps.
+                await _loadJurisdictionSources(jKey);
+                // The report and Health column are recomputed from what is now on file.
+                await _runSourceIntegrityCheck(jKey, true);
+            } catch (e) {
+                alert(_friendlyActionError('check_source_links', e.message));
+            } finally {
+                _renderJurisdictionBody(jKey);
+                _loadJurisdictionHealth([{
+                    jurisdiction: jKey
+                }]);
+                _loadSourceReadiness([{
                     jurisdiction: jKey
                 }]);
             }
@@ -11228,7 +11271,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (inlineStatus) {
                 inlineStatus.className = 'text-info';
                 inlineStatus.style.display = 'block';
-                inlineStatus.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Refreshing setup lists…';
+                inlineStatus.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Refreshing setup lists…';
             }
             resultWrap.textContent = '';
             resultWrap.style.display = 'none';
@@ -12405,7 +12448,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const pct = total > 0 ? Math.max(5, Math.min(100, Math.round((processed / total) * 100))) : 28;
             const detail = hasProgress ?
                 escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) +
-                ' (' + processed + ' of ' + total + ')' : 'Preparing search…';
+                ' (' + processed + ' of ' + total + ' checked)' : 'Preparing search…';
             const activity = String((progress && progress.activity) || '').trim();
             const parseRetries = Number(progress && progress.parse_retries || 0);
             const urlRetries = Number(progress && progress.url_retries || 0);
@@ -12616,7 +12659,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 const seq = ++_discoveryPreviewSeq;
                 const force = !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
-                wrap.innerHTML = '<span class="text-muted"><i class="fa fa-spinner fa-spin"></i> Working out what this search would do\u2026</span>';
+                wrap.innerHTML = '<span class="text-muted"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Working out what this search would do\u2026</span>';
                 try {
                     const r = await call('previewSourceDiscovery', {
                         jurisdictions,
@@ -13351,7 +13394,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const wrap = document.getElementById('discoveryPresetButtons');
             if (!wrap) return;
             if (_discoveryGapPresets && !force) return _discoveryRenderPresets();
-            wrap.innerHTML = '<span class="text-muted"><i class="fa fa-spinner fa-spin"></i> loading…</span>';
+            wrap.innerHTML = '<span class="text-muted"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> loading…</span>';
             try {
                 const data = await call('getSourceCoverageGaps', {
                     layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'

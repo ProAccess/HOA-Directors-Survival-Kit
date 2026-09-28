@@ -35,12 +35,14 @@ function regimeEvidenceDomains(string $jKey, array $rules): array
 }
 
 /** One AI search for the provision of a named act that says what it governs. */
-function regimeEvidenceProposeWithAi($client, string $place, array $node, array $domains): array
+function regimeEvidenceProposeWithAi($client, string $place, array $node, array $domains, bool $anyPublisher = false): array
 {
     $label = trim((string)($node['label'] ?? $node['key'] ?? ''));
     $system = implode("\n", [
         'You find, in a named statute, the provision stating what that statute applies to.',
-        'Use the web search tool. Search official government and legislative sources only.',
+        $anyPublisher
+            ? 'Use the web search tool. The official legislature pages could not be used, so also search publishers of this jurisdiction\'s code whose pages show the full section text, such as law.onecle.com or codes.findlaw.com.'
+            : 'Use the web search tool. Search official government and legislative sources only.',
         'Report only what the pages you actually retrieved say. Never supply a citation, URL or quotation from memory.',
         'Return one compact JSON object only, with no markdown fences and no commentary.',
         'Use exactly these keys: section, url, quote, notes.',
@@ -54,12 +56,12 @@ function regimeEvidenceProposeWithAi($client, string $place, array $node, array 
         'act' => $label,
         'act_citation' => (string)($node['citation_prefix'] ?? ''),
         'applies_when' => (string)($node['applies_when'] ?? ''),
-        'official_domains' => array_values($domains),
+        'official_domains' => $anyPublisher ? [] : array_values($domains),
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
     $policy = sourceDiscoveryPolicy();
     $tool = ['type' => (string)$policy['web_search_tool_version'], 'name' => 'web_search', 'max_uses' => (int)$policy['max_searches_per_topic'], 'allowed_callers' => ['direct']];
-    if ($domains) $tool['allowed_domains'] = array_values($domains);
+    if ($domains && !$anyPublisher) $tool['allowed_domains'] = array_values($domains);
 
     $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_search', $client->resolveEffectiveModel());
     $baseChars = mb_strlen((string)$user);
@@ -79,7 +81,7 @@ function regimeEvidenceProposeWithAi($client, string $place, array $node, array 
     $text = !empty($result['ok']) ? \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null) : '';
     $decoded = preg_match('/\{.*\}/s', (string)$text, $m) ? json_decode($m[0], true) : null;
     if (!is_array($decoded)) {
-        return ['section' => '', 'url' => '', 'quote' => '', 'notes' => empty($result['ok']) ? 'The AI request failed.' : 'The AI response could not be read.', 'ai_failed' => empty($result['ok'])] + $usage;
+        return ['section' => '', 'url' => '', 'quote' => '', 'notes' => empty($result['ok']) ? 'The AI request failed.' : 'The AI response could not be read.', 'ai_failed' => empty($result['ok']), 'ai_unreadable' => !empty($result['ok'])] + $usage;
     }
     return [
         'section' => trim((string)($decoded['section'] ?? '')),
@@ -213,6 +215,7 @@ function regimeEvidenceVerify(string $jKey, array $node, array $proposal, ?calla
 
     $urls = array_values(array_unique(array_filter([trim((string)($proposal['url'] ?? '')), sourceOfficialUrlForCitation($jKey, $authority)])));
     $last = 'No page was proposed for the section.';
+    $lastStatus = '';
     foreach ($urls as $url) {
         $record = ['claim' => (string)($node['label'] ?? $key), 'authority' => $authority, 'url' => $url, 'quote' => $quote];
         $verdict = $check($record);
@@ -220,12 +223,15 @@ function regimeEvidenceVerify(string $jKey, array $node, array $proposal, ?calla
             return ['record' => $record + [
                 'checked_on' => date('Y-m-d'),
                 'proposed_by' => 'regime_evidence_search.php (AI proposed; quote confirmed on the page)',
+                'authority_tier' => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: '')) ? 'official' : 'secondary',
                 'verification' => $verdict,
             ], 'reason' => ''];
         }
+        $lastStatus = (string)($verdict['status'] ?? '');
         $last = 'The quote was not found on ' . $url . ' (' . (string)($verdict['detail'] ?? $verdict['status'] ?? '') . ').';
     }
-    return ['record' => [], 'reason' => $last];
+    // A page that did not answer says nothing about the act, unlike one that was read and lacked the quote.
+    return ['record' => [], 'reason' => $last, 'transient' => $lastStatus === 'unreachable'];
 }
 
 /**
@@ -259,27 +265,50 @@ function regimeSearchMissingEvidence($client, string $jKey, bool $apply, ?callab
         $verified = $scan['quote'] !== '' ? regimeEvidenceVerify($jKey, $node, $scan) : ['record' => [], 'reason' => (string)$scan['notes']];
 
         if (empty($verified['record'])) {
-            if ($report) $report('Searching official sources for where the ' . $label . ' says what it governs.');
-            $proposal = regimeEvidenceProposeWithAi($client, $place, $node, $domains);
-            foreach (array_keys($out['usage']) as $k) $out['usage'][$k] += (int)($proposal[$k] ?? 0);
+            // Proposes, and when the AI named a section without quoting it, reads the section with
+            // our own fetcher and chooses the sentence from the real text.
+            $propose = static function (bool $anyPublisher) use ($client, $place, $node, $domains, $jKey, &$out): array {
+                $proposal = regimeEvidenceProposeWithAi($client, $place, $node, $domains, $anyPublisher);
+                foreach (array_keys($out['usage']) as $k) $out['usage'][$k] += (int)($proposal[$k] ?? 0);
+                $named = trim((string)$proposal['section']);
+                if ($named !== '' && trim((string)$proposal['quote']) === '') {
+                    $authority = str_contains($named, '§') || preg_match('/[A-Za-z]{2,}/', $named) ? $named : '§ ' . $named;
+                    foreach (array_values(array_unique(array_filter([(string)$proposal['url'], sourceOfficialUrlForCitation($jKey, $authority)]))) as $url) {
+                        $excerpt = (string)(verifyCandidateContainsSection($url, $authority)['excerpt'] ?? '');
+                        if ($excerpt === '') continue;
+                        $picked = regimeEvidenceSelectQuote($client, $named, $excerpt);
+                        $out['usage']['input_tokens'] += $picked['input_tokens'];
+                        $out['usage']['output_tokens'] += $picked['output_tokens'];
+                        if ($picked['quote'] === '') continue;
+                        $proposal['quote'] = $picked['quote'];
+                        $proposal['url'] = $url;
+                        break;
+                    }
+                }
+                return $proposal;
+            };
 
-            // Named but unquoted: read the section with our own fetcher and choose from real text.
-            $named = trim((string)$proposal['section']);
-            if ($named !== '' && trim((string)$proposal['quote']) === '') {
-                $authority = str_contains($named, '§') || preg_match('/[A-Za-z]{2,}/', $named) ? $named : '§ ' . $named;
-                foreach (array_values(array_unique(array_filter([(string)$proposal['url'], sourceOfficialUrlForCitation($jKey, $authority)]))) as $url) {
-                    $excerpt = (string)(verifyCandidateContainsSection($url, $authority)['excerpt'] ?? '');
-                    if ($excerpt === '') continue;
-                    $picked = regimeEvidenceSelectQuote($client, $named, $excerpt);
-                    $out['usage']['input_tokens'] += $picked['input_tokens'];
-                    $out['usage']['output_tokens'] += $picked['output_tokens'];
-                    if ($picked['quote'] === '') continue;
-                    $proposal['quote'] = $picked['quote'];
-                    $proposal['url'] = $url;
-                    break;
+            if ($report) $report('Searching official sources for where the ' . $label . ' says what it governs.');
+            $proposal = $propose(false);
+            $verified = regimeEvidenceVerify($jKey, $node, $proposal);
+
+            // Same preference as source discovery: official first, a code publisher only when no
+            // official page proves the act. us/co's CCIOA could not be read on the legislature's site.
+            if (empty($verified['record']) && empty($proposal['ai_failed']) && !empty(sourceDiscoveryPolicy()['publisher_fallback_enabled'])) {
+                if ($report) $report('No official page proved it; searching publishers of the state\'s code for the ' . $label . '.');
+                $fallback = $propose(true);
+                $fallbackVerified = regimeEvidenceVerify($jKey, $node, $fallback);
+                if (!empty($fallbackVerified['record']) || empty($fallback['ai_failed'])) {
+                    $fallbackVerified['reason'] = empty($fallbackVerified['record'])
+                        ? trim((string)$verified['reason'] . ' No code publisher\'s page proved it either: ' . (string)$fallbackVerified['reason'])
+                        : '';
+                    $proposal = $fallback;
+                    $verified = $fallbackVerified;
+                } else {
+                    // The publisher search never ran, so the act is not settled.
+                    $verified['transient'] = true;
                 }
             }
-            $verified = regimeEvidenceVerify($jKey, $node, $proposal);
         }
 
         $found = !empty($verified['record']);
@@ -288,12 +317,31 @@ function regimeSearchMissingEvidence($client, string $jKey, bool $apply, ?callab
             $out['log'][] = $label . ': the AI request failed, so nothing was recorded and it will be searched again next time.';
             continue;
         }
-        $attempt = ['attempted_on' => date('c'), 'found' => $found, 'reason' => $found ? '' : (string)$verified['reason'], 'version' => REGIME_EVIDENCE_SEARCH_VERSION];
+        $previous = (array)($node['evidence_search'] ?? []);
+        $transient = !$found && (!empty($verified['transient']) || !empty($proposal['ai_unreadable']));
+        $attempt = [
+            'attempted_on' => date('c'),
+            'found' => $found,
+            'reason' => $found ? '' : (string)$verified['reason'],
+            'version' => REGIME_EVIDENCE_SEARCH_VERSION,
+            'transient' => $transient,
+            'retries' => !empty($previous['transient']) && (int)($previous['version'] ?? 0) >= REGIME_EVIDENCE_SEARCH_VERSION ? (int)($previous['retries'] ?? 0) + 1 : 0,
+            'for_unreadable_proof' => !empty($item['replace_unreadable']),
+        ];
         $document['jurisdictions'][$jKey][$item['bucket']][$item['index']]['evidence_search'] = $attempt;
         if ($found) {
-            // A record with no page or quote proves nothing and would keep the act unconfirmed.
+            $current = (array)($document['jurisdictions'][$jKey][$item['bucket']][$item['index']]['evidence'] ?? []);
+            // A record with no page or quote proves nothing and would keep the act unconfirmed; one
+            // whose page cannot be read proves nothing either, so it is kept aside, not deleted.
+            if (!empty($item['replace_unreadable'])) {
+                $document['jurisdictions'][$jKey][$item['bucket']][$item['index']]['superseded_evidence'] = array_values(array_merge(
+                    (array)($document['jurisdictions'][$jKey][$item['bucket']][$item['index']]['superseded_evidence'] ?? []),
+                    array_map(static fn($r): array => (array)$r + ['superseded_on' => date('Y-m-d'), 'superseded_because' => 'its page could not be read'], $current)
+                ));
+                $current = [];
+            }
             $kept = array_values(array_filter(
-                (array)($document['jurisdictions'][$jKey][$item['bucket']][$item['index']]['evidence'] ?? []),
+                $current,
                 static fn($r): bool => is_array($r) && trim((string)($r['url'] ?? '')) !== '' && trim((string)($r['quote'] ?? '')) !== ''
             ));
             $kept[] = $verified['record'];

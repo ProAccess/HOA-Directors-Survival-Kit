@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-09-27T21:13:36.876Z",
+        "saved_at": "2026-09-28T17:59:12.934Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -12,865 +12,660 @@
             "topics_truncated": 0,
             "summary": {
                 "requested": 35,
-                "admitted": 16,
+                "admitted": 2,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 2,
+                "no_authority_found": 0,
                 "request_errors": 0,
-                "skipped_already_reliable": 35,
-                "skipped_recently_searched": 17
+                "skipped_already_reliable": 40,
+                "skipped_recently_searched": 28
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "architectural/appeal_rights",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1817 (Declaration amendment; design, architectural committees; review)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01817.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "architectural/appeal_rights",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1817 (Declaration amendment; design, architectural committees; review)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01817.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 76290,
-                    "output_tokens": 2104,
-                    "query": "Arizona Planned Communities or Condominium Act architectural review design review committee denial of application appeal hearing before the board written decision reconsideration right to appeal notice of disapproval appeal procedure",
-                    "search_queries": [
-                        "A.R.S. 33-1261 architectural committee appeal condominium",
-                        "Arizona Condominium Act architectural review denial appeal statute",
-                        "azleg.gov 33-1221 condominium improvements alterations unit owner"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
-                    "reasons": [
-                        "The Arizona Condominium Act (A.R.S. \u00a7 33-1201 et seq.) contains no provision establishing a member's right to appeal a denied architectural/alteration application. The only condominium-specific architectural provision is A.R.S. \u00a7 33-1221 ('Alterations of units'), which merely provides that a unit owner 'shall not change the appearance of the common elements, or the exterior appearance of a unit or any other portion of the condominium, without written permission of the association' \u2014 it sets no standard for review, no 'unreasonably withheld' limitation, and no appeal/hearing/reconsideration procedure. By contrast, the Arizona Planned Communities Act contains an architectural-committee provision (A.R.S. \u00a7 33-1817) requiring that approval of architectural plans 'shall not unreasonably be withheld' and that committee meetings be open to members, but per its own text and secondary sources this section 'applies to planned communities only' and does not extend to condominiums. Because the topic requires reporting only the condominium provision, and the Condominium Act imposes no statutory appeal-rights requirement of the kind described (this exists only for the planned-community association type), source_found is reported as 'no.' Verified via azleg.gov text of \u00a7 33-1221 and \u00a7 33-1201, and secondary confirmation (Mulcahy Law Firm) that \u00a7 33-1817's ARC provisions apply to planned communities only."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "architectural/approval_authority",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1817",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "architectural/approval_authority",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1817",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01221.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 78254,
-                    "output_tokens": 1645,
-                    "query": "Arizona Planned Communities or Condominium Act architectural control architectural review committee design guidelines design criteria approval of plans prior written approval exterior modification improvement to a unit alteration",
-                    "search_queries": [
-                        "A.R.S. 33-1261 architectural",
-                        "Arizona Condominium Act architectural review committee 33-1",
-                        "azleg.gov 33-1221 Arizona condominium alteration of units"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1221 (Arizona Condominium Act, Alterations of units)",
-                    "url": "https://www.azleg.gov/ars/33/01221.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.72,
-                    "governs_topic": "partial",
-                    "topic_match": "yes",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1221"
-                    ],
-                    "content_hash": "144b5f9bf32057cfa35fed6976dbe3541b9ab57d672b001f5785ae894457e059",
-                    "notes": "The Arizona Condominium Act does not contain a dedicated 'architectural review committee' statute analogous to A.R.S. 33-1817 in the Planned Community Act (Ch. 16). Instead, condominium architectural/approval authority derives from A.R.S. 33-1221(A)(2), which provides that a unit owner 'Shall not change the appearance of the common elements, or the exterior appearance of a unit or any other portion of the condominium, without written permission of the association,' subject to the declaration. This vests approval authority in the association but does not itself create a design-review-committee structure, procedural approval timelines, or standards \u2014 those are left to the declaration/bylaws. Section 33-1221(B) (added by later amendment) separately restricts the association's ability to prohibit certain interior alterations that could disturb adjacent units, which is a limitation on, not a grant of, approval authority.",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "architectural/decision_timeline",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1817(B)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01817.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "architectural/decision_timeline",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1817(B)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01817.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 57802,
-                    "output_tokens": 1606,
-                    "query": "Arizona Planned Communities or Condominium Act architectural review days after receipt of application deemed approved failure to act written notice of decision time for approval expeditious procedure approve or disapprove within response deadline",
-                    "search_queries": [
-                        "Arizona Condominium Act architectural committee decision within days deemed approved 33-1261",
-                        "A.R.S. 33-1242 architectural review 60 days condominium",
-                        "\"33-1261\" OR \"33-1250\" condominium architectural review approval timeframe Arizona"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
-                    "reasons": [
-                        "The Arizona Condominium Act (A.R.S. Title 33, Chapter 9, \u00a7\u00a7 33-1201 through 33-1270) contains no provision requiring an architectural review committee or association to approve or disapprove an owner's application within a specified number of days, nor a deemed-approval-on-failure-to-act rule. The comparable requirement that architectural review decisions 'shall not be unreasonably withheld' and related design/architectural committee provisions appear only in the Planned Communities Act at A.R.S. \u00a7 33-1817, which by its terms and by the chapter structure applies to planned communities, not condominiums (confirmed via the official Arizona Legislature chapter index at azleg.gov/arsDetail/?title=33 listing condominium sections 33-1201\u201333-1270 separately from planned-community sections 33-1801 et seq., and via secondary sources such as https://www.allenlawaz.com/blog/summer-projects-and-hoa-approvals-what-to-do-before-you-build noting that 'condominiums run under a separate statute' with no universal statutory deadline). One low-reliability marketing site claimed \u00a7 33-1250 sets condominium review timeframes, but the official ARS index shows \u00a7 33-1250 is titled 'Voting; proxies; absentee ballots,' unrelated to architectural review, so that claim was disregarded as unreliable. No section of the Condominium Act itself was found imposing a decision-timeline duty for architectural submissions."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "assessments/general_and_notices",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1803 (Assessment limitation; penalties; notice to member of violation)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01803.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "assessments/general_and_notices",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1803 (Assessment limitation; penalties; notice to member of violation)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01803.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01255.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 50421,
-                    "output_tokens": 1438,
-                    "query": "Arizona Planned Communities or Condominium Act assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be common expense assessment notice of assessment assessments levied allocated interests",
-                    "search_queries": [
-                        "A.R.S. 33-1246 statement of assessments condominium Arizona",
-                        "Arizona Revised Statutes 33-1231 assessments common expenses condominium",
-                        "azleg.gov 33-1255 assessments common expenses full text"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1255 (Assessments for common expenses; commercial structures; applicability; definitions)",
-                    "url": "https://www.azleg.gov/ars/33/01255.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.75,
-                    "governs_topic": "partial",
-                    "topic_match": "yes",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1255"
-                    ],
-                    "content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047",
-                    "notes": "A.R.S. \u00a7 33-1255 is the Arizona Condominium Act's core assessments provision: it requires that, until the association levies a common expense assessment, the declarant pays all common expenses, and that thereafter assessments 'shall be made at least annually, based on a budget adopted at least annually by the association,' with expenses assessed against units per the declaration's allocation under \u00a7 33-1217(A), and interest accruing on past-due installments. The retrieved text does not contain an explicit stand-alone 'notice of assessment' delivery mandate comparable to some other states' statutes; notice-related mechanics for assessments in the Condominium Act instead appear indirectly (e.g., via lien notice provisions in \u00a7 33-1256 and open-meeting/budget-adoption procedures in \u00a7 33-1248), so this section is reported as the single most directly applicable provision but only partially covers the 'notice requirements' portion of the topic.",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "assessments/special_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "assessments/special_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01255.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 22994,
-                    "output_tokens": 1843,
-                    "query": "Arizona Planned Communities or Condominium Act capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting special assessment levy a special assessment unbudgeted expense",
-                    "search_queries": [
-                        "Arizona Revised Statutes 33-1246 special assessment condominium",
-                        "A.R.S. 33-1252 condominium assessments special assessment"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1255 (Assessments for common expenses; commercial structures; applicability; definitions)",
-                    "url": "https://www.azleg.gov/ars/33/01255.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.75,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1255"
-                    ],
-                    "content_hash": "f22bda2ef13ba4280b0408faf49a03736c9f6a836e157defe5cb348bf3bf2047",
-                    "notes": "A.R.S. \u00a7 33-1255 is the Arizona Condominium Act provision governing the association's authority to levy assessments for common expenses, requiring that after the first assessment, assessments be made at least annually based on an adopted budget, and setting allocation rules (including special rules for limited common elements and mixed commercial/residential structures) under subsections B-H. However, unlike the Arizona Planned Communities Act (A.R.S. \u00a7 33-1803, which caps annual regular-assessment increases at 20% and implies a member-vote trigger for exceeding that cap), the Condominium Act contains no statutory dollar/percentage cap on special assessments and no explicit member-vote trigger provision specific to 'special assessments' as such \u2014 a distinction confirmed by Arizona HOA-law practitioner commentary noting neither the Condominium Act nor the Planned Communities Act contains provisions 'that specifically address Special Assessments' and that 'the Arizona Condominium Act does not have a limitation on assessments' the way the Planned Communities Act does. Consequently, for condominiums, special assessment authority, amount, and any vote requirement are governed primarily by the declaration/bylaws (as contemplated by 33-1255's introductory clause 'except for assessments under subsections C, D, E, F and H' and its general budget-based assessment framework), with \u00a7 33-1255 being the closest and most directly applicable statutory provision, but only partially covering the specific procedural/vote-trigger aspects of the topic.",
-                    "reasons": [
-                        "The section text on the page does not appear to address this topic: 33-1255 covers general common expense assessment allocation, not the authority, process, limits or member-vote triggers specific to special assessments."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "corp_structure/entity_type",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1241",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
-                    "regime": "planned_community",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01802.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 22834,
-                    "output_tokens": 706,
-                    "query": "Arizona Planned Communities or Condominium Act mutual benefit corporation articles of incorporation shall nonstock corporation membership corporation corporate existence of the association profit or nonprofit corporation trust or limited liability company status as a corporation does not affect",
-                    "search_queries": [
-                        "A.R.S. 33-1802 planned community association nonprofit corporation",
-                        "Arizona planned community act \"association\" \"nonprofit corporation\" statute 33-1802"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1802(1)",
-                    "url": "https://www.azleg.gov/ars/33/01802.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.85,
-                    "governs_topic": "partial",
-                    "topic_match": "yes",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1802"
-                    ],
-                    "content_hash": "246f34436a8ac8a9ec61ad14e60ebe6dd14b6a5c4260202f35d5ce3cced011f6",
-                    "notes": "A.R.S. \u00a7 33-1802(1) defines 'Association' for planned communities as a nonprofit corporation or unincorporated association of owners created pursuant to a declaration. This establishes the permitted entity types but does not mandate a single specific corporate form (nonprofit incorporation is optional, not required) \u2014 the statute allows either a nonprofit corporation or an unincorporated association, so it only partially governs the topic of entity classification by defining/permitting rather than requiring a specific corporate structure.",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "corp_structure/entity_type",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1241",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "corp_structure/governing_hierarchy",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1213",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm",
-                    "regime": "planned_community",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01801.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 48712,
-                    "output_tokens": 2894,
-                    "query": "Arizona Planned Communities or Condominium Act order of priority void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
-                    "search_queries": [
-                        "A.R.S. 33-1803 planned community declaration bylaws rules conflict",
-                        "Arizona 33-1801 planned community \"provisions of this chapter\" prevail declaration bylaws rules",
-                        "azleg.gov 33-1801 \"this chapter applies\" OR \"void\" planned communities"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1801(A)-(B) (Arizona Planned Communities Act, general applicability provision)",
-                    "url": "https://www.azleg.gov/ars/33/01801.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.35,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1801"
-                    ],
-                    "content_hash": "06671580c6a8d10728c2e66ee332bf539a650908298b7f7c509cef8dbbd32d3d",
-                    "notes": "Retrieved the current azleg.gov text of A.R.S. \u00a7 33-1801, which states 'This chapter applies to all planned communities' and that 'Notwithstanding any provisions in the community documents' certain exemptions/rules apply. Unlike Arizona's Condominium Act (Ch. 9), the Planned Communities Act (Ch. 16) does not contain one single codified section that lays out a full priority ladder of Statutes > Declaration/CC&Rs > Bylaws > Rules. Instead, chapter supremacy over community documents is expressed piecemeal in individual sections (e.g., 33-1801(B) schools exemption, 33-1803(A) assessment cap 'unless limitations in the community documents would result in a lower limit,' 33-1804(A) open meetings 'notwithstanding any provision in the declaration, bylaws or other documents to the contrary,' 33-1816 solar-device protections 'notwithstanding the community documents'). A secondary source (legalclarity.org) summarizes the general rule that 'Where any community document conflicts with the Planned Communities Act, the statute wins,' but this is not itself a single retrievable statutory citation establishing the declaration>bylaws>rules internal ordering. I was unable to locate on azleg.gov (or a code publisher mirroring azleg.gov) a single planned-community-specific section that expressly states the full four-tier hierarchy (statute, then CC&Rs, then bylaws, then rules) the way some other states' acts do. 33-1801 is reported as the most directly applicable general applicability/supremacy provision, but it only partially covers the topic as described.",
-                    "reasons": [
-                        "The section text on the page does not appear to address this topic: The fetched text covers applicability and exemptions of the Planned Communities Act (33-1801), not the priority/hierarchy of governing documents (statutes, CC&Rs, bylaws, rules) requested by the topic."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "corp_structure/governing_hierarchy",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1213",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "corp_structure/quasi_government",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1241",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
-                    "regime": "planned_community",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01803.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 49401,
-                    "output_tokens": 2238,
-                    "query": "Arizona Planned Communities or Condominium Act notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions powers of the association general powers",
-                    "search_queries": [
-                        "A.R.S. 33-1803 planned community powers of association",
-                        "Arizona Revised Statutes planned community \"powers of association\" 33-18",
-                        "\"33-1803\" Arizona \"reasonable opportunity\" hearing fine \"uniformly enforced\" text"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1803 (Assessment limitation; penalties; notice to member of violation)",
-                    "url": "https://www.azleg.gov/ars/33/01803.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.65,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1803"
-                    ],
-                    "content_hash": "efe83117058cc10487794c363a347b01831471b975c5066c56f299c42cea701f",
-                    "notes": "A.R.S. \u00a7 33-1803 is the Planned Communities Act provision that most directly imposes 'mini-government' due-process duties on the association: it requires notice and an opportunity to be heard before the board may impose reasonable monetary penalties for violations of the declaration, bylaws, or rules, caps late charges on penalties, and (in later subsections) prescribes the content of violation notices and the right to petition the Arizona Department of Real Estate for an administrative hearing. It does not, however, contain a single consolidated 'general powers of the association' grant like the Condominium Act's \u00a7 33-1242 \u2014 Arizona's Planned Communities Act currently has no equivalent codified 'Powers of the association' section (a proposed \u00a7 33-1820 to add one was only introduced as a bill, e.g. SB1610/HB2575, and is not yet law). Other pieces of the broader topic (open meetings, rule uniformity, records access, sign restrictions) are instead scattered across separate sections (\u00a7\u00a7 33-1804, 33-1805, 33-1808), so \u00a7 33-1803 covers only the fines/notice-and-hearing component of the 'quasi-government enforcement' topic most squarely, while the topic as a whole is addressed by multiple sections rather than one consolidated powers statute.",
-                    "reasons": [
-                        "The section text on the page does not appear to address this topic: \u00a733-1803 addresses assessment limitations and late fees, not the quasi-governmental nature of the association's governance authority."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "corp_structure/quasi_government",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1241",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "disclosures/general_disclosures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1810 (Arizona Planned Communities Act) \u2014 Board of directors; annual audit",
-                    "registered_url": "https://www.azleg.gov/ars/33/01810.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "disclosures/general_disclosures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1810 (Arizona Planned Communities Act) \u2014 Board of directors; annual audit",
-                    "registered_url": "https://www.azleg.gov/ars/33/01810.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/viewdocument/?docName=https%3A%2F%2Fwww.azleg.gov%2Fars%2F33%2F01243.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 21724,
-                    "output_tokens": 1393,
-                    "query": "Arizona Planned Communities or Condominium Act annual budget delivered to members financial statement made available to members notice of increase in periodic assessment reserve study summary provided annually insurance coverage summary furnished to members inspection of books and records upon written request annual report of receipts and expenditures written notice within thirty days of adoption annual disclosure financial disclosure annual report to members",
-                    "search_queries": [
-                        "A.R.S. 33-1247 condominium association financial statements annual report",
-                        "Arizona Condominium Act annual report members A.R.S. 33-1243"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1243 (Board of directors and officers; conflict; powers; limitations; removal; annual audit; applicability)",
-                    "url": "https://www.azleg.gov/viewdocument/?docName=https%3A%2F%2Fwww.azleg.gov%2Fars%2F33%2F01243.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.85,
-                    "governs_topic": "yes",
-                    "topic_match": "uncertain",
-                    "coverage": "full",
-                    "sections_observed": [
-                        "33-1243"
-                    ],
-                    "content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e",
-                    "notes": "Under the Arizona Condominium Act, A.R.S. \u00a7 33-1243 is the general disclosure/notice provision for condominium associations. Subsection D requires the board to send unit owners a summary of the periodic budget within thirty days after adoption of a proposed budget. Subsection J requires the board to provide for an annual financial audit, review, or compilation, completed within 180 days of fiscal year end, and made available to unit owners on request within thirty days after its completion. These two disclosure duties (annual budget summary and annual financial audit/review/compilation) are the core statutory 'general disclosure' obligations for condominiums in Arizona, distinct from the resale disclosure statute (A.R.S. \u00a7 33-1258, which is a records-inspection provision rather than an affirmative disclosure duty, and from resale certificate provisions which are excluded from this topic).",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "disclosures/resale_disclosure",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1260",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "disclosures/resale_disclosure",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1260",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/ballot_requirements",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1250",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/ballot_requirements",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1250",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/candidate_eligibility",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1243(B), (H)(7)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01243.htm",
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A source was accepted for this subject on Sep 26, 2026. Due to be re-checked Oct 26, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/candidate_eligibility",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1243(B), (H)(7)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01243.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/inspector",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1250 (Voting; proxies; absentee ballots; applicability; definition)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01250.htm",
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A source was accepted for this subject on Sep 26, 2026. Due to be re-checked Oct 26, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/inspector",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1250 (Voting; proxies; absentee ballots; applicability; definition)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01250.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/quorum",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1812(B)",
-                    "registered_url": "https://azleg.gov/ars/33/01812.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/quorum",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1812(B)",
-                    "registered_url": "https://azleg.gov/ars/33/01812.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/timeline",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "election/timeline",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "condominium",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/approval_authority",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "ucioa",
                     "candidates_tried": [
                         {
-                            "url": "https://www.azleg.gov/ars/33/01250.htm",
-                            "origin": "model_choice",
+                            "url": "https://www.akleg.gov/basis/statutes.asp#34.08.190",
+                            "origin": "official_pattern",
                             "authority_tier": "official",
                             "passed": true,
                             "reason": ""
                         }
                     ],
                     "search_requests": 3,
-                    "input_tokens": 54405,
-                    "output_tokens": 4496,
-                    "query": "Arizona Planned Communities or Condominium Act first notice of election second notice of election not less than thirty days prior candidate nomination period date time and place of the election deadline for receipt of ballots list of candidates delivered to members notice of election days before the election",
+                    "input_tokens": 59420,
+                    "output_tokens": 1243,
+                    "query": "Alaska Uniform Common Interest Ownership Act or Horizontal Property Regimes Act architectural control architectural review committee design guidelines design criteria approval of plans prior written approval exterior modification improvement to a unit alteration",
                     "search_queries": [
-                        "Arizona Condominium Act 33-1250 election notice thirty days",
-                        "A.R.S. 33-1250 election board members condominium notice",
-                        "\"33-1250\" condominium \"notice of election\" nomination \"board of directors\" azleg.gov 2026"
+                        "Alaska Statutes AS 34.08 Uniform Common Interest Ownership Act architectural review exterior alteration approval",
+                        "akleg.gov AS 34.08.320 powers of unit owners association",
+                        "AS 34.08.190 Alterations of units exterior appearance permission of the association"
                     ],
                     "legs": 1,
-                    "model": "claude-sonnet-5",
+                    "model": "claude-sonnet-5-5",
                     "authority_preference": "official_first",
                     "status": "admitted",
                     "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1250 (Voting; proxies; absentee ballots; applicability; definitions)",
-                    "url": "https://www.azleg.gov/ars/33/01250.htm",
+                    "citation": "AS 34.08.190 (Alterations of units), Alaska Uniform Common Interest Ownership Act",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.190",
                     "authority_tier": "official",
-                    "confidence": 0.45,
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "34.08.190"
+                    ],
+                    "content_hash": "a80d719487c69284289e93c72a0836594b73bac09c6544038fdca76a31b13b50",
+                    "notes": "I could not retrieve a page from akleg.gov or a code publisher that displays the full text of 34.08.190. The Justia Article 2 page I retrieved lists the section as 'Alterations of units' but does not show its text. The text comes from a non-official secondary page (hopb.co), which quotes the section as saying a unit owner, subject to the declaration and other law, may not change the appearance of the common elements or the exterior appearance of a unit or any portion of the community without permission of the association. That is the closest AS 34.08 basis for the association's approval authority over exterior changes. It does not create or regulate an architectural review committee, design guidelines, or approval procedures. Those come from the declaration, and AS 34.08.320 (Powers of unit owners' association) is the general grant of rulemaking and other powers. Verify the text against the official Alaska Legislature site before relying on it.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/approval_authority",
+                    "registered": true,
+                    "registered_reliable": false,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.190 (Alterations of Units)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.190",
+                    "regime": "horizontal_property",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.akleg.gov/basis/statutes.asp#34.07.200",
+                            "origin": "official_pattern",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 51265,
+                    "output_tokens": 1423,
+                    "query": "Alaska Uniform Common Interest Ownership Act or Horizontal Property Regimes Act architectural control architectural review committee design guidelines design criteria approval of plans prior written approval exterior modification improvement to a unit alteration",
+                    "search_queries": [
+                        "Alaska Statutes AS 34.07 Horizontal Property Regimes Act alteration of unit approval board of administration",
+                        "akleg.gov AS 34.08.??? Alaska Uniform Common Interest Ownership Act applicability to condominiums created before January 1, 1986",
+                        "Alaska Statutes 34.07 bylaws \"board of administration\" powers apartment owners alteration improvements approval section justia"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Alaska Stat. \u00a7 34.07.200 (Maintenance, repair, and replacement of common areas and facilities)",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.07.200",
+                    "authority_tier": "official",
+                    "confidence": 0.3,
                     "governs_topic": "partial",
                     "topic_match": "no",
                     "coverage": "partial",
                     "sections_observed": [
-                        "33-1250"
+                        "34.07.200"
                     ],
-                    "content_hash": "6db83f9f194a205c5835113700713bc3b8a7d5dd822ed34d3146034b1cb3f787",
-                    "notes": "The Arizona Condominium Act does NOT currently contain the detailed 'first notice / second notice / candidate nomination period / thirty-days-prior' election timeline scheme that the topic description outlines (that granular multi-notice, nomination-period framework appears only in recent legislative amendments and, historically, in the Planned Communities Act, A.R.S. 33-1812, which governs a different association type). For condominiums, the currently codified \u00a7 33-1250 requires only that any ballot used for absentee/other-delivery voting: (1) set forth each proposed action, (2) allow a for/against vote, (3) be valid for only one specified meeting/election, and (4) specify a return deadline that is at least seven days after the board delivers the unvoted ballot to the member. Section 33-1250 also cross-references \u00a7 33-1248 for the manner of notice of meetings at which lessees may vote, but I was unable to retrieve the full text of \u00a7 33-1248 itself in this search to confirm its independent notice-timing requirements, so it is not reported as the primary citation. Because the current condominium statute lacks the specific first-notice/second-notice/nomination-period election preparation timeline described in the topic, governs_topic is marked 'partial' rather than 'yes'. Note also that bill drafts (e.g., SB1438, 57th Leg., 2nd Reg. Session, 'CORRECTED Jan 26 2026') propose adding nomination-request and election-notice provisions to \u00a7 33-1250, but these are pending/enrolled legislative text, not yet confirmed as codified law, and per instructions are not reported as the source.",
+                    "content_hash": "f97231d7a61e39755fb0fe56b84ea7db7a553dada4aa5b62ffbe8e08c728a61b",
+                    "notes": "I found no section in AS 34.07 that creates or regulates an architectural review committee or approval of exterior changes to units. The closest provision is \u00a7 34.07.200(a), which says additions and improvements to common areas and facilities may be made only as provided in the chapter and in the bylaws. That makes the association's bylaws and declaration the source of any architectural approval authority, and the section covers only common-area work, not unit alterations. The page was a FindLaw copy (last updated Jan 1, 2022), and I did not retrieve the akleg.gov page for this section. The search results also show AS 34.07 has a section requiring unanimous owner consent for certain work on an individual apartment, but I did not retrieve its text or section number. AS 34.08.040 applies only a limited list of AS 34.08 sections to communities created before 1986, and that list does not include AS 34.08.190 (alterations of units). I did not retrieve the text of any other AS 34.08 section.",
                     "reasons": [
-                        "The section text on the page does not appear to address this topic: This section covers voting, proxies, and absentee ballots generally, not the required election notice and preparation timeline."
+                        "The section text on the page does not appear to address this topic: AS 34.07.200 covers maintenance, repair, and replacement of common areas and the association's access rights to apartments. It says nothing about architectural review or approval authority over owner modifications, so it does not address the topic."
                     ]
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat \u00a7 34.08.460",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.460",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat \u00a7 34.08.460",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.460",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat \u00a7 34.08.460",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.460",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat \u00a7 34.08.460",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.460",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Statutes \u00a7 34.07.450 (Horizontal Property Regimes Act - Definitions, defining 'common expenses' to include all sums lawfully assessed by the association)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.07.450",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Statutes \u00a7 34.07.450 (Horizontal Property Regimes Act - Definitions, defining 'common expenses' to include all sums lawfully assessed by the association)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.07.450",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Statutes \u00a7 34.08.310 (Organization of unit owners' association)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.310",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Statutes \u00a7 34.08.310 (Organization of unit owners' association)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.310",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.110(c)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.08.110&secEnd=34.08.110",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.110(c)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=34.08.110&secEnd=34.08.110",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.490",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.490",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.490",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.490",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat \u00a7 34.08.590",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat \u00a7 34.08.590",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/inspector",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/inspector",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/quorum",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/quorum",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/timeline",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#10.20.066",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "election/timeline",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 10.20.066 (Notice of meetings)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#10.20.066",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
                     "topic_key": "enforcement/adrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "enforcement/adrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "enforcement/due_process",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+                    "registered_citation": "Alaska Statutes \u00a7 34.08.320",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -880,15 +675,15 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "enforcement/due_process",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
+                    "registered_citation": "Alaska Statutes \u00a7 34.08.320",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -898,131 +693,97 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "enforcement/fine_schedule",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "enforcement/fine_schedule",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1803",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01242.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 20878,
-                    "output_tokens": 1422,
-                    "query": "Arizona Planned Communities or Condominium Act may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine schedule of fines monetary penalty continuing violation",
-                    "search_queries": [
-                        "A.R.S. 33-1242 fine schedule condominium association",
-                        "Arizona condominium act \"schedule of fines\" statute 33-1242"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1242(A)(11) (Powers of unit owners' association; notice to unit owner of violation)",
-                    "url": "https://www.azleg.gov/ars/33/01242.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.72,
-                    "governs_topic": "partial",
-                    "topic_match": "yes",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1242"
-                    ],
-                    "content_hash": "3419dcb8938b0a3dcbe1ebfa062255fc5f4a6427a5fbe467d6991867dcfc40f2",
-                    "notes": "A.R.S. \u00a7 33-1242, subsection A, paragraph 11 is the provision under which a condominium unit owners' association is empowered to 'impose reasonable monetary penalties' for violations of the condominium documents (confirmed by the cross-reference in \u00a7 33-1202's definition of 'periodic payment,' which cites 'monetary penalties or interest that is imposed pursuant to section 33-1242, subsection A, paragraphs 10, 11 and 12'). Retrieved azleg.gov, Justia, and FindLaw versions of \u00a7 33-1242, which set out detailed notice-and-opportunity-to-cure/contest procedures (subsections B-D) that the association must follow before enforcing a fine, but the retrieved text does not contain a numeric fine cap, per-day maximum, or a statutory requirement that the association adopt/distribute a written fine schedule \u2014 unlike the Planned Communities Act's \u00a7 33-1803, which (per secondary sources) imposes more specific dollar limits for planned communities. Because the condominium statute authorizes 'reasonable' monetary penalties and mandates due-process notice steps but does not itself prescribe a fine-amount schedule or cap, this is coded as only a partial match to the 'fine schedule/amount limits' topic.",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "enforcement/idrs",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1242(C), (D)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01242.htm",
+                    "registered": false,
+                    "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was accepted for this subject on Sep 26, 2026. Due to be re-checked Oct 26, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "enforcement/idrs",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1242(C), (D)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01242.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "enforcement/idrs",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "enforcement/idrs",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1243",
-                    "registered_url": "https://www.azleg.gov/ars/33/01243.htm",
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A source was accepted for this subject on Sep 26, 2026. Due to be re-checked Oct 26, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1243",
-                    "registered_url": "https://www.azleg.gov/ars/33/01243.htm",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1032,47 +793,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/due_diligence",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330(a)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/due_diligence",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330(a)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1243",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330(a)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1082,15 +847,15 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1243",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330(a)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1100,33 +865,33 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1242(A)(13)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01242.htm",
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered_citation": "Alaska Stat. \u00a7 10.20.151(d)\u2013(e) (Alaska Nonprofit Corporation Act)",
+                    "registered_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A source was accepted for this subject on Sep 26, 2026. Due to be re-checked Oct 26, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1242(A)(13)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01242.htm",
+                    "registered_citation": "Alaska Stat. \u00a7 10.20.151(d)\u2013(e) (Alaska Nonprofit Corporation Act)",
+                    "registered_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1136,283 +901,83 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "fiduciary/standard_of_care",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "planned_community",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/10/03830.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 22632,
-                    "output_tokens": 1783,
-                    "query": "Arizona nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation standards of conduct for directors under similar circumstances reasonably believes",
-                    "search_queries": [
-                        "A.R.S. 10-3830 standard of care directors nonprofit corporation",
-                        "Arizona planned community 33-1802 director fiduciary duty standard of care"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 10-3830 (General standards for directors)",
-                    "url": "https://www.azleg.gov/ars/10/03830.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.8,
-                    "governs_topic": "yes",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "10-3830"
-                    ],
-                    "content_hash": "e1fdf72e0bc1419e0f6a607ce6ca84252a379d2847c867433e9d0a355b4fc4fe",
-                    "notes": "Arizona's Planned Communities Act (A.R.S. Title 33, Ch. 16, \u00a7\u00a7 33-1801 to 33-1818) does not itself contain a director standard-of-care provision. Because a planned-community 'association' under \u00a7 33-1802(6)(a) is typically a nonprofit corporation, director conduct is governed by the Arizona Nonprofit Corporation Act, A.R.S. \u00a7 10-3830, which requires directors to discharge duties in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the corporation's best interests. Note: some commentary (e.g., discussion of Tierra Ranchos Homeowners Ass'n v. Kitchukov, 2007) suggests Arizona courts applying HOA-specific fiduciary duties have looked to the Restatement (Third) of Property: Servitudes in certain contexts rather than the corporate business-judgment framework in \u00a7 10-3830, but \u00a7 10-3830 remains the codified statutory standard of care for directors of Arizona nonprofit corporations, including HOA boards.",
-                    "reasons": [
-                        "The section text on the page does not appear to address this topic: This is the nonprofit corporation code's general director standard, not the planned community-specific provision under A.R.S. Title 33 (33-1801 et seq.) requested."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 10-3830 (Arizona Nonprofit Corporation Act, General standards for directors)",
-                    "registered_url": "https://www.azleg.gov/ars/10/03830.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01243.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 48081,
-                    "output_tokens": 2736,
-                    "query": "Arizona nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation standards of conduct for directors under similar circumstances reasonably believes",
-                    "search_queries": [
-                        "A.R.S. 33-1243 board of directors duty condominium Arizona",
-                        "Arizona condominium act director standard of care fiduciary 33-1243",
-                        "\"33-1242\" OR \"33-1243\" Arizona condominium \"duty of care\" OR \"business judgment\" directors association"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1243(C) \u2014 Board of directors and officers; conflict; powers; limitations; removal; annual audit; applicability",
-                    "url": "https://www.azleg.gov/ars/33/01243.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.55,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1243"
-                    ],
-                    "content_hash": "faeee9aad84c3822d37abca61a803587a9dd66c9dec8fc5d837b743e255a608e",
-                    "notes": "A.R.S. \u00a7 33-1243 is the operative Condominium Act section governing the board of directors' powers and limitations. Subsection C addresses a conflict-of-interest duty: it requires a board member to declare a conflict of interest before the board discusses or acts on any compensated contract, decision, or action that would benefit that member or certain relatives, as retrieved from the azleg.gov and justia.com pages. This subsection speaks to the duty of loyalty/conflicts, not a general negligence-based 'standard of care' (e.g., an 'ordinarily prudent person' or business-judgment formulation). The Arizona Condominium Act, as retrieved (\u00a7\u00a7 33-1241 through 33-1243 and surrounding sections), does not itself codify a general director standard-of-care/business-judgment-rule provision comparable to Arizona's Nonprofit Corporation Act (A.R.S. \u00a7 10-3830); the task instructions direct reporting only the condominium provision, so no such general standard-of-care section within Title 33, Ch. 9 was located. Accordingly \u00a7 33-1243 is reported as the closest and most directly applicable condominium-specific fiduciary provision, but it only partially covers the 'standard of care' topic (it covers conflicts/self-dealing, not the general prudent-person negligence standard).",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "The section text on the page does not appear to address this topic: Subsection C addresses conflicts of interest for board members, not the standard of care for director duty of care."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.330 (Executive board members and officers)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.330",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
                     "topic_key": "meetings/executive_session",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1248",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/executive_session",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1248",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/member_participation",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1248",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/member_participation",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1248",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "condominium"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/minutes_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/minutes_requirement",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/executive_session",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01258.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 48618,
-                    "output_tokens": 1541,
-                    "query": "Arizona Planned Communities or Condominium Act minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
-                    "search_queries": [
-                        "A.R.S. 33-1248 minutes association records",
-                        "Arizona condominium act minutes of board meetings shall be available",
-                        "azleg.gov ars 33-1258 association financial and other records applicability full text"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1258 (Association financial and other records; applicability)",
-                    "url": "https://www.azleg.gov/ars/33/01258.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.75,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1258"
-                    ],
-                    "content_hash": "92a1282c967a62ecbd3366c076b12f3653bc15c49bbf9f0c4c158b0a2c0358fa",
-                    "notes": "A.R.S. 33-1258 governs availability of association records \u2014 including board meeting minutes \u2014 requiring that 'all financial and other records of the association shall be made reasonably available for examination' within ten business days of a request, with copies obtainable at no more than $0.15/page (per retrieved azleg.gov and Justia text). It also expressly carves out from mandatory disclosure 'meeting minutes or other records of a session of a board meeting that is not required to be open to all members pursuant to section 33-1248,' confirming minutes are treated as association records subject to this access regime. This section addresses the AVAILABILITY half of the topic squarely. The RECORDING obligation (that minutes must be taken/kept, and what they must contain) is addressed only narrowly and indirectly: A.R.S. 33-1248(E) requires that for emergency board meetings, 'the minutes of the emergency meeting shall state the reason necessitating the emergency meeting,' but the Condominium Act does not appear to contain a freestanding general requirement that minutes be kept for every board or membership meeting. Because no single condominium-specific section imposes both a general minute-keeping duty and an availability duty, and 33-1258 is the section most squarely on point for the availability component (the dominant element of the topic), it is reported as governs_topic = partial.",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "The section text on the page does not appear to address this topic: This section covers member access to financial/other records, not the requirement to record and maintain meeting minutes; the correct condominium provision on minutes is A.R.S. \u00a7 33-1248."
-                    ]
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/notice_requirement",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/member_participation",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1248",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
-                    "regime": "planned_community",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01804.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 20296,
-                    "output_tokens": 792,
-                    "query": "Arizona Planned Communities or Condominium Act notice of the meeting notice of a board meeting at least ten days before the meeting days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
-                    "search_queries": [
-                        "A.R.S. 33-1804 notice of meetings planned community board",
-                        "Arizona Revised Statutes 33-1804 open meetings planned community"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "Ariz. Rev. Stat. \u00a7 33-1804(B), (D)",
-                    "url": "https://www.azleg.gov/ars/33/01804.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.93,
-                    "governs_topic": "yes",
-                    "topic_match": "yes",
-                    "coverage": "full",
-                    "sections_observed": [
-                        "33-1804"
-                    ],
-                    "content_hash": "3a042f861de6bcd73b781478e49ed8d59614b0904ab0ea487f85acdc420279f1",
-                    "notes": "A.R.S. \u00a7 33-1804 is the open meetings/notice statute for Arizona planned communities under Title 33, Chapter 16 (the Planned Communities Act), distinct from the Condominium Act (\u00a7 33-1248). Subsection (B) requires that notice of a members' meeting be hand-delivered or sent prepaid by U.S. mail not fewer than ten nor more than fifty days in advance, and state the date, time, and place of the meeting (and purpose for annual/regular/special meetings). Subsection (D) separately requires that notice of board of directors meetings (after termination of declarant control) be given at least forty-eight hours in advance by newsletter, conspicuous posting, or any other reasonable means as determined by the board. An affidavit of notice by an officer is prima facie evidence that notice was given, and notice is not required for board meetings in emergency circumstances. The Arizona Ombudsman-Citizens' Aide office confirms that 'A.R.S. \u00a7 33-1804 governs the open meetings of planned communities.'",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/notice_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 33-1248",
-                    "registered_url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+                    "registered_citation": "Alaska Statutes \u00a7 34.08.390",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.390",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1422,15 +987,15 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/virtual_meetings",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/member_participation",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Ariz. Rev. Stat. \u00a7 33-1804(D)(3) (Open meetings; exceptions; notice; agenda; policy statement)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01804.htm",
+                    "registered_citation": "Alaska Statutes \u00a7 34.08.390",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.390",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1440,62 +1005,115 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "meetings/virtual_meetings",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/minutes_requirement",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "Ariz. Rev. Stat. \u00a7 33-1804(D)(3) (Open meetings; exceptions; notice; agenda; policy statement)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01804.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01248.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 47681,
-                    "output_tokens": 2004,
-                    "query": "Arizona Planned Communities or Condominium Act without a physical location deemed present in person electronic means telephonically video conference remote participation concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
-                    "search_queries": [
-                        "A.R.S. 33-1248 condominium meetings without physical location electronic means",
-                        "Arizona condominium act 33-1804 electronic meetings members",
-                        "\"33-1248\" \"physical location\" OR \"telephonic\" OR \"video conference\" site:azleg.gov"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1248(B)(3)",
-                    "url": "https://www.azleg.gov/ars/33/01248.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.75,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1248"
-                    ],
-                    "content_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
-                    "notes": "The currently codified Arizona Condominium Act provision on open meetings, A.R.S. \u00a7 33-1248, addresses only a limited form of remote participation: it provides that 'a quorum of the board of directors may meet by means of a telephone conference if a speakerphone is available in the meeting room that allows board members and unit owners to hear all parties who are speaking during the meeting' (per the azleg.gov and Justia text retrieved). This requires an actual physical meeting room with a speakerphone \u2014 it does not authorize a fully virtual meeting with no physical location, hybrid participation via video conference, a designated electronic platform, or remote identity verification as described in the topic. Legislative bills (e.g., HB2613 and SB1151 in the 57th Legislature) that would expressly permit condominium/HOA boards to meet 'by an online or virtual meeting platform' and add fuller virtual-meeting provisions were found only as pending/enrolled bill text, not as codified statute, per instructions those are excluded. No other Condominium Act section (33-1201 et seq.) was found to more directly or more fully address virtual/hybrid meeting authority than 33-1248.",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.490",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.490",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "The section text on the page does not appear to address this topic: 33-1248 covers open meetings, notice, agenda and speaking rights, not authority for virtual/hybrid meetings; this doesn't address remote participation provisions."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.490",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.490",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
                     "topic_key": "reserves/disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1806",
-                    "registered_url": "https://www.azleg.gov/ars/33/01806.htm",
+                    "registered_citation": "Alaska Stat \u00a7 34.08.590",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1505,142 +1123,97 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "reserves/disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1806",
-                    "registered_url": "https://www.azleg.gov/ars/33/01806.htm",
-                    "regime": "condominium",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01260.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
+                    "registered_citation": "Alaska Stat \u00a7 34.08.590",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
-                    "search_requests": 3,
-                    "input_tokens": 49073,
-                    "output_tokens": 962,
-                    "query": "Arizona Planned Communities or Condominium Act public offering statement reserve information resale package statement of reserves statement of the balance of reserve accounts estimated current replacement cost of components budget summary delivered to unit owners disclosure of deferred maintenance notice that reserves are not funded certificate of assessments and reserve balances reserve disclosure summary of the reserve study",
-                    "search_queries": [
-                        "A.R.S. 33-1258 resale disclosure reserve",
-                        "Arizona condominium act reserve study disclosure statute",
-                        "azleg.gov ars 33 01260.htm"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1260 (Sale of units; information required; fees; civil penalty; applicability; definition)",
-                    "url": "https://www.azleg.gov/ars/33/01260.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.85,
-                    "governs_topic": "partial",
-                    "topic_match": "yes",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1260"
-                    ],
-                    "content_hash": "2051ab198a8c39d9a0b8697de31b60d46c3cf733f600bd3b1cb66682d3ff685c",
-                    "notes": "A.R.S. \u00a7 33-1260 is the Arizona Condominium Act provision governing resale disclosure to purchasers. The statute requires the unit owner (in condominiums with fewer than 50 units) or the association (in larger condominiums) to deliver a disclosure package to a purchaser within a set time period. Per secondary sources, this disclosure must include, among other items, financial information and 'the amount, or a statement that there is no amount, included in the budget as a reserve' for capital expenditures/deferred maintenance, and if a reserve study exists, a copy or summary of it. It does not, however, impose any duty to fund reserves or to prepare a reserve study in the first place \u2014 Arizona condominium law has no statutory reserve-study or reserve-funding mandate. It also does not create an ongoing/proactive disclosure obligation to current members generally; the duty is triggered specifically by a sale/resale transaction. Because governs_topic covers 'reserve disclosure to members and prospective buyers' and \u00a7 33-1260 only covers the prospective-buyer/resale-transaction disclosure (not a standing disclosure duty to all current members), it is marked 'partial'. I was unable to independently verify the exact reserve-related subsection text on the official azleg.gov page within the retrieved excerpt (the excerpt captured the escrow acknowledgment and fee provisions but not the specific reserve-disclosure line item), so the specific reserve line-item language is sourced from secondary summaries (e.g., PropFusion, Reserve Data Analyst) rather than directly quoted from the azleg.gov text retrieved.",
-                    "reasons": []
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "planned_community"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 26, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 27, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
                 },
                 {
-                    "jurisdiction": "us/az",
+                    "jurisdiction": "us/ak",
                     "topic_key": "rules/amendment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1242(A)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01242.htm",
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A source was accepted for this subject on Sep 26, 2026. Due to be re-checked Oct 26, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": "planned_community"
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "rules/amendment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1242(A)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01242.htm",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.320(a)(1)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1650,83 +1223,74 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "ucioa"
                 },
                 {
-                    "jurisdiction": "us/az",
-                    "topic_key": "rules/enforcement_consistency",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "planned_community",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.azleg.gov/ars/33/01817.htm",
-                            "origin": "model_choice",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 51069,
-                    "output_tokens": 2847,
-                    "query": "Arizona Planned Communities or Condominium Act enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive uniform enforcement selective enforcement arbitrary and capricious",
-                    "search_queries": [
-                        "A.R.S. 33-1803 enforcement uniformly reasonable not arbitrary planned community",
-                        "Arizona planned community rules enforced consistently arbitrary capricious statute",
-                        "azleg.gov 33-1817 architectural committee rules uniform reasonable"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "A.R.S. \u00a7 33-1817(A)(3)",
-                    "url": "https://www.azleg.gov/ars/33/01817.htm",
-                    "authority_tier": "official",
-                    "confidence": 0.45,
-                    "governs_topic": "partial",
-                    "topic_match": "no",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "33-1817"
-                    ],
-                    "content_hash": "4278039207666e831de38a5296d80fe66793c5532e5812bb989ae5d3bd11c36a",
-                    "notes": "The Arizona Planned Communities Act (A.R.S. 33-1801 et seq.) does not contain a freestanding, general statutory duty that all rules be enforced uniformly, reasonably, and without arbitrariness across the association. The only codified reasonableness/consistency-type constraint located in the Act is narrow and applies solely to architectural/design review decisions: 'Approval of a construction project's architectural designs, plans and amendments shall not unreasonably be withheld' (33-1817(A)(3), retrieved from azleg.gov and confirmed on FindLaw's reproduction). This has been read by practitioners as requiring architectural standards to be applied consistently, but it does not extend to general covenant/rule enforcement community-wide. The broader 'no arbitrary and capricious enforcement' / anti-selective-enforcement principle that applies to Arizona HOAs generally (including waiver-by-inconsistent-enforcement doctrine) derives from Arizona case law (e.g., College Book Centers v. Carefree Foothills Homeowners' Ass'n, 241 P.3d 897 (Ariz. Ct. App. 2010)) rather than from an express Planned Communities Act section. A 2026 legislative bill (SB1659) proposed amending 33-1817 to add language requiring guidelines to be 'enforced equally on all parties,' which further indicates that no such express general statutory command currently exists in the codified Act -- that bill is not yet law and was not relied upon here. Because of this gap between statute and case law, confidence is moderate and the topic is marked 'partial.'",
-                    "reasons": [
-                        "The section text on the page does not appear to address this topic: This section concerns declaration amendments and design/architectural committee review, not the requirement for uniform, non-arbitrary enforcement of rules."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/az",
-                    "topic_key": "rules/enforcement_consistency",
+                    "jurisdiction": "us/ak",
+                    "topic_key": "rules/amendment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "A.R.S. \u00a7 33-1817(A)(3)",
-                    "registered_url": "https://www.azleg.gov/ars/33/01817.htm",
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.320(a)(1)",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.320",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A source was accepted for this subject on Sep 27, 2026. Due to be re-checked Oct 27, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": "condominium"
+                    "regime": "horizontal_property"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.800",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "ucioa"
+                },
+                {
+                    "jurisdiction": "us/ak",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
+                    "registered_url": "https://www.akleg.gov/basis/statutes.asp#34.08.800",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "horizontal_property"
                 }
             ],
             "url_patterns": {
-                "us/az": {
-                    "status": "failed",
-                    "detail": "The pattern did not build a page displaying 33-1817 (https://www.azleg.gov/ars/33/01242.htm)."
+                "us/ak": {
+                    "status": "settled",
+                    "detail": "Already attempted with this many official links; tried again once more are on file."
                 }
             }
         },
         "jurisdictions": [
-            "us/az"
+            "us/ak"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-09-27T14:13:36-07:00"
+    "updated_at": "2026-09-28T10:59:12-07:00"
 }

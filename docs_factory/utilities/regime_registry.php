@@ -103,26 +103,35 @@ function actsReviewSourcesByAct(string $jKey): array
 }
 
 /** Raised when the targeted search improves, so acts it could not settle are searched again. */
-const REGIME_EVIDENCE_SEARCH_VERSION = 3;
+// 4: falls back to a code publisher when no official page proves the act (us/co, 2026-09-27).
+const REGIME_EVIDENCE_SEARCH_VERSION = 4;
 
 /**
- * Declared acts and overlays with no evidence whose targeted search has not been tried yet.
+ * Declared acts and overlays still owing a targeted search: no usable evidence, or evidence whose
+ * page the last confirmation could not read (us/ga's condominium proof sits on a publisher that
+ * refuses automated reads, so re-reading it can never succeed).
  *
- * @return array<int,array{bucket:string,index:int,node:array}>
+ * @return array<int,array{bucket:string,index:int,node:array,replace_unreadable:bool}>
  */
 function regimeEvidenceSearchOwed(array $entry): array
 {
     $owed = [];
+    $lastActs = empty($entry['verified']) ? (array)($entry['ratify_last']['acts'] ?? []) : [];
     foreach (['regimes', 'overlays'] as $bucket) {
         foreach ((array)($entry[$bucket] ?? []) as $index => $node) {
             if (!is_array($node)) continue;
-            $attempt = (array)($node['evidence_search'] ?? []);
-            if (!empty($attempt['attempted_on']) && (int)($attempt['version'] ?? 1) >= REGIME_EVIDENCE_SEARCH_VERSION) continue;
             // A record with no page or no quote proves nothing, as us/ak's UCIOA entry showed.
             $usable = array_filter((array)($node['evidence'] ?? []), static fn($r): bool =>
             is_array($r) && trim((string)($r['url'] ?? '')) !== '' && trim((string)($r['quote'] ?? '')) !== '');
-            if ($usable) continue;
-            $owed[] = ['bucket' => $bucket, 'index' => (int)$index, 'node' => $node];
+            $unreadable = $usable && in_array((string)($lastActs[(string)($node['key'] ?? '')] ?? ''), ['unreachable', 'unreadable'], true);
+            if ($usable && !$unreadable) continue;
+            $attempt = (array)($node['evidence_search'] ?? []);
+            if (!empty($attempt['attempted_on']) && (int)($attempt['version'] ?? 1) >= REGIME_EVIDENCE_SEARCH_VERSION) {
+                // A page that did not answer, or an AI reply that could not be read, taught nothing: one more try.
+                $retry = !empty($attempt['transient']) && (int)($attempt['retries'] ?? 0) < 1;
+                if (!$retry && (!$unreadable || !empty($attempt['for_unreadable_proof']))) continue;
+            }
+            $owed[] = ['bucket' => $bucket, 'index' => (int)$index, 'node' => $node, 'replace_unreadable' => $unreadable];
         }
     }
     return $owed;
@@ -1119,9 +1128,18 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
         $plainBefore = count($plain);
         $status = 'confirmed';
 
+        $failures = [];
+        foreach ($evidence as $record) {
+            $result = checkRegimeEvidence((array)$record);
+            $checked++;
+            if (($result['status'] ?? '') !== 'ok') $failures[] = (string)($result['status'] ?? '');
+        }
+
         // Only AI-proposed claims carry a confidence; a hand-authored claim never had one and
-        // is governed by corroboration alone rather than by a score it was never given.
-        if (array_key_exists('bootstrap_confidence', $node)) {
+        // is governed by corroboration alone rather than by a score it was never given. Proof
+        // that verifies on the page outranks the model's opinion of it: us/sc's Homeowners
+        // Association Act was quoted word-for-word from the official page at a stated 0.40.
+        if (array_key_exists('bootstrap_confidence', $node) && !($evidence && !$failures)) {
             $confidence = (float)$node['bootstrap_confidence'];
             if ($confidence < (float)$policy['min_confidence']) {
                 $blockers[] = sprintf('%s confidence %.2f is below the %.2f threshold', $claim['what'], $confidence, (float)$policy['min_confidence']);
@@ -1147,19 +1165,16 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
             if ($status === 'confirmed') $status = 'range_disagreement';
         }
 
-        foreach ($evidence as $record) {
-            $record = (array)$record;
-
-            $result = checkRegimeEvidence($record);
-            $checked++;
-            if (($result['status'] ?? '') !== 'ok') {
-                $regressions++;
-                if (in_array((string)($result['status'] ?? ''), ['unreachable', 'inconclusive'], true)) $unreachable++;
-                $blockers[] = $claim['what'] . ' evidence does not currently verify (' . (string)($result['status'] ?? '?') . ')';
-                $plain[] = regimeEvidenceFailurePlain((string)($result['status'] ?? ''), $name);
-                if ($status === 'confirmed') {
-                    $status = in_array((string)($result['status'] ?? ''), ['unreachable', 'inconclusive'], true) ? 'unreachable' : 'not_verified';
-                }
+        foreach ($failures as $failure) {
+            $regressions++;
+            $cannotReach = in_array($failure, ['unreachable', 'inconclusive'], true);
+            if ($cannotReach) $unreachable++;
+            $blockers[] = $claim['what'] . ' evidence does not currently verify (' . ($failure !== '' ? $failure : '?') . ')';
+            $plain[] = regimeEvidenceFailurePlain($failure, $name);
+            // Outranks low_confidence, which only applies because the proof failed.
+            if ($status === 'confirmed' || $status === 'low_confidence') {
+                $status = $cannotReach ? 'unreachable'
+                    : (in_array($failure, ['text_unreadable', 'unverifiable_format'], true) ? 'unreadable' : 'not_verified');
             }
         }
         $claimResults[(string)($node['key'] ?? '')] = ['status' => $status, 'plain' => array_slice($plain, $plainBefore)];

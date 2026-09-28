@@ -1280,7 +1280,7 @@
                 "incorporation"
             ],
             "default_regime": "ccioa",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "ccioa",
@@ -1295,11 +1295,29 @@
                     "applies_when": "Common interest community created on or after 1 July 1992, and in part to older communities.",
                     "qualifier": "This association is governed by the Colorado Common Interest Ownership Act, C.R.S. 38-33.3-101 et seq. Report only the CCIOA provision.",
                     "evidence_search": {
-                        "attempted_on": "2026-09-27T14:34:51-07:00",
-                        "found": false,
-                        "reason": "I was unable to retrieve the verbatim text of C.R.S. 38-33.3-102 ('Applicability of article'), which is the provision of the Colorado Common Interest Ownership Act stating what common interest communities the Act governs, from an official government source (content.leg.colorado.gov) within the search attempts available. My searches returned only a legislative summary PDF noting that CCIOA is codif",
-                        "version": 3
-                    }
+                        "attempted_on": "2026-09-27T19:02:09-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Colorado Common Interest Ownership Act",
+                            "authority": "C.R.S. § 38-33.3-201",
+                            "url": "https://content.leg.colorado.gov/sites/default/files/documents/2024A/bills/sl/2024a_sl_182.pdf",
+                            "quote": "A common interest community may be created pursuant to this article ARTICLE 33.3 only by recording a declaration executed in the same manner as a deed and, in a cooperative, by conveying the real estate subject to that declaration to the association.",
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "legacy_condominium",
@@ -1313,11 +1331,29 @@
                     "applies_when": "Condominium created before CCIOA, to the extent CCIOA does not reach it.",
                     "qualifier": "This association is a Colorado condominium created before CCIOA and governed by the Condominium Ownership Act, C.R.S. 38-33-101 et seq.",
                     "evidence_search": {
-                        "attempted_on": "2026-09-27T14:35:04-07:00",
-                        "found": false,
-                        "reason": "Search results returned only summary documents describing the Condominium Ownership Act (article 33 of title 38, C.R.S.) as pre-CCIOA law for common interest communities, and separate title-38 PDF excerpts that covered article 1 (eminent domain), not article 33. None of the retrieved pages displayed the actual verbatim text of the Condominium Ownership Act's own applicability section (e.g., a prov",
-                        "version": 3
-                    }
+                        "attempted_on": "2026-09-27T19:02:41-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Condominium Ownership Act",
+                            "authority": "C.R.S. § 38-33-102",
+                            "url": "https://colorado.public.law/statutes/crs_38-33-102",
+                            "quote": "Condominium ownership of real property is recognized in this state.",
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -1331,11 +1367,29 @@
                     },
                     "applies_when": "Association is incorporated as a nonprofit corporation.",
                     "evidence_search": {
-                        "attempted_on": "2026-09-27T14:35:36-07:00",
-                        "found": false,
-                        "reason": "The AI response could not be read.",
-                        "version": 3
-                    }
+                        "attempted_on": "2026-09-27T19:03:34-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Colorado Revised Nonprofit Corporation Act",
+                            "authority": "C.R.S. § 7-121-102",
+                            "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
+                            "quote": "ARTICLES 121 TO 137 OF THIS TITLE SHALL APPLY TO NONPROFIT CORPORATIONS OF EVERY CLASS",
+                            "checked_on": "2026-09-27",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
                 }
             ],
             "notes": "CCIOA reaches pre-1992 communities for some provisions and not others; confirm how that partial retroactivity should be expressed, since it is a vintage axis that does not cleanly partition.",
@@ -1413,7 +1467,9 @@
                     "legacy_condominium": "no_evidence",
                     "nonprofit_corp": "no_evidence"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-27T19:03:41-07:00"
         },
         "us/nc": {
             "label": "North Carolina",
