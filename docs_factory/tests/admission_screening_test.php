@@ -76,9 +76,14 @@ $dir = systemBase() . '/jurisdictions/' . $jKey;
 @mkdir($dir, 0775, true);
 $pageUrl = 'https://www.example.gov/code#34.08.190';
 $stale = [
-    'citation' => 'Alaska Stat. § 34.08.190 (Alterations of Units)', 'url' => $pageUrl, 'topic_keys' => ['architectural/approval_authority'],
-    'admission_status' => 'rejected', 'admission_rejected_by' => 'auto_exhausted', 'admission_rejected_reason' => 'page did not show it',
-    'link_status' => 'section_missing', 'link_checked_at' => '2026-09-27T17:56:13-07:00',
+    'citation' => 'Alaska Stat. § 34.08.190 (Alterations of Units)',
+    'url' => $pageUrl,
+    'topic_keys' => ['architectural/approval_authority'],
+    'admission_status' => 'rejected',
+    'admission_rejected_by' => 'auto_exhausted',
+    'admission_rejected_reason' => 'page did not show it',
+    'link_status' => 'section_missing',
+    'link_checked_at' => '2026-09-27T17:56:13-07:00',
 ];
 $byPerson = ['citation' => 'Alaska Stat. § 34.08.200', 'url' => 'https://www.example.gov/code#34.08.200', 'topic_keys' => ['a/b'], 'admission_status' => 'rejected', 'admission_rejected_by' => ''];
 file_put_contents($dir . '/rules.json', json_encode(['jurisdiction' => $jKey, 'sources' => [$stale, $byPerson]]));

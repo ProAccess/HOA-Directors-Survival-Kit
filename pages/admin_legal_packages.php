@@ -9796,8 +9796,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' + escapeHtml(state.autoStepText) +
                         ' \u00b7 leave this tab open</span>' + (state.autoStepFraction !== null ? _renderProgressBar(state.autoStepFraction) : '');
                 } else if (state.linkCheckRunning) {
-                    const src = document.getElementById('link-check-status-' + safeId);
-                    target.innerHTML = (src && src.innerHTML.trim()) ? src.innerHTML :
+                    target.innerHTML = _srcLinkCheckProgressHtml(state) ||
                         '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening source pages…</span>';
                 } else if (_isCheckRunningAll(jKey)) {
                     const src = document.getElementById('verify-status-' + safeId) || document.getElementById('verify-all-status-pane-' + safeId);
@@ -9957,6 +9956,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
 
+        // Screening progress lives in state and is redrawn by id: an element captured at the start
+        // goes blank when the panel re-renders mid-run, and one slow page left a frozen timer.
+        function _srcLinkCheckProgressHtml(state) {
+            const p = state && state.linkCheckCurrent;
+            if (!p) return '';
+            return '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening ' +
+                (p.index + 1) + ' of ' + p.total + ': ' + escapeHtml(p.citation) + '… <span class="text-muted">' +
+                escapeHtml(_formatElapsed(Date.now() - p.runStartedAt)) + (p.tally ? ' · so far: ' + escapeHtml(p.tally) : '') + '</span></span>' +
+                _renderProgressBar(p.index / p.total);
+        }
+
+        function _srcShowLinkCheckProgress(jKey) {
+            const el = document.getElementById('link-check-status-' + _safeId(jKey));
+            const html = _srcLinkCheckProgressHtml(_srcAccordionState[jKey]);
+            if (el && html) el.innerHTML = html;
+        }
+
         async function _runCheckSourceLinks(jKey, options = {}) {
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
@@ -9970,7 +9986,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const controller = new AbortController();
             _linkCheckAbortControllers[jKey] = controller;
             const btn = document.getElementById('link-check-' + safeId);
-            const status = document.getElementById('link-check-status-' + safeId);
             const pauseBtn = document.getElementById('link-check-pause-' + safeId);
             const stopBtn = document.getElementById('link-check-stop-' + safeId);
             const yBefore = window.scrollY || 0;
@@ -9988,6 +10003,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const total = sources.length;
             const summary = (startIndex > 0 && state.linkCheckSummary) ? Object.assign({}, state.linkCheckSummary) : {};
             const started = Date.now();
+            const progressTicker = setInterval(() => _srcShowLinkCheckProgress(jKey), 1000);
             let checkedAt = state.linkCheckAt || '';
             let stoppedAt = null;
             let stopReason = '';
@@ -10001,12 +10017,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
 
                     const citation = _srcTruncate(sources[i] && sources[i].citation, 60) || ('source ' + (i + 1));
-                    const elapsed = _formatElapsed(Date.now() - started);
-                    if (status) {
-                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening ' +
-                            (i + 1) + ' of ' + total + ': ' + escapeHtml(citation) + '… <span class="text-muted">' + escapeHtml(elapsed) + '</span></span>' +
-                            _renderProgressBar(i / total);
-                    }
+                    state.linkCheckCurrent = {
+                        index: i,
+                        total,
+                        citation,
+                        runStartedAt: started,
+                        tally: _srcLinkSummaryText(summary)
+                    };
+                    _srcShowLinkCheckProgress(jKey);
 
                     let r;
                     try {
@@ -10046,20 +10064,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         _srcPatchSourceLinkBadge(jKey, i, sources[i]);
                     }
 
-                    if (status) {
-                        const tally = _srcLinkSummaryText(summary);
-                        status.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screened ' +
-                            (i + 1) + ' of ' + total + (tally ? ' — ' + escapeHtml(tally) : '') + '</span>' +
-                            _renderProgressBar((i + 1) / total);
-                    }
+                    if (state.linkCheckCurrent) state.linkCheckCurrent.tally = _srcLinkSummaryText(summary);
                 }
 
                 state.linkCheckSummary = summary;
                 if (stoppedAt !== null) {
                     state.linkCheckPausedAt = stoppedAt;
                     state.linkCheckAt = checkedAt || state.linkCheckAt || '';
-                    if (status) {
-                        status.innerHTML = '<span class="text-warning"><i class="fa fa-pause-circle"></i> ' +
+                    const pausedEl = document.getElementById('link-check-status-' + safeId);
+                    if (pausedEl) {
+                        pausedEl.innerHTML = '<span class="text-warning"><i class="fa fa-pause-circle"></i> ' +
                             (stopReason === 'paused' ? 'Paused' : 'Stopped') + ' after ' + stoppedAt + ' of ' + total +
                             '. Resume to continue from here.</span>';
                     }
@@ -10077,8 +10091,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     btn.disabled = false;
                     btn.innerHTML = '<i class="fa fa-link"></i> Screen source pages';
                 }
-                if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(_friendlyActionError('check_source_links', e.message)) + '</span>';
+                const errorEl = document.getElementById('link-check-status-' + safeId);
+                if (errorEl) errorEl.innerHTML = '<span class="text-danger">' + escapeHtml(_friendlyActionError('check_source_links', e.message)) + '</span>';
             } finally {
+                clearInterval(progressTicker);
+                state.linkCheckCurrent = null;
                 state.linkCheckRunning = false;
                 state.linkCheckPauseRequested = false;
                 delete _linkCheckAbortControllers[jKey];
