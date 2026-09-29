@@ -2876,7 +2876,7 @@
         "us/sc": {
             "label": "us/sc",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -2934,10 +2934,10 @@
                     "evidence": [
                         {
                             "claim": "Planned communities and homeowners associations",
-                            "authority": "27-30-120",
+                            "authority": "§ 27-30-120 (Definitions, defining \"Homeowners association\" or \"association\")",
                             "url": "https://www.scstatehouse.gov/code/t27c030.php",
-                            "quote": "means an entity developed to manage and maintain a planned community or horizontal property regime",
-                            "checked_on": "2026-09-22",
+                            "quote": "\"Homeowners association\" or \"association\" means an entity developed to manage and maintain a planned community or horizontal property regime for which there is a declaration requiring a person, by virtue of his ownership of a separate property within the planned community or horizontal property regime, to pay assessments",
+                            "checked_on": "2026-09-29",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "ok",
@@ -2948,24 +2948,33 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-22T12:58:24-07:00",
+                "generated_on": "2026-09-29T13:57:01-07:00",
                 "findings": [
                     {
                         "type": "condominium",
-                        "status": "parse_error",
-                        "detail": "empty response"
+                        "act_found": "uncertain",
+                        "act_name": "Horizontal Property Act",
+                        "citation_range": "S.C. Code Ann. §§ 27-31-10 to 27-31-440",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "Chapter 31 of Title 27 is the condominium statute. It is titled the Horizontal Property Act in the archived 2000 code (§ 27-31-10) and covers horizontal property regimes and condo conversions. The retrieved snippets did not show the text of the scope provision (likely § 27-31-30), so scope_section, scope_url and scope_quote are missing, and 27-31-440 is only the last section seen on the page at https://www.scstatehouse.gov/code/t27c031.php.",
+                        "official_host": false,
+                        "status": "incomplete"
                     },
                     {
                         "type": "planned_community",
                         "act_found": "yes",
                         "act_name": "South Carolina Homeowners Association Act",
-                        "citation_range": "S.C. Code Ann. §§ 27-30-110 through 27-30-170",
-                        "scope_section": "27-30-120",
+                        "citation_range": "S.C. Code Ann. §§ 27-30-110 to 27-30-170 (Title 27, Chapter 30, Article 1)",
+                        "scope_section": "§ 27-30-120 (Definitions, defining \"Homeowners association\" or \"association\")",
                         "scope_url": "https://www.scstatehouse.gov/code/t27c030.php",
-                        "claimed_quote": "means an entity developed to manage and maintain a planned community or horizontal property regime",
-                        "effective_date_note": "Act took effect May 17, 2018 (2018 Act No. 245); no vintage cutoff limiting coverage to associations formed after a specific date was found in the retrieved text.",
-                        "confidence": 0.85,
-                        "notes": "The Act's own scope-defining term 'Homeowners association' in §27-30-120 explicitly covers both a 'planned community' and a 'horizontal property regime' (condominium) under a single definition, so the same Act governs both detached-lot HOAs and condo associations rather than treating them as separate regimes. South Carolina separately has a Horizontal Property Act (§27-31-10 et seq.) specifically for condominium creation/operation, which the HOA Act references and is designed not to conflict with.",
+                        "claimed_quote": "\"Homeowners association\" or \"association\" means an entity developed to manage and maintain a planned community or horizontal property regime for which there is a declaration requiring a person, by virtue of his ownership of a separate property within the planned community or horizontal property regime, to pay assessments",
+                        "effective_date_note": "none known; the Act was enacted by 2018 Act No. 245, eff. May 17, 2018, and § 27-30-120 was amended in 2019. No vintage cut-off appears in the retrieved text.",
+                        "confidence": 0.8,
+                        "notes": "The Act has no separate scope or applicability section, so the § 27-30-120 definition is the operative scope provision. Its definition covers both planned communities and horizontal property regimes (condominiums), so one act covers both. The condominium regime is also governed by the separate Horizontal Property Act (§ 27-31-10 et seq.), which I saw cited but did not retrieve. The URL is the whole-chapter page, since no single-section page was retrieved.",
                         "official_host": true,
                         "verification": {
                             "status": "ok",
@@ -2974,10 +2983,10 @@
                         "status": "verified",
                         "evidence": {
                             "claim": "Planned communities and homeowners associations",
-                            "authority": "27-30-120",
+                            "authority": "§ 27-30-120 (Definitions, defining \"Homeowners association\" or \"association\")",
                             "url": "https://www.scstatehouse.gov/code/t27c030.php",
-                            "quote": "means an entity developed to manage and maintain a planned community or horizontal property regime",
-                            "checked_on": "2026-09-22",
+                            "quote": "\"Homeowners association\" or \"association\" means an entity developed to manage and maintain a planned community or horizontal property regime for which there is a declaration requiring a person, by virtue of his ownership of a separate property within the planned community or horizontal property regime, to pay assessments",
+                            "checked_on": "2026-09-29",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "ok",
@@ -2993,9 +3002,9 @@
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "",
-                        "confidence": 0.55,
-                        "notes": "South Carolina has no statute specifically governing housing/stock cooperatives as residential community associations; the state's Horizontal Property Act (condominiums, Title 27) and its various proposed common-interest-community/HOA acts (e.g., the 2003-04 Planned Community Act bill) either address only condominiums/planned communities or expressly state that 'neither a cooperative nor a condominium is a planned community.' The only codified law using the word 'cooperative' that I could verify as enacted is Title 33, Chapter 45 ('Cooperative Associations'), a general business/agricultural cooperative corporation statute unrelated to residential housing cooperatives, so it was not reported as the governing act.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "I found no South Carolina act specific to housing or stock cooperatives on scstatehouse.gov. The cooperative chapters I retrieved cover other kinds of cooperatives (Title 33, Ch. 47 Cooperative Marketing Act for agricultural producers; Ch. 49 Electric Cooperative Act), and I did not retrieve the Horizontal Property Act (Title 27, Ch. 31), so I can't say whether it covers cooperatives.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
@@ -3007,25 +3016,41 @@
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "",
-                        "confidence": 0.7,
-                        "notes": "No South Carolina association statute was found that expressly applies nonprofit-corporation director duties to associations 'regardless of whether incorporated.' To the contrary, the SC Homeowners Association Act defines 'association' as an incorporated entity and requires owners' associations to be incorporated as a nonprofit corporation under the SC Nonprofit Corporation Act, so the statute presupposes incorporation rather than extending duties regardless of it.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.75,
+                        "notes": "I found no provision in the retrieved pages of the South Carolina Homeowners Association Act (Title 27, Ch. 30, Art. 1) that applies nonprofit-corporation director duties to associations whether or not they are incorporated. Section 27-30-150 applies only the Nonprofit Corporation Act's document-access sections (33-31-1602 to 1605) to HOAs not subject to that Act, and 27-30-170 says the article must not conflict with the Nonprofit Corporation Act. I did not retrieve every section of Chapter 30 in full.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "uncertain",
+                        "act_found": "yes",
                         "act_name": "South Carolina Nonprofit Corporation Act of 1994",
-                        "citation_range": "S.C. Code Ann. §§ 33-31-101 et seq. (Title 33, Chapter 31)",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "Act took effect May 10, 1994 (1994 Act No. 384); pre-1900 charitable, social, and religious corporations are separately grandfathered certain powers under the chapter.",
-                        "confidence": 0.35,
-                        "notes": "I confirmed the act's short title at 33-31-101 ('This chapter may be cited as the South Carolina Nonprofit Corporation Act of 1994') and its exact citation via scstatehouse.gov, but could not locate/retrieve the chapter's own numbered applicability/scope section stating which corporations Chapter 31 itself governs. The closest verified applicability text I retrieved is Section 33-20-103 (in Chapter 20, not Chapter 31), which addresses which nonprofit corporations fall under Chapters 1-20 versus being 'governed exclusively by the provisions of Chapter 31' - this is not itself the scope section of the Nonprofit Corporation Act and should not be used as such. Per instructions, scope_section/url/quote are left empty rather than supplying an unverified or mismatched citation.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "citation_range": "S.C. Code Ann. §§ 33-31-101 to 33-31-1708",
+                        "scope_section": "S.C. Code Ann. § 33-31-102",
+                        "scope_url": "https://www.scstatehouse.gov/code/t33c031.php",
+                        "claimed_quote": "all domestic and foreign corporations subject to Chapter 31 of this title are governed by the amendment or repeal.",
+                        "effective_date_note": "none known; act effective May 10, 1994 (1994 Act No. 384)",
+                        "confidence": 0.82,
+                        "notes": "Chapter 31 has no freestanding 'applicability' section; § 33-31-102 (Reservation of power to amend or repeal) is the only provision in the chapter that affirmatively identifies the corporations subject to it. Complementary scope language excluding Chapter 31 corporations from the older Chapters 1–20 framework appears in § 33-20-103.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "S.C. Code Ann. § 33-31-102",
+                            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+                            "quote": "all domestic and foreign corporations subject to Chapter 31 of this title are governed by the amendment or repeal.",
+                            "checked_on": "2026-09-29",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
                     }
                 ]
             },
@@ -3042,20 +3067,51 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.35,
-                    "evidence": [],
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "S.C. Code Ann. § 33-31-102",
+                            "url": "https://www.scstatehouse.gov/code/t33c031.php",
+                            "quote": "all domestic and foreign corporations subject to Chapter 31 of this title are governed by the amendment or repeal.",
+                            "checked_on": "2026-09-29",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ],
                     "evidence_search": {
-                        "attempted_on": "2026-09-26T19:08:22-07:00",
+                        "attempted_on": "2026-09-29T13:46:20-07:00",
                         "found": false,
-                        "reason": "The quote was not found on https://www.scstatehouse.gov/code/t33c031.php (could not fetch https://www.scstatehouse.gov/code/t33c031.php).",
-                        "version": 3
+                        "reason": "I could not find a section of the South Carolina Nonprofit Corporation Act of 1994 (S.C. Code Ann. § 33-31-101 et seq.) that states what the Act applies to. The pages I retrieved from www.scstatehouse.gov (t33c031.php and its archived versions) show § 33-31-101, which is only a short title: 'This chapter may be cited as the South Carolina Nonprofit Corporation Act of 1994.' They also show § 33-31- No code publisher's page proved it either: The quote was not found on https://law.justia.com/codes/south-carolina/title-33/chapter-31/section-33-31-1701/ (could not fetch https://law.justia.com/codes/south-carolina/title-33/chapter-31/section-33-31-1701/).",
+                        "version": 4,
+                        "transient": true,
+                        "retries": 1,
+                        "for_unreadable_proof": false
                     }
                 }
-            ]
+            ],
+            "ratify_last": {
+                "at": "2026-09-29T13:45:14-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "South Carolina Nonprofit Corporation Act of 1994 was proposed with too little certainty to accept without a person looking at it.",
+                    "Nothing has been recorded showing that South Carolina Nonprofit Corporation Act of 1994 applies to associations in this state."
+                ],
+                "acts": {
+                    "condominium": "confirmed",
+                    "planned_community": "confirmed",
+                    "nonprofit_corp": "low_confidence"
+                }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-29T13:57:02-07:00"
         },
         "us/ga": {
             "label": "us/ga",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -3232,7 +3288,20 @@
                         "status": "incomplete"
                     }
                 ]
-            }
+            },
+            "ratify_last": {
+                "at": "2026-09-29T13:19:48-07:00",
+                "transient": true,
+                "blockers_plain": [
+                    "Georgia Condominium Act has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                ],
+                "acts": {
+                    "condominium": "unreachable",
+                    "planned_community": "confirmed"
+                }
+            },
+            "verified_by": "person:1",
+            "verified_on": "2026-09-29T13:22:29-07:00"
         },
         "us/mi": {
             "label": "us/mi",

@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Utah",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-26T18:28:39-07:00",
+    "last_verified": "2026-09-29T14:09:50-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "Utah Code \u00a7 57-8a-109",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
             "notes": "Utah's Community Association Act (Title 57, Chapter 8a) governs HOAs formed under that act. Secondary legal sources (e.g., Counsel Our HOA's architectural-review summary) identify Utah Code \u00a7 57-8a-109 as the provision requiring that, when an association denies approval of a lot owner's architectural/design plans, it must give written notice specifying each governing document provision relied upon and the specific nonconforming aspect of the plan \u2014 the core 'appeal/denial-rights' protection for members in this context. I was unable to retrieve the full verbatim text of \u00a7 57-8a-109 directly from the Utah Legislature site in this session (the direct page returned only site-navigation boilerplate), so the specific procedural appeal mechanics (e.g., whether a further hearing before the board is separately codified) could not be independently confirmed from the statute's text itself. A separate, related provision (\u00a7 57-8a-227) concerns records availability, not architectural denials, and should not be confused with this topic despite appearing in some secondary sources' citations. Users should verify current text directly at the Utah Legislature's codified statutes site before relying on this for legal purposes, since the section has been amended in recent legislative sessions (e.g., 2025 HB 217).",
@@ -117,6 +117,8 @@
                     "checked_at": "2026-09-26T18:28:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Utah Code \u00a7 57-8a-109. No cited section addresses architectural/appeal_rights, architectural/decision_timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:28:39-07:00",
             "admission_rejected_by": "auto_split",
@@ -143,8 +145,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment -- Late fees)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "0f706b8399da1a4b1a7a37b03d3d05ba0ea7d06f6d878da623af86420f107cf2",
             "notes": "Utah Code 57-8a-201, part of the Community Association Act (Title 57, Chapter 8a), establishes that an owner shall pay the owner's proportionate share of the common expenses and any other assessments levied by the association, which is the core statutory basis for assessment liability/purpose. The Act does not appear to contain a single consolidated 'notice of assessment' provision comparable to condominium-type statutes; instead, notice obligations are addressed piecemeal (e.g., 57-8a-214 'Fair and reasonable notice' governs general notice methods, and 57-8a-211 addresses budget/reserve fund notice to owners). Because the specific combination of 'assessment purpose + dedicated notice requirement' is split across multiple sections rather than unified in one section, this citation is marked as only partially governing the full topic as described.",
@@ -226,6 +228,8 @@
                     "checked_at": "2026-09-26T18:28:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Utah Code \u00a7 57-8a-201 (its own text does not address assessments/general_and_notices, assessments/special_assessment_procedures). No cited section addresses assessments/general_and_notices, assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:28:44-07:00",
             "admission_rejected_by": "auto_split",
@@ -252,8 +256,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-211 (Community Association Act)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "f2786c21edcc57ea5818b41a093029b57701d552fd6d06fe547b04d8fef248a4",
             "notes": "The Utah Community Association Act (Title 57, Chapter 8a) governs non-condominium HOAs and requires the board to prepare and adopt an annual budget, present it to members at a meeting, and allows a 45-day window in which owners may call a special meeting to disapprove the budget (or, per one secondary source, specifically the reserve-fund contribution) by a 51% vote of allocated voting interests; if disapproved, the last-adopted budget continues in effect. One archived practitioner site (utahhoalaws.com) attributes this exact mechanism to former \u00a7 57-8a-215, while a homeowner-rights page (shcommunity.org) cites \u00a7 57-8a-211 for the annual budget/reserve-fund veto provision, and a 2026 legislative-update source references \u00a7 57-8a-227 in connection with budget-disapproval changes but that section's current official text (verified via FindLaw and the Utah Legislature site) actually governs 'Records -- Availability for examination,' not the budget process. This indicates the Act's provisions have been renumbered/amended across recent legislative sessions (SB 122 and related 2026 changes), and I could not directly load the current official text of \u00a7 57-8a-211 to confirm it is the present home of the budget-adoption/disapproval and reserve-fund-veto rule versus another section. The statute does NOT appear to impose a percentage cap on regular-assessment increases; it instead relies on the member disapproval-vote mechanism as the check on budget/assessment increases, which is why governs_topic is marked 'partial' (it covers assessment-setting authority and a member-vote override trigger, but not a fixed increase percentage limit). Given the conflicting section numbers found across sources, confidence in the exact current section number is moderate; the substantive rule (board adopts budget; members may disapprove by 51% vote within 45 days; last valid budget continues if disapproved) is well corroborated across multiple independent sources.",
@@ -305,6 +309,8 @@
                     "checked_at": "2026-09-26T18:28:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -326,8 +332,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-228, Community Association Act \u2014 Organization of an association -- Governing document hierarchy -- Reorganization",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "d8ffb3beed01817f6c22776bb4512744c1bed72a925fa0c36323555b9adaa663",
             "notes": "This section provides that, if permitted, required, or acknowledged by the declaration, the board may organize an association as a nonprofit corporation under Title 16, Chapter 6a (Utah Revised Nonprofit Corporation Act), or as any other entity organized under other law, thereby governing the permissible legal entity classifications for community associations under the Utah Community Association Act. Full statutory text confirmed via a secondary legal-reference source (counselourhoa.com) reproducing the codified language, and the official le.utah.gov page for this section number was located, though its rendered search snippet only showed site navigation rather than the substantive text.",
@@ -406,6 +412,8 @@
                     "checked_at": "2026-09-26T18:28:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -431,8 +439,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-208 (Fines)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "3a23bb4bdb0079cd0c82c770aec3d7f847e4c440839d69fd9d6d5371e0dfca9b",
             "notes": "Utah's Community Association Act (Title 57, Chapter 8a, Part 2) does not consolidate the 'quasi-governmental' duties (notice/hearing, uniform fine enforcement, rulemaking, open meetings, records access, sign restrictions, sanction procedures) into one section as some states' UCIOA-style 'powers of association' provisions do. Instead these duties are spread across several sections: \u00a7 57-8a-208 (Fines) governs the notice, cure period, informal hearing, and appeal procedure for sanctions; \u00a7 57-8a-218 (Equal treatment by rules required) requires rules to treat similarly situated owners similarly (the uniform-enforcement element); \u00a7 57-8a-217 governs rule adoption/amendment; \u00a7 57-8a-226 requires board meetings open to lot owners; \u00a7 57-8a-227 requires records be available for examination. Section 208 was selected as the single most directly applicable provision because it is the core enforcement/due-process section most sources point to for notice-and-opportunity-to-be-heard and fine procedures, but it only partially covers the full multi-part topic description (it does not itself address open meetings, records access, or sign restrictions).",
@@ -484,6 +492,8 @@
                     "checked_at": "2026-09-26T18:28:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -505,8 +515,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-227 (Records -- Availability for examination)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S227_2026050620260506.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "784b00bc940cf7e030aa1c71a9922164c73a9da5021f52ee518ccbbec9ce9035",
             "notes": "This is the currently effective version (effective 5/6/2026) of Utah's Community Association Act records/disclosure statute. It requires associations to keep and make available to lot owners copies of governing documents, most recent approved minutes, most recent annual budget and financial statement, most recent reserve analysis, certificates of insurance, board meeting minutes for the previous three years, and profit/loss statements and balance sheets for the previous three fiscal years. It also sets response deadlines (documents must be provided within two weeks of a request per companion subsection (3)) and penalties for noncompliance ($25/day beginning the 11th business day). This is the most directly applicable general-disclosure provision in Utah's Community Association Act; a separate parallel provision, \u00a7 57-8-17, governs condominiums under the Condominium Ownership Act. Annual budget presentation is separately addressed in \u00a7 57-8a-215, and reserve study specifics in \u00a7 57-8a-211, but \u00a7 57-8a-227 is the central 'required disclosures' section covering annual/on-request member disclosures.",
@@ -585,6 +595,8 @@
                     "checked_at": "2026-09-26T18:28:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -610,8 +622,8 @@
         {
             "citation": "Utah Code \u00a7 16-6a-709 (Action by written ballot)",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a-S709_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "68a2b490a5c670855974b243e2aae684b1d1de92b5b8c84451e207ae00d4f454",
             "notes": "Utah's Community Association Act (Title 57, Ch. 8a) does not itself contain secret-ballot, double-envelope, or mail-ballot rules for HOA elections. Instead, voting/ballot procedure for Utah nonprofit-corporation HOAs is governed by the Utah Revised Nonprofit Corporation Act. Section 16-6a-709 ('Action by written ballot') sets out requirements for taking member action by written ballot without a meeting, including mailed-notice/ballot timing rules (e.g., minimum days before the ballot return deadline depending on mailing method), and related provisions on solicitation materials. However, this section does not impose a secrecy requirement or a double-envelope (identity-concealment) mailing procedure for ballots \u2014 the Utah Department of Commerce's HOA guidance confirms that ballots/voting for both condo and non-condo associations are governed by this Nonprofit Act (and by the association's own bylaws) rather than by a dedicated HOA ballot-secrecy statute. No Utah statute found requiring a secret ballot or double-envelope mail-ballot procedure specifically for HOA elections; \u00a7 16-6a-709 is the closest and most directly applicable provision addressing ballot/voting-by-mail mechanics, but it only partially covers the topic (notice/timing, not secrecy or envelope procedure).",
@@ -662,6 +674,8 @@
                     "checked_at": "2026-09-26T18:28:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -683,8 +697,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-501",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbaff7c25860c1c390d28fe6d8f87c0086276f762d9eb31d971ffc1d3594b776",
             "notes": "This section of the Utah Community Association Act sets the baseline director eligibility requirements \u2014 a director shall be 'a natural person; and 18 years old or older,' and permits bylaws to add other qualifications. It also expressly allows an association to disqualify a candidate/director who 'has been convicted of a felony' or 'is a sex offender,' addressing candidate disqualification. It further clarifies that a director need not be a state resident or a unit owner unless the bylaws require it, addressing co-owner/residency-type eligibility questions.",
@@ -734,6 +748,8 @@
                     "checked_at": "2026-09-26T18:28:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -755,8 +771,8 @@
         {
             "citation": "Utah Code \u00a7 16-6a-714 (Quorum and voting requirements for voting groups)",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6a/C16-6a-S714_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "368d995f2f86bbf642b87a976f0c1ab7f93c6324ba2f0f12f6ec1e3948d2a449",
             "notes": "Utah HOAs are organized as nonprofit corporations, and quorum for member meetings/votes is governed by the Utah Revised Nonprofit Corporation Act (Title 16-6a), not a dedicated HOA statute. Section 16-6a-714 provides that members entitled to vote as a voting group may take action at a meeting only if a quorum exists, and expressly states the election of directors is governed separately by Section 16-6a-717 (Voting for directors -- Cumulative voting), which addresses the plurality-vote standard for director elections rather than quorum itself. Thus 16-6a-714 is the operative general quorum provision applicable to owner votes (including the vote to elect directors), but the specific director-election voting mechanics are in 16-6a-717; marked 'partial' because no single section covers both quorum and the director-election vote standard together, and Utah's Community Association Act (Title 57-8a) does not itself set a quorum threshold, deferring to the Nonprofit Corporation Act and the association's bylaws.",
@@ -807,6 +823,8 @@
                     "checked_at": "2026-09-26T18:28:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -828,8 +846,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-214",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "8eaa3ffa47a22b312fbe8482f23588123deb98ea2a8965e6a40cd3783c3aba0a",
             "notes": "Utah's Community Association Act does not prescribe a detailed election notice/preparation timeline (no statutory 'first notice'/'second notice' of election, nomination period, or ballot-receipt-deadline scheme, unlike some other states). The only closely related statute is \u00a7 57-8a-214 (Fair and reasonable notice), which sets a general standard for notice (incorporating Title 16, Chapter 6a, the Utah Revised Nonprofit Corporation Act's notice methods as satisfying 'fair and reasonable notice') but does not itself specify election-specific timelines. A specialist Utah HOA-law commentary source states there are very few statutes governing how HOA elections are conducted, and that association governing documents are the primary source for election procedures. Because no single section directly and specifically governs an election notice/preparation timeline, \u00a7 57-8a-214 is reported as the closest applicable provision, but it only partially addresses the topic.",
@@ -881,6 +899,8 @@
                     "checked_at": "2026-09-26T18:28:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -902,8 +922,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-208",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S208_2015051220150512.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "df8c0506e193138a24bddd3cac88ad2c5c0b7e325a800f274a7daa798c08c12c",
             "notes": "Utah Code 57-8a-208 governs fines imposed by community associations. Before assessing a fine, the board must give the lot owner a written warning stating the violation, the rule violated, and (for continuing violations) at least 48 hours to cure. After a fine is assessed, the lot owner may request an informal hearing within 30 days, at which the board must provide a reasonable opportunity to present the owner's position and allow participation by electronic communication; a civil action may be filed within 180 days of the final decision. Note that under this statute the hearing occurs after the fine is imposed (a post-deprivation hearing), rather than before, which differs from a strict pre-imposition notice-and-hearing model, hence 'partial' rather than full alignment with the topic description.",
@@ -954,6 +974,8 @@
                     "checked_at": "2026-09-26T18:28:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -975,8 +997,8 @@
         {
             "citation": "Utah Code \u00a7 16-6a-822",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-P8_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "2015057ee778bd6d64fa15b1e11d4ee5040aa06d55f7e050102fed75ce0034d8",
             "notes": "Most Utah HOAs are organized as nonprofit corporations under the Utah Revised Nonprofit Corporation Act (Title 16, Ch. 6a), and the Community Association Act (Title 57, Ch. 8a) incorporates this director-conduct standard for board members. Section 16-6a-822 codifies the core business-judgment protections: directors/officers must act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests. It also sets the outer limit on that protection: a director/officer is not liable for actions taken unless the breach constitutes willful misconduct, intentional infliction of harm, or gross negligence. Secondary sources (Counsel Our HOA) confirm this section is cited as the source of a Community Association board member's 'duty to exercise business judgment on behalf of the association and the owners.' A related section, 16-6a-823 (Limitation of liability of directors), may also be relevant but 822 is the primary standard-of-conduct/business-judgment provision.",
@@ -1082,6 +1104,8 @@
                     "checked_at": "2026-09-26T18:28:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1107,8 +1131,8 @@
         {
             "citation": "Utah Code \u00a7 16-6a-823 (Limitation of liability of directors)",
             "url": "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-S823_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "1fe05dfbc0fdb57af1b11c3b764dba95ca0a23c9ea7e95db1086788aebdbdd6b",
             "notes": "Utah HOAs incorporated as nonprofit corporations are governed by the Utah Revised Nonprofit Corporation Act (Title 16, Chapter 6a). Section 16-6a-823 allows a nonprofit corporation (via articles, bylaws, or resolution) to eliminate or limit a director's personal liability for monetary damages for actions/omissions taken as a director, subject to statutory exceptions. The retrieved page confirms that such a provision may not eliminate liability for breach of the duty of loyalty, acts not in good faith, intentional misconduct, or a knowing violation of law, and cannot apply retroactively (le.utah.gov, C16-6a-S823 PDF). This section addresses the 'personal liability risk exposure' portion of the topic directly, but D&O insurance authority itself is separately codified at Utah Code \u00a7 16-6a-908 (Insurance), which was referenced in the Part 9 (Indemnification) table of contents but not independently retrieved with full text in this search. Because the task requires selecting the single most directly applicable section and 16-6a-823 is the core liability-limitation provision most closely tied to personal liability exposure for HOA directors/officers, it is reported as the primary source; it is marked 'partial' because it does not itself address D&O insurance procurement, which is covered in a separate section (16-6a-908) not fully verified here.",
@@ -1159,6 +1183,8 @@
                     "checked_at": "2026-09-26T18:28:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1180,8 +1206,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-226(3)",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a3392bf103e04a6eeae92df8a1ae1e97e70d7650a6e4370facd310643613fd3",
             "notes": "Utah Community Association Act, Section 226(3): board meetings must be open to lot owners except that a board may close a meeting to (i) consult with an attorney for legal advice, (ii) discuss ongoing/potential litigation, mediation, arbitration, or administrative proceedings, (iii) discuss a personnel matter, (iv) discuss contract negotiations including review of a bid/proposal, (v) discuss a matter involving an individual where disclosure would cause undue embarrassment or violate privacy expectations, or (vi) discuss a delinquent assessment or fine. Matters discussed under the litigation-related closure (ii) are protected from civil discovery. The parallel condominium-specific provision is Utah Code \u00a7 57-8-57(3), which contains substantially identical executive-session language for condo associations.",
@@ -1260,6 +1286,8 @@
                     "checked_at": "2026-09-26T18:28:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1285,8 +1313,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-226(2)(a)-(b) \u2014 Board meetings -- Open board meetings",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S226_2017050920170509.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "f0db04ae457c6780f4a2ce287ce6032c9468d13736bad083676066056fee993c",
             "notes": "This is the current codified version of Utah Code \u00a7 57-8a-226 (Effective 5/9/2017), part of the Utah Community Association Act, Title 57, Chapter 8a. Subsection (2)(a) requires that at least 48 hours before a board meeting, the association give written notice via email to each lot owner who requests notice of a board meeting, unless the meeting was already included in a previously provided meeting schedule, or unless it is an emergency meeting (in which case board members receive notice less than 48 hours before). Subsection (2)(b) specifies the notice must be delivered by email to the address the owner provides, and must state the time, date, and location of the meeting. This 2017-effective text was cross-verified against a 2022 Justia Utah Code reproduction and a current FindLaw reproduction, both showing identical substantive language, confirming this remains the current law. Note that the duty to give notice under this section is triggered only when a lot owner has requested notice; the statute does not impose a blanket duty to notice all owners of every board meeting absent such a request (except during periods of administrative control, where notice per subsections (1)-(5) is mandatory regardless).",
@@ -1336,6 +1364,8 @@
                     "checked_at": "2026-09-26T18:28:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1357,8 +1387,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-211",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8A/C57-8a-S211_2021050520210505.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "19a23f738ea12dfecf2622e6d13f7c9593cf086fb35b2ef7efac11fb36f4951f",
             "notes": "Utah's Community Association Act requires a board to cause a reserve analysis (reserve study) to be conducted no less frequently than every six years and reviewed/updated every three years, and that analysis must include an estimate of the total annual contribution necessary to fund replacement of components and a recommended reserve funding plan. However, the statute does not itself impose a required funding level or percentage that must actually be deposited into the reserve fund. Instead, funding decisions are left to the membership: each year lot owners must be given the opportunity at a meeting to vote on whether to fund the reserve fund at all and, if so, in what amount, meaning owners may lawfully vote to underfund or not fund reserves. A parallel provision, Utah Code \u00a7 57-8-7.5, applies specifically to condominium associations under the Condominium Ownership Act. Because Utah imposes a reserve-study/disclosure process but no mandatory minimum funding threshold or percentage, this section only partially matches a 'funding standard' topic that specifically concerns required funding levels.",
@@ -1438,6 +1468,8 @@
                     "checked_at": "2026-09-26T18:28:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1463,8 +1495,8 @@
         {
             "citation": "Utah Code \u00a7 57-8a-217",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:32-07:00",
-            "last_change_check": "2026-09-26T18:28:32-07:00",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "5af38b9f0420b352ec3127db2dc020ad4ad18781055dcdf6bc79653d1e2ce626",
             "notes": "Section 57-8a-217 of the Utah Community Association Act sets the procedure a board must follow to adopt, amend, modify, cancel, limit, create exceptions to, or expand association rules and design criteria: (a) delivering notice to lot owners at least 15 days before the board meets to consider the change, (b) providing an open forum for owners to be heard at that meeting, and (c) delivering a copy of the adopted change to all owners within 15 days after the meeting. The section also provides an owner veto/disapproval mechanism, allowing lot owners to petition for a special meeting to disapprove a board rule action within 60 days of the board's action, with the board's action stayed pending that meeting. The direct text of the statute could not be fully retrieved from the official le.utah.gov page in this session (page returned only a template), so the section's specific wording is corroborated via a PDF excerpt of Title 57 Chapter 8a and a secondary legal-practice source summarizing the statute; confidence reflects that secondary corroboration rather than a full read of the primary text.",
@@ -1514,6 +1546,8 @@
                     "checked_at": "2026-09-26T18:28:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1535,17 +1569,18 @@
         {
             "citation": "Utah Code \u00a7 57-8a-109",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
-            "last_verified": "2026-09-26T18:28:39-07:00",
-            "last_change_check": "2026-09-28T13:27:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
             "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
             "notes": "Narrowed on 2026-09-26 from: Utah Code \u00a7 57-8a-109 \u2014 Utah's Community Association Act (Title 57, Chapter 8a) governs HOAs formed under that act. Secondary legal sources (e.g., Counsel Our HOA's architectural-review summary) identify Utah Code \u00a7 57-8a-109 as the provision requiring that, when an association denies approval of a lot owner's architectural/design plans, it must give written notice specifying each governing document provision relied upon and the specific nonconforming aspect of the plan \u2014 the core 'appeal/denial-rights' protection for members in this context. I was unable to retrieve the full verbatim text of \u00a7 57-8a-109 directly from the Utah Legislature site in this session (the direct page returned only site-navigation boilerplate), so the specific procedural appeal mechanics (e.g., whether a further hearing before the board is separately codified) could not be independently confirmed from the statute's text itself. A separate, related provision (\u00a7 57-8a-227) concerns records availability, not architectural denials, and should not be confused with this topic despite appearing in some secondary sources' citations. Users should verify current text directly at the Utah Legislature's codified statutes site before relying on this for legal purposes, since the section has been amended in recent legislative sessions (e.g., 2025 HB 217).",
             "topic_keys": [
+                "architectural/appeal_rights",
                 "architectural/approval_authority"
             ],
             "admission_status": "admitted",
             "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-26T18:28:39-07:00",
+            "discovered_at": "2026-09-29T14:03:25-07:00",
             "topic_discovery": {
                 "architectural/approval_authority": {
                     "confidence": 0.6,
@@ -1576,19 +1611,66 @@
                         "last_change_check": "2026-09-28T13:27:36-07:00"
                     },
                     "candidates": []
+                },
+                "architectural/appeal_rights": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:03:25-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:03:25-07:00",
+                        "verified_url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
+                        "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-109 (Community Association Act), subsection (4)",
+                        "sections_observed": [
+                            "57-8a-109"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "le.utah.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "le.utah.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:27:36-07:00",
+            "link_checked_at": "2026-09-29T14:03:25-07:00",
             "link_content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
             "link_url_status": {
                 "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:27:36-07:00"
+                    "checked_at": "2026-09-29T14:03:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1610,20 +1692,661 @@
             },
             "repair_checked": [],
             "authority_tier": "official"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8-44 (Condominium Ownership Act) \u2013 Lien in favor of association of unit owners for assessments and costs of collection",
+            "url": "https://counselourhoa.com/condo-act/128-57-8-44-lien-in-favor-of-association-of-unit-owners-for-assessments-and-costs-of-collection",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "aed49efd12d97eedf27a2b2af78e21a5024f5bbae6fe2511e012fe4e27fdbac7",
+            "notes": "The search results showed this page's title and footnotes but not the section's operative text. Those footnotes concern the lien, interest and the time to appeal fines, not the purpose of assessments or how notice of them must be given. I did not find or retrieve a Chapter 57-8 section that plainly sets out the purpose and notice requirements for assessments. The closest candidates I saw were 57-8-3 (defines 'assessment' and 'common expenses'), 57-8-43 (cited by 57-8-3 for a type of assessment) and 57-8-54 (statement of unpaid assessment). I did not retrieve the text of 57-8-43 or 57-8-54. The Community Association Act counterpart, 57-8a-201 (Payment of a common expense or assessment), is excluded because the topic is limited to Chapter 57-8. The page is from counselourhoa.com, which reproduces the code along with commentary. It is not an official-site page, and I could not confirm that it matches the current codified text.",
+            "topic_keys": [
+                "assessments/general_and_notices"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-09-29T14:05:26-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:05:26-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:05:26-07:00",
+                        "verified_url": "https://counselourhoa.com/condo-act/128-57-8-44-lien-in-favor-of-association-of-unit-owners-for-assessments-and-costs-of-collection",
+                        "content_hash": "aed49efd12d97eedf27a2b2af78e21a5024f5bbae6fe2511e012fe4e27fdbac7",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8-44 (Condominium Ownership Act) \u2013 Lien in favor of association of unit owners for assessments and costs of collection",
+                        "sections_observed": [
+                            "57-8-44"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "57-8-44. Lien in favor of association of unit owners for assessments and costs of collection (1) (a) Except as provided in Section 57-8-13.1, an association of unit owners has a lienfn1 on a unit for: (i) an assessment; (ii) except as provided in the declaration, fees, charges, and costs associated with collecting an unpaid assessment, including: (A) court costs and reasonable attorney fees; (B) l",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "Section 57-8-44 covers the association's lien for unpaid assessments and collection costs. That is related to assessments but is not the general purpose and notice requirements of assessments, and the fetched text is truncated and contains no notice provisions."
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:05:26-07:00",
+            "link_content_hash": "aed49efd12d97eedf27a2b2af78e21a5024f5bbae6fe2511e012fe4e27fdbac7",
+            "link_url_status": {
+                "https://counselourhoa.com/condo-act/128-57-8-44-lien-in-favor-of-association-of-unit-owners-for-assessments-and-costs-of-collection": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:05:26-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment)",
+            "url": "https://counselourhoa.com/community-ass-n-act/152-57-8a-201-payment-of-a-common-expense-or-assessment",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "cb43b650ee4f597344c83b8172de08c37c36f619b927556d50481851e5c3b5be",
+            "notes": "The Community Association Act has no section on special assessment procedures, and the pages I retrieved show none. Section 57-8a-201 is the closest provision. It requires an owner to pay a proportionate share of common expenses and 'any other assessments levied by the association'. Payment must be in the amount and at the time the board sets under the declaration or bylaws. An assessment against a lot is a debt of the owner. Late fees are capped at the greater of 10% or $50, and interest at up to 1.5% per month. The section sets no member-vote trigger, notice requirement or cap for special assessments. Those come from the declaration and bylaws. The page was published by counselourhoa.com, which adds commentary footnotes, and shows the section as amended in 2025. I did not retrieve the full Part 2 or Part 5 sections, such as the reserve-fund and board-authority provisions, so I cannot rule out a related provision elsewhere in 57-8a.",
+            "topic_keys": [
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T14:05:49-07:00",
+            "topic_discovery": {
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is only a table of contents listing section titles (including 57-8a-201 on payment of assessments) with no substantive content on special assessment authority, procedures, limits, or member-vote triggers."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:05:49-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:05:49-07:00",
+                        "verified_url": "https://counselourhoa.com/community-ass-n-act/152-57-8a-201-payment-of-a-common-expense-or-assessment",
+                        "content_hash": "cb43b650ee4f597344c83b8172de08c37c36f619b927556d50481851e5c3b5be",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment)",
+                        "sections_observed": [
+                            "57-8a-201"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1792,
+                        "excerpt_opening": "57-8a-201. Payment of a common expense or assessment 57-8a-206. Written statement of unpaid assessment 57-8a-208. Fines 57-8a-209. Rental restrictions 57-8a-210. Lender approval -- Declaration amendments and association action 57-8a-211. Reserve analysis -- Reserve fund 57-8a-212. Content of a declaration 57-8a-212.5. Compliance with governing documents 57-8a-213. Board action to enforce governing",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is only a table of contents listing section titles (including 57-8a-201 on payment of assessments) with no substantive content on special assessment authority, procedures, limits, or member-vote triggers."
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:05:49-07:00",
+            "link_content_hash": "cb43b650ee4f597344c83b8172de08c37c36f619b927556d50481851e5c3b5be",
+            "link_url_status": {
+                "https://counselourhoa.com/community-ass-n-act/152-57-8a-201-payment-of-a-common-expense-or-assessment": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:05:49-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8-6.1 (Information required before sale to independent third party)",
+            "url": "https://counselourhoa.com/condo-act/544-57-8-6-1-information-required-before-sale-to-independent-third-party",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "24fdcd757a9217b194a2192b503ac0af2c2553522319088ea88de0cd261b8c20",
+            "notes": "The retrieved page shows the codified text of \u00a7 57-8-6.1(1). Before a unit under an association's jurisdiction is sold to an independent third party, the grantor must give the buyer two things. The first is a copy of the association's recorded governing documents. The second is a link or other access point to the department's educational materials described in Subsection 57-8-13.1(6). The snippet I retrieved showed only Subsection (1), so I did not see any later subsections. The section is a pre-sale document delivery duty, not a full resale certificate package. A separate section, \u00a7 57-8-54 (statement from manager or management committee of unpaid assessment), covers unpaid-assessment statements on request. I saw that section only as a title in a table of contents, not its text. The site is a third-party code publisher (counselourhoa.com), not the official state site.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-29T14:06:39-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:06:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:06:39-07:00",
+                        "verified_url": "https://counselourhoa.com/condo-act/544-57-8-6-1-information-required-before-sale-to-independent-third-party",
+                        "content_hash": "24fdcd757a9217b194a2192b503ac0af2c2553522319088ea88de0cd261b8c20",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8-6.1 (Information required before sale to independent third party)",
+                        "sections_observed": [
+                            "57-8-6.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1854,
+                        "excerpt_opening": "57-8-6.1. Information required before sale to independent third party (1) Before the sale of a unit under the jurisdiction of an association of unit owners to an independent third party, the grantor shall provide to the independent third party: (a) a copy of the association of unit owners' recorded governing documents; and (b) a link or other access point to the educational materials described in ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Utah Code 57-8-6.1, part of the Condominium Ownership Act, requires the seller to give the buyer the association's recorded governing documents and a link to educational materials before closing on a unit resale. That is a resale disclosure requirement."
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:06:39-07:00",
+            "link_content_hash": "24fdcd757a9217b194a2192b503ac0af2c2553522319088ea88de0cd261b8c20",
+            "link_url_status": {
+                "https://counselourhoa.com/condo-act/544-57-8-6-1-information-required-before-sale-to-independent-third-party": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:06:39-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8a-208 (Fines), Utah Community Association Act",
+            "url": "https://counselourhoa.com/index.php/community-ass-n-act/154-57-8a-208-fines",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "06aed871d3933358ad6bfb6f76f87f2bc9c9cd78d88f7f2699558028a2300eb4",
+            "notes": "The retrieved page is the 57-8a-208 Fines section on counselourhoa.com. The search excerpt showed only subsection (1): a board may assess a fine for a violation of the governing documents in accordance with the section. It also showed footnotes on the hearing request and appeal periods in subsections (4) and (5). I did not see the full statutory text of the section, so I could not confirm a dollar cap or a per-day or aggregate limit. The site's own commentary says the fine amount must be set in a governing document (CC&Rs, bylaws, or a board rule with a fine schedule) before a fine is levied. That is commentary, not codified text. The $500 per month cap that the site mentions applies to condominiums under 57-8-37, not to 57-8a, so I did not report it. Section 57-8a-301(1)(a)(iii) makes a fine a lien only after the appeal period under 57-8a-208(5) has run, but it is a separate section.",
+            "topic_keys": [
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-29T14:08:09-07:00",
+            "topic_discovery": {
+                "enforcement/fine_schedule": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:07:49-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:07:49-07:00",
+                        "verified_url": "https://counselourhoa.com/index.php/community-ass-n-act/154-57-8a-208-fines",
+                        "content_hash": "06aed871d3933358ad6bfb6f76f87f2bc9c9cd78d88f7f2699558028a2300eb4",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-208 (Fines), Utah Community Association Act",
+                        "sections_observed": [
+                            "57-8a-208"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "57-8a-208. Fines (1) A board may assess a fine against a lot owner for a violation of the association's governing documents in accordance with the provisions of this section.(2) (a) Before assessing a fine under Subsection (1), the board shall give the lot owner a written warning that: (i) describes the violation; (ii) states the rule or provision of the association's governing documents that the ",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "enforcement/idrs": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:08:09-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:08:09-07:00",
+                        "verified_url": "https://counselourhoa.com/index.php/community-ass-n-act/154-57-8a-208-fines",
+                        "content_hash": "06aed871d3933358ad6bfb6f76f87f2bc9c9cd78d88f7f2699558028a2300eb4",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-208 (Fines), Community Association Act",
+                        "sections_observed": [
+                            "57-8a-208"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "57-8a-208. Fines (1) A board may assess a fine against a lot owner for a violation of the association's governing documents in accordance with the provisions of this section.(2) (a) Before assessing a fine under Subsection (1), the board shall give the lot owner a written warning that: (i) describes the violation; (ii) states the rule or provision of the association's governing documents that the ",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:08:09-07:00",
+            "link_content_hash": "06aed871d3933358ad6bfb6f76f87f2bc9c9cd78d88f7f2699558028a2300eb4",
+            "link_url_status": {
+                "https://counselourhoa.com/index.php/community-ass-n-act/154-57-8a-208-fines": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:08:09-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-29T14:11:28-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8a-226 (Board meetings -- Open meetings)",
+            "url": "https://counselourhoa.com/community-ass-n-act/178-57-8a-226-board-meetings-open-meetings",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "fc74d43dd1d5fde45ddde5cf4f087f845fbe71a736900d9796a094eecfec57ea",
+            "notes": "The retrieved page for 57-8a-226 shows subsection (3)(a): a board meeting is open to each lot owner or the owner's representative, if designated in writing. Subsection (3)(b) lists six reasons a board may close a meeting. The page snippet I retrieved did not display the owner-comment subsection. That the section gives owners a reasonable opportunity to comment comes from other pages on the same site, which I did not retrieve as statutory text. Those pages say the board may limit comments to one period and limit each owner's time. They also say the open-meeting requirements apply in a limited way during declarant control. Separately, 57-8a-217 gives owners an open forum before the board adopts or amends a rule. It is narrower, so I did not treat it as the main provision.",
+            "topic_keys": [
+                "meetings/member_participation"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-09-29T14:09:01-07:00",
+            "topic_discovery": {
+                "meetings/member_participation": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:09:01-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:09:01-07:00",
+                        "verified_url": "https://counselourhoa.com/community-ass-n-act/178-57-8a-226-board-meetings-open-meetings",
+                        "content_hash": "fc74d43dd1d5fde45ddde5cf4f087f845fbe71a736900d9796a094eecfec57ea",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-226 (Board meetings -- Open meetings)",
+                        "sections_observed": [
+                            "57-8a-226"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "57-8a-226. Board meetings -- Open Meetings (1) Except for an action taken without a meeting in accordance with Section 16-6a-813, a board may take action only at a board meeting.(2) (a) At least 48 hours before a board meeting, the association shall give written notice of the board meeting via email to each lot owner who requests notice of a board meeting, unless: (i) notice of the board meeting i",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Utah Code 57-8a-226 governs board meetings, including owner notice and (in subsection 3, which is cut off) open-meeting requirements, so it addresses member attendance at open meetings. The fetched text is truncated and does not show the speaking provision."
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:09:01-07:00",
+            "link_content_hash": "fc74d43dd1d5fde45ddde5cf4f087f845fbe71a736900d9796a094eecfec57ea",
+            "link_url_status": {
+                "https://counselourhoa.com/community-ass-n-act/178-57-8a-226-board-meetings-open-meetings": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:09:01-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8a-211 (Reserve analysis -- Reserve fund), Community Association Act",
+            "url": "https://counselourhoa.com/community-ass-n-act/157-57-8a-211-reserve-analysis-reserve-fund",
+            "last_verified": "2026-09-29T14:10:52-07:00",
+            "last_change_check": "2026-09-29T14:10:52-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "1d665f1e56a4ad5b33ccd175dfcec0bb7da906eb0e18456567450a0fde1e0cbd",
+            "notes": "This is the section on counselourhoa.com, and the page is annotated with commentary. It has the reserve analysis and reserve fund provisions. The page's annotations say the association must give a copy of the reserve analysis or update to an owner who requests one. They also say an owner has a remedy if the association does not comply. Related index pages say the analysis must be done every six years and reviewed every three years. They also say the yearly budget needs a reserve fund line item, and that an owner can seek an injunction and $500 or actual damages. That remedy applies after the statutory notice under 57-8a-211(8)(b). This covers disclosure to existing members only. I found no 57-8a provision requiring reserve disclosure to prospective buyers, so governs_topic is 'partial'. Section 57-8a-227 separately lists the most recent reserve analysis among records the association must make available to lot owners. I did not retrieve the full subsection-by-subsection text of 57-8a-211, only excerpts, so the subsection details are from the excerpts and index pages.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-29T14:09:29-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:09:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:09:29-07:00",
+                        "verified_url": "https://counselourhoa.com/community-ass-n-act/157-57-8a-211-reserve-analysis-reserve-fund",
+                        "content_hash": "1d665f1e56a4ad5b33ccd175dfcec0bb7da906eb0e18456567450a0fde1e0cbd",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-211 (Reserve analysis -- Reserve fund), Community Association Act",
+                        "sections_observed": [
+                            "57-8a-211"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "57-8a-211. Reserve analysis -- Reserve fund (1) As used in this section: (a) \"Reserve analysis\" means an analysis to determine: (i) the need for a reserve fund to accumulate reserve funds; and (ii) the appropriate amount of any reserve fund. (b) \"Reserve fund line item\" means the line item in an association's annual budget that identifies the amount to be placed into a reserve fund. (c) \"Reserve f",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:09:29-07:00",
+            "link_content_hash": "1d665f1e56a4ad5b33ccd175dfcec0bb7da906eb0e18456567450a0fde1e0cbd",
+            "link_url_status": {
+                "https://counselourhoa.com/community-ass-n-act/157-57-8a-211-reserve-analysis-reserve-fund": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:09:29-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 57-8a-218 (Equal treatment by rules required -- Limits on association rules and design criteria)",
+            "url": "https://counselourhoa.com/community-ass-n-act/164-57-8a-218-equal-treatment-by-rules-required-limits-on-association-rules-and-design-criteria",
+            "last_verified": "2026-09-29T14:10:53-07:00",
+            "last_change_check": "2026-09-29T14:10:53-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "bacebb4f3280c7d9e3674bdd7884c72f239a43c54ef6bf860ddf0b726c919912",
+            "notes": "The current-version page I retrieved mostly showed footnotes and the section title. The rule text came from the 2025 historical version of the same section on counselourhoa.com, which says a rule shall treat similarly situated lot owners similarly, with listed exceptions. That covers how rules are written, not how they are enforced, so I marked the topic partial. Separately, \u00a7 57-8a-217(1)(b) makes a board's adoption, modification and enforcement of rules subject to the duty to exercise business judgment, and \u00a7 57-8a-213 (Board action to enforce governing documents -- Parameters) is titled as an enforcement provision. I only saw the titles of \u00a7 57-8a-213 and did not retrieve its text or check what it says about uniform enforcement. I found no page with an express statutory ban on arbitrary or capricious enforcement.",
+            "topic_keys": [
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T14:09:50-07:00",
+            "topic_discovery": {
+                "rules/enforcement_consistency": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (counselourhoa.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:09:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "community_association",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:09:50-07:00",
+                        "verified_url": "https://counselourhoa.com/community-ass-n-act/164-57-8a-218-equal-treatment-by-rules-required-limits-on-association-rules-and-design-criteria",
+                        "content_hash": "bacebb4f3280c7d9e3674bdd7884c72f239a43c54ef6bf860ddf0b726c919912",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Utah Code \u00a7 57-8a-218 (Equal treatment by rules required -- Limits on association rules and design criteria)",
+                        "sections_observed": [
+                            "57-8a-218"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "57-8a-218. Equal treatment by rules required -- Limits on association rules and design criteria Note that a rule is a restriction that is not contained in the CC&Rs. A rule is adopted by a board, rather than by a vote of the owners. (See the definition of rule). Thus, when this Section says a rule may not do something, it is not restricting the CC&Rs from doing that thing.(1)(a) Except as provided",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Utah Code \u00a7 57-8a-218(1)(a) requires that a rule treat similarly situated lot owners similarly. This is a uniform, non-arbitrary enforcement requirement under the Community Association Act, so it fits the topic, though it covers rules rather than enforcement generally."
+                    },
+                    "candidates": [
+                        {
+                            "host": "counselourhoa.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:09:50-07:00",
+            "link_content_hash": "bacebb4f3280c7d9e3674bdd7884c72f239a43c54ef6bf860ddf0b726c919912",
+            "link_url_status": {
+                "https://counselourhoa.com/community-ass-n-act/164-57-8a-218-equal-treatment-by-rules-required-limits-on-association-rules-and-design-criteria": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:09:50-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         }
     ],
     "topic_status": {
         "architectural/appeal_rights": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Utah Code \u00a7 57-8a-109",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-109 (Community Association Act), subsection (4)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 2,
-            "checked_at": "2026-09-26T18:28:39-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:03:25-07:00",
+            "recheck_after": "2026-10-29T14:03:25-07:00",
+            "attempts": 2
         },
         "architectural/approval_authority": {
             "status": "admitted",
@@ -1639,27 +2362,37 @@
         },
         "architectural/decision_timeline": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Utah Code \u00a7 57-8a-109 (Community Association Act, Part 1, General Provisions) \u2014 Approval of plans",
-            "authority_tier": "official",
+            "reason_code": "no_authority_found",
+            "detail": "No provision in the Condominium Ownership Act (Utah Code 57-8) sets a deadline for an association to decide on a submitted plan. The closest provision is 57-8-6.7 (Approval of plans). The search snippets I retrieved from the le.utah.gov chapter PDF show that it (1) caps the plan fee at the actual cost of review and (2) requires written notice of a denial. Under that notice rule the association must identify the governing-document provision it relied on and the specific part of the plan that does not conform. I did not retrieve the section's full text or a page showing it alone, and I saw no decision timeframe or deemed-approval rule in the parts I did see. Any deadline would therefore come from the association's declaration, bylaws or design guidelines. The parallel Community Association Act section, 57-8a-109, is outside the scope you set.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 2,
-            "checked_at": "2026-09-26T18:28:39-07:00",
+            "candidates_tried": 0,
+            "regime": "condominium",
+            "acts_searched": [
+                "community_association",
+                "condominium"
+            ],
+            "checked_at": "2026-09-29T14:04:02-07:00",
             "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "attempts": 3
         },
         "assessments/general_and_notices": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment -- Late fees)",
-            "authority_tier": "official",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8-44 (Condominium Ownership Act) \u2013 Lien in favor of association of unit owners for assessments and costs of collection",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 1,
-            "checked_at": "2026-09-26T18:28:44-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "regime": "condominium",
+            "acts_searched": [
+                "community_association",
+                "condominium"
+            ],
+            "checked_at": "2026-09-29T14:05:26-07:00",
+            "recheck_after": "2026-10-29T14:05:26-07:00",
+            "attempts": 3
         },
         "assessments/regular_assessment_procedures": {
             "status": "admitted",
@@ -1674,16 +2407,20 @@
             "attempts": 1
         },
         "assessments/special_assessment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Utah Code \u00a7 57-8a-201",
-            "authority_tier": "official",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is only a table of contents listing section titles (including 57-8a-201 on payment of assessments) with no substantive content on special assessment authority, procedures, limits, or member-vote triggers.",
+            "citation_proposed": "Utah Code \u00a7 57-8a-201 (Payment of a common expense or assessment)",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 2,
-            "checked_at": "2026-09-26T18:28:44-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:05:49-07:00",
+            "recheck_after": "2026-10-29T14:05:49-07:00",
+            "attempts": 2
         },
         "corp_structure/entity_type": {
             "status": "admitted",
@@ -1734,16 +2471,21 @@
             "attempts": 1
         },
         "disclosures/resale_disclosure": {
-            "status": "blocked",
-            "reason_code": "unreadable_response",
-            "detail": "AI response did not include a readable source proposal.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8-6.1 (Information required before sale to independent third party)",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:06:32-07:00",
-            "recheck_after": "2026-09-18T21:06:32-07:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "condominium",
+            "acts_searched": [
+                "community_association",
+                "condominium"
+            ],
+            "checked_at": "2026-09-29T14:06:39-07:00",
+            "recheck_after": "2026-10-29T14:06:39-07:00",
+            "attempts": 3
         },
         "election/ballot_requirements": {
             "status": "admitted",
@@ -1772,14 +2514,19 @@
         "election/inspector": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Extensive search of the Utah Community Association Act (Title 57, Chapter 8a) did not locate any provision creating an 'election inspector' or 'independent third party' role for HOA elections, unlike states such as California, Nevada, or Delaware. Utah's Act addresses board meetings (57-8a-226), records access (57-8a-227), rule-making (57-8a-217), and registration (57-8a-105), but appears to leave election administration/inspector duties to the association's own governing documents and, where incorporated, the Utah Revised Nonprofit Corporation Act (Title 16-6a) generally rather than a dedicated inspector-of-elections statute. Could not verify with full certainty via a comprehensive statute-by-statute review due to search limits, but no source found referencing such a provision.",
+            "detail": "I found no provision in the Utah Condominium Ownership Act (Utah Code Title 57, Chapter 8) that covers inspectors of elections, meaning their qualifications, duties, ballot custody, certification of results, or retention of election materials. The pages I retrieved on counselourhoa.com say only that there are very few statutes on how elections are conducted, so the association's governing documents are the main source (elections index page). The related 57-8 pages I retrieved were 57-8-15 (bylaws), 57-8-16 (contents of bylaws), and 57-8-24 (voting rights tied to undivided interest). I did not retrieve the text of 57-8-16, so I cannot confirm it has no inspector-of-elections language. Voting rules for condominiums are in the Condo Act and the Nonprofit Act (Title 16, Chapter 6a), but my searches did not surface any inspector-of-elections provision in either. The Nonprofit Act is outside the 57-8-only scope you set. I had no search calls left to check the full 57-8 section texts, so this is a negative finding based on search results rather than a full read of the chapter.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:07:22-07:00",
+            "regime": "condominium",
+            "acts_searched": [
+                "community_association",
+                "condominium"
+            ],
+            "checked_at": "2026-09-29T14:07:05-07:00",
             "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "attempts": 3
         },
         "election/quorum": {
             "status": "admitted",
@@ -1808,14 +2555,19 @@
         "enforcement/adrs": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "Extensive searching of the Utah Community Association Act (Title 57, Chapter 8a) and Utah's general Alternative Dispute Resolution Act (Title 78B, Chapter 6, Part 2) did not surface a codified provision that specifically mandates pre-litigation ADR (e.g., a 'Request for Resolution' process with tolling of the statute of limitations, certificate of compliance, etc.) for homeowners/community associations. Utah Code 57-8a-227, which appeared in some search hints, actually concerns member rights to inspect/copy association records, not ADR. Utah's general ADR Act (78B-6-201 et seq.) establishes a court-annexed ADR program for civil cases generally, but is not specific to HOA/community-association pre-litigation requirements and does not appear to impose a mandatory pre-suit ADR step comparable to statutes in states like California (Civ. Code \u00a75930) or Nevada (NRS 38.310). Without being able to locate and verify the specific text of a governing HOA-specific ADR statute on an official Utah Legislature page within the search attempts available, I cannot confidently identify a single most-applicable section. It is possible such a provision exists elsewhere in Title 57-8a (e.g., in the newer sections added by recent amendments) that was not surfaced by the searches performed.",
+            "detail": "I found no provision in the Utah Condominium Ownership Act (Title 57, Ch. 8) that requires alternative dispute resolution before litigation. The counselourhoa.com pages I retrieved showed no such requirement. That covers the pages for 57-8-33 (Actions), 57-8-57 (open meetings) and other sections. 57-8-33 only lets the management committee sue for two or more unit owners. 57-8-57 only lets the board hold a closed session to discuss mediation or arbitration that is already under way. Nothing I retrieved covers the specific mechanics in the topic description: a certificate of prefiling compliance, tolling, cost allocation, service of a request, or a court weighing refusal to take part. I did not read every section of Ch. 8 in full text, so a provision could exist that I missed. The nearby provisions I saw are outside 57-8. The first is 13-79 (Homeowners' Association Ombudsman, 2025). It allows an optional advisory opinion, not a mandatory ADR step. The second is 78B-4-513 (notice and repair period before a condo owner sues a developer for defective construction). Any pre-suit ADR requirement would most likely come from the association's own declaration or bylaws.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:08:21-07:00",
+            "regime": "condominium",
+            "acts_searched": [
+                "community_association",
+                "condominium"
+            ],
+            "checked_at": "2026-09-29T14:07:34-07:00",
             "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "attempts": 3
         },
         "enforcement/due_process": {
             "status": "admitted",
@@ -1830,28 +2582,36 @@
             "attempts": 1
         },
         "enforcement/fine_schedule": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Utah Code \u00a7 57-8a-208 (Fines)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-208 (Fines), Utah Community Association Act",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 5,
-            "checked_at": "2026-09-17T21:09:04-07:00",
-            "recheck_after": "2026-10-17T21:09:04-07:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:07:49-07:00",
+            "recheck_after": "2026-10-29T14:07:49-07:00",
+            "attempts": 2
         },
         "enforcement/idrs": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I could not locate a Utah statute that mirrors the detailed internal dispute resolution/'meet-and-confer' scheme described in the topic (binding written agreement, no fee, designated board member, right of refusal, annual disclosure of the procedure) \u2014 this level of detail (e.g., Cal. Civ. Code \u00a7\u00a75900-5920) does not appear to exist in Utah's Community Association Act (Title 57, Chapter 8a) or Condominium Ownership Act (Title 57, Chapter 8) based on the pages I retrieved. Utah's approach to HOA dispute resolution instead runs primarily through the Office of the Homeowners' Association Ombudsman (Utah Code Title 13-79), which can conduct mediation, arbitration, or issue advisory opinions on request, and legislative bill summaries (e.g., 2023 H.B. 277) indicate that Utah Code 57-8a-227 (Community Association Act) and a parallel Condominium Ownership Act provision address a requirement that an association adopt a 'clear dispute resolution process,' with courts authorized to award attorney fees for noncompliance. However, I was unable to retrieve the actual current text of 57-8a-227 or confirm its precise content and URL through an official source page within this search session, so I am not reporting it as a confirmed citation. A manual check of Utah Code \u00a7 57-8a-227 on le.utah.gov and Utah Code Title 13, Chapter 79 (Office of the HOA Ombudsman) is recommended to confirm the exact scope of any internal dispute resolution requirement.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-208 (Fines), Community Association Act",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:09:51-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:08:10-07:00",
+            "recheck_after": "2026-10-29T14:08:10-07:00",
+            "attempts": 2
         },
         "fiduciary/business_judgment": {
             "status": "admitted",
@@ -1878,16 +2638,21 @@
             "attempts": 1
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "blocked",
-            "reason_code": "unreadable_response",
-            "detail": "AI response did not include a readable source proposal.",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches of counselourhoa.com did not turn up any provision in the Utah Condominium Ownership Act (Title 57, Ch. 8) that sets a conflict-of-interest or self-dealing rule for management committee members. The closest sections I retrieved do not cover the topic. Section 57-8-59 (https://counselourhoa.com/condo-act/488-57-8-59-management-committee) covers only member qualifications, such as being a natural person aged 18 or older, and says the committee acts on the association's behalf. Section 57-8-8.1(4)(c) lets a rule provide for indemnification 'consistent with' the Utah Revised Nonprofit Corporation Act. Section 57-8-40 says the Nonprofit Act, Title 16, Ch. 6a, controls over conflicting provisions in the sources ranked below it when the association is organized as a nonprofit corporation. Any director conflict-of-interest duty therefore appears to come from the Nonprofit Act or the governing documents, not from Chapter 57-8, and the task says to report only the 57-8 provision. I did not retrieve the full text of 57-8-58 or 57-8-16.5, and the site's conflict-of-interest index page returned only navigation text. A provision I missed is therefore possible.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:11:37-07:00",
-            "recheck_after": "2026-09-18T21:11:37-07:00",
-            "attempts": 1
+            "regime": "condominium",
+            "acts_searched": [
+                "community_association",
+                "condominium"
+            ],
+            "checked_at": "2026-09-29T14:08:46-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "fiduciary/liability_exposure": {
             "status": "admitted",
@@ -1926,16 +2691,20 @@
             "attempts": 1
         },
         "meetings/member_participation": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Utah Code \u00a7 57-8a-226 (Board meetings -- Open board meetings)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-226 (Board meetings -- Open meetings)",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 6,
-            "checked_at": "2026-09-17T21:12:43-07:00",
-            "recheck_after": "2026-10-17T21:12:43-07:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:09:01-07:00",
+            "recheck_after": "2026-10-29T14:09:01-07:00",
+            "attempts": 2
         },
         "meetings/minutes_requirement": {
             "status": "admitted",
@@ -1974,16 +2743,20 @@
             "attempts": 1
         },
         "reserves/disclosures": {
-            "status": "blocked",
-            "reason_code": "unreadable_response",
-            "detail": "AI response did not include a readable source proposal.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-211 (Reserve analysis -- Reserve fund), Community Association Act",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:14:14-07:00",
-            "recheck_after": "2026-09-18T21:14:14-07:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:09:29-07:00",
+            "recheck_after": "2026-10-29T14:09:29-07:00",
+            "attempts": 2
         },
         "reserves/funding_standard": {
             "status": "admitted",
@@ -2022,20 +2795,39 @@
             "attempts": 1
         },
         "rules/enforcement_consistency": {
-            "status": "blocked",
-            "reason_code": "search_failed",
-            "detail": "Web search error: max_uses_exceeded",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Utah Code \u00a7 57-8a-218 (Equal treatment by rules required -- Limits on association rules and design criteria)",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 0,
-            "checked_at": "2026-09-17T21:15:22-07:00",
-            "recheck_after": "2026-09-18T21:15:22-07:00",
-            "attempts": 1
+            "candidates_tried": 1,
+            "regime": "community_association",
+            "acts_searched": [
+                "community_association"
+            ],
+            "checked_at": "2026-09-29T14:09:50-07:00",
+            "recheck_after": "2026-10-29T14:09:50-07:00",
+            "attempts": 2
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-26T18:29:09-07:00",
+        "checked_at": "2026-09-29T14:11:32-07:00",
         "healthy": true
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-29",
+            "found": true,
+            "host": "counselourhoa.com",
+            "reason": ""
+        },
+        "authority_preference": "secondary_only",
+        "search_domains": [
+            "counselourhoa.com"
+        ],
+        "reason": "The official site could not be verified for this state. counselourhoa.com displayed the cited section and was recorded automatically.",
+        "recorded_on": "2026-09-29",
+        "learned": true
     }
 }

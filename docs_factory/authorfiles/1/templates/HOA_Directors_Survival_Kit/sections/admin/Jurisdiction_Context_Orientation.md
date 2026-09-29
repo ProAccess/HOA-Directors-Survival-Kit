@@ -45,7 +45,7 @@ Inside a template file, an author writes something like `{adaptiveTopic("meeting
 This is the workflow you will use when completing the library for a new state or country. In plain terms:
 
 1. **Find the official source.** A human or an AI research pass identifies the authoritative statute (or, when none exists, a respected best-practice source) for a topic in a jurisdiction, and records its citation and URL as a **source**.
-2. **Verify the source is real and accessible.** The Sources tab can check that a citation's URL actually resolves to the right official page. See the [Verify Source Process Guide](Verify_Source_Process_Guide.md).
+2. **Verify the source is real and accessible.** The Jurisdiction Sources tab can check that a citation's URL actually resolves to the right official page. See the [Verify Source Process Guide](Verify_Source_Process_Guide.md).
 3. **Draft or update the Adaptive Topic.** AI assistance (or a human editor) proposes entry text grounded in that source.
 4. **A human reviews and decides.** Every proposed change becomes a review record with a decision: accepted, accepted with edits, rejected, or deferred. Nothing is rewritten automatically — see [Review Before Write-Back](Technical_Guide.md#review-before-write-back).
 5. **Apply the accepted text.** Clicking `Apply Accepted Text` writes the reviewed text to the actual Adaptive Topic file that templates use. Until this step, generated documents keep showing the previous text.
@@ -77,6 +77,6 @@ Everything above is shared jurisdiction content, common to every HOA in that sta
 
 ## Where To Go Next
 
-* Operating the Sources tab day to day, reviewing suggestions, applying changes: [Adaptive Topics User Guide](Adaptive_Topics_User_Guide.md)
+* Operating the Jurisdiction Sources tab day to day, reviewing suggestions, applying changes: [Adaptive Topics User Guide](Adaptive_Topics_User_Guide.md)
 * Architecture, resolver behavior, and safe-change rules for maintainers: [Technical Guide](Technical_Guide.md)
 * Expanding coverage to a new state or country: [Rollout Workflow](Rollout_Workflow.md)

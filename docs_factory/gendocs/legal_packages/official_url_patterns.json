@@ -217,27 +217,39 @@
         }
     },
     "us/wa": {
+        "template": "https://app.leg.wa.gov/RCW/default.aspx?cite={section}",
+        "support": 10,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://app.leg.wa.gov/RCW/default.aspx?cite={parent}&full=true",
+        "ai_notes": "In these examples {chapter} is only the title number (64), so the real chapter is 64.90, which is {parent}. The chapter page at cite=64.90 shows a table of contents. Adding &full=true gives the chapter's full text, with every section from 64.90.010 onward. I searched for the plain chapter page but did not open its contents. I did retrieve the full=true&pdf=true version, which lists the sections, a",
+        "human_confirmed": false,
         "proof": {
-            "passed": false,
-            "reasons": [
-                "The pattern did not build a page displaying 64.90.455 (https://app.leg.wa.gov/rcw/default.aspx?cite=64.38)."
-            ],
+            "passed": true,
+            "reasons": [],
             "tests": [
                 {
-                    "citation": "Wash. Rev. Code \u00a7 64.90.455 (Washington Uniform Common Interest Ownership Act \u2014 Voting; proxies; ballots)",
-                    "section": "64.90.455",
-                    "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38",
-                    "passed": false
+                    "citation": "RCW 64.90.505 (Rules\u2014Notice)",
+                    "section": "64.90.505",
+                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.505",
+                    "passed": true
+                },
+                {
+                    "citation": "RCW 64.90.445(2)(a)-(b) (Meetings \u2013 board and committee meetings; executive sessions)",
+                    "section": "64.90.445",
+                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
+                    "passed": true
                 }
             ],
-            "proven_chapters": [],
+            "proven_chapters": [
+                64
+            ],
             "chapter_wide": false,
-            "index_passed": false,
-            "checked_at": "2026-09-24T18:41:54-07:00"
+            "index_passed": true,
+            "checked_at": "2026-09-29T14:20:24-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:42:40-07:00",
-            "evidence": 17,
+            "on": "2026-09-29T14:20:27-07:00",
+            "evidence": 28,
             "ai_used": true
         }
     },
@@ -308,6 +320,31 @@
         "attempt": {
             "on": "2026-09-24T18:45:47-07:00",
             "evidence": 17,
+            "ai_used": true
+        }
+    },
+    "us/sc": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 27-30-130 (https://www.scstatehouse.gov/code/t27c031.php)."
+            ],
+            "tests": [
+                {
+                    "citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+                    "section": "27-30-130",
+                    "url": "https://www.scstatehouse.gov/code/t27c031.php",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-29T13:58:03-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-29T13:58:16-07:00",
+            "evidence": 10,
             "ai_used": true
         }
     }

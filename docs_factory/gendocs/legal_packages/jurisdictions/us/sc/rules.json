@@ -9,8 +9,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 27-30-120(7) (definitions of 'Rules and regulations' under the South Carolina Homeowners Association Act)",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "cabd0b0213068be41940295232622ddc66cd69d95bae7853dc4eac391caf2614",
             "notes": "South Carolina has no standalone statute creating or empowering an architectural review board/committee or a formal approval procedure for exterior modifications. The South Carolina Homeowners Association Act (Title 27, Chapter 30) only touches the topic indirectly: \u00a7 27-30-120 defines 'rules and regulations' as provisions 'adopted by the board pursuant to the authority of the governing documents' that 'create or impose obligations upon the ownership, occupancy, or use of a homeowner's unit including, but not limited to, architectural requirements' (per the retrieved statehouse.gov chapter text and the 2021 archived version). This confirms the statute presupposes but does not itself grant architectural approval authority \u2014 that authority is derived from, and governed by, the recorded declaration/CC&Rs, with the Act mainly layering on recording (\u00a727-30-130) and disclosure requirements. Because the actual approval authority/process is a matter of the governing documents rather than a legislative grant, this is reported as 'partial' rather than 'yes' for governs_topic.",
@@ -71,6 +71,8 @@
                     "checked_at": "2026-09-24T23:42:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -92,8 +94,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 27-30-140 (Annual budget increases; notice requirements)",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "e09b4b4da0f6dfd10603869669a54c63fea298633d0e346d52c0d0da1b419060",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30) does not contain a comprehensive statute on assessment purpose, allocation, or general billing notice like the Uniform Common Interest Ownership Act. The closest directly governing provision is \u00a7 27-30-140, which provides that 'Before a homeowners association may take action to increase an annual budget in any single year, the homeowners association must provide notice to homeowners at least forty-eight hours in advance of the meeting in which a decision to raise the annual budget is made' (retrieved from https://www.scstatehouse.gov/code/t27c030.php, matching text also found on Justia's section-specific page). This section addresses notice for budget/assessment increases but does not separately state an 'assessments purpose' clause or general delinquency-notice regime found in other states' statutes. Note also that \u00a7 27-30-140(2) exempts associations incorporated under the S.C. Nonprofit Corporation Act from this notice requirement (per Justia text), meaning the duty does not apply universally to all HOAs in the state. A related but narrower provision, \u00a7 27-30-145, requires an association to furnish a unit owner a statement of unpaid assessments upon request, but that section was found in bill text (H.3568/S.118) and could not be confirmed as codified on the official site during this search, so it was not used as the primary citation.",
@@ -308,6 +310,8 @@
                     "checked_at": "2026-09-24T23:42:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -334,8 +338,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 27-30-170",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "d6250ef45339737d3369262cf989a2af5fc9320839c924707bfa588beecffd84",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30) does not set out a comprehensive statutory hierarchy of Statutes > Declaration/CC&Rs > Bylaws > Rules the way some other states' common-interest-ownership acts do. The only provision addressing precedence/conflict within the Act is \u00a7 27-30-170, 'Construction of article,' which states that no provision of the Homeowners Association Act 'may be construed to be in conflict with the provisions of the South Carolina Nonprofit Corporation Act,' establishing that the Nonprofit Corporation Act (Title 33, Chapter 31) controls over the HOA Act in case of conflict. Section 27-30-130 separately addresses recording/enforceability of declarations, bylaws, and rules but does not state a priority order among them. No section found in Chapter 30 or the Horizontal Property Act (Chapter 31) expressly ranks statute > declaration > bylaws > rules for HOAs generally, so this is reported as only a partial match to the topic.",
@@ -396,6 +400,8 @@
                     "checked_at": "2026-09-24T23:42:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -417,8 +423,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
             "url": "https://www.scstatehouse.gov/code/t27c030.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "662ac9fa5850defef2200256896f9cf319dc4606b0db572cfb80e9d641ff6c9e",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Ch. 30) is comparatively thin relative to other states' 'mini-government' statutes for common-interest communities. Section 27-30-130 is the core provision governing the association's rule-making/enforcement authority: it provides that <cite index=\"10-2,10-3\">a homeowners association's governing documents must be recorded in the clerk of court's, Register of Mesne Conveyance (RMC), or register of deeds office in the county where the property is located, and any governing document not recorded prior to the effective date must be recorded by January tenth of the year following</cite> to remain enforceable, and it requires that rules, regulations, and amendments <cite index=\"18-5\">must be made accessible to a homeowners association member upon the request of that member... unless they are posted in a conspicuous place in a common area in the community; or available on an Internet website maintained by the homeowners association</cite>. However, unlike condominium/co-op 'mini-government' statutes in many other states, current SC HOA Act does not itself set out a general enumerated-powers list, a statutory notice-and-hearing procedure before fines, a uniform-enforcement mandate, open-meeting requirements for all member meetings, or sign-display restriction procedures within Chapter 30 (other than a narrow 48-hour budget-increase notice rule in \u00a727-30-140 and a solar-restriction limit in \u00a727-30-145). Secondary compliance sites disagree on whether a hearing-before-fine requirement exists in this chapter, and the official chapter table of contents (\u00a7\u00a727-30-110 through 170) confirms no such section is currently codified there; one such site expressly states the Act 'does not contain a statutory section that caps HOA fine amounts or specifies fine procedures.' Given the dispersed and incomplete statutory coverage, \u00a727-30-130 (the enforceability/rule-making section) is reported as the single most directly applicable provision, but it only partially addresses the full quasi-government topic described.",
@@ -556,6 +562,8 @@
                     "checked_at": "2026-09-24T23:42:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -582,8 +590,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-8-102 (Qualifications of directors)",
             "url": "https://www.scstatehouse.gov/code/t33c008.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "f64c785311d13b62e1336a931184e9890d48d0a0ba31a0afe48631331d594f48",
             "notes": "South Carolina's HOA-specific statute (Title 27, Chapter 30, the S.C. Homeowners Association Act) contains no provision addressing director/candidate eligibility, disqualification, term limits, or felony-conviction bars; a review of its section index (27-30-110 through 27-30-170) shows only short title, definitions, enforceability of governing documents, budget-increase notice, document access, and magistrates-court jurisdiction provisions. Because most SC HOAs are organized as nonprofit corporations, the closest generally applicable statutory rule is S.C. Code Ann. \u00a7 33-8-102, which was retrieved from the official Legislature site and states that 'the articles of incorporation or bylaws may prescribe qualifications for directors' and that 'a director need not be a resident of this State or a shareholder of the corporation unless the articles of incorporation or bylaws so prescribe.' This section is codified in Title 33, Chapters 1-20 (the Business Corporation Act); I could not confirm during this search whether the separate Nonprofit Corporation Act (Title 33, Chapter 31, which more directly governs HOAs organized as nonprofits) contains its own parallel qualifications section, so applicability to nonprofit HOA corporations is inferred rather than directly confirmed. In substance, South Carolina imposes no statutory candidate-eligibility or disqualification rules of its own (no felony bar, no co-owner restriction, no mandatory term limits) and instead delegates that authority entirely to each association's articles/bylaws, which is why governs_topic is marked 'partial' rather than 'yes.'",
@@ -643,6 +651,8 @@
                     "checked_at": "2026-09-24T23:42:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -664,8 +674,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-31-722(a): \"Unless this chapter, the articles, or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter.\"",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "a26790bfb67ca444042e05efd5214a0db70e65c88c468bc84a992a8d222cb0bb",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Ch. 30) does not itself set quorum rules for member meetings/elections; because most HOAs are organized as nonprofit corporations, the default quorum threshold for member votes (including director elections held at the annual/member meeting) comes from the South Carolina Nonprofit Corporation Act of 1994, \u00a7 33-31-722, which sets a default 10% quorum unless articles/bylaws set a higher or lower threshold. The official South Carolina Legislature site (scstatehouse.gov) publishes this section only within the full Chapter 31 text page (no standalone per-section URL is offered by the Statehouse site), so the chapter page is cited as the official source; Justia and Lawserver reproduce the identical section text as alternates. A separate provision, \u00a7 33-31-824, sets quorum specifically for board-of-directors meetings (majority of directors in office, with a floor of the greater of one-third or two directors), which may also be relevant depending on whether the question concerns board meetings versus membership/election meetings.",
@@ -724,6 +734,8 @@
                     "checked_at": "2026-09-24T23:42:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -745,8 +757,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-31-830 (General standards for directors), South Carolina Nonprofit Corporation Act",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "a946ff466e9f282dc1e5114492af904084940b86dd6a2cf8f0e59c4f99fa1cfa",
             "notes": "South Carolina's Nonprofit Corporation Act (Title 33, Chapter 31), which governs South Carolina HOAs incorporated as nonprofit corporations, codifies the business-judgment standard in \u00a7 33-31-830. The statute requires a director to discharge duties in good faith, with the care an ordinarily prudent person in a like position would exercise, and in a manner reasonably believed to be in the corporation's best interests; it also sets out permissible reliance on officers, counsel, accountants, and committees, states that a director acting in compliance with the section is not liable, and specifies limits/exceptions (e.g., a director is not acting in good faith if he has knowledge making reliance unwarranted, and there is a statute-of-limitations provision in subsection (f)). The official scstatehouse.gov page publishes the full text of Chapter 31 (including \u00a7 33-31-830) as a single continuous chapter page rather than isolated per-section URLs, which is why the same URL is used for the whole chapter; the Justia mirror is provided as an alternate that isolates the specific section text.",
@@ -879,6 +891,8 @@
                     "checked_at": "2026-09-24T23:43:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -905,8 +919,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-31-831 (South Carolina Nonprofit Corporation Act, Director Conflict of Interest)",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "3cef577c431173b696f3ca1c72872e96647288125a9d9b08701b750cb924c750",
             "notes": "South Carolina has no HOA-specific fiduciary/conflict-of-interest statute; South Carolina homeowners associations are typically organized as nonprofit corporations under Title 33, Chapter 31 (the South Carolina Nonprofit Corporation Act), and director conflict-of-interest/self-dealing is governed by S.C. Code \u00a7 33-31-831, which defines 'conflict of interest transactions,' requires disclosure of the director's interest, and sets procedures (disinterested board or member approval, or fairness to the corporation) for such transactions not to be voidable or a basis for director liability. The official South Carolina Legislature site (scstatehouse.gov) publishes this section as part of the full chapter text of Title 33, Chapter 31; the Justia mirror was used as an alternate source displaying the isolated section text. No section-specific anchored URL was found on the official site, so the chapter-level official page (which contains the full current text of \u00a733-31-831) is cited as the primary source.",
@@ -965,6 +979,8 @@
                     "checked_at": "2026-09-24T23:43:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -986,8 +1002,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-31-834 (Immunity from suit)",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "fd71ed1912edbdb7056df20f0380771ff2c2a373bc3e277dc8de9f76b9fb59e4",
             "notes": "South Carolina has no HOA-specific statute addressing director/officer personal liability; SC HOAs are almost always organized as nonprofit corporations under the South Carolina Nonprofit Corporation Act of 1994 (Title 33, Ch. 31), so this Act's liability/immunity provisions govern. Section 33-31-834(a) provides that directors, trustees, or governing-body members of qualifying not-for-profit corporations 'are immune from suit arising from the conduct of the affairs of these cooperatives, corporations, associations, or organizations,' but this immunity is removed for willful, wanton, or gross negligence, and the immunity does not extend to the organization itself. A related complementary provision, \u00a7 33-31-830(b), separately limits directors' personal monetary-damages liability for breach of duty absent contrary articles language, and \u00a7\u00a7 33-31-850 to -858 govern indemnification and D&O insurance authority; \u00a7 33-31-834 was selected as the single most directly applicable section because it is titled 'Immunity from suit' and squarely addresses personal liability exposure. The South Carolina Legislature's official site (scstatehouse.gov) publishes the whole chapter as one page rather than a per-section URL, so the Justia mirror displaying only the specific section text was used as the primary citation, with the official chapter page listed as an alternate.",
@@ -1046,6 +1062,8 @@
                     "checked_at": "2026-09-24T23:43:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1067,8 +1085,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-31-1601 (South Carolina Nonprofit Corporation Act, Corporate Records)",
             "url": "https://www.scag.gov/wp-content/uploads/2016/02/Davis-T.-OS-9885-FINAL-Opinion-1-26-2016-00852084xD2C78.pdf",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "78a4a9ca3b24456a2b245243d829c169db87098c6e68e51d8526dc5f7b646188",
             "notes": "South Carolina's Homeowners Association Act (Title 27, Chapter 30, Article 1, \u00a7\u00a727-30-110 to 170) as currently codified contains no minutes-recording or minutes-availability provision; a 2025-2026 bill (H.4006) would add such a requirement (new \u00a727-30-350) but it is pending legislation, not yet codified law, so it cannot be cited as the current statute. Because most South Carolina HOAs are organized as nonprofit corporations, the applicable current statute is the South Carolina Nonprofit Corporation Act's records provision, \u00a733-31-1601(a), which requires a corporation to 'keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting.' Subsection (e)(4) further requires keeping copies of members'-meeting minutes for the past three years at the principal office, which relates to availability, while member inspection/copying rights are separately detailed in \u00a733-31-1602. This section governs recording obligations directly but only partially addresses 'availability,' and only applies to associations organized as nonprofit corporations (not unincorporated associations).",
@@ -1128,6 +1146,8 @@
                     "checked_at": "2026-09-24T23:43:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1149,8 +1169,8 @@
         {
             "citation": "S.C. Code Ann. \u00a7 33-31-701(g) (South Carolina Nonprofit Corporation Act of 1994, as amended)",
             "url": "https://www.scstatehouse.gov/code/t33c031.php",
-            "last_verified": "2026-09-26T19:07:37-07:00",
-            "last_change_check": "2026-09-26T19:07:37-07:00",
+            "last_verified": "2026-09-29T13:45:10-07:00",
+            "last_change_check": "2026-09-29T13:45:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "adccb9d3618efbe6279145acebe4bec43e4955b4b28795cc1eead6ff4447e22a",
             "notes": "Most South Carolina HOAs are organized as nonprofit corporations and are therefore governed by the South Carolina Nonprofit Corporation Act of 1994 for corporate-governance matters such as meeting format; the standalone SC Homeowners Association Act (Title 27, Ch. 30) does not itself address virtual/hybrid meetings. Section 33-31-701(g), as amended in 2023 (H.4049), provides that <cite index=\"11-2\">if authorized by the board of directors, and subject to the guidelines and procedures the board of directors may adopt, members not physically present at annual or regular membership meetings may, by means of remote communication: (1) participate in an annual or regular membership meeting; (2) be deemed present in person and vote at an annual or regular membership meeting, whether such meeting is to be held at a designated place or solely by means of remote communication, provided that the corporation implements reasonable measures to verify that each person deemed present and permitted to vote at the annual or regular membership meeting is a member of the corporation or proxy holder.</cite> A related provision, Section 33-31-820(c), separately allows directors to participate in board meetings by any means of communication by which all directors can hear each other simultaneously, deeming them present in person, per <cite index=\"10-5,10-6\">(c) Unless the articles or bylaws provide otherwise, a board may permit any or all directors to participate in a regular or special meeting by, or conduct the meeting through the use of, any means of communication by which all directors participating may hear each other simultaneously during the meeting. A director participating in a meeting by this means is deemed to be present in person at the meeting.</cite> The official scstatehouse.gov page displays the full chapter text (including \u00a733-31-701) rather than a single-section URL, but is the authoritative government source; the citation above also derives from a South Carolina legal-update source confirming that <cite index=\"14-9\">the South Carolina Legislature also amended the South Carolina Nonprofit Corporation Act of 1994 to allow for a virtual meeting of members of SC-chartered nonprofit corporations</cite>. Applicability depends on the association being organized under the Nonprofit Corporation Act rather than solely under the HOA Act; associations should confirm entity type and that their bylaws do not restrict remote participation.",
@@ -1210,6 +1230,8 @@
                     "checked_at": "2026-09-24T23:43:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1399,18 +1421,18 @@
             "attempts": 1
         },
         "election/candidate_eligibility": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "S.C. Code Ann. \u00a7 33-8-102 (Qualifications of directors)",
-            "authority_tier": "official",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified South Carolina provision on director or candidate eligibility, disqualification, self-nomination, felony bars, or term limits. The SC Homeowners Association Act (S.C. Code Title 27, Ch. 30, Art. 1) has sections 27-30-110 to 27-30-140. The pages I retrieved show it covering definitions, recording and enforceability of governing documents, and budget notices. The Horizontal Property Act (Ch. 31) section 27-31-150 only requires bylaws to describe the form of administration. It sets no candidate qualification rules. Eligibility is left to each association's governing documents. A felon-ineligibility and owner-only-director proposal appears only in 2025-2026 Bill 5204, which is a pending bill and not codified law. I did not retrieve the text of every section, so this negative finding is not exhaustive.",
+            "citation_proposed": "",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T14:17:28-07:00",
-            "recheck_after": "2026-10-23T14:17:28-07:00",
-            "attempts": 1
+            "checked_at": "2026-09-29T13:57:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -1469,18 +1491,18 @@
             "attempts": 1
         },
         "enforcement/due_process": {
-            "status": "blocked",
-            "reason_code": "unreadable_response",
-            "detail": "AI response did not include a readable source proposal.",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The South Carolina Homeowners Association Act (S.C. Code Title 27, Ch. 30, Art. 1) appears to have no notice-and-hearing requirement for fines. Its sections, as listed on the scstatehouse.gov and Justia chapter pages, are 27-30-110 (short title), 120 (definitions), 130 (enforceability of governing documents, recording, rules), 140 (annual budget increase notice), 150 (access to documents), 160 (magistrates court jurisdiction) and 170 (construction). None of these covers fines or hearings. I retrieved only the chapter overview pages, not the full text of each section, and I did not search the Horizontal Property Act (Ch. 31) or the Nonprofit Corporation Act. Bills that would have added such procedures (2009-10 S.C. Bill 30, proposed 27-52-170, and 2025-26 Bill 5204) are not codified law. Fine procedures are left to each association's governing documents.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T14:19:56-07:00",
-            "recheck_after": "2026-09-24T14:19:56-07:00",
-            "attempts": 1
+            "checked_at": "2026-09-29T13:58:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
         },
         "enforcement/fine_schedule": {
             "status": "admitted",
@@ -1730,7 +1752,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-26T19:08:25-07:00",
+        "checked_at": "2026-09-29T13:58:16-07:00",
         "healthy": true
     }
 }

@@ -405,7 +405,7 @@ Before committing a change:
 
 ### 5.5 Admin UI Workflow: Refresh Setup Lists / Prepare Research Worksheets
 
-**Location**: [pages/admin_legal_packages.php](../../../pages/admin_legal_packages.php) — Sources tab → **Setup** section (click "Show Setup" if collapsed) → select the **manual** research-path radio to reveal the advanced panel.
+**Location**: [pages/admin_legal_packages.php](../../../pages/admin_legal_packages.php) — Jurisdiction Sources tab → **Setup** section (click "Show Setup" if collapsed) → select the **manual** research-path radio to reveal the advanced panel.
 
 **When to use**:
 
@@ -873,7 +873,7 @@ Cases C and D of `test_governs_topic_gate.php` cover this behaviour without AI c
 
 ### 11.12 Relevance Screening Is Deterministic, Not AI
 
-The Sources tab presents two sequential operations that are easy to conflate, and conflating them produces wrong expectations about how much verification a corpus has actually received.
+The Jurisdiction Sources tab presents two sequential operations that are easy to conflate, and conflating them produces wrong expectations about how much verification a corpus has actually received.
 
 1. **Screen source pages.** Re-runs the containment test against each stored source and reports whether the page still displays its cited section.
 2. **Verify All Source Relevance.** Scores each source against each topic using `scoreInventoryItemAgainstSource()`, which is a keyword and tag match, **not a model call**.
@@ -901,7 +901,7 @@ A related invariant applies to jurisdiction metadata: the `last_verified` stamp 
 
 ## Chapter 12: Source Health, Repair Boundaries, And Trust Provenance
 
-This chapter covers the passive health snapshot surfaced in the Review table, the split between the two repair mechanisms operators can trigger from the Sources tab, when a defective source is rejected rather than repaired, and two traps found while building this: one where an act-spanning citation was flagged as a defect it is not, and one where a stored "link checked OK" status turned out to prove nothing about the link itself.
+This chapter covers the passive health snapshot surfaced in the Review table, the split between the two repair mechanisms operators can trigger from the Jurisdiction Sources tab, when a defective source is rejected rather than repaired, and two traps found while building this: one where an act-spanning citation was flagged as a defect it is not, and one where a stored "link checked OK" status turned out to prove nothing about the link itself.
 
 ### 12.1 The Health Column Is A Snapshot, Not A Check
 

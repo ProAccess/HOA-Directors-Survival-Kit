@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This guide explains how the Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, what the discovery outcomes mean, and what steps are required to make accepted updates live for template `adaptiveTopic()` resolution.
+This guide explains how the Jurisdiction Sources tab `Verify Source` action builds its topic list, why topic overlap across sources is expected, what the discovery outcomes mean, and what steps are required to make accepted updates live for template `adaptiveTopic()` resolution.
 
 This document is part of the Jurisdiction Context Engine documentation set. For the qualification model behind the outcomes described below, see [Technical Guide, Chapter 11](Technical_Guide.md).
 
@@ -47,7 +47,7 @@ Shared vocabulary is not the only reason a topic appears under several sources. 
 
 This matters when reading a topic list:
 
-1. A source whose citation spans several acts is relevant to the topic for **some** associations, not all of them, in a jurisdiction that genuinely declares several parallel acts. It is reported as ambiguous by the regime coverage report in that case. It is not automatically a defect, though: a single act can legitimately cover several association types at once (California's Davis-Stirling Act covers condominiums, planned developments, and cooperatives together), so a citation spanning acts is not evidence of a mistake by itself. 'Check Source Health' in the Sources tab reports this as an informational note for exactly that reason — see [Technical Guide, section 12.5](Technical_Guide.md).
+1. A source whose citation spans several acts is relevant to the topic for **some** associations, not all of them, in a jurisdiction that genuinely declares several parallel acts. It is reported as ambiguous by the regime coverage report in that case. It is not automatically a defect, though: a single act can legitimately cover several association types at once (California's Davis-Stirling Act covers condominiums, planned developments, and cooperatives together), so a citation spanning acts is not evidence of a mistake by itself. 'Check Source Health' in the Jurisdiction Sources tab reports this as an informational note for exactly that reason — see [Technical Guide, section 12.5](Technical_Guide.md).
 2. A citation naming both an association act and the nonprofit corporation act is usually **correct law rather than an error**. Several association acts expressly adopt the corporate standard of care by cross-reference, so the corporate act applies in addition to, not instead of, the association act.
 3. A source can look clean and still be wrong for half the associations in the state, because an unqualified search may silently pick one act without saying so.
 

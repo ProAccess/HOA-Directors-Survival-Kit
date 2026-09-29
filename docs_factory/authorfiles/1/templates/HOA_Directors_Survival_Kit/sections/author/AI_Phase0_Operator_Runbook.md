@@ -20,7 +20,7 @@ No legal text updates or source rewrites occur in Phase 0.
 ## Where To Check
 
 1. Open Legal Packages Administration page.
-2. Go to the **Sources** tab.
+2. Go to the **Jurisdiction Sources** tab.
 3. Find the **AI Phase 0 Status** panel.
 
 ## Expected Workflow

@@ -3,10 +3,1852 @@
     "jurisdiction_label": "United States \u2014 Georgia",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "",
-    "next_review_due": "",
-    "sources": [],
+    "last_verified": "2026-09-29T13:38:24-07:00",
+    "next_review_due": "2027-01-01",
+    "sources": [
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "notes": "I did not retrieve the official Georgia General Assembly site, so the URL is a code publisher (Justia, 2024 code). The Justia snippet I retrieved confirms \u00a7 44-3-231(a) lists association powers 'except to the extent prohibited by the instrument'. It did not display the text of subsection (a)(3). That text appears only in a non-official PDF (Gaddis Lanier) of the Act. It says the association may grant or withhold approval of owner actions that would change the exterior appearance of any lot, structure or other part of the development, or provide for an architectural control committee to grant or withhold that approval. Because the power applies only where the instrument doesn't prohibit it, it is a default statutory power and not a mandate. The Act applies only to associations that opted in under \u00a7 44-3-222. For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-106(a)(3) (retrieved at https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Communities not governed by the Act rely on their recorded covenants.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-29T13:24:30-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:24:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:24:30-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
+                        "sections_observed": [
+                            "44-3-231"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association (a) Except to the extent prohibited by the instrument and subject to any restrictions and limitations specified therein, the association shall have the power to: (1) Employ, retain, dismiss, and replace agents and employees to exercise and discharge the powers and responsibilities of the association",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched \u00a7 44-3-231(a)(3) expressly gives the association power to grant or withhold approval of actions changing the exterior appearance of a lot or structure, or to appoint an architectural control committee to do so, which is statutory architectural approval authority."
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "syfert.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:24:30-07:00",
+            "link_content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:24:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
+            "notes": "Section 44-3-225 covers how common-expense assessments are allocated: special assessments for expenses that benefit fewer than all lots, and for expenses caused by particular owners. It also says no owner is exempt from assessment liability, and it covers grantee liability. The retrieved pages did not show a general notice-of-assessment requirement. The Act applies only to communities that opted in by recording a declaration. Related provisions I did not retrieve in full are \u00a7 44-3-232 (lien, late charges, statement of amounts due) and, for condominiums, \u00a7 44-3-80. The Justia page I retrieved is the 2022 version. Justia's 2025 Code index shows \u00a7 44-3-225 with an effective date of July 1, 2026, and I did not open that version, so the current wording may differ. The FindLaw page is an undated reproduction of the section.",
+            "topic_keys": [
+                "assessments/general_and_notices"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-29T13:24:58-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:24:58-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:24:58-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
+                        "sections_observed": [
+                            "44-3-225"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3826,
+                        "excerpt_opening": "\u00a7 44-3-225 Assessment of expenses; exemption from liability; liability for unpaid assessments This section has more than one version. The text below is the version effective July 1, 2026. (a) To the extent that the instrument expressly so provides: (1) Any common expenses benefiting less than all of the lots shall be specially assessed equitably among all of the lots so benefited, as determined by",
+                        "topic_match": "yes",
+                        "topic_match_reason": "O.C.G.A. \u00a7 44-3-225 is the Georgia POA Act section on assessing common expenses and liability for unpaid assessments. The fetched text covers how assessments are allocated, so it addresses the general assessments topic. The visible excerpt does not show notice requirements, and it is truncated."
+                    },
+                    "candidates": [
+                        {
+                            "host": "agenda.savannahga.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:24:58-07:00",
+            "link_content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:24:58-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
+            "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
+            "notes": "The retrieved FindLaw text of \u00a7 44-3-101 lists a condominium association duty to prepare an annual operating budget, set the annual assessment, and send the budget and notice of assessment to owners no later than 30 days after the fiscal year begins. The snippet I retrieved was fragmentary, and I did not retrieve the full section text. The section does not set a percentage cap on assessment increases or a member-vote trigger for regular assessments. I did not find a Georgia statute that does either. This covers condominiums only. I retrieved \u00a7 44-3-225 of the Property Owners' Association Act, which covers only the allocation of common expenses (special assessments), liability for assessments, and exemptions. From that page I saw no annual-budget, increase-cap or ratification requirement for HOAs, but I did not retrieve the whole Act. Under the Condominium Act, \u00a7 44-3-80(g) reportedly limits board-imposed special assessments to one-sixth of the annual assessment, but I only saw this in secondary sources and case annotations. I did not retrieve an official legislative page (legis.ga.gov), only code publishers. Some sections carry future effective dates (July 1, 2026 and January 1, 2027), so confirm the current text.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-09-29T13:25:28-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched section, O.C.G.A. \u00a7 44-3-101, covers declarant control of the association board and the turnover of control to unit owners. It says nothing about annual regular assessments, dues increase limits, or member-vote triggers for assessments."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:25:28-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:25:28-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
+                        "content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
+                        "sections_observed": [
+                            "44-3-101"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "\u00a7 44-3-101 Control of association by declarant; surrender of control to unit owners; liability for books and records; cancellation of leases and contracts (a) If provided for in the condominium instruments and subject to any limitations contained in the condominium instruments, the association's articles of incorporation, the association's bylaws, or this article with respect thereto, the declaran",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched section, O.C.G.A. \u00a7 44-3-101, covers declarant control of the association board and the turnover of control to unit owners. It says nothing about annual regular assessments, dues increase limits, or member-vote triggers for assessments."
+                    },
+                    "candidates": [
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "readingroom.law.gsu.edu",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:25:28-07:00",
+            "link_content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:25:28-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+            "notes": "The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
+            "topic_keys": [
+                "corp_structure/quasi_government",
+                "enforcement/fine_schedule",
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.35,
+            "discovered_at": "2026-09-29T13:31:57-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:26:07-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:26:07-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance",
+                        "sections_observed": [
+                            "44-3-223"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2234,
+                        "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section covers owner compliance with the association's instrument and rules, and the association's enforcement remedies, which is one aspect of quasi-governmental rule-making and enforcement power. It does not directly address the dual business/mini-government nature or its consequences, so the "
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hoamanagement.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:28:48-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:28:48-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance",
+                        "sections_observed": [
+                            "44-3-223"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2234,
+                        "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "rules/enforcement_consistency": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The section requires owners to comply with lawful instrument provisions and reasonable rules, and lists remedies for noncompliance. It says nothing about uniform, non-arbitrary, or non-capricious enforcement by the association. The word 'reasonable' modifies the rules, not how they are enforced."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:31:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:31:57-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2013 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance",
+                        "sections_observed": [
+                            "44-3-223"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2234,
+                        "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
+                        "topic_match": "no",
+                        "topic_match_reason": "The section requires owners to comply with lawful instrument provisions and reasonable rules, and lists remedies for noncompliance. It says nothing about uniform, non-arbitrary, or non-capricious enforcement by the association. The word 'reasonable' modifies the rules, not how they are enforced."
+                    },
+                    "candidates": [
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:31:57-07:00",
+            "link_content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:31:57-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 44-3-223. No cited section addresses rules/enforcement_consistency, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-29T13:33:04-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-29T13:33:04-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 14-3-1602 (Georgia Nonprofit Corporation Code) \u2013 Members' right to copy and inspect records",
+            "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
+            "notes": "Georgia has no single HOA statute on general disclosures. Under \u00a7 14-3-1602, a member may inspect and copy the corporation's core records (articles, bylaws, minutes, member communications) on written demand at least five business days ahead. Accounting records and the membership list are also available, but only with a good-faith, proper-purpose demand described with particularity. This applies to HOAs incorporated as nonprofits. The Property Owners' Association Act, \u00a7 44-3-231(d), only requires the association to keep minutes, financial records and other books. It does not create an inspection or disclosure right. I found no Georgia requirement for an annual budget delivery, reserve study summary or insurance summary. \u00a7 14-3-1620 (annual financial statements to members) is referenced in the retrieved text but I did not retrieve that section, so I cannot confirm it. The Justia copy I retrieved is the 2010 version. The FindLaw and Syfert pages show more recent text.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-29T13:26:29-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:26:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:26:29-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 14-3-1602 (Georgia Nonprofit Corporation Code) \u2013 Members' right to copy and inspect records",
+                        "sections_observed": [
+                            "14-3-1602"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3881,
+                        "excerpt_opening": "\u00a7 14-3-1602 Members' right to copy and inspect records (a) A corporation shall keep a copy of the following records: (1) Its articles or restated articles of incorporation and all amendments to them currently in effect; (2) Its bylaws or restated bylaws and all amendments to them currently in effect; (3) Resolutions adopted by either its members or board of directors increasing or decreasing the n",
+                        "topic_match": "yes",
+                        "topic_match_reason": "O.C.G.A. \u00a7 14-3-1602 sets out the records a nonprofit corporation must keep and make available for member inspection and copying, including communications to members and financial statements. That is a member-requested disclosure, which fits the general disclosures topic and is not a resale disclosu"
+                    },
+                    "candidates": [
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "syfert.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "readingroom.law.gsu.edu",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "syfert.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:26:29-07:00",
+            "link_content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:26:29-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping.",
+            "admission_rejected_at": "2026-09-29T13:33:30-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "disclosures/general_disclosures": "2026-09-29T13:33:30-07:00"
+                }
+            },
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
+            "notes": "I could not retrieve the official Georgia General Assembly page, so this is the Justia 2024 code page. It says that, unless the instrument or bylaws provide otherwise, a quorum is present throughout a members' meeting if persons entitled to cast more than one-third of the votes are present at the beginning. The Justia snippet showed only the member-meeting sentence. The board-quorum sentence (one-half of board votes unless a larger percentage is specified) comes from the eLaws and Trellis copies. The section sets one quorum rule for all member meetings, so it covers director elections and owner votes alike. It has no separate rule for director elections and no adjourned-meeting quorum rule. The Act applies only to communities that have opted in (O.C.G.A. \u00a7 44-3-222). For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-103 (Georgia Condominium Act), which I saw only in the 2010 Justia copy. Nonprofit-corporation defaults may apply if the association is incorporated. I did not retrieve that statute, so I am not citing it.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-29T13:27:43-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:27:43-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:27:43-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
+                        "sections_observed": [
+                            "44-3-228"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 623,
+                        "excerpt_opening": "\u00a7 44-3-228 Presence of quorums at meetings Unless the instrument or bylaws provide otherwise, a quorum shall be deemed present throughout any meeting of the members of the association if persons entitled to cast more than one-third of the votes are present at the beginning of the meeting. Unless the instrument or bylaws specify a larger percentage, the presence of persons entitled to cast one-half",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets quorum thresholds for member meetings (more than one-third of votes, unless the instrument or bylaws provide otherwise) and for board meetings, which is what the election/quorum topic covers for director elections and owner votes."
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.lis.virginia.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "ga.elaws.us",
+                            "origin": "model_alternate",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "host": "trellis.law",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "readingroom.law.gsu.edu",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:27:43-07:00",
+            "link_content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:27:43-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code) \u2014 Standards of conduct for directors",
+            "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+            "notes": "I could not retrieve the official Georgia General Assembly page. Justia and FindLaw, which reproduce the section, are the sources. Subsection (a) requires directors to act in good faith with the care of an ordinarily prudent person in a like position. Subsection (b) lets directors rely on officers, employees or agents they reasonably believe are reliable and competent. Subsection (c) presumes a director's decision process was in good faith and with ordinary care. That presumption can be rebutted by evidence of gross negligence, meaning a gross deviation from the standard of care. Subsection (d)(4) says the section does not deprive a director of the business judgment rule. Subsection (d)(2) says it does not alter director liability under other Georgia law. A 2023 revision added (d)(5), which preserves O.C.G.A. \u00a7 51-1-20 for nonprofit directors, according to the State Bar summary. I did not retrieve the text of (d)(5). The section applies to HOAs incorporated as Georgia nonprofit corporations. The Georgia Property Owners' Association Act has no separate business judgment provision in what I retrieved, and I did not search it specifically. The Justia page was labeled 2024, and I did not confirm it is the latest version.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.82,
+            "discovered_at": "2026-09-29T13:34:37-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.82,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:34:37-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:34:37-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code \u2013 Standards of Conduct for Directors)",
+                        "sections_observed": [
+                            "14-3-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2719,
+                        "excerpt_opening": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duties as a director in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, a director may rely upon: (1) Officers, employees, or agents of the corp",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets the director standard of conduct (good faith, ordinary prudence), permits reliance on officers and experts, and creates a rebuttable presumption of good faith and ordinary care in decision-making. That presumption is the core of business judgment protection, and the rebuttal languag"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.gabar.org",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:30:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:30:11-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code, Standards of Conduct for Directors)",
+                        "sections_observed": [
+                            "14-3-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2719,
+                        "excerpt_opening": "\u00a7 14-3-830 Standards of conduct for directors (a) Unless a different standard is prescribed by law, a director shall perform his or her duties as a director in good faith and with the degree of care an ordinarily prudent person in a like position would exercise under similar circumstances. (b) In performing his or her duties, a director may rely upon: (1) Officers, employees, or agents of the corp",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched text of O.C.G.A. \u00a7 14-3-830 sets out the director standard of conduct: good faith and the care an ordinarily prudent person in a like position would exercise. It also covers reliance on others and a presumption of ordinary care, which directly addresses the duty of care standard."
+                    },
+                    "candidates": [
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.gabar.org",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:34:37-07:00",
+            "link_content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:34:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code \u2013 Standards of Conduct for Directors).",
+            "admission_rejected_at": "2026-09-29T13:34:37-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-29T13:33:09-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/business_judgment": "2026-09-29T13:34:37-07:00"
+                }
+            },
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Directors' action after disclosure of conflict or abstention by interested director). This works together with \u00a7\u00a7 14-3-860 and 14-3-861.",
+            "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c766df6afbd448fa3a657be39a66b8a7e354756eab4e533c9215ae48969e6831",
+            "notes": "Georgia has no HOA-specific conflict-of-interest statute in what I retrieved. HOAs incorporated as nonprofits are covered by Part 6 of Article 8 of the Nonprofit Corporation Code (\u00a7\u00a7 14-3-860 to 14-3-865). This part does not flatly prohibit self-dealing. It sets a safe harbor: a director's conflicting interest transaction is protected from being enjoined or set aside if it is approved by qualified directors after disclosure (\u00a7 14-3-862), approved by members (\u00a7 14-3-863), approved by the court (\u00a7 14-3-864), or shown to be fair to the corporation (\u00a7 14-3-861(b)). Section 14-3-862 requires a majority, and not fewer than two, of the qualified directors to vote after the interested director discloses. Section 14-3-861 is the operative judicial-action section. I could only retrieve its 2010 Justia version, so I did not cite it as the current text. Officers' conflicts are covered by \u00a7 14-3-865. The URL is Justia's page for \u00a7 14-3-862, labeled 2024 on the page. The FindLaw page is a second publisher of the same section. I did not retrieve the official Georgia General Assembly site.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T13:35:14-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:35:14-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:35:14-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
+                        "content_hash": "c766df6afbd448fa3a657be39a66b8a7e354756eab4e533c9215ae48969e6831",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Directors' action after disclosure of a conflicting interest transaction). It works together with \u00a7\u00a7 14-3-860 and 14-3-861.",
+                        "sections_observed": [
+                            "14-3-862",
+                            "14-3-860",
+                            "14-3-861"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 7989,
+                        "excerpt_opening": "\u00a7 14-3-862 Directors' action after disclosure of conflict or abstention by interested director (a) Directors' action respecting a transaction is effective for purposes of paragraph (1) of subsection (b) of Code Section 14-3-861 if the transaction received the affirmative vote of a majority (but not less than two) of those qualified directors on the board of directors or on a duly empowered committ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, O.C.G.A. \u00a7 14-3-862, sets out how director action on a conflicting-interest transaction becomes effective after disclosure or abstention, which is part of the statutory framework for conflict-of-interest and self-dealing rules. It directly supports the duty-of-loyalty topic, tho"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.georgia.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "readingroom.law.gsu.edu",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:35:14-07:00",
+            "link_content_hash": "c766df6afbd448fa3a657be39a66b8a7e354756eab4e533c9215ae48969e6831",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:35:14-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Directors' action after disclosure of a conflicting interest transaction). It works together with \u00a7\u00a7 14-3-860 and 14-3-861..",
+            "admission_rejected_at": "2026-09-29T13:35:14-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/duty_of_loyalty": "2026-09-29T13:35:14-07:00"
+                }
+            },
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "notes": "The retrieved text of subsection (d) requires the association to keep detailed minutes of all meetings of the members and of the board of directors. It also requires detailed financial records and any other books and records the law requires. The pages I retrieved do not say how quickly minutes must be made available or how long they must be kept, so the section covers only the recording duty. The POAA applies only to communities that have opted in by recording a declaration. Condominiums have a parallel provision, O.C.G.A. \u00a7 44-3-106(d) (https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Nonprofit associations are also subject to O.C.G.A. \u00a7 14-3-1602, which I did not retrieve from an official or code-publisher page. I could not retrieve the official Georgia legislative site. The URL is a Justia code-publisher page.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-29T13:30:44-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 44-3-231 covers association powers (employing agents, improvements, architectural approval, enforcement), not minutes recording or availability. The excerpt shows no subsection (d)(1) or any minutes provision."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:30:44-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:30:44-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
+                        "sections_observed": [
+                            "44-3-231"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association (a) Except to the extent prohibited by the instrument and subject to any restrictions and limitations specified therein, the association shall have the power to: (1) Employ, retain, dismiss, and replace agents and employees to exercise and discharge the powers and responsibilities of the association",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text of \u00a7 44-3-231 covers association powers (employing agents, improvements, architectural approval, enforcement), not minutes recording or availability. The excerpt shows no subsection (d)(1) or any minutes provision."
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:30:44-07:00",
+            "link_content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:30:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
+            "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
+            "notes": "The retrieved text of \u00a7 44-3-111 applies only to the first bona fide sale of a residential condominium unit. Among the items the seller must furnish is a budget that includes reserve line items: reserve for deferred maintenance, reserve for depreciation, and other reserves. It does not require a reserve study, a reserve balance statement, or a resale disclosure. I found no Georgia provision that requires reserve disclosure to members generally or on resales, and the Property Owners' Association Act (44-3-220 et seq.) has none that I retrieved. The only reserve-related member reporting I saw is \u00a7 44-3-230, which requires 'comprehensive reports' of finances and budget projections at the annual meeting. Pages retrieved were Justia and FindLaw code publishers, not the official Georgia site, and I did not retrieve the full text of subsection (b).",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T13:31:13-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:31:13-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:31:13-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
+                        "content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
+                        "sections_observed": [
+                            "44-3-111"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 44-3-111 Sales of residential condominium units for residential occupancy; information required to be furnished by seller; buyer's right to void contract; limitations period; attorney's fees; penalty for willful violation (a) This Code section shall apply only to the first bona fide sale of each residential condominium unit for residential occupancy by the buyer, any member of the buyer's family",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "readingroom.law.gsu.edu",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:31:13-07:00",
+            "link_content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:31:13-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "\u00a7 44-3-223",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+            "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
+            "topic_keys": [
+                "corp_structure/quasi_government",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T13:33:04-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:33:04-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:33:04-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "\u00a7 44-3-223",
+                        "sections_observed": [
+                            "44-3-223"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2234,
+                        "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers the association's quasi-governmental powers over members, including rulemaking, enforcement, fines, and suspension of voting and use rights, with limits on those powers. This speaks to the mini-government role beyond an ordinary business, though it does not address the business/go"
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:33:04-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:33:04-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "\u00a7 44-3-223",
+                        "sections_observed": [
+                            "44-3-223"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2234,
+                        "excerpt_opening": "\u00a7 44-3-223 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance Every lot owner and all those entitled to occupy a lot shall comply with all lawful provisions of the property owners' association instrument. In addition, any lot owner and all those entitled to occupy a lot shall comply with any reasonable rules or regulations adopted by the associatio",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section authorizes associations to impose and assess fines if and to the extent provided in the instrument, and limits the effect of fines (no impact on voting rights, no denial of lot access). It does not set specific fine amounts, but it does address statutory limits and guidance on fines."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:33:04-07:00",
+            "link_content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:33:04-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-29T13:33:04-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
+            "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "notes": "The retrieved pages show that subsection (d) requires the association to keep detailed minutes of member and board meetings. It also requires detailed, accurate financial records with itemized receipts and expenditures, and any other books and records needed to reflect the association's affairs. This is a record-keeping duty only. The pages I retrieved did not show a POA Act requirement for annual budget or financial disclosures, assessment-increase notices, reserve study or insurance summaries, or a member inspection right with deadlines. One secondary source (hopb.co, not official) says member inspection rights for incorporated associations come from O.C.G.A. \u00a7 14-3-1602 (five business days' written notice), and that \u00a7 44-3-227(c) requires copies of the articles and bylaws on request. I did not retrieve either section, so I have not verified them. Both URLs are Justia and FindLaw code-publisher pages, not the official Georgia legislative or LexisNexis site, which I did not retrieve. The Georgia Condominium Act (e.g., \u00a7 44-3-106) is a separate regime for condominiums and is not covered here.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-09-29T13:33:30-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 44-3-231 covers association powers (hiring agents, improvements, architectural approval, enforcement). The visible portion does not address required disclosures, deadlines, or member record requests, and subsection (d) does not appear in the excerpt."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:33:30-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:33:30-07:00",
+                        "verified_url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                        "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
+                        "sections_observed": [
+                            "44-3-231"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "\u00a7 44-3-231 Powers and duties of association; legal actions against agent or employee of association (a) Except to the extent prohibited by the instrument and subject to any restrictions and limitations specified therein, the association shall have the power to: (1) Employ, retain, dismiss, and replace agents and employees to exercise and discharge the powers and responsibilities of the association",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text of \u00a7 44-3-231 covers association powers (hiring agents, improvements, architectural approval, enforcement). The visible portion does not address required disclosures, deadlines, or member record requests, and subsection (d) does not appear in the excerpt."
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.fsresidential.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:33:30-07:00",
+            "link_content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+            "link_url_status": {
+                "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:33:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code), Directors' action after disclosure of conflict or abstention by interested director. It works with \u00a7\u00a7 14-3-860, 14-3-861 and 14-3-865.",
+            "url": "https://unicourt.github.io/cic-code-ga/transforms/ga/ocga/r70/gov.ga.ocga.title.14.html",
+            "last_verified": "2026-09-29T13:37:17-07:00",
+            "last_change_check": "2026-09-29T13:38:24-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0f59f9a2a394f4e6039e0ef9eb80ef62c2b445cddf3dc9ae53866b83861215af",
+            "notes": "Georgia has no general statutory duty of loyalty or flat self-dealing ban for nonprofit or HOA directors. Part 6 of Article 8 of the Nonprofit Corporation Code (\u00a7\u00a7 14-3-860 to 14-3-865) instead sets a disclosure-and-approval procedure. Under \u00a7 14-3-862(a), a director's conflicting interest transaction is effective for the purposes of \u00a7 14-3-861(b)(1) if a majority (and at least two) of the qualified directors approve it after required disclosure. Subsection (b) covers a director who cannot make full disclosure because of a duty of confidentiality. Under \u00a7 14-3-861, a transaction that follows this procedure, or the member-approval procedure in \u00a7 14-3-863, or is fair to the corporation, can't be enjoined, set aside, or made the basis of damages. Section 14-3-860 has the definitions. Section 14-3-865 applies the same approach to officers. I retrieved \u00a7 14-3-862 in full on Justia (2024 code) and FindLaw. I retrieved \u00a7 14-3-860 only as excerpts, and I did not retrieve the text of \u00a7 14-3-861 from an official or code-publisher page. The Nonprofit Corporation Code applies to HOAs only if they are incorporated as nonprofit corporations, and I did not retrieve anything about the Georgia Property Owners' Association Act. The \u00a7 14-3-862 pages I retrieved did not show a Georgia General Assembly page. I have not checked whether the 2024 Justia text is current.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T13:38:24-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (unicourt.github.io), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T13:38:24-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-29T13:38:24-07:00",
+                        "verified_url": "https://unicourt.github.io/cic-code-ga/transforms/ga/ocga/r70/gov.ga.ocga.title.14.html",
+                        "content_hash": "0f59f9a2a394f4e6039e0ef9eb80ef62c2b445cddf3dc9ae53866b83861215af",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Directors' action after disclosure of conflict or abstention by interested director)",
+                        "sections_observed": [
+                            "14-3-862"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2500,
+                        "excerpt_opening": "14-3-862. Directors' action after disclosure of conflict or abstention by interested director. Directors' action respecting a transaction is effective for purposes of paragraph (1) of subsection (b) of Code Section 14-3-861 if the transaction received the affirmative vote of a majority (but not less than two) of those qualified directors on the board of directors or on a duly empowered committee t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section is part of Georgia's director conflicting-interest provisions. It sets out how directors' action on a conflicted transaction becomes effective after disclosure or abstention, which is a safe-harbor rule for self-dealing and conflict-of-interest avoidance and fits the duty-of-loya"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.georgia.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "gov.georgia.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "independentsector.org",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
+                        },
+                        {
+                            "host": "syfert.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "unicourt.github.io",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T13:38:24-07:00",
+            "link_content_hash": "0f59f9a2a394f4e6039e0ef9eb80ef62c2b445cddf3dc9ae53866b83861215af",
+            "link_url_status": {
+                "https://unicourt.github.io/cic-code-ga/transforms/ga/ocga/r70/gov.ga.ocga.title.14.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T13:38:24-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Directors' action after disclosure of conflict or abstention by interested director).",
+            "admission_rejected_at": "2026-09-29T13:38:24-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/duty_of_loyalty": "2026-09-29T13:38:24-07:00"
+                }
+            },
+            "authority_tier": "secondary"
+        }
+    ],
     "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Georgia statute that gives a member a right to appeal, or to a hearing or reconsideration, when an architectural or design review application is denied. The Georgia Property Owners' Association Act (O.C.G.A. 44-3-220 to 44-3-235) has no such provision in the section list I saw. The Georgia Condominium Act (44-3-70 to 44-3-117) has none either. The closest provision is O.C.G.A. 44-3-106(a)(3). Search snippets show it lets a condominium association grant or withhold approval of exterior changes, or appoint an architectural control committee to do so. It sets no appeal or hearing procedure. I saw only a search snippet of that section, not the full page. Any appeal right therefore depends on the association's own declaration, bylaws or rules. I did not retrieve the full text of every section, so a narrow provision elsewhere in the Code could exist.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:24:14-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:24:30-07:00",
+            "recheck_after": "2026-10-29T13:24:30-07:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Georgia statute or regulation that sets a decision deadline for architectural review after an application is submitted. This covers both the Georgia Property Owners' Association Act (O.C.G.A. \u00a7 44-3-220 et seq.) and the Georgia Condominium Act. I retrieved no official legislative page, so this rests on secondary sources. One secondary guide (gethoabase.com) says neither the GPOAA nor the Nonprofit Corporation Code sets architectural review requirements, and that the timeline is left to the declaration. Another secondary guide (Cedar Management) points to \u00a7 44-3-231 as giving associations authority over exterior changes. That is a general power, not a deadline, and I did not retrieve the section text to check it. My searches did not reach the statute text itself, so a deadline provision I missed remains possible. Any timeline (such as 30-60 days or deemed-approved language) comes from the recorded declaration or covenants, not from state law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:24:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:24:58-07:00",
+            "recheck_after": "2026-10-29T13:24:58-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched section, O.C.G.A. \u00a7 44-3-101, covers declarant control of the association board and the turnover of control to unit owners. It says nothing about annual regular assessments, dues increase limits, or member-vote triggers for assessments.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:25:28-07:00",
+            "recheck_after": "2026-10-29T13:25:28-07:00",
+            "attempts": 1
+        },
         "assessments/special_assessment_procedures": {
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
@@ -19,6 +1861,314 @@
             "acts_searched": [],
             "checked_at": "2026-09-22T11:58:25-07:00",
             "recheck_after": "2026-10-22T11:58:25-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-100(a) (Georgia Condominium Act)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:25:40-07:00",
+            "recheck_after": "2026-10-29T13:25:40-07:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-75(c) (Georgia Condominium Act)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:25:49-07:00",
+            "recheck_after": "2026-10-29T13:25:49-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:26:07-07:00",
+            "recheck_after": "2026-10-29T13:26:07-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 14-3-1602 (Georgia Nonprofit Corporation Code) \u2013 Members' right to copy and inspect records",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:26:29-07:00",
+            "recheck_after": "2026-10-29T13:26:29-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-109(d) (Georgia Condominium Act)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:26:45-07:00",
+            "recheck_after": "2026-10-29T13:26:45-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no Georgia provision requiring secret ballots, double envelopes, or mail-ballot procedures for HOA or condominium elections. Section 44-3-224 is the closest provision. It only mentions voting 'by proxy, ballot, or written consent'. It also covers how joint owners of a lot vote and when proxies can be revoked or are void. The condominium counterpart is O.C.G.A. \u00a7 44-3-79, which says much the same. A secondary source (hoaweekly.com) says neither the Condominium Act nor the POAA mandates absentee or electronic ballots for board elections. I did not confirm this on an official page. Ballot procedures are left to each association's instrument and bylaws. The POAA is opt-in, so it applies only to communities that elected to be governed by it. The page I cite is Justia's copy, not the official Georgia legislative site. I did not retrieve the official site.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-224 (Georgia Property Owners' Association Act) \u2013 Voting at association meetings",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:26:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-229 (Georgia Property Owners' Association Act) \u2013 Persons deemed to be \"lot owner.\"",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:27:17-07:00",
+            "recheck_after": "2026-10-29T13:27:17-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Georgia provision on an inspector of elections. I checked the Georgia Condominium Act (O.C.G.A. 44-3-70 et seq.) and the Georgia Property Owners' Association Act (O.C.G.A. 44-3-220 et seq.). The closest sections are 44-3-79 (condominium voting) and 44-3-224 (POA voting at meetings). They cover how votes are cast and by proxy, not any inspector's role, qualifications or duties. I did not retrieve the text of 44-3-224 or 44-3-102. The only source that addressed the point directly was a secondary, non-official page (hoaweekly.com). It says Georgia does not require secret ballots or inspectors of election. Any inspector or teller role therefore appears to come only from an association's own bylaws or declaration, or from the Nonprofit Corporation Code (O.C.G.A. 14-3-101 et seq.). I did not retrieve or verify that code. My conclusion rests on not finding such a provision in the official-code search results, so it is not a full read of the statutes.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:27:25-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:27:43-07:00",
+            "recheck_after": "2026-10-29T13:27:43-07:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-230 (Georgia Property Owners' Association Act) \u2013 Frequency of meetings; notice",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:28:05-07:00",
+            "recheck_after": "2026-10-29T13:28:05-07:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Georgia statute or regulation that requires alternative dispute resolution before litigation in an HOA or condominium dispute. That covers the Georgia Condominium Act (O.C.G.A. \u00a7 44-3-70 et seq.) and the Georgia Property Owners' Association Act (O.C.G.A. \u00a7 44-3-220 et seq.). I found none of the features the topic describes: no certificate of compliance, no tolling of the limitations period, and no cost-shifting or court consideration of a refusal to participate. One secondary source (legalclarity.org, not an official site) says the Condominium Act does not prescribe mandatory mediation or arbitration and leaves this to the association's governing documents. I did not retrieve the full text of either Act from an official site, so this conclusion rests on search results and not on a line-by-line read of the statutes. Any pre-suit mediation or arbitration duty would therefore come from an association's recorded declaration or bylaws, or from general Georgia law such as court-annexed ADR rules. Those are outside the HOA statutes and were not searched.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:28:13-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "Georgia's statutes do not appear to prescribe a notice-and-hearing procedure for imposing fines. Section 44-3-223 says that if and to the extent the association's instrument provides, the association may impose fines. Those fines cannot affect voting rights. It may also suspend voting rights for unpaid assessments and suspend use of common areas. Any hearing or notice process therefore comes from the governing documents. The only statutory notice requirement I found is for injunctive relief: notice as the instrument provides, or 10 days' written notice if the instrument is silent. That requirement is not a pre-fine hearing. Condominium \u00a7 44-3-76 (https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/) works the same way: fines only as provided in the condominium instruments, with the same 10-day injunction notice. The Justia page for \u00a7 44-3-223 was cut off in the search results at the fines and suspension sentence. The full fines text comes from the FindLaw copy and the 2010 Justia version, and FindLaw notes its copy may not reflect the latest law. I did not open an official legislative (legis.ga.gov) page. Some secondary sources say \u00a7 44-3-226 requires a fine hearing. I could not verify that, and it conflicts with the statutory text I retrieved.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2013 compliance with the instrument and rules, and penalties for noncompliance. The related condominium provision is O.C.G.A. \u00a7 44-3-76.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:28:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:28:48-07:00",
+            "recheck_after": "2026-10-29T13:28:48-07:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Georgia statute or regulation that requires an association internal dispute resolution procedure like the one described. That procedure has no-fee participation, a designated director or committee, binding written agreements, and an annual disclosure. The closest provisions are the enforcement sections of the two Acts: O.C.G.A. \u00a7 44-3-76 (Condominium Act) and \u00a7 44-3-223 (Property Owners' Association Act). Both only say noncompliance is grounds for an action and let the association impose fines or suspensions if the instrument allows. Section 44-3-76 requires 10 days' written notice (or the notice in the instrument) before the association seeks injunctive relief, but that is a notice rule, not an IDR procedure. A secondary summary (LegalClarity) says the POAA does not mandate mediation or arbitration before litigation. I did not retrieve the official Georgia legislative site. The pages I saw were commercial code publishers and secondary sources, and my search budget ran out before I could confirm on an official source. My confidence rests on the absence of any IDR provision in the sections and summaries I saw, not on a full read of both Acts.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:28:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code) \u2013 Standards of Conduct for Directors",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:35:44-07:00",
+            "recheck_after": "2026-10-29T13:35:44-07:00",
+            "attempts": 2
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code, Standards of Conduct for Directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:29:21-07:00",
+            "recheck_after": "2026-10-29T13:29:21-07:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Part 6, Conflicting Interest Transactions): directors' action after disclosure of a conflict, or abstention by the interested director",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:39:51-07:00",
+            "recheck_after": "2026-10-29T13:39:51-07:00",
+            "attempts": 3
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 51-1-20 (Liability of Persons Serving Charitable Organizations and Public Entities While Acting in Good Faith)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:29:59-07:00",
+            "recheck_after": "2026-10-29T13:29:59-07:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 14-3-830(a) (Georgia Nonprofit Corporation Code, Standards of Conduct for Directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:36:24-07:00",
+            "recheck_after": "2026-10-29T13:36:24-07:00",
+            "attempts": 2
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Georgia statute on closed executive sessions for HOA or condominium boards. Neither the Georgia Condominium Act (O.C.G.A. 44-3-70 et seq.) nor the Georgia Property Owners' Association Act (44-3-220 et seq.) sets permitted topics or procedures for them. Secondary sources say neither Act requires board meetings to be open to members, so executive sessions are left to the bylaws, the declaration and the nonprofit corporation code. The Georgia Open Meetings Act (50-14-1 et seq.) has executive-session rules, but it covers government agencies, not private associations. I did not retrieve the text of the Condominium Act or POAA meeting sections (44-3-102, 44-3-103, 44-3-228, 44-3-230) from an official source. This conclusion therefore rests on secondary commentary and search results, not on a page-by-page reading of those sections.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:30:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The search results showed only meeting frequency and notice rules. Section 44-3-230 requires member meetings at least annually. It requires 21 days' notice for annual or regular meetings and 7 days' notice for others. The notice must state the time and place, and the purpose for a special meeting. The Georgia Condominium Act counterpart, \u00a7 44-3-102, has the same subject matter, but I only saw the start of its text (annual meetings under the bylaws), on the Justia 2010 and 2020 pages. Neither the Condominium Act nor the POA Act, in the sections I retrieved, provides an open-meeting right, a right for members to speak, a comment period, or rules of order. Any such rights would come from the association's bylaws or declaration, or from the Georgia nonprofit corporation code. I did not retrieve or check that code. Justia is a code publisher, not the official state site. I did not retrieve an official Georgia legislative page.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-230 (Georgia Property Owners' Association Act: frequency of member meetings; notice). This is the closest related provision. I found no Georgia statute that gives members a right to attend and speak at meetings.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:30:33-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text of \u00a7 44-3-231 covers association powers (employing agents, improvements, architectural approval, enforcement), not minutes recording or availability. The excerpt shows no subsection (d)(1) or any minutes provision.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:30:44-07:00",
+            "recheck_after": "2026-10-29T13:30:44-07:00",
             "attempts": 1
         },
         "meetings/notice_requirement": {
@@ -34,6 +2184,90 @@
             "checked_at": "2026-09-22T11:56:50-07:00",
             "recheck_after": "2027-01-01T00:00:00-08:00",
             "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 14-3-709 (Georgia Nonprofit Corporation Code, remote communication by members)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:30:58-07:00",
+            "recheck_after": "2026-10-29T13:30:58-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:31:13-07:00",
+            "recheck_after": "2026-10-29T13:31:13-07:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Georgia statute that sets a required reserve funding level or percentage. Neither the Georgia Condominium Act (O.C.G.A. 44-3-70 et seq.) nor the Property Owners' Association Act (44-3-220 et seq.) appears to set one. The closest provision is O.C.G.A. 44-3-80(d)(4). While the declarant controls the association, it requires reserve contributions to go into separate reserve accounts and bars using them for common expenses without a two-thirds owner vote. It does not set a funding level. That provision is on the Justia (2024 Code) and FindLaw pages returned in search results. Both are code publishers, and I did not retrieve an official legislative page. Secondary sources say the Condominium Act requires budgets to itemize reserves but sets no funding level. They also say the POA Act has no reserve requirement. I could not confirm either point from the statute text itself.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:31:23-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Georgia statute or regulation that requires a reserve study or sets its frequency or scope. This applies to both the Georgia Condominium Act (O.C.G.A. \u00a7 44-3-70 et seq.) and the Property Owners' Association Act (O.C.G.A. \u00a7 44-3-220 et seq.). The pages I retrieved are secondary sources (commercial and educational sites), not official legislative pages, and they consistently say there is no reserve-study mandate. They also say the POAA imposes no reserve obligation. One source says the Condominium Act requires operating-budget disclosures that itemize reserves. It cites \u00a7 44-3-111 for the resale disclosure and \u00a7 44-3-107 for the budget. I did not retrieve the text of either section from an official site. The only condominium section I retrieved was \u00a7 44-3-80, on a code publisher (FindLaw) and a 2010 Justia copy. It bars using reserve contributions to pay common expenses and does not require a study. I did not retrieve any official Georgia General Assembly page. This conclusion rests on secondary sources agreeing that no such statute exists, so the absence is not confirmed from the code text itself. Any reserve-study duty would come from an association's declaration or bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:31:31-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-76 (Georgia Condominium Act)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:31:44-07:00",
+            "recheck_after": "2026-10-29T13:31:44-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2013 Compliance with provisions of instrument and with rules and regulations; penalties for noncompliance",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-29T13:33:04-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
         }
     },
     "source_discovery": {
@@ -43,5 +2277,9 @@
             "host": "",
             "reason": "No code publisher displayed the cited section (8 tried)."
         }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-29T13:39:51-07:00",
+        "healthy": true
     }
 }

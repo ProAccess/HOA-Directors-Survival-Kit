@@ -49,7 +49,7 @@ That means a state- or province-specific Adaptive Topic can override broader fal
 
 Every jurisdiction package can hold multiple sources. Those sources should reflect the authority or best-practice basis for the Adaptive Topic content in that jurisdiction.
 
-The Sources tab lets you:
+The Jurisdiction Sources tab lets you:
 
 1. add and edit source entries
 2. mark a source as manually verified
@@ -135,14 +135,14 @@ Pending means the recommendation still needs a decision. It remains part of the 
 
 ## Working In The Sources Tab
 
-This section walks through the two situations you will actually face at the keyboard: setting up a jurisdiction that has nothing in it yet, and keeping an existing jurisdiction's sources healthy over time. Both happen in the Sources tab.
+This section walks through the two situations you will actually face at the keyboard: setting up a jurisdiction that has nothing in it yet, and keeping an existing jurisdiction's sources healthy over time. Both happen in the Jurisdiction Sources tab.
 
 ### Setting Up A New Jurisdiction
 
-Almost every jurisdiction you will ever need is already registered — the country and state/province list already covers the standard set. **Add Jurisdiction** exists only for the rare case where the jurisdiction genuinely is not in that list yet. If yours is already there, skip step 1 and start at step 2, in the **Setup** section of the Sources tab.
+Almost every jurisdiction you will ever need is already registered — the country and state/province list already covers the standard set. **Add Jurisdiction** exists only for the rare case where the jurisdiction genuinely is not in that list yet. If yours is already there, skip step 1 and start at step 2, in the **Setup** section of the Jurisdiction Sources tab.
 
 1. **Add the jurisdiction — only if it is not already registered.** Click **Add Jurisdiction** at the top right of the tab bar. Pick the country, then the state/province, or use the inline **+ Add new country** / **+ Add new region** fields if it genuinely does not exist in the list yet. This step only registers the jurisdiction; it adds no legal content.
-2. **Open the Sources tab and expand the jurisdiction.** A jurisdiction with no sources yet opens with an empty source list and a **Setup** section above it.
+2. **Open the Jurisdiction Sources tab and expand the jurisdiction.** A jurisdiction with no sources yet opens with an empty source list and a **Setup** section above it.
 3. **Choose your scope.** In the Setup section, click **Select Jurisdictions…** and **Select Topic/Subtopics…** to pick which state(s) and which subjects you want sources for. Leaving topics blank means all of them.
 4. **Check the preview, then click "New Search for Official Sources."** Below the button, a preview says what the search will do before anything is spent: for each state, how many subjects already have a verified source or a recent answer (both are skipped), how many will be searched, and roughly how many paid searches that means. "Which subjects" lists them. Ticking "Also re-search…" updates the preview to show what re-checking everything would add. The search asks AI to find an official statute, regulation, or court decision for each subject still needing one. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit. While it runs, the second line of the progress box reports how the previous subject turned out and ends with **Saved so far**, the number of sources added to this jurisdiction during the run.
 5. **Read the results.** Each row lands in one of a few states:
@@ -204,7 +204,7 @@ Acceptance does not lock the topic's actual text. To revise the wording, either 
 
 In the jurisdiction columns of the Topics table, a colored square means text exists for that topic at that level. A small **red dot** on the square's corner means the text exists but no source has been confirmed for that topic at that level. The text is not necessarily wrong, but it currently rests on general guidance or on nothing verified.
 
-To clear it, find and confirm a source for the topic in the Sources tab, then regenerate or review the topic's text against it.
+To clear it, find and confirm a source for the topic in the Jurisdiction Sources tab, then regenerate or review the topic's text against it.
 
 ## Troubleshooting Common Operator Problems
 
@@ -279,7 +279,7 @@ Rather than opening jurisdictions one at a time, the panel above the jurisdictio
 | A source you judge to be wrong | Its citation is the wrong body of law | Reject it; do not delete it — see "Reject A Wrong Source; Do Not Delete It" |
 | A search ends with "N item(s) need a look" | The automatic check found something in the saved sources | Open that jurisdiction's Sources accordion; the report is already there |
 | Accepted text is greyed out | The review is settled and locked for the audit trail | Edit the topic directly, or regenerate it for a new recommendation |
-| A red dot on a topic cell | The topic has text but no confirmed source at that level | Confirm a source in the Sources tab, then regenerate or review the text |
+| A red dot on a topic cell | The topic has text but no confirmed source at that level | Confirm a source in the Jurisdiction Sources tab, then regenerate or review the text |
 
 ## Chapter Draft Outline
 

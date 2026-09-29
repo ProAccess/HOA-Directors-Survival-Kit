@@ -10965,6 +10965,12 @@ $params = array_merge($_GET, $_POST, $params);
 
 $action = $params['action'] ?? '';
 
+// The session file lock serializes every request from this browser, so one state's long run
+// would stall another's. Only listJurisdictions persists session data (ownJurisdiction()).
+if ($action !== 'listJurisdictions' && session_status() === PHP_SESSION_ACTIVE) {
+    session_write_close();
+}
+
 switch ($action) {
 
     // ── READ ACTIONS (require legal_maint) ───────────────────────────────────

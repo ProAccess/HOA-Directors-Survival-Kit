@@ -1715,7 +1715,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             <li class="nav-item">
                 <a class="nav-link active" data-toggle="tab" href="#tab-review" role="tab"
                     title="See which jurisdictions are current, due soon, or overdue, then record author or attorney review decisions. Maintain jurisdiction source lists, run source verification, and review suggested legal content updates.">
-                    <i class="fa fa-calendar-check"></i> Sources
+                    <i class="fa fa-calendar-check"></i> Jurisdiction Sources
                 </a>
             </li>
             <li class="nav-item">
@@ -1886,7 +1886,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <div class="border rounded p-2 mb-3" style="background:#fbf7f2;border-color:#ddc9ae">
                                 <div class="d-flex align-items-center" style="gap:8px">
                                     <i class="fas fa-briefcase-medical" style="color:#8a5a1e"></i>
-                                    <strong id="estateHealthHeading" title="Runs the same three checks available in the Sources tab, across every jurisdiction selected above, instead of opening each one in turn.">Check Health of Selected Sources</strong>
+                                    <strong id="estateHealthHeading" title="Runs the same three checks available in the Jurisdiction Sources tab, across every jurisdiction selected above, instead of opening each one in turn.">Check Health of Selected Sources</strong>
                                 </div>
                                 <small class="text-muted d-block mt-1">Uses the <strong>Jurisdictions</strong> selected above. Each check always covers a jurisdiction's whole source library — the <strong>Topic/Subtopics</strong> selection above does not narrow these checks (it only scopes Search for Official Sources); narrowing would let a jurisdiction with real problems outside the selected topics look clean.</small>
                                 <div class="mt-2" style="font-size:0.9em">
@@ -1908,7 +1908,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-0" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckAutoFixes">
                                         <strong>Also do what the check does on its own: confirm acts, rebuild links, split and narrow sources, and repair flagged ones</strong>
-                                        <span class="text-muted"> — the same automatic steps the Sources tab's 'Check Source Health' runs. Uses AI: one search per state whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
+                                        <span class="text-muted"> — the same automatic steps the Jurisdiction Sources tab's 'Check Source Health' runs. Uses AI: one search per state whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
                                     </label>
                                     <label class="d-block mb-0 mt-1 ml-3" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchMissing">
@@ -4025,7 +4025,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const tidy = Number(d.to_tidy || 0);
             const tidyTitle = d.to_split + ' to split or narrow, ' + d.duplicates + ' duplicate(s) to merge' + (d.actions ? '; ' + d.actions + ' finding(s) need a look' : '') + '. Click to open.';
             const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" title="Governing acts confirmed.">\u2713</span>' :
-                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Sources tab, then click \'Check Source Health\' to confirm them. For several states at once, use \'Check Health of Selected Sources\' in \'Setup & Maintenance\' with \'Also do what the check does on its own\' ticked.">\u2717</span>');
+                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Jurisdiction Sources tab, then click \'Check Source Health\' to confirm them. For several states at once, use \'Check Health of Selected Sources\' in \'Setup & Maintenance\' with \'Also do what the check does on its own\' ticked.">\u2717</span>');
             const gapsTitle = d.uncovered + ' subject(s) with no source of this jurisdiction\'s own; a new search would make about ' + d.searches + ' paid search(es). Click to open.';
             return '<td id="ready-tidy-' + id + '" ' + open + ' title="' + escapeHtml(tidyTitle) + '">' + (tidy || d.actions ? '<strong>' + tidy + '</strong>' + (d.actions ? ' <span class="text-warning">!</span>' : '') : '<span class="text-success">\u2713</span>') + '</td>' +
                 '<td id="ready-acts-' + id + '" style="text-align:center">' + acts + '</td>' +
@@ -4477,7 +4477,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th style="text-align:center">Review <i class="fa fa-info-circle text-muted" title="Review may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th>' +
                 '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Turns green at ' + Math.round(_authorityGreenMinRatio() * 100) + '% or more. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status. The gauge\'s number and solid fill show the share of topics written for this jurisdiction; it turns green when every topic is. The lighter band beyond it shows topics inherited from the nation or global guidance. Inherited topics are complete too: that guidance already serves them, and writing a local copy would permanently shadow it. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
-                '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Sources tab, to run them."></i></th>' +
+                '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Jurisdiction Sources tab, to run them."></i></th>' +
                 '<th style="text-align:center" title="Most recent date \'Check Source Health\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
                 _reviewSortHeader('to_tidy', 'To tidy', 'Sources the check would still split or narrow, plus duplicate records it would merge. Running \'Check Source Health\' for this jurisdiction clears these.') +
                 '<th style="text-align:center" title="Whether this jurisdiction\'s governing acts are confirmed. Confirmed acts are searched one at a time, so each subject costs one search per act.">Acts</th>' +
@@ -7698,7 +7698,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (refreshErr) {
                 const details = String(refreshErr && refreshErr.message ? refreshErr.message : '').trim();
                 alert('Accepted changes were applied, but the Sources view did not refresh automatically.\n\n' +
-                    'Please reopen this jurisdiction in Sources to refresh the UI.' +
+                    'Please reopen this jurisdiction in Jurisdiction Sources to refresh the UI.' +
                     (details ? ('\n\nDetails: ' + details) : ''));
             }
 
@@ -10973,7 +10973,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: jKey,
                     layer,
                     record_id: recordId,
-                    note: 'Dismissed by operator from Sources tab.'
+                    note: 'Dismissed by operator from Jurisdiction Sources tab.'
                 });
                 await _loadCheckResults(jKey, true);
             } catch (e) {
@@ -13881,7 +13881,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
                     if (healthChecked > 0) {
                         msg += healthNeedsLook > 0 ?
-                            ' Saved sources were checked automatically: ' + healthNeedsLook + ' item(s) need a look. See \'Check Source Health\' in the Sources tab.' :
+                            ' Saved sources were checked automatically: ' + healthNeedsLook + ' item(s) need a look. See \'Check Source Health\' in the Jurisdiction Sources tab.' :
                             ' Saved sources were checked automatically: no problems found.';
                     }
                     if (!resultsSaved) {

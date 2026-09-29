@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Virginia",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-26T14:36:36-07:00",
+    "last_verified": "2026-09-29T14:00:35-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -39,6 +39,8 @@
                     "checked_at": "2026-09-26T11:31:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1805 (no page could be found that displays it); Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline). No cited section addresses architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T10:32:03-07:00",
             "admission_rejected_by": "auto_split",
@@ -94,6 +96,8 @@
                     "checked_at": "2026-09-26T11:31:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); Va. Code \u00a7 55.1-1965 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures). No cited section addresses assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T10:32:17-07:00",
             "admission_rejected_by": "auto_split",
@@ -154,6 +158,8 @@
                     "checked_at": "2026-09-26T11:31:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1815 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care); Va. Code \u00a7 55.1-1816 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care); Va. Code \u00a7 55.1-1941 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care). No cited section addresses corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T11:14:58-07:00",
             "admission_rejected_by": "auto_split",
@@ -209,6 +215,8 @@
                     "checked_at": "2026-09-26T11:31:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-1820 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure); Va. Code \u00a7 55.1-1999 (no page could be found that displays it); Va. Code \u00a7 55.1-1965 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure). No cited section addresses disclosures/general_disclosures, disclosures/resale_disclosure, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T10:32:29-07:00",
             "admission_rejected_by": "auto_split",
@@ -271,6 +279,8 @@
                     "checked_at": "2026-09-26T11:31:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1816. Not carried over: Va. Code \u00a7 55.1-1817 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline, meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings); Va. Code \u00a7 55.1-1942 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline, meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings). No cited section addresses election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline, meetings/virtual_meetings, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T11:16:06-07:00",
             "admission_rejected_by": "auto_split",
@@ -328,6 +338,8 @@
                     "checked_at": "2026-09-26T11:31:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1959. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1821 (no page could be found that displays it). No cited section addresses enforcement/adrs, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T10:32:42-07:00",
             "admission_rejected_by": "auto_split",
@@ -383,6 +395,8 @@
                     "checked_at": "2026-09-26T11:31:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1826; Va. Code \u00a7 55.1-1965.",
             "admission_rejected_at": "2026-09-26T10:32:58-07:00",
             "admission_rejected_by": "auto_split",
@@ -437,6 +451,8 @@
                     "checked_at": "2026-09-26T11:31:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1959. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1821 (no page could be found that displays it). No cited section addresses rules/amendment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T10:33:03-07:00",
             "admission_rejected_by": "auto_split",
@@ -485,6 +501,8 @@
                     "checked_at": "2026-09-26T15:29:43-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -530,6 +548,8 @@
                     "checked_at": "2026-09-26T15:29:44-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code Ann \u00a7 55.1-1817 (its own text does not address assessments/regular_assessment_procedures, election/quorum); Va. Code Ann \u00a7 55.1-1955 (no page could be found that displays it). No cited section addresses assessments/regular_assessment_procedures, election/quorum, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T10:33:08-07:00",
             "admission_rejected_by": "auto_split",
@@ -578,6 +598,8 @@
                     "checked_at": "2026-09-26T15:29:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -622,6 +644,8 @@
                     "checked_at": "2026-09-26T15:29:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code Ann \u00a7 55.1-1835. Not carried over: Va. Code Ann \u00a7 55.1-1980 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-26T10:33:11-07:00",
             "admission_rejected_by": "auto_split",
@@ -672,6 +696,8 @@
                     "checked_at": "2026-09-26T15:29:46-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -726,6 +752,8 @@
                     "checked_at": "2026-09-26T15:29:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 54.1-2354.4. Not carried over: Va. Code \u00a7 55.1-1819 (no page could be found that displays it); Va. Code \u00a7 55.1-1959 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-26T10:33:20-07:00",
             "admission_rejected_by": "auto_split",
@@ -946,6 +974,8 @@
                     "checked_at": "2026-09-26T15:29:48-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1128,6 +1158,8 @@
                     "checked_at": "2026-09-26T15:29:49-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1269,6 +1301,8 @@
                     "checked_at": "2026-09-26T15:29:49-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1348,6 +1382,8 @@
                     "checked_at": "2026-09-26T15:29:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1427,6 +1463,8 @@
                     "checked_at": "2026-09-26T15:29:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1516,6 +1554,8 @@
                     "checked_at": "2026-09-26T15:29:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1600,6 +1640,8 @@
                     "checked_at": "2026-09-26T15:29:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1768,6 +1810,8 @@
                     "checked_at": "2026-09-26T15:29:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1977,6 +2021,8 @@
                     "checked_at": "2026-09-26T15:29:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Va. Code \u00a7 55.1-1819. No cited section addresses architectural/approval_authority, corp_structure/governing_hierarchy, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T12:12:28-07:00",
             "admission_rejected_by": "auto_split",
@@ -2067,6 +2113,8 @@
                     "checked_at": "2026-09-26T15:29:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2150,6 +2198,8 @@
                     "checked_at": "2026-09-26T15:29:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2233,6 +2283,8 @@
                     "checked_at": "2026-09-26T15:29:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2316,6 +2368,8 @@
                     "checked_at": "2026-09-26T15:29:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2400,6 +2454,8 @@
                     "checked_at": "2026-09-26T15:29:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2483,6 +2539,8 @@
                     "checked_at": "2026-09-26T15:29:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2567,6 +2625,8 @@
                     "checked_at": "2026-09-26T15:29:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2652,6 +2712,8 @@
                     "checked_at": "2026-09-26T15:29:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2737,6 +2799,8 @@
                     "checked_at": "2026-09-26T15:30:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2820,6 +2884,8 @@
                     "checked_at": "2026-09-26T15:30:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2905,6 +2971,8 @@
                     "checked_at": "2026-09-26T15:30:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2990,6 +3058,8 @@
                     "checked_at": "2026-09-26T15:30:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3074,6 +3144,8 @@
                     "checked_at": "2026-09-26T15:30:05-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3157,6 +3229,8 @@
                     "checked_at": "2026-09-26T15:30:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3281,6 +3355,8 @@
                     "checked_at": "2026-09-26T15:30:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3369,6 +3445,8 @@
                     "checked_at": "2026-09-26T15:30:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3492,6 +3570,8 @@
                     "checked_at": "2026-09-26T15:30:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Va. Code \u00a7 55.1-2134 (its own text does not address fiduciary/business_judgment, fiduciary/duty_of_loyalty). No cited section addresses fiduciary/business_judgment, fiduciary/duty_of_loyalty, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T12:12:39-07:00",
             "admission_rejected_by": "auto_split",
@@ -3581,6 +3661,8 @@
                     "checked_at": "2026-09-26T15:30:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3666,6 +3748,8 @@
                     "checked_at": "2026-09-26T15:30:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3749,6 +3833,8 @@
                     "checked_at": "2026-09-26T15:30:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3824,6 +3910,8 @@
                     "checked_at": "2026-09-26T15:30:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3911,6 +3999,8 @@
                     "checked_at": "2026-09-26T15:30:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3994,6 +4084,178 @@
                     "checked_at": "2026-09-26T15:30:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-1931 (Virginia Condominium Act, Alterations within units), subsection A",
+            "url": "https://law.lis.virginia.gov/vacode/55.1-1931/",
+            "last_verified": "2026-09-29T14:00:21-07:00",
+            "last_change_check": "2026-09-29T14:00:21-07:00",
+            "last_verified_method": "",
+            "content_hash": "6feac38870efb58b44eac5fc7aa06be2469f59a085459c651420420e67201a67",
+            "notes": "Subsection A lets a unit owner make improvements or alterations within the unit unless the condominium instruments restrict them. It bars any change to the exterior appearance of a unit or any other part of the condominium, except to the extent and on the conditions the condominium instruments specify. That makes the declaration and bylaws the source of any architectural approval authority. The Act has no dedicated architectural review committee provision. I did not retrieve the text of any other Condominium Act section that expressly creates or governs such a body. Related sections I saw only in search snippets are \u00a7 55.1-1956 (control of common elements) and the executive board's rulemaking power over common elements, which I did not confirm.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-29T14:00:21-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:00:21-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:00:21-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/55.1-1931/",
+                        "content_hash": "6feac38870efb58b44eac5fc7aa06be2469f59a085459c651420420e67201a67",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1931 (Virginia Condominium Act, Alterations within units), subsection A",
+                        "sections_observed": [
+                            "55.1-1931"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1245,
+                        "excerpt_opening": "\u00a7 55.1-1931. Alterations within units.A. Except to the extent prohibited, restricted, or limited by the condominium instruments, any unit owner may make any improvements or alterations within his unit that do not impair the structural integrity of any structure or otherwise lessen the support of any portion of the condominium. However, no unit owner shall do anything that would change the exterior",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 55.1-1931(A) is part of the Virginia Condominium Act. It lets owners alter the interior of their units but bars changes to exterior appearance except as the condominium instruments allow and subject to their conditions. That gives the statutory basis for architectural approval authority, whi"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.lis.virginia.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:00:21-07:00",
+            "link_content_hash": "6feac38870efb58b44eac5fc7aa06be2469f59a085459c651420420e67201a67",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1931/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:00:21-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Va. Code \u00a7 55.1-1913 (Virginia Condominium Act) \u2014 Complementarity of condominium instruments; controlling construction",
+            "url": "https://law.lis.virginia.gov/vacode/55.1-1913/",
+            "last_verified": "2026-09-29T14:00:35-07:00",
+            "last_change_check": "2026-09-29T14:00:35-07:00",
+            "last_verified_method": "",
+            "content_hash": "66c5474b01dbfd7e3eac5d269b254be1b011500d379fddfff6282285cfb2d82a",
+            "notes": "The retrieved page says that if the condominium instruments (declaration, bylaws, plats and plans) conflict, the declaration controls. Particular provisions control more general ones. A construction consistent with the statute controls over any inconsistent construction. Related \u00a7 55.1-1902 says the chapter's provisions cannot be varied by agreement, but I retrieved that text only in search snippets, not on its own section page. The Act does not set a full ranking of statute, declaration, bylaws and rules in one place. Its definition of 'condominium instruments' does not include rules and regulations, so the section does not rank rules. That is why governs_topic is 'partial'.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-29T14:00:35-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-29T14:00:35-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-29T14:00:35-07:00",
+                        "verified_url": "https://law.lis.virginia.gov/vacode/55.1-1913/",
+                        "content_hash": "66c5474b01dbfd7e3eac5d269b254be1b011500d379fddfff6282285cfb2d82a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Va. Code \u00a7 55.1-1913 (Virginia Condominium Act) \u2014 Complementarity of condominium instruments; controlling construction",
+                        "sections_observed": [
+                            "55.1-1913"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 685,
+                        "excerpt_opening": "\u00a7 55.1-1913. Complementarity of condominium instruments; controlling construction.The condominium instruments shall be construed together and shall be deemed to incorporate one another to the extent that any requirement of this chapter as to the content of one shall be deemed satisfied if the deficiency can be cured by reference to any of the others. In the event of any conflict between the condom",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Va. Code \u00a7 55.1-1913 in the Condominium Act sets the priority among condominium instruments: the declaration controls over conflicting instruments, specific provisions control over general ones, and a construction consistent with the statute controls over any inconsistent one. This is the governing "
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.lis.virginia.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-29T14:00:35-07:00",
+            "link_content_hash": "66c5474b01dbfd7e3eac5d269b254be1b011500d379fddfff6282285cfb2d82a",
+            "link_url_status": {
+                "https://law.lis.virginia.gov/vacode/55.1-1913/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-29T14:00:35-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4033,20 +4295,21 @@
             "attempts": 3
         },
         "architectural/approval_authority": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Va. Code \u00a7 55.1-1819",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Va. Code \u00a7 55.1-1931 (Virginia Condominium Act, Alterations within units), subsection A",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
-            "regime": "poa",
+            "regime": "condominium",
             "acts_searched": [
+                "condominium",
                 "poa"
             ],
-            "checked_at": "2026-09-26T12:12:28-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-09-29T14:00:21-07:00",
+            "recheck_after": "2026-10-29T14:00:21-07:00",
+            "attempts": 2
         },
         "architectural/decision_timeline": {
             "status": "no_authority_found",
@@ -4133,20 +4396,21 @@
             "attempts": 1
         },
         "corp_structure/governing_hierarchy": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Va. Code \u00a7 55.1-1819 (Adoption and enforcement of rules)",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Va. Code \u00a7 55.1-1913 (Virginia Condominium Act) \u2014 Complementarity of condominium instruments; controlling construction",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
-            "regime": "poa",
+            "regime": "condominium",
             "acts_searched": [
+                "condominium",
                 "poa"
             ],
-            "checked_at": "2026-09-26T12:12:28-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-09-29T14:00:35-07:00",
+            "recheck_after": "2026-10-29T14:00:35-07:00",
+            "attempts": 2
         },
         "corp_structure/quasi_government": {
             "status": "admitted",
@@ -4391,22 +4655,22 @@
             "attempts": 2
         },
         "fiduciary/standard_of_care": {
-            "status": "blocked",
-            "reason_code": "search_failed",
-            "detail": "Web search error: max_uses_exceeded",
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no provision in the Virginia Property Owners' Association Act (Va. Code 55.1-1800 et seq.) that sets a director standard of care. I reviewed the chapter's section list on law.lis.virginia.gov and the text of \u00a7\u00a7 55.1-1800, 1815, 1816 and 1819. These cover definitions, records access, board meetings and rules enforcement. The Act mentions directors' 'fiduciary duty' only in the special-assessment liability shield. That shield is now in \u00a7 55.1-1825, formerly \u00a7 55-514. Secondary sources (a county legislative-update PDF, an HOA-hosted copy of the Act, and Justia's text of the repealed \u00a7 55-514) show it protects a director or officer when owners rescind a special assessment. It does not define a duty of care. I could not display the current text of \u00a7 55.1-1825 on the official site. Any duty-of-care standard for POA directors would come from outside the POA Act, such as the Virginia nonstock corporation statutes for an incorporated association. I did not retrieve those, so I have not cited them.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "cooperative",
+            "regime": "poa",
             "acts_searched": [
                 "condominium",
                 "cooperative",
                 "poa"
             ],
-            "checked_at": "2026-09-26T12:06:32-07:00",
-            "recheck_after": "2026-09-27T12:06:32-07:00",
-            "attempts": 3
+            "checked_at": "2026-09-29T14:00:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 4
         },
         "meetings/virtual_meetings": {
             "status": "admitted",
@@ -4450,7 +4714,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-26T15:30:49-07:00",
+        "checked_at": "2026-09-29T14:00:53-07:00",
         "healthy": true
     }
 }
