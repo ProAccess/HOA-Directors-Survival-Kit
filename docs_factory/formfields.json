@@ -3196,7 +3196,7 @@
     "num_homes": {
       "starts_new_group": true,
       "placeholder": "#Homes",
-      "type": "text",
+      "type": "number",
       "width": "cf_size_smaller",
       "hlpMsg": "Number of homes/units in the association.",
       "errCheck": "{requireFieldRange(num_homes, 2, 10000, \"This is not within the required range to qualify as a common interest development.\")}"

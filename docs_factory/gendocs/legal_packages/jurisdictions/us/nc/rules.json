@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 North Carolina",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-26T18:22:37-07:00",
+    "last_verified": "2026-09-28T18:13:01-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-102, 47F-3-107.1, 47C-3-102",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:43-07:00",
+            "last_change_check": "2026-09-28T18:11:43-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -46,6 +46,8 @@
                     "checked_at": "2026-09-24T17:31:29-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-102 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency); N.C. Gen. Stat \u00a7 47F-3-107.1 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency); N.C. Gen. Stat \u00a7 47C-3-102 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency). No cited section addresses architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:19:58-07:00",
             "admission_rejected_by": "auto_split",
@@ -72,8 +74,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-116.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:43-07:00",
+            "last_change_check": "2026-09-28T18:11:43-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -107,6 +109,8 @@
                     "checked_at": "2026-09-24T17:31:30-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47C-3-115; N.C. Gen. Stat \u00a7 47F-3-115. Not carried over: N.C. Gen. Stat \u00a7 47F-3-116 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures). No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:20:17-07:00",
             "admission_rejected_by": "auto_split",
@@ -133,8 +137,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47C-3-103",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -163,6 +167,8 @@
                     "checked_at": "2026-09-24T17:31:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-103 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government); N.C. Gen. Stat \u00a7 47C-3-103 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government). No cited section addresses corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:20:29-07:00",
             "admission_rejected_by": "auto_split",
@@ -189,8 +195,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109",
             "url": "https://www.ncleg.gov/Laws/GeneralStatuteSections/Chapter47F|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -228,6 +234,8 @@
                     "checked_at": "2026-09-24T17:31:33-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-118; N.C. Gen. Stat \u00a7 47C-3-118; N.C. Gen. Stat \u00a7 47C-4-109.",
             "admission_rejected_at": "2026-09-26T18:20:42-07:00",
             "admission_rejected_by": "auto_split",
@@ -254,8 +262,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-110, 47C-3-108, 47C-3-110",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-110.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-110.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -296,6 +304,8 @@
                     "checked_at": "2026-09-24T17:31:35-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-108 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); N.C. Gen. Stat \u00a7 47F-3-110 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); N.C. Gen. Stat \u00a7 47C-3-108 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); N.C. Gen. Stat \u00a7 47C-3-110 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline). No cited section addresses election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:21:19-07:00",
             "admission_rejected_by": "auto_split",
@@ -322,8 +332,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -353,6 +363,8 @@
                     "checked_at": "2026-09-24T17:31:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-107.1; N.C. Gen. Stat \u00a7 47C-3-102. No cited section addresses enforcement/adrs, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:21:36-07:00",
             "admission_rejected_by": "auto_split",
@@ -379,8 +391,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -416,6 +428,8 @@
                     "checked_at": "2026-09-24T17:31:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-103; N.C. Gen. Stat \u00a7 47C-3-103. Not carried over: N.C. Gen. Stat \u00a7 47F-3-118 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care).",
             "admission_rejected_at": "2026-09-26T18:22:09-07:00",
             "admission_rejected_by": "auto_split",
@@ -442,8 +456,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -479,6 +493,8 @@
                     "checked_at": "2026-09-24T17:31:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-108; N.C. Gen. Stat \u00a7 47C-3-108. Not carried over: N.C. Gen. Stat \u00a7 47F-3-109 (its own text does not address meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings). No cited section addresses meetings/executive_session, meetings/minutes_requirement, meetings/virtual_meetings, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:22:37-07:00",
             "admission_rejected_by": "auto_split",
@@ -505,8 +521,8 @@
         {
             "citation": "N.C. Gen. Stat. \u00a7\u00a7 47F-3-114, 47F-3-118, 47C-3-114",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-114.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html|https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-114.html",
-            "last_verified": "2026-09-26T18:19:27-07:00",
-            "last_change_check": "2026-09-26T18:19:27-07:00",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
@@ -540,6 +556,8 @@
                     "checked_at": "2026-09-24T17:31:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: N.C. Gen. Stat \u00a7 47F-3-114 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement); N.C. Gen. Stat \u00a7 47F-3-118 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement); N.C. Gen. Stat \u00a7 47C-3-114 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement). No cited section addresses reserves/disclosures, reserves/funding_standard, reserves/study_requirement, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-26T18:22:55-07:00",
             "admission_rejected_by": "auto_split",
@@ -566,9 +584,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47C-3-115",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html",
-            "last_verified": "2026-09-26T18:20:17-07:00",
-            "last_change_check": "2026-09-26T18:20:17-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "92625ca94be162caf47860fae48714e1ef1da3cfda8d03a0f33c64912e093d93",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -604,7 +622,8 @@
                         "excerpt_chars": 1913,
                         "excerpt_opening": "\u00a7 47C-3-115. Assessments for common expense. (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually by the association. (b) Except for assessments under subsections (c), (d), and (e), all common expenses must be assessed against all the",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section addresses assessments for common expenses, including how they are calculated and levied, which falls under the general topic of assessments purpose and requirements."
+                        "topic_match_reason": "This section addresses assessments for common expenses, including how they are calculated and levied, which falls under the general topic of assessments purpose and requirements.",
+                        "last_change_check": "2026-09-28T13:27:27-07:00"
                     },
                     "candidates": []
                 },
@@ -633,16 +652,25 @@
                         "excerpt_chars": 1913,
                         "excerpt_opening": "\u00a7 47C-3-115. Assessments for common expense. (a) Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter must be made at least annually by the association. (b) Except for assessments under subsections (c), (d), and (e), all common expenses must be assessed against all the",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section covers the authority and process for regular common expense assessments, including annual assessment requirement and allocation methods, matching the topic of regular assessment procedures."
+                        "topic_match_reason": "This section covers the authority and process for regular common expense assessments, including annual assessment requirement and allocation methods, matching the topic of regular assessment procedures.",
+                        "last_change_check": "2026-09-28T13:27:27-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:27-07:00",
+            "link_content_hash": "92625ca94be162caf47860fae48714e1ef1da3cfda8d03a0f33c64912e093d93",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-115.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:31-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -668,17 +696,18 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47F-3-115",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html",
-            "last_verified": "2026-09-26T18:20:17-07:00",
-            "last_change_check": "2026-09-26T18:20:17-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a7cccfa4f24fd7a3b3c47160a82e4064a3fdd0b6f199ce03d6e6f7d229f967ce",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-115, 47F-3-116, 47C-3-115 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
-                "assessments/regular_assessment_procedures"
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.5,
-            "discovered_at": "2026-09-26T18:20:17-07:00",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-28T17:54:28-07:00",
             "topic_discovery": {
                 "assessments/regular_assessment_procedures": {
                     "confidence": 0.5,
@@ -705,16 +734,63 @@
                         "excerpt_chars": 2209,
                         "excerpt_opening": "\u00a7 47F-3-115. Assessments for common expenses. (a) Except as otherwise provided in the declaration, until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments thereafter shall be made at least annually. (b) Except for assessments under subsections (c), (d), and (e) of this section, all comm",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section covers regular common expense assessment authority and process, including annual assessment requirement and allocation methods, matching the topic of regular assessment procedures."
+                        "topic_match_reason": "This section covers regular common expense assessment authority and process, including annual assessment requirement and allocation methods, matching the topic of regular assessment procedures.",
+                        "last_change_check": "2026-09-28T13:27:31-07:00"
                     },
                     "candidates": []
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:54:28-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:54:28-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html",
+                        "content_hash": "a7cccfa4f24fd7a3b3c47160a82e4064a3fdd0b6f199ce03d6e6f7d229f967ce",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-115 (Assessments for common expenses)",
+                        "sections_observed": [
+                            "47F-3-115"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2209,
+                        "excerpt_opening": "\u00a7 47F-3-115. Assessments for common expenses. (a) Except as otherwise provided in the declaration, until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments thereafter shall be made at least annually. (b) Except for assessments under subsections (c), (d), and (e) of this section, all comm",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.C.G.S. \u00a7 47F-3-115 is the Planned Community Act provision on assessments for common expenses. It covers how assessments are made and allocated, so it is the core statute for assessment authority. The fetched text is truncated, and the excerpt shows no special-assessment-specific vote triggers or l"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:54:28-07:00",
+            "link_content_hash": "a7cccfa4f24fd7a3b3c47160a82e4064a3fdd0b6f199ce03d6e6f7d229f967ce",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-115.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:54:28-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -740,9 +816,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47F-3-118",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html",
-            "last_verified": "2026-09-26T18:20:42-07:00",
-            "last_change_check": "2026-09-26T18:20:42-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -777,16 +853,25 @@
                         "excerpt_chars": 2652,
                         "excerpt_opening": "\u00a7 47F-3-118. Association records. (a) The association shall keep financial records sufficiently detailed to enable the association to comply with this Chapter. All financial and other records, including records of meetings of the association and executive board, shall be made reasonably available for examination by any lot owner and the lot owner's authorized agents as required in the bylaws and C",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section requires the association to disclose annual financial statements within 75 days and provide assessment statements upon request within set deadlines, matching the topic of required disclosures and deadlines."
+                        "topic_match_reason": "This section requires the association to disclose annual financial statements within 75 days and provide assessment statements upon request within set deadlines, matching the topic of required disclosures and deadlines.",
+                        "last_change_check": "2026-09-28T13:27:31-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:31-07:00",
+            "link_content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:31-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -812,9 +897,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47C-3-118",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html",
-            "last_verified": "2026-09-26T18:20:42-07:00",
-            "last_change_check": "2026-09-26T18:20:42-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9d82fab2e0768b504b5a2d0a21d5b02381bf319806cef4572e85adfda05c7b71",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -849,16 +934,25 @@
                         "excerpt_chars": 2733,
                         "excerpt_opening": "\u00a7 47C-3-118. Association records. (a) The association shall keep financial records sufficiently detailed to enable the association to comply with this chapter. All financial and other records, including records of meetings of the association and executive board, shall be made reasonably available for examination by any unit owner and the unit owner's authorized agents as required by the bylaws and",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section requires the association to provide annual financial statements within 75 days of fiscal year end, respond to owner records requests, and furnish assessment statements within 10 days, directly addressing required disclosures and deadlines."
+                        "topic_match_reason": "This section requires the association to provide annual financial statements within 75 days of fiscal year end, respond to owner records requests, and furnish assessment statements within 10 days, directly addressing required disclosures and deadlines.",
+                        "last_change_check": "2026-09-28T13:27:32-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:32-07:00",
+            "link_content_hash": "9d82fab2e0768b504b5a2d0a21d5b02381bf319806cef4572e85adfda05c7b71",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -884,9 +978,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47C-4-109",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html",
-            "last_verified": "2026-09-26T18:20:42-07:00",
-            "last_change_check": "2026-09-26T18:20:42-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9b8d04903bd1b4c033323c4cc69cb623d88c633d96d5ec5dd2f69140274303e3",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-118, 47C-3-118, 47C-4-109 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -921,16 +1015,25 @@
                         "excerpt_chars": 380,
                         "excerpt_opening": "\u00a7 47C-4-109. Resales of units. Except in the case of a sale where delivery of a public offering statement is required, or unless exempt under G.S. 47C-4-101(b), a unit owner shall furnish to a prospective purchaser before conveyance a statement setting forth the monthly common expense assessment and any other fees payable by unit owners. (1985 (Reg. Sess., 1986), c. 877, s. 1.)",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section directly addresses resale disclosure requirements, specifying documents/statements a unit owner must furnish to a prospective purchaser before conveyance."
+                        "topic_match_reason": "This section directly addresses resale disclosure requirements, specifying documents/statements a unit owner must furnish to a prospective purchaser before conveyance.",
+                        "last_change_check": "2026-09-28T13:27:32-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:32-07:00",
+            "link_content_hash": "9b8d04903bd1b4c033323c4cc69cb623d88c633d96d5ec5dd2f69140274303e3",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-109.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -956,9 +1059,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47F-3-107.1",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html",
-            "last_verified": "2026-09-26T18:21:36-07:00",
-            "last_change_check": "2026-09-26T18:21:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -995,7 +1098,8 @@
                         "excerpt_chars": 1720,
                         "excerpt_opening": "\u00a7 47F-3-107.1. Procedures for fines and suspension of planned community privileges or services. Unless a specific procedure for the imposition of fines or suspension of planned community privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any lot owner should be fined",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section specifies the required notice, hearing, and appeal procedures before fines or suspensions can be imposed, matching the due process topic."
+                        "topic_match_reason": "This section specifies the required notice, hearing, and appeal procedures before fines or suspensions can be imposed, matching the due process topic.",
+                        "last_change_check": "2026-09-28T13:27:32-07:00"
                     },
                     "candidates": []
                 },
@@ -1024,7 +1128,8 @@
                         "excerpt_chars": 1720,
                         "excerpt_opening": "\u00a7 47F-3-107.1. Procedures for fines and suspension of planned community privileges or services. Unless a specific procedure for the imposition of fines or suspension of planned community privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any lot owner should be fined",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section sets a statutory limit of $100 per day for fines and outlines the hearing procedure, directly addressing fine schedule guidance."
+                        "topic_match_reason": "This section sets a statutory limit of $100 per day for fines and outlines the hearing procedure, directly addressing fine schedule guidance.",
+                        "last_change_check": "2026-09-28T13:27:32-07:00"
                     },
                     "candidates": []
                 },
@@ -1053,16 +1158,25 @@
                         "excerpt_chars": 1720,
                         "excerpt_opening": "\u00a7 47F-3-107.1. Procedures for fines and suspension of planned community privileges or services. Unless a specific procedure for the imposition of fines or suspension of planned community privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any lot owner should be fined",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes the internal hearing/adjudicatory panel process, notice, opportunity to be heard, and appeal rights for fines and suspensions, which constitutes the internal dispute resolution procedure for the HOA."
+                        "topic_match_reason": "This section establishes the internal hearing/adjudicatory panel process, notice, opportunity to be heard, and appeal rights for fines and suspensions, which constitutes the internal dispute resolution procedure for the HOA.",
+                        "last_change_check": "2026-09-28T13:27:32-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:32-07:00",
+            "link_content_hash": "557960a69e667724542c362eea4020a32b0c5897baa32cbca934c297975a07ea",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-107.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1088,9 +1202,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47C-3-102",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html",
-            "last_verified": "2026-09-26T18:21:36-07:00",
-            "last_change_check": "2026-09-26T18:21:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "e91a0a173c3df1ecdbfacbbcd4ca577b7d60b4b661dfccafc9c001d976746f02",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-107.1, 47C-3-102 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -1125,16 +1239,25 @@
                         "excerpt_chars": 3457,
                         "excerpt_opening": "\u00a7 47C-3-102. Powers of unit owners' association. (a) Unless the declaration expressly provides to the contrary, the association, even if unincorporated, may do all of the following: (1) Adopt and amend bylaws and rules and regulations. (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners. (3) Hire and terminate managing a",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section (a)(11) sets the statutory fine cap ($100) for association rule violations, directly addressing fine schedule limits."
+                        "topic_match_reason": "Section (a)(11) sets the statutory fine cap ($100) for association rule violations, directly addressing fine schedule limits.",
+                        "last_change_check": "2026-09-28T13:27:33-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:33-07:00",
+            "link_content_hash": "e91a0a173c3df1ecdbfacbbcd4ca577b7d60b4b661dfccafc9c001d976746f02",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1160,9 +1283,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47F-3-103",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
-            "last_verified": "2026-09-26T18:22:09-07:00",
-            "last_change_check": "2026-09-26T18:22:09-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -1201,7 +1324,8 @@
                         "excerpt_chars": 3089,
                         "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes the good faith duty and directs officers/board members to the business judgment standards under G.S. 55A-8-42 and 55A-8-30, directly addressing business judgment rule protection and its limits for HOA governance."
+                        "topic_match_reason": "This section establishes the good faith duty and directs officers/board members to the business judgment standards under G.S. 55A-8-42 and 55A-8-30, directly addressing business judgment rule protection and its limits for HOA governance.",
+                        "last_change_check": "2026-09-28T13:27:33-07:00"
                     },
                     "candidates": []
                 },
@@ -1230,7 +1354,8 @@
                         "excerpt_chars": 3089,
                         "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section imposes good-faith and nonprofit-director standards of care on board members, incorporating fiduciary duty of due care and informed decision-making standards from G.S. 55A-8-30."
+                        "topic_match_reason": "This section imposes good-faith and nonprofit-director standards of care on board members, incorporating fiduciary duty of due care and informed decision-making standards from G.S. 55A-8-30.",
+                        "last_change_check": "2026-09-28T13:27:33-07:00"
                     },
                     "candidates": []
                 },
@@ -1259,7 +1384,8 @@
                         "excerpt_chars": 3089,
                         "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section requires officers and board members to act in good faith and follow nonprofit corporation fiduciary standards (duty of loyalty and care under G.S. 55A-8-30 and 55A-8-42), which underpins conflict-of-interest and self-dealing prohibitions."
+                        "topic_match_reason": "This section requires officers and board members to act in good faith and follow nonprofit corporation fiduciary standards (duty of loyalty and care under G.S. 55A-8-30 and 55A-8-42), which underpins conflict-of-interest and self-dealing prohibitions.",
+                        "last_change_check": "2026-09-28T13:27:33-07:00"
                     },
                     "candidates": []
                 },
@@ -1288,7 +1414,8 @@
                         "excerpt_chars": 3089,
                         "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes the good-faith duty standard and links officers/board members to nonprofit corporation liability standards, directly relevant to fiduciary liability exposure and the basis for D&O insurance context."
+                        "topic_match_reason": "This section establishes the good-faith duty standard and links officers/board members to nonprofit corporation liability standards, directly relevant to fiduciary liability exposure and the basis for D&O insurance context.",
+                        "last_change_check": "2026-09-28T13:27:33-07:00"
                     },
                     "candidates": []
                 },
@@ -1317,16 +1444,25 @@
                         "excerpt_chars": 3089,
                         "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section explicitly sets the duty of care standard for executive board members, incorporating the nonprofit corporation director standard under G.S. 55A-8-30."
+                        "topic_match_reason": "This section explicitly sets the duty of care standard for executive board members, incorporating the nonprofit corporation director standard under G.S. 55A-8-30.",
+                        "last_change_check": "2026-09-28T13:27:33-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:33-07:00",
+            "link_content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:34-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1352,9 +1488,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47C-3-103",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
-            "last_verified": "2026-09-26T18:22:09-07:00",
-            "last_change_check": "2026-09-26T18:22:09-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-103, 47F-3-118, 47C-3-103 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -1393,7 +1529,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes the fiduciary duty and good-faith diligent-care standard for board members, incorporating the nonprofit director standard (G.S. 55A-8-30), which is the statutory basis for business judgment rule protection and its limits."
+                        "topic_match_reason": "This section establishes the fiduciary duty and good-faith diligent-care standard for board members, incorporating the nonprofit director standard (G.S. 55A-8-30), which is the statutory basis for business judgment rule protection and its limits.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
                 },
@@ -1422,7 +1559,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes the fiduciary duty of executive board members to act in good faith with the diligence and care of ordinarily prudent persons, directly addressing the due diligence/informed-decision standard for HOA governance."
+                        "topic_match_reason": "This section establishes the fiduciary duty of executive board members to act in good faith with the diligence and care of ordinarily prudent persons, directly addressing the due diligence/informed-decision standard for HOA governance.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
                 },
@@ -1451,7 +1589,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes fiduciary duties for board members and officers, including duty of loyalty via good faith standards and cross-references to nonprofit director/officer duty statutes, directly addressing conflict-of-interest and self-dealing concerns."
+                        "topic_match_reason": "This section establishes fiduciary duties for board members and officers, including duty of loyalty via good faith standards and cross-references to nonprofit director/officer duty statutes, directly addressing conflict-of-interest and self-dealing concerns.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
                 },
@@ -1480,7 +1619,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section establishes fiduciary duties and standard of care for executive board members and officers, directly relevant to personal liability exposure and the fiduciary/liability context of HOA governance."
+                        "topic_match_reason": "This section establishes fiduciary duties and standard of care for executive board members and officers, directly relevant to personal liability exposure and the fiduciary/liability context of HOA governance.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
                 },
@@ -1509,16 +1649,25 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section explicitly states the fiduciary duty of care standard: officers and board members must act in good faith with the diligence and care ordinarily prudent persons would exercise in like positions, directly addressing the duty of care standard."
+                        "topic_match_reason": "This section explicitly states the fiduciary duty of care standard: officers and board members must act in good faith with the diligence and care ordinarily prudent persons would exercise in like positions, directly addressing the duty of care standard.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:34-07:00",
+            "link_content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:34-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1544,18 +1693,19 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47F-3-108",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html",
-            "last_verified": "2026-09-26T18:22:37-07:00",
-            "last_change_check": "2026-09-26T18:22:37-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
+                "election/timeline",
                 "meetings/member_participation",
                 "meetings/notice_requirement"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.5,
-            "discovered_at": "2026-09-26T18:22:37-07:00",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-28T17:56:41-07:00",
             "topic_discovery": {
                 "meetings/member_participation": {
                     "confidence": 0.5,
@@ -1582,7 +1732,8 @@
                         "excerpt_chars": 1753,
                         "excerpt_opening": "\u00a7 47F-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by lot owners having ten percent (10%), or any lower percentage specified in the bylaws, of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secreta",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 47F-3-108(b) specifically grants lot owners the right to attend and speak at executive board meetings, matching the topic of member participation in open meetings."
+                        "topic_match_reason": "Section 47F-3-108(b) specifically grants lot owners the right to attend and speak at executive board meetings, matching the topic of member participation in open meetings.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
                 },
@@ -1611,16 +1762,63 @@
                         "excerpt_chars": 1753,
                         "excerpt_opening": "\u00a7 47F-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by lot owners having ten percent (10%), or any lower percentage specified in the bylaws, of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secreta",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The section covers association meeting notice requirements in detail but states board (executive board) meetings are held 'as provided in the bylaws,' without specifying a statutory notice period or delivery method for board meetings specifically, which is the claimed topic."
+                        "topic_match_reason": "The section covers association meeting notice requirements in detail but states board (executive board) meetings are held 'as provided in the bylaws,' without specifying a statutory notice period or delivery method for board meetings specifically, which is the claimed topic.",
+                        "last_change_check": "2026-09-28T13:27:34-07:00"
                     },
                     "candidates": []
+                },
+                "election/timeline": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:56:41-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:56:41-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html",
+                        "content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C.G.S. \u00a7 47F-3-108 (Meetings)",
+                        "sections_observed": [
+                            "47F-3-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1753,
+                        "excerpt_opening": "\u00a7 47F-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by lot owners having ten percent (10%), or any lower percentage specified in the bylaws, of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secreta",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.C.G.S. \u00a7 47F-3-108(a) sets the required notice timeline for association meetings (10 to 60 days in advance), the delivery methods, and the required notice contents. That is the notice and preparation timeline for meetings, including election meetings."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:56:41-07:00",
+            "link_content_hash": "4ce88fc71f3d711cc5fa2544e8f6edfa2ade471291c44aabdc6490bd267a9835",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:56:41-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1646,9 +1844,9 @@
         {
             "citation": "N.C. Gen. Stat \u00a7 47C-3-108",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html",
-            "last_verified": "2026-09-26T18:22:37-07:00",
-            "last_change_check": "2026-09-26T18:22:37-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
             "notes": "Split on 2026-09-26 from: N.C. Gen. Stat. \u00a7\u00a7 47F-3-108, 47F-3-109, 47C-3-108 \u2014 Section-level draft mapping for NC; chapter entry URLs retained as official NCGS starting points for cited sections.",
             "topic_keys": [
@@ -1683,16 +1881,25 @@
                         "excerpt_chars": 1798,
                         "excerpt_opening": "\u00a7 47C-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent (20%) or any lower percentage specified in the bylaws of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secre",
                         "topic_match": "yes",
-                        "topic_match_reason": "This section covers member meetings, notice, and specifically member rights to attend and speak at executive board meetings, matching the topic."
+                        "topic_match_reason": "This section covers member meetings, notice, and specifically member rights to attend and speak at executive board meetings, matching the topic.",
+                        "last_change_check": "2026-09-28T13:27:35-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:35-07:00",
+            "link_content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:35-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1714,159 +1921,1430 @@
             },
             "repair_checked": [],
             "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-3-102 (Powers of owners' association)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "notes": "The search results did not turn up any Chapter 47F section that expressly creates or governs an architectural review committee or architectural approval of lot improvements. Section 47F-3-102 is the closest general grant of association power. Unless the articles or declaration provide otherwise, it lets the association adopt bylaws and rules (subd. 1) and regulate the use, maintenance, repair, replacement and modification of common elements (subd. 6). It also allows other powers necessary and proper for governance (subd. 17). Approval authority over lot exteriors appears to come from the recorded declaration and covenants rather than a specific 47F provision. The 47F-2-105 'contents of declaration' provision that would cover design-criteria authority appeared only in a Legislative Reporting Service bill summary, so I did not treat it as codified law. I did not retrieve or confirm any section of Chapter 47F that expressly covers architectural control.",
+            "topic_keys": [
+                "architectural/approval_authority",
+                "corp_structure/quasi_government"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-28T17:55:01-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:53:45-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:53:45-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+                        "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-102 (Powers of owners' association)",
+                        "sections_observed": [
+                            "47F-3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3243,
+                        "excerpt_opening": "\u00a7 47F-3-102. Powers of owners' association. Unless the articles of incorporation or the declaration expressly provides to the contrary, the association may do all of the following: (1) Adopt and amend bylaws and rules and regulations. (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from lot owners. (3) Hire and discharge managing age",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "corp_structure/quasi_government": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:55:01-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:55:01-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+                        "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-102 (Powers of owners' association)",
+                        "sections_observed": [
+                            "47F-3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3243,
+                        "excerpt_opening": "\u00a7 47F-3-102. Powers of owners' association. Unless the articles of incorporation or the declaration expressly provides to the contrary, the association may do all of the following: (1) Adopt and amend bylaws and rules and regulations. (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from lot owners. (3) Hire and discharge managing age",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 47F-3-102 lists the association's corporate-style powers (contracts, litigation, property, budgets, assessments, rules and fines). This is the chapter 47F provision that shows the association acting as both a business and a quasi-governmental body, so it addresses the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:55:01-07:00",
+            "link_content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:55:01-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: N.C. Gen. Stat \u00a7 47F-3-102. No cited section addresses architectural/approval_authority, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-28T18:11:55-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-28T18:11:55-07:00",
+                "outcome": "split",
+                "had_builder": true
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-3-101 (Organization of owners' association)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-101.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a94d5b7cf5e45e427df3f5214068842aa1e7a0ad1c3968447c76b16b07472ce7",
+            "notes": "The section says a lot owners' association must be incorporated no later than the date the first lot is conveyed. Its members must be exactly the lot owners. It also says every association created after the Chapter's effective date must be organized as a nonprofit corporation. The retrieved ncleg.gov snippets and the Chapter 47F full-text page show this text.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-28T17:54:35-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:54:35-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:54:35-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-101.html",
+                        "content_hash": "a94d5b7cf5e45e427df3f5214068842aa1e7a0ad1c3968447c76b16b07472ce7",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-101 (Organization of owners' association)",
+                        "sections_observed": [
+                            "47F-3-101"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 526,
+                        "excerpt_opening": "\u00a7 47F-3-101. Organization of owners' association. A lot owners' association shall be incorporated no later than the date the first lot in the planned community is conveyed. The membership of the association at all times shall consist exclusively of all the lot owners or, following termination of the planned community, of all persons entitled to distributions of proceeds under G.S. 47F-2-118. Every",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.C.G.S. \u00a7 47F-3-101 is a chapter 47F provision that requires the lot owners' association to be incorporated and organized as a nonprofit corporation, which directly addresses the legal entity type."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:54:35-07:00",
+            "link_content_hash": "a94d5b7cf5e45e427df3f5214068842aa1e7a0ad1c3968447c76b16b07472ce7",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-101.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:54:35-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-2-103 (Construction and validity of declaration and bylaws). Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails unless it is inconsistent with the Chapter. Subsection (a) makes the declaration, bylaws and articles enforceable only to the extent they are not inconsistent with Chapter 47F. This is read together with \u00a7 47F-1-104(a), which bars varying the Chapter by declaration or bylaws.",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-2-103.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "28204700bcfe41fddf56f010a4de7183b657fc38a3e73df80a5ae5135b17974d",
+            "notes": "The statute sets the order Chapter 47F, then declaration, then bylaws. It also treats the articles of incorporation as enforceable to the extent consistent with the Chapter. Section 47F-1-104(a) says the Chapter cannot be varied by the declaration or bylaws. Section 47F-1-108 says the Chapter controls over supplemental law, including the Nonprofit Corporation Act, where the two conflict. The retrieved pages do not say where rules or regulations rank against the bylaws or the articles of incorporation. Subsection (b) mentions rules only for the rule against perpetuities. Section 47F-2-103 is the single most direct provision on the hierarchy. The retrieved snippets of the ncleg.gov HTML and PDF pages for this section were partial but showed subsections (a) and (c) as quoted here.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-28T17:54:49-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:54:49-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:54:49-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-2-103.html",
+                        "content_hash": "28204700bcfe41fddf56f010a4de7183b657fc38a3e73df80a5ae5135b17974d",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-2-103 (Construction and validity of declaration and bylaws). Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails unless it is inconsistent with the Chapter. Subsection (a) makes the declaration, bylaws and articles enforceable only to the extent they are not inconsistent with Chapter 47F. This is read together with \u00a7 47F-1-104(a), which bars varying the Chapter by declaration or bylaws.",
+                        "sections_observed": [
+                            "47F-2-103"
+                        ],
+                        "sections_not_on_page": [
+                            "47F-1-104"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 1199,
+                        "excerpt_opening": "\u00a7 47F-2-103. Construction and validity of declaration and bylaws. (a) To the extent not inconsistent with the provisions of this Chapter, the declaration, bylaws, and articles of incorporation form the basis for the legal authority for the planned community to act as provided in the declaration, bylaws, and articles of incorporation, and the declaration, bylaws, and articles of incorporation are e",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched \u00a7 47F-2-103 text supports the claim: (a) makes the declaration, bylaws and articles enforceable only to the extent not inconsistent with Chapter 47F, and (c) says the declaration prevails over the bylaws unless it is inconsistent with the Chapter. That directly addresses the priority ord"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:54:49-07:00",
+            "link_content_hash": "28204700bcfe41fddf56f010a4de7183b657fc38a3e73df80a5ae5135b17974d",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-2-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:54:49-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-3-103(e) (Executive board members and officers), read with \u00a7 47F-3-103(b) and \u00a7 47F-3-106",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+            "notes": "Chapter 47F has no detailed candidate-eligibility or disqualification rules. There is nothing on felony convictions, self-nomination, term limits, or co-owners of the same lot. Section 47F-3-103(e) requires the lot owners to elect an executive board of at least three members, at least a majority of whom must be lot owners, no later than the end of declarant control. Section 47F-3-103(b) says the executive board cannot act unilaterally to elect board members or to set their qualifications or terms. Under the chapter text I retrieved, \u00a7 47F-3-106 has the bylaws set the qualifications, terms of office, and manner of electing and removing board members. Any other candidate qualification or disqualification rules therefore come from the association's bylaws or declaration. I did not open \u00a7 47F-3-106 on its own page. I saw it only in the chapter-level text, so it is not the cited section.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-28T17:55:52-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:55:52-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:55:52-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html",
+                        "content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-103(e) (Executive board members and officers), read with \u00a7 47F-3-103(b) and \u00a7 47F-3-106",
+                        "sections_observed": [
+                            "47F-3-103"
+                        ],
+                        "sections_not_on_page": [
+                            "47F-3-106"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3089,
+                        "excerpt_opening": "\u00a7 47F-3-103. Executive board members and officers. (a) Except as provided in the declaration, in the bylaws, in subsection (b) of this section, or in other provisions of this Chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall discharge their duties in good faith. Officers shall ac",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:55:52-07:00",
+            "link_content_hash": "7802e44479d7dea59db9dff0e44e2197a57c427c5a6d69f0a777c78e618d5130",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:55:52-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-3-109 (Quorums)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3311cbded3363fe497e9b24cd592afdeb883456e552a1260926ecb01ce429193",
+            "notes": "Unless the bylaws provide otherwise, the association has a quorum if owners entitled to cast 10% of the votes for electing the executive board are present in person or by proxy at the start of the meeting. Unless the bylaws set a larger percentage, an executive board quorum is 50% of board votes. If a meeting is adjourned for lack of a quorum, the quorum at the next meeting is one-half of the prior requirement, and this halving repeats until a quorum is present. The Justia alternate is the 2009 version of the section. The current ncleg.gov page shows the same text for these provisions. Separately, \u00a7 47F-3-103 requires no quorum at the budget ratification meeting. I did not retrieve that section's own page, so I did not cite it as the primary source.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.95,
+            "discovered_at": "2026-09-28T17:56:30-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.95,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:56:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:56:30-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html",
+                        "content_hash": "3311cbded3363fe497e9b24cd592afdeb883456e552a1260926ecb01ce429193",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-109 (Quorums)",
+                        "sections_observed": [
+                            "47F-3-109"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1220,
+                        "excerpt_opening": "\u00a7 47F-3-109. Quorums. (a) Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons entitled to cast ten percent (10%) of the votes which may be cast for election of the executive board are present in person or by proxy at the beginning of the meeting. (b) Unless the bylaws specify a larger percentage, a quorum is deemed present throughout any me",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.C.G.S. \u00a7 47F-3-109 sets quorum for association meetings (10% of votes for electing the executive board, present in person or by proxy), board quorum, and reduced quorum at adjourned meetings. This directly addresses quorum thresholds for director elections and owner votes under chapter 47F."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:56:30-07:00",
+            "link_content_hash": "3311cbded3363fe497e9b24cd592afdeb883456e552a1260926ecb01ce429193",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-109.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:56:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-3-118(a) (Association records)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
+            "notes": "Subsection (a) says all financial and other records, including records of meetings of the association and executive board, must be made reasonably available for examination by any lot owner and the owner's authorized agents. The bylaws and Chapter 55A set the terms of that access. The retrieved text does not expressly require minutes to be taken, and it sets no retention period or deadline for making minutes available. It covers only availability, not the recording duty. It is the closest chapter 47F provision. The ncleg.gov page text was retrieved only as a truncated excerpt, and the FindLaw copy is dated Jan 2023.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-28T17:58:05-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:58:05-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:58:05-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html",
+                        "content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-118(a) (Association records)",
+                        "sections_observed": [
+                            "47F-3-118"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2652,
+                        "excerpt_opening": "\u00a7 47F-3-118. Association records. (a) The association shall keep financial records sufficiently detailed to enable the association to comply with this Chapter. All financial and other records, including records of meetings of the association and executive board, shall be made reasonably available for examination by any lot owner and the lot owner's authorized agents as required in the bylaws and C",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 47F-3-118(a) requires the association to keep records, expressly including records of meetings of the association and executive board, and to make them reasonably available for owner examination. This covers minutes recording and availability."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:58:05-07:00",
+            "link_content_hash": "4c62f274429818cece98e532830cc8d090c0b9925c85e2318ab8f126cc826c14",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-118.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:58:05-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47C-3-108 (Meetings)",
+            "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_47c/gs_47c-3-108.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
+            "notes": "Only search-result excerpts of \u00a7 47C-3-108 were retrieved, not the full section. The excerpts cover the annual and special meeting requirement, notice by mail, hand delivery or electronic means, and the rule that notice must state the time and place of the meeting. They also cover default use of Robert's Rules of Order. The excerpts show no provision that expressly authorizes virtual or hybrid meetings, deems remote participants present, or sets identity-verification or voting procedures. The history line lists amendments by S.L. 2020-52 s. 8 and S.L. 2025-25, and I could not read what either changed, so the current text may contain remote-meeting language I did not see. A 2021 bill (H320) proposed adding remote-participation language to this section, but I could not confirm it was enacted. I found no other chapter 47C section addressing virtual meetings. Verify the full current text of \u00a7 47C-3-108 at the URL.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-09-28T17:58:37-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:58:37-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:58:37-07:00",
+                        "verified_url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_47c/gs_47c-3-108.html",
+                        "content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-3-108 (Meetings)",
+                        "sections_observed": [
+                            "47C-3-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1798,
+                        "excerpt_opening": "\u00a7 47C-3-108. Meetings. (a) A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having twenty percent (20%) or any lower percentage specified in the bylaws of the votes in the association. Not less than 10 nor more than 60 days in advance of any meeting, the secre",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:58:37-07:00",
+            "link_content_hash": "de02ccdbc8e14ecfef42485373e8737568cef7fc2841f7c299ff972d1286826b",
+            "link_url_status": {
+                "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_47c/gs_47c-3-108.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:58:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47C-4-103(a)(5)(a) (Public offering statement; general provisions)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-103.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e712dc4c2b5250dce27f699809b00e778eb18650d4038fb04a5546071ca40831",
+            "notes": "Under \u00a7 47C-4-103(a)(5), the declarant's public offering statement must include a budget. That budget must state the amount included as a reserve for repairs and replacement, or state that there is no such amount. This covers only the initial sale by the declarant or other seller who must deliver a public offering statement. It does not require a reserve study, a component-by-component replacement cost, a reserve balance, or a notice that reserves are unfunded. The resale provision, \u00a7 47C-4-109, as shown in the FindLaw excerpt I retrieved, requires only a statement of the monthly common expense assessment and other fees. I did not retrieve the ncleg.gov page for \u00a7 47C-4-109, so I cannot confirm its full text. A separate provision, \u00a7 47C-3-103(c), requires the executive board to give unit owners a summary of any adopted budget within 30 days. The ncleg.gov excerpt I retrieved does not show that summary's contents, so I cannot say whether it covers reserves.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-28T17:59:10-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T17:59:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-28T17:59:10-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-103.html",
+                        "content_hash": "e712dc4c2b5250dce27f699809b00e778eb18650d4038fb04a5546071ca40831",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-4-103(a)(5)(a) (Public offering statement; general provisions)",
+                        "sections_observed": [
+                            "47C-4-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-4-103. Public offering statement; general provisions. (a) A public offering statement must contain or fully and accurately disclose: (1) The name and principal address of the declarant and of the condominium; (2) A general description of the condominium, including to the extent possible, the types, number, and declarant's schedule of commencement and completion of construction of buildings a",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section is the public offering statement provision and item (5) begins the budget disclosure, which likely includes reserve disclosure. The fetched text cuts off before the sub-items (a) and any mention of reserves, so it can't be confirmed that (a)(5)(a) addresses reserves."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T17:59:10-07:00",
+            "link_content_hash": "e712dc4c2b5250dce27f699809b00e778eb18650d4038fb04a5546071ca40831",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-4-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T17:59:10-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47F-3-102(1) (Powers of owners' association)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "notes": "Section 47F-3-102(1) says that, unless the articles of incorporation or declaration provide otherwise, the association may adopt and amend bylaws and rules and regulations. The retrieved text sets no procedural steps for adopting or amending rules. It has no notice period, no owner comment or petition right, and no open-meeting requirement. Any such procedure would come from the declaration, bylaws, or the Nonprofit Corporation Act, which I did not retrieve. I did not search for other Chapter 47F sections, so I cannot rule out a separate procedural provision in the chapter. This section therefore covers only the authority to adopt and amend rules.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-28T18:00:27-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:00:27-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:00:27-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+                        "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47F-3-102(1) (Powers of owners' association)",
+                        "sections_observed": [
+                            "47F-3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3243,
+                        "excerpt_opening": "\u00a7 47F-3-102. Powers of owners' association. Unless the articles of incorporation or the declaration expressly provides to the contrary, the association may do all of the following: (1) Adopt and amend bylaws and rules and regulations. (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from lot owners. (3) Hire and discharge managing age",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.C.G.S. \u00a7 47F-3-102(1) expressly authorizes the association to adopt and amend bylaws and rules and regulations, which is the power underlying rule adoption and amendment. The section sets out no detailed procedure, but it is the chapter 47F provision on this topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T18:00:27-07:00",
+            "link_content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T18:00:27-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47C-3-103(a) (Executive board members and officers)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+            "last_verified": "2026-09-28T18:11:44-07:00",
+            "last_change_check": "2026-09-28T18:11:44-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+            "notes": "The search results showed no provision in chapter 47C that expressly requires uniform, non-arbitrary or non-capricious enforcement of rules. I did not find a chapter 47C section on waiver by non-enforcement or selective enforcement. Section 47C-3-103(a) is the closest general standard. It says board members and officers stand in a fiduciary relationship to the association and unit owners and must act in good faith with the care of ordinarily prudent persons. It also ties officers and board members to the nonprofit-corporation standards in G.S. 55A-8-42 and 55A-8-30. That standard covers enforcement decisions only indirectly. The related section 47C-3-107.1 covers procedures for fines and suspensions. It requires a hearing, notice of the charge, an opportunity to be heard, and notice of the decision, unless the declaration sets its own procedure. It does not require uniform enforcement. Any uniform-enforcement duty would come from the declaration or bylaws, or from case law, and none of that is in chapter 47C.",
+            "topic_keys": [
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-09-28T18:00:53-07:00",
+            "topic_discovery": {
+                "rules/enforcement_consistency": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: Section 47C-3-103(a) sets fiduciary duties and standards of care for board members and officers. It says nothing about uniform, non-arbitrary, or non-capricious enforcement of rules, so it does not address the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:00:53-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:00:53-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html",
+                        "content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-3-103(a) (Executive board members and officers)",
+                        "sections_observed": [
+                            "47C-3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "\u00a7 47C-3-103. Executive board members and officers. (a) Except as provided in the declaration, the bylaws, in subsection (b) or in other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall be deemed to stand in a fiduciary relationship to the association and t",
+                        "topic_match": "no",
+                        "topic_match_reason": "Section 47C-3-103(a) sets fiduciary duties and standards of care for board members and officers. It says nothing about uniform, non-arbitrary, or non-capricious enforcement of rules, so it does not address the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T18:00:53-07:00",
+            "link_content_hash": "ebb976128a9ea1a270832c106af2e130f674a059171fd5a5a9621193bea8a50c",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-103.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T18:00:53-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat \u00a7 47F-3-102",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+            "last_verified": "2026-09-28T18:11:55-07:00",
+            "last_change_check": "2026-09-28T18:11:55-07:00",
+            "last_verified_method": "",
+            "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "notes": "Narrowed on 2026-09-28 from: N.C. Gen. Stat. \u00a7 47F-3-102 (Powers of owners' association) \u2014 The search results did not turn up any Chapter 47F section that expressly creates or governs an architectural review committee or architectural approval of lot improvements. Section 47F-3-102 is the closest general grant of association power. Unless the articles or declaration provide otherwise, it lets the association adopt bylaws and rules (subd. 1) and regulate the use, maintenance, repair, replacement and modification of common elements (subd. 6). It also allows other powers necessary and proper for governance (subd. 17). Approval authority over lot exteriors appears to come from the recorded declaration and covenants rather than a specific 47F provision. The 47F-2-105 'contents of declaration' provision that would cover design-criteria authority appeared only in a Legislative Reporting Service bill summary, so I did not treat it as codified law. I did not retrieve or confirm any section of Chapter 47F that expressly covers architectural control.",
+            "topic_keys": [
+                "corp_structure/quasi_government"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-28T18:11:55-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:11:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:11:55-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html",
+                        "content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat \u00a7 47F-3-102",
+                        "sections_observed": [
+                            "47F-3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3243,
+                        "excerpt_opening": "\u00a7 47F-3-102. Powers of owners' association. Unless the articles of incorporation or the declaration expressly provides to the contrary, the association may do all of the following: (1) Adopt and amend bylaws and rules and regulations. (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from lot owners. (3) Hire and discharge managing age",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section lists association powers that combine business-like powers (contracts, property, hiring, budgets) with government-like powers (rulemaking, assessments, fines, suspending privileges after notice and hearing), which directly bears on the dual business and mini-government character of an HO"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T18:11:55-07:00",
+            "link_content_hash": "3b1f342a9fecd392f8fd9d4d2371506b101a2bddf6d1ec23bbfd1fb05d9c3c52",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47F/GS_47F-3-102.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T18:11:55-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-28T18:11:55-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47C-2-111 (Alterations of units), subdivision (2)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-2-111.html",
+            "last_verified": "2026-09-28T18:13:01-07:00",
+            "last_change_check": "2026-09-28T18:13:01-07:00",
+            "last_verified_method": "",
+            "content_hash": "ca082e02e0da272da79cf67f1ffc74f023636860a91673e63d4c8e442f82d2e0",
+            "notes": "Subject to the declaration and other law, a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or any other part of the condominium without the association's permission (subdivision (2)). The same section lets an owner make improvements or alterations to his unit that do not impair structural integrity, mechanical systems or support (subdivision (1)). This is the only Chapter 47C provision I found that gives the association approval authority over exterior changes. It does not create an architectural review committee, design guidelines or approval procedures. Those come from the declaration and bylaws. Section 47C-3-102(a)(1) also lets the association adopt rules and regulations unless the declaration says otherwise. I retrieved that section only as search snippets and did not open the full text. The alternate URL is the Article 2 page, which reproduces \u00a7 47C-2-111 with the rest of the article.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-28T18:13:01-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:13:01-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:13:01-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-2-111.html",
+                        "content_hash": "ca082e02e0da272da79cf67f1ffc74f023636860a91673e63d4c8e442f82d2e0",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-2-111 (Alterations of units), subdivision (2)",
+                        "sections_observed": [
+                            "47C-2-111"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 914,
+                        "excerpt_opening": "\u00a7 47C-2-111. Alterations of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; (2) May not change the appearance of the common elements or the exterior appearance of a unit or ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.C.G.S. \u00a7 47C-2-111(2) is a chapter 47C provision that bars unit owners from changing the appearance of common elements or a unit's exterior without the association's permission. This supplies the statutory basis for the association's architectural approval authority."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ncleg.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T18:13:01-07:00",
+            "link_content_hash": "ca082e02e0da272da79cf67f1ffc74f023636860a91673e63d4c8e442f82d2e0",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-2-111.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T18:13:01-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         }
     ],
     "integrity_last_check": {
-        "checked_at": "2026-09-26T18:22:55-07:00",
+        "checked_at": "2026-09-28T18:13:01-07:00",
         "healthy": true
     },
     "topic_status": {
         "architectural/appeal_rights": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:19:58-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no North Carolina statute that gives members appeal rights when an architectural application is denied, for a pre-October 1986 condominium under the Unit Ownership Act (G.S. Chapter 47A). Chapter 47A's section list on ncleg.gov has nothing on architectural or design review. It covers declarations, bylaws (47A-18), use of common areas (47A-8), and compliance with bylaws and covenants (47A-10). G.S. 47A-2 and 47C-1-102(a) make only certain listed sections of the Condominium Act (Chapter 47C) apply to pre-1986 condominiums. Those are 47C-1-105 to 1-107, 2-103, 2-104, 2-121, 3-102(a)(1)-(6) and (11)-(16), 3-103, 3-107.1, 3-108, 3-111, 3-112 and 3-116, and the retrieved page text was cut off after 3-116. None of the listed sections is an architectural-review or appeal provision. G.S. 47C-3-107.1 sets hearing procedures only for fines and suspension of privileges or services, not for denied architectural applications. Any appeal right would therefore have to come from the association's declaration, bylaws or architectural guidelines. I did not retrieve the text of 47C-3-107.1 or the rest of the 47C-1-102 list, so this is based on the section titles.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:53:25-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "architectural/approval_authority": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:19:58-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47C-2-111 (Alterations of units), subdivision (2)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "condominium",
+            "acts_searched": [
+                "condominium",
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T18:13:01-07:00",
+            "recheck_after": "2026-10-28T18:13:01-07:00",
+            "attempts": 2
         },
         "architectural/decision_timeline": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:19:58-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
-        },
-        "rules/amendment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:19:58-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
-        },
-        "rules/enforcement_consistency": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:19:58-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no North Carolina statute that sets a decision deadline for architectural review requests in a pre-October 1986 condominium. The Unit Ownership Act (ch. 47A) sections in the index I retrieved cover things like maintenance, bylaws, records, liens and insurance. None concerns architectural review or a decision timeframe. I did not open the full text of each 47A section. G.S. 47C-1-102 lists the Condominium Act sections that apply retroactively to pre-1986 condominiums, and the list I could see does not include an architectural-review timing provision. The list was cut off in the results, so I could not read it in full. The Planned Community Act (ch. 47F) applies to a different association type, and one secondary source says it has no architectural-review timeline either. Any deadline would therefore come from the condominium's own declaration and bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:54:14-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "assessments/special_assessment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:20:17-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-115 (Assessments for common expenses)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:54:28-07:00",
+            "recheck_after": "2026-10-28T17:54:28-07:00",
+            "attempts": 1
         },
         "corp_structure/entity_type": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:20:29-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-101 (Organization of owners' association)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:54:35-07:00",
+            "recheck_after": "2026-10-28T17:54:35-07:00",
+            "attempts": 1
         },
         "corp_structure/governing_hierarchy": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:20:29-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-2-103 (Construction and validity of declaration and bylaws). Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails unless it is inconsistent with the Chapter. Subsection (a) makes the declaration, bylaws and articles enforceable only to the extent they are not inconsistent with Chapter 47F. This is read together with \u00a7 47F-1-104(a), which bars varying the Chapter by declaration or bylaws.",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:54:49-07:00",
+            "recheck_after": "2026-10-28T17:54:49-07:00",
+            "attempts": 1
         },
         "corp_structure/quasi_government": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:20:29-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-102 (Powers of owners' association)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:55:01-07:00",
+            "recheck_after": "2026-10-28T17:55:01-07:00",
+            "attempts": 1
         },
         "election/ballot_requirements": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:21:19-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no North Carolina statute imposing secret-ballot, double-envelope or mail-ballot rules on a pre-October 1986 condominium governed by the Unit Ownership Act (Ch. 47A). The Ch. 47A pages I retrieved (47A-2 and 47A-28) contain no ballot rules. 47A-28 only makes association decisions binding when made under the voting percentages in the Article, declaration or bylaws. 47A-2 and G.S. 47C-1-102(a) import only a listed set of Ch. 47C sections into pre-1986 condominiums. That list includes 47C-3-108 (Meetings) but not 47C-3-109 (quorum) or 47C-3-110 (voting and proxies). I retrieved only partial text of 47C-3-108, covering annual and special meetings, notice and Robert's Rules. I did not see any ballot provision in it, but I could not read the full section. Voting and ballot procedure for such an association therefore appears to depend on its declaration and bylaws, and I did not check those. This is a conclusion from absence, so some uncertainty remains.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:55:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "election/candidate_eligibility": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:21:19-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-103(e) (Executive board members and officers), read with \u00a7 47F-3-103(b) and \u00a7 47F-3-106",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:55:52-07:00",
+            "recheck_after": "2026-10-28T17:55:52-07:00",
+            "attempts": 1
         },
         "election/inspector": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:21:19-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no North Carolina statute that sets out an inspector of elections role, qualifications or duties for a pre-October 1986 condominium under the Unit Ownership Act. I retrieved the Chapter 47A section list and G.S. 47A-2, which applies certain Chapter 47C provisions to older condominiums. I also retrieved G.S. 47A-18, which says the property's administration is governed by bylaws annexed to the declaration. So any inspector rules would come from the recorded bylaws. Nonprofit Act sections I retrieved (55A-7-08 and 55A-7-25) cover written ballots, electronic voting and director voting, but neither mentions inspectors. I did not open the full text of Chapters 47C or 47F, and my final search for a nonprofit-act inspector section returned nothing relevant. The absence of a statute is therefore a conclusion from limited searching, not a full review of those chapters.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:56:20-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "election/quorum": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:21:19-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-109 (Quorums)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:56:30-07:00",
+            "recheck_after": "2026-10-28T17:56:30-07:00",
+            "attempts": 1
         },
         "election/timeline": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:21:19-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C.G.S. \u00a7 47F-3-108 (Meetings)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:56:41-07:00",
+            "recheck_after": "2026-10-28T17:56:41-07:00",
+            "attempts": 1
         },
         "enforcement/adrs": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:21:36-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "topic_not_governed",
+            "detail": "This is the closest provision, but it does not impose the requirement the topic describes. Under subsection (b), parties to a dispute under Chapter 47C, Chapter 47F, or an association's declaration, bylaws, or rules are only 'encouraged' to mediate before filing a civil action. Because the section also reaches disputes under an association's declaration, bylaws, or rules, it appears to cover a pre-1986 condominium governed by Chapter 47A. Disputes solely about unpaid assessments, fines, or fees are excluded. The statute has no mandatory ADR step, no certificate of compliance with prefiling requirements, and no rule that refusing to mediate is weighed by the court. I did not retrieve the full text of the subsections on tolling, costs, and declining mediation. A search-result excerpt of the 2013 bill said limitations periods are tolled from the initiation of mediation until 30 days after the mediator's certification. The excerpt also said the association must give members annual written notice of the mediation option. Chapter 47A itself (e.g., \u00a7 47A-10) has no ADR requirement; \u00a7 47A-10 only says non-compliance is grounds for an action for damages or injunctive relief. Chapter 47A (\u00a7 47A-2) also says that provisions of Chapter 47C made applicable to pre-Oct. 1, 1986 condominiums under \u00a7 47C-1-102 apply. Bills proposing mandatory prelitigation mediation (S378 and H372, 2025 session) appeared in results as pending bills. S378's ncleg.gov bill page showed 'Not received; ineligible pursuant to Res. 2025-11 ... Re-ref to Judiciary', and a November 2025 secondary source said it had not become law. I found no evidence that they were enacted, and they are not the law of record.",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 7A-38.3F (Prelitigation mediation of condominium and homeowners association disputes)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:57:23-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:22:37-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no North Carolina statute on closed executive sessions that applies to a pre-October 1986 condominium under Chapter 47A. The retrieved text of Chapter 47A does not address it. G.S. 47C-1-102(a) makes G.S. 47C-3-108 (Meetings) apply to condominiums created on or before Oct. 1, 1986, despite conflicting declaration or bylaw terms. As retrieved, 47C-3-108 has three subsections: (a) association meetings and notice, (b) executive board meetings and owner comment, (c) Robert's Rules. It says nothing about closing board meetings, permitted closed-session topics, or closed-session procedure. Closed sessions are therefore left to the association's bylaws and declaration. I did not retrieve the full text of Chapter 47A or 47C, so a provision I missed is possible. Pages checked: https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_47c/gs_47c-3-108.html and https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-1-102.html.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:57:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "meetings/minutes_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:22:37-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-118(a) (Association records)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:58:05-07:00",
+            "recheck_after": "2026-10-28T17:58:05-07:00",
+            "attempts": 1
         },
         "meetings/virtual_meetings": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:22:37-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47C-3-108 (Meetings)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "condominium",
+            "acts_searched": [
+                "condominium",
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:58:37-07:00",
+            "recheck_after": "2026-10-28T17:58:37-07:00",
+            "attempts": 2
         },
         "reserves/disclosures": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:22:55-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47C-4-103(a)(5)(a) (Public offering statement; general provisions)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "condominium",
+            "acts_searched": [
+                "condominium",
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T17:59:10-07:00",
+            "recheck_after": "2026-10-28T17:59:10-07:00",
+            "attempts": 2
         },
         "reserves/funding_standard": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:22:55-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no provision in N.C.G.S. Chapter 47A (Unit Ownership Act) that sets a reserve funding level or percentage. The section list I retrieved for 47A has no reserve section. The closest 47A sections are 47A-20 (records of receipts and expenditures, annual audit) and 47A-22 (liens for unpaid common expenses). Neither sets a reserve funding standard. In the Condominium Act (Ch. 47C), which is not the governing act for this pre-October-1986 association, 47C-1-103(5) counts allocations to reserves as common expenses. 47C-3-102 lets an association adopt budgets that include reserves. 47C-3-114 covers surplus funds and prepaid reserves. None of these sets a required funding level or percentage. I did not retrieve the full text of every 47A section, so the absence is inferred from the section list and search results. Any reserve requirement would come from the association's own declaration or bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T17:59:41-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
         },
         "reserves/study_requirement": {
             "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "checked_at": "2026-09-26T18:22:55-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00"
+            "reason_code": "no_authority_found",
+            "detail": "I found no North Carolina statute requiring a reserve study for a pre-October 1986 condominium under the Unit Ownership Act (chapter 47A). The chapter 47A section list I retrieved covers maintenance and repair (47A-9) and owner contributions to common expenses (47A-12). It has no reserve-study or reserve-analysis provision. G.S. 47A-2 says the parts of chapter 47C made applicable to pre-1986 condominiums by G.S. 47C-1-102 also apply. The 47C-1-102 list I retrieved is truncated after 47C-3-116 (Lien for Assessments), and the visible part names no reserve-study provision. It lists 47C-1-105 to 1-107, 2-103, 2-104, 2-121, 3-102(a)(1)-(6) and (11)-(16), 3-103, 3-107.1, 3-108, 3-111, 3-112 and 3-116. I did not retrieve the rest of that list or the text of any other chapter 47C section. The 47C-1-102 page is https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-1-102.html. Any reserve duty would therefore come from the declaration or bylaws, not from statute. My conclusion that no statutory duty exists rests on what I retrieved, not on a full read of chapters 47A and 47C.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "unit_ownership",
+            "acts_searched": [
+                "condominium",
+                "planned_community",
+                "unit_ownership"
+            ],
+            "checked_at": "2026-09-28T18:00:16-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "rules/amendment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47F-3-102(1) (Powers of owners' association)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "planned_community",
+            "acts_searched": [
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T18:00:27-07:00",
+            "recheck_after": "2026-10-28T18:00:27-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: Section 47C-3-103(a) sets fiduciary duties and standards of care for board members and officers. It says nothing about uniform, non-arbitrary, or non-capricious enforcement of rules, so it does not address the topic.",
+            "citation_proposed": "N.C. Gen. Stat. \u00a7 47C-3-103(a) (Executive board members and officers)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "condominium",
+            "acts_searched": [
+                "condominium",
+                "planned_community"
+            ],
+            "checked_at": "2026-09-28T18:00:53-07:00",
+            "recheck_after": "2026-10-28T18:00:53-07:00",
+            "attempts": 2
         }
     }
 }

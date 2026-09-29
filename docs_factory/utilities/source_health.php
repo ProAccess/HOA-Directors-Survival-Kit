@@ -35,11 +35,14 @@ function sourceHealthSummary(string $jKey, string $layer = 'system'): array
     // "review" problems the Sources tab's own check reported as Healthy.
     $integrity = sourceIntegrityGroupedReport($jKey, $layer)['counts'];
 
-    $links = ['ok' => 0, 'bad' => 0, 'unchecked' => 0, 'total' => count($sources)];
+    $links = ['ok' => 0, 'bad' => 0, 'unchecked' => 0, 'total' => 0];
     foreach ($sources as $source) {
+        // A rejected source is not used as authority, so its page is not this state's health.
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        $links['total']++;
         $status = trim((string)($source['link_status'] ?? ''));
         if ($status === '') {
-            $links['unchecked']++;
+            if (trim((string)($source['url'] ?? '')) !== '') $links['unchecked']++;
         } elseif ($status === 'ok') {
             $links['ok']++;
         } else {

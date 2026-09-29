@@ -1,0 +1,17 @@
+Someone impartial must run our elections. Our {docs_abbrev} may call this role an inspector of elections, an election committee, or a tabulator, but the job is the same: take custody of ballots, verify eligibility, resolve routine challenges, count the votes, and report the result.
+
+In Texas, independence is required by law. Under Tex. Prop. Code § 209.00594, a candidate in an election may not tabulate or otherwise have access to the ballots. The same applies to anyone who is otherwise the subject of a vote, such as a director facing removal. The bar also covers anyone related to that person within the third degree by blood or marriage. That includes parents, children, siblings, grandparents, grandchildren, aunts, uncles, nieces, nephews, great-grandparents, great-grandchildren, and the corresponding in-laws.
+
+Anyone else may tabulate. Our manager, a committee of non-candidate volunteers, or a professional election service can each be appropriate, depending on the size and temperature of the election.
+
+The statute also limits who may see ballots. Only the person tabulating the votes, or a person performing a recount, may be given access to them. That person may not tell anyone how an individual owner voted. Directors, candidates, and observers should not handle or view individual ballots. The one exception is a court order requiring release of ballots or voting records.
+
+Be ready for a recount. Under § 209.0057, any owner may demand one in writing within 15 days after the later of the meeting where the vote was held or the announcement of results. The owner may send the demand by verified mail, or by USPS delivery with signature confirmation, to our address on the latest management certificate. The owner may also deliver it in person to our managing agent or to the address where absentee and proxy ballots are mailed.
+
+We must send the owner an invoice for the estimated cost within 20 days of receiving the demand. If the owner does not pay within 30 days of the invoice, the demand is considered withdrawn.
+
+Once the owner pays, we must hire a recount tabulator at the owner's expense. That person may not be a member of our association or related within the third degree to a board member. The tabulator must be either a current or former county judge, county elections administrator, justice of the peace, or county voter registrar, or a person agreed on by the association and every owner requesting the recount.
+
+The recount must be completed, and results sent to the requesting owners, within 30 days of payment. If the results change, we must reimburse the owner within 30 days. Board actions taken before the recount is completed stand regardless of the outcome. (These recount rules do not apply to the rare association that is subject to the Texas Public Information Act.)
+
+Define the inspector's duties in writing before appointment. Cover who holds the ballots and where, how challenges are decided, how observers may watch without seeing ballots, how a tie is resolved, and how results are certified. Also state how long ballots and related records are kept. The cited sections do not set a retention period, so check our {docs_abbrev} and other applicable law. Where our {docs_abbrev} is stricter than the statute, follow our documents.

@@ -449,6 +449,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
             // rebaselines those silently.
             $change = (array)($entry['verification']['change'] ?? []);
             if ($change) {
+                $review = (array)($change['ai_review'] ?? []);
                 $add(
                     'changed',
                     'source_text_changed',
@@ -457,7 +458,11 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
                         . (int)($change['words_added'] ?? 0) . ' word(s) added, '
                         . (int)($change['words_removed'] ?? 0) . ' removed, first noticed '
                         . substr((string)($change['detected_at'] ?? ''), 0, 10)
-                        . '). Nothing here is broken - this is the watch working - but guidance written against the old wording may need revisiting.',
+                        . ').'
+                        . (trim((string)($review['summary'] ?? '')) !== ''
+                            ? ' Comparing both readings: ' . trim((string)$review['summary'])
+                            : '')
+                        . ' Nothing here is broken - this is the watch working - but guidance written against the old wording may need revisiting.',
                     'Read the current section, then accept it as the new baseline. Until you do, this stays listed so the change is not silently forgotten.'
                 );
             }
@@ -1249,6 +1254,21 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     }
     $rawCounts = ['blocking' => $actions, 'review' => 0];
 
+    // A detected change the check has not compared yet is its own work; one it compared and
+    // could not dismiss is a person's, since only they can say the guidance still holds.
+    $changesToCompare = 0;
+    $changesToConfirm = 0;
+    foreach ((array)($rules['sources'] ?? []) as $s) {
+        if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($s['topic_discovery'] ?? []) as $entry) {
+            $change = (array)($entry['verification']['change'] ?? []);
+            if (!$change) continue;
+            $pair = (string)($change['baseline_content_hash'] ?? '') . '|' . (string)($change['current_content_hash'] ?? '');
+            if ((string)($change['ai_review']['pair'] ?? '') === $pair) $changesToConfirm++;
+            else $changesToCompare++;
+        }
+    }
+
     // In the order the work has to happen; a step waits while an earlier one can still change its answer.
     $steps = [];
     $checkWhy = [];
@@ -1256,14 +1276,30 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     $repairTopics = $actsConfirmed === true ? $repairTopics : [];
     $lastRatify = is_array($registry) ? (array)($registry['ratify_last'] ?? []) : [];
     if ($activeSources && $lastAny === '') $checkWhy[] = 'the saved sources have never been checked';
+    // Same count the Health column reports, so the two never disagree about whether work remains.
+    $unscreenedIndexes = array_keys(array_filter((array)($rules['sources'] ?? []), static fn($s): bool => is_array($s)
+        && (string)($s['admission_status'] ?? '') !== 'rejected'
+        && trim((string)($s['url'] ?? '')) !== ''
+        && trim((string)($s['link_status'] ?? '')) === ''));
+    $unscreened = count($unscreenedIndexes);
     if ($toSplit) $checkWhy[] = $toSplit . ' source(s) to split or narrow';
     if ($duplicates) $checkWhy[] = $duplicates . ' duplicate(s) to merge';
     if ($repairTopics) $checkWhy[] = count($repairTopics) . ' flagged subject(s) to repair';
+    if ($changesToCompare) $checkWhy[] = $changesToCompare . ' changed section(s) to compare with the text on file';
     if ($actsConfirmed !== true && !$actsExhausted) $checkWhy[] = 'the governing acts are not confirmed yet';
     if ($actsConfirmed !== true && $actsExhausted && !empty($lastRatify['transient'])) {
         $checkWhy[] = 'a page holding the proof of this state\'s acts did not respond last time, so the free re-read should be tried again';
     }
     $autoWork = (bool)$checkWhy;
+    // Pages never screened need only those pages read, not the whole library: the full check is
+    // offered only when it has other work, and then screens them along the way.
+    if ($unscreened && $lastAny !== '') {
+        if ($autoWork) {
+            $checkWhy[] = $unscreened . ' source page(s) never screened';
+        } else {
+            $steps[] = ['key' => 'screen', 'text' => 'Screen ' . $unscreened . ' unscreened source page(s)', 'why' => 'Free and quick: only these pages are read. This runs by itself when the table loads.', 'needs_person' => false, 'optional' => false, 'indexes' => array_values(array_map('intval', $unscreenedIndexes))];
+        }
+    }
     if ($autoWork) {
         $steps[] = ['key' => 'check', 'text' => 'Run \'Check Source Health\'', 'why' => ucfirst(implode('; ', $checkWhy)) . '. The check does these steps on its own.', 'needs_person' => false, 'optional' => false];
     } else {
@@ -1273,6 +1309,9 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         }
         if ($actions) {
             $steps[] = ['key' => 'look', 'text' => 'Look at ' . $actions . ' finding(s) in the check report', 'why' => 'The check found problems it cannot fix on its own.', 'needs_person' => true, 'optional' => false];
+        }
+        if ($changesToConfirm) {
+            $steps[] = ['key' => 'look', 'text' => 'Confirm ' . $changesToConfirm . ' change(s) in the law', 'why' => 'The wording of a cited section changed. The report says what changed; read it, check the guidance still holds, then click \'Accept new text\'.', 'needs_person' => true, 'optional' => false];
         }
         $blocker = sourceIntegritySearchBlocker($jKey, $layer, $rawCounts, $actsConfirmed === true);
         if ($blocker === '' && $searches) {

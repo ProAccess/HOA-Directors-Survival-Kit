@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Oregon",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-25T16:14:35-07:00",
+    "last_verified": "2026-09-28T18:20:30-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
             "citation": "ORS \u00a7\u00a7 94.630, 94.635, 100.405, 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -38,6 +38,8 @@
                     "checked_at": "2026-09-24T23:00:35-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.630 (its own text does not address architectural/appeal_rights, architectural/approval_authority); ORS \u00a7 94.635 (its own text does not address architectural/appeal_rights, architectural/approval_authority); ORS \u00a7 100.405 (its own text does not address architectural/appeal_rights, architectural/approval_authority); ORS \u00a7 100.415 (its own text does not address architectural/appeal_rights, architectural/approval_authority). No cited section addresses architectural/appeal_rights, architectural/approval_authority, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:30:48-07:00",
             "admission_rejected_by": "auto_split",
@@ -57,13 +59,14 @@
                 "at": "2026-09-25T14:30:48-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.635, 94.650, 100.407, 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -90,6 +93,8 @@
                     "checked_at": "2026-09-24T23:00:41-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.635 (its own text does not address architectural/decision_timeline); ORS \u00a7 94.650 (its own text does not address architectural/decision_timeline); ORS \u00a7 100.407 (its own text does not address architectural/decision_timeline); ORS \u00a7 100.425 (its own text does not address architectural/decision_timeline). No cited section addresses architectural/decision_timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:31:00-07:00",
             "admission_rejected_by": "auto_split",
@@ -109,13 +114,14 @@
                 "at": "2026-09-25T14:31:00-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -142,6 +148,8 @@
                     "checked_at": "2026-09-24T23:00:46-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.645; ORS \u00a7 94.704; ORS \u00a7 100.483. Not carried over: ORS \u00a7 100.530 (its own text does not address assessments/regular_assessment_procedures).",
             "admission_rejected_at": "2026-09-25T14:31:13-07:00",
             "admission_rejected_by": "auto_split",
@@ -161,13 +169,14 @@
                 "at": "2026-09-25T14:31:13-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.704, 94.709, 100.530, 100.450",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -194,6 +203,8 @@
                     "checked_at": "2026-09-24T23:00:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.704. Not carried over: ORS \u00a7 94.709 (its own text does not address assessments/special_assessment_procedures); ORS \u00a7 100.530 (its own text does not address assessments/special_assessment_procedures); ORS \u00a7 100.450 (its own text does not address assessments/special_assessment_procedures).",
             "admission_rejected_at": "2026-09-25T14:31:25-07:00",
             "admission_rejected_by": "auto_split",
@@ -213,13 +224,14 @@
                 "at": "2026-09-25T14:31:25-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.625, 94.550, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -246,6 +258,8 @@
                     "checked_at": "2026-09-24T23:00:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.625; ORS \u00a7 100.405. Not carried over: ORS \u00a7 94.550 (its own text does not address corp_structure/entity_type).",
             "admission_rejected_at": "2026-09-25T14:31:35-07:00",
             "admission_rejected_by": "auto_split",
@@ -265,13 +279,14 @@
                 "at": "2026-09-25T14:31:35-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -298,6 +313,8 @@
                     "checked_at": "2026-09-24T23:01:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.770; ORS \u00a7 100.122. Not carried over: ORS \u00a7 94.580 (its own text does not address corp_structure/governing_hierarchy); ORS \u00a7 94.635 (its own text does not address corp_structure/governing_hierarchy); ORS \u00a7 100.410 (its own text does not address corp_structure/governing_hierarchy); ORS \u00a7 100.415 (its own text does not address corp_structure/governing_hierarchy).",
             "admission_rejected_at": "2026-09-25T14:31:51-07:00",
             "admission_rejected_by": "auto_split",
@@ -317,13 +334,14 @@
                 "at": "2026-09-25T14:31:51-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.625, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -348,6 +366,8 @@
                     "checked_at": "2026-09-24T23:01:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.625 (its own text does not address ); ORS \u00a7 100.405 (its own text does not address ).",
             "admission_rejected_at": "2026-09-25T14:31:55-07:00",
             "admission_rejected_by": "auto_split",
@@ -367,13 +387,14 @@
                 "at": "2026-09-25T14:31:55-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.560, 94.630, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -400,6 +421,8 @@
                     "checked_at": "2026-09-24T23:01:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 100.405. Not carried over: ORS \u00a7 94.560 (its own text does not address corp_structure/quasi_government); ORS \u00a7 94.630 (its own text does not address corp_structure/quasi_government).",
             "admission_rejected_at": "2026-09-25T14:32:05-07:00",
             "admission_rejected_by": "auto_split",
@@ -419,13 +442,14 @@
                 "at": "2026-09-25T14:32:05-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.644, 94.650, 94.670, 100.420, 100.407, 100.480",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -450,6 +474,8 @@
                     "checked_at": "2026-09-24T23:01:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.644 (its own text does not address ); ORS \u00a7 94.650 (its own text does not address ); ORS \u00a7 94.670 (its own text does not address ); ORS \u00a7 100.420 (its own text does not address ); ORS \u00a7 100.407 (its own text does not address ); ORS \u00a7 100.480 (its own text does not address ).",
             "admission_rejected_at": "2026-09-25T14:32:09-07:00",
             "admission_rejected_by": "auto_split",
@@ -469,13 +495,14 @@
                 "at": "2026-09-25T14:32:09-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.670, 100.480, 100.260",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -502,6 +529,8 @@
                     "checked_at": "2026-09-24T23:01:25-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 100.480. Not carried over: ORS \u00a7 94.670 (its own text does not address disclosures/general_disclosures); ORS \u00a7 100.260 (its own text does not address disclosures/general_disclosures).",
             "admission_rejected_at": "2026-09-25T14:32:18-07:00",
             "admission_rejected_by": "auto_split",
@@ -521,13 +550,14 @@
                 "at": "2026-09-25T14:32:18-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.670, 94.709, 100.480, 100.450",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -552,6 +582,8 @@
                     "checked_at": "2026-09-24T23:01:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.670 (its own text does not address ); ORS \u00a7 94.709 (its own text does not address ); ORS \u00a7 100.480 (its own text does not address ); ORS \u00a7 100.450 (its own text does not address ).",
             "admission_rejected_at": "2026-09-25T14:32:22-07:00",
             "admission_rejected_by": "auto_split",
@@ -571,13 +603,14 @@
                 "at": "2026-09-25T14:32:22-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.670, 100.480, 100.725",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -604,6 +637,8 @@
                     "checked_at": "2026-09-24T23:01:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.670 (its own text does not address disclosures/resale_disclosure); ORS \u00a7 100.480 (its own text does not address disclosures/resale_disclosure); ORS \u00a7 100.725 (its own text does not address disclosures/resale_disclosure). No cited section addresses disclosures/resale_disclosure, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:32:32-07:00",
             "admission_rejected_by": "auto_split",
@@ -623,13 +658,14 @@
                 "at": "2026-09-25T14:32:32-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -656,6 +692,8 @@
                     "checked_at": "2026-09-24T23:01:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 6 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.647; ORS \u00a7 94.660; ORS \u00a7 94.661; ORS \u00a7 100.425; ORS \u00a7 100.427; ORS \u00a7 100.428.",
             "admission_rejected_at": "2026-09-25T14:32:51-07:00",
             "admission_rejected_by": "auto_split",
@@ -675,13 +713,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -708,6 +747,8 @@
                     "checked_at": "2026-09-24T23:01:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.639; ORS \u00a7 100.416. Not carried over: ORS \u00a7 94.640 (its own text does not address election/candidate_eligibility); ORS \u00a7 100.417 (its own text does not address election/candidate_eligibility).",
             "admission_rejected_at": "2026-09-25T14:33:02-07:00",
             "admission_rejected_by": "auto_split",
@@ -727,13 +768,14 @@
                 "at": "2026-09-25T14:33:02-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.647, 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -760,6 +802,8 @@
                     "checked_at": "2026-09-24T23:01:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.647 (its own text does not address election/inspector); ORS \u00a7 100.425 (its own text does not address election/inspector). No cited section addresses election/inspector, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:33:10-07:00",
             "admission_rejected_by": "auto_split",
@@ -779,13 +823,14 @@
                 "at": "2026-09-25T14:33:10-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.655, 100.408",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -812,6 +857,8 @@
                     "checked_at": "2026-09-24T23:01:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.655; ORS \u00a7 100.408.",
             "admission_rejected_at": "2026-09-25T14:33:17-07:00",
             "admission_rejected_by": "auto_split",
@@ -831,13 +878,14 @@
                 "at": "2026-09-25T14:33:17-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.650, 94.647, 100.407, 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -864,6 +912,8 @@
                     "checked_at": "2026-09-24T23:02:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.650 (its own text does not address election/timeline); ORS \u00a7 94.647 (its own text does not address election/timeline); ORS \u00a7 100.407 (its own text does not address election/timeline); ORS \u00a7 100.425 (its own text does not address election/timeline). No cited section addresses election/timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:33:29-07:00",
             "admission_rejected_by": "auto_split",
@@ -883,13 +933,14 @@
                 "at": "2026-09-25T14:33:29-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.630(4), 100.405(11)",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -917,6 +968,8 @@
                     "checked_at": "2026-09-24T23:02:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.630 (its own text does not address enforcement/adrs, enforcement/idrs); ORS \u00a7 100.405 (its own text does not address enforcement/adrs, enforcement/idrs). No cited section addresses enforcement/adrs, enforcement/idrs, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:33:40-07:00",
             "admission_rejected_by": "auto_split",
@@ -936,13 +989,14 @@
                 "at": "2026-09-25T14:33:40-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.630, 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -971,6 +1025,8 @@
                     "checked_at": "2026-09-24T23:02:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.630 (its own text does not address enforcement/due_process, enforcement/fine_schedule, rules/enforcement_consistency); ORS \u00a7 100.405 (its own text does not address enforcement/due_process, enforcement/fine_schedule, rules/enforcement_consistency). No cited section addresses enforcement/due_process, enforcement/fine_schedule, rules/enforcement_consistency, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:33:57-07:00",
             "admission_rejected_by": "auto_split",
@@ -990,13 +1046,14 @@
                 "at": "2026-09-25T14:33:57-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.640, 100.417",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1027,6 +1084,8 @@
                     "checked_at": "2026-09-24T23:02:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.640; ORS \u00a7 100.417.",
             "admission_rejected_at": "2026-09-25T14:34:24-07:00",
             "admission_rejected_by": "auto_split",
@@ -1046,13 +1105,14 @@
                 "at": "2026-09-25T14:34:24-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.644, 100.420",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1080,6 +1140,8 @@
                     "checked_at": "2026-09-24T23:02:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.644; ORS \u00a7 100.420. No cited section addresses meetings/minutes_requirement, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:34:36-07:00",
             "admission_rejected_by": "auto_split",
@@ -1099,13 +1161,14 @@
                 "at": "2026-09-25T14:34:36-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1133,6 +1196,8 @@
                     "checked_at": "2026-09-24T23:02:29-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 4 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.644; ORS \u00a7 94.650; ORS \u00a7 100.420; ORS \u00a7 100.407.",
             "admission_rejected_at": "2026-09-25T14:34:58-07:00",
             "admission_rejected_by": "auto_split",
@@ -1152,13 +1217,14 @@
                 "at": "2026-09-25T14:34:58-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.595, 94.670, 100.175, 100.480",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1185,6 +1251,8 @@
                     "checked_at": "2026-09-24T23:02:34-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: ORS \u00a7 94.595 (its own text does not address reserves/disclosures); ORS \u00a7 94.670 (its own text does not address reserves/disclosures); ORS \u00a7 100.175 (its own text does not address reserves/disclosures); ORS \u00a7 100.480 (its own text does not address reserves/disclosures). No cited section addresses reserves/disclosures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-25T14:35:10-07:00",
             "admission_rejected_by": "auto_split",
@@ -1204,13 +1272,14 @@
                 "at": "2026-09-25T14:35:10-07:00",
                 "outcome": "no_relevant_section"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.595, 100.175",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1238,6 +1307,8 @@
                     "checked_at": "2026-09-24T23:02:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.595; ORS \u00a7 100.175.",
             "admission_rejected_at": "2026-09-25T14:35:23-07:00",
             "admission_rejected_by": "auto_split",
@@ -1257,13 +1328,14 @@
                 "at": "2026-09-25T14:35:23-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html | https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "",
             "notes": "Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1290,6 +1362,8 @@
                     "checked_at": "2026-09-24T23:02:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 100.410; ORS \u00a7 100.415. Not carried over: ORS \u00a7 94.630 (its own text does not address rules/amendment_procedures); ORS \u00a7 94.635 (its own text does not address rules/amendment_procedures).",
             "admission_rejected_at": "2026-09-25T14:35:36-07:00",
             "admission_rejected_by": "auto_split",
@@ -1309,13 +1383,14 @@
                 "at": "2026-09-25T14:35:36-07:00",
                 "outcome": "split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.645",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "30e76e41cff44f69948c68748ca019c22e1bb2f68b964168accb21fa45da3059",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1366,6 +1441,8 @@
                     "checked_at": "2026-09-25T15:58:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1385,13 +1462,14 @@
                 "at": "2026-09-25T14:31:13-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.704",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "4d84c61fad91e9e3c20fd53636ac1f6c35b497b0d5845ecc73a4681777339db5",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1512,6 +1590,8 @@
                     "checked_at": "2026-09-25T15:58:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1531,13 +1611,14 @@
                 "at": "2026-09-25T14:31:13-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.483",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "30a0163b047113c7c012b13dd28234e18a4a8f23b708d44bc738e0cbb04e05ea",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.645, 94.704, 100.483, 100.530 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1588,6 +1669,8 @@
                     "checked_at": "2026-09-25T15:58:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1607,13 +1690,14 @@
                 "at": "2026-09-25T14:31:13-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.625",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "fdbbb728f03e16e7fc7ab80af6e3d4e3498cc950347684c69e608c59f84c6cbd",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1664,6 +1748,8 @@
                     "checked_at": "2026-09-25T15:58:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1683,13 +1769,14 @@
                 "at": "2026-09-25T14:31:35-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.405",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "9b75a793d9ff6272a33a37fdaeada025244da4c70641a778871b60947c144e4f",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.625, 94.550, 100.405 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1769,6 +1856,8 @@
                     "checked_at": "2026-09-25T15:58:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1788,13 +1877,14 @@
                 "at": "2026-09-25T14:31:35-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.770",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "b021ca0443c96d44fd0ca19c048dda732c9b950d1f357a1bb0d16b2799ee2451",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1845,6 +1935,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1864,13 +1956,14 @@
                 "at": "2026-09-25T14:31:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.122",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "59652d089c6a5e3d5606895ac9a8e7d7f6afb22bee47f751cc20d88e2ca3ca06",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.770, 94.580, 94.635, 100.122, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1921,6 +2014,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1940,13 +2035,14 @@
                 "at": "2026-09-25T14:31:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.480",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "34551a438202f0d1c5f9df1accf39effd92196546d6ed00b4014728b10081ea1",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.670, 100.480, 100.260 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -1997,6 +2093,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2016,13 +2114,14 @@
                 "at": "2026-09-25T14:32:18-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.647",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a12bb1d6a7b97fe5db771831d52f12bacfbc47975a108ab05609d50404ed6e8",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2073,6 +2172,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2092,13 +2193,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.660",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "0c8dd3c3204cce8373ef612036f8acbdea24ef625ccf677f3b053739b508b4f1",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2149,6 +2251,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2168,13 +2272,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.661",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "d56f51616f52ad9389d0a555f76b9385d4ff80bc799336f569748129cff7067c",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2225,6 +2330,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2244,13 +2351,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.425",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "062dbf72a606acae2b7eb180dbede0d7049f4bd47ca3bbd06b6ac5da161bd2c7",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2301,6 +2409,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2320,13 +2430,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.427",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "f5e8c6deee3ecbb60fdfddd384f45c971243abb44d45197b6f0e5f0b3a08faad",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2377,6 +2488,8 @@
                     "checked_at": "2026-09-25T15:58:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2396,13 +2509,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.428",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "cc31024a6faf026dff5658dc6dca7e66aaf07daa021ce587dbc13b45b2c4550e",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.647, 94.660, 94.661, 100.425, 100.427, 100.428 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2453,6 +2567,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2472,13 +2588,14 @@
                 "at": "2026-09-25T14:32:51-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.639",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "9908322f216922f43134b510cbce1be56562ff85d12a4d901e0f62ba20366d7e",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2529,6 +2646,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2548,13 +2667,14 @@
                 "at": "2026-09-25T14:33:02-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.416",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "ec6d592cb2ca916a1f0b50f28c55e06e80772aaff9d851261e467ef2672e6c2b",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.639, 94.640, 100.416, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2605,6 +2725,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2624,13 +2746,14 @@
                 "at": "2026-09-25T14:33:02-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.655",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "d0e5353ec8bc0df200ec4c0cfe8d18a9af6024e5065695db15336a7984a9c76e",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2681,6 +2804,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2700,13 +2825,14 @@
                 "at": "2026-09-25T14:33:17-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.408",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "2e038e8daa0e3e8fd873148fee7927c62a115488926713229a6c894b942d5aa1",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.655, 100.408 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2757,6 +2883,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2776,13 +2904,14 @@
                 "at": "2026-09-25T14:33:17-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.640",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:05-07:00",
+            "last_change_check": "2026-09-28T18:18:05-07:00",
             "last_verified_method": "ai",
             "content_hash": "42c6e741beafa4ea4da59c50fe5edec7469bf98a875046a7ad1ee977a1e0f55e",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -2920,6 +3049,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2939,13 +3070,14 @@
                 "at": "2026-09-25T14:34:24-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.417",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "f3c6756251ceb2599a2494cdd3336df8714a488cd16d8daffc3ae139fa2c39b1",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.640, 100.417 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3112,6 +3244,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3131,13 +3265,14 @@
                 "at": "2026-09-25T14:34:24-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.644",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "1f87b1b47ef653350cd9bc6930b0b79362c4b3bf01986a329e463702850693b3",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3286,6 +3421,8 @@
                     "checked_at": "2026-09-25T15:58:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3305,13 +3442,14 @@
                 "at": "2026-09-25T14:34:36-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.420",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "c9993f1d4bea5ed2b8735de46acdb498103c606fc11cff1c3804fffabc81b68e",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 100.420 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3420,6 +3558,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3439,13 +3579,14 @@
                 "at": "2026-09-25T14:34:36-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.650",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "c86e59b76614d5d06b2ab483c9e78e60a7f8a6fa5b29909ce85da7ec8460fdd1",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3537,6 +3678,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3556,13 +3699,14 @@
                 "at": "2026-09-25T14:34:58-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.407",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "e00e12794b8c1bdd48c27252dbaac6e9ec832b363c4a82aa8b675e76051116e7",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.644, 94.650, 100.420, 100.407 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3613,6 +3757,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3632,13 +3778,14 @@
                 "at": "2026-09-25T14:34:58-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 94.595",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "5c9484b0e2295cdf05077caff8f2b3ec6c25d57de1d20505b9320bd6b5b9b29f",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3718,6 +3865,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3737,13 +3886,14 @@
                 "at": "2026-09-25T14:35:23-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.175",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "d5661d44c7db2335988e616171c4383fdf81bcd936b271b1a0e05fef1cc7567d",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.595, 100.175 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3823,6 +3973,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3842,13 +3994,14 @@
                 "at": "2026-09-25T14:35:23-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.410",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "81eb096f40779b4aaa55b685e7f29476948a3e6b17c741a37be66c4e47fbeb57",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3899,6 +4052,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3918,13 +4073,14 @@
                 "at": "2026-09-25T14:35:36-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS \u00a7 100.415",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "7bf3bb80915ce696ee1ffd7cc87501f9058bde28cecd047889cb69f1911b4b2e",
             "notes": "Split on 2026-09-25 from: ORS \u00a7\u00a7 94.630, 94.635, 100.410, 100.415 \u2014 Section-level citation draft for OR; chapter URL retained where official section-deep links are not stable in public ORS UI.",
@@ -3975,6 +4131,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3994,13 +4152,14 @@
                 "at": "2026-09-25T14:35:36-07:00",
                 "outcome": "created_by_split"
             },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS 94.580(3)(t)(C)-(D)",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "60b2651b99f2cba1dc40a5e7508b2ab639ff75ecaf2283fe56aa9dec4a96b0b4",
             "notes": "ORS 94.580 (Declaration; recordation; contents), within subsection (3)(t), authorizes a planned community's declaration to include 'The requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot; and ... The requirement of review of any plans of any structure to be placed on the common property or a lot.' This is the statutory basis under the Oregon Planned Community Act (ORS 94.550-94.783) establishing that architectural approval/review authority derives from provisions the declarant places in the recorded declaration. Verified by retrieving the current codified text on oregon.public.law (OregonLaws, sourced from the official Oregon Legislature ORS site) and cross-checked against the official oregonlegislature.gov ORS chapter 94 page and FindLaw's reproduction of the same section. The statute does not itself create a standing 'architectural review committee'; rather it empowers the declaration to impose architectural control and plan-review requirements, which associations then implement (often via a committee) under the declaration/bylaws. Condominiums are excluded, as they fall under ORS chapter 100 (Oregon Condominium Act), consistent with the topic's scope.",
@@ -4061,6 +4220,8 @@
                     "checked_at": "2026-09-25T15:58:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4076,13 +4237,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS 94.670 (Association duty to keep documents and records; deposit of assessments; payment of association expenses; review of financial statement by certified public accountant; examination of records by owner)",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "018fab083728a4bc23c69d9e853926c4ce7554ed2be5d0181c919f90f7fc6123",
             "notes": "Oregon's Planned Community Act (ORS 94.550\u201394.783) has no single dedicated 'resale certificate' statute analogous to condominium law. ORS 94.670 is the operative provision: it obligates the association to retain documents/records and to furnish a written statement of unpaid assessments and other core governing documents to owners (and, by extension, prospective purchasers) within a set number of business days of a written request. Multiple secondary sources note Oregon 'has no single dedicated resale-certificate statute; ORS 94.670 functions as one anchor of the OR planned-community resale-disclosure regime, together with ORS 94.580 (declaration content), ORS 94.595 (reserve study + maintenance plan), and ORS 94.675 (insurance)'. Because the resale-disclosure duty in Oregon is assembled from several cross-referenced sections rather than codified in one comprehensive resale-certificate statute (unlike, e.g., the condominium provisions in ORS chapter 100), ORS 94.670 is reported as the single most directly applicable section, but coverage of the full 'resale disclosure package' concept is only partial under this section alone.",
@@ -4225,6 +4387,8 @@
                     "checked_at": "2026-09-25T15:58:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4239,14 +4403,19 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-28T18:18:29-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS 94.630(4)(a)",
             "url": "https://www.oregonlegislature.gov/bills_laws/archive/2003ors094.pdf",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "1f228cb908d2b92368071382f82d39874e2253d85b1d93054cb07ee56971fcda",
             "notes": "ORS 94.630(4)(a) requires that, before initiating litigation or an administrative proceeding in which the association and an owner have an adversarial relationship, the party intending to initiate the action must first offer to use a county dispute resolution program that substantially complies with ORS 36.175 standards. Subsection (4)(e) exempts irreparable-harm situations and most assessment-collection actions (other than fines), and subsection (4)(b) provides the offer requirement is not grounds to set aside a resulting judgment if omitted. This is the applicable pre-litigation ADR provision of the Oregon Planned Community Act (ORS 94.550-94.783), distinct from the condominium analog at ORS chapter 100.",
@@ -4315,6 +4484,8 @@
                     "checked_at": "2026-09-25T15:59:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4330,13 +4501,14 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         },
         {
             "citation": "ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act",
             "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
-            "last_verified": "2026-09-25T16:14:35-07:00",
-            "last_change_check": "2026-09-25T16:14:35-07:00",
+            "last_verified": "2026-09-28T18:18:06-07:00",
+            "last_change_check": "2026-09-28T18:18:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
             "notes": "ORS 94.630(1) authorizes a homeowners association in a planned community to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' only 'after giving written notice and an opportunity to be heard,' and requires that the fine be based on a schedule contained in the declaration/bylaws (or an amendment) that has been delivered or mailed to each lot. The statute establishes the core due-process requirement (notice + hearing opportunity) but, unlike some other states' statutes, does not itself specify a minimum number of days' notice, required contents of the notice (e.g., statement of the alleged violation and provision violated), a requirement of a written decision, or an explicit right to attend and present a defense \u2014 those particulars are left to the association's declaration/bylaws. Condominiums are excluded, being governed separately under ORS chapter 100 (e.g., ORS 100.023), consistent with the topic's scope. The provision is codified in the current ORS and was last amended by session laws through 2021 (see statutory history note), but the version retrieved reflects the currently codified text.",
@@ -4345,7 +4517,7 @@
                 "enforcement/fine_schedule",
                 "enforcement/idrs"
             ],
-            "admission_status": "admitted",
+            "admission_status": "rejected",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-25T15:28:22-07:00",
             "topic_discovery": {
@@ -4486,6 +4658,211 @@
                     "checked_at": "2026-09-25T15:59:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: ORS \u00a7 94.630. No cited section addresses enforcement/idrs, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-28T18:18:42-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-28T18:18:42-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "ORS \u00a7 94.630",
+            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+            "last_verified": "2026-09-28T18:18:42-07:00",
+            "last_change_check": "2026-09-28T18:18:42-07:00",
+            "last_verified_method": "",
+            "content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
+            "notes": "Narrowed on 2026-09-28 from: ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act \u2014 ORS 94.630(1) authorizes a homeowners association in a planned community to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' only 'after giving written notice and an opportunity to be heard,' and requires that the fine be based on a schedule contained in the declaration/bylaws (or an amendment) that has been delivered or mailed to each lot. The statute establishes the core due-process requirement (notice + hearing opportunity) but, unlike some other states' statutes, does not itself specify a minimum number of days' notice, required contents of the notice (e.g., statement of the alleged violation and provision violated), a requirement of a written decision, or an explicit right to attend and present a defense \u2014 those particulars are left to the association's declaration/bylaws. Condominiums are excluded, being governed separately under ORS chapter 100 (e.g., ORS 100.023), consistent with the topic's scope. The provision is codified in the current ORS and was last amended by session laws through 2021 (see statutory history note), but the version retrieved reflects the currently codified text.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-28T18:18:42-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:18:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:18:42-07:00",
+                        "verified_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                        "content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "ORS \u00a7 94.630",
+                        "sections_observed": [
+                            "94.630"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "94.630 Powers of association. (1) Subject to subsection (2) of this section and ORS 94.762, 94.763, 94.776, 94.778 and 94.779, and except as otherwise provided in its declaration or bylaws, a homeowners association may: (a) Adopt and amend bylaws, rules and regulations for the planned community; (b) Adopt and amend budgets for revenues, expenditures and reserves, and collect assessments from owner",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:18:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:18:42-07:00",
+                        "verified_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                        "content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "ORS \u00a7 94.630",
+                        "sections_observed": [
+                            "94.630"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "94.630 Powers of association. (1) Subject to subsection (2) of this section and ORS 94.762, 94.763, 94.776, 94.778 and 94.779, and except as otherwise provided in its declaration or bylaws, a homeowners association may: (a) Adopt and amend bylaws, rules and regulations for the planned community; (b) Adopt and amend budgets for revenues, expenditures and reserves, and collect assessments from owner",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text lists association powers but cuts off at paragraph (n), 'Impose charges for late paym...', before any fine-related language. The full ORS 94.630 likely allows 'reasonable fines' after notice and a hearing, which would be only a general reasonableness standard rather than a fine sche"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T18:18:42-07:00",
+            "link_content_hash": "16c41c7984f4c9b972432d7468c8f8c58a43331ed2043777bb09e82fd7268941",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T18:18:42-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-28T18:18:42-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "ORS 100.405(11) (Oregon Condominium Act, ORS chapter 100)",
+            "url": "https://www.oregonlegislature.gov/bills_laws/Archive/2001ors100.pdf",
+            "last_verified": "2026-09-28T18:20:30-07:00",
+            "last_change_check": "2026-09-28T18:20:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "513e76f559b165032251b2fe59a07ac3e2bc668ea35c2006e679e933c760b564",
+            "notes": "ORS 100.405(11)(a) says that before starting litigation or an administrative proceeding in which the association and an owner are adversaries, the initiating party must offer to use a county dispute resolution program. The program must be in substantial compliance with ORS 36.175 standards. The offer must be hand-delivered or sent by certified mail. If the other party doesn't accept within 10 days of receipt, the initiating party may proceed. This is a pre-litigation mediation offer, not an internal dispute resolution procedure. I found no ORS chapter 100 provision requiring an association-run informal procedure with no fee, a designated director or committee, or an annual-disclosure explanation. Those features match the planned-community provisions, which are excluded here. I did not retrieve the official oregonlegislature.gov page for this specific section. I only saw its chapter-level page in search results, so the URLs above are code publishers. I could not view the full text of paragraphs (11)(b) to (f).",
+            "topic_keys": [
+                "enforcement/idrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-28T18:20:30-07:00",
+            "topic_discovery": {
+                "enforcement/idrs": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is about assessment liens and lien priority over mortgages (ORS 100.450-type content, with a fragment referencing 100.405(4)), not internal dispute resolution procedures. It doesn't address IDR requirements or subsection (11) of ORS 100.405."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-28T18:20:30-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-28T18:20:30-07:00",
+                        "verified_url": "https://www.oregonlegislature.gov/bills_laws/Archive/2001ors100.pdf",
+                        "content_hash": "513e76f559b165032251b2fe59a07ac3e2bc668ea35c2006e679e933c760b564",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "ORS 100.405(11) (Oregon Condominium Act, ORS chapter 100)",
+                        "sections_observed": [
+                            "100.405"
+                        ],
+                        "sections_not_on_page": [
+                            "100"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3987,
+                        "excerpt_opening": "100.405 (4)(j), (k), (L) and (m) are enforceable as assessments under this section. (6) With respect to condominium units also constituting timeshare property as defined by ORS 94.803, liens created by this section shall be assessed to the timeshare owners in the timeshare property according to the method for determining each owner\u2019s liability for common expenses under the timeshare instrument and",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is about assessment liens and lien priority over mortgages (ORS 100.450-type content, with a fragment referencing 100.405(4)), not internal dispute resolution procedures. It doesn't address IDR requirements or subsection (11) of ORS 100.405."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.oregonlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T18:20:30-07:00",
+            "link_content_hash": "513e76f559b165032251b2fe59a07ac3e2bc668ea35c2006e679e933c760b564",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/Archive/2001ors100.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T18:20:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4501,6 +4878,7 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
+            "repair_checked": [],
             "authority_tier": "official"
         }
     ],
@@ -4674,18 +5052,19 @@
         "enforcement/idrs": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "ORS 94.630(4)",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is about assessment liens and lien priority over mortgages (ORS 100.450-type content, with a fragment referencing 100.405(4)), not internal dispute resolution procedures. It doesn't address IDR requirements or subsection (11) of ORS 100.405.",
+            "citation_proposed": "ORS 100.405(11) (Oregon Condominium Act, ORS chapter 100)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
-            "regime": "planned_community",
+            "regime": "condominium",
             "acts_searched": [
+                "condominium",
                 "planned_community"
             ],
-            "checked_at": "2026-09-25T15:28:22-07:00",
-            "recheck_after": "2026-10-25T15:28:22-07:00",
-            "attempts": 1
+            "checked_at": "2026-09-28T18:20:30-07:00",
+            "recheck_after": "2026-10-28T18:20:30-07:00",
+            "attempts": 2
         },
         "meetings/minutes_requirement": {
             "status": "admitted",
@@ -4815,10 +5194,6 @@
             "sources_signature": "9170d53f1cb4ca9cb53fa49de13a6243bf44cb3961be982372f474120e2a455a",
             "recorded_at": "2026-09-25T19:33:30-07:00"
         },
-        "enforcement/idrs": {
-            "sources_signature": "9170d53f1cb4ca9cb53fa49de13a6243bf44cb3961be982372f474120e2a455a",
-            "recorded_at": "2026-09-25T19:33:30-07:00"
-        },
         "fiduciary/business_judgment": {
             "sources_signature": "343c6c2ba4842f7c3e6305de6f9f7d8937f37edb8b6eced679ca7e197b7a34c7",
             "recorded_at": "2026-09-25T19:33:30-07:00"
@@ -4875,5 +5250,9 @@
             "sources_signature": "fca2f7fd93a299265e0b6a280f0b0c577da45f4a88beff538f1dec4111a6b18c",
             "recorded_at": "2026-09-25T19:33:30-07:00"
         }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-28T18:20:37-07:00",
+        "healthy": true
     }
 }

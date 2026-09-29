@@ -1,0 +1,5 @@
+Our {docs_abbrev} and the architectural rules the board adopts under them authorize us to review exterior modifications. {ifThenElse(hasText(assn_type, "ondo"), "Tex. Prop. Code § 82.102 also lets the board regulate modifications affecting other units or common elements, though arbitrary or capricious rules are unenforceable. ", "")}Under Tex. Prop. Code § 202.004, our discretionary decisions are presumed reasonable unless a court finds them arbitrary, capricious, or discriminatory.
+
+{ifThenElse(hasText(assn_type, "ondo"), "", ifThenElse(number(num_homes) > 40, "Because we have more than 40 lots, Tex. Prop. Code § 209.00505 applies after declarant control of architectural review ends. Denials must go by certified mail, hand delivery, or electronic delivery. They must explain the reasons in reasonable detail, list any changes required for approval, and tell the owner they may request a board hearing within 30 days. The board must hold the hearing within 30 days of the request, give 10 days' notice, and may affirm, modify, or reverse the decision.", ""))}
+
+Always adopt written standards before applying them, treat similar requests alike, and log every decision.

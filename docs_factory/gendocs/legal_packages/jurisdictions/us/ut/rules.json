@@ -1536,7 +1536,7 @@
             "citation": "Utah Code \u00a7 57-8a-109",
             "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
             "last_verified": "2026-09-26T18:28:39-07:00",
-            "last_change_check": "2026-09-26T18:28:39-07:00",
+            "last_change_check": "2026-09-28T13:27:36-07:00",
             "last_verified_method": "",
             "content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
             "notes": "Narrowed on 2026-09-26 from: Utah Code \u00a7 57-8a-109 \u2014 Utah's Community Association Act (Title 57, Chapter 8a) governs HOAs formed under that act. Secondary legal sources (e.g., Counsel Our HOA's architectural-review summary) identify Utah Code \u00a7 57-8a-109 as the provision requiring that, when an association denies approval of a lot owner's architectural/design plans, it must give written notice specifying each governing document provision relied upon and the specific nonconforming aspect of the plan \u2014 the core 'appeal/denial-rights' protection for members in this context. I was unable to retrieve the full verbatim text of \u00a7 57-8a-109 directly from the Utah Legislature site in this session (the direct page returned only site-navigation boilerplate), so the specific procedural appeal mechanics (e.g., whether a further hearing before the board is separately codified) could not be independently confirmed from the statute's text itself. A separate, related provision (\u00a7 57-8a-227) concerns records availability, not architectural denials, and should not be confused with this topic despite appearing in some secondary sources' citations. Users should verify current text directly at the Utah Legislature's codified statutes site before relying on this for legal purposes, since the section has been amended in recent legislative sessions (e.g., 2025 HB 217).",
@@ -1572,16 +1572,23 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "57-8a-109 Approval of plans. (1) As used in this section: (a) \"Fire-resistant material\" means a material designed and tested to resist ignition, slow the spread of fire, or withstand high temperatures, including: (i) Class A roofing; Page 7 Utah Code (ii) non-combustible siding; (iii) a fiber cement product; (iv) metal roofing; or (v) fire-rated gypsum board. (b) \"Lot plans\" means plans: (i) for t",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 57-8a-109 directly addresses the association's authority and limits regarding approval of lot plans (architectural approval), including fees and denial notice requirements."
+                        "topic_match_reason": "Section 57-8a-109 directly addresses the association's authority and limits regarding approval of lot plans (architectural approval), including fees and denial notice requirements.",
+                        "last_change_check": "2026-09-28T13:27:36-07:00"
                     },
                     "candidates": []
                 }
             },
-            "link_status": "",
-            "link_status_detail": "",
-            "link_checked_at": "",
-            "link_content_hash": "",
-            "link_url_status": [],
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-28T13:27:36-07:00",
+            "link_content_hash": "ca9e6942e829aea2238710ef0d07a636ec51bd39804f5b10c1a131765b8bbd2b",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-28T13:27:36-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

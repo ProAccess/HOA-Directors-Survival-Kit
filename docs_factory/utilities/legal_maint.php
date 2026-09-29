@@ -2024,6 +2024,7 @@ function sourceValidationPolicy(): array
         'change_detection_enabled' => (bool)$source_validation_policy['change_detection_enabled'],
         'change_min_word_delta' => (int)$source_validation_policy['change_min_word_delta'],
         'unanswered_grace_days' => (int)($source_validation_policy['unanswered_grace_days'] ?? 90),
+        'rescreen_after_days' => (int)($source_validation_policy['rescreen_after_days'] ?? 30),
     ];
 }
 
@@ -3446,6 +3447,121 @@ function acceptSourceTextChanges(array &$source, string $jKey, string $layer, st
 
     $source['topic_discovery'] = $topicDiscovery;
     return $accepted;
+}
+
+/**
+ * Asks whether two readings of one section differ in the law or only in how the page was read.
+ *
+ * Measured 2026-09-28: every one of the 11 open "law changes" across us/co, us/al, us/mi and
+ * us/ak was a reading artifact - a passage cut at 4,000 characters instead of 8,000, the same
+ * paragraphs in another order, a footer's "rendered on" date. Word counts cannot tell those
+ * from an amendment; reading both passages can.
+ *
+ * @return array{verdict:string,summary:string,failed?:bool}
+ */
+function sourceTextChangeAdjudicate($client, string $citation, string $before, string $after): array
+{
+    $system = implode("\n", [
+        'You compare two readings of the same statute section, taken on different dates from the same web page.',
+        'Decide whether the wording of the LAW changed, or whether the readings differ only in how the page was captured:',
+        'one reading stops earlier or later than the other, paragraphs appear in a different order, page headers or footers',
+        '(print or "rendered" dates, "complete through" notices, page numbers), history notes, whitespace, or hyphenation.',
+        'Answer "not_a_law_change" only when every difference is of that capture kind. A single changed, added or removed',
+        'operative word, number, deadline, amount or condition in text present in both readings is "law_changed".',
+        'Return one compact JSON object only, with exactly these keys: verdict, summary.',
+        'verdict must be exactly "law_changed", "not_a_law_change" or "uncertain".',
+        'summary: one or two plain sentences. For law_changed, say what the law now says differently; otherwise say why the readings differ.',
+    ]);
+    $user = json_encode([
+        'citation' => $citation,
+        'earlier_reading' => mb_substr($before, 0, 8000),
+        'later_reading' => mb_substr($after, 0, 8000),
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_discovery', $client->resolveEffectiveModel());
+    $baseChars = mb_strlen((string)$user);
+    $startedAt = microtime(true);
+    try {
+        $result = $client->createMessage([['role' => 'user', 'content' => (string)$user]], $system, $calibrator->maxTokens($baseChars, 1.0, 300, 800));
+    } catch (Throwable $e) {
+        return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
+    }
+    $calibrator->record($baseChars, $result, $startedAt, 1);
+    if (empty($result['ok'])) return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
+
+    $text = trim((string)preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null))));
+    $decoded = preg_match('/\{.*\}/s', $text, $m) ? json_decode($m[0], true) : null;
+    // An unreadable reply answered nothing, so it is retried next time rather than recorded.
+    if (!is_array($decoded)) return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
+    $verdict = (string)($decoded['verdict'] ?? '');
+    if (!in_array($verdict, ['law_changed', 'not_a_law_change', 'uncertain'], true)) $verdict = 'uncertain';
+
+    return ['verdict' => $verdict, 'summary' => mb_substr(trim((string)($decoded['summary'] ?? '')), 0, 600)];
+}
+
+/**
+ * Settles each open law change the AI can judge. A reading artifact moves the baseline to the
+ * current reading with the reason kept; a real or uncertain change stays for a person, now with
+ * a plain summary of what differs. Each pair of readings is judged once, never re-paid.
+ *
+ * @return array{judged:int,not_law:int,law_changed:int,uncertain:int,failed:int,items:array}
+ */
+function sourceReviewTextChanges($client, string $jKey, string $layer): array
+{
+    $out = ['judged' => 0, 'not_law' => 0, 'law_changed' => 0, 'uncertain' => 0, 'failed' => 0, 'items' => []];
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+    $now = date('c');
+    $verdicts = [];
+    $touched = false;
+
+    foreach ($sources as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($source['topic_discovery'] ?? []) as $topicKey => $entry) {
+            $change = (array)($entry['verification']['change'] ?? []);
+            $from = trim((string)($change['baseline_content_hash'] ?? ''));
+            $to = trim((string)($change['current_content_hash'] ?? ''));
+            if ($from === '' || $to === '') continue;
+            $pair = $from . '|' . $to;
+            if ((string)($change['ai_review']['pair'] ?? '') === $pair) continue;
+
+            if (!isset($verdicts[$pair])) {
+                $before = loadSourceEvidence($jKey, $layer, $from);
+                $after = loadSourceEvidence($jKey, $layer, $to);
+                if ($before === '' || $after === '') continue;
+                $verdicts[$pair] = sourceTextChangeAdjudicate($client, (string)($source['citation'] ?? ''), $before, $after);
+                if (empty($verdicts[$pair]['failed'])) $out['judged']++;
+            }
+            $v = $verdicts[$pair];
+            if (!empty($v['failed'])) {
+                $out['failed']++;
+                continue;
+            }
+
+            $verification = &$sources[$i]['topic_discovery'][$topicKey]['verification'];
+            if ($v['verdict'] === 'not_a_law_change') {
+                $verification['content_hash'] = $to;
+                $verification['last_change_check'] = $now;
+                $verification['baseline_accepted_from'] = $from;
+                $verification['baseline_auto_accepted'] = ['at' => $now, 'by' => 'ai_comparison', 'reason' => $v['summary']];
+                unset($verification['change']);
+                $out['not_law']++;
+            } else {
+                $verification['change']['ai_review'] = ['pair' => $pair, 'verdict' => $v['verdict'], 'summary' => $v['summary'], 'at' => $now];
+                $out[$v['verdict'] === 'law_changed' ? 'law_changed' : 'uncertain']++;
+            }
+            unset($verification);
+            $touched = true;
+            $out['items'][] = ['index' => (int)$i, 'citation' => (string)($source['citation'] ?? ''), 'topic_key' => (string)$topicKey, 'verdict' => $v['verdict'], 'summary' => $v['summary']];
+        }
+    }
+
+    if ($touched) {
+        $rules['sources'] = $sources;
+        $base = $layer === 'system' ? systemBase() : authorBase();
+        if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    }
+    return $out;
 }
 
 /**
@@ -5780,7 +5896,10 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
                     break;
                 }
             }
-            if ($servedByParent) {
+            // Parent text is a finished answer only where this state has no law of its own to
+            // apply. With a source of its own on file, it is general guidance standing in for
+            // text not written yet (us/tx: 22 sourced subjects, none written, read "Up to date").
+            if ($servedByParent && empty($authorityTopics[$topicKey])) {
                 $inherited++;
             } else {
                 $gray++;
@@ -11115,6 +11234,35 @@ switch ($action) {
             // Drafts written from sources since split, narrowed or replaced must not be handed back as current.
             $runSourcesFingerprint = checkRunSourcesFingerprint($rules);
             $sourcesUnchanged = (string)($existingRun['sources_fingerprint'] ?? '') === $runSourcesFingerprint;
+            // Relevance is computed from the sources and the text of their pages; while neither has
+            // moved, re-running it only reproduces the same records.
+            $evidenceFingerprint = hash('sha256', $runSourcesFingerprint . '|' . json_encode(array_map(
+                static fn($s): array => is_array($s) ? [(string)($s['link_status'] ?? ''), (string)($s['link_content_hash'] ?? '')] : [],
+                (array)($rules['sources'] ?? [])
+            )));
+            $reuseWindow = sourceValidationPolicy()['rescreen_after_days'] * 86400;
+            if (
+                !$forceRun && $runMode === 'evidence_only' && $sameRunScope
+                && ($existingRun['status'] ?? '') === 'completed'
+                && (string)($existingRun['run_mode'] ?? '') === 'evidence_only'
+                && (string)($existingRun['evidence_fingerprint'] ?? '') === $evidenceFingerprint
+                && (time() - (strtotime((string)($existingRun['checked_at'] ?? '')) ?: 0)) < $reuseWindow
+            ) {
+                jsonExit([
+                    'ok' => true,
+                    'run_id' => $existingRun['run_id'] ?? '',
+                    'checked_at' => $existingRun['checked_at'] ?? '',
+                    'status' => 'completed',
+                    'jurisdiction' => $jKey,
+                    'level' => $layer,
+                    'category' => $existingRun['category'] ?? $scopeCategory,
+                    'record_count' => (int)($existingRun['record_count'] ?? 0),
+                    'processed_count' => (int)($existingRun['completed_count'] ?? 0),
+                    'total_count' => (int)($existingRun['total_count'] ?? 0),
+                    'resumed' => false,
+                    'cached' => true,
+                ]);
+            }
             if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && $sourcesUnchanged && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
@@ -11152,10 +11300,12 @@ switch ($action) {
                     'completed_count' => 0,
                     'total_count' => 0,
                     'status' => 'running',
+                    'run_mode' => $runMode,
                     'records' => [],
                 ];
             } else {
                 $existingRun['status'] = 'running';
+                $existingRun['run_mode'] = $runMode;
                 $existingRun['category'] = $scopeCategory;
                 $existingRun['topic_key'] = $topicKey;
                 $existingRun['source_index'] = $sourceIndex;
@@ -11275,6 +11425,7 @@ switch ($action) {
             $run['status'] = $aborted ? 'canceled' : 'completed';
             $run['updated_at'] = date('c');
             $run['sources_fingerprint'] = $runSourcesFingerprint;
+            $run['evidence_fingerprint'] = $evidenceFingerprint;
             if ($aborted) {
                 $run['canceled_at'] = date('c');
             }
@@ -13920,6 +14071,21 @@ switch ($action) {
             $result = sourceSplitBundledSource($client, $jKey, $layer, $index, true);
 
             jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'source_index' => $index] + $result);
+        }
+
+        // One small AI comparison per open law change, each pair of readings judged once.
+    case 'sourceReviewTextChanges': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+
+            $client = makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
+            $result = sourceReviewTextChanges($client, $jKey, $layer);
+            appendAuditLog('sourceReviewTextChanges', ['jurisdiction' => $jKey, 'layer' => $layer] + array_diff_key($result, ['items' => true]));
+            jsonExit(['ok' => true, 'jurisdiction' => $jKey] + $result);
         }
 
         // Free, read-only: reports whatever the three per-source checks have already

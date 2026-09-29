@@ -273,7 +273,7 @@
     },
     "topic_overrides": {
         "architectural/appeal_rights": {
-            "target_length_words_max": 150,
+            "target_length_words_max": 175,
             "search_terms_reference": [
                 "architectural review",
                 "design review committee",

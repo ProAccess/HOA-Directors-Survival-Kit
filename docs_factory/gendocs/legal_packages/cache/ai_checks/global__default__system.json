@@ -1,16 +1,17 @@
 {
-    "run_id": "run_fabaca2b4c07366f",
-    "checked_at": "2026-09-17T14:28:14-07:00",
+    "run_id": "run_dc48037a1c1f34f4",
+    "checked_at": "2026-09-29T11:38:18-07:00",
     "jurisdiction": "global/default",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "architectural",
+    "topic_key": "architectural/appeal_rights",
     "source_index": null,
     "context_key": "",
-    "record_count": 70,
-    "completed_count": 35,
-    "total_count": 35,
+    "record_count": 71,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
+    "run_mode": "synthesis_only",
     "records": [
         {
             "record_id": "chk_6da015570d192fea07fd",
@@ -4141,7 +4142,93 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_a5a4483cccf3f15d475d",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T11:38:34-07:00",
+            "jurisdiction": "global/default",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "architectural/appeal_rights",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/global/default/architectural/appeal_rights.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Community Associations Institute (CAI) best practices",
+                    "consulted_at": "2026-09-29T11:38:18-07:00",
+                    "source_index": 0,
+                    "change_effective_date": "2025-01-01"
+                },
+                {
+                    "citation": "General US nonprofit corporate governance principles",
+                    "consulted_at": "2026-09-29T11:38:18-07:00",
+                    "source_index": 1,
+                    "change_effective_date": "2025-01-01"
+                }
+            ],
+            "previous_text": "Every denial should come with a documented path to reconsideration.\n\nWhen an application is turned down, we should issue a written decision that explains the basis for the denial, identifies the specific {docs_abbrev} provision or design guideline relied on, and states how and by when the owner may appeal.\n\nRoute the appeal to a body other than the one that made the original decision \u2014 typically the board hearing an appeal from the architectural committee \u2014 and give the owner the chance to be heard orally, in writing, or both before the appeal is decided. Any director who participated in the original review should disclose that role and consider stepping aside from the appeal.\n\nRecord the appeal outcome in the minutes and send the owner written notice of the result.\n\nA denial that says only \"denied\" or \"does not fit the community character\" invites dispute.",
+            "canonical_text": "Every denial should come with a documented path to reconsideration.\n\nWhen an application is turned down, we should issue a written decision that explains the basis for the denial, identifies the specific {docs_abbrev} provision or design guideline relied on, and states how and by when the owner may appeal.\n\nRoute the appeal to a body other than the one that made the original decision \u2014 typically the board hearing an appeal from the architectural committee \u2014 and give the owner the chance to be heard orally, in writing, or both before the appeal is decided. Any director who participated in the original review should disclose that role and consider stepping aside from the appeal.\n\nRecord the appeal outcome in the minutes and send the owner written notice of the result.\n\nA denial that says only \"denied\" or \"does not fit the community character\" invites dispute.",
+            "superseded_record_id": "",
+            "recommended_text": "Every denial should come with a documented path to reconsideration.\n\nWhen an application is turned down, we should issue a written decision that explains the basis for the denial, identifies the specific {docs_abbrev} provision or design guideline relied on, and states how and by when the owner may appeal. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute.\n\nFollow any appeal procedure set out in our {docs_abbrev}. Where possible, route the appeal to a body other than the one that made the original decision, typically the board hearing an appeal from the architectural committee. If the board made the original decision, treat the appeal as a genuine reconsideration rather than a formality.\n\nEither way, give the owner the chance to be heard orally, in writing, or both before the appeal is decided. Any director who participated in the original review should disclose that role and consider stepping aside from the appeal.\n\nRecord the appeal outcome in the minutes and send the owner written notice of the result, including the reasons.",
+            "accepted_text": "Every denial should come with a documented path to reconsideration.\n\nWhen an application is turned down, we should issue a written decision that explains the basis for the denial, identifies the specific {docs_abbrev} provision or design guideline relied on, and states how and by when the owner may appeal. A denial that says only \"denied\" or \"does not fit the community character\" invites dispute.\n\nFollow any appeal procedure set out in our {docs_abbrev}. Where possible, route the appeal to a body other than the one that made the original decision, typically the board hearing an appeal from the architectural committee. If the board made the original decision, treat the appeal as a genuine reconsideration rather than a formality.\n\nEither way, give the owner the chance to be heard orally, in writing, or both before the appeal is decided. Any director who participated in the original review should disclose that role and consider stepping aside from the appeal.\n\nRecord the appeal outcome in the minutes and send the owner written notice of the result, including the reasons.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 175,
+                "search_terms_reference": [
+                    "architectural review",
+                    "design review committee",
+                    "denial of application",
+                    "appeal",
+                    "hearing before the board",
+                    "written decision",
+                    "reconsideration",
+                    "right to appeal",
+                    "notice of disapproval",
+                    "appeal procedure"
+                ],
+                "topic_description_reference": "Member appeal rights for denied applications"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.55,
+            "ai_self_confidence": 0.55,
+            "ai_self_confidence_reason": "The guidance reflects general CAI and nonprofit governance best practices, but no authority excerpts were supplied to verify specific claims.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-09-29T11:42:11-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-09-29T11:43:10-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-09-17T14:28:15-07:00"
+    "last_source_index": null,
+    "updated_at": "2026-09-29T11:38:34-07:00",
+    "sources_fingerprint": "5f3ef11ca18a735f58ab1fe3e9c24cfc32cf8c4848000e23a6668a1f63930455",
+    "evidence_fingerprint": "774f88d3f63006b55f4683e2b973866f7862d2c22daeda113c3637b1790399b4"
 }

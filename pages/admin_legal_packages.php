@@ -3220,6 +3220,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const JURISDICTION_ALIGNMENT_THRESHOLDS = <?php echo json_encode($jurisdiction_alignment_indicator ?? [], JSON_UNESCAPED_SLASHES); ?>;
         const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
         const SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS = <?php echo json_encode((int)($source_discovery_policy['recent_search_reuse_window_hours'] ?? 24)); ?>;
+        const SOURCE_RESCREEN_AFTER_DAYS = <?php echo json_encode((int)($source_validation_policy['rescreen_after_days'] ?? 30)); ?>;
         let _activeReferencePreview = null;
         let _activeDependencyLinkKey = '';
         let _previewJurisdiction = '';
@@ -3914,8 +3915,28 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }));
         }
 
-        // Takes the admin to the step and, where it costs nothing to decide, does it. Paid searches ask once, with the live count.
+        // One click carries on through every step the app can do itself, stopping at anything that
+        // needs a person. A paid search still asks once, with its count; declining ends the chain.
         async function _runNextStep(jKey, key) {
+            const CHAINABLE = ['check', 'screen', 'search'];
+            const runs = {};
+            let current = key;
+            for (let n = 0; n < 6 && current; n++) {
+                runs[current] = (runs[current] || 0) + 1;
+                if (await _runNextStepOnce(jKey, current) === false) return;
+                if (!CHAINABLE.includes(current)) return;
+                await _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
+                const next = (_nextStepsFor(jKey) || []).find(s => !s.optional);
+                // Twice at most: a search can leave a check owed and a check a search, but never forever.
+                if (!next || next.needs_person || !CHAINABLE.includes(next.key) || (runs[next.key] || 0) >= 2) return;
+                current = next.key;
+            }
+        }
+
+        // Takes the admin to the step and, where it costs nothing to decide, does it. Paid searches ask once, with the live count.
+        async function _runNextStepOnce(jKey, key) {
             const onPanel = !!document.getElementById('integrity-check-' + _safeId(jKey)) && document.getElementById('tab-sources')?.classList.contains('active');
             const openState = async () => {
                 if (onPanel) return;
@@ -3962,6 +3983,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 await _openActsReview(jKey);
                 return;
             }
+            if (key === 'screen') {
+                const step = ((_reviewReadiness[jKey] || {}).next_steps || []).find(s => s.key === 'screen');
+                await _screenUnscreenedPages(jKey, (step && step.indexes) || []);
+                return;
+            }
             if (key === 'search' || key === 'search_fill') {
                 await showSearchSetup();
                 _discoveryApplySelection([jKey], []);
@@ -3974,10 +4000,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     behavior: 'smooth',
                     block: 'center'
                 });
-                await _runSourceDiscoverySearch({
+                return await _runSourceDiscoverySearch({
                     confirm: true
                 });
-                return;
             }
             if (key === 'review') {
                 await showSearchSetup();
@@ -4039,6 +4064,54 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 old.forEach((cell, i) => {
                     if (cell && fresh[i]) cell.replaceWith(fresh[i]);
                 });
+            }
+            _autoScreenUnscreened(jurisdictions);
+        }
+
+        // Free and quick, so it is not left for someone to click. Each state is tried once per page
+        // load: a page that fails is then recorded as failing, and the report takes over.
+        const _autoScreenAttempted = new Set();
+        let _autoScreenQueue = Promise.resolve();
+
+        function _autoScreenUnscreened(jurisdictions) {
+            (jurisdictions || []).forEach(jKey => {
+                const step = ((_reviewReadiness[jKey] || {}).next_steps || []).find(s => s.key === 'screen');
+                if (!step || _autoScreenAttempted.has(jKey)) return;
+                _autoScreenAttempted.add(jKey);
+                _autoScreenQueue = _autoScreenQueue.then(() => _screenUnscreenedPages(jKey, step.indexes || [])).catch(() => {});
+            });
+        }
+
+        async function _screenUnscreenedPages(jKey, indexes) {
+            if (!indexes.length) return;
+            const state = _srcAccordionState[jKey] || {};
+            if (state.linkCheckRunning || state.fullCheckRunning) return;
+            const nextCell = document.getElementById('ready-next-' + _safeId(jKey) + '-' + escapeHtml(String(document.getElementById('reviewLayer')?.value || 'system')));
+            const panel = document.getElementById('next-steps-' + _safeId(jKey));
+            const layer = String(document.getElementById('reviewLayer')?.value || 'system') === 'author' ? 'author' : 'system';
+            try {
+                // One page per request, as full screening does: a slow site must not time out the batch.
+                for (let n = 0; n < indexes.length; n++) {
+                    const text = 'Screening ' + (n + 1) + ' of ' + indexes.length + ' page(s) never screened\u2026';
+                    if (nextCell) nextCell.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + text + '</span>';
+                    if (panel) panel.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + text + '</span>';
+                    await call('checkSourceLinks', {
+                        jurisdiction: jKey,
+                        layer,
+                        source_indexes: [indexes[n]]
+                    });
+                }
+            } finally {
+                if (Array.isArray(state.sources)) {
+                    await _loadJurisdictionSources(jKey);
+                    await _runSourceIntegrityCheck(jKey, true);
+                }
+                _loadJurisdictionHealth([{
+                    jurisdiction: jKey
+                }]);
+                await _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
             }
         }
 
@@ -6022,19 +6095,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 !!(integrityResult && integrityResult.acts_confirmed === false) ||
                 !!state.integrityRepairSummaryHtml;
             const fullCheckRunning = !!state.fullCheckRunning;
-            // Inferred from whichever sub-check is actually in flight rather than a separately
-            // tracked counter, so the label can't drift out of sync with what is really running.
-            const fullCheckStepLabel = isLinkChecking ? 'Step 1 of 3: screening source pages…' :
-                isRunningAll ? 'Step 2 of 3: verifying source relevance…' :
-                integrityRunning ? 'Step 3 of 3: checking stored records…' :
-                state.autoStepText ? 'Fixing what can be fixed automatically…' :
-                'Starting…';
+            const fullCheckStepLabel = _srcFullCheckStepLabel(state, isRunningAll);
             h += '<div class="border rounded p-2 mb-2" style="background:#fbf9f4">' +
                 '<div class="d-flex align-items-center flex-wrap" style="gap:8px">' +
                 '<button class="btn btn-sm btn-outline-dark" id="integrity-check-' + safeId + '" ' + (fullCheckRunning ? 'disabled ' : '') +
                 'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts, rebuilding links from their citations, splitting bundled sources and repairing flagged ones. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
-                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> ' + escapeHtml(fullCheckStepLabel) : '<i class="fas fa-briefcase-medical"></i> Check Source Health') + '</button>' +
+                (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> <span class="lp-full-check-step">' + escapeHtml(fullCheckStepLabel) + '</span>' : '<i class="fas fa-briefcase-medical"></i> Check Source Health') + '</button>' +
                 (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
                         (rules.integrity_last_check && rules.integrity_last_check.checked_at ?
                             _srcHealthBadge(!!rules.integrity_last_check.healthy) :
@@ -9790,38 +9857,59 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // instead of recomputing it keeps this line accurate for free and avoids two
             // progress-reporting code paths drifting apart.
             const mirrorStatus = () => {
+                // The button is drawn once at the start, so its step label is refreshed here too.
+                const stepEl = document.querySelector('#integrity-check-' + safeId + ' .lp-full-check-step');
+                const stepLabel = _srcFullCheckStepLabel(state, _isCheckRunningAll(jKey));
+                if (stepEl && stepEl.textContent !== stepLabel) stepEl.textContent = stepLabel;
                 const target = document.getElementById('full-check-status-' + safeId);
                 if (!target) return;
+                let content;
                 if (state.autoStepText) {
-                    target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> ' + escapeHtml(state.autoStepText) +
+                    content = '<span class="text-info">' + escapeHtml(state.autoStepText) +
                         ' \u00b7 leave this tab open</span>' + (state.autoStepFraction !== null ? _renderProgressBar(state.autoStepFraction) : '');
                 } else if (state.linkCheckRunning) {
-                    target.innerHTML = _srcLinkCheckProgressHtml(state) ||
-                        '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Screening source pages…</span>';
+                    content = _srcLinkCheckProgressHtml(state) || '<span class="text-info">Screening source pages\u2026</span>';
                 } else if (_isCheckRunningAll(jKey)) {
                     const src = document.getElementById('verify-status-' + safeId) || document.getElementById('verify-all-status-pane-' + safeId);
-                    target.innerHTML = (src && src.innerHTML.trim()) ? src.innerHTML :
-                        '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Verifying source relevance…</span>';
+                    content = (src && src.innerHTML.trim()) ? src.innerHTML : '<span class="text-info">Verifying source relevance\u2026</span>';
                 } else if (state.integrityRunning) {
-                    target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Reading the stored records…</span>';
+                    content = '<span class="text-info">Reading the stored records\u2026</span>';
                 } else {
-                    target.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner lp-status-spinner"></i> Starting…</span>';
+                    content = '<span class="text-info">Starting\u2026</span>';
                 }
-                // Mirrored sub-check text brings its own smaller spinners; this long run gets the large one.
-                target.querySelectorAll('.fa-spinner').forEach(el => {
-                    el.classList.remove('verify-spinner', 'lp-status-spinner');
-                    el.classList.add('lp-status-spinner-xl');
-                });
+                // One oversized spinner leads every step's line; mirrored text brings its own smaller
+                // spinners or none at all (the relevance step's detail has none), so those are removed.
+                const holder = document.createElement('div');
+                holder.innerHTML = content;
+                holder.querySelectorAll('.fa-spinner, img[src*="processing.gif"]').forEach(el => el.remove());
+                // Built once and only the text replaced: re-creating the spinner every redraw
+                // restarts its animation, so it would twitch in place instead of turning.
+                let text = target.querySelector('.lp-full-check-text');
+                if (!text) {
+                    target.innerHTML = '<div style="display:flex;align-items:center;gap:6px">' +
+                        '<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i>' +
+                        '<div class="lp-full-check-text" style="flex:1;min-width:0"></div></div>';
+                    text = target.querySelector('.lp-full-check-text');
+                }
+                if (text.innerHTML !== holder.innerHTML) text.innerHTML = holder.innerHTML;
             };
             mirrorStatus();
             const mirrorTimer = setInterval(mirrorStatus, 400);
 
             try {
-                await _runCheckSourceLinks(jKey);
+                await _runCheckSourceLinks(jKey, {
+                    onlyDue: true
+                });
+                const skippedPages = Number(state.linkCheckSkipped || 0);
                 await _runJurisdictionCheck(jKey, {
                     skipConfirm: true,
-                    suppressAlert: true
+                    suppressAlert: true,
+                    reuseIfUnchanged: true
                 });
+                const notes = [];
+                if (skippedPages > 0) notes.push(skippedPages + ' page(s) that passed screening within the last ' + SOURCE_RESCREEN_AFTER_DAYS + ' days were not re-read');
+                if (state.relevanceReused) notes.push('relevance was not re-checked, because no source or page text has changed since it last ran');
+                state.fullCheckNotes = notes.length ? ['<div class="text-muted"><strong>Skipped as already current:</strong> ' + escapeHtml(notes.join('; ')) + '.</div>'] : [];
                 await _runSourceIntegrityCheck(jKey);
                 await _srcRunAutomaticFixes(jKey);
             } catch (e) {
@@ -9848,7 +9936,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _srcRunAutomaticFixes(jKey) {
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             const layer = document.getElementById('sourcesLayer').value;
-            const done = [];
+            const done = (state.fullCheckNotes || []).splice(0);
             const setStep = (text, fraction = null) => {
                 state.autoStepText = text;
                 state.autoStepFraction = fraction;
@@ -9947,6 +10035,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 stoppedForAccount();
             }
 
+            // Most detected "law changes" are how the page was read, not the law; only a real one needs a person.
+            if (!_aiAccountBlocked && Number(((state.integrityResult || {}).counts || {}).changed || 0) > 0) {
+                setStep('Reading both versions of ' + Number(state.integrityResult.counts.changed) + ' changed section(s) to see whether the law itself changed\u2026');
+                try {
+                    const r = await call('sourceReviewTextChanges', {
+                        jurisdiction: jKey,
+                        layer
+                    });
+                    const settled = Number(r.not_law || 0);
+                    const real = Number(r.law_changed || 0) + Number(r.uncertain || 0);
+                    if (settled || real) {
+                        done.push('<div><strong>Changed sections compared.</strong> ' +
+                            (settled ? settled + ' differed only in how the page was read (a shorter or longer passage, reordered paragraphs, or a page footer), so the new reading was kept as the baseline. ' : '') +
+                            (real ? real + ' may be a real change in the law and ' + (real === 1 ? 'is' : 'are') + ' listed below with what changed, for you to confirm.' : '') +
+                            '</div>');
+                    }
+                    if (Number(r.failed || 0) > 0) {
+                        done.push('<div class="text-muted">' + Number(r.failed) + ' comparison(s) could not run and will be tried again next time.</div>');
+                    }
+                } catch (e) {
+                    done.push('<div class="text-danger">Comparing changed sections could not finish: ' + escapeHtml(String((e && e.message) || e)) + '</div>');
+                }
+                stoppedForAccount();
+            }
+
             setStep('');
             if (!done.length) return;
             state.integrityRepairSummaryHtml = '<div class="alert alert-info mb-0 py-2 px-3"><div class="mb-1"><strong>Done automatically as part of this check:</strong></div>' +
@@ -9955,6 +10068,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _runSourceIntegrityCheck(jKey, true);
         }
 
+
+        // Inferred from whichever sub-check is actually in flight rather than a separately
+        // tracked counter, so the label can't drift out of sync with what is really running.
+        function _srcFullCheckStepLabel(state, relevanceRunning) {
+            return state.linkCheckRunning ? 'Step 1 of 3: screening source pages…' :
+                relevanceRunning ? 'Step 2 of 3: verifying source relevance…' :
+                state.integrityRunning ? 'Step 3 of 3: checking stored records…' :
+                state.autoStepText ? 'Step 3 of 3: fixing what can be fixed automatically…' :
+                'Starting…';
+        }
 
         // Screening progress lives in state and is redrawn by id: an element captured at the start
         // goes blank when the panel re-renders mid-run, and one slow page left a frozen timer.
@@ -10001,6 +10124,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (stopBtn) stopBtn.style.display = '';
 
             const total = sources.length;
+            // Due only: never passed, or passed more than SOURCE_RESCREEN_AFTER_DAYS ago. A rejected
+            // source is read only if its rejection can be reversed by the page (auto_exhausted).
+            const dueCutoff = Date.now() - SOURCE_RESCREEN_AFTER_DAYS * 86400000;
+            const order = [];
+            for (let i = startIndex; i < total; i++) {
+                const s = sources[i] || {};
+                if (options.onlyDue) {
+                    if (String(s.admission_status || '') === 'rejected' && String(s.admission_rejected_by || '') !== 'auto_exhausted') continue;
+                    const passed = String(s.link_status || '') === 'ok' && Date.parse(String(s.link_checked_at || '')) >= dueCutoff;
+                    if (passed) continue;
+                }
+                order.push(i);
+            }
+            state.linkCheckSkipped = total - startIndex - order.length;
             const summary = (startIndex > 0 && state.linkCheckSummary) ? Object.assign({}, state.linkCheckSummary) : {};
             const started = Date.now();
             const progressTicker = setInterval(() => _srcShowLinkCheckProgress(jKey), 1000);
@@ -10009,7 +10146,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let stopReason = '';
 
             try {
-                for (let i = startIndex; i < total; i++) {
+                for (let k = 0; k < order.length; k++) {
+                    const i = order[k];
                     if (state.linkCheckPauseRequested) {
                         stoppedAt = i;
                         stopReason = 'paused';
@@ -10018,8 +10156,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     const citation = _srcTruncate(sources[i] && sources[i].citation, 60) || ('source ' + (i + 1));
                     state.linkCheckCurrent = {
-                        index: i,
-                        total,
+                        index: k,
+                        total: order.length,
                         citation,
                         runStartedAt: started,
                         tally: _srcLinkSummaryText(summary)
@@ -10238,7 +10376,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const layer = document.getElementById('sourcesLayer').value;
             const currentContextKey = _getCheckContextKey(jKey);
 
-            let forceRun = true;
+            let forceRun = !(options && options.reuseIfUnchanged);
             try {
                 const existing = await call('getCheckResults', {
                     jurisdiction: jKey,
@@ -10343,7 +10481,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     signal: controller.signal
                 });
                 const count = (r.record_count || 0);
-                if (count > 0) {
+                (_srcAccordionState[jKey] || {}).relevanceReused = !!r.cached;
+                if (r.cached) {
+                    // Nothing it depends on changed, so nothing is re-stamped as verified today.
+                    await _loadJurisdictionSources(jKey);
+                    await _loadCheckResults(jKey, true);
+                } else if (count > 0) {
                     const stateBeforeReload = _srcAccordionState[jKey] || {};
                     const sourceCount = Array.isArray(stateBeforeReload.sources) ? stateBeforeReload.sources.length : 0;
                     _markSessionVerifiedSources(jKey, Array.from({
@@ -13076,11 +13219,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         }
                         const sources = (_srcAccordionState[jKey] || {}).sources || [];
                         let bad = 0;
+                        let current = 0;
+                        const dueCutoff = Date.now() - SOURCE_RESCREEN_AFTER_DAYS * 86400000;
                         for (let s = 0; s < sources.length; s++) {
                             if (run.pauseRequested) {
                                 run.index = i;
                                 aborted = true;
                                 break;
+                            }
+                            // Same rule as 'Check Source Health': a page that passed recently is not re-read.
+                            const src = sources[s] || {};
+                            if ((String(src.admission_status || '') === 'rejected' && String(src.admission_rejected_by || '') !== 'auto_exhausted') ||
+                                (String(src.link_status || '') === 'ok' && Date.parse(String(src.link_checked_at || '')) >= dueCutoff)) {
+                                current++;
+                                continue;
                             }
                             if (statusEl) {
                                 statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': screening source ' + (s + 1) + ' of ' + sources.length +
@@ -13101,7 +13253,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             }
                         }
                         if (aborted) break;
-                        parts.push(bad ? (bad + ' link problem(s)') : (sources.length ? 'links ok' : 'no sources'));
+                        parts.push((bad ? (bad + ' link problem(s)') : (sources.length ? 'links ok' : 'no sources')) +
+                            (current ? ' (' + current + ' already current, not re-read)' : ''));
                     }
 
                     if (checks.relevance) {
@@ -13665,7 +13818,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (opts.confirm) {
                 const count = planned === null ? 'some' : ('about ' + planned);
                 if (!confirm('Search ' + jurisdictions.join(', ') + ' for missing sources?\n\n' +
-                        'This makes ' + count + ' paid search(es). Subjects that already have a verified source, or were answered by an earlier search, are skipped.')) return;
+                        'This makes ' + count + ' paid search(es). Subjects that already have a verified source, or were answered by an earlier search, are skipped.')) return false;
             }
 
             _sourceDiscoveryActiveProgressId = progressId;

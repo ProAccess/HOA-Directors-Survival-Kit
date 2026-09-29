@@ -426,6 +426,11 @@ $source_validation_policy = [
     // screenings in a row are also needed. A page that answers and lacks the section, or is
     // gone (404), is still reported at once: that is evidence, silence is not.
     'unanswered_grace_days' => (int)(getenv('SOURCE_VALIDATION_UNANSWERED_GRACE_DAYS') ?: 90),
+    // 'Check Source Health' re-reads a page that last passed only after this many days, and
+    // reuses the relevance result while no source or page text has changed since it ran.
+    // Pages that never passed are always read. Statutes change on fixed effective dates, so a
+    // monthly re-read still catches an amendment long before the year-end review.
+    'rescreen_after_days' => (int)(getenv('SOURCE_VALIDATION_RESCREEN_AFTER_DAYS') ?: 30),
 ];
 if ($source_validation_policy['fetch_timeout_secs'] < 5) {
     $source_validation_policy['fetch_timeout_secs'] = 5;
@@ -447,6 +452,9 @@ if ($source_validation_policy['change_min_word_delta'] < 1) {
 }
 if ($source_validation_policy['unanswered_grace_days'] < 0) {
     $source_validation_policy['unanswered_grace_days'] = 0;
+}
+if ($source_validation_policy['rescreen_after_days'] < 0) {
+    $source_validation_policy['rescreen_after_days'] = 0;
 }
 
 // Curated search-term list size. Separate from SOURCE_SEARCH_TERM_BUDGET above, which caps

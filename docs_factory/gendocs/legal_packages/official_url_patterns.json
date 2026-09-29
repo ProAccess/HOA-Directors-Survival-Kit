@@ -36,45 +36,61 @@
     },
     "us/fl": {
         "template": "https://www.flsenate.gov/Laws/Statutes/2025/{section}",
-        "support": 10,
+        "support": 40,
         "method": "inferred_from_stored_official_urls",
-        "index_template": "https://www.flsenate.gov/Laws/Statutes/2025/Chapter{chapter}/All",
-        "ai_notes": "Verified that https://www.flsenate.gov/Laws/Statutes/2025/Chapter720/All is a full listing of every section in Chapter 720 (e.g., 720.301, 720.3015, 720.302, 720.303, 720.3032, 720.3033, 720.3035, 720.304, 720.3045, etc.), confirming the /Chapter{chapter}/All pattern serves as the chapter index page. The section-page template (proven) uses the bare {section} placeholder appended directly to the 20",
+        "index_template": "https://www.flsenate.gov/Laws/Statutes/2025/Chapter{chapter}",
+        "ai_notes": "The chapter page for Chapter 720 came up in a search of flsenate.gov. It is the chapter's contents page, with parts and section ranges and an Entire Chapter link. I did not open the page to check that every section number is listed. The section template is unchanged. Other pages use a leading-zero form such as 0720.317, but the plain {section} form is the proven one.",
         "human_confirmed": false,
         "proof": {
             "passed": true,
-            "reasons": [],
+            "reasons": [
+                "The chapter index did not list 720.401, so it is not used."
+            ],
             "tests": [
                 {
-                    "citation": "Fla. Stat. \u00a7 720.303(3) (minutes of member and board meetings); see also \u00a7 720.303(4)-(5) (official records retention and member inspection rights)",
-                    "section": "720.303",
-                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+                    "citation": "Fla. Stat. \u00a7 720.401 (Prospective purchasers subject to association membership requirement; disclosure required; covenants; assessments; contract cancellation)",
+                    "section": "720.401",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.401",
                     "passed": true
                 },
                 {
-                    "citation": "Fla. Stat. \u00a7 617.0834 (immunity of officers and directors of nonprofit corporations, including homeowners' associations); see also Fla. Stat. \u00a7 720.303(1) (fiduciary relationship of HOA officers and directors to members)",
+                    "citation": "Fla. Stat. \u00a7 718.303(3) (Obligations of owners and occupants; remedies)",
+                    "section": "718.303",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.303",
+                    "passed": true
+                },
+                {
+                    "citation": "Fla. Stat \u00a7 617.0834",
                     "section": "617.0834",
                     "url": "https://www.flsenate.gov/Laws/Statutes/2025/617.0834",
+                    "passed": true
+                },
+                {
+                    "citation": "Fla. Stat. \u00a7 719.106(1)(k) (Bylaws; cooperative ownership) \u2013 structural integrity reserve study",
+                    "section": "719.106",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.106",
                     "passed": true
                 }
             ],
             "proven_chapters": [
                 720,
-                617
+                718,
+                617,
+                719
             ],
             "chapter_wide": false,
-            "index_passed": true,
-            "checked_at": "2026-09-24T18:39:40-07:00"
+            "index_passed": false,
+            "checked_at": "2026-09-28T13:42:42-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:39:43-07:00",
-            "evidence": 32,
+            "on": "2026-09-28T13:42:43-07:00",
+            "evidence": 54,
             "ai_used": true
         }
     },
     "us/or": {
         "template": "https://www.oregonlegislature.gov/bills_laws/ors/ors{chapter_padded3}.html",
-        "support": 29,
+        "support": 30,
         "method": "inferred_from_stored_official_urls",
         "human_confirmed": false,
         "proof": {
@@ -82,14 +98,14 @@
             "reasons": [],
             "tests": [
                 {
-                    "citation": "ORS 94.630(1) (Powers of association) \u2014 Oregon Planned Community Act",
+                    "citation": "ORS \u00a7 94.630",
                     "section": "94.630",
                     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
                     "passed": true
                 },
                 {
-                    "citation": "ORS \u00a7 100.415",
-                    "section": "100.415",
+                    "citation": "ORS 100.405(11) (Oregon Condominium Act, ORS chapter 100)",
+                    "section": "100.405",
                     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
                     "passed": true
                 }
@@ -100,11 +116,11 @@
             ],
             "chapter_wide": true,
             "index_passed": false,
-            "checked_at": "2026-09-25T19:57:23-07:00"
+            "checked_at": "2026-09-28T18:20:30-07:00"
         },
         "attempt": {
-            "on": "2026-09-25T19:57:30-07:00",
-            "evidence": 32,
+            "on": "2026-09-28T18:20:37-07:00",
+            "evidence": 33,
             "ai_used": false
         }
     },

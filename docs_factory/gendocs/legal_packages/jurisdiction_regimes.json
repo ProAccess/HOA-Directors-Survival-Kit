@@ -542,7 +542,7 @@
                 "incorporation"
             ],
             "default_regime": "poa",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "poa",
@@ -554,7 +554,31 @@
                         ]
                     },
                     "applies_when": "Residential subdivision property owners association.",
-                    "qualifier": "This association is a residential PROPERTY OWNERS ASSOCIATION governed by the Texas Residential Property Owners Protection Act, Tex. Prop. Code chapter 209. It is not a condominium. Report only the chapter 209 provision; do not report chapter 82."
+                    "qualifier": "This association is a residential PROPERTY OWNERS ASSOCIATION governed by the Texas Residential Property Owners Protection Act, Tex. Prop. Code chapter 209. It is not a condominium. Report only the chapter 209 provision; do not report chapter 82.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-28T18:24:10-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Residential Property Owners Protection Act",
+                            "authority": "Tex. Prop. Code § 209.003(a)",
+                            "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                            "quote": "This chapter applies only to a residential subdivision that is subject to restrictions or provisions in a declaration that authorize the property owners' association to collect regular or special assessments on all or a majority of the property in the subdivision.",
+                            "checked_on": "2026-09-28",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "condominium",
@@ -567,7 +591,31 @@
                     },
                     "effective": "1994-01-01",
                     "applies_when": "Condominium created on or after 1 January 1994.",
-                    "qualifier": "This association is a CONDOMINIUM governed by the Texas Uniform Condominium Act, Tex. Prop. Code chapter 82. Report only the chapter 82 provision; do not report chapter 209."
+                    "qualifier": "This association is a CONDOMINIUM governed by the Texas Uniform Condominium Act, Tex. Prop. Code chapter 82. Report only the chapter 82 provision; do not report chapter 209.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-28T18:24:24-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Texas Uniform Condominium Act",
+                            "authority": "Tex. Prop. Code § 82.002(a)",
+                            "url": "https://law.onecle.com/texas/property/82.002.html",
+                            "quote": "This chapter applies to all commercial, industrial, residential, and other types of condominiums in this state for which the declaration is recorded on or after January 1, 1994.",
+                            "checked_on": "2026-09-28",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "legacy_condominium",
@@ -579,7 +627,31 @@
                         ]
                     },
                     "applies_when": "Condominium created before 1 January 1994 that has not elected chapter 82.",
-                    "qualifier": "This association is a Texas CONDOMINIUM created before 1994 and governed by Tex. Prop. Code chapter 81. Report only the chapter 81 provision."
+                    "qualifier": "This association is a Texas CONDOMINIUM created before 1994 and governed by Tex. Prop. Code chapter 81. Report only the chapter 81 provision.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-28T18:24:42-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Condominium Act (pre-1994)",
+                            "authority": "Tex. Prop. Code § 81.0011",
+                            "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.81.htm",
+                            "quote": "This chapter applies only to a condominium regime created before January 1, 1994.",
+                            "checked_on": "2026-09-28",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "overlays": [
@@ -592,7 +664,31 @@
                         ]
                     },
                     "applies_when": "Generally applicable to restrictive covenants regardless of association type.",
-                    "note": "Measured: chapter 202 co-occurs with both 209 and 82, consistent with general applicability rather than an alternative regime. Confirm whether this belongs here or as its own regime."
+                    "note": "Measured: chapter 202 co-occurs with both 209 and 82, consistent with general applicability rather than an alternative regime. Confirm whether this belongs here or as its own regime.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-28T18:24:52-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Restrictive Covenants (general)",
+                            "authority": "Tex. Prop. Code § 202.002",
+                            "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
+                            "quote": "This chapter applies to all restrictive covenants regardless of the date on which they were created.",
+                            "checked_on": "2026-09-28",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "poa_disclosure",
@@ -602,7 +698,31 @@
                             "Prop|207"
                         ]
                     },
-                    "applies_when": "Resale certificate and disclosure obligations."
+                    "applies_when": "Resale certificate and disclosure obligations.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-28T18:25:13-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Disclosure of Information by Property Owners' Associations",
+                            "authority": "Tex. Prop. Code § 207.002",
+                            "url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.207.htm",
+                            "quote": "This chapter applies to a subdivision with a property owners' association that is entitled to levy regular or special assessments.",
+                            "checked_on": "2026-09-28",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "nonprofit_corp",
@@ -612,10 +732,56 @@
                             "BusOrgs|22"
                         ]
                     },
-                    "applies_when": "Association is incorporated as a nonprofit corporation."
+                    "applies_when": "Association is incorporated as a nonprofit corporation.",
+                    "evidence_search": {
+                        "attempted_on": "2026-09-28T18:25:39-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Texas Business Organizations Code, nonprofit corporations",
+                            "authority": "Tex. Bus. Orgs. Code § 22.001(3)",
+                            "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                            "quote": "means a domestic nonprofit corporation subject to this chapter",
+                            "checked_on": "2026-09-28",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
-            "notes": "All 14 stored sources point at statutes.capitol.texas.gov and screen section_missing; the source_discovery block gates NEW discovery to texas.public.law but does not rehabilitate existing records."
+            "notes": "All 14 stored sources point at statutes.capitol.texas.gov and screen section_missing; the source_discovery block gates NEW discovery to texas.public.law but does not rehabilitate existing records.",
+            "ratify_last": {
+                "at": "2026-09-28T18:24:02-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "Nothing has been recorded showing where Residential Property Owners Protection Act says which associations it governs.",
+                    "Nothing has been recorded showing where Texas Uniform Condominium Act says which associations it governs.",
+                    "Nothing has been recorded showing where Condominium Act (pre-1994) says which associations it governs.",
+                    "Nothing has been recorded showing that Restrictive Covenants (general) applies to associations in this state.",
+                    "Nothing has been recorded showing that Disclosure of Information by Property Owners' Associations applies to associations in this state.",
+                    "Nothing has been recorded showing that Texas Business Organizations Code, nonprofit corporations applies to associations in this state."
+                ],
+                "acts": {
+                    "poa": "no_evidence",
+                    "condominium": "no_evidence",
+                    "legacy_condominium": "no_evidence",
+                    "restrictive_covenants": "no_evidence",
+                    "poa_disclosure": "no_evidence",
+                    "nonprofit_corp": "no_evidence"
+                }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-28T18:25:39-07:00"
         },
         "us/va": {
             "label": "Virginia",
