@@ -29,8 +29,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:09:48-07:00",
             "link_content_hash": "5034e91ae8194de9f1add6cbb602ef14d186126ba4172157860e941106e236d3",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 209.00505; Tex. Prop. Code \u00a7 82.102; Tex. Prop. Code \u00a7 202.004. Not carried over: Tex. Prop. Code \u00a7 209.0051 (its own text does not address architectural/appeal_rights, architectural/approval_authority, architectural/decision_timeline, rules/amendment_procedures, rules/enforcement_consistency). No cited section addresses architectural/decision_timeline, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:37:51-07:00"
+            "admission_rejected_at": "2026-09-25T13:37:51-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 209.0052, 82.113, 82.157",
@@ -53,8 +71,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:09:51-07:00",
             "link_content_hash": "6ecd80b5ca2815a29e30ffd2071731db8689ac41e9139f344fbc59b8f00c2198",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Tex. Prop. Code \u00a7 209.005 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); Tex. Prop. Code \u00a7 209.0051 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); Tex. Prop. Code \u00a7 209.0052 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); Tex. Prop. Code \u00a7 82.113 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures); Tex. Prop. Code \u00a7 82.157 (its own text does not address assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures). No cited section addresses assessments/general_and_notices, assessments/regular_assessment_procedures, assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:38:23-07:00"
+            "admission_rejected_at": "2026-09-25T13:38:23-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.102, 82.103, 82.108",
@@ -77,8 +113,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:09:53-07:00",
             "link_content_hash": "24488ce05888d3564bc915d4e22536f2f7ef86ab17162c40e6a94d81118be727",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Tex. Prop. Code \u00a7 209.0051 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government); Tex. Prop. Code \u00a7 82.102 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government); Tex. Prop. Code \u00a7 82.103 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government); Tex. Prop. Code \u00a7 82.108 (its own text does not address corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government). No cited section addresses corp_structure/entity_type, corp_structure/governing_hierarchy, corp_structure/quasi_government, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:38:52-07:00"
+            "admission_rejected_at": "2026-09-25T13:38:52-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 82.111, 82.157, 82.159",
@@ -100,8 +154,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:09:55-07:00",
             "link_content_hash": "6ecd80b5ca2815a29e30ffd2071731db8689ac41e9139f344fbc59b8f00c2198",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 82.157. Not carried over: Tex. Prop. Code \u00a7 209.005 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure); Tex. Prop. Code \u00a7 209.0051 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure); Tex. Prop. Code \u00a7 82.111 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure); Tex. Prop. Code \u00a7 82.159 (its own text does not address disclosures/general_disclosures, disclosures/resale_disclosure). No cited section addresses disclosures/general_disclosures, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:39:15-07:00"
+            "admission_rejected_at": "2026-09-25T13:39:15-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.0056, 209.0058, 209.0059, 82.103, 82.108",
@@ -126,8 +198,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:09:57-07:00",
             "link_content_hash": "111fd0bb84fed2bf1b6d089d7d24d7364ac7d0be7e85b7f7fcf5559e2bd57947",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 209.0058; Tex. Prop. Code \u00a7 209.0056. Not carried over: Tex. Prop. Code \u00a7 209.0059 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); Tex. Prop. Code \u00a7 82.103 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline); Tex. Prop. Code \u00a7 82.108 (its own text does not address election/ballot_requirements, election/candidate_eligibility, election/inspector, election/quorum, election/timeline). No cited section addresses election/candidate_eligibility, election/inspector, election/quorum, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:40:14-07:00"
+            "admission_rejected_at": "2026-09-25T13:40:14-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 202.004, 209.006, 209.007, 82.102",
@@ -151,8 +241,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:09:59-07:00",
             "link_content_hash": "5034e91ae8194de9f1add6cbb602ef14d186126ba4172157860e941106e236d3",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 3 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 209.007; Tex. Prop. Code \u00a7 209.006; Tex. Prop. Code \u00a7 82.102. Not carried over: Tex. Prop. Code \u00a7 202.004 (its own text does not address enforcement/adrs, enforcement/due_process, enforcement/fine_schedule, enforcement/idrs). No cited section addresses enforcement/fine_schedule, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:40:53-07:00"
+            "admission_rejected_at": "2026-09-25T13:40:53-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 82.103, 82.108",
@@ -177,8 +285,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:02-07:00",
             "link_content_hash": "24488ce05888d3564bc915d4e22536f2f7ef86ab17162c40e6a94d81118be727",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 82.103. Not carried over: Tex. Prop. Code \u00a7 209.0051 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care); Tex. Prop. Code \u00a7 82.108 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, fiduciary/standard_of_care).",
-            "admission_rejected_at": "2026-09-25T13:41:26-07:00"
+            "admission_rejected_at": "2026-09-25T13:41:26-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.0051, 209.0058, 209.0059, 82.108",
@@ -203,8 +329,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:04-07:00",
             "link_content_hash": "24488ce05888d3564bc915d4e22536f2f7ef86ab17162c40e6a94d81118be727",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 209.0051; Tex. Prop. Code \u00a7 82.108. Not carried over: Tex. Prop. Code \u00a7 209.0058 (its own text does not address meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings); Tex. Prop. Code \u00a7 209.0059 (its own text does not address meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings).",
-            "admission_rejected_at": "2026-09-25T13:42:10-07:00"
+            "admission_rejected_at": "2026-09-25T13:42:10-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7\u00a7 209.005, 209.0051, 82.157",
@@ -227,8 +371,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:06-07:00",
             "link_content_hash": "6ecd80b5ca2815a29e30ffd2071731db8689ac41e9139f344fbc59b8f00c2198",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 82.157. Not carried over: Tex. Prop. Code \u00a7 209.005 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement); Tex. Prop. Code \u00a7 209.0051 (its own text does not address reserves/disclosures, reserves/funding_standard, reserves/study_requirement). No cited section addresses reserves/funding_standard, reserves/study_requirement, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:42:28-07:00"
+            "admission_rejected_at": "2026-09-25T13:42:28-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.00505 (Architectural Review Authority), esp. subsecs. (e)-(h)",
@@ -286,7 +448,8 @@
                         "page_age": "",
                         "excerpt_chars": 2732,
                         "excerpt_opening": "Sec. 209.00505. ARCHITECTURAL REVIEW AUTHORITY. (a) In this section, \"architectural review authority\" means the governing authority for the review and approval of improvements within a subdivision. (b) This section: (1) applies only to a property owners' association that consists of more than 40 lots; and (2) does not apply during a development period or during any period in which the declarant: ("
-                    }
+                    },
+                    "candidates": []
                 },
                 "architectural/approval_authority": {
                     "confidence": 0.5,
@@ -312,15 +475,34 @@
                         "page_age": "",
                         "excerpt_chars": 2732,
                         "excerpt_opening": "Sec. 209.00505. ARCHITECTURAL REVIEW AUTHORITY. (a) In this section, \"architectural review authority\" means the governing authority for the review and approval of improvements within a subdivision. (b) This section: (1) applies only to a property owners' association that consists of more than 40 lots; and (2) does not apply during a development period or during any period in which the declarant: ("
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:08-07:00",
             "link_content_hash": "c1404689bf67eeb23c39aa8a0c22d0a8551c30ad128b2fc58ec50df6c1248177",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 209.00505. No cited section addresses assessments/general_and_notices, assessments/regular_assessment_procedures, corp_structure/entity_type, corp_structure/quasi_government, disclosures/general_disclosures, election/ballot_requirements, election/timeline, enforcement/adrs, enforcement/due_process, enforcement/idrs, meetings/executive_session, meetings/member_participation, meetings/minutes_requirement, meetings/notice_requirement, meetings/virtual_meetings, rules/amendment_procedures, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:50:06-07:00"
+            "admission_rejected_at": "2026-09-25T13:50:06-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 202.003; see also Tex. Prop. Code ch. 209 (Texas Residential Property Owners Protection Act) and Tex. Bus. Orgs. Code \u00a7 22.102",
@@ -343,8 +525,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:09-07:00",
             "link_content_hash": "2ce957efb0527580657ff08557f9a6e8ff74561bf5d1132bd7a3b8420e79e3d4",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Tex. Prop. Code \u00a7 202.003 (its own text does not address corp_structure/governing_hierarchy, enforcement/fine_schedule, rules/enforcement_consistency); Tex. Prop. Code \u00a7 22.102 (no page could be found that displays it). No cited section addresses corp_structure/governing_hierarchy, enforcement/fine_schedule, rules/enforcement_consistency, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:42:35-07:00"
+            "admission_rejected_at": "2026-09-25T13:42:35-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 207.003 (Ch. 207, Disclosure of Information by Property Owners' Associations); see also Tex. Prop. Code \u00a7 82.157 (condominium resale certificate)",
@@ -366,8 +566,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:10-07:00",
             "link_content_hash": "28495751273b29d9f14ba3ef55a3f65250ef823be82b1e5f5935d0d84d67037a",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 2 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 207.003; Tex. Prop. Code \u00a7 82.157.",
-            "admission_rejected_at": "2026-09-25T13:42:45-07:00"
+            "admission_rejected_at": "2026-09-25T13:42:45-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 82.109 (condominium association meetings/quorum); Tex. Bus. Orgs. Code \u00a7 22.153 (nonprofit corporation quorum); see also Tex. Prop. Code ch. 209 (\u00a7\u00a7 209.0056, 209.0058, 209.00593) for POA meeting notice, ballots, and board election procedures",
@@ -388,8 +606,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:11-07:00",
             "link_content_hash": "d867fa90f7ee6c509c03cbc4aecd461f21814b072cce961d6d7075208b933e84",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Tex. Prop. Code \u00a7 82.109. Not carried over: Tex. Bus. Orgs. Code \u00a7 22.153 (its own text does not address election/quorum); Tex. Prop. Code \u00a7 209.0056 (its own text does not address election/quorum); Tex. Prop. Code \u00a7 209.0058 (its own text does not address election/quorum); Tex. Prop. Code \u00a7 209.00593 (its own text does not address election/quorum).",
-            "admission_rejected_at": "2026-09-25T13:42:56-07:00"
+            "admission_rejected_at": "2026-09-25T13:42:56-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Bus. Orgs. Code \u00a7 22.221 (General Standards for Directors of Nonprofit Corporations)",
@@ -414,8 +650,26 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-25T12:10:13-07:00",
             "link_content_hash": "90ebea0f23e79c0432f4800df4ca869b51c7a2152db6b86d5df06b1660c6f556",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Tex. Bus. Orgs. Code \u00a7 22.221. No cited section addresses fiduciary/duty_of_loyalty, so general guidance is used there until a better source is found.",
-            "admission_rejected_at": "2026-09-25T13:50:18-07:00"
+            "admission_rejected_at": "2026-09-25T13:50:18-07:00",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 82.102",
@@ -462,7 +716,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 82.102. POWERS OF UNIT OWNERS' ASSOCIATION. (a) Unless otherwise provided by the declaration, the association, acting through its board, may: (1) adopt and amend bylaws; (2) adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit owners; (3) hire and terminate managing agents and other employees, agents, and independent contracto",
                         "last_change_check": "2026-09-28T18:23:43-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "architectural/approval_authority": {
                     "confidence": 0.5,
@@ -489,7 +744,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 82.102. POWERS OF UNIT OWNERS' ASSOCIATION. (a) Unless otherwise provided by the declaration, the association, acting through its board, may: (1) adopt and amend bylaws; (2) adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit owners; (3) hire and terminate managing agents and other employees, agents, and independent contracto",
                         "last_change_check": "2026-09-28T18:23:43-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "rules/amendment_procedures": {
                     "confidence": 0.5,
@@ -516,7 +772,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 82.102. POWERS OF UNIT OWNERS' ASSOCIATION. (a) Unless otherwise provided by the declaration, the association, acting through its board, may: (1) adopt and amend bylaws; (2) adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit owners; (3) hire and terminate managing agents and other employees, agents, and independent contracto",
                         "last_change_check": "2026-09-28T18:23:43-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "rules/enforcement_consistency": {
                     "confidence": 0.5,
@@ -543,7 +800,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 82.102. POWERS OF UNIT OWNERS' ASSOCIATION. (a) Unless otherwise provided by the declaration, the association, acting through its board, may: (1) adopt and amend bylaws; (2) adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit owners; (3) hire and terminate managing agents and other employees, agents, and independent contracto",
                         "last_change_check": "2026-09-28T18:23:43-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "enforcement/due_process": {
                     "confidence": 0.5,
@@ -570,7 +828,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 82.102. POWERS OF UNIT OWNERS' ASSOCIATION. (a) Unless otherwise provided by the declaration, the association, acting through its board, may: (1) adopt and amend bylaws; (2) adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit owners; (3) hire and terminate managing agents and other employees, agents, and independent contracto",
                         "last_change_check": "2026-09-28T18:23:43-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "enforcement/idrs": {
                     "confidence": 0.5,
@@ -597,15 +856,34 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 82.102. POWERS OF UNIT OWNERS' ASSOCIATION. (a) Unless otherwise provided by the declaration, the association, acting through its board, may: (1) adopt and amend bylaws; (2) adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit owners; (3) hire and terminate managing agents and other employees, agents, and independent contracto",
                         "last_change_check": "2026-09-28T18:23:43-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:43-07:00",
             "link_content_hash": "a3e4820867e47210b9ea9ee937f2e2c5aacbc6231f4c04c3ace44aebc9dc48db",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 202.004",
@@ -648,7 +926,8 @@
                         "excerpt_chars": 403,
                         "excerpt_opening": "Sec. 202.004. ENFORCEMENT OF RESTRICTIVE COVENANTS. (a) An exercise of discretionary authority by a property owners' association or other representative designated by an owner of real property concerning a restrictive covenant is presumed reasonable unless the court determines by a preponderance of the evidence that the exercise of discretionary authority was arbitrary, capricious, or discriminato",
                         "last_change_check": "2026-09-28T18:23:44-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "rules/enforcement_consistency": {
                     "confidence": 0.5,
@@ -675,15 +954,34 @@
                         "excerpt_chars": 403,
                         "excerpt_opening": "Sec. 202.004. ENFORCEMENT OF RESTRICTIVE COVENANTS. (a) An exercise of discretionary authority by a property owners' association or other representative designated by an owner of real property concerning a restrictive covenant is presumed reasonable unless the court determines by a preponderance of the evidence that the exercise of discretionary authority was arbitrary, capricious, or discriminato",
                         "last_change_check": "2026-09-28T18:23:44-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:44-07:00",
             "link_content_hash": "5034e91ae8194de9f1add6cbb602ef14d186126ba4172157860e941106e236d3",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 82.157",
@@ -726,7 +1024,8 @@
                         "excerpt_chars": 570,
                         "excerpt_opening": "Sec. 82.157. RESALE OF UNIT. (a) Except as provided by Subsection (c), if a unit owner other than a declarant intends to sell a unit, before executing a contract or conveying the unit, the unit owner must furnish to the purchaser a current copy of the declaration, bylaws, any association rules, and a resale certificate that must have been prepared not earlier than three months before the date it i",
                         "last_change_check": "2026-09-28T18:23:45-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "reserves/disclosures": {
                     "confidence": 0.5,
@@ -753,15 +1052,34 @@
                         "excerpt_chars": 570,
                         "excerpt_opening": "Sec. 82.157. RESALE OF UNIT. (a) Except as provided by Subsection (c), if a unit owner other than a declarant intends to sell a unit, before executing a contract or conveying the unit, the unit owner must furnish to the purchaser a current copy of the declaration, bylaws, any association rules, and a resale certificate that must have been prepared not earlier than three months before the date it i",
                         "last_change_check": "2026-09-28T18:23:45-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:45-07:00",
             "link_content_hash": "b8b0a3ff79c7dc095872faaf0473d428b3d02d231bfb796fdc87537f3737259f",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0058",
@@ -803,15 +1121,34 @@
                         "excerpt_chars": 2731,
                         "excerpt_opening": "Sec. 209.0058. BALLOTS. Text of subsection as amended by Acts 2015, 84th Leg., R.S., Ch. 249 (S.B. 864), Sec. 1 (a) Except as provided by Subsection (d), any vote cast in an election or vote by a member of a property owners' association must be in writing and signed by the member. Text of subsection as amended by Acts 2015, 84th Leg., R.S., Ch. 1183 (S.B. 1168), Sec. 11 (a) Except as provided by S",
                         "last_change_check": "2026-09-28T18:23:46-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:46-07:00",
             "link_content_hash": "99e01e38d93b7fe2cf78e0c41f2c05378dc2a0e4058a76c3bfa6b08a0c748c24",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0056",
@@ -853,15 +1190,34 @@
                         "excerpt_chars": 1873,
                         "excerpt_opening": "Sec. 209.0056. NOTICE OF ELECTION OR ASSOCIATION VOTE. (a) For an election or vote taken at a meeting of the owners, not later than the 10th day or earlier than the 60th day before the date of the election or vote, a property owners' association shall give written notice of the election or vote to: (1) each owner of property in the property owners' association, for purposes of an association-wide ",
                         "last_change_check": "2026-09-28T18:23:47-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:47-07:00",
             "link_content_hash": "f3acf9ce20096fc27398c3fbd6d8af3955b81367e91b26ce3c99f08bccb12721",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.007",
@@ -905,7 +1261,8 @@
                         "excerpt_chars": 2942,
                         "excerpt_opening": "Sec. 209.007. HEARING BEFORE BOARD; ALTERNATIVE DISPUTE RESOLUTION. (a) Except as provided by Subsection (d) and only if the owner is entitled to an opportunity to cure the violation, the owner has the right to submit a written request for a hearing to discuss and verify facts and resolve the matter in issue before the board. (b) Repealed by Acts 2021, 87th Leg., R.S., Ch. 951 (S.B. 1588), Sec. 22",
                         "last_change_check": "2026-09-28T18:23:48-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "enforcement/due_process": {
                     "confidence": 0.5,
@@ -932,7 +1289,8 @@
                         "excerpt_chars": 2942,
                         "excerpt_opening": "Sec. 209.007. HEARING BEFORE BOARD; ALTERNATIVE DISPUTE RESOLUTION. (a) Except as provided by Subsection (d) and only if the owner is entitled to an opportunity to cure the violation, the owner has the right to submit a written request for a hearing to discuss and verify facts and resolve the matter in issue before the board. (b) Repealed by Acts 2021, 87th Leg., R.S., Ch. 951 (S.B. 1588), Sec. 22",
                         "last_change_check": "2026-09-28T18:23:48-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "enforcement/idrs": {
                     "confidence": 0.5,
@@ -959,15 +1317,34 @@
                         "excerpt_chars": 2942,
                         "excerpt_opening": "Sec. 209.007. HEARING BEFORE BOARD; ALTERNATIVE DISPUTE RESOLUTION. (a) Except as provided by Subsection (d) and only if the owner is entitled to an opportunity to cure the violation, the owner has the right to submit a written request for a hearing to discuss and verify facts and resolve the matter in issue before the board. (b) Repealed by Acts 2021, 87th Leg., R.S., Ch. 951 (S.B. 1588), Sec. 22",
                         "last_change_check": "2026-09-28T18:23:48-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:48-07:00",
             "link_content_hash": "f2dc4d4baa1b49614d612eee3fb5191e362ab0721d8d92dd631b78dfc96ccec4",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.006",
@@ -1009,15 +1386,34 @@
                         "excerpt_chars": 560,
                         "excerpt_opening": "Sec. 209.006. NOTICE REQUIRED BEFORE ENFORCEMENT ACTION. (a) Before a property owners' association may suspend an owner's right to use a common area, file a suit against an owner other than a suit to collect a regular or special assessment or foreclose under an association's lien, charge an owner for property damage, levy a fine for a violation of the restrictions or bylaws or rules of the associa",
                         "last_change_check": "2026-09-28T18:23:48-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:48-07:00",
             "link_content_hash": "0ccd5dde8fcb8564da5feeb0300a04fc8aa0b76d7ef49ec9bd3dde0fa5634c92",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 82.103",
@@ -1063,7 +1459,8 @@
                         "excerpt_chars": 499,
                         "excerpt_opening": "Sec. 82.103. BOARD MEMBERS AND OFFICERS. (a) Except as provided by the declaration, bylaws, or this chapter, the board shall act in all instances on behalf of the association if in the good-faith judgment of the board the action is reasonable. Each officer or member of the board is liable as a fiduciary of the unit owners for the officer's or member's acts or omissions. All acts of the association",
                         "last_change_check": "2026-09-28T18:23:49-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/due_diligence": {
                     "confidence": 0.5,
@@ -1090,7 +1487,8 @@
                         "excerpt_chars": 499,
                         "excerpt_opening": "Sec. 82.103. BOARD MEMBERS AND OFFICERS. (a) Except as provided by the declaration, bylaws, or this chapter, the board shall act in all instances on behalf of the association if in the good-faith judgment of the board the action is reasonable. Each officer or member of the board is liable as a fiduciary of the unit owners for the officer's or member's acts or omissions. All acts of the association",
                         "last_change_check": "2026-09-28T18:23:49-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/duty_of_loyalty": {
                     "confidence": 0.5,
@@ -1117,7 +1515,8 @@
                         "excerpt_chars": 499,
                         "excerpt_opening": "Sec. 82.103. BOARD MEMBERS AND OFFICERS. (a) Except as provided by the declaration, bylaws, or this chapter, the board shall act in all instances on behalf of the association if in the good-faith judgment of the board the action is reasonable. Each officer or member of the board is liable as a fiduciary of the unit owners for the officer's or member's acts or omissions. All acts of the association",
                         "last_change_check": "2026-09-28T18:23:49-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/liability_exposure": {
                     "confidence": 0.5,
@@ -1144,7 +1543,8 @@
                         "excerpt_chars": 499,
                         "excerpt_opening": "Sec. 82.103. BOARD MEMBERS AND OFFICERS. (a) Except as provided by the declaration, bylaws, or this chapter, the board shall act in all instances on behalf of the association if in the good-faith judgment of the board the action is reasonable. Each officer or member of the board is liable as a fiduciary of the unit owners for the officer's or member's acts or omissions. All acts of the association",
                         "last_change_check": "2026-09-28T18:23:49-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/standard_of_care": {
                     "confidence": 0.5,
@@ -1171,15 +1571,34 @@
                         "excerpt_chars": 499,
                         "excerpt_opening": "Sec. 82.103. BOARD MEMBERS AND OFFICERS. (a) Except as provided by the declaration, bylaws, or this chapter, the board shall act in all instances on behalf of the association if in the good-faith judgment of the board the action is reasonable. Each officer or member of the board is liable as a fiduciary of the unit owners for the officer's or member's acts or omissions. All acts of the association",
                         "last_change_check": "2026-09-28T18:23:49-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:49-07:00",
             "link_content_hash": "8f6289e22604c973be393630f87afec750d7fd3babcf6cf3b237d2d82511827f",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0051",
@@ -1225,7 +1644,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 209.0051. OPEN BOARD MEETINGS. (a) This section does not apply to a property owners' association that is subject to Chapter 551, Government Code, by application of Section 551.0015, Government Code. (b) In this section, \"board meeting\": (1) means a deliberation between a quorum of the voting board of the property owners' association, or between a quorum of the voting board and another person,",
                         "last_change_check": "2026-09-28T18:23:50-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/member_participation": {
                     "confidence": 0.5,
@@ -1252,7 +1672,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 209.0051. OPEN BOARD MEETINGS. (a) This section does not apply to a property owners' association that is subject to Chapter 551, Government Code, by application of Section 551.0015, Government Code. (b) In this section, \"board meeting\": (1) means a deliberation between a quorum of the voting board of the property owners' association, or between a quorum of the voting board and another person,",
                         "last_change_check": "2026-09-28T18:23:50-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/minutes_requirement": {
                     "confidence": 0.5,
@@ -1279,7 +1700,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 209.0051. OPEN BOARD MEETINGS. (a) This section does not apply to a property owners' association that is subject to Chapter 551, Government Code, by application of Section 551.0015, Government Code. (b) In this section, \"board meeting\": (1) means a deliberation between a quorum of the voting board of the property owners' association, or between a quorum of the voting board and another person,",
                         "last_change_check": "2026-09-28T18:23:50-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/notice_requirement": {
                     "confidence": 0.5,
@@ -1306,7 +1728,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 209.0051. OPEN BOARD MEETINGS. (a) This section does not apply to a property owners' association that is subject to Chapter 551, Government Code, by application of Section 551.0015, Government Code. (b) In this section, \"board meeting\": (1) means a deliberation between a quorum of the voting board of the property owners' association, or between a quorum of the voting board and another person,",
                         "last_change_check": "2026-09-28T18:23:50-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/virtual_meetings": {
                     "confidence": 0.5,
@@ -1333,15 +1756,34 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 209.0051. OPEN BOARD MEETINGS. (a) This section does not apply to a property owners' association that is subject to Chapter 551, Government Code, by application of Section 551.0015, Government Code. (b) In this section, \"board meeting\": (1) means a deliberation between a quorum of the voting board of the property owners' association, or between a quorum of the voting board and another person,",
                         "last_change_check": "2026-09-28T18:23:50-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:50-07:00",
             "link_content_hash": "24488ce05888d3564bc915d4e22536f2f7ef86ab17162c40e6a94d81118be727",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 82.108",
@@ -1386,7 +1828,8 @@
                         "excerpt_chars": 3505,
                         "excerpt_opening": "Sec. 82.108. MEETINGS. (a) Meetings of the association must be held at least once each year. Unless the declaration provides otherwise, special meetings of the association may be called by the president, a majority of the board, or unit owners having at least 20 percent of the votes in the association. (b) Meetings of the association and board must be open to unit owners, subject to the right of t",
                         "last_change_check": "2026-09-28T18:23:51-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/member_participation": {
                     "confidence": 0.5,
@@ -1413,7 +1856,8 @@
                         "excerpt_chars": 3505,
                         "excerpt_opening": "Sec. 82.108. MEETINGS. (a) Meetings of the association must be held at least once each year. Unless the declaration provides otherwise, special meetings of the association may be called by the president, a majority of the board, or unit owners having at least 20 percent of the votes in the association. (b) Meetings of the association and board must be open to unit owners, subject to the right of t",
                         "last_change_check": "2026-09-28T18:23:51-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/notice_requirement": {
                     "confidence": 0.5,
@@ -1440,7 +1884,8 @@
                         "excerpt_chars": 3505,
                         "excerpt_opening": "Sec. 82.108. MEETINGS. (a) Meetings of the association must be held at least once each year. Unless the declaration provides otherwise, special meetings of the association may be called by the president, a majority of the board, or unit owners having at least 20 percent of the votes in the association. (b) Meetings of the association and board must be open to unit owners, subject to the right of t",
                         "last_change_check": "2026-09-28T18:23:51-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "meetings/virtual_meetings": {
                     "confidence": 0.5,
@@ -1467,15 +1912,34 @@
                         "excerpt_chars": 3505,
                         "excerpt_opening": "Sec. 82.108. MEETINGS. (a) Meetings of the association must be held at least once each year. Unless the declaration provides otherwise, special meetings of the association may be called by the president, a majority of the board, or unit owners having at least 20 percent of the votes in the association. (b) Meetings of the association and board must be open to unit owners, subject to the right of t",
                         "last_change_check": "2026-09-28T18:23:51-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:51-07:00",
             "link_content_hash": "6de46faa404b99c271ef634f5757b00e6258687d58220afee6647f77c6be90d2",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 207.003",
@@ -1517,15 +1981,34 @@
                         "excerpt_chars": 653,
                         "excerpt_opening": "Sec. 207.003. DELIVERY OF SUBDIVISION INFORMATION TO OWNER. (a) Not later than the 10th business day after the date a written request for subdivision information is received from an owner or the owner's agent, a purchaser of property in a subdivision or the purchaser's agent, or a title insurance company or its agent acting on behalf of the owner or purchaser and the evidence of the requestor's au",
                         "last_change_check": "2026-09-28T18:23:52-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:52-07:00",
             "link_content_hash": "28495751273b29d9f14ba3ef55a3f65250ef823be82b1e5f5935d0d84d67037a",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 82.109",
@@ -1567,15 +2050,34 @@
                         "excerpt_chars": 663,
                         "excerpt_opening": "Sec. 82.109. QUORUMS. (a) Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons entitled to cast at least 20 percent of the votes that may be cast for election of the board are present in person or by proxy at the beginning of the meeting. The bylaws may not reduce the standard for a quorum to less than 10 percent. (b) Unless the bylaws speci",
                         "last_change_check": "2026-09-28T18:23:53-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:53-07:00",
             "link_content_hash": "d867fa90f7ee6c509c03cbc4aecd461f21814b072cce961d6d7075208b933e84",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.00505",
@@ -1618,7 +2120,8 @@
                         "excerpt_chars": 2732,
                         "excerpt_opening": "Sec. 209.00505. ARCHITECTURAL REVIEW AUTHORITY. (a) In this section, \"architectural review authority\" means the governing authority for the review and approval of improvements within a subdivision. (b) This section: (1) applies only to a property owners' association that consists of more than 40 lots; and (2) does not apply during a development period or during any period in which the declarant: (",
                         "last_change_check": "2026-09-28T18:23:54-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "architectural/approval_authority": {
                     "confidence": 0.5,
@@ -1645,15 +2148,34 @@
                         "excerpt_chars": 2732,
                         "excerpt_opening": "Sec. 209.00505. ARCHITECTURAL REVIEW AUTHORITY. (a) In this section, \"architectural review authority\" means the governing authority for the review and approval of improvements within a subdivision. (b) This section: (1) applies only to a property owners' association that consists of more than 40 lots; and (2) does not apply during a development period or during any period in which the declarant: (",
                         "last_change_check": "2026-09-28T18:23:54-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:54-07:00",
             "link_content_hash": "c1404689bf67eeb23c39aa8a0c22d0a8551c30ad128b2fc58ec50df6c1248177",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
@@ -1698,7 +2220,8 @@
                         "excerpt_chars": 746,
                         "excerpt_opening": "Sec. 22.221. GENERAL STANDARDS FOR DIRECTORS. (a) A director shall discharge the director's duties, including duties as a committee member, in good faith, with ordinary care, and in a manner the director reasonably believes to be in the best interest of the corporation. (b) A director is not liable to the corporation, a member, or another person for an action taken or not taken as a director if th",
                         "last_change_check": "2026-09-28T18:23:54-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/due_diligence": {
                     "confidence": 0.5,
@@ -1725,7 +2248,8 @@
                         "excerpt_chars": 746,
                         "excerpt_opening": "Sec. 22.221. GENERAL STANDARDS FOR DIRECTORS. (a) A director shall discharge the director's duties, including duties as a committee member, in good faith, with ordinary care, and in a manner the director reasonably believes to be in the best interest of the corporation. (b) A director is not liable to the corporation, a member, or another person for an action taken or not taken as a director if th",
                         "last_change_check": "2026-09-28T18:23:54-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/liability_exposure": {
                     "confidence": 0.5,
@@ -1752,7 +2276,8 @@
                         "excerpt_chars": 746,
                         "excerpt_opening": "Sec. 22.221. GENERAL STANDARDS FOR DIRECTORS. (a) A director shall discharge the director's duties, including duties as a committee member, in good faith, with ordinary care, and in a manner the director reasonably believes to be in the best interest of the corporation. (b) A director is not liable to the corporation, a member, or another person for an action taken or not taken as a director if th",
                         "last_change_check": "2026-09-28T18:23:54-07:00"
-                    }
+                    },
+                    "candidates": []
                 },
                 "fiduciary/standard_of_care": {
                     "confidence": 0.5,
@@ -1779,15 +2304,34 @@
                         "excerpt_chars": 746,
                         "excerpt_opening": "Sec. 22.221. GENERAL STANDARDS FOR DIRECTORS. (a) A director shall discharge the director's duties, including duties as a committee member, in good faith, with ordinary care, and in a manner the director reasonably believes to be in the best interest of the corporation. (b) A director is not liable to the corporation, a member, or another person for an action taken or not taken as a director if th",
                         "last_change_check": "2026-09-28T18:23:54-07:00"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:23:54-07:00",
             "link_content_hash": "90ebea0f23e79c0432f4800df4ca869b51c7a2152db6b86d5df06b1660c6f556",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0064 (Third Party Collections)",
@@ -1831,15 +2375,34 @@
                         "excerpt_opening": "Sec. 209.0064. THIRD PARTY COLLECTIONS. (a) In this section, \"collection agent\" means a debt collector, as defined by Section 803 of the federal Fair Debt Collection Practices Act (15 U.S.C. Section 1692a). (b) A property owners' association may not hold an owner liable for fees of a collection agent retained by the association unless the association first provides written notice to the owner by c",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 209.0064 is in chapter 209 and requires written notice by certified mail specifying delinquent assessment amounts and a cure period of at least 45 days before an owner can be held liable for collection agent fees. This addresses assessment-related notice requirements, though it covers collec"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:34:29-07:00",
             "link_content_hash": "0c374f06d85fc74948f08f4312a126c18a34c1e017c02fbde67e0b7422f1429a",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0051 (Open Board Meetings)",
@@ -1884,15 +2447,34 @@
                         "excerpt_opening": "Sec. 209.0051. OPEN BOARD MEETINGS. (a) This section does not apply to a property owners' association that is subject to Chapter 551, Government Code, by application of Section 551.0015, Government Code. (b) In this section, \"board meeting\": (1) means a deliberation between a quorum of the voting board of the property owners' association, or between a quorum of the voting board and another person,",
                         "topic_match": "no",
                         "topic_match_reason": "Section 209.0051 governs open board meetings and executive sessions, not annual regular assessment authority, dues increase limits, or member-vote triggers for assessments."
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:34:49-07:00",
             "link_content_hash": "24488ce05888d3564bc915d4e22536f2f7ef86ab17162c40e6a94d81118be727",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.006 (Notice Required Before Enforcement Action), Texas Residential Property Owners Protection Act, ch. 209",
@@ -1938,15 +2520,34 @@
                         "excerpt_opening": "209. The chapters apply to the operation and administration of Texas property owners\u2019 associations, although other code provisions apply in certain circumstances. Always consult legal counsel to fully protect your interests. Table of Contents Property Owners\u2019 Association (Non-Condo) Chapter 209, Texas Residential Property Owners Protection Act ......................................................",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is a table of contents and the short title (\u00a7 209.001) of chapter 209, not \u00a7 209.006 on notice before enforcement action, and it says nothing about an association operating as both a business and a mini-government."
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:37:01-07:00",
             "link_content_hash": "6dd123feaf710102c87d7fe242444bccf6929815faba520e065086c0c93fa6cd",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.005 (Association Records)",
@@ -1991,15 +2592,34 @@
                         "excerpt_opening": "Section 209.005(i) or 209.0057(b-4). Sec. 209.0091. Prerequisites to Foreclosure: Notice and Opportunity to Cure for Certain Other Lienholders. a. A property owners\u2019 association may not file an application for an expedited court order authorizing foreclosure of the association\u2019s assessment lien as described by Section 209.0092(a) or a petition POA LAWS (NON-CONDO) 45 for judicial foreclosure of th",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is Sec. 209.0091 (foreclosure prerequisites, notice to other lienholders), not Sec. 209.005 on association records or a general disclosure requirement."
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:37:14-07:00",
             "link_content_hash": "4e0886db04b14e9d9de0316d800dd943b7aab27c1cdbcdb927e50044f176e78d",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.00591 (Board Membership)",
@@ -2042,15 +2662,34 @@
                         "excerpt_opening": "Sec. 209.00591. Board Membership. a. Except as provided by this section, a provision in a dedicatory instrument that restricts a property owner\u2019s right to run for a position on the board of the property owners\u2019 association is void. Notwithstanding any other provision of this chapter, a property owners\u2019 association\u2019s bylaws may require one or more board members to reside in the subdivision subject ",
                         "topic_match": "yes",
                         "topic_match_reason": "Tex. Prop. Code \u00a7 209.00591 is a chapter 209 provision on board membership. It voids dedicatory-instrument restrictions on the right to run for the board, except as the section allows, such as residency requirements. It also bars service by a person who cohabits at the same primary residence as anot"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:37:29-07:00",
             "link_content_hash": "d90d9bd05059dd614aa6e226378ca1b6be796fdbd0eeaeeabe4a2e524f9318e2",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.00594 (Tabulation of and Access to Ballots), Texas Residential Property Owners Protection Act. Related: \u00a7 209.0057 (Recount of Votes).",
@@ -2095,15 +2734,34 @@
                         "excerpt_opening": "Sec. 209.0057. Recount of Votes. a. This section does not apply to a property owners\u2019 association that is subject to Chapter 552, Government Code, by application of Section 552.0036, Government Code. b. Any owner may, not later than the 15th day after the later of the date of any meeting of owners at which the election or vote was held or the date of the announcement of the results of the election",
                         "topic_match": "yes",
                         "topic_match_reason": "Sec. 209.0057 is a chapter 209 provision on recounts, and the visible text refers to a person qualified to tabulate votes under Subsection (c). That touches the topic of who may tabulate votes, which is close to the inspector role. The fetched text is truncated and is not \u00a7 209.00594, the claimed pr"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:37:51-07:00",
             "link_content_hash": "938de0105ad876eb72d30f64d9390f877b2ccf58ffb1add461b99fd8cbb8a3f1",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0061 (Association Policy; Fines), Texas Residential Property Owners Protection Act",
@@ -2147,15 +2805,34 @@
                         "excerpt_opening": "Sec. 209.0061. Association Policy; Fines . a. This section does not apply to a property owners' association that is not authorized by the association's dedicatory instrument to levy a fine. b. A property owners' association board shall adopt an enforcement policy regarding the levying of fines by the property owners' association. The policy must include: (1) general categories of restrictive coven",
                         "topic_match": "yes",
                         "topic_match_reason": "Tex. Prop. Code \u00a7 209.0061 requires a POA board to adopt an enforcement policy that includes categories of violations and a schedule of fines, and allows case-by-case variation within that schedule. This directly addresses guidance on setting fine amounts under chapter 209."
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:38:08-07:00",
             "link_content_hash": "a16a937b803835a920967a07a79a7f8f1922988ab774d8996873bbbb6f2cb6fd",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.00592 (Voting; Quorum)",
@@ -2198,15 +2875,34 @@
                         "excerpt_opening": "Sec. 209.00592. Voting; Quorum. a. Subject to Subsection (a-1), the voting rights of an owner may be cast or given: (1) in person or by proxy at a meeting of the property owners\u2019 association; (2) by absentee ballot in accordance with this section; (3) by electronic ballot in accordance with this section; or (4) by any method of representative or delegated voting provided by a dedicatory instrument",
                         "topic_match": "yes",
                         "topic_match_reason": "Tex. Prop. Code \u00a7 209.00592 is titled 'Voting; Quorum' and addresses voting methods and how absentee or electronic ballots count toward establishing a quorum, which relates to quorum for owner votes and director elections in a chapter 209 POA."
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:49:20-07:00",
             "link_content_hash": "c44330753fab52d7072bbbb0200b9ed50806a80ef39fdcb6192332d00e66e2e6",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         },
         {
             "citation": "Tex. Prop. Code \u00a7 209.0052 (Association Contracts)",
@@ -2250,15 +2946,34 @@
                         "excerpt_opening": "Sec. 209.0052. Association Contracts. a. This section does not apply to a contract entered into by an association during the development period. b. An association may enter into an enforceable contract with a current association board member, a person related to a current association board member within the third degree by consanguinity or afifnity, as determined under Chapter 573, Government Code",
                         "topic_match": "yes",
                         "topic_match_reason": "Tex. Prop. Code \u00a7 209.0052 restricts an association from contracting with board members, their relatives, or companies they hold an interest in unless competitive bidding and recusal conditions are met. This is a chapter 209 self-dealing and conflict-of-interest provision, which fits the duty-of-loy"
-                    }
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-09-28T18:51:58-07:00",
             "link_content_hash": "cbb3b35d7782e60dd6d5304713669ec2ee671d36eb8bf211b8216c7bb03be465",
+            "link_url_status": [],
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
-            "admission_rejected_at": ""
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
         }
     ],
     "source_discovery": {
@@ -2279,7 +2994,7 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-28T18:54:52-07:00",
+        "checked_at": "2026-09-30T00:56:04-07:00",
         "healthy": true
     },
     "topic_status": {

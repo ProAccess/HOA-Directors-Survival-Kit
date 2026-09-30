@@ -347,5 +347,40 @@
             "evidence": 10,
             "ai_used": true
         }
+    },
+    "us/de": {
+        "template": "https://delcode.delaware.gov/title25/c0{head_padded}/sc03",
+        "support": 7,
+        "method": "inferred_from_stored_official_urls",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-320(a) (Delaware Uniform Common Interest Ownership Act, Rules)",
+                    "section": "81-320",
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "passed": true
+                },
+                {
+                    "citation": "25 Del. C. \u00a7 81-308A(c) (Delaware Uniform Common Interest Ownership Act, Executive board meeting)",
+                    "section": "81-308A",
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                81
+            ],
+            "chapter_wide": true,
+            "index_passed": false,
+            "checked_at": "2026-09-30T10:22:17-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T10:22:18-07:00",
+            "evidence": 21,
+            "ai_used": false
+        }
     }
 }
