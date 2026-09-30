@@ -1,17 +1,17 @@
 {
-    "run_id": "run_55fbf0b36a62d5b8",
-    "checked_at": "2026-09-29T13:37:14-07:00",
+    "run_id": "run_b7e63d8c1f450684",
+    "checked_at": "2026-09-29T19:55:22-07:00",
     "jurisdiction": "us/ga",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 315,
-    "completed_count": 35,
+    "record_count": 324,
+    "completed_count": 9,
     "total_count": 35,
     "status": "completed",
-    "run_mode": "evidence_only",
+    "run_mode": "synthesis_only",
     "records": [
         {
             "record_id": "chk_af9e81b83a1e642122c5",
@@ -20872,9 +20872,726 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_db9928545cf321af1b95",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:55:38-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "architectural/approval_authority",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/architectural/approval_authority.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
+                    "consulted_at": "2026-09-29T19:55:22-07:00",
+                    "source_index": 0,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                    "notes": "I did not retrieve the official Georgia General Assembly site, so the URL is a code publisher (Justia, 2024 code). The Justia snippet I retrieved confirms \u00a7 44-3-231(a) lists association powers 'except to the extent prohibited by the instrument'. It did not display the text of subsection (a)(3). That text appears only in a non-official PDF (Gaddis Lanier) of the Act. It says the association may grant or withhold approval of owner actions that would change the exterior appearance of any lot, structure or other part of the development, or provide for an architectural control committee to grant or withhold that approval. Because the power applies only where the instrument doesn't prohibit it, it is a default statutory power and not a mandate. The Act applies only to associations that opted in under \u00a7 44-3-222. For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-106(a)(3) (retrieved at https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Communities not governed by the Act rely on their recorded covenants.",
+                    "topic_keys": [
+                        "architectural/approval_authority"
+                    ]
+                }
+            ],
+            "previous_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
+            "canonical_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
+            "superseded_record_id": "",
+            "recommended_text": "Our authority to review exterior modifications rests on our {docs_abbrev} and, for communities governed by the Georgia Property Owners' Association Act, on O.C.G.A. \u00a7 44-3-231(a)(3). That section lets the association grant or withhold approval of any owner or occupant action that would change the exterior appearance of a lot, a structure on it, or any other part of the development. It also lets the association appoint an architectural control committee to make those decisions. The power applies only as far as our {docs_abbrev} allow and is subject to any limits they set, so start there.\n\nBest practice:\n\n- Adopt written standards before applying them, and share them with owners.\n- Use a written application process with decision deadlines.\n- Apply standards consistently to similar requests.\n- Put denials and reasons in writing, and offer a chance to be heard.\n- Record decisions in the detailed minutes \u00a7 44-3-231(d) already requires, so precedent is traceable.",
+            "accepted_text": "Our authority to review exterior modifications rests on our {docs_abbrev} and, for communities governed by the Georgia Property Owners' Association Act, on O.C.G.A. \u00a7 44-3-231(a)(3). That section lets the association grant or withhold approval of any owner or occupant action that would change the exterior appearance of a lot, a structure on it, or any other part of the development. It also lets the association appoint an architectural control committee to make those decisions. The power applies only as far as our {docs_abbrev} allow and is subject to any limits they set, so start there.\n\nBest practice:\n\n- Adopt written standards before applying them, and share them with owners.\n- Use a written application process with decision deadlines.\n- Apply standards consistently to similar requests.\n- Put denials and reasons in writing, and offer a chance to be heard.\n- Record decisions in the detailed minutes \u00a7 44-3-231(d) already requires, so precedent is traceable.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 150,
+                "search_terms_reference": [
+                    "architectural control",
+                    "architectural review committee",
+                    "design guidelines",
+                    "design criteria",
+                    "approval of plans",
+                    "prior written approval",
+                    "exterior modification",
+                    "improvement to a unit",
+                    "alteration"
+                ],
+                "topic_description_reference": "Statutory basis for architectural approval authority"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The excerpt directly supports the approval power, committee option, instrument limits, and minutes duty, but Act applicability depends on whether the Act governs our community, which the excerpt does not address.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:55:38-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_00b7928246895322c8af",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:56:06-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "assessments/general_and_notices",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/assessments/general_and_notices.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
+                    "consulted_at": "2026-09-29T19:55:38-07:00",
+                    "source_index": 1,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
+                    "notes": "Section 44-3-225 covers how common-expense assessments are allocated: special assessments for expenses that benefit fewer than all lots, and for expenses caused by particular owners. It also says no owner is exempt from assessment liability, and it covers grantee liability. The retrieved pages did not show a general notice-of-assessment requirement. The Act applies only to communities that opted in by recording a declaration. Related provisions I did not retrieve in full are \u00a7 44-3-232 (lien, late charges, statement of amounts due) and, for condominiums, \u00a7 44-3-80. The Justia page I retrieved is the 2022 version. Justia's 2025 Code index shows \u00a7 44-3-225 with an effective date of July 1, 2026, and I did not open that version, so the current wording may differ. The FindLaw page is an undated reproduction of the section.",
+                    "topic_keys": [
+                        "assessments/general_and_notices"
+                    ]
+                }
+            ],
+            "previous_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} and state law require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nNotice periods, permitted fees, and lien rights differ substantially from state to state. Confirm the current requirements in {state}, and read them together with our {docs_abbrev}, which may impose stricter limits than the statute.",
+            "canonical_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} and state law require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nNotice periods, permitted fees, and lien rights differ substantially from state to state. Confirm the current requirements in {state}, and read them together with our {docs_abbrev}, which may impose stricter limits than the statute.",
+            "superseded_record_id": "",
+            "recommended_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State late charges and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} requires, and retain proof of what was sent and when. A clean notice record makes any later collection effort much easier to sustain.\n\nIf our community is governed by the Georgia Property Owners' Association Act, O.C.G.A. \u00a7 44-3-225 adds several rules that the board's notices and records should reflect:\n\n- *Special assessments.* Where our {docs_abbrev} expressly allows it, expenses that benefit only some lots are assessed equitably among those lots. Expenses caused by an occupant, guest, or invitee are assessed against that lot. Routine maintenance, repair, and replacement that the association must perform cannot be shifted this way. The only exception is limited common areas that the instrument assigns to fewer than all lots. A special assessment notice should identify the expense and the basis for charging it to the lot.\n\n- *No opt-outs.* Owners cannot avoid assessments by abandoning their lot, by not using it or the common area, or by waiving their right to use it. There is one exception. Where the instrument permits, an owner may ask to have a lot exempted until a certificate of occupancy is issued for a dwelling on it. That lot loses its vote while it is exempt.\n\n- *Sales.* Unless the instrument says otherwise, a buyer is jointly and severally liable with the seller for unpaid assessments up to closing. \"Jointly and severally\" means we may collect the full amount from either one. If the buyer or seller requests a statement from the association under O.C.G.A. \u00a7 44-3-232(d), the buyer's liability and our lien on the lot are capped at the amount stated. An understated balance cannot later be recovered from the buyer or the lot, so prepare these statements carefully.\n\n- *Foreclosures.* Some parties take title free of assessments for the period before they acquired it. These include a first mortgage holder, a qualifying secondary purchase money mortgage holder, and anyone who acquires the lot through foreclosure of such a mortgage. The uncollected amount becomes a common expense shared by all owners, including the new owner.",
+            "accepted_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State late charges and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} requires, and retain proof of what was sent and when. A clean notice record makes any later collection effort much easier to sustain.\n\nIf our community is governed by the Georgia Property Owners' Association Act, O.C.G.A. \u00a7 44-3-225 adds several rules that the board's notices and records should reflect:\n\n- *Special assessments.* Where our {docs_abbrev} expressly allows it, expenses that benefit only some lots are assessed equitably among those lots. Expenses caused by an occupant, guest, or invitee are assessed against that lot. Routine maintenance, repair, and replacement that the association must perform cannot be shifted this way. The only exception is limited common areas that the instrument assigns to fewer than all lots. A special assessment notice should identify the expense and the basis for charging it to the lot.\n\n- *No opt-outs.* Owners cannot avoid assessments by abandoning their lot, by not using it or the common area, or by waiving their right to use it. There is one exception. Where the instrument permits, an owner may ask to have a lot exempted until a certificate of occupancy is issued for a dwelling on it. That lot loses its vote while it is exempt.\n\n- *Sales.* Unless the instrument says otherwise, a buyer is jointly and severally liable with the seller for unpaid assessments up to closing. \"Jointly and severally\" means we may collect the full amount from either one. If the buyer or seller requests a statement from the association under O.C.G.A. \u00a7 44-3-232(d), the buyer's liability and our lien on the lot are capped at the amount stated. An understated balance cannot later be recovered from the buyer or the lot, so prepare these statements carefully.\n\n- *Foreclosures.* Some parties take title free of assessments for the period before they acquired it. These include a first mortgage holder, a qualifying secondary purchase money mortgage holder, and anyone who acquires the lot through foreclosure of such a mortgage. The uncollected amount becomes a common expense shared by all owners, including the new owner.",
+            "adaptive_topic_parameters": {
+                "must_include": [
+                    "purpose and required notice"
+                ],
+                "must_avoid": [
+                    "Discussion of limits, which are covered elsewhere."
+                ],
+                "search_terms_reference": [
+                    "assessment liability begins",
+                    "common expense liability allocated",
+                    "statement of assessments due",
+                    "assessments payable in installments",
+                    "surplus funds common expenses",
+                    "delivery of notice to unit owners",
+                    "assessment for common expenses shall be",
+                    "common expense assessment",
+                    "notice of assessment",
+                    "assessments levied",
+                    "allocated interests"
+                ],
+                "topic_description_reference": "Assessments purpose and notice requirements"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.72,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "The statutory points track the supplied \u00a7 44-3-225 excerpt closely, but the excerpt sets no notice-delivery rules, the Act's applicability to our community is not confirmed, and {docs_name}/{docs_abbrev} were not visible in the truncated catalog.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:56:06-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_cf69db21cb6c7c574fc2",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:56:24-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/assessments/regular_assessment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
+                    "consulted_at": "2026-09-29T19:55:38-07:00",
+                    "source_index": 2,
+                    "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
+                    "snapshot_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
+                    "notes": "The retrieved FindLaw text of \u00a7 44-3-101 lists a condominium association duty to prepare an annual operating budget, set the annual assessment, and send the budget and notice of assessment to owners no later than 30 days after the fiscal year begins. The snippet I retrieved was fragmentary, and I did not retrieve the full section text. The section does not set a percentage cap on assessment increases or a member-vote trigger for regular assessments. I did not find a Georgia statute that does either. This covers condominiums only. I retrieved \u00a7 44-3-225 of the Property Owners' Association Act, which covers only the allocation of common expenses (special assessments), liability for assessments, and exemptions. From that page I saw no annual-budget, increase-cap or ratification requirement for HOAs, but I did not retrieve the whole Act. Under the Condominium Act, \u00a7 44-3-80(g) reportedly limits board-imposed special assessments to one-sixth of the annual assessment, but I only saw this in secondary sources and case annotations. I did not retrieve an official legislative page (legis.ga.gov), only code publishers. Some sections carry future effective dates (July 1, 2026 and January 1, 2027), so confirm the current text.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures"
+                    ]
+                }
+            ],
+            "previous_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
+            "canonical_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
+            "superseded_record_id": "",
+            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things:\n\n- Whether our {docs_abbrev} caps the increase, for example as a percentage over the prior fiscal year.\n- Whether any Georgia statute that applies to us imposes a cap.\n- Whether either source requires a member vote, or gives members a chance to reject the budget, once an increase passes a stated threshold.\n\nIf a cap or vote requirement applies and we miss it, the increase is open to challenge even if the budget behind it is sound. When the answer is unclear, ask our association attorney before the board votes, not after notices go out.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record shows the board acted on information rather than impulse. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"It also matters at turnover. Under O.C.G.A. \u00a7 44-3-101(b), when the developer's control period ends, the developer and our directors and officers are jointly responsible to owners for ensuring the association's books, records, and accounts are in proper order and its affairs have been conducted in a prudent and businesslike manner. \")}Before distributing the budget and assessment notice, verify the notice period and delivery requirements in our {docs_abbrev} and under current Georgia law.",
+            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things:\n\n- Whether our {docs_abbrev} caps the increase, for example as a percentage over the prior fiscal year.\n- Whether any Georgia statute that applies to us imposes a cap.\n- Whether either source requires a member vote, or gives members a chance to reject the budget, once an increase passes a stated threshold.\n\nIf a cap or vote requirement applies and we miss it, the increase is open to challenge even if the budget behind it is sound. When the answer is unclear, ask our association attorney before the board votes, not after notices go out.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record shows the board acted on information rather than impulse. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"It also matters at turnover. Under O.C.G.A. \u00a7 44-3-101(b), when the developer's control period ends, the developer and our directors and officers are jointly responsible to owners for ensuring the association's books, records, and accounts are in proper order and its affairs have been conducted in a prudent and businesslike manner. \")}Before distributing the budget and assessment notice, verify the notice period and delivery requirements in our {docs_abbrev} and under current Georgia law.",
+            "adaptive_topic_parameters": {
+                "must_include": [
+                    "any regular dues increase limits, considering both statutes and governing documents"
+                ],
+                "must_avoid": [
+                    "material unrelated to regular assessments"
+                ],
+                "search_terms_reference": [
+                    "adopt annual budget",
+                    "summary of the budget",
+                    "budget ratification meeting",
+                    "annual assessment increase limit",
+                    "percentage increase over previous fiscal year",
+                    "fiscal year assessment levied",
+                    "budget rejected by owners",
+                    "reserve study budget",
+                    "regular assessment",
+                    "ratify the budget",
+                    "assessment increase"
+                ],
+                "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.35,
+            "ai_self_confidence": 0.35,
+            "ai_self_confidence_reason": "The supplied excerpt (\u00a7 44-3-101) covers developer control and turnover, not assessment procedures or increase limits, so the increase-cap guidance stays generic and unverified against Georgia assessment statutes.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:56:24-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_ed538c00d2f32327a8bc",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:56:43-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/quasi_government.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "\u00a7 44-3-223",
+                    "consulted_at": "2026-09-29T19:56:24-07:00",
+                    "source_index": 10,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                    "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
+                    "topic_keys": [
+                        "corp_structure/quasi_government",
+                        "enforcement/fine_schedule"
+                    ]
+                }
+            ],
+            "previous_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "canonical_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "superseded_record_id": "",
+            "recommended_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nFor associations under Georgia's Property Owners' Association Act, O.C.G.A. \u00a7 44-3-223 makes those limits concrete. Owners and occupants must follow our instrument, our bylaws, and reasonable rules adopted under the instrument, but only rules that have been provided to owners.\n\nWe may impose fines, suspend voting rights for unpaid assessments, or suspend use of common areas and services only if and to the extent our instrument allows. Even then, fines cannot affect voting rights. No suspension may block access to an owner's lot or bar voting in board elections over unpaid fines.\n\nBefore seeking a court injunction, we must give the notice our instrument requires. If the instrument is silent, we must give ten days' written notice. Notice is not required when a violation presents a clear and imminent danger to life, person, or property, or when waiting would make relief moot.\n\nThe useful takeaway is a standard of conduct. Our decisions affect members' homes and finances whether or not members agree with them. So we should adopt the habits of good government even where no statute compels them: adequate notice, a chance to be heard, meetings members may observe, decisions made on a record, consistent enforcement, and reasons stated plainly.\n\nStatutory requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "accepted_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nFor associations under Georgia's Property Owners' Association Act, O.C.G.A. \u00a7 44-3-223 makes those limits concrete. Owners and occupants must follow our instrument, our bylaws, and reasonable rules adopted under the instrument, but only rules that have been provided to owners.\n\nWe may impose fines, suspend voting rights for unpaid assessments, or suspend use of common areas and services only if and to the extent our instrument allows. Even then, fines cannot affect voting rights. No suspension may block access to an owner's lot or bar voting in board elections over unpaid fines.\n\nBefore seeking a court injunction, we must give the notice our instrument requires. If the instrument is silent, we must give ten days' written notice. Notice is not required when a violation presents a clear and imminent danger to life, person, or property, or when waiting would make relief moot.\n\nThe useful takeaway is a standard of conduct. Our decisions affect members' homes and finances whether or not members agree with them. So we should adopt the habits of good government even where no statute compels them: adequate notice, a chance to be heard, meetings members may observe, decisions made on a record, consistent enforcement, and reasons stated plainly.\n\nStatutory requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice and opportunity to be heard",
+                    "levy reasonable fines",
+                    "uniformly enforced against all members",
+                    "adopt and amend rules regulating use",
+                    "meetings open to all members",
+                    "records available for examination",
+                    "reasonable restrictions on display of signs",
+                    "procedures for imposing sanctions",
+                    "powers of the association",
+                    "general powers"
+                ],
+                "topic_description_reference": "Consequences of being both a business but also with requirements to operate as a mini-government"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.72,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "Statutory claims track the \u00a7 44-3-223 excerpt closely, but the Act's applicability to a given association and the broader governance guidance are not covered by the excerpt.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:56:43-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7c307e7a156ee12b27c5",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:57:02-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "disclosures/general_disclosures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/general_disclosures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
+                    "consulted_at": "2026-09-29T19:56:43-07:00",
+                    "source_index": 11,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                    "notes": "The retrieved pages show that subsection (d) requires the association to keep detailed minutes of member and board meetings. It also requires detailed, accurate financial records with itemized receipts and expenditures, and any other books and records needed to reflect the association's affairs. This is a record-keeping duty only. The pages I retrieved did not show a POA Act requirement for annual budget or financial disclosures, assessment-increase notices, reserve study or insurance summaries, or a member inspection right with deadlines. One secondary source (hopb.co, not official) says member inspection rights for incorporated associations come from O.C.G.A. \u00a7 14-3-1602 (five business days' written notice), and that \u00a7 44-3-227(c) requires copies of the articles and bylaws on request. I did not retrieve either section, so I have not verified them. Both URLs are Justia and FindLaw code-publisher pages, not the official Georgia legislative or LexisNexis site, which I did not retrieve. The Georgia Condominium Act (e.g., \u00a7 44-3-106) is a separate regime for condominiums and is not covered here.",
+                    "topic_keys": [
+                        "disclosures/general_disclosures"
+                    ]
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.",
+            "canonical_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.",
+            "superseded_record_id": "",
+            "recommended_text": "For associations governed by the Georgia Property Owners' Association Act, the foundation of member disclosure is sound record-keeping. O.C.G.A. \u00a7 44-3-231(d) requires the association to keep:\n\n- Detailed minutes of all meetings of the members and of the board of directors;\n- Detailed and accurate financial records, including itemized records of all receipts and expenditures; and\n- Any other books and records required by law or needed to accurately reflect the association's affairs and activities.\n\nThese are continuing duties, not once-a-year tasks. The board should make sure minutes are drafted, approved, and filed after every meeting. It should also make sure the treasurer or manager keeps an itemized ledger that ties to bank statements.\n\nThe Act also recognizes that our declaration, bylaws, and articles may impose additional duties. Other applicable law, including the Georgia corporation statutes the Act references, may do the same (\u00a7 44-3-231(d), (e)). The board should review our governing documents each year for any required budget delivery, financial report, meeting notice, or assessment-change notice, and note the deadlines on the board calendar.\n\n*Recommended recurring disclosures.* Even where our documents are silent, good practice is to give members an annual package that includes:\n\n- The adopted operating budget for the coming fiscal year, compared with the prior year;\n- A year-end summary of receipts and expenditures drawn from the itemized records the Act requires;\n- A reserve fund summary showing balances, contributions, and planned major repairs;\n- An insurance summary listing carriers, coverage limits, and deductibles;\n- Written notice of any change in the regular assessment, with the effective date and the reason; and\n- Our current collection, fine, and dispute-resolution policies.\n\n*Member requests.* When a member asks to see records, the board should respond promptly and in writing. It should verify what our bylaws and any applicable corporation law allow, and provide the requested minutes and financial records. Other owners' personal information and attorney-client privileged material should be withheld or redacted, and counsel should be consulted on any disputed request.\n\n*Documentation.* For every disclosure, record what was sent, to whom, how it was delivered, and on what date. Keep those records with the association's permanent books. That practice demonstrates compliance and builds trust with our neighbors.\n\n--",
+            "accepted_text": "For associations governed by the Georgia Property Owners' Association Act, the foundation of member disclosure is sound record-keeping. O.C.G.A. \u00a7 44-3-231(d) requires the association to keep:\n\n- Detailed minutes of all meetings of the members and of the board of directors;\n- Detailed and accurate financial records, including itemized records of all receipts and expenditures; and\n- Any other books and records required by law or needed to accurately reflect the association's affairs and activities.\n\nThese are continuing duties, not once-a-year tasks. The board should make sure minutes are drafted, approved, and filed after every meeting. It should also make sure the treasurer or manager keeps an itemized ledger that ties to bank statements.\n\nThe Act also recognizes that our declaration, bylaws, and articles may impose additional duties. Other applicable law, including the Georgia corporation statutes the Act references, may do the same (\u00a7 44-3-231(d), (e)). The board should review our governing documents each year for any required budget delivery, financial report, meeting notice, or assessment-change notice, and note the deadlines on the board calendar.\n\n*Recommended recurring disclosures.* Even where our documents are silent, good practice is to give members an annual package that includes:\n\n- The adopted operating budget for the coming fiscal year, compared with the prior year;\n- A year-end summary of receipts and expenditures drawn from the itemized records the Act requires;\n- A reserve fund summary showing balances, contributions, and planned major repairs;\n- An insurance summary listing carriers, coverage limits, and deductibles;\n- Written notice of any change in the regular assessment, with the effective date and the reason; and\n- Our current collection, fine, and dispute-resolution policies.\n\n*Member requests.* When a member asks to see records, the board should respond promptly and in writing. It should verify what our bylaws and any applicable corporation law allow, and provide the requested minutes and financial records. Other owners' personal information and attorney-client privileged material should be withheld or redacted, and counsel should be consulted on any disputed request.\n\n*Documentation.* For every disclosure, record what was sent, to whom, how it was delivered, and on what date. Keep those records with the association's permanent books. That practice demonstrates compliance and builds trust with our neighbors.\n\n--",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations.",
+                "search_terms_reference": [
+                    "annual budget delivered to members",
+                    "financial statement made available to members",
+                    "notice of increase in periodic assessment",
+                    "reserve study summary provided annually",
+                    "insurance coverage summary furnished to members",
+                    "inspection of books and records upon written request",
+                    "annual report of receipts and expenditures",
+                    "written notice within thirty days of adoption",
+                    "annual disclosure",
+                    "financial disclosure",
+                    "annual report to members"
+                ],
+                "topic_description_reference": "Required disclosures and deadlines, including any required annual, assessment, those requested by members, or other. Don't include resale disclosures as they are covered separately."
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.6,
+            "ai_self_confidence_reason": "The record-keeping duties are directly supported by \u00a7 44-3-231(d)\u2013(e), but the recurring disclosures and inspection guidance are framed as best practice because the excerpt does not cover them.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:57:02-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_6e889942751caa254c4e",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:57:21-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/quorum.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
+                    "consulted_at": "2026-09-29T19:57:03-07:00",
+                    "source_index": 5,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
+                    "notes": "I could not retrieve the official Georgia General Assembly page, so this is the Justia 2024 code page. It says that, unless the instrument or bylaws provide otherwise, a quorum is present throughout a members' meeting if persons entitled to cast more than one-third of the votes are present at the beginning. The Justia snippet showed only the member-meeting sentence. The board-quorum sentence (one-half of board votes unless a larger percentage is specified) comes from the eLaws and Trellis copies. The section sets one quorum rule for all member meetings, so it covers director elections and owner votes alike. It has no separate rule for director elections and no adjourned-meeting quorum rule. The Act applies only to communities that have opted in (O.C.G.A. \u00a7 44-3-222). For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-103 (Georgia Condominium Act), which I saw only in the 2010 Justia copy. Nonprofit-corporation defaults may apply if the association is incorporated. I did not retrieve that statute, so I am not citing it.",
+                    "topic_keys": [
+                        "election/quorum"
+                    ]
+                }
+            ],
+            "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "superseded_record_id": "",
+            "recommended_text": "Quorum is the minimum member participation required before an election of directors or any other owner vote can proceed. Before each members' meeting, the board should confirm three things: the threshold, what counts toward it, and what happens if we fall short.\n\nOur {docs_abbrev} and bylaws set the threshold first. For communities governed by the Georgia Property Owners' Association Act, O.C.G.A. \u00a7 44-3-228 supplies a default when the declaration or bylaws say nothing different. Quorum exists if persons entitled to cast *more than one-third* of the votes are present at the beginning of the meeting. Once that threshold is met, quorum is \"deemed present\" for the rest of the meeting, even if some members leave early.\n\nOur documents may set a higher or lower figure, and the Act lets that figure control. The board should confirm which number applies to us and have it in hand before the meeting.\n\nCounting rules matter as much as the percentage. The statute counts \"persons entitled to cast\" votes, so the board should confirm how our {docs_abbrev} treat proxies, absentee or written ballots, and electronic participation. Settle these questions in writing before the meeting. A counting error can invalidate an otherwise sound election or vote.\n\nBecause the default measures quorum at the start, check in owners and tally eligible votes before the meeting is called to order. Record the count at that moment. Don't open business until the chair announces that quorum is present.\n\nPlan for falling short. Some governing documents allow the meeting to be adjourned and reconvened, sometimes with a reduced quorum and specific notice requirements. The board should know that procedure in advance rather than improvising in front of the membership, and it should follow any notice the procedure requires.\n\nThe minutes should record attendance, the votes represented in person and by proxy, and the basis on which quorum was determined. If an election or vote is later challenged, that entry often resolves the question.",
+            "accepted_text": "Quorum is the minimum member participation required before an election of directors or any other owner vote can proceed. Before each members' meeting, the board should confirm three things: the threshold, what counts toward it, and what happens if we fall short.\n\nOur {docs_abbrev} and bylaws set the threshold first. For communities governed by the Georgia Property Owners' Association Act, O.C.G.A. \u00a7 44-3-228 supplies a default when the declaration or bylaws say nothing different. Quorum exists if persons entitled to cast *more than one-third* of the votes are present at the beginning of the meeting. Once that threshold is met, quorum is \"deemed present\" for the rest of the meeting, even if some members leave early.\n\nOur documents may set a higher or lower figure, and the Act lets that figure control. The board should confirm which number applies to us and have it in hand before the meeting.\n\nCounting rules matter as much as the percentage. The statute counts \"persons entitled to cast\" votes, so the board should confirm how our {docs_abbrev} treat proxies, absentee or written ballots, and electronic participation. Settle these questions in writing before the meeting. A counting error can invalidate an otherwise sound election or vote.\n\nBecause the default measures quorum at the start, check in owners and tally eligible votes before the meeting is called to order. Record the count at that moment. Don't open business until the chair announces that quorum is present.\n\nPlan for falling short. Some governing documents allow the meeting to be adjourned and reconvened, sometimes with a reduced quorum and specific notice requirements. The board should know that procedure in advance rather than improvising in front of the membership, and it should follow any notice the procedure requires.\n\nThe minutes should record attendance, the votes represented in person and by proxy, and the basis on which quorum was determined. If an election or vote is later challenged, that entry often resolves the question.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
+                "must_include": [
+                    "Discussion of quorum for elections of directors and member votes"
+                ],
+                "must_avoid": [
+                    "discussion of directors' quorum",
+                    "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses",
+                    "analysis narration or drafting-process commentary",
+                    "tutorial-style HOA type explainers unless legally necessary for the topic",
+                    "branchy narrative prose where expression-safe conditional wording is more accurate"
+                ],
+                "search_terms_reference": [
+                    "quorum",
+                    "quorum requirement",
+                    "present in person or by proxy",
+                    "members entitled to vote",
+                    "percentage of the voting power",
+                    "quorum shall consist of",
+                    "no quorum is required to elect directors",
+                    "one-third of the voting interests",
+                    "adjourned meeting quorum"
+                ],
+                "topic_description_reference": "Quorum thresholds for director elections and owner votes"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.72,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "The one-third and \"deemed present throughout\" default comes directly from \u00a7 44-3-228, but proxy counting and adjournment guidance are framed as best practice without supporting excerpts.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:57:21-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_164cc73f2c64cf7fff0a",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:57:46-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "enforcement/fine_schedule",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/fine_schedule.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "\u00a7 44-3-223",
+                    "consulted_at": "2026-09-29T19:57:21-07:00",
+                    "source_index": 10,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                    "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
+                    "topic_keys": [
+                        "corp_structure/quasi_government",
+                        "enforcement/fine_schedule"
+                    ]
+                }
+            ],
+            "previous_text": "A fine is enforceable only if the groundwork exists first. Adopt a written schedule of monetary penalties, distribute it to members before enforcing under it, and keep it current. Many states require both adoption and distribution as preconditions, and a penalty imposed under a schedule members never received is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized; specific ones prevent them.\n\nKnow the limits. Some states cap fine amounts, restrict daily or continuing fines, require a hearing before each penalty, or prohibit treating a fine as an assessment for lien and foreclosure purposes. That last restriction surprises boards regularly, and our collection policy should reflect it.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case. Confirm the current requirements in {state} on adoption, distribution, caps, and collection before adopting or enforcing the schedule, and read our {docs_abbrev} alongside them.",
+            "canonical_text": "A fine is enforceable only if the groundwork exists first. Adopt a written schedule of monetary penalties, distribute it to members before enforcing under it, and keep it current. Many states require both adoption and distribution as preconditions, and a penalty imposed under a schedule members never received is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized; specific ones prevent them.\n\nKnow the limits. Some states cap fine amounts, restrict daily or continuing fines, require a hearing before each penalty, or prohibit treating a fine as an assessment for lien and foreclosure purposes. That last restriction surprises boards regularly, and our collection policy should reflect it.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case. Confirm the current requirements in {state} on adoption, distribution, caps, and collection before adopting or enforcing the schedule, and read our {docs_abbrev} alongside them.",
+            "superseded_record_id": "",
+            "recommended_text": "Under O.C.G.A. \u00a7 44-3-223, our association may impose fines only \"if and to the extent provided in the instrument.\" The instrument is our recorded declaration. Before building or enforcing a fine schedule, the board should confirm what the declaration authorizes:\n\n- which violations may be fined\n- any limits on amounts\n- any required notice or hearing steps\n- whether daily or continuing fines are allowed\n\nA schedule cannot grant more authority than the declaration does.\n\nAdopt the schedule in writing and provide it to every owner before enforcing under it. The statute requires owners to follow reasonable rules adopted under the instrument \"which have been provided to the lot owners.\" A fine imposed under a schedule owners never received is therefore vulnerable from the outset. Keep proof of distribution.\n\nBuild the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Keep amounts reasonable and categories specific, because vague categories and outsized penalties invite disputes.\n\nKnow the statutory limits:\n- Fines may not affect voting rights. The association may temporarily suspend voting rights only for unpaid regular or special assessments. It may not deny an owner the right to vote in board elections because of unpaid fines.\n- Where the declaration allows, the association may suspend use of certain common areas and services paid for as a common expense. It may never deny an owner or occupant access to their lot.\n- Fines are not our only tool. We may seek a court injunction (an order to stop or correct a violation) without first trying other remedies. We must first give the notice our declaration requires, or ten days' written notice if it is silent. No notice is needed when a violation poses a clear and imminent danger to life, person, or property, or when relief would become moot before the notice period ends.\n\nRevise the schedule deliberately, with owner notice before changes take effect, rather than adjusting amounts case by case. Before pursuing collection of unpaid fines, including any lien, have counsel confirm how our declaration and Georgia law treat them.",
+            "accepted_text": "Under O.C.G.A. \u00a7 44-3-223, our association may impose fines only \"if and to the extent provided in the instrument.\" The instrument is our recorded declaration. Before building or enforcing a fine schedule, the board should confirm what the declaration authorizes:\n\n- which violations may be fined\n- any limits on amounts\n- any required notice or hearing steps\n- whether daily or continuing fines are allowed\n\nA schedule cannot grant more authority than the declaration does.\n\nAdopt the schedule in writing and provide it to every owner before enforcing under it. The statute requires owners to follow reasonable rules adopted under the instrument \"which have been provided to the lot owners.\" A fine imposed under a schedule owners never received is therefore vulnerable from the outset. Keep proof of distribution.\n\nBuild the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Keep amounts reasonable and categories specific, because vague categories and outsized penalties invite disputes.\n\nKnow the statutory limits:\n- Fines may not affect voting rights. The association may temporarily suspend voting rights only for unpaid regular or special assessments. It may not deny an owner the right to vote in board elections because of unpaid fines.\n- Where the declaration allows, the association may suspend use of certain common areas and services paid for as a common expense. It may never deny an owner or occupant access to their lot.\n- Fines are not our only tool. We may seek a court injunction (an order to stop or correct a violation) without first trying other remedies. We must first give the notice our declaration requires, or ten days' written notice if it is silent. No notice is needed when a violation poses a clear and imminent danger to life, person, or property, or when relief would become moot before the notice period ends.\n\nRevise the schedule deliberately, with owner notice before changes take effect, rather than adjusting amounts case by case. Before pursuing collection of unpaid fines, including any lien, have counsel confirm how our declaration and Georgia law treat them.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 325,
+                "search_terms_reference": [
+                    "may not exceed per violation",
+                    "levy reasonable fines for violations",
+                    "fine for each day the violation continues",
+                    "aggregate amount of the fines",
+                    "adopted and distributed schedule of fines",
+                    "fine may not constitute a lien",
+                    "increase in the amount of the fine",
+                    "schedule of fines",
+                    "monetary penalty",
+                    "continuing violation"
+                ],
+                "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Every legal claim tracks the supplied \u00a7 44-3-223 excerpt, and lien and collection treatment is left to counsel because the excerpt does not address it.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:57:46-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_961305777a785c0f3f56",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:57:59-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/minutes_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
+                    "consulted_at": "2026-09-29T19:57:46-07:00",
+                    "source_index": 8,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
+                    "notes": "The retrieved text of subsection (d) requires the association to keep detailed minutes of all meetings of the members and of the board of directors. It also requires detailed financial records and any other books and records the law requires. The pages I retrieved do not say how quickly minutes must be made available or how long they must be kept, so the section covers only the recording duty. The POAA applies only to communities that have opted in by recording a declaration. Condominiums have a parallel provision, O.C.G.A. \u00a7 44-3-106(d) (https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Nonprofit associations are also subject to O.C.G.A. \u00a7 14-3-1602, which I did not retrieve from an official or code-publisher page. I could not retrieve the official Georgia legislative site. The URL is a Justia code-publisher page.",
+                    "topic_keys": [
+                        "meetings/minutes_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "canonical_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "superseded_record_id": "",
+            "recommended_text": "Minutes are our association's official record of what the board and members decided. In a dispute, they are often the only evidence of how a decision was made, so draft them with that audience in mind.\n\nIf our community is subject to the Georgia Property Owners' Association Act, O.C.G.A. \u00a7 44-3-231(d)(1) requires the association to keep *detailed* minutes of all meetings of the members and of the board of directors. The duty covers annual and special membership meetings as well as board meetings. Our governing documents may add further requirements.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who made and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note what the board relied on, such as the bid, the study, or the legal opinion. That note is what later shows the board acted with care.\n\n\"Detailed\" means complete and accurate about actions taken, not a transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\nAs best practice, the board should:\n\n- adopt a consistent minutes format\n- approve minutes promptly, usually at the next meeting, so the record does not fall behind\n- keep the approved minutes in a permanent minute book\n- make minutes available to members within a reasonable time after approval\n\nCheck our bylaws and any other applicable Georgia law for member inspection rights, timing, and permitted redactions. Consult our attorney when a records request raises confidentiality concerns.",
+            "accepted_text": "Minutes are our association's official record of what the board and members decided. In a dispute, they are often the only evidence of how a decision was made, so draft them with that audience in mind.\n\nIf our community is subject to the Georgia Property Owners' Association Act, O.C.G.A. \u00a7 44-3-231(d)(1) requires the association to keep *detailed* minutes of all meetings of the members and of the board of directors. The duty covers annual and special membership meetings as well as board meetings. Our governing documents may add further requirements.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who made and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note what the board relied on, such as the bid, the study, or the legal opinion. That note is what later shows the board acted with care.\n\n\"Detailed\" means complete and accurate about actions taken, not a transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\nAs best practice, the board should:\n\n- adopt a consistent minutes format\n- approve minutes promptly, usually at the next meeting, so the record does not fall behind\n- keep the approved minutes in a permanent minute book\n- make minutes available to members within a reasonable time after approval\n\nCheck our bylaws and any other applicable Georgia law for member inspection rights, timing, and permitted redactions. Consult our attorney when a records request raises confidentiality concerns.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "minutes of the meeting",
+                    "keep minutes",
+                    "minutes shall be maintained",
+                    "record of the votes cast",
+                    "action taken by the board",
+                    "made available within a reasonable time",
+                    "written record of the proceedings",
+                    "minute book",
+                    "retained for a period of",
+                    "request for a copy of the minutes"
+                ],
+                "topic_description_reference": "Minutes recording and availability obligations"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.7,
+            "ai_self_confidence": 0.7,
+            "ai_self_confidence_reason": "The excerpt directly supports the detailed-minutes duty for member and board meetings, but it does not address availability or inspection timing, and it does not confirm whether our community is subject to the POA Act.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:57:59-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_6ef20ddec63b8c42591e",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-09-29T19:58:19-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "reserves/disclosures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/reserves/disclosures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
+                    "consulted_at": "2026-09-29T19:57:59-07:00",
+                    "source_index": 9,
+                    "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
+                    "snapshot_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
+                    "notes": "The retrieved text of \u00a7 44-3-111 applies only to the first bona fide sale of a residential condominium unit. Among the items the seller must furnish is a budget that includes reserve line items: reserve for deferred maintenance, reserve for depreciation, and other reserves. It does not require a reserve study, a reserve balance statement, or a resale disclosure. I found no Georgia provision that requires reserve disclosure to members generally or on resales, and the Property Owners' Association Act (44-3-220 et seq.) has none that I retrieved. The only reserve-related member reporting I saw is \u00a7 44-3-230, which requires 'comprehensive reports' of finances and budget projections at the annual meeting. Pages retrieved were Justia and FindLaw code publishers, not the official Georgia site, and I did not retrieve the full text of subsection (b).",
+                    "topic_keys": [
+                        "reserves/disclosures"
+                    ]
+                }
+            ],
+            "previous_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "canonical_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "superseded_record_id": "",
+            "recommended_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. As a matter of best practice, a useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Georgia law sets a baseline for our condominium. O.C.G.A. \u00a7 44-3-111 applies to the first bona fide sale of each residential unit for residential occupancy, whether the seller is the declarant, the association, or anyone else. The seller must furnish the current-year operating budget. That budget must show separate lines for the reserve for deferred maintenance, the reserve for depreciation, and other reserves. It must also include a per-unit schedule of expenses and copies of the declaration, bylaws, and other listed documents. The buyer may void the contract until at least seven days after receiving these documents. In a conversion condominium, the declarant must also furnish a statement on the present condition of structural components and mechanical and electrical systems, based on an independent architect's or engineer's report, along with their expected useful life. When we are the seller or supply these documents, make sure the reserve lines are complete and match our records.\", \"Georgia's Condominium Act (O.C.G.A. \u00a7 44-3-111) requires the budget given to first buyers of condominium units to show reserves for deferred maintenance, depreciation, and other purposes as separate lines. That statute does not govern our community directly, but its approach is a sound model. Show reserves separately in every budget we give members and buyers.\")}\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree. Members and buyers compare them, and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve keeps members and buyers informed. It does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Check our {docs_abbrev} for any additional disclosure contents or timing, and confirm current Georgia requirements before issuing resale documents.",
+            "accepted_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. As a matter of best practice, a useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Georgia law sets a baseline for our condominium. O.C.G.A. \u00a7 44-3-111 applies to the first bona fide sale of each residential unit for residential occupancy, whether the seller is the declarant, the association, or anyone else. The seller must furnish the current-year operating budget. That budget must show separate lines for the reserve for deferred maintenance, the reserve for depreciation, and other reserves. It must also include a per-unit schedule of expenses and copies of the declaration, bylaws, and other listed documents. The buyer may void the contract until at least seven days after receiving these documents. In a conversion condominium, the declarant must also furnish a statement on the present condition of structural components and mechanical and electrical systems, based on an independent architect's or engineer's report, along with their expected useful life. When we are the seller or supply these documents, make sure the reserve lines are complete and match our records.\", \"Georgia's Condominium Act (O.C.G.A. \u00a7 44-3-111) requires the budget given to first buyers of condominium units to show reserves for deferred maintenance, depreciation, and other purposes as separate lines. That statute does not govern our community directly, but its approach is a sound model. Show reserves separately in every budget we give members and buyers.\")}\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree. Members and buyers compare them, and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve keeps members and buyers informed. It does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Check our {docs_abbrev} for any additional disclosure contents or timing, and confirm current Georgia requirements before issuing resale documents.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "public offering statement reserve information",
+                    "resale package statement of reserves",
+                    "statement of the balance of reserve accounts",
+                    "estimated current replacement cost of components",
+                    "budget summary delivered to unit owners",
+                    "disclosure of deferred maintenance",
+                    "notice that reserves are not funded",
+                    "certificate of assessments and reserve balances",
+                    "reserve disclosure",
+                    "summary of the reserve study"
+                ],
+                "topic_description_reference": "Reserve disclosure to members and prospective buyers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The excerpt directly supports the first-sale, budget reserve line, seven-day, and conversion-statement claims, but the conversion useful-life clause is truncated and other reserve guidance is best practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-09-29T19:58:19-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
         }
     ],
-    "updated_at": "2026-09-29T13:37:17-07:00",
-    "sources_fingerprint": "cf4c7c1b0d70b6bc09f8f273a4b9685378ec6f1b9e62e41695585400c806cba6",
-    "evidence_fingerprint": "89c31e159ac3f629e7ea0a52d26ca846db5e942d035eddc5f4bd81a432281655"
+    "updated_at": "2026-09-29T19:58:19-07:00",
+    "sources_fingerprint": "e791db4640d9b4b289d3fa17f1e410fe594043f67f71bc09fdce5f882825c23a",
+    "evidence_fingerprint": "b5f47a2552b32b35f79685e0fc4d41a4eac4f6a21a9171f2727456858fa0e5e4"
 }

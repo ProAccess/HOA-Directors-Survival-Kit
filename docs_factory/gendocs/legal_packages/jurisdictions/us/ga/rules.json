@@ -9,8 +9,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "I did not retrieve the official Georgia General Assembly site, so the URL is a code publisher (Justia, 2024 code). The Justia snippet I retrieved confirms \u00a7 44-3-231(a) lists association powers 'except to the extent prohibited by the instrument'. It did not display the text of subsection (a)(3). That text appears only in a non-official PDF (Gaddis Lanier) of the Act. It says the association may grant or withhold approval of owner actions that would change the exterior appearance of any lot, structure or other part of the development, or provide for an architectural control committee to grant or withhold that approval. Because the power applies only where the instrument doesn't prohibit it, it is a default statutory power and not a mandate. The Act applies only to associations that opted in under \u00a7 44-3-222. For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-106(a)(3) (retrieved at https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Communities not governed by the Act rely on their recorded covenants.",
@@ -135,8 +135,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
             "notes": "Section 44-3-225 covers how common-expense assessments are allocated: special assessments for expenses that benefit fewer than all lots, and for expenses caused by particular owners. It also says no owner is exempt from assessment liability, and it covers grantee liability. The retrieved pages did not show a general notice-of-assessment requirement. The Act applies only to communities that opted in by recording a declaration. Related provisions I did not retrieve in full are \u00a7 44-3-232 (lien, late charges, statement of amounts due) and, for condominiums, \u00a7 44-3-80. The Justia page I retrieved is the 2022 version. Justia's 2025 Code index shows \u00a7 44-3-225 with an effective date of July 1, 2026, and I did not open that version, so the current wording may differ. The FindLaw page is an undated reproduction of the section.",
@@ -241,8 +241,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
             "notes": "The retrieved FindLaw text of \u00a7 44-3-101 lists a condominium association duty to prepare an annual operating budget, set the annual assessment, and send the budget and notice of assessment to owners no later than 30 days after the fiscal year begins. The snippet I retrieved was fragmentary, and I did not retrieve the full section text. The section does not set a percentage cap on assessment increases or a member-vote trigger for regular assessments. I did not find a Georgia statute that does either. This covers condominiums only. I retrieved \u00a7 44-3-225 of the Property Owners' Association Act, which covers only the allocation of common expenses (special assessments), liability for assessments, and exemptions. From that page I saw no annual-budget, increase-cap or ratification requirement for HOAs, but I did not retrieve the whole Act. Under the Condominium Act, \u00a7 44-3-80(g) reportedly limits board-imposed special assessments to one-sixth of the annual assessment, but I only saw this in secondary sources and case annotations. I did not retrieve an official legislative page (legis.ga.gov), only code publishers. Some sections carry future effective dates (July 1, 2026 and January 1, 2027), so confirm the current text.",
@@ -355,8 +355,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "notes": "The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
@@ -587,8 +587,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-1602 (Georgia Nonprofit Corporation Code) \u2013 Members' right to copy and inspect records",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
             "notes": "Georgia has no single HOA statute on general disclosures. Under \u00a7 14-3-1602, a member may inspect and copy the corporation's core records (articles, bylaws, minutes, member communications) on written demand at least five business days ahead. Accounting records and the membership list are also available, but only with a good-faith, proper-purpose demand described with particularity. This applies to HOAs incorporated as nonprofits. The Property Owners' Association Act, \u00a7 44-3-231(d), only requires the association to keep minutes, financial records and other books. It does not create an inspection or disclosure right. I found no Georgia requirement for an annual budget delivery, reserve study summary or insurance summary. \u00a7 14-3-1620 (annual financial statements to members) is referenced in the retrieved text but I did not retrieve that section, so I cannot confirm it. The Justia copy I retrieved is the 2010 version. The FindLaw and Syfert pages show more recent text.",
@@ -711,8 +711,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
             "notes": "I could not retrieve the official Georgia General Assembly page, so this is the Justia 2024 code page. It says that, unless the instrument or bylaws provide otherwise, a quorum is present throughout a members' meeting if persons entitled to cast more than one-third of the votes are present at the beginning. The Justia snippet showed only the member-meeting sentence. The board-quorum sentence (one-half of board votes unless a larger percentage is specified) comes from the eLaws and Trellis copies. The section sets one quorum rule for all member meetings, so it covers director elections and owner votes alike. It has no separate rule for director elections and no adjourned-meeting quorum rule. The Act applies only to communities that have opted in (O.C.G.A. \u00a7 44-3-222). For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-103 (Georgia Condominium Act), which I saw only in the 2010 Justia copy. Nonprofit-corporation defaults may apply if the association is incorporated. I did not retrieve that statute, so I am not citing it.",
@@ -837,8 +837,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-830 (Georgia Nonprofit Corporation Code) \u2014 Standards of conduct for directors",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
             "notes": "I could not retrieve the official Georgia General Assembly page. Justia and FindLaw, which reproduce the section, are the sources. Subsection (a) requires directors to act in good faith with the care of an ordinarily prudent person in a like position. Subsection (b) lets directors rely on officers, employees or agents they reasonably believe are reliable and competent. Subsection (c) presumes a director's decision process was in good faith and with ordinary care. That presumption can be rebutted by evidence of gross negligence, meaning a gross deviation from the standard of care. Subsection (d)(4) says the section does not deprive a director of the business judgment rule. Subsection (d)(2) says it does not alter director liability under other Georgia law. A 2023 revision added (d)(5), which preserves O.C.G.A. \u00a7 51-1-20 for nonprofit directors, according to the State Bar summary. I did not retrieve the text of (d)(5). The section applies to HOAs incorporated as Georgia nonprofit corporations. The Georgia Property Owners' Association Act has no separate business judgment provision in what I retrieved, and I did not search it specifically. The Justia page was labeled 2024, and I did not confirm it is the latest version.",
@@ -1065,8 +1065,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code, Directors' action after disclosure of conflict or abstention by interested director). This works together with \u00a7\u00a7 14-3-860 and 14-3-861.",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "c766df6afbd448fa3a657be39a66b8a7e354756eab4e533c9215ae48969e6831",
             "notes": "Georgia has no HOA-specific conflict-of-interest statute in what I retrieved. HOAs incorporated as nonprofits are covered by Part 6 of Article 8 of the Nonprofit Corporation Code (\u00a7\u00a7 14-3-860 to 14-3-865). This part does not flatly prohibit self-dealing. It sets a safe harbor: a director's conflicting interest transaction is protected from being enjoined or set aside if it is approved by qualified directors after disclosure (\u00a7 14-3-862), approved by members (\u00a7 14-3-863), approved by the court (\u00a7 14-3-864), or shown to be fair to the corporation (\u00a7 14-3-861(b)). Section 14-3-862 requires a majority, and not fewer than two, of the qualified directors to vote after the interested director discloses. Section 14-3-861 is the operative judicial-action section. I could only retrieve its 2010 Justia version, so I did not cite it as the current text. Officers' conflicts are covered by \u00a7 14-3-865. The URL is Justia's page for \u00a7 14-3-862, labeled 2024 on the page. The FindLaw page is a second publisher of the same section. I did not retrieve the official Georgia General Assembly site.",
@@ -1184,8 +1184,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "The retrieved text of subsection (d) requires the association to keep detailed minutes of all meetings of the members and of the board of directors. It also requires detailed financial records and any other books and records the law requires. The pages I retrieved do not say how quickly minutes must be made available or how long they must be kept, so the section covers only the recording duty. The POAA applies only to communities that have opted in by recording a declaration. Condominiums have a parallel provision, O.C.G.A. \u00a7 44-3-106(d) (https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Nonprofit associations are also subject to O.C.G.A. \u00a7 14-3-1602, which I did not retrieve from an official or code-publisher page. I could not retrieve the official Georgia legislative site. The URL is a Justia code-publisher page.",
@@ -1291,8 +1291,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
             "notes": "The retrieved text of \u00a7 44-3-111 applies only to the first bona fide sale of a residential condominium unit. Among the items the seller must furnish is a budget that includes reserve line items: reserve for deferred maintenance, reserve for depreciation, and other reserves. It does not require a reserve study, a reserve balance statement, or a resale disclosure. I found no Georgia provision that requires reserve disclosure to members generally or on resales, and the Property Owners' Association Act (44-3-220 et seq.) has none that I retrieved. The only reserve-related member reporting I saw is \u00a7 44-3-230, which requires 'comprehensive reports' of finances and budget projections at the annual meeting. Pages retrieved were Justia and FindLaw code publishers, not the official Georgia site, and I did not retrieve the full text of subsection (b).",
@@ -1411,8 +1411,8 @@
         {
             "citation": "\u00a7 44-3-223",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
@@ -1521,8 +1521,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:37:17-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "The retrieved pages show that subsection (d) requires the association to keep detailed minutes of member and board meetings. It also requires detailed, accurate financial records with itemized receipts and expenditures, and any other books and records needed to reflect the association's affairs. This is a record-keeping duty only. The pages I retrieved did not show a POA Act requirement for annual budget or financial disclosures, assessment-increase notices, reserve study or insurance summaries, or a member inspection right with deadlines. One secondary source (hopb.co, not official) says member inspection rights for incorporated associations come from O.C.G.A. \u00a7 14-3-1602 (five business days' written notice), and that \u00a7 44-3-227(c) requires copies of the articles and bylaws on request. I did not retrieve either section, so I have not verified them. Both URLs are Justia and FindLaw code-publisher pages, not the official Georgia legislative or LexisNexis site, which I did not retrieve. The Georgia Condominium Act (e.g., \u00a7 44-3-106) is a separate regime for condominiums and is not covered here.",
@@ -1642,8 +1642,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-862 (Georgia Nonprofit Corporation Code), Directors' action after disclosure of conflict or abstention by interested director. It works with \u00a7\u00a7 14-3-860, 14-3-861 and 14-3-865.",
             "url": "https://unicourt.github.io/cic-code-ga/transforms/ga/ocga/r70/gov.ga.ocga.title.14.html",
-            "last_verified": "2026-09-29T13:37:17-07:00",
-            "last_change_check": "2026-09-29T13:38:24-07:00",
+            "last_verified": "2026-09-29T19:58:19-07:00",
+            "last_change_check": "2026-09-29T19:58:19-07:00",
             "last_verified_method": "ai",
             "content_hash": "0f59f9a2a394f4e6039e0ef9eb80ef62c2b445cddf3dc9ae53866b83861215af",
             "notes": "Georgia has no general statutory duty of loyalty or flat self-dealing ban for nonprofit or HOA directors. Part 6 of Article 8 of the Nonprofit Corporation Code (\u00a7\u00a7 14-3-860 to 14-3-865) instead sets a disclosure-and-approval procedure. Under \u00a7 14-3-862(a), a director's conflicting interest transaction is effective for the purposes of \u00a7 14-3-861(b)(1) if a majority (and at least two) of the qualified directors approve it after required disclosure. Subsection (b) covers a director who cannot make full disclosure because of a duty of confidentiality. Under \u00a7 14-3-861, a transaction that follows this procedure, or the member-approval procedure in \u00a7 14-3-863, or is fair to the corporation, can't be enjoined, set aside, or made the basis of damages. Section 14-3-860 has the definitions. Section 14-3-865 applies the same approach to officers. I retrieved \u00a7 14-3-862 in full on Justia (2024 code) and FindLaw. I retrieved \u00a7 14-3-860 only as excerpts, and I did not retrieve the text of \u00a7 14-3-861 from an official or code-publisher page. The Nonprofit Corporation Code applies to HOAs only if they are incorporated as nonprofit corporations, and I did not retrieve anything about the Georgia Property Owners' Association Act. The \u00a7 14-3-862 pages I retrieved did not show a Georgia General Assembly page. I have not checked whether the 2024 Justia text is current.",
@@ -2279,7 +2279,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-29T13:39:51-07:00",
+        "checked_at": "2026-09-29T19:55:20-07:00",
         "healthy": true
     }
 }

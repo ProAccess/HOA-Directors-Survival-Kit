@@ -22,8 +22,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-209.5(1)(b)(IX)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "notes": "Colorado's Common Interest Ownership Act does not mandate that HOAs conduct reserve studies on a fixed schedule or with a defined scope. Instead, \u00a7 38-33.3-209.5(1)(b)(IX) requires each association to adopt a written responsible-governance policy addressing when the association has a reserve study prepared, whether there is a funding plan for recommended work and its sources, and whether the study is based on a physical and financial analysis; an internally conducted reserve study is sufficient. Related board duties regarding reserve funds and studies are addressed in \u00a7 38-33.3-303. As of the search date, no statute of general application imposes a mandatory frequency or scope for reserve studies on existing associations.",
@@ -63,7 +63,7 @@
                         "excerpt_opening": "38-33.3-209.5 (5); and (b) Make a good-faith effort to coordinate with the unit owner to set up a payment plan that meets the requirements of this section; except that: (I) This section does not apply if the unit owner does not occupy the unit and has acquired the property as a result of: (A) A default of a security interest encumbering the unit; or (B) Foreclosure of the association's lien; and (",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is about payment plans for delinquent assessments under \u00a738-33.3-209.5, not reserve study requirements; it does not address reserve study frequency or scope.",
-                        "last_change_check": "2026-09-28T12:47:32-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -103,7 +103,7 @@
                         "excerpt_opening": "38-33.3-209.5 (5); and (b) Make a good-faith effort to coordinate with the unit owner to set up a payment plan that meets the requirements of this section; except that: (I) This section does not apply if the unit owner does not occupy the unit and has acquired the property as a result of: (A) A default of a security interest encumbering the unit; or (B) Foreclosure of the association's lien; and (",
                         "topic_match": "no",
                         "topic_match_reason": "This text concerns payment plans for delinquent assessments, not reserve funding standards or required funding percentages.",
-                        "last_change_check": "2026-09-28T12:47:32-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -118,17 +118,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:47:32-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:47:41-07:00"
+                    "checked_at": "2026-09-29T18:39:06-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Colo. Rev. Stat \u00a7 38-33.3-209.5 (its own text does not address reserves/funding_standard, reserves/study_requirement). No cited section addresses reserves/funding_standard, reserves/study_requirement, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-27T19:36:37-07:00",
             "admission_rejected_by": "auto_split",
@@ -155,8 +153,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 7-128-401 \u2014 General standards of conduct for directors and officers (Colorado Revised Nonprofit Corporation Act, Title 7, Article 128, Part 4)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2015-title-07.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "52db3ef1c9c2afc8771e4994dd6b8d4b9248d9cbca8bd3deddbdc4efcf63b17e",
             "notes": "C.R.S. \u00a7 7-128-401 is the codified standard of care provision of the Colorado Revised Nonprofit Corporation Act (CRNCA). It requires each director and each officer with discretionary authority to discharge duties: (a) in good faith; (b) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (c) in a manner the director or officer reasonably believes to be in the best interests of the nonprofit corporation. Because the vast majority of Colorado HOAs are organized as nonprofit corporations under the CRNCA (C.R.S. \u00a7\u00a7 7-121-101 to 7-137-301), this section is the primary statutory standard of care governing HOA board members. The companion section \u00a7 7-128-402 addresses limitation of director and officer liability, and \u00a7 7-128-403 addresses conflict-of-interest transactions.",
@@ -236,8 +234,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308 (Colorado Common Interest Ownership Act \u2014 Meetings)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/1998a_sl_164.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "aa4e78493737f19be676c32f094b72fc241606ebde08a50501970c6cdd95e359",
             "notes": "C.R.S. \u00a7 38-33.3-308 is the primary CCIOA statute governing HOA meetings and notice. For member (owner) meetings (annual or special), written notice must be given not less than 10 days nor more than 50 days in advance, delivered by hand or sent prepaid by U.S. mail to each unit owner's mailing address; physical posting in a conspicuous place is also required. The notice must state the time, place, and agenda. For executive board (board of directors) meetings, the statute requires meetings to be open to all members, but does not mandate a specific advance-notice period to owners \u2014 governing documents typically supply a 'reasonable notice' standard (commonly 3\u20137 days). The Colorado Division of Real Estate (dre.colorado.gov/hoa-meetings) confirms these requirements. Note: the Justia URL reflects a prior year's codification; the authoritative current text is published by the Colorado General Assembly at leg.colorado.gov (CRS 2024 Title 38 PDF).",
@@ -272,7 +270,7 @@
                         "page_age": "",
                         "excerpt_chars": 4000,
                         "excerpt_opening": "38-33.3-308. Meetings. (2) All regular and special meetings of the association's executive board, or any committee thereof, shall be open to attendance by all GENDAS FOR MEETINGS OF THE members of the association or their representatives. A EXECUTIVE BOARD SHALL BE MADE REASONABLY AVAILABLE FOR EXAMINATION BY ALL MEMBERS OF THE ASSOCIATION OR THEIR REPRESENTATIVES . Property Ch. 164 38-33.3-309 (2",
-                        "last_change_check": "2026-09-28T13:02:02-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "aa4e78493737f19be676c32f094b72fc241606ebde08a50501970c6cdd95e359",
                         "baseline_auto_accepted": {
                             "at": "2026-09-28T13:02:02-07:00",
@@ -285,17 +283,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:48:01-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "a2661556dfccae6bbc5a421b20f7febd9bf527d7c3378474de08cec5db79a362",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/1998a_sl_164.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:48:02-07:00"
+                    "checked_at": "2026-09-29T18:39:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -317,8 +313,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-308",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
             "notes": "CCIOA \u00a7 38-33.3-308 governs meetings of common interest community associations. Subsection (1) sets the 10-to-50-day advance notice window for meetings of unit owners, requiring hand delivery or U.S. mail, with physical posting and permitted electronic/email notice under subsection (2)(b). Subsection (2)(a) requires that board (executive board) meetings be open to members and agendas made reasonably available; CCIOA itself does not set a specific advance-notice period for board meetings (that is generally left to bylaws), though subsection (2)(b) addresses electronic notice of board meetings. Retrieved from Justia's publication of the Colorado Revised Statutes; the official Colorado General Assembly page was not directly retrieved in this search.",
@@ -356,7 +352,7 @@
                         "page_age": "",
                         "excerpt_chars": 3956,
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
-                        "last_change_check": "2026-09-28T12:48:11-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "921ee1000de84239a13a531b3806175e9ea0322f07c766a42647b5dea524a1ad"
                     },
                     "candidates": []
@@ -389,7 +385,7 @@
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text is truncated before reaching subsection (2.5)(a)-(b), so it does not show the actual provision on member attendance/speaking rights at open meetings that the citation claims to contain.",
-                        "last_change_check": "2026-09-28T12:48:11-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -428,7 +424,7 @@
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T12:48:11-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -468,7 +464,7 @@
                         "excerpt_opening": "38-33.3-117. Applicability to preexisting common interest communities. (1) Except as provided in section 38-33.3-119, the following sections apply to all common interest communities created within this state before July 1, 1992, with respect to events and circumstances occurring on or after July 1, 1992: (a) 38-33.3-101 and 38-33.3-102; (b) 38-33.3-103, to the extent necessary in construing any of",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is C.R.S. 38-33.3-117, a list of CCIOA sections that apply to pre-1992 communities. It does not address executive sessions, and the visible list does not include 38-33.3-308, so it does not support the claim that the meeting provisions apply to this association.",
-                        "last_change_check": "2026-09-28T13:02:02-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
                         "baseline_auto_accepted": {
                             "at": "2026-09-28T13:02:02-07:00",
@@ -489,17 +485,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:48:11-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:48:20-07:00"
+                    "checked_at": "2026-09-29T18:39:21-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -525,8 +519,8 @@
         {
             "citation": "Colorado Revised Statutes \u00a7 38-33.3-302(3)(b)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-302",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e",
             "notes": "Subsection (3)(b) specifically governs architectural approval decisions by HOA boards or committees. It requires that decisions concerning approval or denial of unit owner applications for architectural or landscaping changes be made in accordance with standards and procedures set forth in the declaration or duly adopted rules and regulations or bylaws, and shall not be made arbitrarily or capriciously. This is the single most directly applicable provision within the Colorado Common Interest Ownership Act that establishes the statutory basis for architectural approval authority.",
@@ -561,7 +555,7 @@
                         "page_age": "",
                         "excerpt_chars": 2163,
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
-                        "last_change_check": "2026-09-28T12:48:28-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
                     },
                     "candidates": []
@@ -569,13 +563,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:48:28-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:48:38-07:00"
+                    "checked_at": "2026-09-29T18:39:21-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_38-33.3-302": {
                     "status": "ok",
@@ -583,8 +577,6 @@
                     "checked_at": "2026-09-21T20:01:05-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -606,8 +598,8 @@
         {
             "citation": "C.R.S. 38-33.3-308",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-308",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d",
             "notes": "Section 38-33.3-308 establishes meeting notice requirements for Colorado common interest communities (homeowners associations). The section requires notice to be hand-delivered or sent prepaid by United States mail at least 10 but not more than 50 days in advance of unit owner meetings. The notice must state the time, place, and agenda items. Electronic notice by email must be given at least 24 hours before special meetings. Physical posting of notice in a conspicuous place is also required.",
@@ -642,7 +634,7 @@
                         "page_age": "",
                         "excerpt_chars": 2111,
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
-                        "last_change_check": "2026-09-28T12:48:47-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "c86fd9472a8a08056545ad56957986faff7a06a2ff90c248a7856865586eb44d"
                     },
                     "candidates": []
@@ -650,13 +642,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:48:47-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:48:56-07:00"
+                    "checked_at": "2026-09-29T18:39:21-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_38-33.3-308": {
                     "status": "ok",
@@ -664,8 +656,6 @@
                     "checked_at": "2026-09-21T20:01:05-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -687,8 +677,8 @@
         {
             "citation": "C.R.S. 7-128-401 \u2014 General standards of conduct for directors and officers",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf|https://colorado.public.law/statutes/crs_7-128-401",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c",
             "notes": "Section identified as governing general standards of conduct for directors and officers within the Colorado Revised Nonprofit Corporation Act. Full text of the specific duty of care standard could not be fully displayed in search results, but section title and location within nonprofit corporation governance framework clearly indicate this is the applicable statute for director duty of care requirements.",
@@ -723,7 +713,7 @@
                         "page_age": "",
                         "excerpt_chars": 2192,
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
-                        "last_change_check": "2026-09-28T12:49:08-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
                     },
                     "candidates": []
@@ -731,13 +721,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:49:08-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:49:15-07:00"
+                    "checked_at": "2026-09-29T18:39:27-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_7-128-401": {
                     "status": "ok",
@@ -745,8 +735,6 @@
                     "checked_at": "2026-09-21T20:01:15-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -768,8 +756,8 @@
         {
             "citation": "C.R.S. 7-128-401",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf|https://colorado.public.law/statutes/crs_7-128-401",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c",
             "notes": "Section title confirmed as 'General standards of conduct for directors and officers' in Colorado Revised Nonprofit Corporation Act (Articles 121-137). The table of contents references this section as governing director and officer conduct standards. Full text of the section should address fiduciary duties, investigation requirements, and reliance on reports/experts for nonprofit corporation officers and directors in Colorado.",
@@ -804,7 +792,7 @@
                         "page_age": "",
                         "excerpt_chars": 2192,
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
-                        "last_change_check": "2026-09-28T12:49:21-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "d05a0ecd0f7dd2e42f7ae4bfb2f7a73b12800e0e536546569a700e4a1c658b9c"
                     },
                     "candidates": []
@@ -812,13 +800,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:49:21-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:49:28-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_7-128-401": {
                     "status": "ok",
@@ -826,8 +814,6 @@
                     "checked_at": "2026-09-21T20:01:15-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -849,8 +835,8 @@
         {
             "citation": "C.R.S. 38-33.3-302 \u2014 Powers of unit owners' association",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf|https://colorado.public.law/statutes/crs_38-33.3-302",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e",
             "notes": "Section 38-33.3-302(4) provides that decisions concerning the approval or denial of a unit owner's application for architectural or landscaping changes shall be made in accordance with standards and procedures set forth in the declaration or in duly adopted rules and regulations or bylaws of the association, and shall not be made arbitrarily or capriciously. This is part of the Colorado Common Interest Ownership Act (Article 33.3 of Title 38), which governs homeowners associations and common interest communities in Colorado.",
@@ -885,7 +871,7 @@
                         "page_age": "",
                         "excerpt_chars": 2163,
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
-                        "last_change_check": "2026-09-28T12:49:35-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "279a0f1cb701db79a0ea6c16d2f8ef53d4e4968d9e0d6e98ef96a1c8c4293e9e"
                     },
                     "candidates": []
@@ -893,13 +879,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:49:35-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:49:44-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 },
                 "https://colorado.public.law/statutes/crs_38-33.3-302": {
                     "status": "ok",
@@ -907,8 +893,6 @@
                     "checked_at": "2026-09-21T20:01:15-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -930,8 +914,8 @@
         {
             "citation": "Colo. Rev. Stat \u00a7 7-128-401",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
             "notes": "Split on 2026-09-27 from: Colo. Rev. Stat. \u00a7 7-128-401 \u2014 General standards of conduct for directors and officers (Colorado Revised Nonprofit Corporation Act, Title 7, Article 128, Part 4) \u2014 C.R.S. \u00a7 7-128-401 is the codified standard of care provision of the Colorado Revised Nonprofit Corporation Act (CRNCA). It requires each director and each officer with discretionary authority to discharge duties: (a) in good faith; (b) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (c) in a manner the director or officer reasonably believes to be in the best interests of the nonprofit corporation. Because the vast majority of Colorado HOAs are organized as nonprofit corporations under the CRNCA (C.R.S. \u00a7\u00a7 7-121-101 to 7-137-301), this section is the primary statutory standard of care governing HOA board members. The companion section \u00a7 7-128-402 addresses limitation of director and officer liability, and \u00a7 7-128-403 addresses conflict-of-interest transactions.",
@@ -970,7 +954,7 @@
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
                         "topic_match": "yes",
                         "topic_match_reason": "C.R.S. 7-128-401 sets the director duty of care standard (good faith, ordinarily prudent person care, best interests of the corporation). It is the general standard for Colorado nonprofit directors, which would apply to an association organized as a nonprofit corporation, even one governed by the Co",
-                        "last_change_check": "2026-09-28T12:49:53-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1008,7 +992,7 @@
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
                         "topic_match": "yes",
                         "topic_match_reason": "This is the actual text of C.R.S. \u00a7 7-128-401 setting the general standard of conduct (business judgment rule) for directors and officers, matching the claimed citation.",
-                        "last_change_check": "2026-09-28T12:49:53-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1047,7 +1031,7 @@
                         "excerpt_opening": "7-128-401. General standards of conduct for directors and officers. (1) Each director shall discharge the director's duties as a director, including the director's duties as a member of a committee of the board, and each officer with discretionary authority shall discharge the officer's duties under that authority: (a) In good faith; (b) With the care an ordinarily prudent person in a like positio",
                         "topic_match": "yes",
                         "topic_match_reason": "C.R.S. 7-128-401 sets the director and officer standard of care (ordinarily prudent person) and permits reliance on reports and information only if reasonably believed reliable. This supports a duty to investigate and make informed decisions. The section is general and does not mention condominiums,",
-                        "last_change_check": "2026-09-28T12:49:53-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1062,17 +1046,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:49:53-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "557e5d4dafce4efa7f98f0771f1fd7a6350c468cb727892490080bf11093dc11",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:50:00-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1098,8 +1080,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-302(3)(b)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "notes": "The Colorado Division of Real Estate's official HOA FAQ page quotes C.R.S. 38-33.3-302(3)(b), which requires that decisions on a unit owner's application for architectural or landscaping changes be made in accordance with standards and procedures set forth in the declaration or duly adopted rules/bylaws, and states such decisions 'shall not be made arbitrarily or capriciously.' This is the CCIOA provision most directly touching the topic, but it sets a substantive non-arbitrary/non-capricious decision standard rather than creating an explicit statutory right to appeal a denied application to the board; CCIOA leaves the actual appeal procedure (if any) to the association's declaration, bylaws, or rules. I was unable to retrieve the official Colorado Revised Statutes codification page itself (e.g., on leg.colorado.gov or a Lexis/Westlaw-hosted mirror) during this search; the citation above is drawn from a Colorado state government (dre.colorado.gov) page that quotes the statutory text directly.",
@@ -1139,7 +1121,7 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "topic_match": "no",
                         "topic_match_reason": "This section lists general association powers and does not address member appeal rights for denied architectural applications; also the property is governed by the pre-CCIOA Condominium Ownership Act, not CCIOA \u00a738-33.3-302.",
-                        "last_change_check": "2026-09-28T12:50:06-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1207,7 +1189,7 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "topic_match": "no",
                         "topic_match_reason": "This section lists general powers of the association and does not address a required decision timeframe for architectural submissions.",
-                        "last_change_check": "2026-09-28T12:50:06-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1222,17 +1204,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:50:06-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:50:15-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 38-33.3-302 (its own text does not address architectural/appeal_rights, architectural/decision_timeline). No cited section addresses architectural/appeal_rights, architectural/decision_timeline, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-27T19:36:49-07:00",
             "admission_rejected_by": "auto_split",
@@ -1259,8 +1239,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-315",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "87700b706c381d45fa52928e171e0025a8ed92eb17efb16afe8a7aaccf2dc029",
             "notes": "38-33.3-315 ('Assessments for common expenses') is the core CCIOA provision governing the purpose, basis, allocation, and unit owner liability for common expense assessments (declarant liability before first assessment, allocation per declaration, exceptions for limited common elements/benefit-specific/insurance/utility costs, misconduct assessments, reallocation, and non-exemption via waiver/abandonment). It does not itself contain a dedicated 'notice of assessment to owners' clause comparable to statutory notice-of-lien or foreclosure-notice provisions found in the companion section 38-33.3-316 (lien for assessments), which separately addresses recording as record notice of the lien and pre-foreclosure notice requirements. If the topic specifically requires notice-of-assessment-amount-to-owners (as opposed to assessment purpose/basis), that specific notice duty is not clearly codified as a standalone requirement within Part 3 apart from the lien-recording/foreclosure notice rules in \u00a7 38-33.3-316. I am reporting \u00a7 315 as the single most directly applicable section because it is the substantive 'assessments' provision the topic description most closely tracks (allocation, liability, surplus/escrow language), while flagging that explicit owner notice mechanics are addressed elsewhere or via association bylaws/policy rather than a single dedicated CCIOA notice clause.",
@@ -1298,7 +1278,7 @@
                         "excerpt_opening": "38-33.3-315. Assessments for common expenses. (1) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the association, assessments shall be made no less frequently than annually and shall be based on a budget adopted no less frequently than annually by the association. (2) Except for assessments under subsectio",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 38-33.3-315 deals directly with common expense assessments, covering the annual budget basis, allocation among units, and interest on late payments. It does not cover notice in the fetched text, and its application to a pre-CCIOA condominium may be limited, but the subject matter is assessme",
-                        "last_change_check": "2026-09-28T12:50:24-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1313,17 +1293,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:50:24-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "87700b706c381d45fa52928e171e0025a8ed92eb17efb16afe8a7aaccf2dc029",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:50:33-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1345,8 +1323,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-303(4)(a)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "3477cda6a71bb0793c31c782fec3d368943ddafe80381a6872e9d590297fbeb6",
             "notes": "CCIOA \u00a7 38-33.3-303(4)(a) governs the annual budget/regular-assessment adoption process for CIOs formed under the Act: the executive board adopts the proposed budget, must within 90 days mail/deliver a summary to all unit owners and set a ratification meeting, and the budget is deemed approved unless vetoed by a majority of all unit owners (or a higher percentage set in the declaration) at that noticed meeting, regardless of quorum. If vetoed, the last-ratified (or last-proposed, non-vetoed) budget continues in effect. Section 38-33.3-303(4)(a)(II)(B) carves out communities formed before July 1, 1992 whose declarations set a maximum assessment or cap the annual increase, in which case that exemption\u2014rather than the veto procedure\u2014controls; CCIOA itself does not impose a generic percentage cap on assessment increases, leaving any numeric increase limit to the declaration. The companion section 38-33.3-315 requires assessments to be made no less frequently than annually based on an adopted budget, but \u00a7 38-33.3-303(4) is the provision governing the actual annual budget/assessment adoption procedure and owner-vote (veto) trigger, making it the most directly applicable section for this topic.",
@@ -1388,7 +1366,7 @@
                         "excerpt_opening": "38-33.3-117. Applicability to preexisting common interest communities. (1) Except as provided in section 38-33.3-119, the following sections apply to all common interest communities created within this state before July 1, 1992, with respect to events and circumstances occurring on or after July 1, 1992: (a) 38-33.3-101 and 38-33.3-102; (b) 38-33.3-103, to the extent necessary in construing any of",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched section is \u00a7 38-33.3-117, which only lists which CCIOA sections apply to pre-1992 communities. It does not address regular assessment procedures. Its visible list includes only \u00a7 38-33.3-303(1)(b) and (3)(b), not 303(4)(a), and it has no subsection (1.8) in the text shown. It does not su",
-                        "last_change_check": "2026-09-28T13:02:02-07:00",
+                        "last_change_check": "2026-09-29T18:38:46-07:00",
                         "baseline_accepted_from": "3477cda6a71bb0793c31c782fec3d368943ddafe80381a6872e9d590297fbeb6",
                         "baseline_auto_accepted": {
                             "at": "2026-09-28T13:02:02-07:00",
@@ -1409,17 +1387,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:50:42-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:50:51-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1441,8 +1417,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-303(4)(a)(II) (2024)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "notes": "CCIOA does not use a separate 'special assessment' statute with its own vote threshold; instead, any budget increase (including one funding a special/extraordinary expense) is governed by the \u00a7 38-33.3-303(4) 'budget veto' process: the executive board adopts the budget (or amended/supplemental budget), it is deemed approved unless a noticed meeting of unit owners vetoes it by majority vote of all owners (or higher percentage per declaration). This is confirmed by a Colorado HOA-law practice source stating associations must follow the budget veto process under C.R.S. \u00a7 38-33.3-303(4) to raise revenue, including for special assessments. The related \u00a7 38-33.3-315 (Assessments for common expenses) sets the general assessment/lien mechanics but does not itself impose the member-vote trigger; \u00a7 303(4) is the more directly applicable provision for the special-assessment authorization/vote-trigger process. Declarations may impose additional or different limits, and pre-1992 communities have a partial carve-out under \u00a7 303(4)(a)(II)(B).",
@@ -1480,7 +1456,7 @@
                         "excerpt_opening": "38-33.3-303 (7) takes office, upon not less than ninety days' notice to the other party: (a) Any management contract, employment contract, or lease of recreational or parking areas or facilities; (b) Any other contract or lease between the association and a declarant or an affiliate of a declarant; or (c) Any contract or lease that is not bona fide or was unconscionable to the unit owners at the t",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is from \u00a7 38-33.3-303 dealing with executive board powers regarding contracts/leases and transitions into \u00a7 38-33.3-306 (bylaws), not \u00a7 38-33.3-303(4)(a)(II) or any special assessment provision.",
-                        "last_change_check": "2026-09-28T12:51:00-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1495,17 +1471,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:51:00-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:51:08-07:00"
+                    "checked_at": "2026-09-29T18:39:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1527,8 +1501,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-301 (Organization of unit owners' association), part of the Colorado Common Interest Ownership Act",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2016-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "cc7ef3c80aef0e5e8c4e1fe9cd7e100cee9cc55a08edbfd47f674fbb42ba1adf",
             "notes": "CCIOA's definitions section confirms that an 'association' or 'unit owners' association' means a unit owners' association organized under section 38-33.3-301, and the Article's table of contents lists 38-33.3-301 as titled 'Organization of unit owners' association,' located in Part 3 (Management of the Common Interest Community). This is the provision that governs the legal entity/organizational form requirement for HOAs formed under CCIOA. I was able to retrieve the table-of-contents listing and cross-referencing definition (38-33.3-103(3)) confirming this section's role, and located the official DRE-hosted PDF of the full Act, but did not directly retrieve the rendered text of section 301 itself in this session, so the exact statutory wording (e.g., specific entity types enumerated) is reported based on section title/cross-reference rather than a directly quoted excerpt of 301's body text.",
@@ -1565,7 +1539,7 @@
                         "excerpt_opening": "38-33.3-301. Organization of unit owners' association. A unit owners' association shall be organized no later than the date the first unit in the common interest community is conveyed to a purchaser. The membership of the association at all times shall consist exclusively of all unit owners or, following termination of the common interest community, of all former unit owners entitled to distributi",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 38-33.3-301 addresses the association's required organization as a nonprofit, not-for-profit, or for-profit corporation or LLC, directly covering entity classification under CCIOA.",
-                        "last_change_check": "2026-09-28T12:51:18-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1622,17 +1596,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:51:18-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "cc7ef3c80aef0e5e8c4e1fe9cd7e100cee9cc55a08edbfd47f674fbb42ba1adf",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2016-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:51:23-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1654,8 +1626,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33-106 (Condominium bylaws - contents - exemptions)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
             "notes": "Colorado's pre-CCIOA Condominium Ownership Act does not contain a single comprehensive 'statutes > CC&Rs > bylaws > rules' hierarchy clause like CCIOA (38-33.3-106.5) does for post-1992 communities. The closest operative hierarchy language is in 38-33-106(1): 'Unless exempted, the administration and operation of multiunit condominiums shall be governed by the declaration,' and 38-33-106(4) (as printed in some codifications): 'Any declaration recorded on or after January 1, 1976, shall not conflict with the provisions of this section or bylaws made in accordance with this section.' This establishes that (a) the declaration is the primary governing instrument for day-to-day administration, and (b) declarations recorded after Jan. 1, 1976 may not conflict with the statute's mandatory bylaw-content requirements, meaning the statute prevails over a conflicting declaration/bylaws on those specific mandatory items. It does not, however, explicitly rank bylaws against declarations generally, nor does it mention 'rules' at all, so it only partially covers the four-tier hierarchy topic. No CRS section within Article 33 (101-109) provides a fuller general priority-of-documents clause comparable to CCIOA's; if this association is also subject to any CCIOA sections reached back via 38-33.3-117, 38-33.3-106.5 would supply a fuller hierarchy, but that section applies only to the extent CCIOA reaches back for pre-1992 condos and was not the section requested here (pure pre-CCIOA Condominium Ownership Act).",
@@ -1785,8 +1757,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-302",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "notes": "This CCIOA section, 'Powers of unit owners' association,' is the core provision granting the association its quasi-governmental authority: it may adopt and amend bylaws and rules, regulate use of common elements, and 'after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations of the association.' It thus directly establishes the association's dual nature as a private corporate entity vested with rule-making, enforcement, and due-process obligations analogous to a mini-government over its members.",
@@ -1824,7 +1796,7 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "topic_match": "no",
                         "topic_match_reason": "This section lists general powers of the unit owners' association, not the quasi-governmental nature/consequences topic.",
-                        "last_change_check": "2026-09-28T12:51:50-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -1839,17 +1811,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:51:50-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:51:59-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1871,8 +1841,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-209.4 (Colorado Common Interest Ownership Act) - Public disclosures required - identity of association - agent - manager - contact information",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "7eea407069c9fb398b21df83de773940fdfd62f4109ad4c47879eec74200c02e",
             "notes": "Section 38-33.3-209.4(2) requires associations to make specified information available to unit owners within 90 days after assuming control from the declarant and within 90 days after the end of each fiscal year thereafter, including a list of current assessments by unit type, annual financial statements including reserve amounts, the most recent financial audit or review results, a full list of insurance policies with details, executive board and member meeting minutes, and the association's responsible governance policies adopted under \u00a738-33.3-209.5. Disclosure may be made by website posting, a literature binder at the association's office, or mail/personal delivery, per subsection (3). This is the CCIOA provision governing general/annual disclosures (as opposed to resale disclosures, which are covered by C.R.S. \u00a7 38-35.7-102, a different statute). Time-share units and certain exempt communities are excluded per subsection (4) and related exemption sections.",
@@ -2002,8 +1972,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-316(8) (Lien for assessments \u2014 liens for fines, fees, charges, costs, and attorney fees \u2014 limitations)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "4c9b00c7d1e200a39fae293b7139e52dc99b0d4cb9784241985c0814503a0af6",
             "notes": "Under CCIOA \u00a7 38-33.3-316(8), the association must furnish a written statement of unpaid assessments (the 'status letter'/resale certificate) upon request, and this statement is binding on the association, executive board, and all unit owners. This is the core CCIOA provision governing what must be disclosed to a purchaser regarding assessment status at resale. However, CCIOA's broader resale-disclosure package (financial statements, insurance, minutes, governance policies, fee schedules) is distributed across related sections such as 38-33.3-209.4 (disclosure documents) and 38-33.3-317 (fees for documents), so \u00a7 316 addresses only the unpaid-assessments-certificate component of the full resale disclosure topic rather than the entire package.",
@@ -2041,7 +2011,7 @@
                         "excerpt_opening": "section 38-33.3-316 (8) concerning statements of unpaid assessments; (k) The association's most recent reserve study, if any; (l) Current written contracts to which the association is a party and contracts for work performed for the association within the immediately preceding two years; (m) Records of executive board or committee actions to approve or deny any requests for design or architectural",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T12:52:28-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2056,17 +2026,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:52:28-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "4c9b00c7d1e200a39fae293b7139e52dc99b0d4cb9784241985c0814503a0af6",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:52:37-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2088,8 +2056,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-310 (2024)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
             "notes": "C.R.S. 38-33.3-310 (CCIOA 'Voting - proxies') is the CCIOA provision governing secret ballots for association elections. It requires that votes for contested executive board positions be taken by secret ballot, and (upon 20% owner demand) any community-wide matter, with ballots counted by a neutral third party or volunteer committee and results reported without owner-identifying information. However, the retrieved text of this section does not contain a specific 'double-envelope' mail-ballot procedure comparable to some other states' statutes; it focuses on secret-ballot casting/counting and anonymity of results rather than prescribing a two-envelope mailing mechanism, so it only partially matches the full topic description.",
@@ -2127,7 +2095,7 @@
                         "excerpt_opening": "38-33.3-310. Voting - proxies. (1) (a) If only one of the multiple owners of a unit is present at a meeting of the association, such owner is entitled to cast all the votes allocated to that unit. If more than one of the multiple owners are present, the votes allocated to that unit may be cast only in accordance with the agreement of a majority in interest of the owners, unless the declaration exp",
                         "topic_match": "yes",
                         "topic_match_reason": "\u00a738-33.3-310 addresses secret ballot voting requirements for contested board elections, matching the topic of ballot requirements under CCIOA.",
-                        "last_change_check": "2026-09-28T12:52:46-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2142,17 +2110,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:52:46-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:52:54-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2174,8 +2140,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-303(3)(a)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:46-07:00",
-            "last_change_check": "2026-09-28T13:01:46-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "notes": "CCIOA does not itself enumerate substantive candidate qualification/disqualification criteria (e.g., felony convictions, co-owner limits, delinquency bars). Instead, \u00a7 38-33.3-303(3)(a) provides that the executive board itself 'may not act on behalf of the association ... to elect members of the executive board or determine the qualifications, powers and duties, or terms of office of executive board members' \u2014 meaning that under CCIOA, director/candidate qualifications must be fixed by the unit owners through the declaration/bylaws (see also the bylaws-content mandate in \u00a7 38-33.3-306(1), which requires bylaws to address board 'qualifications and removal,' per a secondary summary of that section) rather than by CCIOA prescribing the eligibility rules directly. Because the statute establishes the framework (qualifications must be owner-adopted, not board-set) but leaves the actual eligibility/disqualification standards to the association's governing documents, this is reported as 'partial' coverage. I was unable to retrieve the full current text of \u00a7 38-33.3-306 directly from a primary source in this session; the 2016/2018 Justia pages and current Justia/FindLaw pages for \u00a7 38-33.3-303 were the primary sources actually retrieved and used for the quoted language.",
@@ -2214,7 +2180,7 @@
                         "excerpt_opening": "38-33.3-303 (7) takes office, upon not less than ninety days' notice to the other party: (a) Any management contract, employment contract, or lease of recreational or parking areas or facilities; (b) Any other contract or lease between the association and a declarant or an affiliate of a declarant; or (c) Any contract or lease that is not bona fide or was unconscionable to the unit owners at the t",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is from \u00a7 38-33.3-303 subsections about termination of contracts/leases entered into by a declarant, not about candidate qualification or disqualification for board elections; it does not match the claimed citation content or the topic.",
-                        "last_change_check": "2026-09-28T12:53:03-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2229,17 +2195,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:53:03-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:53:12-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2261,8 +2225,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-310(1)(b)(I)(C)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
             "notes": "CCIOA does not create a formal 'inspector of elections' office with defined qualifications and duties as some other states do. Instead, \u00a7 38-33.3-310(1)(b)(I)(C) requires that when a secret-ballot vote is held, ballots must be counted by either a neutral third party or a committee of volunteer unit owners (who must be selected at an open meeting in a fair manner, may not be board members, and, for contested board elections, may not be candidates). This addresses impartial ballot counting/custody but does not establish a single 'inspector' role, formal qualifications, or broader duties (e.g., certifying results, resolving voter eligibility disputes) typically associated with an 'inspector of elections.' No other CCIOA section (e.g., 38-33.3-308 notice, 38-33.3-303 executive board) creates a more specific inspector role.",
@@ -2300,7 +2264,7 @@
                         "excerpt_opening": "38-33.3-310. Voting - proxies. (1) (a) If only one of the multiple owners of a unit is present at a meeting of the association, such owner is entitled to cast all the votes allocated to that unit. If more than one of the multiple owners are present, the votes allocated to that unit may be cast only in accordance with the agreement of a majority in interest of the owners, unless the declaration exp",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T12:53:21-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2315,17 +2279,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:53:21-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:53:30-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2347,8 +2309,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-309 (Quorums)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "baeb8786d49af070acc551daf337ea8c87271bb9b3686ff2bd4ce62352643397",
             "notes": "CCIOA \u00a7 38-33.3-309 sets default quorum thresholds for association (owner) meetings and executive board meetings, applicable unless the bylaws provide otherwise. Subsection (1): a quorum for association meetings is deemed present if persons entitled to cast 20% (or 10% for associations with over 1,000 unit owners) of the votes that may be cast for election of the executive board are present in person or by proxy at the start of the meeting. Subsection (2): a quorum for executive board meetings is 50% of the votes on the board, present or by proxy, unless bylaws specify a larger percentage. The Colorado Division of Real Estate's HOA FAQ page confirms this section governs quorum requirements and that governing documents control first if they address quorum. Could not locate a direct leg.colorado.gov page displaying the section text (only agency/index pages were retrievable); the cited Justia pages reproduce the current codified text of the section, which has remained consistent across the years searched.",
@@ -2386,7 +2348,7 @@
                         "excerpt_opening": "38-33.3-309. Quorums. (1) Unless the bylaws provide otherwise, a quorum is deemed present throughout any meeting of the association if persons entitled to cast twenty percent, or, in the case of an association with over one thousand unit owners, ten percent, of the votes which may be cast for election of the executive board are present, in person or by proxy at the beginning of the meeting. (2) Un",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 38-33.3-309 sets quorum thresholds for association meetings (20% or 10% of votes for electing the executive board) and for executive board meetings, which is the quorum topic. The catch is that the association is a pre-CCIOA condominium under the Condominium Ownership Act, so CCIOA applicabi",
-                        "last_change_check": "2026-09-28T12:53:39-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2401,17 +2363,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:53:39-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "baeb8786d49af070acc551daf337ea8c87271bb9b3686ff2bd4ce62352643397",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:53:48-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2433,8 +2393,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-124 (Legislative declaration - alternative dispute resolution encouraged - policy statement required)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "24a1e939dfd7e858d35b0c1739894c81d1300ca85866cb1bb11a7bf49ca03e97",
             "notes": "This is the CCIOA provision addressing alternative dispute resolution for common interest communities. It is not a mandatory pre-litigation requirement: the statute states the legislature 'endorses and encourages' associations and unit owners to use ADR resources, and that a controversy 'may be submitted to mediation by agreement of the parties prior to the commencement of any legal proceeding' (i.e., voluntary, by mutual agreement, not a mandatory precondition). It does impose one hard requirement: each association 'shall adopt a written policy setting forth its procedure for addressing disputes' by January 1, 2007, and must make that policy available to unit owners on request. Because CCIOA encourages but does not mandate ADR before suit, governs_topic is marked 'partial.' I retrieved the section text via Justia (a code-publisher reproduction of the official C.R.S.); I was unable to retrieve a leg.colorado.gov page displaying this specific section in the searches performed, so no official legislature URL or alternate publisher URL is included beyond the one retrieved.",
@@ -2473,7 +2433,7 @@
                         "excerpt_opening": "38-33.3-124. Legislative declaration - alternative dispute resolution encouraged - policy statement required. (1) (a) (I) The general assembly finds and declares that the cost, complexity, and delay inherent in court proceedings make litigation a particularly inefficient means of resolving neighborhood disputes. Therefore, common interest communities are encouraged to adopt protocols that make use",
                         "topic_match": "yes",
                         "topic_match_reason": "38-33.3-124 is the CCIOA provision addressing ADR encouragement and required policy statements before litigation, matching the topic and claimed citation.",
-                        "last_change_check": "2026-09-28T12:53:57-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2512,7 +2472,7 @@
                         "excerpt_opening": "38-33.3-124. Legislative declaration - alternative dispute resolution encouraged - policy statement required. (1) (a) (I) The general assembly finds and declares that the cost, complexity, and delay inherent in court proceedings make litigation a particularly inefficient means of resolving neighborhood disputes. Therefore, common interest communities are encouraged to adopt protocols that make use",
                         "topic_match": "yes",
                         "topic_match_reason": "CCIOA \u00a7 38-33.3-124 requires associations to adopt a written policy for dispute resolution, matching the internal dispute resolution requirements topic.",
-                        "last_change_check": "2026-09-28T12:53:57-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -2527,17 +2487,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:53:57-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "24a1e939dfd7e858d35b0c1739894c81d1300ca85866cb1bb11a7bf49ca03e97",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:54:05-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2563,8 +2521,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-209.5 (Responsible governance policies - due process for imposition of fines - procedure for collection of delinquent accounts - enforcement through small claims court - definitions)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "notes": "C.R.S. 38-33.3-209.5 is the CCIOA provision governing due process for imposition of fines. It requires associations to adopt a written policy that guarantees, at minimum, notice and an opportunity to be heard before an impartial decision maker prior to fining a unit owner, and (per subsection (1.7)) mandates specific written-notice/cure-period procedures (e.g., 72-hour notice for health/safety violations, 30-day cure notices for other violations) before fines may be imposed. The Colorado Division of Real Estate's official HOA FAQ page (dre.colorado.gov) confirms and quotes this same statutory requirement. The Justia mirror was used as the primary URL because it displays the full, specific section text with an anchor, whereas the official leg.colorado.gov/dre.colorado.gov sources retrieved were either a full-title PDF or a general FAQ rather than a standalone section page.",
@@ -2709,8 +2667,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-303(2)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "notes": "CCIOA does not use the phrase 'business judgment rule' verbatim, but \u00a7 38-33.3-303(2) sets the operative standard of care/liability-limitation scheme functioning in its place. Subsection (2)(a) provides that if executive board members/officers are appointed by the declarant, they 'are required to exercise the care required of fiduciaries of the unit owners.' Subsection (2)(b) provides that if not declarant-appointed (i.e., owner-elected), 'no member of the executive board and no officer shall be liable for actions taken or omissions made in the performance of such member's duties except for wanton and willful acts or omissions' \u2014 a statutory liability shield analogous to, but narrower/broader in wording than, the classic corporate business-judgment rule. A Colorado Lawyer CLE article confirms commentators read CRS \u00a7 38-33.3-303(2)(a) as imposing 'a higher standard of care than unit-owner elected directors' on declarant-appointed directors, consistent with the bifurcated scheme. Secondary source (FS Residential) summarizes: 'C.R.S. \u00a7 38-33.3-303(2) sets the duty standard for board members and also limits personal liability in many cases,' and notes owner-elected boards are 'generally protect[ed] ... from liability unless the conduct is willful and wanton.' Because CCIOA's protection is triggered by willful/wanton conduct rather than an explicit 'good faith/reasonable belief' business-judgment formulation (as found in the Colorado Revised Nonprofit Corporation Act, \u00a7 7-128-401, which is cross-referenced only for reserve-fund investment decisions under \u00a7 38-33.3-303(2.5)), this is marked 'partial' rather than a full, verbatim codification of the business-judgment rule and its limits.",
@@ -2840,8 +2798,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-310.5 (Colorado Common Interest Ownership Act) \u2014 Executive board - conflicts of interest - definitions, incorporating by reference the conflicting-interest-transaction procedures of C.R.S. \u00a7 7-128-501 (Colorado Revised Nonprofit Corporation Act)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "f9e81df313bb4a4f533084f3202eb14713bd517c1b562a4630c88a2c5ad16974",
             "notes": "CCIOA \u00a7 38-33.3-310.5 expressly makes the Colorado Revised Nonprofit Corporation Act's conflicting-interest-transaction/self-dealing statute (C.R.S. \u00a7 7-128-501) applicable to executive board members, substituting 'association' for 'corporation,' 'executive board member' for 'director,' etc. A companion provision, C.R.S. \u00a7 38-33.3-209.5(4), separately requires associations to adopt a written conflict-of-interest 'responsible governance policy' covering disclosure and recusal procedures, and expressly requires that policy to be 'in accordance with' 38-33.3-310.5. Because 310.5 is the substantive CCIOA provision establishing the duty-of-loyalty/self-dealing standard itself (by cross-reference to the Nonprofit Act), it is reported as the single most directly applicable CCIOA section, with 209.5 functioning as the implementing/policy-adoption mechanism. I was unable to load the official leg.colorado.gov page for this section during this session, so a Justia reproduction (a recognized code publisher) is cited instead; its text matches across the 2016, 2018, and 2022 versions and is consistent with secondary legal sources (e.g., Altitude Community Law, Colorado Lawyer) describing the same statutory scheme.",
@@ -2932,8 +2890,8 @@
         {
             "citation": "\u00a7 38-33.3-310.5",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "f9e81df313bb4a4f533084f3202eb14713bd517c1b562a4630c88a2c5ad16974",
             "notes": "Split on 2026-09-27 from: C.R.S. \u00a7 38-33.3-310.5 (Colorado Common Interest Ownership Act) \u2014 Executive board - conflicts of interest - definitions, incorporating by reference the conflicting-interest-transaction procedures of C.R.S. \u00a7 7-128-501 (Colorado Revised Nonprofit Corporation Act) \u2014 CCIOA \u00a7 38-33.3-310.5 expressly makes the Colorado Revised Nonprofit Corporation Act's conflicting-interest-transaction/self-dealing statute (C.R.S. \u00a7 7-128-501) applicable to executive board members, substituting 'association' for 'corporation,' 'executive board member' for 'director,' etc. A companion provision, C.R.S. \u00a7 38-33.3-209.5(4), separately requires associations to adopt a written conflict-of-interest 'responsible governance policy' covering disclosure and recusal procedures, and expressly requires that policy to be 'in accordance with' 38-33.3-310.5. Because 310.5 is the substantive CCIOA provision establishing the duty-of-loyalty/self-dealing standard itself (by cross-reference to the Nonprofit Act), it is reported as the single most directly applicable CCIOA section, with 209.5 functioning as the implementing/policy-adoption mechanism. I was unable to load the official leg.colorado.gov page for this section during this session, so a Justia reproduction (a recognized code publisher) is cited instead; its text matches across the 2016, 2018, and 2022 versions and is consistent with secondary legal sources (e.g., Altitude Community Law, Colorado Lawyer) describing the same statutory scheme.",
@@ -2970,24 +2928,22 @@
                         "excerpt_opening": "38-33.3-310.5. Executive board - conflicts of interest - definitions. (1) Section 7-128- 501, C.R.S., shall apply to members of the executive board; except that, as used in that section: (a) \"Corporation\" or \"nonprofit corporation\" means the association. (b) \"Director\" means a member of the association's executive board. (c) \"Officer\" means any person designated as an officer of the association an",
                         "topic_match": "yes",
                         "topic_match_reason": "\u00a7 38-33.3-310.5 incorporates C.R.S. 7-128-501, which governs conflicts of interest and self-dealing for directors, directly addressing the duty of loyalty topic.",
-                        "last_change_check": "2026-09-28T12:55:13-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:55:13-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "f9e81df313bb4a4f533084f3202eb14713bd517c1b562a4630c88a2c5ad16974",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:55:22-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3013,8 +2969,8 @@
         {
             "citation": "\u00a7 7-128-501",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "02abc4e12ae37629f7da7488f4f49af3363c81188c0db81d077c04a82bace8eb",
             "notes": "Split on 2026-09-27 from: C.R.S. \u00a7 38-33.3-310.5 (Colorado Common Interest Ownership Act) \u2014 Executive board - conflicts of interest - definitions, incorporating by reference the conflicting-interest-transaction procedures of C.R.S. \u00a7 7-128-501 (Colorado Revised Nonprofit Corporation Act) \u2014 CCIOA \u00a7 38-33.3-310.5 expressly makes the Colorado Revised Nonprofit Corporation Act's conflicting-interest-transaction/self-dealing statute (C.R.S. \u00a7 7-128-501) applicable to executive board members, substituting 'association' for 'corporation,' 'executive board member' for 'director,' etc. A companion provision, C.R.S. \u00a7 38-33.3-209.5(4), separately requires associations to adopt a written conflict-of-interest 'responsible governance policy' covering disclosure and recusal procedures, and expressly requires that policy to be 'in accordance with' 38-33.3-310.5. Because 310.5 is the substantive CCIOA provision establishing the duty-of-loyalty/self-dealing standard itself (by cross-reference to the Nonprofit Act), it is reported as the single most directly applicable CCIOA section, with 209.5 functioning as the implementing/policy-adoption mechanism. I was unable to load the official leg.colorado.gov page for this section during this session, so a Justia reproduction (a recognized code publisher) is cited instead; its text matches across the 2016, 2018, and 2022 versions and is consistent with secondary legal sources (e.g., Altitude Community Law, Colorado Lawyer) describing the same statutory scheme.",
@@ -3052,7 +3008,7 @@
                         "excerpt_opening": "7-128-501. Conflicting interest transaction. (1) As used in this section, \"conflicting interest transaction\" means: A contract, transaction, or other financial relationship between a nonprofit corporation and a director of the nonprofit corporation, or between the nonprofit corporation and a party related to a director, or between the nonprofit corporation and an entity in which a director of the ",
                         "topic_match": "yes",
                         "topic_match_reason": "C.R.S. 7-128-501 defines conflicting interest transactions between a nonprofit and its directors or related parties, bars loans to directors and officers, and sets the conditions under which such transactions are not voidable. This directly addresses conflict-of-interest and self-dealing rules under",
-                        "last_change_check": "2026-09-28T12:55:31-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3067,17 +3023,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:55:31-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "02abc4e12ae37629f7da7488f4f49af3363c81188c0db81d077c04a82bace8eb",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:55:38-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3103,8 +3057,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-308(3)-(5) (Colorado Common Interest Ownership Act, 'Meetings')",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
             "notes": "Section 38-33.3-308 of CCIOA governs association meetings generally and specifically regulates executive/closed sessions. Subsection (3) authorizes the executive board or any committee to hold an executive or closed-door session restricting attendance. Subsection (4) limits the matters that may be discussed in executive session to six enumerated categories: (a) personnel/employment matters; (b) consultation with legal counsel re pending/imminent litigation or privileged attorney-client communications; (c) investigative proceedings re possible/actual criminal misconduct; (d) matters subject to constitutional/statutory/judicial confidentiality requirements; (e) matters whose disclosure would be an unwarranted invasion of privacy, expressly including disciplinary hearings regarding a unit owner and referrals of delinquency (i.e., collection of unpaid assessments); and (f) review/discussion of written or oral communications from legal counsel. Subsection (5) requires the chair to announce the general matter of discussion before convening in executive session. Subsection (6) prohibits adopting rules/regulations during executive session (must reconvene in open session to act). Subsection (7) requires meeting minutes to note that an executive session was held and its general subject matter. Subsection (4.5) allows the board to elect to preserve or waive attorney-client privilege after final resolution of a matter. This single section directly and comprehensively addresses the permitted topics and procedures for executive sessions under CCIOA.",
@@ -3141,7 +3095,7 @@
                         "excerpt_opening": "38-33.3-308. Meetings. (1) Meetings of the unit owners, as the members of the association, shall be held at least once each year. Special meetings of the unit owners may be called by the president, by a majority of the executive board, or by unit owners having twenty percent, or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten nor more than fifty day",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T12:55:44-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3156,17 +3110,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:55:44-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bc316d1f28016235d33eb6596b2ca5040c9aa37d9a8d44ef60bc0e8870a8a51f",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:55:53-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3188,8 +3140,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-317 (Association records \u2014 rules \u2014 applicability)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "c0a4f5786b6c2bb811106ba7091b2512f77adf6655ae5df5da54dc359cde143f",
             "notes": "CCIOA \u00a7 38-33.3-317(1)(c) requires the association to maintain 'minutes of all meetings of its unit owners and executive board' as one of the association's mandatory records. Subsection (2)(a) requires that all records maintained by the association, including these minutes, 'must be available for examination and copying by a unit owner or the owner's authorized agent,' subject to a written request procedure (at least 10 days' notice) under subsection (2). This is the single most directly applicable CCIOA provision governing minutes recording and availability; \u00a7 38-33.3-308 (Meetings) separately requires that minutes of any meeting during which an executive session was held must note that fact and its general subject matter, but the core recording/availability duty is codified in \u00a7 38-33.3-317.",
@@ -3328,8 +3280,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-209.4(2)(d) (2024)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "7eea407069c9fb398b21df83de773940fdfd62f4109ad4c47879eec74200c02e",
             "notes": "This CCIOA section requires the association, within 90 days after the end of each fiscal year, to make available to unit owners its annual financial statements, 'including any amounts held in reserve for the fiscal year immediately preceding the current annual disclosure,' along with insurance policy lists, meeting minutes, and responsible governance policies adopted under \u00a738-33.3-209.5 (which includes the reserve study policy). This directly governs reserve disclosure to current members/unit owners but does not itself create a distinct 'prospective buyer' reserve disclosure duty; disclosure in the resale context is instead addressed under the separate resale-certificate provision, \u00a738-33.3-316(2), and the general seller disclosure statute \u00a738-35.7-102, which a Colorado industry FAQ source notes: 'Colorado law does not require the association to make any general disclosures upon resale' beyond the resale certificate mechanism. Because the topic combines both member and buyer disclosure and no single CCIOA section fully covers both, \u00a7209.4 is reported as the most directly applicable provision for the core 'reserve disclosure' duty, with governs_topic marked partial to reflect that the prospective-buyer component is handled by a different section (\u00a7316) rather than \u00a7209.4 itself.",
@@ -3367,7 +3319,7 @@
                         "excerpt_opening": "section 38-33.3-209.4. (i) Its most recent annual report delivered to the secretary of state, if any; (j) Financial records sufficiently detailed to enable the association to comply with section 38-33.3-316 (8) concerning statements of unpaid assessments; (k) The association's most recent reserve study, if any; (l) Current written contracts to which the association is a party and contracts for wor",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T12:56:20-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3382,17 +3334,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:56:20-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "7eea407069c9fb398b21df83de773940fdfd62f4109ad4c47879eec74200c02e",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:56:29-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3414,8 +3364,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-209.5(1)(b)(VII) (Responsible Governance Policies)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "notes": "CCIOA's 'responsible governance policies' section, C.R.S. \u00a7 38-33.3-209.5(1), requires every association to adopt a written policy addressing 'Procedures for adoption and amendment of policies, procedures, and rules' (subparagraph (1)(b)(VII), per multiple secondary sources including the Colorado Division of Real Estate's guide listing an 'Adoption of Rules and Policies Policy' as one of nine mandatory Responsible Governance Policies). Sample association policy documents citing 209.5(1)(b)(VII) confirm the section's role, e.g. one HOA's policy states that rule adoption/amendment 'shall take place at an open Board of Directors' meeting and be documented in the minutes,' tracking the statutory delegation. However, CCIOA itself does not prescribe the granular notice periods, petition, or reversal mechanics described in the topic; instead it obligates each association to draft its own compliant procedure. Full verbatim text of subsection (1)(b)(VII) was not directly retrieved from the statute page in search results (which displayed adjacent subsections), so the exact wording is inferred from secondary legal-industry sources rather than quoted directly from the code itself.",
@@ -3454,7 +3404,7 @@
                         "excerpt_opening": "38-33.3-209.5 (5); and (b) Make a good-faith effort to coordinate with the unit owner to set up a payment plan that meets the requirements of this section; except that: (I) This section does not apply if the unit owner does not occupy the unit and has acquired the property as a result of: (A) A default of a security interest encumbering the unit; or (B) Foreclosure of the association's lien; and (",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is about payment plans for delinquent assessments, not rule amendment procedures or responsible governance policies under \u00a7209.5(1)(b)(VII).",
-                        "last_change_check": "2026-09-28T12:56:38-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3469,17 +3419,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:56:38-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "2d3c39b1684d74628af27e8e1e4a4233601547837ecac164b59316303c5c360c",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:56:46-07:00"
+                    "checked_at": "2026-09-29T18:39:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3501,8 +3449,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-302(3)(b) (Colorado Common Interest Ownership Act, Powers of unit owners' association)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "672027360bb0ef04d8883be84fb997b43882fe51f831a1ef69d43c443ff45c5c",
             "notes": "CCIOA's only express 'not arbitrarily or capriciously' standard is codified at 38-33.3-302(3)(b), which states that decisions on a unit owner's application for architectural or landscaping changes must follow the standards/procedures in the declaration or duly adopted rules and 'shall not be made arbitrarily or capriciously.' This is confirmed verbatim on the Colorado Division of Real Estate's official HOA FAQ page and mirrored on Justia/FindLaw code-publisher copies of the statute. However, this provision is limited in scope to architectural/landscaping approval decisions; it does not by its terms impose a freestanding, general duty that ALL rule enforcement (e.g., fines for unrelated covenant violations) be applied uniformly against all similarly situated owners. No broader CCIOA section was found imposing a general non-discriminatory/uniform-enforcement mandate for rule violations generally, so this is reported as the closest and most directly applicable CCIOA provision, but coverage of the full topic is only partial.",
@@ -3541,7 +3489,7 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "topic_match": "no",
                         "topic_match_reason": "This section lists general powers of the association (contracts, budgets, rulemaking, litigation, etc.) and does not address requirements for uniform, non-arbitrary enforcement of rules.",
-                        "last_change_check": "2026-09-28T12:56:55-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3563,17 +3511,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:56:55-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "672027360bb0ef04d8883be84fb997b43882fe51f831a1ef69d43c443ff45c5c",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:57:04-07:00"
+                    "checked_at": "2026-09-29T18:39:49-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3595,8 +3541,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-308(1) (as made applicable to pre-1992 condominiums governed by the Condominium Ownership Act via C.R.S. \u00a7 38-33.3-117(1))",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
             "notes": "This association is a pre-1992 (pre-CCIOA) condominium governed by the Condominium Ownership Act, C.R.S. 38-33-101 et seq. That Act itself (specifically the bylaws-content provision at 38-33-106(3)(b)) leaves meeting-notice and voting procedure to the bylaws and does not impose a statutory election notice/preparation timeline. CCIOA's detailed director-election notice regime (first notice, second notice, candidate nomination periods, etc., at C.R.S. 38-33.3-310.5) is not among the sections listed in C.R.S. 38-33.3-117(1) as reaching back to pre-1992 condominiums; per a secondary source reviewing the carry-forward list, only the open-meeting rules at 38-33.3-308, the lien/collections provisions, records rights, attorney-fee caps, and annual registration are carried forward, not 310.5 (source: https://www.hopb.co/colorado-condominium-ownership-act-title-38-article-33). C.R.S. 38-33.3-308, which is carried forward, requires that <cite index=\"13-6\">Not less than ten nor more than fifty days in advance of any meeting of the unit owners, the secretary or other officer specified in the bylaws shall cause notice to be hand delivered or sent prepaid by United States mail to the mailing address of each unit or to any other mailing address designated in writing by the unit owner.</cite> Because director elections in these associations typically occur at the annual unit owners' meeting, this general meeting-notice timing provision is the closest applicable statutory 'election notice and preparation timeline,' but it is a general meeting-notice rule (not an election-specific first/second-notice, candidate-nomination, or ballot-deadline scheme), so governs_topic is marked 'partial.' I could not retrieve a current (post-2016) copy of 38-33.3-308's exact text to confirm no further amendment to this timing window; the section number and substance are corroborated by a 2026-dated secondary summary noting 'C.R.S. \u00a738-33.3-308 governs board meetings, requiring 10 days posted notice for most meetings' (https://vote.direct/blog/colorado-hoa-election-rules-2026), though that source addresses board (not owner) meetings specifically.",
@@ -3636,7 +3582,7 @@
                         "excerpt_opening": "38-33.3-117. Applicability to preexisting common interest communities. (1) Except as provided in section 38-33.3-119, the following sections apply to all common interest communities created within this state before July 1, 1992, with respect to events and circumstances occurring on or after July 1, 1992: (a) 38-33.3-101 and 38-33.3-102; (b) 38-33.3-103, to the extent necessary in construing any of",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched \u00a738-33.3-117 list of sections applicable to pre-1992 communities does not include \u00a738-33.3-308, so it does not support the claim that \u00a738-33.3-308 is made applicable via this provision.",
-                        "last_change_check": "2026-09-28T12:57:13-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3651,17 +3597,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:57:13-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:57:22-07:00"
+                    "checked_at": "2026-09-29T18:39:49-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3683,8 +3627,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 38-33.3-209.5(1)(b)(IV) & (2) (responsible governance policies \u2014 due process for imposition of fines), made applicable to pre-1992 (Condominium Ownership Act) common interest communities by Colo. Rev. Stat. \u00a7 38-33.3-117(1.7)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2023-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "a661bfab8e562b2d80eebf46769000a72fda9229ed8d0d087b41a5f79d03a59c",
             "notes": "The Colorado Condominium Ownership Act (C.R.S. 38-33-101 et seq., 1963) itself contains no fine/due-process procedure. However, C.R.S. 38-33.3-209.5, part of the later-enacted Colorado Common Interest Ownership Act (CCIOA), is expressly extended to pre-1992 condominiums (those governed by the old Condominium Ownership Act) via C.R.S. 38-33.3-117(1.7), which states that 38-33.3-209.5(1)(b)(IX) applies to all common interest communities created before July 1, 1992. Section 38-33.3-209.5(1)(b)(IV) requires associations to adopt policies on 'enforcement of covenants and rules, including notice and hearing procedures and the schedule of fines,' and 38-33.3-209.5(2) bars fining a unit owner unless the association has adopted and follows a written policy providing a fair and impartial fact-finding process. This is therefore the operative, currently codified due-process/fine-hearing statute even for a pre-CCIOA Colorado condominium. I was unable to load the section directly from the Colorado General Assembly's official codified-statutes site in this session (only a full-Title-38 PDF and third-party code publishers were retrieved), so the URL provided is to a code-publisher (Justia) reproduction rather than an official .gov page displaying this specific section.",
@@ -3790,8 +3734,8 @@
         {
             "citation": "Colo. Rev. Stat. \u00a7 7-128-402 (Limitation of Certain Liabilities of Directors and Officers), Colorado Revised Nonprofit Corporation Act",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "6555613bd83a45dba229231c50619314a643ae408f3400e2eb65d5d37dd29397",
             "notes": "This is a pre-CCIOA Colorado condominium governed by the Condominium Ownership Act (C.R.S. Title 38, Art. 33), which contains no director-liability, indemnification, or D&O-insurance provisions of its own (its only liability-related provision, \u00a7 38-33-109, addresses unit owners' pro-rata exposure for association judgments, not officer/director liability). Because such associations are typically organized as Colorado nonprofit corporations, director/officer personal-liability protection is instead supplied by the Colorado Revised Nonprofit Corporation Act, C.R.S. \u00a7 7-128-402, which lets articles of incorporation eliminate/limit director liability for breach of fiduciary duty (with statutory carve-outs for duty-of-loyalty breaches, bad faith, knowing violations of law, and improper personal benefit) and shields directors/officers from vicarious tort liability for employee acts absent personal involvement. The related D&O-insurance/indemnification authority for such nonprofit corporations sits in a companion provision, C.R.S. \u00a7 7-129-108 (Insurance) within Article 129 (Indemnification), which was not retrievable in full text during this search but is cross-referenced consistently across the sources reviewed. The official state-authenticated text is hosted behind a LexisNexis sign-in wall and could not be directly retrieved; the cited text was confirmed identically across multiple independent code-publisher mirrors (Justia 2022/2024, FindLaw).",
@@ -3828,7 +3772,7 @@
                         "excerpt_opening": "7-128-402. Limitation of certain liabilities of directors and officers. (1) If so provided in the articles of incorporation, the nonprofit corporation shall eliminate or limit the personal liability of a director to the nonprofit corporation or to its members for monetary damages for breach of fiduciary duty as a director; except that any such provision shall not eliminate or limit the liability o",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched text is the actual content of \u00a7 7-128-402, which addresses limitation of director/officer liability for breach of fiduciary duty, directly matching the fiduciary/liability_exposure topic.",
-                        "last_change_check": "2026-09-28T12:57:52-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3843,17 +3787,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:57:52-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "6555613bd83a45dba229231c50619314a643ae408f3400e2eb65d5d37dd29397",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:57:59-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3875,8 +3817,8 @@
         {
             "citation": "C.R.S. 38-33-106(1) (Condominium Ownership Act, Condominium bylaws - contents - exemptions)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
             "notes": "I found no section of the Condominium Ownership Act (38-33-101 to -113) that creates or regulates architectural review or approval authority. The closest provision is 38-33-106(1), which says that, unless exempted, the administration and operation of multiunit condominiums is governed by the declaration. So the approval authority for a pre-July 1, 1992 condominium comes from its recorded declaration and bylaws, not from a statute. Section 38-33-106 also requires the bylaws to state whether certain work on common elements needs prior association approval. That covers common-element work only, not architectural review of unit exteriors. Under 38-33.3-117(3), CCIOA generally does not apply to communities created before July 1, 1992, except for the sections listed in that section. I did not retrieve or check whether any of those listed sections cover architectural control. The Justia page is a code publisher's copy and is not an official government site. The official Colorado DRE PDF I list as an alternate shows the section only within the whole Act, not on its own page. The search results did not show the full text of 38-33-106(1).",
@@ -3914,7 +3856,7 @@
                         "excerpt_opening": "38-33-106. Condominium bylaws - contents - exemptions. (1) Unless exempted, the administration and operation of multiunit condominiums shall be governed by the declaration. (2) At or before the execution of a contract for sale and, if none, before closing, every initial bona fide condominium unit buyer shall be provided by the seller with a copy of the bylaws, with amendments, if any, of the unit ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 38-33-106(1) says the administration and operation of multiunit condominiums is governed by the declaration, and (3) covers board powers and duties in the bylaws. It never mentions architectural review or approval authority. It may give indirect support, since the declaration governs, but it",
-                        "last_change_check": "2026-09-28T12:58:06-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -3929,17 +3871,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:58:06-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:58:18-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3961,8 +3901,8 @@
         {
             "citation": "C.R.S. 38-33-106(3)(h) (Condominium Ownership Act, condominium bylaws \u2013 contents \u2013 exemptions)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
             "notes": "The Condominium Ownership Act does not require a particular entity type. Section 38-33-106 requires the bylaws to contain a statement on whether the condominium association is a not for profit corporation, an unincorporated association, or a corporation. The subsection lettering (3)(h) comes from the 2016 Justia page; the 2020 and 2022 pages display the same text without the letters. I could not retrieve the official Colorado General Assembly page for this section. The Justia pages are a code publisher. The DRE PDF is an official whole-act document whose retrieved excerpt shows the 38-33-106 heading and subsection (1) but not the (h) text. Section 38-33-109 (unit owners' liability) mentions incorporation by unit owners, with liability determined as for corporate stockholders. CCIOA (C.R.S. 38-33.3-301 et seq.) has its own organization rules for associations, but I did not retrieve that section, so I did not rely on it. Related: C.R.S. 7-121-401(33.5)(b) excludes CCIOA associations, whenever formed, from the definition of 'residential nonprofit corporation'.",
@@ -4000,7 +3940,7 @@
                         "excerpt_opening": "38-33-106. Condominium bylaws - contents - exemptions. (1) Unless exempted, the administration and operation of multiunit condominiums shall be governed by the declaration. (2) At or before the execution of a contract for sale and, if none, before closing, every initial bona fide condominium unit buyer shall be provided by the seller with a copy of the bylaws, with amendments, if any, of the unit ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T12:58:27-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4015,17 +3955,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:58:27-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "d1e54d9e7da5ae54ede1f81aff3a34306332f112247a89a6b0e2b3a5d5cf9f4d",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:58:36-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4047,8 +3985,8 @@
         {
             "citation": "C.R.S. 38-33.3-203 (Construction and validity of declaration and bylaws), Colorado Common Interest Ownership Act",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "7a6fc407a485fd9ffb84d09c533f9bc45abb84101c47d86ac3c470143f2b4714",
             "notes": "I could not retrieve the text of 38-33.3-203. The pages I got were only the Justia Part 2 index and the colorado.public.law article index, and both list the section by title alone. I picked this section because its title matches the topic and because comparable sections in other states' common interest ownership acts say the declaration prevails over the bylaws. I did not confirm that Colorado's text says this, or whether it covers rules or articles of incorporation. The URL is a part-level index, not a page showing the section. A search result also said CCIOA controls over the Colorado Revised Nonprofit Corporation Act where the two conflict (38-33.3-319). I did not retrieve that section's text either. No official leg.colorado.gov page was retrieved.",
@@ -4086,7 +4024,7 @@
                         "excerpt_opening": "38-33.3-203. Construction and validity of declaration and bylaws. (1) All provisions of the declaration and bylaws are severable. (2) The rule against perpetuities does not apply to defeat any provision of the declaration, bylaws, or rules and regulations. (3) In the event of a conflict between the provisions of the declaration and the bylaws, the declaration prevails, except to the extent the dec",
                         "topic_match": "yes",
                         "topic_match_reason": "C.R.S. 38-33.3-203(3) says the declaration prevails over the bylaws in a conflict, except where the declaration is inconsistent with CCIOA. That sets part of the governing hierarchy (CCIOA, then declaration, then bylaws), so the section addresses the topic, though it does not mention rules.",
-                        "last_change_check": "2026-09-28T12:58:45-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4101,17 +4039,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:58:45-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "7a6fc407a485fd9ffb84d09c533f9bc45abb84101c47d86ac3c470143f2b4714",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:58:54-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4133,8 +4069,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-117 (Colorado Common Interest Ownership Act, applicability to preexisting common interest communities)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "f93188c4a678f5a1a386106e2a598b155f805ea480158e07888de08749525b51",
             "notes": "I found no Colorado statute that addresses the business-versus-mini-government tension directly. Section 38-33.3-117 decides which CCIOA governance rules reach a condominium created before July 1, 1992. Subsection (3) says CCIOA generally does not apply to those communities except as this section provides. The retrieved text lists the sections that do apply, including 38-33.3-302(3) and (4), 303(1)(b), (3)(b), (4)(b) and (4)(a), 308(1), (2)(b), (2.5), (4.5) and (2)-(7), 310(1)-(2), 310.5, 315(7), 317 and 401. It also applies 303.5 to all communities. Section 302(3) requires that architectural decisions not be arbitrary or capricious. Section 302(4) makes the managing-agent contract terminable for cause. The general power to levy fines after notice and an opportunity to be heard is in \u00a7 38-33.3-302(1)(k)(I), which does not appear in the retrieved list, so it may not apply by its own force to a pre-1992 community. The retrieved text also says the listed sections yield to conflicting express terms in pre-1992 governing documents, except \u00a7 217(7). The pages are Justia, FindLaw and Goodman Law Group reproductions. I could not retrieve the official leg.colorado.gov page. The 2022 Justia version may lag the current codification, and I did not retrieve the Condominium Ownership Act (38-33-101 et seq.) text. I could not confirm that it addresses this topic.",
@@ -4172,7 +4108,7 @@
                         "excerpt_opening": "38-33.3-117. Applicability to preexisting common interest communities. (1) Except as provided in section 38-33.3-119, the following sections apply to all common interest communities created within this state before July 1, 1992, with respect to events and circumstances occurring on or after July 1, 1992: (a) 38-33.3-101 and 38-33.3-102; (b) 38-33.3-103, to the extent necessary in construing any of",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section makes selected CCIOA provisions apply to pre-July 1992 communities, which is relevant to how a pre-CCIOA condominium is governed. It does not itself discuss the dual business/quasi-government nature of an association, so it only indirectly supports the topic.",
-                        "last_change_check": "2026-09-28T12:59:03-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4187,17 +4123,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:59:03-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "f93188c4a678f5a1a386106e2a598b155f805ea480158e07888de08749525b51",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:59:13-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4219,8 +4153,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-310(1)(b) (Colorado Common Interest Ownership Act, Voting - proxies)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
             "notes": "Colorado's secret-ballot rule is in \u00a7 38-33.3-310(1)(b). Contested executive board positions must be voted by secret ballot. Any matter can go to secret ballot at the board's discretion or on request of 20% of owners present or represented by proxy. Ballots are counted by a neutral third party or a volunteer committee, and results are reported without identifying owners. The retrieved text does not mention double-envelope or mail-ballot procedures, so the section covers only part of the topic. I found no double-envelope rule in the retrieved results. Applicability to a pre-1992 condominium is not confirmed: \u00a7 310(1)(b)(II) refers to \u00a7 38-33.3-117(1.5)(j), which suggests \u00a7 310 reaches pre-July 1992 communities. I did not retrieve the text of \u00a7 117(1.5)(j) itself. Section 117(3) says CCIOA otherwise does not apply to communities created before July 1, 1992, and a declaration or bylaws in existence on June 30, 1992 can control over conflicting listed sections. The Condominium Ownership Act (C.R.S. 38-33-101 et seq.) appeared to have no ballot provisions in the results. The pages retrieved were Justia and FindLaw, not the official leg.colorado.gov or Colorado Revised Statutes site. Only search excerpts were retrieved, not the full pages.",
@@ -4258,7 +4192,7 @@
                         "excerpt_opening": "38-33.3-310. Voting - proxies. (1) (a) If only one of the multiple owners of a unit is present at a meeting of the association, such owner is entitled to cast all the votes allocated to that unit. If more than one of the multiple owners are present, the votes allocated to that unit may be cast only in accordance with the agreement of a majority in interest of the owners, unless the declaration exp",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 38-33.3-310(1)(b) directly addresses secret ballot requirements for contested executive board elections and other votes, which fits the ballot requirements topic. However, CCIOA may not apply to a pre-CCIOA condominium governed by the Condominium Ownership Act, so its applicability to this a",
-                        "last_change_check": "2026-09-28T12:59:23-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4273,17 +4207,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:59:23-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "4db2ace010d1b2ee8f90ff6f4ad3bb20c4afd68f9a936deb821ace4de1c0b756",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:59:33-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4305,8 +4237,8 @@
         {
             "citation": "C.R.S. 38-33.3-303 (Colorado Common Interest Ownership Act), Executive board members and officers - powers and duties",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "notes": "I could not retrieve an official Colorado legislative page for this section, so the URLs are from code publishers (Justia 2024 and FindLaw). Section 303 sets fiduciary care only for declarant-appointed board members and officers. Non-declarant board members are not liable except for wanton and willful acts or omissions. Section 303(1)(b) gives all board members access to information the association holds, including reports and opinions from managing agents, attorneys and accountants. Section 303(2.5) applies the investment standards of C.R.S. 7-128-401 to reserve fund investments. CCIOA has no express reasonable-inquiry or reliance-on-experts provision like the one described in the topic. That duty would come from the Colorado Nonprofit Corporation Act, which the topic excludes. The section covers only part of the topic.",
@@ -4345,7 +4277,7 @@
                         "excerpt_opening": "38-33.3-303 (7) takes office, upon not less than ninety days' notice to the other party: (a) Any management contract, employment contract, or lease of recreational or parking areas or facilities; (b) Any other contract or lease between the association and a declarant or an affiliate of a declarant; or (c) Any contract or lease that is not bona fide or was unconscionable to the unit owners at the t",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is the tail of a different provision (termination of declarant-era contracts/leases, likely 38-33.3-305) and the start of 306 (Bylaws). It does not contain the 303 duty-of-care or informed-decision language needed for the due diligence topic.",
-                        "last_change_check": "2026-09-28T12:59:43-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4360,17 +4292,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T12:59:43-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T12:59:53-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4392,8 +4322,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-303(1) (Colorado Common Interest Ownership Act), Executive board members and officers - powers and duties",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "notes": "I retrieved this from Justia and FindLaw, both code publishers. The official Colorado General Assembly site did not come up in my results. Under subsection (1), officers and board members appointed by the declarant must exercise the care required of fiduciaries of the unit owners. Under (1)(b), those not appointed by the declarant are not liable for actions or omissions in performing their duties, except for wanton and willful acts or omissions. Subsection (2.5) applies the C.R.S. 7-128-401 standards to investing reserve funds. The Colorado Revised Nonprofit Corporation Act may also supply general director standards, but I did not cite it because you asked for the CCIOA provision only.",
@@ -4431,7 +4361,7 @@
                         "excerpt_opening": "38-33.3-303 (7) takes office, upon not less than ninety days' notice to the other party: (a) Any management contract, employment contract, or lease of recreational or parking areas or facilities; (b) Any other contract or lease between the association and a declarant or an affiliate of a declarant; or (c) Any contract or lease that is not bona fide or was unconscionable to the unit owners at the t",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is the tail of a different provision (termination of declarant-era contracts and leases) and the start of \u00a7 38-33.3-306 (Bylaws). It does not contain the \u00a7 38-33.3-303(1) standard of care for executive board members and officers.",
-                        "last_change_check": "2026-09-28T13:00:02-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4446,17 +4376,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:00:02-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "5d13f5f612183280ceb34cbba86f4597ed24d7687f6feed6a735f5a38344a133",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:00:13-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4478,8 +4406,8 @@
         {
             "citation": "C.R.S. \u00a7 38-33.3-308(2)(a)\u2013(b) (Colorado Common Interest Ownership Act), made applicable to pre-1992 communities by C.R.S. \u00a7 38-33.3-117(4)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
             "notes": "The retrieved text says all regular and special executive board and committee meetings are open to attendance by all members or their representatives. Board agendas must be reasonably available to members. At an appropriate time set by the board, and before the board votes on an issue, unit owners or their designated representatives must be allowed to speak on it. The board may set reasonable time limits. If opposing views exist, the board must allow a reasonable number of speakers on each side. The Condominium Ownership Act (38-33-101 et seq.) has no comparable provision in the results I retrieved. CCIOA generally does not apply to communities created before July 1, 1992 (\u00a7 38-33.3-117(3)). However, the search snippets of \u00a7 38-33.3-117(4) say that \u00a7 38-33.3-308(2)\u2013(7) applies to pre-existing communities and to their board and committee meetings. The snippets differ on the cutoff date, so read the full text of \u00a7 117(4). The snippets I retrieved did not show the full text of \u00a7 117(4), and I did not retrieve the official leg.colorado.gov page. The Justia text shows the speaking-rights paragraph as (b), and one source refers to it as subsection (2.5). Justia is a code publisher, not the official site. Confirm that the association qualifies as a 'common interest community' under CCIOA's definitions.",
@@ -4517,7 +4445,7 @@
                         "excerpt_opening": "38-33.3-117. Applicability to preexisting common interest communities. (1) Except as provided in section 38-33.3-119, the following sections apply to all common interest communities created within this state before July 1, 1992, with respect to events and circumstances occurring on or after July 1, 1992: (a) 38-33.3-101 and 38-33.3-102; (b) 38-33.3-103, to the extent necessary in construing any of",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-09-28T13:00:22-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4532,17 +4460,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:00:22-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "1557aae2bd690f75abfcc92dadb0e78dd0d7ddadca154ad3c5bdb2e2a0df2bb6",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:00:33-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4564,8 +4490,8 @@
         {
             "citation": "C.R.S. 7-127-108 (Colorado Nonprofit Corporation Act, Meetings by Telecommunication)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "d3f583d1c1be9741df0453356662296cd570c8d2d31b28ada4622f875cc6c024",
             "notes": "I could only retrieve the 2022 Justia copy of this section, not the official Colorado General Assembly page, so it may not show the current text. The section says that, unless the bylaws provide otherwise, members may take part in a meeting by any means that lets everyone hear each other. A member taking part this way is deemed present in person. It applies only if the association is incorporated as a Colorado nonprofit corporation, which I could not confirm. The Condominium Ownership Act (38-33-101 et seq.) appeared in none of the results and I found nothing in it on virtual meetings. CAI states that CCIOA does not expressly address electronic meetings. The Colorado Division of Real Estate says associations generally may hold remote meetings unless their governing documents restrict it. CCIOA section 38-33.3-308 covers meetings generally. Section 38-33.3-117 makes only certain parts of 308 (subsections (2)-(7)) apply to pre-1992 communities, and the results I retrieved do not show a virtual-meeting provision in 308. The section's stated requirements are only that participants can hear each other and are deemed present. It has no identity-verification or hybrid-platform requirements. Check the association's bylaws and articles of incorporation.",
@@ -4603,7 +4529,7 @@
                         "excerpt_opening": "7-127-108. Meetings by telecommunication. Unless otherwise provided in the bylaws, any or all of the members may participate in an annual, regular, or special meeting of the members by, or the meeting may be conducted through the use of, any means of communication by which all persons participating in the meeting may hear each other during the meeting. A member participating in a meeting by this m",
                         "topic_match": "yes",
                         "topic_match_reason": "C.R.S. 7-127-108 is the Colorado Nonprofit Corporation Act provision allowing member meetings by telecommunication, where participants can hear each other and are deemed present in person. This directly addresses virtual meeting authority and applies to a nonprofit HOA unless its bylaws provide othe",
-                        "last_change_check": "2026-09-28T13:00:42-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4618,17 +4544,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:00:42-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "d3f583d1c1be9741df0453356662296cd570c8d2d31b28ada4622f875cc6c024",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:00:49-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4650,8 +4574,8 @@
         {
             "citation": "C.R.S. 38-33.3-302(1)(a) (Colorado Common Interest Ownership Act, powers of unit owners' association)",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "notes": "I found no statute in the retrieved pages that sets a notice, comment or petition procedure for adopting or amending operating rules. Section 302(1)(a) only gives the association power to adopt and amend bylaws and rules, subject to the declaration, and sets no procedure. Section 38-33.3-117(3) says CCIOA generally does not apply to communities created before July 1, 1992, except as that section expressly provides. The pages I retrieved did not show the full list of sections in 117(1) and 117(1.5), so I could not confirm that 302(1)(a) applies to a pre-CCIOA condominium. I did not retrieve the text of the Condominium Ownership Act (C.R.S. 38-33-101 et seq.), so I cannot say whether it addresses rule-making. For a pre-CCIOA condominium, the association's declaration and bylaws most likely control the rule-adoption procedure. Both URLs are code publishers, not the official Colorado legislative site.",
@@ -4689,7 +4613,7 @@
                         "excerpt_opening": "38-33.3-302. Powers of unit owners' association. (1) Except as provided in subsections (2) and (3) of this section, and subject to the provisions of the declaration, the association, without specific authorization in the declaration, may: (a) Adopt and amend bylaws and rules and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common exp",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 302(1)(a) authorizes an association to adopt and amend bylaws and rules, which touches rule amendment power, but it sets no procedural requirements. Also, the association is a pre-CCIOA condominium under the Condominium Ownership Act, so CCIOA's applicability is doubtful (only limited retroa",
-                        "last_change_check": "2026-09-28T13:00:56-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": [
                         {
@@ -4704,17 +4628,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:00:56-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "bf0595dbd43442e44e4b5e9694ba38b3f67a14ddaece901231280c40286013a8",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:01:04-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4736,8 +4658,8 @@
         {
             "citation": "\u00a7 38-33.3-209.4",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-            "last_verified": "2026-09-28T13:01:47-07:00",
-            "last_change_check": "2026-09-28T13:01:47-07:00",
+            "last_verified": "2026-09-29T18:52:57-07:00",
+            "last_change_check": "2026-09-29T18:52:57-07:00",
             "last_verified_method": "ai",
             "content_hash": "7eea407069c9fb398b21df83de773940fdfd62f4109ad4c47879eec74200c02e",
             "notes": "Narrowed on 2026-09-28 from: C.R.S. \u00a7 38-33.3-209.4 (Colorado Common Interest Ownership Act) - Public disclosures required - identity of association - agent - manager - contact information \u2014 Section 38-33.3-209.4(2) requires associations to make specified information available to unit owners within 90 days after assuming control from the declarant and within 90 days after the end of each fiscal year thereafter, including a list of current assessments by unit type, annual financial statements including reserve amounts, the most recent financial audit or review results, a full list of insurance policies with details, executive board and member meeting minutes, and the association's responsible governance policies adopted under \u00a738-33.3-209.5. Disclosure may be made by website posting, a literature binder at the association's office, or mail/personal delivery, per subsection (3). This is the CCIOA provision governing general/annual disclosures (as opposed to resale disclosures, which are covered by C.R.S. \u00a7 38-35.7-102, a different statute). Time-share units and certain exempt communities are excluded per subsection (4) and related exemption sections.",
@@ -4774,24 +4696,22 @@
                         "excerpt_opening": "section 38-33.3-209.4. (i) Its most recent annual report delivered to the secretary of state, if any; (j) Financial records sufficiently detailed to enable the association to comply with section 38-33.3-316 (8) concerning statements of unpaid assessments; (k) The association's most recent reserve study, if any; (l) Current written contracts to which the association is a party and contracts for wor",
                         "topic_match": "yes",
                         "topic_match_reason": "C.R.S. 38-33.3-209.4 covers association records that must be maintained and made available to unit owners on request, including the request procedure, timing, and withholding rules. This is a member-requested disclosure topic, not a resale disclosure.",
-                        "last_change_check": "2026-09-28T13:01:13-07:00"
+                        "last_change_check": "2026-09-29T18:38:46-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:01:13-07:00",
+            "link_checked_at": "2026-09-29T18:38:46-07:00",
             "link_content_hash": "7eea407069c9fb398b21df83de773940fdfd62f4109ad4c47879eec74200c02e",
             "link_url_status": {
                 "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:01:22-07:00"
+                    "checked_at": "2026-09-29T18:39:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -5411,7 +5331,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-28T13:02:14-07:00",
+        "checked_at": "2026-09-29T18:38:41-07:00",
         "healthy": true
     }
 }
