@@ -267,6 +267,18 @@ This now clears itself. The leftovers are stripped when the record is read, and 
 
 Rather than opening jurisdictions one at a time, the panel above the jurisdiction table on the Review Status tab lets you pick a set of jurisdictions (using the same Select Jurisdictions… picker from Setup) and run the checks above across all of them in one pass. It shows an estimate of how many jurisdictions and how much time before you start, confirms plainly that none of the three checks use AI, and can be paused or stopped mid-run without losing anything already found. Each jurisdiction's Health cell updates live as its turn finishes, so the table itself becomes the progress display.
 
+### Running Next Steps For Several States
+
+The first column of the jurisdiction table holds a checkbox for each state. Ticking a box is the same as choosing that state with 'Select Jurisdictions…': the two always agree, and the box in the column heading ticks or unticks every state currently shown.
+
+With states ticked, click 'Run Next Steps for Selected' above the table. A dialog lets you choose whether to search for missing sources and whether to draft Adaptive Topics. For topics you can draft 'Only missing or out of date', the usual choice, or 'Every topic, freshly drafted', which is for use after changing the drafting guidance. The paid AI work, as an upper limit, updates as you change the options, and nothing starts until you click 'Run'. The app then takes each state in turn and does every Next step it can do on its own:
+
+1. Screens source pages that are due and checks and repairs the saved sources, confirming the governing acts where it can.
+2. Searches for missing sources, but only once the state's sources are settled.
+3. Drafts the state's Adaptive Topics that are not started or out of date, again only once its sources are settled. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.
+
+Steps that need a person, such as reviewing proposed sources or confirming acts the app could not settle, are skipped rather than waited on. When the run ends, a 'What's next' list shows what is left for each state, with the people-only steps first. Progress appears in 'Setup & Maintenance', where you can pause, stop, or later resume the run.
+
 ### Quick Reference: Symptom To Likely Cause
 
 | You see | Likely cause | What to do |

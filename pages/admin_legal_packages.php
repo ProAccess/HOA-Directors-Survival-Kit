@@ -451,6 +451,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             border-color: #dee2e6;
         }
 
+        .lp-ready-tag-pending {
+            background: #f2ecfb;
+            color: #6a3ea1;
+            border-color: #ddc9f2;
+        }
+
         .lp-cell {
             width: 18px;
             height: 18px;
@@ -1920,6 +1926,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Also search each act with no source yet</strong>
                                         <span class="text-muted"> — the same option as in the search setup: for a subject one act already covers, also look in the others.</span>
                                     </label>
+                                    <label class="d-block mb-0 mt-1" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckGenerateTopics">
+                                        <strong>Then generate Adaptive Topics</strong>
+                                        <span class="text-muted"> — once a state's sources are settled, drafts its topics that are not started or out of date, the same as generating in the Topics tab with 'Only missing or out of date' ticked. Uses AI for each topic drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</span>
+                                    </label>
                                 </div>
                                 <div id="estateHealthEstimate" class="mt-2" style="font-size:0.85em"></div>
                                 <div id="estateHealthResumeWrap" class="mt-2" style="font-size:0.85em;display:none"></div>
@@ -2091,6 +2102,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     <div id="reviewRefreshStatus" class="text-muted" style="font-size:0.82em;min-height:1.2em;align-self:center">
                         Last refreshed: pending
                     </div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px;font-size:0.9em">
+                    <span id="reviewReadinessProgress" class="text-info" style="display:none"></span>
+                    <span id="reviewBatchCount" class="text-muted"></span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnRunNextStepsSelected" onclick="_runNextStepsForSelected()" title="For each ticked state in turn, does every Next step the app can do on its own: checks and repairs its sources, searches for missing ones, then drafts its Adaptive Topics. Paid work is shown once for approval before anything starts. Steps that need a person are skipped and listed at the end.">
+                        <i class="fa fa-forward"></i> Run Next Steps for Selected
+                    </button>
                 </div>
                 <div id="reviewTableWrap" class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>
             </div>
@@ -3737,15 +3755,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const row = (_reviewRows || []).find(x => x.jurisdiction === jKey);
             // Topics are written from the sources, so they wait until the source steps are done.
             if (row && !steps.some(s => !s.optional)) {
-                const total = Number(row.topic_count || 0);
-                const amber = Number(row.ready_amber || 0);
-                const blue = Number(row.ready_blue || 0);
-                const gray = Math.max(0, total - Number(row.ready_green || 0) - amber - blue - Number(row.ready_inherited || 0));
+                const {
+                    amber,
+                    blue,
+                    gray,
+                    pending
+                } = _reviewTopicCounts(jKey);
                 if (blue) steps.unshift({
                     key: 'topics',
                     text: 'Write ' + blue + ' accepted Adaptive Topic(s) to file',
                     why: 'They were accepted in the Topics tab but are not in use until written.',
                     needs_person: false,
+                    optional: false
+                });
+                if (pending) steps.push({
+                    key: 'topics',
+                    text: 'Review ' + pending + ' drafted Adaptive Topic(s)',
+                    why: 'Generated and waiting for a decision. Open \'View Language Review\' in the Topics tab to accept or reject each one.',
+                    needs_person: true,
                     optional: false
                 });
                 if (gray || amber) steps.push({
@@ -3760,6 +3787,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // Sort order for the Next step column: a person needed first, then work the app can do.
+        function _reviewTopicCounts(jKey) {
+            const row = (_reviewRows || []).find(x => x.jurisdiction === jKey);
+            if (!row) return null;
+            const amber = Number(row.ready_amber || 0);
+            const blue = Number(row.ready_blue || 0);
+            const pending = Number(row.ready_pending || 0);
+            return {
+                amber,
+                blue,
+                pending,
+                gray: Math.max(0, Number(row.topic_count || 0) - Number(row.ready_green || 0) - amber - blue - pending - Number(row.ready_inherited || 0))
+            };
+        }
+
         function _nextStepRank(jKey) {
             const steps = _nextStepsFor(jKey);
             if (!steps) return -1;
@@ -3782,7 +3823,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _nextStepCellHtml(jKey) {
             const steps = _nextStepsFor(jKey);
-            if (!steps) return '<span class="text-muted">\u2026</span>';
+            if (!steps) return '<span class="text-muted" title="Still working out this state\'s next step."><i class="fa fa-spinner fa-spin"></i> Loading\u2026</span>';
             if (!steps.length) return '<span class="text-success" title="Nothing is left to do for this state: sources are checked and settled, no search or review is owed, and its topics are written.">\u2713 Up to date</span>';
             const first = steps.find(s => !s.optional) || steps[0];
             return _nextStepButtonHtml(jKey, first, steps) + (steps.length > 1 ? ' <small class="text-muted" title="' + escapeHtml(_nextStepsTitle(steps)) + '">+' + (steps.length - 1) + ' more</small>' : '');
@@ -4021,7 +4062,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const d = _reviewReadiness[r.jurisdiction];
             const open = 'onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" style="text-align:center;cursor:pointer"';
             if (String(r.jurisdiction || '').endsWith('/default')) return '<td></td><td></td><td></td><td></td>';
-            if (!d) return '<td id="ready-tidy-' + id + '" style="text-align:center" class="text-muted">\u2026</td><td id="ready-acts-' + id + '"></td><td id="ready-gaps-' + id + '"></td><td id="ready-next-' + id + '"></td>';
+            if (!d) return '<td id="ready-tidy-' + id + '" style="text-align:center" class="text-muted" title="Still loading">\u2026</td><td id="ready-acts-' + id + '" style="text-align:center" class="text-muted" title="Still loading">\u2026</td><td id="ready-gaps-' + id + '" style="text-align:center" class="text-muted" title="Still loading">\u2026</td><td id="ready-next-' + id + '" style="min-width:170px">' + _nextStepCellHtml(r.jurisdiction) + '</td>';
             const tidy = Number(d.to_tidy || 0);
             const tidyTitle = d.to_split + ' to split or narrow, ' + d.duplicates + ' duplicate(s) to merge' + (d.actions ? '; ' + d.actions + ' finding(s) need a look' : '') + '. Click to open.';
             const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" title="Governing acts confirmed.">\u2713</span>' :
@@ -4066,6 +4107,48 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
             _autoScreenUnscreened(jurisdictions);
+        }
+
+        // Reading every source file for every state takes a while; small batches fill the table as they
+        // arrive, and the count above the table says how far along it is.
+        let _reviewReadinessLoading = null;
+
+        async function _loadSourceReadinessInBatches(rows) {
+            const pending = Array.from(new Set((rows || []).map(r => String(r.jurisdiction || '')).filter(j => j && !j.endsWith('/default'))));
+            if (!pending.length) return;
+            const progress = _reviewReadinessLoading = {
+                total: pending.length,
+                done: 0
+            };
+            _renderReadinessProgress();
+            const batches = [];
+            for (let n = 0; n < pending.length; n += 6) batches.push(pending.slice(n, n + 6));
+            const worker = async () => {
+                while (batches.length && _reviewReadinessLoading === progress) {
+                    const batch = batches.shift();
+                    await _loadSourceReadiness(batch.map(j => ({
+                        jurisdiction: j
+                    })));
+                    progress.done += batch.length;
+                    _renderReadinessProgress();
+                }
+            };
+            await Promise.all([worker(), worker(), worker()]);
+            // A newer refresh replaces this one rather than both reporting.
+            if (_reviewReadinessLoading === progress) {
+                _reviewReadinessLoading = null;
+                _renderReadinessProgress();
+            }
+        }
+
+        function _renderReadinessProgress() {
+            const el = document.getElementById('reviewReadinessProgress');
+            const p = _reviewReadinessLoading;
+            if (el) {
+                el.style.display = p ? '' : 'none';
+                el.innerHTML = p ? '<i class="fa fa-spinner fa-spin"></i> Working out To tidy, Acts, Gaps and Next step: ' + p.done + ' of ' + p.total + ' states\u2026' : '';
+            }
+            _reviewSyncSelectionUi();
         }
 
         // Free and quick, so it is not left for someone to click. Each state is tried once per page
@@ -4185,7 +4268,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 populateJurisdictionDropdowns(data.rows);
                 applyControlTooltips(document.getElementById('tab-review'));
                 _loadJurisdictionHealth(data.rows);
-                _loadSourceReadiness(data.rows);
+                _loadSourceReadinessInBatches(data.rows);
                 if (refreshStatus) {
                     const stamp = new Date().toLocaleTimeString([], {
                         hour: '2-digit',
@@ -4290,6 +4373,153 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             banner.innerHTML = html;
         }
 
+        // Shared by the row title attribute and the Readiness bar's own title, so the
+        // breakdown reads identically whichever way an operator finds it. Top-level (not
+        // nested in renderReviewTable) so a single-row patch can call it without a full redraw.
+        function _readinessTooltipText(r) {
+            const total = Number(r.topic_count || 0);
+            if (!Number.isFinite(total) || total <= 0) return '';
+            const green = Number(r.ready_green || 0);
+            const amber = Number(r.ready_amber || 0);
+            const blue = Number(r.ready_blue || 0);
+            const inherited = Number(r.ready_inherited || 0);
+            const gray = Number(r.ready_gray || 0);
+            const pending = Number(r.ready_pending || 0);
+            return 'Topics: ' + green + ' of ' + total + ' written for this jurisdiction' +
+                (inherited ? ', ' + inherited + ' correctly inherited from the nation or global guidance (complete - no local copy needed, and writing one would block later improvements to that guidance from reaching here)' : '') +
+                (amber ? ', ' + amber + ' activated but stale - the package review is overdue and a source was reverified since generation (regenerate recommended)' : '') +
+                (blue ? ', ' + blue + ' accepted but not yet activated' : '') +
+                (pending ? ', ' + pending + ' drafted and awaiting review in the Topics tab' : '') +
+                (gray ? ', ' + gray + ' not yet generated at any level' : '') + '.';
+        }
+
+        function alignmentIndicatorHtml(r) {
+            if (!['current', 'upcoming'].includes(String(r.status || ''))) return '';
+            const count = Number(r.source_count || 0);
+            const total = Number(r.topic_count || 0);
+            if (!Number.isFinite(count) || !Number.isFinite(total) || total <= 0) return '';
+            const ratio = count / total;
+            const cfg = JURISDICTION_ALIGNMENT_THRESHOLDS || {};
+            const greenMin = Number(cfg.green_min_ratio ?? 0.40);
+            const darkBelow = Number(cfg.dark_gray_below_ratio ?? 0.40);
+            const lightBelow = Number(cfg.light_gray_below_ratio ?? 0.20);
+            const veryLightBelow = Number(cfg.very_light_gray_below_ratio ?? 0.10);
+            let cls = 'lp-alignment-dark';
+            if (ratio >= greenMin) cls = 'lp-alignment-green';
+            else if (ratio < veryLightBelow) cls = 'lp-alignment-very-light';
+            else if (ratio < lightBelow) cls = 'lp-alignment-light';
+            else if (ratio < darkBelow) cls = 'lp-alignment-dark';
+            const pct = Math.round(ratio * 100);
+            return '<span class="lp-alignment-pill ' + cls + '" title="' +
+                escapeHtml(count + ' source(s) for this jurisdiction level, out of ' + total + ' Topic/Subtopics (' + pct + '%).') +
+                '">' + escapeHtml(String(count)) + '</span>';
+        }
+
+        function _authorityGreenMinRatio() {
+            return Number((JURISDICTION_ALIGNMENT_THRESHOLDS || {}).authority_green_min_ratio ?? 0.67);
+        }
+
+        // Value half-disc starts below the viewBox (hidden) and rotates up; 180deg = 100%.
+        // Optional bandRatio (>= ratio) draws a lighter secondary fill beyond the main one.
+        function gaugeSvgHtml(ratio, title, extraClass, bandRatio) {
+            const clamp = v => Math.max(0, Math.min(1, Number(v) || 0));
+            const r = clamp(ratio);
+            const pct = Math.round(r * 100);
+            const halfDisc = deg => '<path d="M0.8,204.7a204,204 0 0 0 408,0z" transform="rotate(' + deg.toFixed(1) + ' 204.8 204.7)"';
+            return '<svg class="lp-gauge' + (extraClass ? ' ' + extraClass : '') + '" viewBox="0 0 409.3 204.7" role="img" aria-label="' + pct + '%">' +
+                (title ? '<title>' + escapeHtml(title) + '</title>' : '') +
+                '<circle class="lp-gauge-track" cx="204.8" cy="204.7" r="204"/>' +
+                (bandRatio !== undefined && clamp(bandRatio) > r ? halfDisc(clamp(bandRatio) * 180) + ' class="lp-gauge-band"/>' : '') +
+                halfDisc(r * 180) + '/>' + [45, 90, 135].map(deg => '<line class="lp-gauge-tick" x1="0.8" y1="204.7" x2="45" y2="204.7" transform="rotate(' + deg + ' 204.8 204.7)"/>').join('') +
+                '<path class="lp-gauge-hub" d="M92.8,204.7a112,112 0 0 1 224,0z"/>' +
+                // Stroke is centred on y, so inset by half the width to keep it inside the viewBox.
+                '<line class="lp-gauge-base" x1="0.8" y1="196.7" x2="408.8" y2="196.7"/>' +
+                '<text class="lp-gauge-value" x="204.8" y="180" text-anchor="middle">' + pct + '</text>' +
+                '</svg>';
+        }
+
+        // Authority: share of manifest topics with at least one source matched to them.
+        // Matching is scoreInventoryItemAgainstSource() - deterministic keyword/tag
+        // scoring, NOT a model - and carries no human review, so the copy must not
+        // imply either. Green above the config threshold; below it stays neutral gray, never
+        // a warning - low authority usually means this jurisdiction relies on nation/global
+        // fallback text, not that setup is missing.
+        // Shown for every review status - it's a coverage fact, not a review-cycle one.
+        function authorityIndicatorHtml(r) {
+            const total = Number(r.topic_count || 0);
+            const authority = Number(r.authority_count || 0);
+            if (!Number.isFinite(total) || total <= 0) return '';
+            const ratio = authority / total;
+            const greenMin = _authorityGreenMinRatio();
+            return gaugeSvgHtml(ratio, Math.round(ratio * 100) + '%: ' + authority + ' of ' + total + ' Topic/Subtopics have a source matched to them (green from ' + Math.round(greenMin * 100) + '%). Matching is automatic and not yet reviewed by a person. A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.', ratio >= greenMin ? 'lp-gauge-green' : '');
+        }
+
+        // Readiness: per-topic Adaptive Topic lifecycle as counts rather than a bar.
+        // A stacked bar gave 35 topics 1.71px each, so the two states that need action -
+        // accepted-but-not-applied and stale - were literally sub-pixel, and a green-only
+        // percentage read identically for "3 waiting to apply" and "nothing pending".
+        // Amber only appears when Status is 'overdue' (see jurisdictionReadinessSummary()
+        // in legal_maint.php), so this must render for every status or it is never seen.
+        function readinessIndicatorHtml(r) {
+            const total = Number(r.topic_count || 0);
+            if (!Number.isFinite(total) || total <= 0) return '';
+            const green = Number(r.ready_green || 0);
+            const amber = Number(r.ready_amber || 0);
+            const blue = Number(r.ready_blue || 0);
+            const inherited = Number(r.ready_inherited || 0);
+            const pending = Number(r.ready_pending || 0);
+            const gray = Math.max(0, total - green - amber - blue - inherited - pending);
+            const tooltip = _readinessTooltipText(r);
+            const title = escapeHtml(tooltip);
+
+            // Number/solid fill = written here; lighter band = also served by the parent tier.
+            // Inherited is a finished state, but counting it in the number made nearly every
+            // row read 100 because global/default covers almost every topic.
+            const gauge = gaugeSvgHtml(green / total, tooltip, green === total ? 'lp-gauge-green' : '', (green + inherited) / total);
+
+            const parts = [];
+            if (amber) parts.push('<span class="lp-ready-tag lp-ready-tag-amber">' + amber + ' stale</span>');
+            if (blue) parts.push('<span class="lp-ready-tag lp-ready-tag-blue">' + blue + ' to apply</span>');
+            if (pending) parts.push('<span class="lp-ready-tag lp-ready-tag-pending">' + pending + ' to review</span>');
+            // Only worth stating when something else competes for the remainder; otherwise
+            // the gauge already shows it, and most jurisdictions have nothing started.
+            if (gray && (amber || blue || pending)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
+
+            return '<span class="lp-readiness-wrap" title="' + title + '">' +
+                gauge + parts.join('') + '</span>';
+        }
+
+        // Patches just this jurisdiction's Topics cell after _loadTopicReadiness updates _reviewRows,
+        // so a batch run doesn't need a full table reload to show a state's newly-drafted topics.
+        function _patchTopicsCell(jKey, layer) {
+            const row = (_reviewRows || []).find(x => x.jurisdiction === jKey && x.layer === layer);
+            const cell = document.getElementById('topics-cell-' + _safeId(jKey) + '-' + escapeHtml(layer));
+            if (row && cell) cell.innerHTML = readinessIndicatorHtml(row);
+        }
+
+        // Same per-topic figures getReviewStatus computes into each row, scoped to a few
+        // jurisdictions - lets a batch run refresh a state's Topics/Next step columns right
+        // after generating for it, without reloading (and re-fetching readiness for) every row.
+        async function _loadTopicReadiness(rows) {
+            const layer = String(document.getElementById('reviewLayer')?.value || 'system');
+            const jurisdictions = Array.from(new Set((rows || []).map(r => String(r.jurisdiction || '')).filter(j => j && !j.endsWith('/default'))));
+            if (!jurisdictions.length) return;
+            let data;
+            try {
+                data = await call('getTopicReadiness', {
+                    jurisdictions,
+                    layer
+                });
+            } catch (_) {
+                return;
+            }
+            for (const [jKey, fields] of Object.entries(data.readiness || {})) {
+                const row = (_reviewRows || []).find(x => x.jurisdiction === jKey && x.layer === layer);
+                if (row) Object.assign(row, fields);
+                _patchTopicsCell(jKey, layer);
+            }
+        }
+
         function renderReviewTable(rows) {
             const filterText = String(document.getElementById('reviewJurisdictionFilter')?.value || '').trim().toLowerCase();
             let filteredRows = rows;
@@ -4360,123 +4590,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ].join(' ');
             }
 
-            // Shared by the row title attribute and the Readiness bar's own title, so the
-            // breakdown reads identically whichever way an operator finds it.
-            function _readinessTooltipText(r) {
-                const total = Number(r.topic_count || 0);
-                if (!Number.isFinite(total) || total <= 0) return '';
-                const green = Number(r.ready_green || 0);
-                const amber = Number(r.ready_amber || 0);
-                const blue = Number(r.ready_blue || 0);
-                const inherited = Number(r.ready_inherited || 0);
-                const gray = Number(r.ready_gray || 0);
-                return 'Topics: ' + green + ' of ' + total + ' written for this jurisdiction' +
-                    (inherited ? ', ' + inherited + ' correctly inherited from the nation or global guidance (complete - no local copy needed, and writing one would block later improvements to that guidance from reaching here)' : '') +
-                    (amber ? ', ' + amber + ' activated but stale - the package review is overdue and a source was reverified since generation (regenerate recommended)' : '') +
-                    (blue ? ', ' + blue + ' accepted but not yet activated' : '') +
-                    (gray ? ', ' + gray + ' not yet generated at any level' : '') + '.';
-            }
-
-            function alignmentIndicatorHtml(r) {
-                if (!['current', 'upcoming'].includes(String(r.status || ''))) return '';
-                const count = Number(r.source_count || 0);
-                const total = Number(r.topic_count || 0);
-                if (!Number.isFinite(count) || !Number.isFinite(total) || total <= 0) return '';
-                const ratio = count / total;
-                const cfg = JURISDICTION_ALIGNMENT_THRESHOLDS || {};
-                const greenMin = Number(cfg.green_min_ratio ?? 0.40);
-                const darkBelow = Number(cfg.dark_gray_below_ratio ?? 0.40);
-                const lightBelow = Number(cfg.light_gray_below_ratio ?? 0.20);
-                const veryLightBelow = Number(cfg.very_light_gray_below_ratio ?? 0.10);
-                let cls = 'lp-alignment-dark';
-                if (ratio >= greenMin) cls = 'lp-alignment-green';
-                else if (ratio < veryLightBelow) cls = 'lp-alignment-very-light';
-                else if (ratio < lightBelow) cls = 'lp-alignment-light';
-                else if (ratio < darkBelow) cls = 'lp-alignment-dark';
-                const pct = Math.round(ratio * 100);
-                return '<span class="lp-alignment-pill ' + cls + '" title="' +
-                    escapeHtml(count + ' source(s) for this jurisdiction level, out of ' + total + ' Topic/Subtopics (' + pct + '%).') +
-                    '">' + escapeHtml(String(count)) + '</span>';
-            }
-
-            function _authorityGreenMinRatio() {
-                return Number((JURISDICTION_ALIGNMENT_THRESHOLDS || {}).authority_green_min_ratio ?? 0.67);
-            }
-
-            // Value half-disc starts below the viewBox (hidden) and rotates up; 180deg = 100%.
-            // Optional bandRatio (>= ratio) draws a lighter secondary fill beyond the main one.
-            function gaugeSvgHtml(ratio, title, extraClass, bandRatio) {
-                const clamp = v => Math.max(0, Math.min(1, Number(v) || 0));
-                const r = clamp(ratio);
-                const pct = Math.round(r * 100);
-                const halfDisc = deg => '<path d="M0.8,204.7a204,204 0 0 0 408,0z" transform="rotate(' + deg.toFixed(1) + ' 204.8 204.7)"';
-                return '<svg class="lp-gauge' + (extraClass ? ' ' + extraClass : '') + '" viewBox="0 0 409.3 204.7" role="img" aria-label="' + pct + '%">' +
-                    (title ? '<title>' + escapeHtml(title) + '</title>' : '') +
-                    '<circle class="lp-gauge-track" cx="204.8" cy="204.7" r="204"/>' +
-                    (bandRatio !== undefined && clamp(bandRatio) > r ? halfDisc(clamp(bandRatio) * 180) + ' class="lp-gauge-band"/>' : '') +
-                    halfDisc(r * 180) + '/>' + [45, 90, 135].map(deg => '<line class="lp-gauge-tick" x1="0.8" y1="204.7" x2="45" y2="204.7" transform="rotate(' + deg + ' 204.8 204.7)"/>').join('') +
-                    '<path class="lp-gauge-hub" d="M92.8,204.7a112,112 0 0 1 224,0z"/>' +
-                    // Stroke is centred on y, so inset by half the width to keep it inside the viewBox.
-                    '<line class="lp-gauge-base" x1="0.8" y1="196.7" x2="408.8" y2="196.7"/>' +
-                    '<text class="lp-gauge-value" x="204.8" y="180" text-anchor="middle">' + pct + '</text>' +
-                    '</svg>';
-            }
-
-            // Authority: share of manifest topics with at least one source matched to them.
-            // Matching is scoreInventoryItemAgainstSource() - deterministic keyword/tag
-            // scoring, NOT a model - and carries no human review, so the copy must not
-            // imply either. Green above the config threshold; below it stays neutral gray, never
-            // a warning - low authority usually means this jurisdiction relies on nation/global
-            // fallback text, not that setup is missing.
-            // Shown for every review status - it's a coverage fact, not a review-cycle one.
-            function authorityIndicatorHtml(r) {
-                const total = Number(r.topic_count || 0);
-                const authority = Number(r.authority_count || 0);
-                if (!Number.isFinite(total) || total <= 0) return '';
-                const ratio = authority / total;
-                const greenMin = _authorityGreenMinRatio();
-                return gaugeSvgHtml(ratio, Math.round(ratio * 100) + '%: ' + authority + ' of ' + total + ' Topic/Subtopics have a source matched to them (green from ' + Math.round(greenMin * 100) + '%). Matching is automatic and not yet reviewed by a person. A low share usually means this jurisdiction relies on nation/global fallback guidance rather than jurisdiction-specific authority.', ratio >= greenMin ? 'lp-gauge-green' : '');
-            }
-
-            // Readiness: per-topic Adaptive Topic lifecycle as a stacked bar, so proportion
-            // Readiness: per-topic Adaptive Topic lifecycle as counts rather than a bar.
-            // A stacked bar gave 35 topics 1.71px each, so the two states that need action -
-            // accepted-but-not-applied and stale - were literally sub-pixel, and a green-only
-            // percentage read identically for "3 waiting to apply" and "nothing pending".
-            // Amber only appears when Status is 'overdue' (see jurisdictionReadinessSummary()
-            // in legal_maint.php), so this must render for every status or it is never seen.
-            function readinessIndicatorHtml(r) {
-                const total = Number(r.topic_count || 0);
-                if (!Number.isFinite(total) || total <= 0) return '';
-                const green = Number(r.ready_green || 0);
-                const amber = Number(r.ready_amber || 0);
-                const blue = Number(r.ready_blue || 0);
-                const inherited = Number(r.ready_inherited || 0);
-                const gray = Math.max(0, total - green - amber - blue - inherited);
-                const tooltip = _readinessTooltipText(r);
-                const title = escapeHtml(tooltip);
-
-                // Number/solid fill = written here; lighter band = also served by the parent tier.
-                // Inherited is a finished state, but counting it in the number made nearly every
-                // row read 100 because global/default covers almost every topic.
-                const gauge = gaugeSvgHtml(green / total, tooltip, green === total ? 'lp-gauge-green' : '', (green + inherited) / total);
-
-                const parts = [];
-                if (amber) parts.push('<span class="lp-ready-tag lp-ready-tag-amber">' + amber + ' stale</span>');
-                if (blue) parts.push('<span class="lp-ready-tag lp-ready-tag-blue">' + blue + ' to apply</span>');
-                // Only worth stating when something else competes for the remainder; otherwise
-                // the gauge already shows it, and most jurisdictions have nothing started.
-                if (gray && (amber || blue)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
-
-                return '<span class="lp-readiness-wrap" title="' + title + '">' +
-                    gauge + parts.join('') + '</span>';
-            }
-
+            _reviewSelectableKeys = filteredRows.map(r => String(r.jurisdiction || '')).filter(j => j && !j.endsWith('/default'));
             let h = '<table class="table table-sm table-hover lp-admin-table"><thead class="thead-light">' +
                 '<tr>' +
+                '<th style="width:1%;text-align:center"><input type="checkbox" id="reviewSelectAll" title="Tick or untick every state shown. Ticked states are the same ones chosen with \'Select Jurisdictions…\' in \'Setup & Maintenance\'." onchange="_reviewSelectAllVisible(this.checked)"></th>' +
                 '<th>Jurisdiction</th><th>Layer</th><th>Version</th><th>Last verified</th>' +
                 '<th>Next review</th><th>Days</th><th style="text-align:center">Review <i class="fa fa-info-circle text-muted" title="Review may be inferred from Last verified when Next review is blank. Author/Attorney stamps are optional and not required for Current."></i></th>' +
-                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Turns green at ' + Math.round(_authorityGreenMinRatio() * 100) + '% or more. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status. The gauge\'s number and solid fill show the share of topics written for this jurisdiction; it turns green when every topic is. The lighter band beyond it shows topics inherited from the nation or global guidance. Inherited topics are complete too: that guidance already serves them, and writing a local copy would permanently shadow it. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, and not generated at any level.">Topics</th>' +
+                '<th style="width:1%;text-align:center" title="Source count. Shown only for current or upcoming jurisdictions.">Src</th><th style="width:1%;text-align:center" title="Share of Topic/Subtopics with a source matched to them. Turns green at ' + Math.round(_authorityGreenMinRatio() * 100) + '% or more. Matching is automatic and not yet reviewed by a person. Low authority is expected for jurisdictions relying on nation/global fallback guidance.">Authority</th><th title="Per-topic Adaptive Topic status. The gauge\'s number and solid fill show the share of topics written for this jurisdiction; it turns green when every topic is. The lighter band beyond it shows topics inherited from the nation or global guidance. Inherited topics are complete too: that guidance already serves them, and writing a local copy would permanently shadow it. Tags show topics that need action: stale (only flagged once Review is Overdue), accepted but not yet written to file, drafted but awaiting a decision, and not generated at any level.">Topics</th>' +
                 '<th style="text-align:center">Health <i class="fa fa-info-circle text-muted" title="Health reports problems already found among this jurisdiction\'s saved sources: broken or unreachable links, un-screened pages, source relevance never verified, or citations spanning more than one governing act. The number is how many sources are affected by the most serious problem found, not how many kinds of problem exist; a + means other, less serious problems exist too (hover the pill for all of them). A checkmark means checked with nothing wrong; a dash means no sources are on file yet, which is not the same thing. It is a snapshot of what the source checks have already recorded, not a live check — use the checker above the table, or the Jurisdiction Sources tab, to run them."></i></th>' +
                 '<th style="text-align:center" title="Most recent date \'Check Source Health\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
                 _reviewSortHeader('to_tidy', 'To tidy', 'Sources the check would still split or narrow, plus duplicate records it would merge. Running \'Check Source Health\' for this jurisdiction clears these.') +
@@ -4495,7 +4615,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const regionLabel = String(r.region_label || '').trim();
                 const primaryLine = (countryLabel && regionLabel) ? (countryLabel + ' — ' + regionLabel) : String(r.jurisdiction_label || r.jurisdiction || '');
                 const isNationBoundary = r.jurisdiction !== 'global/default' && /\/default$/.test(String(r.jurisdiction || ''));
+                const selectable = !String(r.jurisdiction || '').endsWith('/default');
                 h += '<tr class="' + (isNationBoundary ? 'nation-boundary' : '') + '" title="' + escapeHtml(rowTooltip(r)) + '">' +
+                    '<td style="text-align:center">' + (selectable ? '<input type="checkbox" class="lp-review-select" data-j="' + escapeHtml(r.jurisdiction) + '" title="Include this state in \'Run Next Steps for Selected\' and the other selected-jurisdiction tools." onchange="_reviewToggleSelect(this.dataset.j, this.checked)">' : '') + '</td>' +
                     '<td style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
                     '<strong style="color:#007bff">' + escapeHtml(primaryLine) + '</strong><br>' +
                     '<small class="text-muted">' + escapeHtml(r.jurisdiction) + '</small></td>' +
@@ -4508,7 +4630,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     r.status.replace('_', ' ') + '</span></td>' +
                     '<td style="text-align:center">' + alignmentIndicatorHtml(r) + '</td>' +
                     '<td style="text-align:center">' + authorityIndicatorHtml(r) + '</td>' +
-                    '<td>' + readinessIndicatorHtml(r) + '</td>' +
+                    '<td id="topics-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + readinessIndicatorHtml(r) + '</td>' +
                     '<td style="text-align:center" id="health-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthPillHtml(_reviewHealth[r.jurisdiction]) + '</td>' +
                     '<td style="text-align:center" id="healthcheck-cell-' + _safeId(r.jurisdiction) + '-' + escapeHtml(r.layer) + '">' + healthCheckDateHtml(r.last_health_check_at, _reviewHealth[r.jurisdiction]) + '</td>' +
                     _reviewReadinessCells(r) +
@@ -4528,6 +4650,145 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             h += '</tbody></table>';
             document.getElementById('reviewTableWrap').innerHTML = h;
             applyControlTooltips(document.getElementById('tab-review'));
+            _reviewSyncSelectionUi();
+        }
+
+        // The table's ticks and 'Select Jurisdictions…' are two views of _discoverySelection.jurisdictions.
+        let _reviewSelectableKeys = [];
+
+        function _reviewToggleSelect(jKey, checked) {
+            const current = _discoverySelection.jurisdictions.filter(j => j !== jKey);
+            if (checked) current.push(jKey);
+            _discoveryApplySelection(current, _discoverySelection.topics);
+        }
+
+        function _reviewSelectAllVisible(checked) {
+            const visible = new Set(_reviewSelectableKeys);
+            const kept = _discoverySelection.jurisdictions.filter(j => !visible.has(j));
+            _discoveryApplySelection(checked ? kept.concat(_reviewSelectableKeys) : kept, _discoverySelection.topics);
+        }
+
+        function _reviewSyncSelectionUi() {
+            const selected = new Set(_discoverySelection.jurisdictions);
+            document.querySelectorAll('#reviewTableWrap input.lp-review-select').forEach(cb => {
+                cb.checked = selected.has(cb.dataset.j);
+            });
+            const all = document.getElementById('reviewSelectAll');
+            if (all) {
+                const shown = _reviewSelectableKeys.filter(j => selected.has(j)).length;
+                all.checked = shown > 0 && shown === _reviewSelectableKeys.length;
+                all.indeterminate = shown > 0 && shown < _reviewSelectableKeys.length;
+            }
+            const running = !!(_estateHealthRun && _estateHealthRun.running);
+            // Its cost summary is built from these figures, so it waits until they are all in.
+            const loading = !!_reviewReadinessLoading;
+            const countEl = document.getElementById('reviewBatchCount');
+            if (countEl) countEl.textContent = selected.size ? selected.size + ' state(s) selected' : 'Tick states in the first column to run their next steps one after another.';
+            const btn = document.getElementById('btnRunNextStepsSelected');
+            if (btn) {
+                btn.disabled = running || loading || !selected.size;
+                btn.innerHTML = running ? '<i class="fa fa-spinner fa-spin"></i> Running\u2026 progress is in \'Setup & Maintenance\'' : '<i class="fa fa-forward"></i> Run Next Steps for Selected';
+            }
+        }
+
+        // Carries each ticked state through every Next step the app can do alone, one state at a time.
+        async function _runNextStepsForSelected() {
+            if (_estateHealthRun && _estateHealthRun.running) return;
+            const jurisdictions = _discoverySelection.jurisdictions.slice();
+            if (!jurisdictions.length) return;
+            const choice = await _nextStepsOptionsDialog(jurisdictions);
+            if (!choice) return;
+            _toggleSourcesSetupSection(true);
+            document.getElementById('estateHealthStatus')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+            await _runEstateSourceChecks({
+                checks: {
+                    integrity: false,
+                    links: true,
+                    relevance: false,
+                    autoFixes: true,
+                    searchMissing: choice.search,
+                    searchFillActs: choice.search && choice.fill,
+                    generateTopics: choice.topics,
+                    topicsFresh: choice.topics && choice.fresh,
+                }
+            });
+        }
+
+        // Resolves with the chosen options, or null if cancelled. The paid-work figures follow the options.
+        function _nextStepsOptionsDialog(jurisdictions) {
+            return new Promise(resolve => {
+                const modalId = 'lpNextSteps-' + Date.now();
+                const shell = document.createElement('div');
+                shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg" role="document"><div class="modal-content">' +
+                    '<div class="modal-header"><h5 class="modal-title">Run next steps for ' + jurisdictions.length + ' state(s)</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body" style="font-size:0.92em">' +
+                    '<p>Each state is taken in turn. Its source pages are screened and its sources checked and repaired first; those steps always run. Choose what else to do:</p>' +
+                    '<label class="d-block mb-1" style="cursor:pointer"><input type="checkbox" data-opt="search" checked> <strong>Search for missing sources</strong>' +
+                    '<span class="text-muted"> \u2014 only in states whose sources are settled. Usually the largest spend.</span></label>' +
+                    '<label class="d-block mb-2 ml-4" style="cursor:pointer"><input type="checkbox" data-opt="fill"> Also search each act with no source yet' +
+                    '<span class="text-muted"> \u2014 for a subject one act already covers, also look in the others.</span></label>' +
+                    '<label class="d-block mb-1" style="cursor:pointer"><input type="checkbox" data-opt="topics" checked> <strong>Draft Adaptive Topics</strong>' +
+                    '<span class="text-muted"> \u2014 once a state\'s sources are settled. Drafts wait for your review in the Topics tab.</span></label>' +
+                    '<div class="ml-4">' +
+                    '<label class="d-block mb-0" style="cursor:pointer"><input type="radio" name="' + modalId + '-mode" data-opt="missing" checked> Only missing or out of date' +
+                    '<span class="text-muted"> \u2014 topics with no text of their own yet, or whose sources changed since their text was accepted.</span></label>' +
+                    '<label class="d-block mb-0" style="cursor:pointer"><input type="radio" name="' + modalId + '-mode" data-opt="fresh"> Every topic, freshly drafted' +
+                    '<span class="text-muted"> \u2014 redrafts even current topics with the drafting guidance now in effect. Use after changing that guidance; costs the most.</span></label>' +
+                    '</div>' +
+                    '<div data-role="cost" class="border rounded px-2 py-1 mt-3" style="background:#f8f9fb"></div>' +
+                    '<p class="text-muted mt-2 mb-0">Steps that need a person are skipped and listed at the end. You can pause or stop at any time.</p>' +
+                    '</div>' +
+                    '<div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="run"><i class="fa fa-forward"></i> Run</button></div>' +
+                    '</div></div></div>';
+                const modalEl = shell.firstChild;
+                document.body.appendChild(modalEl);
+                const opt = name => modalEl.querySelector('[data-opt="' + name + '"]');
+                let chosen = null;
+                const render = () => {
+                    opt('fill').disabled = !opt('search').checked;
+                    if (opt('fill').disabled) opt('fill').checked = false;
+                    opt('missing').disabled = opt('fresh').disabled = !opt('topics').checked;
+                    const w = _estateAutoFixWork({
+                        searching: opt('search').checked,
+                        fill: opt('fill').checked
+                    });
+                    const topics = !opt('topics').checked ? 0 : jurisdictions.reduce((n, j) => {
+                        const c = _reviewTopicCounts(j);
+                        const row = (_reviewRows || []).find(x => x.jurisdiction === j) || {};
+                        return n + (!c ? 0 : (opt('fresh').checked ? Math.max(0, Number(row.topic_count || 0) - Number(row.ready_inherited || 0)) : c.gray + c.amber));
+                    }, 0);
+                    const paid = [
+                        w.actSearches ? w.actSearches + ' search(es) to confirm governing acts' : '',
+                        w.toSplit ? w.toSplit + ' source(s) to split or narrow (small AI checks each)' : '',
+                        w.repairSearches ? 'up to ' + w.repairSearches + ' repair search(es)' : '',
+                        w.missingSearches ? 'up to ' + w.missingSearches + ' search(es) for missing sources' : '',
+                        topics ? 'drafting up to ' + topics + ' Adaptive Topic(s)' : '',
+                    ].filter(Boolean);
+                    modalEl.querySelector('[data-role="cost"]').innerHTML = '<i class="fa fa-coins"></i> ' +
+                        (paid.length ? '<strong>Paid AI work, at most:</strong> ' + escapeHtml(paid.join('; ')) + '.' : 'No paid AI work is expected.') +
+                        (w.unknown ? ' <span class="text-muted">' + w.unknown + ' state(s) are not counted yet, so the real figure may be higher.</span>' : '');
+                };
+                modalEl.addEventListener('change', render);
+                modalEl.querySelector('[data-role="run"]').addEventListener('click', () => {
+                    chosen = {
+                        search: opt('search').checked,
+                        fill: opt('fill').checked,
+                        topics: opt('topics').checked,
+                        fresh: opt('fresh').checked,
+                    };
+                    $('#' + modalId).modal('hide');
+                });
+                render();
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    $(this).remove();
+                    resolve(chosen);
+                }).modal('show');
+            });
         }
 
         function showSourcesDetailPane() {
@@ -5773,6 +6034,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } : null);
         }
 
+        // Progress shown outside a state's own pane has to say which state it is about.
+        function _jurisdictionName(jKey) {
+            const r = (_reviewRows || []).find(x => x.jurisdiction === jKey);
+            const name = r ? String(r.region_label || r.jurisdiction_label || '').trim() : '';
+            return name && name !== jKey ? name + ' (' + jKey + ')' : String(jKey || '');
+        }
+
         function _setSynthesisRunning(jKey, running, scopeLabel = '') {
             // Language synthesis is a distinct operation from source relevance
             // checking (Verify Source / Verify All Source Relevance). It must not disable
@@ -5788,7 +6056,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 batchParts.push('Item ' + batch.targetIndex + ' of ' + batch.targetTotal);
             }
             const batchText = batchParts.length ? (' \u2014 ' + batchParts.join(' \u00b7 ')) : '';
-            const opLabel = (scopeLabel ? ('Generating jurisdiction-aligned language (' + scopeLabel + ')') : 'Generating jurisdiction-aligned language') + batchText;
+            const opLabel = 'Generating jurisdiction-aligned language for ' + _jurisdictionName(jKey) + (scopeLabel ? ' (' + scopeLabel + ')' : '') + batchText;
             _setCheckRunning(jKey, running, 'all', null, {
                 skipVerifyButtons: true,
                 tickerIds: {
@@ -12629,7 +12897,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } [String(last && last.outcome || '')] || ['#5d6870', '•'];
             const lastLine = (last && last.text) ?
                 '<span class="source-discovery-progress-last" style="display:block;margin-top:2px;font-size:0.82rem;font-weight:600;color:' + lastStyle[0] + '">' +
-                'Previous: ' + escapeHtml(String(last.topic_key || '')) + ' — ' + lastStyle[1] + ' ' + escapeHtml(String(last.text)) +
+                'Previous: ' + (last.jurisdiction ? escapeHtml(String(last.jurisdiction)) + ' / ' : '') + escapeHtml(String(last.topic_key || '')) + ' — ' + lastStyle[1] + ' ' + escapeHtml(String(last.text)) +
                 (Number(last.candidates || 0) > 0 ? ' <span style="font-weight:500;opacity:0.8">(' + Number(last.candidates) + ' page' + (Number(last.candidates) === 1 ? '' : 's') + ' tried)</span>' : '') +
                 ' <span style="font-weight:500;opacity:0.8">Saved so far: ' + Number(progress && progress.saved_so_far || 0) + '</span>' +
                 '</span>' : '';
@@ -12774,6 +13042,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             }
             _estateHealthRenderEstimate();
+            _reviewSyncSelectionUi();
         }
 
         function _discoveryApplySelection(jurisdictions, topics, options = {}) {
@@ -12790,6 +13059,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _discoveryFollowJurisdiction(jKey) {
             jKey = String(jKey || '').trim();
             if (!jKey || jKey.endsWith('/default')) return;
+            // A batch works through the selection; narrowing it to the current state would drop the rest.
+            if (_estateHealthRun && _estateHealthRun.running) return;
             const current = _discoverySelection.jurisdictions || [];
             if (current.length === 1 && current[0] === jKey) return;
             _discoveryApplySelection([jKey], _discoverySelection.topics || []);
@@ -12973,11 +13244,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const w = _estateAutoFixWork();
                 seconds += jCount * 1 + w.actSearches * 60 + w.toSplit * 20 + w.repairSearches * 8 + w.missingSearches * 8;
             }
+            if (document.getElementById('estateCheckGenerateTopics')?.checked) seconds += _estateTopicsToGenerate() * 20;
             return seconds;
         }
 
+        function _estateTopicsToGenerate() {
+            return _discoverySelection.jurisdictions.reduce((n, j) => {
+                const c = _reviewTopicCounts(j);
+                return n + (c ? c.gray + c.amber : 0);
+            }, 0);
+        }
+
         // Paid work the automatic steps would do, from the Review Status table's readiness figures.
-        function _estateAutoFixWork() {
+        function _estateAutoFixWork(opts = null) {
             const w = {
                 actSearches: 0,
                 toSplit: 0,
@@ -12985,8 +13264,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 missingSearches: 0,
                 unknown: 0
             };
-            const searching = !!document.getElementById('estateCheckSearchMissing')?.checked;
-            const fill = searching && !!document.getElementById('estateCheckSearchFillActs')?.checked;
+            const searching = opts ? !!opts.searching : !!document.getElementById('estateCheckSearchMissing')?.checked;
+            const fill = searching && (opts ? !!opts.fill : !!document.getElementById('estateCheckSearchFillActs')?.checked);
             for (const jKey of _discoverySelection.jurisdictions) {
                 const d = _reviewReadiness[jKey];
                 if (!d) {
@@ -13023,6 +13302,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '; then up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' for missing sources, only in states whose sources are settled' : '') +
                     (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted (open Review Status to count them)' : '') + '.';
             }
+            if (document.getElementById('estateCheckGenerateTopics')?.checked) {
+                const t = _estateTopicsToGenerate();
+                costText += ' <i class="fa fa-coins ml-1"></i> Then drafting up to <strong>' + t + '</strong> Adaptive Topic' + (t === 1 ? '' : 's') + ' with AI, only in states whose sources are settled.';
+            }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
                 '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
                 ' — estimated ' + (mins <= 1 ? 'about a minute' : ('roughly ' + mins + ' min')) +
@@ -13051,6 +13334,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_estateHealthRun.searchProgressId) call('cancelSourceDiscovery', {
                 progress_id: _estateHealthRun.searchProgressId
             }).catch(() => {});
+            if (_estateHealthRun.synthesisJKey) _cancelCheckRun(_estateHealthRun.synthesisJKey);
         }
 
         // Combines each state's search into one result, so the usual results table can review them all.
@@ -13122,6 +13406,43 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (String(data.run_status || '') === 'canceled' ? ' (stopped partway)' : '');
         }
 
+        // Drafts a settled state's missing or stale topics, as the Topics tab does with 'Only missing or out of date'.
+        async function _estateGenerateTopics(run, jKey, i, total, statusEl) {
+            await _loadSourceReadiness([{
+                jurisdiction: jKey
+            }]);
+            const blocking = (_nextStepsFor(jKey) || []).find(s => !s.optional && s.key !== 'topics');
+            if (blocking) return 'topics not drafted yet: first ' + blocking.text.charAt(0).toLowerCase() + blocking.text.slice(1);
+            const c = _reviewTopicCounts(jKey);
+            const fresh = !!run.checks.topicsFresh;
+            if (!c || (!fresh && !(c.gray + c.amber))) return 'no topics to draft';
+            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': ' + (fresh ? 'redrafting every Adaptive Topic' : 'drafting ' + (c.gray + c.amber) + ' Adaptive Topic(s)') + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')\u2026', i / total);
+            await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            run.synthesisJKey = jKey;
+            // _runSynthesisPass polls per-topic progress into _srcAccordionState[jKey].checkRunProgress
+            // for its own ticker; this repeats it here, named, since the batch view has no ticker of its own.
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const progressTimer = setInterval(() => {
+                const p = state.checkRunProgress || null;
+                if (!p || !statusEl) return;
+                const activityLabel = _currentActivityLabel(p.current_activity).replace(/^Currently /, '');
+                const processed = Number(p.processed_count || 0);
+                const totalTopics = Number(p.total_count || 0);
+                const countText = totalTopics ? processed + ' of ' + totalTopics + ' topic(s)' : '';
+                const text = [countText, activityLabel].filter(Boolean).join(', ');
+                if (text) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + text) + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
+            }, 1000);
+            let outcome;
+            try {
+                outcome = await _runSynthesisPass(jKey, 'all', '', fresh, true, true, !fresh);
+            } finally {
+                clearInterval(progressTimer);
+                run.synthesisJKey = '';
+            }
+            if (outcome && outcome.ok) return Number(outcome.generatedCount || 0) + ' topic draft(s) ready for review in the Topics tab';
+            return 'topics: ' + String((outcome && outcome.message) || 'nothing drafted').split('\n')[0];
+        }
+
         async function _runEstateSourceChecks(options = {}) {
             if (_estateHealthRun && _estateHealthRun.running) return;
 
@@ -13132,15 +13453,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             const layer = resume ? resume.layer : (document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system');
-            const checks = resume ? resume.checks : {
+            const checks = resume ? resume.checks : (options.checks || {
                 integrity: !!document.getElementById('estateCheckIntegrity')?.checked,
                 links: !!document.getElementById('estateCheckLinks')?.checked,
                 relevance: !!document.getElementById('estateCheckRelevance')?.checked,
                 autoFixes: !!document.getElementById('estateCheckAutoFixes')?.checked,
                 searchMissing: !!document.getElementById('estateCheckSearchMissing')?.checked,
                 searchFillActs: !!document.getElementById('estateCheckSearchFillActs')?.checked,
-            };
-            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes) {
+                generateTopics: !!document.getElementById('estateCheckGenerateTopics')?.checked,
+            });
+            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes && !checks.generateTopics) {
                 alert('Choose at least one check to run.');
                 return;
             }
@@ -13157,8 +13479,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 searchProgressId: '',
                 searchResults: null,
                 searchedJurisdictions: [],
+                synthesisJKey: '',
             };
             _estateHealthRun = run;
+            _reviewSyncSelectionUi();
 
             const startBtn = document.getElementById('btnEstateHealthStart');
             const pauseBtn = document.getElementById('btnEstateHealthPause');
@@ -13258,16 +13582,42 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
 
                     if (checks.relevance) {
-                        const r = await call('runSourceValidityCheck', {
-                            jurisdiction: jKey,
-                            layer,
-                            context_key: _getCheckContextKey(jKey),
-                            force: false,
-                            run_mode: 'evidence_only',
-                            verify_all: true,
-                        }, {
-                            signal: run.controller.signal
-                        });
+                        const contextKey = _getCheckContextKey(jKey);
+                        let polling = true;
+                        const poll = setInterval(async () => {
+                            if (!polling) return;
+                            try {
+                                const snapshot = await call('getCheckResults', {
+                                    jurisdiction: jKey,
+                                    layer,
+                                    context_key: contextKey,
+                                    limit: 1
+                                });
+                                if (!polling || !statusEl) return;
+                                const activityLabel = _currentActivityLabel(snapshot && snapshot.current_activity).replace(/^Currently /, '');
+                                const processed = Number(snapshot && snapshot.processed_count || 0);
+                                const totalTopics = Number(snapshot && snapshot.total_count || 0);
+                                const countText = totalTopics ? processed + ' of ' + totalTopics + ' topic(s)' : '';
+                                const text = [countText, activityLabel].filter(Boolean).join(', ') || 'checking source relevance';
+                                statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + text) + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
+                            } catch (_) {}
+                        }, 1000);
+                        let r;
+                        try {
+                            r = await call('runSourceValidityCheck', {
+                                jurisdiction: jKey,
+                                layer,
+                                context_key: contextKey,
+                                force: false,
+                                run_mode: 'evidence_only',
+                                verify_all: true,
+                            }, {
+                                signal: run.controller.signal
+                            });
+                        } finally {
+                            polling = false;
+                            clearInterval(poll);
+                        }
                         parts.push('relevance checked (' + (r.record_count || 0) + ' record(s))');
                     }
 
@@ -13276,9 +13626,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': checking saved sources and doing the automatic steps (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
                         }
                         const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
-                        const before = (await _runSourceIntegrityCheck(jKey)) || {};
-                        const splitBefore = (before.split_candidates || []).length;
-                        await _srcRunAutomaticFixes(jKey);
+                        // The automatic steps report into the state's own pane; this repeats them here, with the state named.
+                        const stepTimer = setInterval(() => {
+                            const t = String(state.autoStepText || '');
+                            if (t && statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + t.charAt(0).toLowerCase() + t.slice(1)) +
+                                ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
+                        }, 1000);
+                        let before, splitBefore;
+                        try {
+                            before = (await _runSourceIntegrityCheck(jKey)) || {};
+                            splitBefore = (before.split_candidates || []).length;
+                            await _srcRunAutomaticFixes(jKey);
+                        } finally {
+                            clearInterval(stepTimer);
+                        }
                         const after = state.integrityResult || before;
                         const counts = after.counts || {};
                         const found = (counts.blocking || 0) + (counts.review || 0);
@@ -13296,6 +13657,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             parts.push(await _estateSearchMissing(run, jKey, i, total, statusEl));
                             if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
                         }
+                    }
+
+                    if (checks.generateTopics && !_aiAccountBlocked && !run.pauseRequested) {
+                        parts.push(await _estateGenerateTopics(run, jKey, i, total, statusEl));
+                        if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
                     }
                 } catch (e) {
                     if (String(e && e.name || '') === 'AbortError') {
@@ -13317,13 +13683,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _loadJurisdictionHealth([{
                     jurisdiction: jKey
                 }]);
+                // Topic counts first: the Next step cell _loadSourceReadiness renders right after
+                // reads them from _reviewRows, so drafted topics must land there first.
+                if (checks.generateTopics) {
+                    await _loadTopicReadiness([{
+                        jurisdiction: jKey
+                    }]);
+                }
                 _loadSourceReadiness([{
                     jurisdiction: jKey
                 }]);
 
                 run.index = i + 1;
                 // Every later state would fail the same way; Resume continues from here once the account works.
-                if (checks.autoFixes && _aiAccountBlocked) {
+                if ((checks.autoFixes || checks.generateTopics) && _aiAccountBlocked) {
                     run.stoppedForAccount = true;
                     break;
                 }
@@ -13331,6 +13704,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const finishedAll = run.index >= total && !run.pauseRequested && !run.stoppedForAccount;
             run.running = false;
+            _reviewSyncSelectionUi();
             if (run.searchedJurisdictions.length) {
                 await _screenSourceDiscoveryDuplicates(run.searchedJurisdictions, layer);
                 _discoveryRefreshPreview();
@@ -13733,7 +14107,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             document.getElementById('btnEstateHealthStart')?.addEventListener('click', () => _runEstateSourceChecks());
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
-            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs'].forEach(id => {
+            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics'].forEach(id => {
                 document.getElementById(id)?.addEventListener('change', _estateHealthRenderEstimate);
             });
             // Searching waits on the automatic steps, so each box keeps the other consistent.

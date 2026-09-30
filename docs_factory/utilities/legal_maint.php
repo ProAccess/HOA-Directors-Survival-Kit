@@ -5801,6 +5801,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             'ready_blue' => 0,
             'ready_inherited' => 0,
             'ready_gray' => $total,
+            'ready_pending' => 0,
         ];
     }
 
@@ -5826,6 +5827,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
 
     $authorityTopics = [];
     $acceptedNotApplied = [];
+    $pendingReview = [];
     $topicConfirmedAt = [];
     foreach ($records as $record) {
         if (!is_array($record)) continue;
@@ -5843,6 +5845,11 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             continue;
         }
         $decision = (string)($record['decision'] ?? '');
+        // A drafted-but-undecided record is generated work, not "not started" - distinct
+        // from acceptedNotApplied below, which counts only decided-and-accepted drafts.
+        if ($decision === 'deferred' && trim((string)($record['recommended_text'] ?? '')) !== '') {
+            $pendingReview[$topicKey] = true;
+        }
         if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
         if (empty($record['auto_applied'])) {
             $acceptedNotApplied[$topicKey] = true;
@@ -5862,6 +5869,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
     $blue = 0;
     $inherited = 0;
     $gray = 0;
+    $pending = 0;
     $canFlagStale = ($reviewStatus === 'overdue');
 
     // Same order LegalPackageResolver::fallbackChain() walks, so "inherited" here means
@@ -5888,6 +5896,8 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             }
         } elseif (!empty($acceptedNotApplied[$topicKey])) {
             $blue++;
+        } elseif (!empty($pendingReview[$topicKey])) {
+            $pending++;
         } else {
             $servedByParent = false;
             foreach ($parentKeys as $parentKey) {
@@ -5914,6 +5924,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         'ready_blue' => $blue,
         'ready_inherited' => $inherited,
         'ready_gray' => $gray,
+        'ready_pending' => $pending,
     ];
 }
 
@@ -7777,6 +7788,35 @@ function effectiveRulesLastVerified(array $rules): string
     }
 
     return $latestTs > 0 ? date('c', $latestTs) : '';
+}
+
+// Same due-date/status determination getReviewStatus uses for its rows, factored out so
+// a lightweight per-jurisdiction refresh (getTopicReadiness) doesn't need its own copy.
+function reviewStatusForRules(array $rules, DateTimeImmutable $today): string
+{
+    $hasRules = !empty($rules);
+    $effectiveLastVerified = effectiveRulesLastVerified($rules);
+    $due = $rules['next_review_due'] ?? '';
+    if ($hasRules && !$due) {
+        $sourceCount = is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0;
+        if ($effectiveLastVerified !== '' && $sourceCount > 0) {
+            try {
+                $due = computeNextReviewDueDateFromVerification(new DateTimeImmutable($effectiveLastVerified));
+            } catch (\Exception $e) {
+                // Keep due empty if effective last_verified is malformed.
+            }
+        }
+    }
+    if (!$hasRules || !$due) return 'unknown';
+    try {
+        $daysUntilDue = (int)$today->diff(new DateTimeImmutable($due))->format('%r%a');
+        if ($daysUntilDue < 0) return 'overdue';
+        if ($daysUntilDue <= 30) return 'due_soon';
+        if ($daysUntilDue <= 90) return 'upcoming';
+        return 'current';
+    } catch (\Exception $e) {
+        return 'unknown';
+    }
 }
 
 // ============================================================================
@@ -14137,6 +14177,37 @@ switch ($action) {
             jsonExit(['ok' => true, 'layer' => $layer, 'readiness' => $readiness]);
         }
 
+        // Free, read-only: same per-topic figures getReviewStatus computes into each row
+        // (ready_green/amber/blue/inherited/gray/pending, topic_count, authority_count), scoped
+        // to a handful of jurisdictions. Lets the batch runner refresh a state's Topics/Next
+        // step columns after generating for it without reloading the whole review table.
+    case 'getTopicReadiness': {
+            requireLegalMaint();
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $requested = array_values(array_filter(array_map(
+                static fn($k): string => preg_replace('/[^a-z0-9_\-\/]/', '', (string)$k),
+                (array)($params['jurisdictions'] ?? [])
+            )));
+            if (!$requested) jsonExit(['error' => 'Missing jurisdictions.'], 400);
+
+            $today = new DateTimeImmutable('today');
+            $topicKeys = manifestTopicKeys();
+            $topicCount = count($topicKeys);
+            $authorUid = isset($params['author_uid']) && is_numeric($params['author_uid']) ? (int)$params['author_uid'] : (int)($_SESSION['uid'] ?? 0);
+            $readiness = [];
+            foreach ($requested as $jKey) {
+                if (str_ends_with($jKey, '/default')) continue;
+                $rules = $layer === 'author' ? loadRulesJsonFromBase($jKey, authorBaseForUid($authorUid)) : loadRulesJson($jKey, 'system');
+                $rules = is_array($rules) ? $rules : [];
+                $effectiveLastVerified = effectiveRulesLastVerified($rules);
+                $status = reviewStatusForRules($rules, $today);
+                $summary = jurisdictionReadinessSummary($jKey, $layer, $topicKeys, $rules, $effectiveLastVerified, $status);
+                $readiness[$jKey] = array_merge(['topic_count' => $topicCount], $summary);
+            }
+            jsonExit(['ok' => true, 'layer' => $layer, 'readiness' => $readiness]);
+        }
+
     case 'checkSourceLinks': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
@@ -14818,7 +14889,7 @@ switch ($action) {
                             && !($fillMissingActs && !sourceDiscoveryTopicHasActSource($jKey, $layer, $topicLabel, $regimeKey))
                         ) {
                             $summary['skipped_already_reliable']++;
-                            $lastResult = ['topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already covered by a verified source'];
+                            $lastResult = ['jurisdiction' => $jKey, 'topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already covered by a verified source'];
                             $reportDiscoveryProgress('Already covered by a verified source — not searched again. ' . $position . '.');
                             $outcomes[] = array_merge($baseOutcome, [
                                 'status' => 'skipped_already_reliable',
@@ -14848,7 +14919,7 @@ switch ($action) {
                         $settled = $forceResearch ? null : sourceDiscoverySettledAnswer($jKey, $layer, $topicLabel, $regimeKey);
                         if ($settled !== null) {
                             $summary['skipped_recently_searched'] = ($summary['skipped_recently_searched'] ?? 0) + 1;
-                            $lastResult = ['topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already answered on ' . $settled['asked_on']];
+                            $lastResult = ['jurisdiction' => $jKey, 'topic_key' => $topicLabel . $regimeNote, 'outcome' => 'skipped', 'text' => 'Already answered on ' . $settled['asked_on']];
                             $reportDiscoveryProgress('Already answered on ' . $settled['asked_on'] . ' — not asked again. ' . $position . '.');
                             $outcomes[] = array_merge($baseOutcome, [
                                 'status' => 'skipped_recently_searched',
@@ -14906,6 +14977,7 @@ switch ($action) {
                         recordTopicDiscoveryStatus($jKey, $layer, $topicLabel, $found, $regimeKey);
 
                         $lastResult = [
+                            'jurisdiction' => $jKey,
                             'topic_key' => $topicLabel . $regimeNote,
                             'outcome' => $status === 'admitted' ? 'admitted' : ($status === 'no_authority_found' ? 'none' : 'failed'),
                             'text' => match (true) {
