@@ -1,9 +1,14 @@
 {
     "value": {
         "jurisdictions": [
-            "us/de"
+            "us/hi",
+            "us/id",
+            "us/il",
+            "us/in",
+            "us/ia",
+            "us/ks"
         ],
         "topics": []
     },
-    "updated_at": "2026-09-30T10:12:39-07:00"
+    "updated_at": "2026-09-30T13:25:25-07:00"
 }

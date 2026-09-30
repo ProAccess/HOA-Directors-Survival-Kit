@@ -3866,7 +3866,7 @@
         "us/dc": {
             "label": "us/dc",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -3914,7 +3914,31 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known. The current Title 29 was enacted by D.C. Law 18-378 and took effect Jan. 1, 2012, and the former Title 29 was recodified as Title 29A and repealed.",
                     "qualifier": "",
                     "bootstrap_status": "incomplete",
-                    "bootstrap_confidence": 0.5
+                    "bootstrap_confidence": 0.5,
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T13:19:09-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "General Cooperative Associations (Title 29, Chapter 9; other D.C. Code sections call it the District of Columbia Cooperative Association Act)",
+                            "authority": "D.C. Code § 29-902(2)",
+                            "url": "https://reesbroome.com/uploads/files/statutes/2024-DC-General-Cooperative-Association-Act-of-2010.pdf",
+                            "quote": "“Association” means a group enterprise incorporated under this chapter.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
                 }
             ],
             "bootstrap": {
@@ -4034,12 +4058,14 @@
                     "condominium": "confirmed",
                     "cooperative": "no_evidence"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T13:19:11-07:00"
         },
         "us/hi": {
             "label": "us/hi",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -4059,6 +4085,30 @@
                     "bootstrap_confidence": 0.93,
                     "evidence": [
                         {
+                            "claim": "Chapter 514B, Condominiums (Hawaii Revised Statutes; the chapter has a section 514B-1 titled \"Short title\", but its wording was not retrieved)",
+                            "authority": "HRS §514B-21",
+                            "url": "https://law.onecle.com/hawaii/title-28/chapter-514b/index.html",
+                            "quote": "This chapter applies to all condominiums created within this State after July 1, 2006.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T13:31:32-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    },
+                    "superseded_evidence": [
+                        {
                             "claim": "Condominium associations",
                             "authority": "HRS §514B-21 Applicability",
                             "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0514B/HRS_0514B-0021.htm",
@@ -4068,7 +4118,9 @@
                             "verification": {
                                 "status": "unreachable",
                                 "detail": "could not fetch https://www.capitol.hawaii.gov/hrscurrent/Vol12_Ch0501-0588/HRS0514B/HRS_0514B-0021.htm"
-                            }
+                            },
+                            "superseded_on": "2026-09-30",
+                            "superseded_because": "its page could not be read"
                         }
                     ]
                 },
@@ -4093,6 +4145,30 @@
                     "bootstrap_confidence": 0.88,
                     "evidence": [
                         {
+                            "claim": "Planned Community Associations (HRS Chapter 421J)",
+                            "authority": "HRS §421J-1",
+                            "url": "https://law.onecle.com/hawaii/title-23/chapter-421j/index.html",
+                            "quote": "This chapter shall apply to all planned community associations existing as of June 16, 1997 and all planned community associations created thereafter.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T14:08:11-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 1,
+                        "for_unreadable_proof": true
+                    },
+                    "superseded_evidence": [
+                        {
                             "claim": "Planned communities and homeowners associations",
                             "authority": "§421J-1 Scope",
                             "url": "https://www.capitol.hawaii.gov/hrscurrent/Vol08_Ch0401-0429/HRS0421J/HRS_0421J-0001.htm",
@@ -4102,7 +4178,9 @@
                             "verification": {
                                 "status": "unreachable",
                                 "detail": "could not fetch https://www.capitol.hawaii.gov/hrscurrent/Vol08_Ch0401-0429/HRS0421J/HRS_0421J-0001.htm"
-                            }
+                            },
+                            "superseded_on": "2026-09-30",
+                            "superseded_because": "its page could not be read"
                         }
                     ]
                 },
@@ -4127,6 +4205,30 @@
                     "bootstrap_confidence": 0.8,
                     "evidence": [
                         {
+                            "claim": "Cooperative Housing Corporations (HRS Chapter 421I; the chapter has no formal short title)",
+                            "authority": "HRS §421I-1",
+                            "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0421I.pdf",
+                            "quote": "As used in this chapter, unless otherwise indicated by the context, \"corporation\" means a cooperative housing corporation that:",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T13:32:07-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    },
+                    "superseded_evidence": [
+                        {
                             "claim": "Housing cooperatives",
                             "authority": "HRS §421I-1 Cooperative housing corporation; defined",
                             "url": "https://law.justia.com/codes/hawaii/title-23/chapter-421i/section-421i-1/",
@@ -4136,7 +4238,9 @@
                             "verification": {
                                 "status": "unreachable",
                                 "detail": "could not fetch https://law.justia.com/codes/hawaii/title-23/chapter-421i/section-421i-1/"
-                            }
+                            },
+                            "superseded_on": "2026-09-30",
+                            "superseded_because": "its page could not be read"
                         }
                     ]
                 }
@@ -4281,24 +4385,24 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-09-29T23:55:23-07:00",
+                "at": "2026-09-30T13:32:08-07:00",
                 "transient": true,
                 "blockers_plain": [
-                    "Chapter 514B, Condominiums (Hawaii Revised Statutes; the chapter has a section 514B-1 titled \"Short title\", but its wording was not retrieved) has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "Planned Community Associations (HRS Chapter 421J) has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "Cooperative Housing Corporations (HRS Chapter 421I; the chapter has no formal short title) has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                    "Planned Community Associations (HRS Chapter 421J) has a passage on file, but the page it cites did not respond, so the passage could not be checked."
                 ],
                 "acts": {
-                    "condominium": "unreachable",
+                    "condominium": "confirmed",
                     "planned_community": "unreachable",
-                    "cooperative": "unreachable"
+                    "cooperative": "confirmed"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T14:08:12-07:00"
         },
         "us/id": {
             "label": "us/id",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -4352,7 +4456,31 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Not fully determined. Section 55-3201 is the short title, and the Act was added in 2022 (ch. 323). Some provisions apply only to associations formed after July 1, 2025, and the family daycare section applies from July 1, 2024. The Act's own applicability language was not retrieved.",
                     "qualifier": "",
                     "bootstrap_status": "incomplete",
-                    "bootstrap_confidence": 0.6
+                    "bootstrap_confidence": 0.6,
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T13:32:29-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Homeowner's Association Act",
+                            "authority": "Idaho Code § 55-3203(7)(a)",
+                            "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3203/",
+                            "quote": "means any incorporated or unincorporated residential association",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
                 }
             ],
             "bootstrap": {
@@ -4472,12 +4600,14 @@
                     "condominium": "confirmed",
                     "planned_community": "no_evidence"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T13:32:29-07:00"
         },
         "us/il": {
             "label": "us/il",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "planned_community",
@@ -4497,18 +4627,28 @@
                     "bootstrap_confidence": 0.6,
                     "evidence": [
                         {
-                            "claim": "Planned communities and homeowners associations",
-                            "authority": "765 ILCS 160/1-75 (likely; content not displayed)",
-                            "url": "https://www.ilga.gov/legislation/ilcs/documents/076501600K1-75.htm",
-                            "quote": "",
-                            "checked_on": "2026-09-29",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "claim": "Common Interest Community Association Act",
+                            "authority": "765 ILCS 160/1-10",
+                            "url": "https://ilga.gov/legislation/ILCS/details?MajorTopic=RIGHTS+AND+REMEDIES&Chapter=PROPERTY&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&SeqStart=&ChapAct=FullText&Print=True",
+                            "quote": "Unless expressly provided otherwise herein, the provisions of this Act are applicable to all common interest community associations in this State.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
                             "verification": {
-                                "status": "incomplete",
-                                "detail": "evidence record needs both url and quote"
+                                "status": "ok",
+                                "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T13:43:59-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    }
                 }
             ],
             "bootstrap": {
@@ -4620,7 +4760,9 @@
                 "acts": {
                     "planned_community": "not_verified"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T13:43:59-07:00"
         },
         "us/in": {
             "label": "us/in",
@@ -4656,7 +4798,16 @@
                                 "detail": "could not fetch https://law.justia.com/codes/indiana/title-32/article-25/chapter-1/section-32-25-1-1/"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T14:00:55-07:00",
+                        "found": false,
+                        "reason": "No official page that displays IC 32-25-1-1 was retrieved, so I am not reporting a citation. The text I found is on non-official sites: Justia, law-firm sites, and a trade site. Justia's page and the law-firm pages give the text as 'This article applies to property if: (1) the sole owner of the property; or (2) all of the owners of the property; submit the property to this article by executing and No code publisher's page proved it either: The quote was not found on https://law.justia.com/codes/indiana/2022/title-32/article-25/chapter-1/section-32-25-1-1/ (could not fetch https://law.justia.com/codes/indiana/2022/title-32/article-25/chapter-1/section-32-25-1-1/).",
+                        "version": 4,
+                        "transient": true,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 },
                 {
                     "key": "planned_community",
@@ -4687,7 +4838,16 @@
                                 "detail": "could not fetch https://codes.findlaw.com/in/title-32-property/in-code-sect-32-25-5-1-1/"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T14:01:13-07:00",
+                        "found": false,
+                        "reason": "I found the provision, but only on non-official sites, and you asked for official government and legislative sources only. The provision is IC 32-25.5-1-1 (Applicability), which matches your applies_when summary. It appeared on Justia, FindLaw, LawServer and LegalFix. None of my searches returned a page from iga.in.gov or another Indiana government domain, so I can't give a URL or a verified quote No code publisher's page proved it either: The proposed section IC 32-25.5-1-1 does not belong to this act.",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 }
             ],
             "bootstrap": {

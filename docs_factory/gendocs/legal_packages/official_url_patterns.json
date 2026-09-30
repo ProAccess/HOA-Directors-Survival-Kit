@@ -382,5 +382,36 @@
             "evidence": 21,
             "ai_used": false
         }
+    },
+    "us/id": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 30-30-618 (https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH32/SECT30-30-618/)."
+            ],
+            "tests": [
+                {
+                    "citation": "Idaho Code \u00a7 55-3204(3)(a) (Homeowner's Association Act, Title 55, Chapter 32)",
+                    "section": "55-3204",
+                    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/",
+                    "passed": true
+                },
+                {
+                    "citation": "Idaho Code \u00a7 30-30-618(1) (Idaho Nonprofit Corporation Act, General standards for directors)",
+                    "section": "30-30-618",
+                    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH32/SECT30-30-618/",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-30T13:41:14-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T13:41:25-07:00",
+            "evidence": 21,
+            "ai_used": true
+        }
     }
 }

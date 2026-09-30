@@ -1789,6 +1789,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <small class="text-muted d-block mt-1">Set up and maintain jurisdiction source information.</small>
                         </div>
                     </div>
+                    <div id="topicsProgressArea" role="status" aria-live="polite" style="display:none;padding:8px 14px;border-bottom:2px solid #6f90b2;background:#faf6ff">
+                        <div id="topicsProgressRows"></div>
+                        <button type="button" id="btnTopicsProgressClear" class="btn btn-link btn-sm p-0 text-muted" style="display:none" onclick="_topicsProgressClearFinished()">Clear finished</button>
+                    </div>
                     <div id="sourcesSetupBody" style="padding:10px 10px 0 10px;display:block">
                         <div id="sourcesManagementSections" style="display:block">
                             <div class="border rounded p-2 mb-3" style="background:#ffffff;border-color:#c7d8ea">
@@ -3246,6 +3250,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _srcDetailJurisdiction = '';
         // Chosen in Sources, applied to Topics when that tab is next shown.
         let _ecPendingJurisdiction = '';
+        let _ecOpenReviewOnArrival = false;
         // Set when the user picks a jurisdiction in Topics, so Sources follows on return.
         let _ecJurisdictionPickedInTopics = false;
         let _activeAdaptiveTopicParamsEditor = null;
@@ -3769,7 +3774,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     optional: false
                 });
                 if (pending) steps.push({
-                    key: 'topics',
+                    key: 'topics_review',
                     text: 'Review ' + pending + ' drafted Adaptive Topic(s)',
                     why: 'Generated and waiting for a decision. Open \'View Language Review\' in the Topics tab to accept or reject each one.',
                     needs_person: true,
@@ -4031,18 +4036,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (key === 'search' || key === 'search_fill') {
                 await showSearchSetup();
-                _discoveryApplySelection([jKey], []);
-                const fill = document.getElementById('sourceDiscoveryFillActs');
-                if (fill && key === 'search_fill' && !fill.checked) {
-                    fill.checked = true;
-                    fill.dispatchEvent(new Event('change'));
-                }
                 document.getElementById('btnFindProposedSources')?.scrollIntoView({
                     behavior: 'smooth',
                     block: 'center'
                 });
                 return await _runSourceDiscoverySearch({
-                    confirm: true
+                    confirm: true,
+                    jurisdictions: [jKey],
+                    fillActs: key === 'search_fill'
                 });
             }
             if (key === 'review') {
@@ -4051,9 +4052,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (key === 'topics') {
-                _ecPendingJurisdiction = jKey;
-                _setAdminPref('ecJurisdiction', jKey);
-                document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-edit-content"]')?.click();
+                _goToTopicsToReview(jKey, false);
+            }
+            if (key === 'topics_review') {
+                _goToTopicsToReview(jKey, true);
             }
         }
 
@@ -6066,6 +6068,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 },
                 tickerOpLabel: opLabel,
             });
+            if (running) {
+                _topicsProgressStart(jKey, 'Generating Adaptive Topics for ' + _jurisdictionName(jKey) + (scopeLabel ? ' (' + scopeLabel + ')' : '') + batchText);
+            } else {
+                _topicsProgressEnd(jKey);
+            }
 
             // The panel is collapsed by default; expand it while running so the spinner/status
             // is actually visible instead of running silently behind the caret.
@@ -6089,6 +6096,129 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (controller) {
                 controller.abort();
             }
+        }
+
+        // Topics generation reports here, under the Setup & Maintenance heading and apart from the source
+        // checks' status lines, so both can run and be watched at once. One row per state being generated.
+        const _topicsProgress = new Map();
+        let _topicsProgressTimer = null;
+
+        function _topicsProgressStart(jKey, label) {
+            const state = _srcAccordionState[jKey] || {};
+            _topicsProgress.set(jKey, {
+                label,
+                // A default-level pass (us/default) is reviewed under the state the admin is working on.
+                reviewJKey: String(jKey).endsWith('/default') ? (_ecCurrentSynthesisJurisdiction() || jKey) : jKey,
+                startedAt: Date.now(),
+                status: 'running',
+                // Progress left by an earlier run on this state must not be shown as this run's.
+                staleProgress: state.checkRunProgress || null,
+                // A batch has its own Pause and Stop, so its rows get no Cancel of their own.
+                byBatch: !!(_estateHealthRun && _estateHealthRun.running && _estateHealthRun.synthesisJKey === jKey),
+            });
+            _renderTopicsProgress();
+        }
+
+        function _topicsProgressEnd(jKey) {
+            const e = _topicsProgress.get(jKey);
+            if (!e) return;
+            const o = _ecSynthesisOutcome(jKey);
+            // A cancelled pass records no outcome, so an older one must not be reported as this run's.
+            const fresh = !!o && Date.parse(String(o.updatedAt || '')) >= e.startedAt;
+            e.status = 'done';
+            e.count = fresh ? Number(o.generatedCount || 0) : 0;
+            e.ok = fresh && !!o.ok && e.count > 0;
+            e.severity = fresh ? String(o.severity || 'info') : 'warning';
+            e.message = !fresh ? 'Stopped before finishing. Saved progress is kept.' :
+                (e.ok ? e.count + ' topic draft(s) ready for review.' : String(o.message || 'Nothing was drafted.').split('\n')[0].slice(0, 240));
+            _renderTopicsProgress();
+        }
+
+        function _topicsProgressDetailHtml(jKey, e) {
+            if (e.status !== 'running') {
+                return '<strong>' + escapeHtml(_jurisdictionName(jKey)) + '</strong>: ' + escapeHtml(e.message);
+            }
+            const state = _srcAccordionState[jKey] || {};
+            const p = state.checkRunProgress && state.checkRunProgress !== e.staleProgress ? state.checkRunProgress : null;
+            const scopeMeta = state.synthesisScopeMeta || null;
+            const processed = Number(p && p.processed_count || 0);
+            const total = Number(p && p.total_count || 0);
+            const activity = _currentActivityLabel(p && p.current_activity).replace(/^Currently /, '');
+            const parts = [p ? _synthesisProgressLabel(processed, total, scopeMeta) : 'Starting\u2026', activity, _formatElapsed(Date.now() - e.startedAt)].filter(Boolean);
+            return '<strong>' + escapeHtml(e.label) + '</strong><div class="text-muted" style="font-size:0.9em">' + escapeHtml(parts.join(' \u00b7 ')) + '</div>' +
+                _renderProgressBar(p ? _synthesisProgressFraction(processed, total, scopeMeta) : 0);
+        }
+
+        function _topicsProgressShellHtml(jKey, e) {
+            if (e.status === 'running') {
+                return '<i class="fa fa-spinner fa-spin lp-status-spinner-xl" style="margin-top:2px"></i>' +
+                    '<div class="tp-detail" style="flex:1;min-width:0"></div>' +
+                    (e.byBatch ? '' : '<button type="button" class="btn btn-sm btn-outline-danger" onclick="_cancelCheckRun(\'' + jKey + '\')">Cancel</button>');
+            }
+            const icon = e.ok ? 'fa-check-circle text-success' : (e.severity === 'error' ? 'fa-exclamation-circle text-danger' : 'fa-info-circle text-warning-readable');
+            return '<i class="fa ' + icon + '" style="margin-top:3px"></i>' +
+                '<div class="tp-detail" style="flex:1;min-width:0"></div>' +
+                (e.ok ? '<button type="button" class="btn btn-sm btn-outline-primary" onclick="_goToTopicsToReview(\'' + escapeHtml(e.reviewJKey) + '\')"><i class="fa fa-arrow-right"></i> Go to Topics to Review</button>' : '') +
+                '<button type="button" class="btn btn-sm btn-link text-muted" onclick="_topicsProgressDismiss(\'' + jKey + '\')">Dismiss</button>';
+        }
+
+        // Rows are built once per status and only their text is refreshed, so a button is never
+        // replaced between the mouse going down and coming up on it.
+        function _renderTopicsProgress() {
+            const area = document.getElementById('topicsProgressArea');
+            const rowsEl = document.getElementById('topicsProgressRows');
+            if (!area || !rowsEl) return;
+            const entries = Array.from(_topicsProgress.entries());
+            const anyRunning = entries.some(([, e]) => e.status === 'running');
+            area.style.display = entries.length ? '' : 'none';
+            if (anyRunning && !_topicsProgressTimer) _topicsProgressTimer = setInterval(_renderTopicsProgress, 1000);
+            if (!anyRunning && _topicsProgressTimer) {
+                clearInterval(_topicsProgressTimer);
+                _topicsProgressTimer = null;
+            }
+            const wanted = new Set();
+            for (const [jKey, e] of entries) {
+                const id = 'topics-progress-' + _safeId(jKey);
+                wanted.add(id);
+                let row = document.getElementById(id);
+                if (!row || row.dataset.status !== e.status) {
+                    const fresh = document.createElement('div');
+                    fresh.id = id;
+                    fresh.dataset.status = e.status;
+                    fresh.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin:4px 0';
+                    fresh.innerHTML = _topicsProgressShellHtml(jKey, e);
+                    if (row) row.replaceWith(fresh);
+                    else rowsEl.appendChild(fresh);
+                    row = fresh;
+                }
+                const detail = row.querySelector('.tp-detail');
+                if (detail) detail.innerHTML = _topicsProgressDetailHtml(jKey, e);
+            }
+            Array.from(rowsEl.children).forEach(row => {
+                if (!wanted.has(row.id)) row.remove();
+            });
+            const clearBtn = document.getElementById('btnTopicsProgressClear');
+            if (clearBtn) clearBtn.style.display = entries.filter(([, e]) => e.status !== 'running').length >= 2 ? '' : 'none';
+        }
+
+        function _topicsProgressDismiss(jKey) {
+            _topicsProgress.delete(jKey);
+            _renderTopicsProgress();
+        }
+
+        function _topicsProgressClearFinished() {
+            for (const [jKey, e] of Array.from(_topicsProgress.entries())) {
+                if (e.status !== 'running') _topicsProgress.delete(jKey);
+            }
+            _renderTopicsProgress();
+        }
+
+        function _goToTopicsToReview(jKey, openReview = true) {
+            _ecPendingJurisdiction = jKey;
+            _ecOpenReviewOnArrival = openReview;
+            _setAdminPref('ecJurisdiction', jKey);
+            document.querySelector('#lpTabs a[data-toggle="tab"][href="#tab-edit-content"]')?.click();
+            _ecToggleLangSynthesisCollapse(true);
         }
 
         function renderAIPhase0Status(data) {
@@ -9663,7 +9793,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Repairs one subject per request: a group can be dozens of paid searches, and a single
         // long request would risk timing out with no feedback and no record of what was done.
         async function _runSourceIntegrityRepair(jKey, groupIndex) {
-            _discoveryFollowJurisdiction(jKey);
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
@@ -9728,8 +9857,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // One source per request: each split reads several pages and makes several small AI checks.
         async function _runSourceSplit(jKey, opts = {}) {
             const auto = !!opts.auto;
-            // Auto callers follow the jurisdiction themselves, or (batch runs) must keep their selection.
-            if (!auto) _discoveryFollowJurisdiction(jKey);
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
@@ -9934,7 +10061,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // nothing and finishes the job for any state that has some, so spending is never the
         // opening move, and the cost is stated before it is authorised.
         async function _runConfirmJurisdictionActs(jKey, withSearch = false) {
-            _discoveryFollowJurisdiction(jKey);
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             if (state.confirmActsRunning) return;
@@ -10106,7 +10232,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // its report reflects what the first two steps just found) and ends in one verdict,
         // instead of three separately-timestamped partial answers.
         async function _runFullSourceHealthCheck(jKey) {
-            _discoveryFollowJurisdiction(jKey);
             const safeId = _safeId(jKey);
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             if (state.fullCheckRunning) return;
@@ -10602,6 +10727,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     checked_at: '',
                     records: []
                 };
+                // The Topics tab's level summary counts these, not checkRun; leaving them stale made a
+                // state with drafts waiting read "No review records" after a batch generated them.
+                state.checkPanelRecords = data.records || [];
 
                 const langLoadNote = document.getElementById('ecLangLoadNote');
                 if (langLoadNote) {
@@ -10800,7 +10928,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         async function _runSynthesisPass(jKey, synthesisScope = 'all', synthesisTarget = '', forceRegenerate = false, skipConfirm = false, suppressAlert = false, onlyMissingOrStale = false) {
-            _discoveryFollowJurisdiction(jKey);
             const bail = (reasonCode, message, severity = 'warning') => {
                 console.warn('[synthesis] bailed for', jKey, '->', message);
                 _ecSetSynthesisOutcome(jKey, {
@@ -11275,7 +11402,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         document.getElementById('ecJurisdiction').addEventListener('change', (e) => {
             _ecPendingJurisdiction = '';
             if (_ecSelectJurisdiction(e.target.value)) _ecJurisdictionPickedInTopics = true;
-            _discoveryFollowJurisdiction(e.target.value);
         });
         document.getElementById('ecCategoryFilter').addEventListener('change', _renderEcGrid);
         document.getElementById('ecTopicFilter').addEventListener('input', _renderEcGrid);
@@ -12742,7 +12868,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (!stored) return false;
             _toggleSourcesSetupSection(true);
-            _discoveryApplySelection(stored.jurisdictions || [], stored.topic_keys || []);
             _renderSourceDiscoveryResults(stored.data);
             await _screenSourceDiscoveryDuplicates(stored.jurisdictions || [], stored.data.layer || 'system');
             setTimeout(() => document.getElementById('sourceDiscoveryResultWrap')?.scrollIntoView({
@@ -13054,23 +13179,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _discoveryRefreshPreview();
         }
 
-        // The search setup follows the state last worked on; a remembered selection once sent a
-        // Florida search to Oregon. Fallback levels are skipped: generation touches them in passing.
-        function _discoveryFollowJurisdiction(jKey) {
-            jKey = String(jKey || '').trim();
-            if (!jKey || jKey.endsWith('/default')) return;
-            // A batch works through the selection; narrowing it to the current state would drop the rest.
-            if (_estateHealthRun && _estateHealthRun.running) return;
-            const current = _discoverySelection.jurisdictions || [];
-            if (current.length === 1 && current[0] === jKey) return;
-            _discoveryApplySelection([jKey], _discoverySelection.topics || []);
-            const status = document.getElementById('sourceDiscoveryStatus');
-            if (status) {
-                status.className = 'text-muted';
-                status.textContent = 'Search setup now targets ' + jKey + ', the jurisdiction you last worked on. Use Select Jurisdictions… to change it.';
-            }
-        }
-
         // Says what the next search will do before anything is paid for. Free: it counts what is on
         // file using the same skip rules the search applies.
         let _discoveryPreviewTimer = null;
@@ -13147,6 +13255,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return 'lp_estate_health_last_run';
         }
 
+        // Two tabs can each have their own batch paused or just-finished at once, so both the
+        // paused-run and last-run slots are registries keyed by that run's own jurisdiction set
+        // and layer — never a single global slot one tab's save could overwrite another's.
+        function _estateHealthRunKey(jurisdictions, layer) {
+            const norm = (layer === 'author' ? 'author' : 'system') + '|' + (jurisdictions || []).slice().sort().join(',');
+            let hash = 0;
+            for (let i = 0; i < norm.length; i++) {
+                hash = (Math.imul(31, hash) + norm.charCodeAt(i)) | 0;
+            }
+            return (hash >>> 0).toString(36);
+        }
+
+        function _estateHealthLoadRegistry(storageKey) {
+            try {
+                const parsed = JSON.parse(_safeStorageGet(storageKey) || '{}');
+                return (parsed && typeof parsed === 'object') ? parsed : {};
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function _estateHealthSaveRegistry(storageKey, registry) {
+            _safeStorageSet(storageKey, JSON.stringify(registry));
+        }
+
         // messageHtml must already be escaped.
         function _estateHealthStatusHtml(messageHtml, fraction) {
             return '<span style="display:inline-flex;align-items:center;min-width:320px">' +
@@ -13159,13 +13292,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _estateHealthRenderLastRun() {
             const statusEl = document.getElementById('estateHealthStatus');
             if (!statusEl || (_estateHealthRun && _estateHealthRun.running)) return;
-            let last = null;
-            try {
-                last = JSON.parse(_safeStorageGet(_estateHealthLastRunKey()) || 'null');
-            } catch (_) {}
-            const key = list => (list || []).slice().sort().join(',');
             const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
-            if (last && Array.isArray(last.jurisdictions) && last.layer === layer && key(last.jurisdictions) === key(_discoverySelection.jurisdictions)) {
+            const last = _estateHealthLoadRegistry(_estateHealthLastRunKey())[_estateHealthRunKey(_discoverySelection.jurisdictions, layer)] || null;
+            if (last && Array.isArray(last.jurisdictions)) {
                 statusEl.innerHTML = '<span class="text-success"><i class="fa fa-check-circle"></i> Checked ' + last.jurisdictions.length +
                     ' jurisdiction(s) \u00b7 ' + fmtDate(last.at) + '</span>';
                 statusEl.dataset.lastRun = '1';
@@ -13176,36 +13305,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _estateHealthSaveProgress(run) {
-            _safeStorageSet(_estateHealthStorageKey(), JSON.stringify({
+            const registry = _estateHealthLoadRegistry(_estateHealthStorageKey());
+            registry[_estateHealthRunKey(run.jurisdictions, run.layer)] = {
                 jurisdictions: run.jurisdictions,
                 layer: run.layer,
                 checks: run.checks,
                 index: run.index,
                 total: run.jurisdictions.length,
                 savedAt: new Date().toISOString(),
-            }));
+            };
+            _estateHealthSaveRegistry(_estateHealthStorageKey(), registry);
         }
 
-        function _estateHealthClearProgress() {
-            _safeStorageSet(_estateHealthStorageKey(), '');
+        function _estateHealthClearProgress(jurisdictions, layer) {
+            const registry = _estateHealthLoadRegistry(_estateHealthStorageKey());
+            delete registry[_estateHealthRunKey(jurisdictions, layer)];
+            _estateHealthSaveRegistry(_estateHealthStorageKey(), registry);
         }
 
-        function _estateHealthLoadSavedProgress() {
-            const raw = _safeStorageGet(_estateHealthStorageKey());
-            if (!raw) return null;
-            try {
-                const parsed = JSON.parse(raw);
-                if (parsed && Array.isArray(parsed.jurisdictions) && parsed.index < parsed.total) return parsed;
-            } catch (_) {
-                // Fall through to null below.
-            }
-            return null;
+        function _estateHealthLoadSavedProgress(jurisdictions, layer) {
+            const entry = _estateHealthLoadRegistry(_estateHealthStorageKey())[_estateHealthRunKey(jurisdictions, layer)];
+            return (entry && Array.isArray(entry.jurisdictions) && entry.index < entry.total) ? entry : null;
+        }
+
+        function _estateHealthCurrentLayer() {
+            return document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
         }
 
         function _estateHealthShowResumeBanner() {
             const wrap = document.getElementById('estateHealthResumeWrap');
             if (!wrap) return;
-            const saved = _estateHealthLoadSavedProgress();
+            const jurisdictions = _discoverySelection.jurisdictions;
+            const layer = _estateHealthCurrentLayer();
+            const saved = _estateHealthLoadSavedProgress(jurisdictions, layer);
             if (!saved) {
                 wrap.style.display = 'none';
                 wrap.innerHTML = '';
@@ -13215,11 +13347,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             wrap.innerHTML = '<span class="text-muted">An earlier check stopped at jurisdiction ' +
                 (saved.index + 1) + ' of ' + saved.total + '.</span> ' +
                 '<button type="button" class="btn btn-sm btn-outline-secondary ml-1" onclick="_resumeEstateHealthRun()">Resume</button> ' +
-                '<button type="button" class="btn btn-sm btn-link text-muted" onclick="_estateHealthClearProgress();_estateHealthShowResumeBanner();">Dismiss</button>';
+                '<button type="button" class="btn btn-sm btn-link text-muted" onclick="_dismissEstateHealthProgress()">Dismiss</button>';
+        }
+
+        // The literal jurisdiction list can't be embedded in the onclick markup above (its JSON
+        // quoting would break the HTML attribute), so this re-reads the current selection instead -
+        // safe because the banner it dismisses was itself looked up from that same selection.
+        function _dismissEstateHealthProgress() {
+            _estateHealthClearProgress(_discoverySelection.jurisdictions, _estateHealthCurrentLayer());
+            _estateHealthShowResumeBanner();
         }
 
         function _resumeEstateHealthRun() {
-            const saved = _estateHealthLoadSavedProgress();
+            const saved = _estateHealthLoadSavedProgress(_discoverySelection.jurisdictions, _estateHealthCurrentLayer());
             if (saved) _runEstateSourceChecks({
                 resumeFrom: saved
             });
@@ -13721,12 +13861,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. \'Resume\' to continue.</span>'));
             }
             if (finishedAll) {
-                _estateHealthClearProgress();
-                _safeStorageSet(_estateHealthLastRunKey(), JSON.stringify({
+                _estateHealthClearProgress(jurisdictions, layer);
+                const lastRegistry = _estateHealthLoadRegistry(_estateHealthLastRunKey());
+                lastRegistry[_estateHealthRunKey(jurisdictions, layer)] = {
                     jurisdictions: jurisdictions,
                     layer: layer,
                     at: new Date().toISOString()
-                }));
+                };
+                _estateHealthSaveRegistry(_estateHealthLastRunKey(), lastRegistry);
                 _estateHealthRenderLastRun();
             } else {
                 _estateHealthSaveProgress(run);
@@ -14144,14 +14286,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // run that was stopped, or an act added since, leaves real searches owed.
         async function _runSourceDiscoverySearch(opts = {}) {
             if (!btnFindProposedSources || btnFindProposedSources.disabled) return;
-            const jurisdictions = _discoverySelection.jurisdictions.slice();
-            const topicKeys = _discoverySelection.topics.slice();
+            // A one-off scope (a row's own Next step) searches just those states and ignores the panel's
+            // group, topics and options, so the group stays exactly as the admin chose it.
+            const scoped = Array.isArray(opts.jurisdictions);
+            const jurisdictions = scoped ? opts.jurisdictions.slice() : _discoverySelection.jurisdictions.slice();
+            const topicKeys = scoped ? [] : _discoverySelection.topics.slice();
+            const groupSize = _discoverySelection.jurisdictions.filter(j => !jurisdictions.includes(j)).length;
+            const scopeNote = scoped ?
+                ' This was a one-off search for ' + jurisdictions.join(', ') + ' only' +
+                (groupSize ? '; the other ' + groupSize + ' selected state(s) were not searched.' : '.') : '';
             const status = document.getElementById('sourceDiscoveryStatus');
             const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
             const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
             const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
-            const forceResearch = !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
-            const fillMissingActs = !!document.getElementById('sourceDiscoveryFillActs')?.checked;
+            const forceResearch = scoped ? false : !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
+            const fillMissingActs = scoped ? !!opts.fillActs : !!document.getElementById('sourceDiscoveryFillActs')?.checked;
             let progressTimer = null;
             if (!jurisdictions.length) {
                 if (status) {
@@ -14176,7 +14325,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (planned === 0) {
                 if (status) {
                     status.className = 'text-success';
-                    status.textContent = 'Nothing to search: every selected subject already has a verified source or was answered by an earlier search, and nothing has changed since that could alter the answer.';
+                    status.textContent = 'Nothing to search: every selected subject already has a verified source or was answered by an earlier search, and nothing has changed since that could alter the answer.' + scopeNote;
                 }
                 const previous = await _sourceDiscoveryRecentDuplicateSearch(jurisdictions, topicKeys);
                 if (previous) {
@@ -14191,7 +14340,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (opts.confirm) {
                 const count = planned === null ? 'some' : ('about ' + planned);
-                if (!confirm('Search ' + jurisdictions.join(', ') + ' for missing sources?\n\n' +
+                const question = scoped ?
+                    'Search ' + jurisdictions.join(', ') + ' only for missing sources?' + (groupSize ? '\n\nYour ' + groupSize + ' other selected state(s) are not searched and stay selected.' : '') :
+                    'Search ' + jurisdictions.join(', ') + ' for missing sources?';
+                if (!confirm(question + '\n\n' +
                         'This makes ' + count + ' paid search(es). Subjects that already have a verified source, or were answered by an earlier search, are skipped.')) return false;
             }
 
@@ -14262,7 +14414,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         msg += ' Warning: these results could not be saved for later restore — reloading this page now will lose them.';
                     }
                     status.className = (!resultsSaved || wasCanceled || truncated > 0 || healthNeedsLook > 0) ? 'text-warning-readable' : 'text-success';
-                    status.textContent = msg;
+                    status.textContent = msg + scopeNote;
                 }
                 await loadReviewStatus();
             } catch (e) {
@@ -16649,7 +16801,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (resume) openJurisdictionInSources(resume);
             } else if (target === '#tab-edit-content') {
                 ecInitTab();
-                if (_ecPendingJurisdiction && _ecSelectJurisdiction(_ecPendingJurisdiction)) _ecPendingJurisdiction = '';
+                if (_ecPendingJurisdiction && _ecSelectJurisdiction(_ecPendingJurisdiction)) {
+                    _ecPendingJurisdiction = '';
+                    // Arriving from a 'Go to Topics to Review' button: show the drafts rather than a blank panel.
+                    if (_ecOpenReviewOnArrival) {
+                        _ecOpenReviewOnArrival = false;
+                        _ecShowAllReviewLevels(true, null, 'review');
+                    }
+                }
             } else if (target === '#tab-cache') {
                 if (!cacheLoaded) loadCacheStats();
                 if (!occurrenceCacheLoaded) loadOccurrenceCacheList();
@@ -16954,7 +17113,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             caret.classList.toggle('fa-caret-down', expand);
             if (expand) {
                 const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
-                if (!state.checkRun) {
+                // A run that finished elsewhere (a batch) leaves checkRun set but the panel never moved here.
+                const host = document.getElementById('check-panel-host-' + safeId);
+                if (!state.checkRun || (host && !host.childElementCount)) {
                     await _ecEnsureLanguageSynthesisScaffolding(jKey);
                     await _showCheckPanel(jKey, false);
                     _ecUpdateReviewLevelSummary(jKey);

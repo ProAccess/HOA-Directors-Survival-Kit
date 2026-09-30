@@ -7790,6 +7790,68 @@ function effectiveRulesLastVerified(array $rules): string
     return $latestTs > 0 ? date('c', $latestTs) : '';
 }
 
+// Advisory lock so two browser tabs (or two admins) can't run conflicting write operations
+// against the same jurisdiction's files at once - the real risk two tabs batching OVERLAPPING
+// states introduced. Atomic create ('x' mode fails if the file already exists) avoids a
+// check-then-write race between two requests arriving at the same instant. A lock older than
+// LOCK_STALE_SECS is presumed abandoned (a crashed tab, or a PHP process killed mid-request
+// before its shutdown function could run) and is cleared so a stuck lock can't wedge a
+// jurisdiction forever. register_shutdown_function releases it on every exit path -
+// jsonExit()'s exit, a thrown exception, or a fatal error - without needing a release call at
+// every return site.
+function acquireJurisdictionRunLock(string $jKey, string $layer): array
+{
+    // Must exceed the longest legitimate single request: the client aborts a synthesis run at
+    // 90 minutes (absoluteTimeoutMs in _runSynthesisPass), so a shorter window would let a second
+    // tab reclaim the lock of a run that is still working.
+    $staleSecs = 6300;
+    $safeKey = preg_replace('/[^a-z0-9_\-]/', '_', strtolower($jKey . '__' . $layer));
+    $dir = __DIR__ . '/../gendocs/legal_packages/cache/locks';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $path = $dir . '/' . $safeKey . '.lock';
+
+    if (is_file($path)) {
+        $raw = @file_get_contents($path);
+        $info = is_string($raw) ? json_decode($raw, true) : null;
+        $age = is_array($info) ? (time() - (int)($info['started_at'] ?? 0)) : PHP_INT_MAX;
+        if ($age >= $staleSecs) {
+            @unlink($path);
+        }
+    }
+
+    $handle = @fopen($path, 'x');
+    if ($handle === false) {
+        $raw = @file_get_contents($path);
+        $info = is_string($raw) ? json_decode($raw, true) : null;
+        return ['ok' => false, 'held_since' => is_array($info) ? (string)($info['started_at_iso'] ?? '') : ''];
+    }
+    fwrite($handle, json_encode(['started_at' => time(), 'started_at_iso' => date('c'), 'pid' => getmypid()]));
+    fclose($handle);
+    register_shutdown_function(static function () use ($path) {
+        @unlink($path);
+    });
+    return ['ok' => true];
+}
+
+// Every write-side action for one jurisdiction calls this right after auth/param validation.
+// $jKeys may be one key or several (runAiSourceDiscovery can search multiple jurisdictions in
+// one request); locking every requested key up front means a conflict is reported before any
+// work starts, not partway through.
+function requireJurisdictionRunLock(array|string $jKeys, string $layer): void
+{
+    foreach ((array)$jKeys as $jKey) {
+        $lock = acquireJurisdictionRunLock((string)$jKey, $layer);
+        if (!$lock['ok']) {
+            jsonExit([
+                'error' => (string)$jKey . ' is already being worked on in another tab or by another admin' .
+                    ($lock['held_since'] !== '' ? ' (since ' . $lock['held_since'] . ')' : '') . '. Try again in a moment.',
+                'code' => 'jurisdiction_locked',
+                'jurisdiction' => $jKey,
+            ], 409);
+        }
+    }
+}
+
 // Same due-date/status determination getReviewStatus uses for its rows, factored out so
 // a lightweight per-jurisdiction refresh (getTopicReadiness) doesn't need its own copy.
 function reviewStatusForRules(array $rules, DateTimeImmutable $today): string
@@ -11183,6 +11245,7 @@ switch ($action) {
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
             if ($requireAi && empty($ai_api_key)) {
                 jsonExit(['error' => 'Force regeneration requires AI_API_KEY to be configured for this web request.'], 503);
             }
@@ -13701,6 +13764,7 @@ switch ($action) {
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             if ($layer === 'system') requireSystemLegalMaint();
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
 
             require_once __DIR__ . '/source_integrity.php';
             // Settled before reporting, so the report never lists a defect that no action can
@@ -13890,6 +13954,7 @@ switch ($action) {
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            requireJurisdictionRunLock($jKey, 'system');
             $allowSearch = !empty($params['search']);
             // Automatic runs (from the health check) never repeat the general search once it has run.
             $automatic = !empty($params['auto']);
@@ -14014,6 +14079,7 @@ switch ($action) {
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             if ($layer === 'system') requireSystemLegalMaint();
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
 
             require_once __DIR__ . '/source_integrity.php';
             $contents = sourceIntegrityRebuildContentsPageLinks($jKey, $layer);
@@ -14111,6 +14177,7 @@ switch ($action) {
             if ($layer === 'system') requireSystemLegalMaint();
             $index = is_numeric($params['source_index'] ?? null) ? (int)$params['source_index'] : -1;
             if (!$jKey || $index < 0) jsonExit(['error' => 'Missing jurisdiction or source.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
 
             require_once __DIR__ . '/source_split.php';
             $client = makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
@@ -14126,6 +14193,7 @@ switch ($action) {
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             if ($layer === 'system') requireSystemLegalMaint();
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
             if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
 
             $client = makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
@@ -14214,6 +14282,7 @@ switch ($action) {
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             if ($layer === 'system') requireSystemLegalMaint();
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
 
             $base = $layer === 'system' ? systemBase() : authorBase();
             $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
@@ -14713,6 +14782,7 @@ switch ($action) {
             if (count($jurisdictionKeys) === 0) {
                 jsonExit(['error' => 'Select at least one jurisdiction before finding sources.'], 400);
             }
+            requireJurisdictionRunLock(array_keys($jurisdictionKeys), $layer);
 
             $policy = sourceDiscoveryPolicy();
             $availableTopics = sourceDiscoveryTopicDefinitions($requestedTopics);

@@ -279,6 +279,19 @@ With states ticked, click 'Run Next Steps for Selected' above the table. A dialo
 
 Steps that need a person, such as reviewing proposed sources or confirming acts the app could not settle, are skipped rather than waited on. When the run ends, a 'What's next' list shows what is left for each state, with the people-only steps first. Progress appears in 'Setup & Maintenance', where you can pause, stop, or later resume the run.
 
+Drafting Adaptive Topics reports in its own strip directly under the 'Setup & Maintenance' heading, apart from the source checks and searches, so you can watch both at once. It shows one line per state being drafted, with a progress bar and the topic in hand; it stays visible when 'Setup & Maintenance' is collapsed, and it is hidden when nothing is being drafted. When a state finishes, its line reads "N topic draft(s) ready for review" with a 'Go to Topics to Review' button that opens that state in the Topics tab. Use 'Dismiss' (or 'Clear finished') to remove finished lines. The strip appears on the Review Status tab only; the Topics tab keeps its own progress display.
+
+**Your ticked group stays put.** Only the column-1 checkboxes and 'Select Jurisdictions…' change which states are ticked. Working on one state never changes them: you can click a row's Next step, run 'Check Source Health' or generate topics on a single state's page, or pick a state in the Topics tab, and the group is still there to run afterward. A row's 'Search for missing sources' searches only that state, after a confirmation that says so, and the status line afterward says the other ticked states were not searched. A one-off search also ignores the panel's 'Also re-search' and 'Also search each act' options, which belong to group searches. 'Show Last Source Search' reopens the results without changing the ticked states. If you ran a one-off search and then want the group searched, use 'New Search for Official Sources' in 'Setup & Maintenance'.
+
+### Working On Several States At Once, In Separate Tabs
+
+You can work on different states at the same time by opening this page in more than one browser tab — one tab per state, or one tab per group of states run through 'Check Health of Selected Sources' or 'Run Next Steps for Selected'. Each tab tracks its own progress, so pausing or stopping in one tab does not affect another.
+
+Keep two things in mind:
+
+- **Give each tab its own states.** Working on the *same* state in two tabs at once is not supported: the app will refuse the second tab's request for that state with a message that it is "already being worked on in another tab or by another admin," rather than risk the two tabs overwriting each other's changes. If you see that message, wait a short while and try again — the first tab is still working on it. Splitting states across tabs so none overlap avoids the message entirely.
+- **A handful of tabs at a time, not dozens.** Four tabs is a reasonable practical limit. Beyond that, the browser itself limits how many requests it will make to the site at once, and a state's health check or topic generation already takes a while on its own; running many at once mostly makes each one slower rather than saving time. Running several states also means the AI is billing for all of them at once — if the provider starts refusing requests because of that, each tab will report it separately, the same message you would see in one tab alone.
+
 ### Quick Reference: Symptom To Likely Cause
 
 | You see | Likely cause | What to do |
@@ -292,6 +305,7 @@ Steps that need a person, such as reviewing proposed sources or confirming acts 
 | A search ends with "N item(s) need a look" | The automatic check found something in the saved sources | Open that jurisdiction's Sources accordion; the report is already there |
 | Accepted text is greyed out | The review is settled and locked for the audit trail | Edit the topic directly, or regenerate it for a new recommendation |
 | A red dot on a topic cell | The topic has text but no confirmed source at that level | Confirm a source in the Jurisdiction Sources tab, then regenerate or review the text |
+| "Already being worked on in another tab or by another admin" | Two tabs (or two admins) tried to act on the same state at the same time | Wait a short while and try again; work that state from one tab only |
 
 ## Chapter Draft Outline
 
