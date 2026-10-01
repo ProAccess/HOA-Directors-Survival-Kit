@@ -1,0 +1,19 @@
+{
+    "run_id": "run_117df5def60496ff",
+    "checked_at": "2026-10-01T00:07:37-07:00",
+    "jurisdiction": "us/nm",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": null,
+    "context_key": "",
+    "record_count": 0,
+    "completed_count": 0,
+    "total_count": 35,
+    "status": "completed",
+    "run_mode": "evidence_only",
+    "records": [],
+    "updated_at": "2026-10-01T00:07:37-07:00",
+    "sources_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "evidence_fingerprint": "98c482fa03b546fec50ade6a314857ec34a9fa7212d4cfe164b029cdf1fb1248"
+}

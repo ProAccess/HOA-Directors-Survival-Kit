@@ -1948,7 +1948,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <button type="button" class="btn btn-sm btn-outline-danger" id="btnEstateHealthStop" style="display:none" title="Stop immediately, without finishing the jurisdiction in progress.">
                                         <i class="fa fa-stop"></i> Stop
                                     </button>
-                                    <span id="estateHealthStatus" class="text-muted" style="font-size:0.84em"></span>
+                                    <span id="estateHealthStatus" class="text-muted" style="font-size:0.84em;flex:1 1 320px;min-width:0"></span>
                                 </div>
                                 <div id="estateHealthLog" style="font-size:0.84em;margin-top:8px;max-height:220px;overflow-y:auto"></div>
                             </div>
@@ -3274,6 +3274,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 body: JSON.stringify(body),
                 signal: options.signal || undefined
             });
+            // Only a lost sign-in answers 401 here (a missing permission is 403), and an expired one is
+            // redirected to the login page. Either way every later call would fail, so say so once.
+            if (resp.status === 401 || (resp.redirected && /\/login\.php/.test(resp.url))) {
+                _sessionEnded();
+                const ended = new Error('Your sign-in has ended. Sign in again, then reload this page.');
+                ended.name = 'SessionExpired';
+                throw ended;
+            }
             const text = await resp.text();
             let data;
             try {
@@ -3288,6 +3296,60 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Set when a request in progress was refused for an account reason; automatic steps stop on it.
         let _aiAccountBlocked = false;
+
+        // True while something long is working: a group run, a source search, topic drafting, or a check.
+        function _longRunActive() {
+            if (typeof _estateHealthRun !== 'undefined' && _estateHealthRun && _estateHealthRun.running) return true;
+            if (_sourceDiscoveryActiveProgressId) return true;
+            if (Array.from(_topicsProgress.values()).some(e => e.status === 'running')) return true;
+            return Object.values(_srcAccordionState).some(s => s && (s.checkRunning || s.fullCheckRunning || s.linkCheckRunning || s.integrityRunning));
+        }
+
+        // The sign-in expires after 2 idle hours (server) and PHP clears idle session files sooner still. A running
+        // search or draft already refreshes it through its progress polls, but a ping every few minutes makes that
+        // certain, and only while work is running: an idle page still times out as before.
+        let _sessionEndedShown = false;
+
+        function _sessionEnded() {
+            if (_sessionEndedShown) return;
+            _sessionEndedShown = true;
+            // A group run stops cleanly here, so 'Resume' picks it up after signing in again.
+            if (typeof _estateHealthRun !== 'undefined' && _estateHealthRun && _estateHealthRun.running) _estateHealthRun.pauseRequested = true;
+            const el = document.createElement('div');
+            el.id = 'sessionEndedBanner';
+            el.setAttribute('role', 'alert');
+            el.className = 'alert alert-danger';
+            el.style.cssText = 'position:sticky;top:0;z-index:1051;border-radius:0;border-left:6px solid #a71d2a;margin-bottom:0';
+            el.innerHTML = '<i class="fa fa-lock"></i> <strong>Your sign-in ended at ' + escapeHtml(new Date().toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })) + '.</strong> Work in progress cannot continue. Sign in again in another tab, then reload this page; a group run that was stopped can be continued with \'Resume\'. Anything already saved is kept.';
+            document.body.prepend(el);
+        }
+
+        setInterval(async () => {
+            if (_sessionEndedShown || !_longRunActive()) return;
+            try {
+                const r = await fetch('/check_session.php', {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        check: 'session'
+                    })
+                });
+                if (r.redirected && /\/login\.php/.test(r.url)) {
+                    _sessionEnded();
+                    return;
+                }
+                const j = await r.json();
+                if (j && j.valid === false) _sessionEnded();
+            } catch (_) {
+                // A failed ping proves nothing; the next real request decides.
+            }
+        }, 4 * 60 * 1000);
 
         // Every response says whether the AI account currently has a problem, so this both shows and clears the notice.
         function _aiAccountNote(data) {
@@ -3764,7 +3826,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     amber,
                     blue,
                     gray,
-                    pending
+                    review
                 } = _reviewTopicCounts(jKey);
                 if (blue) steps.unshift({
                     key: 'topics',
@@ -3773,9 +3835,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     needs_person: false,
                     optional: false
                 });
-                if (pending) steps.push({
+                if (review) steps.push({
                     key: 'topics_review',
-                    text: 'Review ' + pending + ' drafted Adaptive Topic(s)',
+                    text: 'Review ' + review + ' drafted Adaptive Topic(s)',
                     why: 'Generated and waiting for a decision. Open \'View Language Review\' in the Topics tab to accept or reject each one.',
                     needs_person: true,
                     optional: false
@@ -3802,6 +3864,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 amber,
                 blue,
                 pending,
+                // Every draft awaiting a decision, including topics that already have a written file.
+                review: Number(row.review_pending || 0),
                 gray: Math.max(0, Number(row.topic_count || 0) - Number(row.ready_green || 0) - amber - blue - pending - Number(row.ready_inherited || 0))
             };
         }
@@ -4386,12 +4450,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const blue = Number(r.ready_blue || 0);
             const inherited = Number(r.ready_inherited || 0);
             const gray = Number(r.ready_gray || 0);
-            const pending = Number(r.ready_pending || 0);
+            const review = Number(r.review_pending || 0);
             return 'Topics: ' + green + ' of ' + total + ' written for this jurisdiction' +
                 (inherited ? ', ' + inherited + ' correctly inherited from the nation or global guidance (complete - no local copy needed, and writing one would block later improvements to that guidance from reaching here)' : '') +
                 (amber ? ', ' + amber + ' activated but stale - the package review is overdue and a source was reverified since generation (regenerate recommended)' : '') +
                 (blue ? ', ' + blue + ' accepted but not yet activated' : '') +
-                (pending ? ', ' + pending + ' drafted and awaiting review in the Topics tab' : '') +
+                (review ? ', ' + review + ' drafted and awaiting review in the Topics tab (some may already have a written version)' : '') +
                 (gray ? ', ' + gray + ' not yet generated at any level' : '') + '.';
         }
 
@@ -4470,6 +4534,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const blue = Number(r.ready_blue || 0);
             const inherited = Number(r.ready_inherited || 0);
             const pending = Number(r.ready_pending || 0);
+            const review = Number(r.review_pending || 0);
             const gray = Math.max(0, total - green - amber - blue - inherited - pending);
             const tooltip = _readinessTooltipText(r);
             const title = escapeHtml(tooltip);
@@ -4482,10 +4547,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const parts = [];
             if (amber) parts.push('<span class="lp-ready-tag lp-ready-tag-amber">' + amber + ' stale</span>');
             if (blue) parts.push('<span class="lp-ready-tag lp-ready-tag-blue">' + blue + ' to apply</span>');
-            if (pending) parts.push('<span class="lp-ready-tag lp-ready-tag-pending">' + pending + ' to review</span>');
+            if (review) parts.push('<span class="lp-ready-tag lp-ready-tag-pending">' + review + ' to review</span>');
             // Only worth stating when something else competes for the remainder; otherwise
             // the gauge already shows it, and most jurisdictions have nothing started.
-            if (gray && (amber || blue || pending)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
+            if (gray && (amber || blue || review)) parts.push('<span class="lp-ready-tag lp-ready-tag-gray">' + gray + ' not started</span>');
 
             return '<span class="lp-readiness-wrap" title="' + title + '">' +
                 gauge + parts.join('') + '</span>';
@@ -4706,6 +4771,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 block: 'center'
             });
             await _runEstateSourceChecks({
+                origin: 'Run Next Steps for Selected',
                 checks: {
                     integrity: false,
                     links: true,
@@ -6421,11 +6487,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     sources.length + ' source' + (sources.length === 1 ? '' : 's');
             }
 
-            if (!rules.jurisdiction && sources.length === 0) {
-                body.innerHTML = '<div class="alert alert-warning mb-0">' +
-                    'No <code>rules.json</code> found for ' + escapeHtml(jKey) + ' in ' + escapeHtml(layer) + ' level.</div>';
-                return;
-            }
+            // No file and no sources: the state has never been set up. The body below still renders, because
+            // the controls that set it up (Check Source Health, search, + Add Source) live in it.
+            const notSetUp = !rules.jurisdiction && sources.length === 0;
 
             let h = '<div class="lp-jurisdiction-block">' +
                 '<p class="text-muted mb-1">' +
@@ -6435,6 +6499,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</p>';
             if (rules.notes) h += '<p class="mb-0">' + escapeHtml(rules.notes) + '</p>';
             h += '</div>';
+            if (notSetUp) {
+                h = '<div class="alert alert-info mb-2"><strong><i class="fa fa-info-circle"></i> Not set up yet.</strong> ' +
+                    escapeHtml(_jurisdictionName(jKey)) + ' has no saved sources, so it has no source file yet; one is created when its first source is saved. ' +
+                    'Click \'Check Source Health\' below first (it confirms this state\'s governing acts where they are needed), then use \'New Search for Official Sources\' in \'Setup &amp; Maintenance\', or \'+ Add Source\' to enter one yourself.</div>';
+            }
 
             const checkRun = state.checkRun || null;
             const checkedAt = checkRun ? (checkRun.checked_at || '') : '';
@@ -13282,9 +13351,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // messageHtml must already be escaped.
         function _estateHealthStatusHtml(messageHtml, fraction) {
-            return '<span style="display:inline-flex;align-items:center;min-width:320px">' +
+            // Full width of its container, not shrink-to-fit: otherwise the bar is as wide as the message,
+            // and its filled part changes length every time the text does.
+            return '<span style="display:flex;align-items:center;width:100%;min-width:320px">' +
                 '<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i>' +
-                '<span style="flex:1;margin-left:8px"><span class="text-info">' + messageHtml + '</span>' + _renderProgressBar(fraction) + '</span>' +
+                '<span style="flex:1;min-width:0;margin-left:8px"><span class="text-info">' + messageHtml + '</span>' + _renderProgressBar(fraction) + '</span>' +
                 '</span>';
         }
 
@@ -13361,6 +13432,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _resumeEstateHealthRun() {
             const saved = _estateHealthLoadSavedProgress(_discoverySelection.jurisdictions, _estateHealthCurrentLayer());
             if (saved) _runEstateSourceChecks({
+                origin: 'Resume',
                 resumeFrom: saved
             });
         }
@@ -13642,6 +13714,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (stopBtn) stopBtn.style.display = '';
             if (!resume && logEl) logEl.innerHTML = '';
+            // Says what started a group run and for which states, so one is never mistaken for a single-state click.
+            const origin = options.origin || 'unknown';
+            console.log('[estate] group run started', {
+                origin,
+                jurisdictions,
+                checks,
+                resumed: !!resume
+            });
+            console.trace('[estate] group run started from');
+            if (logEl) {
+                logEl.insertAdjacentHTML('afterbegin', '<div class="text-muted">' + escapeHtml(new Date().toLocaleTimeString([], {
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })) + ' \u2014 group run started by \'' + escapeHtml(origin) + '\' for ' + jurisdictions.length + ' state(s): ' +
+                    escapeHtml(jurisdictions.join(', ')) + '</div>');
+            }
 
             const total = jurisdictions.length;
             const started = Date.now();
@@ -13804,7 +13892,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
                     }
                 } catch (e) {
-                    if (String(e && e.name || '') === 'AbortError') {
+                    // A lost sign-in fails every later call too, so stop here and let 'Resume' continue this state.
+                    if (String(e && e.name || '') === 'AbortError' || String(e && e.name || '') === 'SessionExpired') {
                         run.index = i;
                         break;
                     }
@@ -14246,7 +14335,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             });
 
-            document.getElementById('btnEstateHealthStart')?.addEventListener('click', () => _runEstateSourceChecks());
+            document.getElementById('btnEstateHealthStart')?.addEventListener('click', () => _runEstateSourceChecks({
+                origin: 'Check Health of Selected Sources'
+            }));
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
             ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics'].forEach(id => {

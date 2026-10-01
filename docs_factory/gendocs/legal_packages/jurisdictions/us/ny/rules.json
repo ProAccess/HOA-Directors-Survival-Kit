@@ -1,0 +1,1065 @@
+{
+    "jurisdiction": "us/ny",
+    "jurisdiction_label": "United States \u2014 New York",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-10-01T00:15:55-07:00",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
+            "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
+            "last_verified": "2026-10-01T00:12:44-07:00",
+            "last_change_check": "2026-10-01T00:12:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
+            "notes": "New York has no statute with a dedicated HOA election timeline. That means no first and second election notices, no candidate nomination period, and no ballot-return deadline. For an HOA incorporated under the N-PCL, \u00a7 605 is the general notice rule for member meetings, including annual meetings where directors are elected. Notice must state the place, date and hour. Under the Justia text, notice given personally, by first-class mail, fax or email must go out not less than 10 nor more than 50 days before the meeting. Notice sent by any other class of mail must go out not less than 30 nor more than 60 days before. The nysenate.gov search snippet was truncated, so I read the 10\u201350 and 30\u201360 day periods on the Justia pages (2014, 2019 and 2022 editions), not on the official page. Other timing and nomination procedures, such as ballot deadlines and candidate lists, come from the corporation's bylaws. N-PCL \u00a7 611 (record date) and \u00a7 610 (inspectors of election) also bear on election preparation. Condominiums (Real Property Law Art. 9-B) and cooperatives (Business Corporation Law) are governed by different statutes, which I did not retrieve.",
+            "topic_keys": [
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-01T00:12:44-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (newyork.public.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:12:44-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:12:44-07:00",
+                        "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
+                        "content_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
+                        "sections_observed": [
+                            "605"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1687,
+                        "excerpt_opening": "\u00a7 605. Notice of meeting of members's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public Service We will alw",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "ag.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "newyork.public.law",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:12:44-07:00",
+            "link_content_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
+            "link_url_status": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:12:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
+            "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
+            "last_verified": "2026-10-01T00:14:12-07:00",
+            "last_change_check": "2026-10-01T00:14:12-07:00",
+            "last_verified_method": "",
+            "content_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
+            "notes": "Section 726 lets a not-for-profit corporation buy and maintain D&O insurance. That insurance can cover the corporation's indemnification obligations, directors and officers where the corporation may indemnify them, and (with a retention amount and co-insurance) cases where it may not. It also requires the corporation to mail members a statement about the insurance. This covers only the D&O insurance part of the topic. New York has no HOA-specific statute on director liability, so \u00a7 726 applies only if the HOA is incorporated under the N-PCL. The personal-liability side sits in N-PCL \u00a7\u00a7 719, 720 and 720-a. Search results describe \u00a7 720-a as limiting liability for unpaid directors and officers of 501(c)(3) organizations, mainly against third-party claims. Many HOAs would not qualify, and I did not retrieve the official \u00a7 720-a text. The nysenate.gov page appeared in search results with the \u00a7 726 text. The alternate URLs show the same section text.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-10-01T00:14:12-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (newyork.public.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:14:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:14:12-07:00",
+                        "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
+                        "content_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
+                        "sections_observed": [
+                            "726"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1734,
+                        "excerpt_opening": "\u00a7 726. Ins. for indemnification of directors & officers's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text shows only the title of NY N-PCL \u00a7 726 (Insurance for indemnification of directors and officers) plus site boilerplate, with no statutory text. The title fits the D&O insurance topic, but the actual provisions are not in the fetched content, so I can't confirm it."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "legislation.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.dfs.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "newyork.public.law",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:14:12-07:00",
+            "link_content_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
+            "link_url_status": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:14:12-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
+            "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
+            "last_verified": "2026-10-01T00:14:57-07:00",
+            "last_change_check": "2026-10-01T00:14:57-07:00",
+            "last_verified_method": "",
+            "content_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
+            "notes": "Subdivision (a) requires every not-for-profit corporation to keep minutes of the proceedings of its members, board and executive committee at its office. The minutes may be kept in written form or in a form that can be converted to written form within a reasonable time. Subdivision (b) lets a member of record for at least six months examine the minutes of member proceedings and make extracts. The demand must be in writing, with at least five days' notice. The page I retrieved at nysenate.gov showed only subdivision (a). I took the text of (b) from the Justia copy. The Attorney General's HOA guidance says most HOAs are incorporated under this law. The section therefore applies to HOAs only if they are N-PCL corporations. The statutory inspection right covers member-meeting minutes, not board minutes. It sets no deadline for producing copies and no retention period. Condominiums and cooperatives are governed separately (Real Property Law Art. 9-B for condominiums, Business Corporation Law \u00a7 624 for cooperative corporations), and I did not retrieve those provisions.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T00:14:57-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (newyork.public.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:14:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:14:57-07:00",
+                        "verified_url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
+                        "content_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
+                        "sections_observed": [
+                            "621"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1706,
+                        "excerpt_opening": "\u00a7 621. Books & records's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public Service We will always provide f",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "ag.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "dos.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "nyassembly.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "newyork.public.law",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:14:57-07:00",
+            "link_content_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
+            "link_url_status": {
+                "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:14:57-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
+            "url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
+            "last_verified": "2026-10-01T00:15:55-07:00",
+            "last_change_check": "2026-10-01T00:15:55-07:00",
+            "last_verified_method": "",
+            "content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
+            "notes": "This is the closest authority I found. It requires a sponsor's condominium offering plan to state whether there are reserve or working-capital funds. If there are, the plan must give the amount, who contributes, any restrictions on use, and when the funds become available. It must also discuss whether the reserve will cover capital items likely to be needed in the first five years, and state that the Department of Law has not passed on the fund's adequacy. It covers only initial sponsor offerings, not resales or ongoing disclosure to members. The retrieved pages did not show a general New York statute requiring a reserve-study or reserve-balance disclosure to members or resale buyers. Related rules: 13 NYCRR 23.3(ac) for condominium conversions, 13 NYCRR 18.3(y) and 21.3(t) for cooperatives, and the NYC Reserve Fund Law (Admin. Code 26-701 et seq.), which applies to NYC conversions. I did not retrieve RPL Art. 9-B \u00a7 339-mm, which concerns reserve funds only for certain affordable-housing conversions. The AG PDF is on a zh.ag.ny.gov subdomain, which appears to mirror the AG's regulatory documents. The Cornell LII page reproduces the same section.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-10-01T00:15:55-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.law.cornell.edu), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is about closing costs, attorney fees, and escrow of real estate taxes before units are separately assessed. It does not address reserve fund or working capital fund disclosure to members or buyers, and the claimed citation (20.3(z)) is not the section shown."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:15:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:15:55-07:00",
+                        "verified_url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
+                        "content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
+                        "sections_observed": [
+                            "20.3"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "20.3(p) of this Part. (4) State whether a purchaser is required to pay any portion of the fee of sponsor's attorney or the fee of the lender's attorneys, and estimate such fees. (5) If units have not been separately assessed for real estate tax purposes prior to the closing of title to the first unit, sponsor may place in escrow, in the name of the board of managers, an amount equal to the unpaid ",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is about closing costs, attorney fees, and escrow of real estate taxes before units are separately assessed. It does not address reserve fund or working capital fund disclosure to members or buyers, and the claimed citation (20.3(z)) is not the section shown."
+                    },
+                    "candidates": [
+                        {
+                            "host": "zh.ag.ny.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "ag.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "ag.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "ag.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "ag.ny.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nysenate.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.law.cornell.edu",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:15:55-07:00",
+            "link_content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
+            "link_url_status": {
+                "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:15:55-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation that gives members a right to appeal a denied architectural or design review application. The only source I retrieved that addresses this is a non-official guide, which says appeal rights come from the declaration, bylaws and architectural guidelines. I did not retrieve an official page that confirms the absence of such a rule. Real Property Law Article 9-B (Condominium Act), including \u00a7339-v on by-law contents, is in the results, but I did not retrieve its text and cannot confirm it contains no such provision. California Civil Code \u00a74765, which does provide this right, is not New York law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:08:59-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-v(1)(a) (Condominium Act, Contents of by-laws)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:09:24-07:00",
+            "recheck_after": "2026-10-31T00:09:24-07:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no New York statute or regulation that sets a decision deadline for architectural review. I found no deemed-approved rule and no written-decision requirement either. The only source that addressed this directly was a secondary one (grihak.com). It says no New York statute governs HOA architectural review, so timelines and appeal rights come from the declaration, bylaws and guidelines, and it has no New York equivalent of California Civil Code 4765. I could not retrieve an official legislative page confirming that nothing exists, so this is a negative finding from searches, not from reading the codified text. The only official legislative pages the searches returned were nysenate.gov bill texts, such as proposed condominium bills of rights. Those are proposals, not codified law, and they do not set an architectural review deadline.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:09:31-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-m (Condominium Act, Art. 9-B) \u2014 Common profits and expenses",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:09:46-07:00",
+            "recheck_after": "2026-10-31T00:09:46-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation on annual regular assessment procedures. That covers budget adoption, owner ratification or rejection of a budget, a cap on percentage increases, and owner-vote triggers for increases. The closest provisions in the pages I retrieved are in the Condominium Act (Real Property Law Art. 9-B). RPL 339-m (https://www.nysenate.gov/legislation/laws/RPP/339-M) only says common expenses are charged to unit owners by their common interests, and allows special allocations. RPL 339-v (https://www.nysenate.gov/legislation/laws/RPP/339-V) requires condominium by-laws to cover the board's powers and duties and the method of calling owner meetings and the percentage needed for binding decisions. The snippet I retrieved did not show any budget or assessment rule in 339-v. RPL 339-w covers keeping receipts and expenditure records. The condominium act appears to leave budgeting and assessment increases to each condominium's declaration and by-laws. I did not retrieve any general HOA statute, any Not-for-Profit Corporation Law section or any cooperative provision. This conclusion rests on a limited search and is not exhaustive, so it may miss a provision I did not find.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:10:02-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-m (Condominium Act, Art. 9-B) \u2013 Common profits and expenses",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 14,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:10:14-07:00",
+            "recheck_after": "2026-10-31T00:10:14-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-v(1)(a) (Condominium Act, Art. 9-B), Contents of by-laws",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 14,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:10:31-07:00",
+            "recheck_after": "2026-10-31T00:10:31-07:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law (Condominium Act, Art. 9-B) \u00a7 339-j",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 13,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:10:49-07:00",
+            "recheck_after": "2026-10-31T00:10:49-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-v (Condominium Act, Article 9-B), Contents of by-laws",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 13,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:11:03-07:00",
+            "recheck_after": "2026-10-31T00:11:03-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-w (Condominium Act) \u2013 Books of receipts and expenditures; availability for examination",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:11:18-07:00",
+            "recheck_after": "2026-10-31T00:11:18-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-z (Condominium Act, Art. 9-B), Lien for common charges; priority; exoneration of grantor and grantee",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:11:33-07:00",
+            "recheck_after": "2026-10-31T00:11:33-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no New York statute that sets secret-ballot, double-envelope or mail-ballot procedures for homeowners associations. Section 614 is the closest provision I retrieved. It lets members act without a meeting only on the consent of all members entitled to vote. That consent may be written or electronic. This means a mail or electronic ballot cannot replace a members' meeting vote unless every member consents. The section says nothing about ballot secrecy or envelopes. Those rules would come from the association's bylaws. I did not retrieve or check Real Property Law Art. 9-B (condominiums), the Business Corporation Law (cooperatives), or NPCL \u00a7\u00a7 603, 609 and 611, so I cannot rule out a more specific provision elsewhere. The 'Not-for-Profit Corporation Law applies' point also assumes the HOA is incorporated as a not-for-profit corporation.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 614 (Action by members without a meeting)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:11:47-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 701(a) (director qualifications; may be prescribed by certificate of incorporation or by-laws)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:12:00-07:00",
+            "recheck_after": "2026-10-31T00:12:00-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 610 (Selection of inspectors at meetings of members; duties)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:12:15-07:00",
+            "recheck_after": "2026-10-31T00:12:15-07:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 608 (Quorum at meeting of members)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 13,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:12:29-07:00",
+            "recheck_after": "2026-10-31T00:12:29-07:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:12:44-07:00",
+            "recheck_after": "2026-10-31T00:12:44-07:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation that requires HOAs, condominiums or co-ops to use alternative dispute resolution before litigation. The Condominium Act (Real Property Law Art. 9-B) has no such requirement. Section 339-j, which I retrieved only through a third-party site, lets the board or an aggrieved owner sue for bylaw violations, and section 339-dd covers actions brought by the board. Neither mentions ADR. Secondary sources say New York has no HOA-specific statute and no mandatory pre-litigation ADR, so any mediation or arbitration duty would come from the governing documents. I did not retrieve an official legislative page that confirms this absence directly, so the conclusion rests on those secondary sources and on what the Act's sections I saw do and don't say. I did not search every possible provision, such as the Not-for-Profit Corporation Law or court rules.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:12:51-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation that requires notice and a hearing before an HOA, condominium or co-op imposes fines. The Condominium Act (Real Property Law Art. 9-B) has RPL 339-j, which requires unit owners to comply with the by-laws and rules and lets the board sue for sums due, damages or an injunction. That section sets no notice or hearing procedure for fines. The Justia page I retrieved for it was the 2019 version. Secondary, non-official sources say New York has no HOA fining statute and no statutory hearing scheme. They say any notice or hearing requirement comes from the declaration, by-laws or rules and from court-applied due process. I did not retrieve any official page that says this directly, and I did not search the Not-for-Profit Corporation Law or the co-op provisions in the Business Corporation Law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:13:00-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation that limits or guides fine amounts for HOAs, condominiums or cooperatives. The Condominium Act (Real Property Law Art. 9-B) has a closely related section, RPL 339-j. It requires unit owners to comply strictly with the by-laws and rules, and it lists remedies as actions for sums due, damages or injunctive relief, and surety for future compliance. It sets no fine cap, fine schedule or per-violation or aggregate limit. Secondary sources say New York has no HOA-specific fining statute and no statutory cap, so fine authority and amounts come from the declaration, by-laws and house rules, subject to reasonableness review by the courts. One search result that described caps of $100 per violation or day and $1,000 in aggregate was about Florida, so I did not use it. I did not retrieve an official New York page confirming that no provision exists, so this conclusion rests partly on secondary commentary.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:13:10-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation that requires an HOA, condominium or cooperative to offer an internal dispute resolution procedure. That means no required informal procedure, no binding written agreement, no fee rules, no deemed-compliance rule and no annual disclosure of the procedure. I did not retrieve the codified text of the Condominium Act (Real Property Law Art. 9-B) or the Not-for-Profit Corporation Law, so I can't confirm directly that they lack such a provision. My searches turned up only unenacted bills, such as proposed condominium bills of rights and an ombudsman proposal. Those are not law. Secondary sources say New York has no dedicated HOA statute and no mandatory IDR statute, and that any dispute process comes from the governing documents. The NY Attorney General's HOA guidance (ag.ny.gov) says that in most cases no government agency can help owners with HOA problems. It says the office may help only where a sponsor breaks offering-plan commitments.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:13:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 717 (Duty of directors, officers and key persons)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:13:28-07:00",
+            "recheck_after": "2026-10-31T00:13:28-07:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 717 (Duty of directors, officers and key persons)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:13:41-07:00",
+            "recheck_after": "2026-10-31T00:13:41-07:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 715 (Related party transactions)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:13:56-07:00",
+            "recheck_after": "2026-10-31T00:13:56-07:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:14:12-07:00",
+            "recheck_after": "2026-10-31T00:14:12-07:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 717(a) (Duty of directors, officers and key persons)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:14:19-07:00",
+            "recheck_after": "2026-10-31T00:14:19-07:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation on permitted topics or procedures for closed executive sessions of a condominium, cooperative or HOA board. The Condominium Act's by-law provision, RPL \u00a7 339-v (nysenate.gov/legislation/laws/RPP/339-V), covers the nomination and election of the board, the calling of unit-owner meetings, the president and the secretary's record of actions. It says nothing about executive sessions. The secondary sources I retrieved say the Not-for-Profit Corporation Law and Business Corporation Law don't require open board meetings, so openness and closed sessions are left to each association's by-laws. The 'Open Meetings Law' (Public Officers Law Art. 7) applies to public bodies, not private associations. I could not confirm that by retrieving the statute, and I did not search the Not-for-Profit Corporation Law or Business Corporation Law text. Most of the sources behind this negative finding were law-firm or commentary pages, not official sources.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:14:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no New York statute giving members a right to attend and speak at open board meetings. Section 339-v(1)(b) is the closest provision I retrieved, and it is condominium-only. It covers how unit-owner meetings are called, and it lets the board hold them at a physical place, solely or partly by electronic means, or both. It says nothing about owner attendance at board meetings, speaking rights, comment periods or rules of order. Secondary sources (zorexhoa.com, grihak.com) say New York has no open-meeting statute for HOA boards, and that openness is left to the declaration and bylaws. I did not retrieve the Not-for-Profit Corporation Law or the cooperative provisions, so I could not confirm those directly.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-v(1)(b) (Condominium Act, Art. 9-B, contents of by-laws)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:14:38-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:14:58-07:00",
+            "recheck_after": "2026-10-31T00:14:58-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 711 (Notice of meetings of the board)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:15:12-07:00",
+            "recheck_after": "2026-10-31T00:15:12-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Not-for-Profit Corporation Law \u00a7 603(a) (Meetings of members)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 14,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:15:28-07:00",
+            "recheck_after": "2026-10-31T00:15:28-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is about closing costs, attorney fees, and escrow of real estate taxes before units are separately assessed. It does not address reserve fund or working capital fund disclosure to members or buyers, and the claimed citation (20.3(z)) is not the section shown.",
+            "citation_proposed": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:15:55-07:00",
+            "recheck_after": "2026-10-31T00:15:55-07:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-mm (Establishment of reserve fund and dedicated capital fund for buildings converting to condominium ownership under General Business Law \u00a7 352-eeeee)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 14,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:16:16-07:00",
+            "recheck_after": "2026-10-31T00:16:16-07:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified New York statute or regulation that requires condominiums, co-ops or HOAs to do reserve studies, or that sets how often or how broadly. The only official pages I retrieved on the point were pending bills, which are not law of record. Senate bill S7600 (2025) and Assembly bill A08945 would add a capital reserve study requirement as a proposed new RPL 339-mm. The 13 NYCRR 20.3 text I retrieved (Cornell LII, with an AG PDF copy) covers only what a condominium offering plan must disclose about reserve and working capital funds. It requires a discussion of whether the fund will cover capital items likely to be needed in the first five years. It does not require a reserve study. I did not retrieve the official text of RPL 339-v or the current text of RPL 339-mm. Secondary sources, which I did not verify against official text, say 339-v only permits reserves in condominium bylaws and that the existing 339-mm covers sponsor-funded reserves for certain preservation conversions.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:16:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.Y. Real Property Law \u00a7 339-v(1)(h) (Condominium Act, Art. 9-B)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:16:36-07:00",
+            "recheck_after": "2026-10-31T00:16:36-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New York statute or regulation that requires uniform, non-arbitrary, non-capricious enforcement of association rules. The closest provision is the Condominium Act, Real Property Law \u00a7 339-j. It requires each unit owner to comply strictly with the by-laws and rules, and it lets the board of managers or an aggrieved owner sue for violations. It puts the duty on owners, not on the board, and says nothing about consistent enforcement, waiver, or selective enforcement. I saw \u00a7 339-j only as search-result excerpts from Justia (2006 version) and Onecle, and I did not open the official nysenate.gov section page. Nothing I retrieved shows a statutory consistency duty for homeowners' associations, which are governed by the Not-for-Profit Corporation Law and their own governing documents. New York courts apply a common-law business judgment standard to board decisions, but I did not retrieve any case or statute for that, so I cite none.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:16:47-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-01",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-01T00:17:04-07:00",
+        "healthy": true
+    }
+}

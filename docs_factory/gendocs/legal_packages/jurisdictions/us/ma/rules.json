@@ -1,0 +1,839 @@
+{
+    "jurisdiction": "us/ma",
+    "jurisdiction_label": "United States \u2014 Massachusetts",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-09-30T20:55:18-07:00",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)",
+            "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A",
+            "last_verified": "2026-09-30T20:52:24-07:00",
+            "last_change_check": "2026-09-30T20:52:24-07:00",
+            "last_verified_method": "",
+            "content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
+            "notes": "Massachusetts has no single section that sets out the full priority order of statute, declaration, bylaws and rules. Section 12(d) lets condominium by-laws contain other management and regulation provisions only if they are \"not inconsistent with this chapter and the master deed\". That puts the statute and the master deed above the by-laws, but it does not address rules and regulations. Other sections of c. 183A say the statute controls over the master deed, trust or by-laws in specific areas. Section 5(c) and \u00a7 6(a) do this, and so does \u00a7 23, which I saw only through the 2014 session law, not the codified text. I did not retrieve the Justia page for \u00a7 12 in full. Only a fragment appeared in the search result, so the alternate URL is lower-confidence. c. 183A covers condominiums only. Other association types, such as planned communities, have no comparable statute.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-30T20:52:24-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is a licensing provision for inn holders, victuallers, and entertainment venues (a different statute's Section 183A), not M.G.L. c. 183A \u00a7 12(d) on condominium by-laws. It says nothing about the priority order of statutes, CC&Rs, bylaws, and rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T20:52:24-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T20:52:24-07:00",
+                        "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A",
+                        "content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)",
+                        "sections_observed": [
+                            "183A"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 788,
+                        "excerpt_opening": "Section 183A. No inn holder, common victualler, keeper of a tavern, or person owning, managing, or controlling any club, restaurant or other establishment required to be licensed under section twelve of chapter one hundred and thirty-eight or under section two, twenty-one A or twenty-one E of chapter one hundred and forty, and no person owning, managing, or controlling any concert, dance, exhibiti",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is a licensing provision for inn holders, victuallers, and entertainment venues (a different statute's Section 183A), not M.G.L. c. 183A \u00a7 12(d) on condominium by-laws. It says nothing about the priority order of statutes, CC&Rs, bylaws, and rules."
+                    },
+                    "candidates": [
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.mass.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.mass.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T20:52:24-07:00",
+            "link_content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
+            "link_url_status": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T20:52:24-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
+            "admission_rejected_at": "2026-09-30T20:58:59-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "corp_structure/governing_hierarchy": "2026-09-30T20:58:59-07:00"
+                }
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+            "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180",
+            "last_verified": "2026-09-30T20:55:06-07:00",
+            "last_change_check": "2026-09-30T20:55:18-07:00",
+            "last_verified_method": "",
+            "content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
+            "notes": "The retrieved page for \u00a7 6C sets the standard for directors, officers and incorporators of Chapter 180 nonprofit corporations. They must act in good faith, in a manner they reasonably believe is in the corporation's best interests, and with the care of an ordinarily prudent person in a like position. They may rely on information from officers, employees, counsel, accountants and board committees, subject to a limit on that reliance. The section also says a person who acts in compliance with it is not liable for performing those duties. The page text I retrieved was truncated in the reliance paragraph, so I did not see the full limit. The statute does not use the phrase 'business judgment rule.' It applies to an HOA only if the HOA is organized as a c. 180 corporation. Condominium associations are governed by c. 183A, which I did not retrieve. Associations organized under other laws, such as c. 156D business corporations or trusts, are not covered by this section.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-09-30T20:55:18-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text concerns protection of underwater archaeological resources and state title to them, not directors' or officers' good-faith duties, liability, or business judgment rule protection under M.G.L. c. 180, \u00a7 6C."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T20:55:06-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T20:55:06-07:00",
+                        "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180",
+                        "content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+                        "sections_observed": [
+                            "180"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 455,
+                        "excerpt_opening": "Section 180. It shall be the duty and responsibility of the board to encourage the discovery and reporting of and to protect and preserve historical, scientific and archaeological information about underwater archaeological resources located within the inland and coastal waters of the commonwealth. Title to underwater archaeological resources located within the inland and coastal waters of the com",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text concerns protection of underwater archaeological resources and state title to them, not directors' or officers' good-faith duties, liability, or business judgment rule protection under M.G.L. c. 180, \u00a7 6C."
+                    },
+                    "candidates": [
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text concerns the duty of a board to protect underwater archaeological resources and the Commonwealth's title to them. It says nothing about directors' or officers' good-faith performance of duties, investigation, or informed decision-making in a corporation or HOA."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T20:55:18-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T20:55:18-07:00",
+                        "verified_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180",
+                        "content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+                        "sections_observed": [
+                            "180"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 455,
+                        "excerpt_opening": "Section 180. It shall be the duty and responsibility of the board to encourage the discovery and reporting of and to protect and preserve historical, scientific and archaeological information about underwater archaeological resources located within the inland and coastal waters of the commonwealth. Title to underwater archaeological resources located within the inland and coastal waters of the com",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text concerns the duty of a board to protect underwater archaeological resources and the Commonwealth's title to them. It says nothing about directors' or officers' good-faith performance of duties, investigation, or informed decision-making in a corporation or HOA."
+                    },
+                    "candidates": [
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "malegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T20:55:18-07:00",
+            "link_content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
+            "link_url_status": {
+                "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T20:55:18-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 180 (its own text does not address fiduciary/business_judgment, fiduciary/due_diligence). No cited section addresses fiduciary/business_judgment, fiduciary/due_diligence, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-30T20:58:41-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T20:58:41-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Massachusetts statute or regulation giving a member the right to appeal a denied architectural or design review application. G.L. c. 183A (condominiums) has no architectural-review appeal provision. The only appeal language I retrieved is in c. 183A s. 6, which lets a unit owner appeal to the board of trustees a cost assessed for a device installed under s. 10. That concerns assessments, not architectural denials, so I did not treat it as governing. Other c. 183A pages I retrieved (s. 10 on powers and management, s. 12 on optional by-law provisions including arbitration of disputes) also have no architectural appeal right. Bills filed in the legislature would add an internal dispute-resolution requirement (S.980 / H.4826 and similar), but they are proposals, not current law. Appeal rights for denied applications therefore depend on each association's governing documents (master deed, trust, by-laws, rules). I did not search c. 183 or the other association types.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:50:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches of malegislature.gov found no Massachusetts statute that gives an association or board architectural approval authority. G.L. c. 183A (condominiums) covers the organization of unit owners' general powers in \u00a710 and by-laws in \u00a7\u00a711-12. I retrieved snippets of \u00a710 and the \u00a710A snippet but not the full text of \u00a7\u00a711-12, so I could not rule out a general rulemaking basis for architectural control there. Approval authority appears to come from the master deed, declaration of trust and by-laws, which are private documents. The only related statutory provision I found is \u00a710A, which bars an association from prohibiting or unreasonably restricting electric vehicle charging equipment installation. That limits approval authority rather than creating it. I did not search c. 157B (cooperatives) or any HOA statute outside c. 183A.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:50:32-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10A (Installation of electric vehicle supply equipment)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:51:25-07:00",
+            "recheck_after": "2026-10-30T20:51:25-07:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 6 (Common profits and expenses; lien)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:51:38-07:00",
+            "recheck_after": "2026-10-30T20:51:38-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 6(a)(i)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:51:45-07:00",
+            "recheck_after": "2026-10-30T20:51:45-07:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 6 (Common profits and expenses; lien)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 13,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:51:58-07:00",
+            "recheck_after": "2026-10-30T20:51:58-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10 (Corporation, trust or unincorporated association; owner's interest; powers and duties; management)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:52:07-07:00",
+            "recheck_after": "2026-10-30T20:52:07-07:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is a licensing provision for inn holders, victuallers, and entertainment venues (a different statute's Section 183A), not M.G.L. c. 183A \u00a7 12(d) on condominium by-laws. It says nothing about the priority order of statutes, CC&Rs, bylaws, and rules.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:52:24-07:00",
+            "recheck_after": "2026-10-30T20:52:24-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 10 (Corporation, trust or unincorporated association; owner's interest; powers and duties; management)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:52:32-07:00",
+            "recheck_after": "2026-10-30T20:52:32-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10(c) (Condominiums: organization of unit owners; records, financial records and inspection)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:52:44-07:00",
+            "recheck_after": "2026-10-30T20:52:44-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 6(d) (statement of unpaid common expenses and other sums assessed against a unit; the \"6(d) certificate\")",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:53:09-07:00",
+            "recheck_after": "2026-10-30T20:53:09-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Massachusetts provision on secret ballots, double envelopes or mail ballots for condominium or other homeowners associations. I retrieved G.L. c. 183A \u00a7 10, the section on the organization of unit owners and its management, on malegislature.gov. The excerpts I saw cover meetings, records and finances, not ballot procedure. A CAI summary says Chapter 183A has no specific provisions on proxies, absentee ballots, mail ballots or voting procedures, and leaves them to the governing documents and by-laws. That summary is secondary and undated, not an official source. Bills proposing ballot and electronic-voting rules for condominiums (e.g., H.1423, H.1522, S.900) are pending proposals, not current law, so I did not treat them as the law of record. I did not retrieve G.L. c. 180 or c. 156B, which cover nonprofit and business corporations, so I make no claim about them.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:53:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Massachusetts statute or regulation on candidate qualification or disqualification for condominium boards. The sections I retrieved from malegislature.gov (c. 183A \u00a710 and \u00a711) don't set eligibility rules. \u00a710(c) only says the organization of unit owners may appoint a manager or be self-managed by its elected trustees or managing board. The \u00a711 text I retrieved lists mandatory bylaw provisions on maintenance, collection of common expenses, hiring personnel, rules, and use restrictions. The part I saw did not mention nominations, eligibility, felony bars, or term limits. A secondary practice note (mbmllc.com, not an official source) says the number, term, and qualifications of trustees or managers are set in the trust instrument or bylaws. So eligibility appears to be left to each condominium's master deed, trust, or bylaws. The bills I saw that would add such rules (e.g., H.4826, S.980, HD.5036) are proposals, not current law. I did not search or retrieve c. 157B (cooperative housing corporations), so I can't say whether it addresses this.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:53:30-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Massachusetts provision on an inspector of elections for condominium or homeowners associations. That covers the inspector's role, qualifications and duties, and ballot custody and certification. A CAI summary of Massachusetts law says G.L. c. 183A has no specific provisions on proxies, absentee ballots, mail ballots or any voting procedures. It says these rules are usually in the by-laws. c. 183A \u00a710 covers association powers and records, not election inspectors. The only references to an 'election inspector' that I retrieved were in pending bill H.1539 (194th General Court), which would add a new section. Bills are not law of record, so I did not use it. I did not retrieve the text of c. 183A \u00a724, the electronic meetings and voting provision added by the Affordable Homes Act, so I can't say what it requires. The sources describe it as covering electronic meetings and voting, not election inspectors. Any inspector role therefore comes from the association's governing documents.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:53:42-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The retrieved text of c. 180 \u00a7 6A lets a nonprofit corporation set its own quorum in its by-laws. It says the corporation may by by-law fix the number of members that constitute a quorum, and it sets no numeric quorum threshold. I did not retrieve any provision of c. 183A (condominiums) that sets a quorum for director elections or owner votes. The c. 183A \u00a7 10 and \u00a7 1 text I retrieved only defines percentage interests and sets some specific voting thresholds. So Massachusetts appears to leave quorum to the governing documents, and this section is the closest related provision. Only a fragment of c. 180 \u00a7 6A appeared in the search results, so I did not read the whole section. The Justia page is a publisher copy of the same section, shown only in a search snippet.",
+            "citation_proposed": "M.G.L. c. 180, \u00a7 6A (By-laws; contents)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:53:53-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Massachusetts provision that sets an election notice and preparation timeline for condominium or other homeowners associations. This covers first and second notices, a nomination period, ballot deadlines, and a candidate list. Chapter 183A (condominiums) has no such rule. Bills that would add one, such as H.1539 (a 45-day notice with a call for nominations), appear only as proposals. They are not codified law, so I did not report them. Chapter 157B (cooperative housing corporations) was checked as well. The sections I retrieved there (1, 2, 4, 10) leave election mechanics to the articles or by-laws. Secondary sources say the same: Chapter 183A has no statutory annual-meeting requirement, and election dates and notice periods come from the governing documents. The same sources say Massachusetts has no general homeowners association act. The closest related provision is G.L. c. 183A \u00a7 24 (https://www.mass.gov/info-details/mass-general-laws-c183a-ss-24). It lets the governing body hold meetings and votes electronically, but it sets no election notice timeline. That page is on mass.gov, marked as an unofficial version of the law, and I did not retrieve the full text of \u00a7 24. I also could not retrieve the full text of c. 183A \u00a7 10 from malegislature.gov; I only saw a mass.gov snippet that did not show an election notice period. The 'no' therefore rests partly on secondary sources and the absence of any such provision in the pages I did see.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:54:08-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "Chapter 183A has no mandatory pre-suit ADR requirement. It has no certificate of compliance, no tolling rule, no cost-allocation rule and no rule on the effect of refusing to participate. Section 12(b) says only that the by-laws 'may' include a procedure for submitting disputes arising from administration of the condominium to arbitration. That makes ADR optional and by-law-driven. Section 21(4) is a similar optional provision for certain multiple-family condominiums. Bills that would require internal dispute resolution (e.g., S.980, H.4826) are proposals and not law. I did not retrieve any provision in c. 183A or c. 183B that imposes the duty the topic describes. The Chapter 183A and 183B sections I checked appear in the search results only as snippets, so I did not read the full pages.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 12(b) (condominium by-laws; additional provisions)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:54:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "Section 10(b)(5) is the closest provision I found. It lets a condominium's governing body levy reasonable fines for violations of the master deed, trust, by-laws, restrictions, rules or regulations. The snippets I retrieved show no requirement for prior notice, a hearing, or a written decision before a fine is imposed. Section 6 (retrieved at malegislature.gov) lets the organization assess fines and enforce them as a lien. It sets a notice rule only for delinquent common-expense assessments, not for fines. Any notice-and-hearing procedure would therefore come from the condominium's own by-laws or rules, not from the statute. I could not confirm that Chapter 183A has no such requirement elsewhere, because I did not retrieve the full text of every section. Chapter 183A covers condominiums only. I did not search other association types, such as homeowner associations outside condominiums or cooperatives under c. 157B.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 10(b)(5)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:54:30-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10(b)(5)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:54:40-07:00",
+            "recheck_after": "2026-10-30T20:54:40-07:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Massachusetts provision that requires a condominium association to have an internal dispute resolution procedure. The procedure in the query (informal process, no fee, binding written agreement, annual disclosure) does not appear in the retrieved pages of M.G.L. c. 183A. The closest provision is c. 183A, \u00a712(b) (https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section12). It says only that the by-laws may provide a procedure for submitting disputes arising from the administration of the condominium to arbitration. That is optional, and it covers arbitration rather than internal dispute resolution. The only internal dispute resolution mandate I found is in pending bills, such as S.980 and HD.4984, which would add a new section 10A. Those are proposed changes, not current law. I did not search for or retrieve anything on non-condominium homeowners associations or on c. 157B.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:54:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:58:41-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:58:41-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:55:36-07:00",
+            "recheck_after": "2026-10-30T20:55:36-07:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:56:05-07:00",
+            "recheck_after": "2026-10-30T20:56:05-07:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:56:15-07:00",
+            "recheck_after": "2026-10-30T20:56:15-07:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Massachusetts statute or regulation on closed executive sessions for condominium or homeowners association boards. The only results on this topic were pending bills on malegislature.gov (S.980 and S.2498). They would add open-meeting and executive-session rules to c. 183A, but they are not law. The codified sections I retrieved were c. 183A \u00a7\u00a7 1, 10 and 24, and none sets executive-session topics or procedures. \u00a7 24 covers only electronic participation in meetings. A CAI summary of Massachusetts law (an older, non-official source) says c. 183A has no specific meeting-notice provisions and leaves non-member attendance at board meetings to the board's discretion. I did not retrieve the full text of c. 183A \u00a7 10, so I could not confirm that it is silent on this. Any executive-session rules would come from each association's own bylaws or declaration of trust. Chapter 183A covers condominiums only. I did not research c. 156B, c. 180 or c. 183B (the closest related statutes), so I cannot say what they provide.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:56:24-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 24(b) (condominium unit-owner meetings held by electronic means; owner participation)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 16,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:56:41-07:00",
+            "recheck_after": "2026-10-30T20:56:41-07:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10(c)(3)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:56:48-07:00",
+            "recheck_after": "2026-10-30T20:56:48-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Massachusetts statute that sets an advance-notice period or delivery method for condominium board meetings. G.L. c. 183A, \u00a711 (malegislature.gov) lists the mandatory by-law provisions. The portion I retrieved covers maintenance, collection of common expenses, hiring personnel, and rules, and does not mention meeting notice. \u00a724 (mass.gov, added by St. 2024, c. 150, \u00a747) lets the governing body hold board meetings electronically. It also requires owners to be notified of electronic unit-owner meetings and given access information. It sets no notice period or delivery method for board meetings. A CAI Massachusetts FAQ, which is not an official source, says Chapter 183A has no specific provisions on notice for board meetings. Notice is left to each condominium's by-laws or declaration of trust. I did not check c. 156B, c. 180, or c. 183B or any other statute that might apply to a particular association's legal form. I did not retrieve the full text of \u00a711.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:57:02-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 24 (Regularly scheduled or special meetings conducted by governing body of the organization of unit owners; participation by electronic means; voting)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 13,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:57:12-07:00",
+            "recheck_after": "2026-10-30T20:57:12-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10 (subsection (c) on unit-owner access to records, including financial records, and subsection (i) on the replacement reserve fund)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 14,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:57:28-07:00",
+            "recheck_after": "2026-10-30T20:57:28-07:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 10(i)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 13,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:57:54-07:00",
+            "recheck_after": "2026-10-30T20:57:54-07:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "Massachusetts has no statute or regulation that requires a reserve study, sets how often one must be done, or says what it must cover. The closest provision is c. 183A, \u00a7 10(i). It requires every condominium to keep an adequate replacement reserve fund, collected as part of common expenses and held in a separate, segregated account. Subsection (m) lets that requirement be modified. Section 1 defines 'replacement reserve fund'. Pending bills such as S.980 would add a study mandate, but they are not enacted law and I did not treat them as the source. I only saw search-result excerpts of the statute pages, not the full pages. The statements that the state mandates no study come from secondary sources and the absence of any such text in the excerpts I saw.",
+            "citation_proposed": "M.G.L. c. 183A, \u00a7 10(i)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:58:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Mass. Gen. Laws ch. 183A, \u00a7 11(d) (By-laws; mandatory provisions)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 12,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:58:17-07:00",
+            "recheck_after": "2026-10-30T20:58:17-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no provision in M.G.L. c. 183A (the Massachusetts Condominium Act) that requires uniform, non-arbitrary, non-capricious enforcement of association rules. The closest provisions I retrieved only authorize enforcement tools. Section 6 lets the organization of unit owners assess expenses and fines against an owner who breaks the governing documents, and makes them a lien. Secondary commentary says \u00a712 allows reasonable rules. Any reasonableness or selective-enforcement standard in Massachusetts appears to come from case law and the association's own governing documents, not from a codified section. I did not retrieve or verify any such case law. My searches were limited, so I could not rule out a provision I did not find, such as a section of c. 183A I did not read in full or a separate statute for non-condominium HOAs.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T20:58:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-30",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-30T20:58:59-07:00",
+        "healthy": true
+    }
+}

@@ -1,0 +1,1261 @@
+{
+    "jurisdiction": "us/ms",
+    "jurisdiction_label": "United States \u2014 Mississippi",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-09-30T22:14:11-07:00",
+    "next_review_due": "2027-01-01",
+    "sources": [
+        {
+            "citation": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
+            "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
+            "last_verified": "2026-09-30T23:36:47-07:00",
+            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+            "notes": "Applies to condominiums only. I found no general HOA or planned-community statute in Mississippi. Section 89-9-17(5)(i) lets the recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of any management body. It also lets the declaration provide a reasonable method for notice and levy of those assessments, with each condominium assessed separately in proportion to its owner's fractional interest in the common area. The statute does not set specific notice periods or procedures, so those come from the declaration. Section 89-9-21 is related. It makes a reasonable assessment a debt of the owner and creates a lien when a notice of assessment is recorded with the chancery clerk. I retrieved only search-result excerpts, not the full pages. I did not retrieve the official Mississippi legislative or Secretary of State site, so the URLs are Justia and FindLaw reproductions of the code.",
+            "topic_keys": [
+                "assessments/general_and_notices"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T22:09:05-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:09:05-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:09:05-07:00",
+                        "verified_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
+                        "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
+                        "sections_observed": [
+                            "89-9-17"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3995,
+                        "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is truncated at subsection (2)(i) and never reaches subsection (5), so it does not show whether (5)(i) covers assessments or notice. It only shows that \u00a7 89-9-17 governs declaration restrictions, including management bodies and their notice rules, which is not enough to confirm the "
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.revisor.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T22:09:05-07:00",
+            "link_content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+            "link_url_status": {
+                "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T22:09:05-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
+            "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
+            "last_verified": "2026-09-30T23:36:47-07:00",
+            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+            "notes": "The retrieved pages are Justia (2020 edition) and FindLaw reproductions. I did not retrieve an official Mississippi legislative or Secretary of State page, so the text should be checked against the current official code. Section 89-9-17 lets a condominium's recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of the management body. It also lets the declaration provide a reasonable method for notice and levy, with each unit assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The assessment procedure is left to the declaration. The sections I retrieved set no statutory annual budget adoption or ratification process, no cap on percentage increases, and no owner-vote trigger for regular assessments. Section 89-9-21 separately covers owner liability for assessments and the assessment lien. It was the next-closest section and is not the one that governs the assessment process. Search results indicate Mississippi has no comprehensive HOA statute for planned communities. Those associations rely on their recorded covenants and bylaws and, if incorporated, the Nonprofit Corporation Act (Title 79, Ch. 11). Those sources are secondary and I did not verify them against the code.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-30T22:09:19-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:09:19-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:09:19-07:00",
+                        "verified_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
+                        "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
+                        "sections_observed": [
+                            "89-9-17"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3995,
+                        "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text of \u00a7 89-9-17 is truncated after subsection (2). It confirms the section covers declaration restrictions and management bodies, but the claimed subsection (5) on assessments is not shown, so I cannot confirm that it addresses regular assessment procedures, dues increase limits, or me"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T22:09:19-07:00",
+            "link_content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+            "link_url_status": {
+                "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T22:09:19-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
+            "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
+            "last_verified": "2026-09-30T23:36:47-07:00",
+            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+            "notes": "Mississippi has no general HOA act, so this applies only to condominiums. Section 89-9-17 lets the recorded declaration provide for reasonable assessments to meet authorized expenditures of the management body, plus a reasonable method for notice and levy. Each unit is assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The statute sets no special-assessment cap, no separate special-assessment procedure and no member-vote trigger. Those matters are left to the declaration and bylaws. Section 89-9-21 separately makes a reasonable assessment made under the declaration a debt of the owner and sets out lien recording and enforcement. Section 89-9-29 limits an owner's liability for common expenses to amounts assessed under the chapter and the declaration. I could not retrieve the Mississippi legislature's or Secretary of State's official code page, so the URLs are code publishers (Justia, FindLaw). I relied on search-result excerpts, not full-page text. The 89-9-17 excerpts did not show the section's full text.",
+            "topic_keys": [
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-30T22:09:31-07:00",
+            "topic_discovery": {
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:09:31-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:09:31-07:00",
+                        "verified_url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
+                        "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
+                        "sections_observed": [
+                            "89-9-17"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3995,
+                        "excerpt_opening": "\u00a7 89-9-17 Recording, enforcement and provisions of declaration of restrictions The owner of a project shall, prior to the conveyance of any condominium therein, record a declaration of restrictions relating to such project, which restrictions shall be enforceable equitable servitudes where reasonable, and shall inure to and bind all owners of condominiums in the project. Such servitudes, unless ot",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is the correct section (\u00a7 89-9-17) on declarations of restrictions and management bodies, but it is truncated before subsection (5). The claimed language on reasonable assessments and a notice/levy method cannot be confirmed. Even if present, it would only broadly permit assessments"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T22:09:31-07:00",
+            "link_content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
+            "link_url_status": {
+                "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T22:09:31-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-217 (Mississippi Nonprofit Corporation Act) \u2013 Quorum requirements",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-09-30T23:36:47-07:00",
+            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "fe012c13a7b68824b55b2bc828c283b2b225b2cedb01e13c23aba62469cec2de",
+            "notes": "Retrieved from Justia's 2025 Mississippi Code, a code publisher. I did not retrieve the official legislative page. Subsection (1) sets a default member-meeting quorum of 10% of the votes entitled to be cast on a matter, unless the articles or bylaws set a higher or lower quorum. Subsections (2) and (3) cover bylaw amendments that lower or raise the quorum. Subsection (4) says that unless one-third or more of the voting power is present in person or by proxy, an annual meeting may vote only on matters described in the meeting notice. Mississippi has no general HOA act. The section reaches HOAs only if they are incorporated as nonprofit corporations, and secondary sources say most are. Condominiums fall under the Condominium Law, Miss. Code \u00a7 89-9-17, which leaves quorums to the declaration. The 2013 Justia page is an older version with the same text. Director board quorum is a separate section, \u00a7 79-11-263.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-30T22:12:31-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (billstatus.ls.state.ms.us), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:12:31-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:12:31-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "fe012c13a7b68824b55b2bc828c283b2b225b2cedb01e13c23aba62469cec2de",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-217 (Mississippi Nonprofit Corporation Act) \u2013 Quorum requirements",
+                        "sections_observed": [
+                            "79-11-217"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 828,
+                        "excerpt_opening": "79-11-217. (1) Unless Section 79-11-101 et seq., the articles, or the bylaws provide for a higher or lower quorum, ten percent (10%) of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter. (2) A bylaw amendment to decrease the quorum for any member action may be approved by the members, or, unless prohibited by the bylaws, by ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets the default quorum for member meetings (10% of votes entitled to be cast), allows the articles or bylaws to raise or lower it, and covers bylaw amendments that change quorum. This directly addresses quorum thresholds for owner votes, including director elections."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.leg.state.fl.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "mgaleg.maryland.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "independentsector.org",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "billstatus.ls.state.ms.us",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T22:12:31-07:00",
+            "link_content_hash": "fe012c13a7b68824b55b2bc828c283b2b225b2cedb01e13c23aba62469cec2de",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T22:12:31-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act), director to act in best interests of corporation; reliance upon others for information; liability of directors",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-09-30T23:36:47-07:00",
+            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
+            "notes": "I could not retrieve a page that displays the full text of \u00a7 79-11-267. The URL above is Justia's 2025 chapter index, which lists the section by its title. Only subsection (1) of the section text came through, and only in an introduced bill that re-prints the section (HB 1554, 2025), which is not the law of record. Subsection (1) requires a director to discharge duties, including committee duties, in accordance with his good faith belief that he is acting in the best interests of the corporation. Other Justia pages (\u00a7 79-11-270 and \u00a7 79-11-281) cross-reference \u00a7 79-11-267 as the director standard of conduct. The section title indicates it also covers reliance on others and director liability, which are the usual limits on business-judgment protection. I did not read that text. Mississippi has no section labeled 'business judgment rule' for nonprofits that I could find. For-profit corporations have a separate standard at \u00a7 79-4-8.31, which may not apply to an HOA. I did not confirm whether the HOA is a nonprofit corporation or whether any other HOA-specific statute applies. No official legislature or code-publisher page showing the section text was retrieved.",
+            "topic_keys": [
+                "fiduciary/business_judgment"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-30T22:13:40-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (billstatus.ls.state.ms.us), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:13:40-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:13:40-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act), director to act in best interests of corporation; reliance upon others for information; liability of directors",
+                        "sections_observed": [
+                            "79-11-267"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1864,
+                        "excerpt_opening": "79-11-267. (1) A director shall discharge his duties as a director, including his duties as a member of a committee, in accordance with his good faith belief that he is acting in the best interests of the corporation. (2) Unless he has knowledge or information concerning the matter in question that makes reliance unwarranted, a director is entitled to rely on information, opinions, reports or stat",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets the director's good-faith standard of conduct, allows reliance on officers, counsel, and committees unless reliance is unwarranted, and shields directors from liability when they comply. This is the statutory business judgment protection and its limits (knowledge making reli"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.cga.ct.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "billstatus.ls.state.ms.us",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T22:13:40-07:00",
+            "link_content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T22:13:40-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-269 (Mississippi Nonprofit Corporation Act \u2013 Conflict of interest transaction)",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-09-30T23:36:47-07:00",
+            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "be062af4ffd447622548739a0fda75dda589744c9c03fd6ee1dbcf0767f3b81e",
+            "notes": "The section defines a director's direct or indirect interest in a transaction with the corporation. It says such a transaction is not voidable solely because of that interest if one of three conditions is met: (a) disinterested board or committee approval after disclosure, (b) member approval after disclosure, or (c) the transaction was fair to the corporation. Approval by the board or committee requires a majority of the disinterested directors, and a single director cannot approve. It works as a safe harbor and does not flatly prohibit self-dealing. A separate section, \u00a7 79-11-267, covers directors' good-faith duty to act in the corporation's best interests. I found no Mississippi HOA-specific statute on this topic. The section applies to HOAs only when they are incorporated as Mississippi nonprofit corporations. I retrieved only the Justia and FindLaw code-publisher pages, not the Mississippi Legislature's own site. Justia and FindLaw are the sources for this, and the Justia 2024 page is the current version.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-09-30T22:14:11-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (billstatus.ls.state.ms.us), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:14:11-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:14:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "be062af4ffd447622548739a0fda75dda589744c9c03fd6ee1dbcf0767f3b81e",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-269 (Mississippi Nonprofit Corporation Act \u2013 Conflict of interest transaction)",
+                        "sections_observed": [
+                            "79-11-269"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3236,
+                        "excerpt_opening": "79-11-269. (1) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable by the corporation solely because of the director's interest in the transaction if any one (1) of the following is true: (a) The material facts of the transaction and the director's inter",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section is Miss. Code Ann. \u00a7 79-11-269, which governs director conflict of interest transactions in nonprofit corporations. It sets out when a transaction in which a director has a direct or indirect interest is not voidable (disclosure and approval, or fairness). This directly addresses"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "independentsector.org",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "billstatus.ls.state.ms.us",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T22:14:11-07:00",
+            "link_content_hash": "be062af4ffd447622548739a0fda75dda589744c9c03fd6ee1dbcf0767f3b81e",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T22:14:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute or regulation on appeal rights after an architectural or design review denial. Mississippi has no general HOA or planned-community act. The Mississippi Condominium Law (Miss. Code Title 89, Ch. 9, \u00a7\u00a7 89-9-1 to 89-9-37) covers only condominiums. As the secondary sources I retrieved describe it, its provisions deal with the declaration of restrictions, assessments and similar matters, not architectural review appeals. Those sources say architectural-control authority and any appeal or reconsideration process come from each community's recorded declaration or covenants and bylaws. For incorporated associations, the Mississippi Nonprofit Corporation Act also applies. I did not retrieve the text of any official legislative or code-publisher page showing the full chapter, and I did not search the Nonprofit Corporation Act in detail. The 'no' finding therefore rests on those secondary sources and the retrieved section lists, not on a read of the full statutory text.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:08:32-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Mississippi statute or regulation on architectural approval authority or architectural review committees. Mississippi has no general HOA or planned-community act. The only community-association chapter in Title 89 is the Mississippi Condominium Law (Miss. Code \u00a7\u00a7 89-9-1 to 89-9-37), which covers condominiums only. Its \u00a7 89-9-17 requires a recorded declaration of restrictions before any unit is conveyed. That declaration covers management of the project and use, occupancy and transfer of units, but I did not see any provision on architectural control or plan approval. Architectural control authority therefore comes from the recorded declaration or covenants and bylaws, and from the Nonprofit Corporation Act (Title 79, Ch. 11) for incorporated associations. I could not retrieve the official Mississippi legislative or Secretary of State code pages. The only retrieved page showing \u00a7 89-9-17 was a Justia copy of the 2010 code, so I did not report a citation.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:08:40-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute or regulation that sets a decision deadline for architectural review applications. Mississippi has no general HOA act. The Mississippi Condominium Law (Miss. Code Title 89, Ch. 9, \u00a7\u00a7 89-9-1 to 89-9-37) covers condominiums only. The section I retrieved, \u00a7 89-9-17, only says the recorded declaration of restrictions may provide for management bodies and amendments. It sets no architectural-review timeline or deemed-approval rule. Review deadlines therefore come from each community's recorded declaration, bylaws or architectural guidelines. One example is a 30-day review period in one community's own rules, which is not a statute. I did not search the Nonprofit Corporation Act for such a provision. I did not retrieve the official legislative site, so this negative finding rests on the Justia Code page and secondary summaries.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:08:48-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:09:05-07:00",
+            "recheck_after": "2026-10-30T22:09:05-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:09:19-07:00",
+            "recheck_after": "2026-10-30T22:09:19-07:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:09:31-07:00",
+            "recheck_after": "2026-10-30T22:09:31-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-127 (Mississippi Nonprofit Corporation Act, definitions, including (z) \"Nonprofit corporation\"). This is the closest provision. Mississippi has no statute that requires or classifies an HOA's entity type.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:10:13-07:00",
+            "recheck_after": "2026-10-30T22:10:13-07:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-145(2) (Mississippi Nonprofit Corporation Act) \u2013 bylaws may contain any provision for regulating and managing the corporation's affairs that is not inconsistent with law or the articles of incorporation",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:10:36-07:00",
+            "recheck_after": "2026-10-30T22:10:36-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-151 (Mississippi Nonprofit Corporation Act, powers of corporation)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:10:54-07:00",
+            "recheck_after": "2026-10-30T22:10:54-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-285 (Mississippi Nonprofit Corporation Act) \u2013 Members' right to inspect and copy corporation records; requirements",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:11:09-07:00",
+            "recheck_after": "2026-10-30T22:11:09-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute or regulation that requires an association to give a resale certificate, assessment statement, or document package to a unit buyer at resale. Mississippi's Condominium Law is Miss. Code Title 89, Ch. 9, \u00a7\u00a7 89-9-1 to 89-9-37. In the chapter listings I retrieved, the sections on sales and assessments do not include a resale-disclosure duty. Those sections are \u00a7 89-9-19 (restrictions on sales and leases; right of first refusal not mandatory) and \u00a7 89-9-21 (assessment lien). I read the text of \u00a7 89-9-21 only on Justia and FindLaw, and it covers the lien on a unit, not resale disclosure. I did not retrieve the text of \u00a7 89-9-19 or \u00a7 89-9-29, and I did not search official legislative sites for a separate resale-disclosure provision. Secondary sources say Mississippi has no comprehensive HOA statute, so planned-community resale terms would come from the recorded covenants. Mississippi's separate seller property-condition disclosure rules are not association resale documents, and I did not check them.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:11:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-211 (Mississippi Nonprofit Corporation Act \u2013 Corporate action taken by ballot without meeting)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:11:38-07:00",
+            "recheck_after": "2026-10-30T22:11:38-07:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-233 (Qualifications for directors), Mississippi Nonprofit Corporation Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:11:59-07:00",
+            "recheck_after": "2026-10-30T22:11:59-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute or regulation on inspectors of elections for condominium, cooperative or homeowners associations. The Mississippi Condominium Law (Title 89, Ch. 9) leaves voting, quorums, notices and meeting rules to the recorded declaration. I did not retrieve the text of \u00a7 89-9-17 from an official site. Its text came from FindLaw and Justia search snippets. The Mississippi Nonprofit Corporation Act (Title 79, Ch. 11), which governs most incorporated HOAs, has section titles on meetings, ballots without a meeting and member voting. None of them provides for election inspectors, but I saw only section titles and did not read the full text. The only inspector provision I found is \u00a7 79-4-7.29, in the Mississippi Business Corporation Act. It covers shareholder meetings of business corporations, not community associations. It also lets an inspector be an officer or employee, so it does not require an independent third party. I saw it only as a Justia snippet (2019 Mississippi Code), not on an official site. Inspector rules for an HOA or condominium would therefore come from its own bylaws or declaration.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:12:12-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-217 (Mississippi Nonprofit Corporation Act) \u2013 Quorum requirements",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:12:31-07:00",
+            "recheck_after": "2026-10-30T22:12:31-07:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-205 (Mississippi Nonprofit Corporation Act) \u2013 Notice of meetings of members; notice of adjourned meetings",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:12:46-07:00",
+            "recheck_after": "2026-10-30T22:12:46-07:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Mississippi statute or regulation that requires alternative dispute resolution before litigation in a homeowners association, condominium or cooperative dispute. The sources I retrieved are secondary, not official, and they say Mississippi has no comprehensive HOA act. Those sources describe the Mississippi Condominium Law (Miss. Code Title 89, Ch. 9, \u00a7\u00a7 89-9-1 to 89-9-37) as covering condominiums only. The Condominium Law sections they describe cover recorded restrictions, assessment liens and similar matters. I did not retrieve any section that sets pre-suit ADR, a certificate of compliance, tolling, or cost-shifting. Mississippi's general court-annexed mediation applies only after a case is filed, and a judge orders it. It is not an HOA-specific prefiling requirement. I did not retrieve the official Mississippi legislative or Secretary of State pages for Title 89, Ch. 9, so absence of a requirement there is inferred, not confirmed from the code text.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:12:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Mississippi statute found that requires notice and a hearing before an association imposes fines. My searches returned only secondary sources, not the official legislative or code-publisher pages. Those sources consistently say Mississippi has no comprehensive HOA act. They say the Mississippi Condominium Law (Miss. Code Title 89, Ch. 9, \u00a7\u00a7 89-9-1 et seq.) covers condominiums only. They also say fine notice and hearing rights come from the declaration and bylaws, and from the Nonprofit Corporation Act (\u00a7 79-11-101 et seq.) for incorporated associations, which has no fine-procedure rules. A few commercial guides cite \u00a7 89-9-23 for a notice-and-hearing requirement. I could not verify that against official text, so I did not rely on it. I did not retrieve or read the official text of Title 89, Ch. 9, so a fine-procedure provision there is not ruled out.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:13:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Mississippi statute that limits or guides how an association sets fine amounts or fine schedules. The Mississippi Condominium Law (Miss. Code Title 89, Ch. 9) is the only community-association statute. The closest provision I retrieved is \u00a7 89-9-21 (Justia reproduction), which addresses assessment liens. It says charges such as interest, costs, attorneys' fees and penalties can be added to the lien only as the declaration provides. It sets no fine cap, schedule or procedure, so it is not a fine-schedule rule. Secondary sources say Mississippi has no HOA act for planned communities and no statutory fine cap, and that fine authority comes from the recorded declaration and bylaws. I could not retrieve any official legislative page confirming that nothing exists, so this conclusion rests partly on those secondary sources. Bills with fine limits (HB1381 of 2014, SB2567 of 2015) appeared only as introduced bills, and I did not treat them as law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:13:11-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches turned up no Mississippi statute or regulation that requires an association to offer an internal dispute resolution procedure. I did not retrieve any official legislative or code-publisher page, so this rests on secondary sources. Those sources say Mississippi has no comprehensive HOA act. They say incorporated HOAs fall under the Nonprofit Corporation Act (Miss. Code Title 79, Ch. 11). They say the Condominium Law (Title 89, Ch. 9) covers condominiums only. They also say owners must use whatever grievance procedure the governing documents provide, or go to court. No source mentioned a statutory IDR duty, but I did not read the text of those chapters. The absence is therefore not confirmed against the statute itself.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:13:25-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act), director to act in best interests of corporation; reliance upon others for information; liability of directors",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:13:40-07:00",
+            "recheck_after": "2026-10-30T22:13:40-07:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act): director to act in best interests of corporation; director's reliance upon others for information; liability of directors",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:13:58-07:00",
+            "recheck_after": "2026-10-30T22:13:58-07:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-269 (Mississippi Nonprofit Corporation Act \u2013 Conflict of interest transaction)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:14:11-07:00",
+            "recheck_after": "2026-10-30T22:14:11-07:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-270 (Mississippi Nonprofit Corporation Act \u2013 Liability of director for unlawful distribution)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:14:28-07:00",
+            "recheck_after": "2026-10-30T22:14:28-07:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act) \u2013 Director to act in best interests of corporation; director's reliance upon others for information; liability of directors",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:14:43-07:00",
+            "recheck_after": "2026-10-30T22:14:43-07:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Mississippi statute or regulation on closed or executive sessions for condominium, cooperative or homeowners association boards. The Mississippi Condominium Law (Miss. Code Title 89, Ch. 9) leaves meetings, notices, quorums and voting to the recorded declaration; I saw this in the \u00a7 89-9-17 snippet from Justia. Secondary sources say Mississippi has no dedicated HOA statute. A 2014 bill (HB 1381) would have allowed closed sessions, but it was only introduced and is not law. I did not retrieve the Nonprofit Corporation Act text (Title 79, Ch. 11). Secondary sources describe it as covering member meetings and board attendance by remote means (\u00a7 79-11-255), not executive sessions. Executive sessions are therefore governed by the association's bylaws and declaration. I did not find an official-site page that confirms the absence of such a rule, so this conclusion rests on a negative search result.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:14:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute that gives members a right to attend or speak at association meetings. The Mississippi Condominium Law (Miss. Code \u00a7 89-9-17) is the closest provision. It only says the recorded declaration may provide for voting majorities, quorums, notices, meeting dates and other rules for the management body. It leaves meeting procedure to the declaration and does not require open meetings or a chance to be heard. Mississippi has no general HOA act, and secondary sources say the Condominium Law does not cover planned-community HOAs. Incorporated associations fall under the Nonprofit Corporation Act (Title 79, Ch. 11), which covers meeting notice, quorum and proxies. I did not retrieve that Act's text from an official source, and secondary sources do not describe a member speaking right in it. The only pages I retrieved for \u00a7 89-9-17 were Justia and FindLaw, not an official legislative site, so I did not report it as the source.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:14:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-283 (Mississippi Nonprofit Corporation Act, recordkeeping requirements)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:15:14-07:00",
+            "recheck_after": "2026-10-30T22:15:14-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-259 (Mississippi Nonprofit Corporation Act) \u2013 Notice of regular and special meetings of board of directors",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:15:29-07:00",
+            "recheck_after": "2026-10-30T22:15:29-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-197(5) (Mississippi Nonprofit Corporation Act, annual membership meeting)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:15:43-07:00",
+            "recheck_after": "2026-10-30T22:15:43-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute that requires reserve disclosure to members or prospective buyers. The Condominium Law (Miss. Code Title 89, Ch. 9, \u00a7\u00a7 89-9-1 to 89-9-37) covers recording the declaration (\u00a7 89-9-17) and the assessment lien (\u00a7 89-9-21). The sections I saw contain no public offering statement, resale certificate, reserve statement or budget-disclosure provision. I did not open the full text of every section in the chapter. Secondary sources say the same: the CAI state reserve-law summary says Mississippi has no statutory requirement to conduct a reserve study or fund reserves. Another source says there is no dedicated HOA resale certificate or financial-disclosure statute. Mississippi has no general HOA act, so non-condominium HOAs are governed by their recorded covenants and the nonprofit corporation law. One source mentions a fidelity-bond statute, \u00a7 79-11-759. That is not a reserve-disclosure requirement, and I did not retrieve its text. Any disclosure duty would have to come from the declaration or bylaws, not from statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:15:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute or regulation that sets a required reserve funding level or percentage. The CAI Summary of State Reserve Fund Laws (Oct 2023) says Mississippi has no statutory requirement to conduct a reserve study and none to fund reserves. That is a secondary source, not an official one. The Mississippi Condominium Law (Miss. Code Title 89, Ch. 9, e.g. \u00a7 89-9-17) covers assessments to meet authorized expenditures but sets no reserve requirement. I did not retrieve the full text of the code pages, only search excerpts. Secondary sources also say Mississippi has no comprehensive HOA statute, so HOAs are governed by their recorded covenants and the Nonprofit Corporation Act. I did not retrieve the official legislative or Secretary of State pages to confirm that nothing else applies.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:16:01-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute or regulation that requires a reserve study or sets its frequency or scope. The search did not return the Mississippi Legislature's own code pages, so this conclusion rests on secondary sources. The CAI state reserve-law charts (June 2025) say Mississippi has no statutory requirement to conduct a reserve study or to fund reserves. Other guides say the same, including a 2026 Steadily guide that says no Mississippi statute requires reserves or a reserve study. The Mississippi Condominium Law (Miss. Code Ann. \u00a7 89-9-1 et seq.) and the Nonprofit Corporation Act contain no reserve-study mandate. I did not retrieve the full text of those chapters from an official source to confirm this directly. Any reserve duty would come from the association's own declaration or bylaws, or from lender rules such as FHA and Fannie Mae.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:16:07-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Mississippi statute or regulation on how an association adopts or amends operating rules. That would cover things like notice of a proposed rule change, a comment period, or member petitions to reverse a rule. Secondary sources say Mississippi has no general HOA act. They say the Condominium Law (Miss. Code Title 89, Ch. 9) covers condominiums only. The closest provision is \u00a7 89-9-17(3), which lets a majority in interest of owners amend the recorded declaration of restrictions after reasonable notice. That section covers declaration amendments, not rules. I retrieved it only through a FindLaw snippet, not an official Mississippi legislative or code-publisher page. Bylaw amendments for incorporated associations fall under the Mississippi Nonprofit Corporation Act (Title 79, Ch. 11), which I did not retrieve. Other than that, rule-making authority and procedure appear to be left to each association's recorded declaration and bylaws. I could not verify the absence of a rule-adoption statute on an official source, so some uncertainty remains.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:16:15-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Mississippi statute that requires uniform, non-arbitrary or non-capricious enforcement of association rules. Mississippi has no comprehensive HOA act. The Condominium Law (Miss. Code Ann. 89-9-1 et seq.) covers condominiums only, and incorporated HOAs fall under the Nonprofit Corporation Act (Title 79, Ch. 11). The closest provision is 89-9-17 (Justia, 2025 Mississippi Code, https://law.justia.com/codes/mississippi/title-89/chapter-9/section-89-9-17/). It makes recorded condominium declaration restrictions 'enforceable equitable servitudes where reasonable'. That is a reasonableness limit on the restrictions, not a duty to enforce them uniformly or a ban on selective enforcement. I could not retrieve the official Mississippi Secretary of State or legislature page for the section. Any non-arbitrary or selective-enforcement rules appear to come from the governing documents and common law, not from a statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T22:16:32-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-30",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-30T23:41:02-07:00",
+        "healthy": true
+    }
+}

@@ -4767,7 +4767,7 @@
         "us/in": {
             "label": "us/in",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -4800,12 +4800,12 @@
                         }
                     ],
                     "evidence_search": {
-                        "attempted_on": "2026-09-30T14:00:55-07:00",
+                        "attempted_on": "2026-09-30T20:08:28-07:00",
                         "found": false,
-                        "reason": "No official page that displays IC 32-25-1-1 was retrieved, so I am not reporting a citation. The text I found is on non-official sites: Justia, law-firm sites, and a trade site. Justia's page and the law-firm pages give the text as 'This article applies to property if: (1) the sole owner of the property; or (2) all of the owners of the property; submit the property to this article by executing and No code publisher's page proved it either: The quote was not found on https://law.justia.com/codes/indiana/2022/title-32/article-25/chapter-1/section-32-25-1-1/ (could not fetch https://law.justia.com/codes/indiana/2022/title-32/article-25/chapter-1/section-32-25-1-1/).",
+                        "reason": "No official government or legislative page that I retrieved displayed IC 32-25-1-1. The official iga.in.gov page I retrieved (https://iga.in.gov/ic/2025/Title_32.html) returned only excerpts, covering IC 32-25-7-4 and IC 32-25-8-1 and 8-3. The text of IC 32-25-1-1 'Application of law' appeared only on non-official pages: FindLaw, a wildapricot-hosted PDF of the code, and a law-firm site. Those pag No code publisher's page proved it either: The quote was not found on https://codes.findlaw.com/in/title-32-property/in-code-sect-32-25-1-1/ (could not fetch https://codes.findlaw.com/in/title-32-property/in-code-sect-32-25-1-1/).",
                         "version": 4,
                         "transient": true,
-                        "retries": 0,
+                        "retries": 1,
                         "for_unreadable_proof": true
                     }
                 },
@@ -4984,7 +4984,9 @@
                     "condominium": "unreachable",
                     "planned_community": "unreachable"
                 }
-            }
+            },
+            "verified_by": "person:1",
+            "verified_on": "2026-10-01T10:16:38-07:00"
         },
         "us/ia": {
             "label": "us/ia",
@@ -6017,7 +6019,16 @@
                                 "detail": "could not fetch https://www.nysenate.gov/legislation/laws/RPP/339-F"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-01T00:17:03-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://www.nysenate.gov/legislation/laws/RPP/339-F (could not fetch https://www.nysenate.gov/legislation/laws/RPP/339-F). No code publisher's page proved it either: The quote was not found on https://codes.findlaw.com/ny/real-property-law/rpp-sect-339-f/ (could not fetch https://codes.findlaw.com/ny/real-property-law/rpp-sect-339-f/).",
+                        "version": 4,
+                        "transient": true,
+                        "retries": 1,
+                        "for_unreadable_proof": true
+                    }
                 }
             ],
             "bootstrap": {
@@ -7522,7 +7533,7 @@
         "us/nd": {
             "label": "us/nd",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -7539,7 +7550,31 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known; no vintage cut-off appeared in the retrieved pages",
                     "qualifier": "",
                     "bootstrap_status": "incomplete",
-                    "bootstrap_confidence": 0.6
+                    "bootstrap_confidence": 0.6,
+                    "evidence_search": {
+                        "attempted_on": "2026-10-01T00:17:24-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Condominium Ownership of Real Property (North Dakota Century Code chapter 47-04.1; the retrieved pages give no formal short title)",
+                            "authority": "N.D.C.C. § 47-04.1-02",
+                            "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
+                            "quote": "desire to submit a parcel of real property to a project established by this chapter, a declaration to that effect shall be executed and acknowledged by the sole owner or lessee or all of such owners or lessees and shall be recorded in the office of the recorder of the county in which such property lies.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
                 },
                 {
                     "key": "cooperative",
@@ -7559,7 +7594,31 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
                     "qualifier": "",
                     "bootstrap_status": "incomplete",
-                    "bootstrap_confidence": 0.25
+                    "bootstrap_confidence": 0.25,
+                    "evidence_search": {
+                        "attempted_on": "2026-10-01T00:17:40-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Cooperative Associations (chapter 10-15, North Dakota Century Code; chapter title only, no formal short title)",
+                            "authority": "§ N.D.C.C. 10-15-02",
+                            "url": "https://ndlegis.gov/cencode/t10c15.pdf",
+                            "quote": "Cooperatives may be organized under this chapter for any lawful purpose except banking and insurance",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
                 }
             ],
             "bootstrap": {
@@ -7648,6 +7707,1802 @@
                 "acts": {
                     "condominium": "no_evidence",
                     "cooperative": "low_confidence"
+                }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-01T00:17:43-07:00"
+        },
+        "us/ma": {
+            "label": "us/ma",
+            "model": "parallel",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Chapter 183A: CONDOMINIUMS",
+                    "citation_prefix": "M.G.L. c. 183A, §§ 1–24",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 1,
+                                "max": 24
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums whose owner or lessee records a master deed submitting the property to the chapter. The leasehold-condominium provisions apply only to leasehold condominiums created after April 6, 1993.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.93,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "Section 2: Application of chapter; creation of other interests in realty",
+                            "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section2",
+                            "quote": "This chapter shall apply only when the owner of the land or the lessee of the land submits such owner's or lessee's interest in the land hereof by duly executing and recording a master deed",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Cooperative Housing Corporations (G.L. c. 157B; the publisher gives this as the chapter title and no short title)",
+                    "citation_prefix": "G.L. c. 157B, § 1 through the chapter's last section (the last section number was not visible in the retrieved pages)",
+                    "match": {
+                        "section_prefixes": [
+                            "157B"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. None known. Section 2 also lets a corporation organized under another chapter elect to become subject to c. 157B by amending its articles.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "G.L. c. 157B, § 2 (Application of chapter; amendment of articles of incorporation to comply with chapter)",
+                            "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section2",
+                            "quote": "This chapter applies to all cooperative corporations organized under it.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T20:50:09-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Chapter 183A: CONDOMINIUMS",
+                        "citation_range": "M.G.L. c. 183A, §§ 1–24",
+                        "scope_section": "Section 2: Application of chapter; creation of other interests in realty",
+                        "scope_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section2",
+                        "claimed_quote": "This chapter shall apply only when the owner of the land or the lessee of the land submits such owner's or lessee's interest in the land hereof by duly executing and recording a master deed",
+                        "effective_date_note": "Applies to condominiums whose owner or lessee records a master deed submitting the property to the chapter. The leasehold-condominium provisions apply only to leasehold condominiums created after April 6, 1993.",
+                        "confidence": 0.93,
+                        "notes": "Chapter 183A has no formal short title, so the name is the chapter heading. The chapter index I retrieved lists Section 24 as the last section.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "Section 2: Application of chapter; creation of other interests in realty",
+                            "url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A/Section2",
+                            "quote": "This chapter shall apply only when the owner of the land or the lessee of the land submits such owner's or lessee's interest in the land hereof by duly executing and recording a master deed",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Cooperative Housing Corporations (G.L. c. 157B; the publisher gives this as the chapter title and no short title)",
+                        "citation_range": "G.L. c. 157B, § 1 through the chapter's last section (the last section number was not visible in the retrieved pages)",
+                        "scope_section": "G.L. c. 157B, § 2 (Application of chapter; amendment of articles of incorporation to comply with chapter)",
+                        "scope_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section2",
+                        "claimed_quote": "This chapter applies to all cooperative corporations organized under it.",
+                        "effective_date_note": "None known. Section 2 also lets a corporation organized under another chapter elect to become subject to c. 157B by amending its articles.",
+                        "confidence": 0.85,
+                        "notes": "Chapter 157B is a corporation-law chapter for stock-type housing cooperatives, separate from the chapters on business co-operatives (c. 157) and employee co-operatives (c. 157A). I did not retrieve any condominium or planned-community act, so I can't confirm from my sources that cooperatives are excluded from them.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "G.L. c. 157B, § 2 (Application of chapter; amendment of articles of incorporation to comply with chapter)",
+                            "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section2",
+                            "quote": "This chapter applies to all cooperative corporations organized under it.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.75,
+                        "notes": "I found no provision in M.G.L. c.183A (the Condominium Act) that applies nonprofit-corporation director duties to associations whether or not they are incorporated. Section 10 of c.183A lets the organization of unit owners be a corporation, trust or unincorporated association. The c.180 §6C director standard of care is written for corporations organized under c.180, and I did not retrieve every c.183A section.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Corporations for Charitable and Certain Other Purposes (M.G.L. c. 180)",
+                        "citation_range": "M.G.L. c. 180, §§ 1–29",
+                        "scope_section": "M.G.L. c. 180, § 1 (Application of chapter)",
+                        "scope_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section1",
+                        "claimed_quote": "This chapter shall apply to all corporations whenever established, except so far as such application may be inconsistent with provisions still in force of any special acts of incorporation",
+                        "effective_date_note": "none known. Section 1 covers corporations whenever established, including those existing on October 1, 1971, with exceptions for certain special acts of incorporation.",
+                        "confidence": 0.8,
+                        "notes": "Chapter 180 has no short title, so act_name is the chapter description. The chapter index I retrieved lists Section 29 last, but the page was truncated, so the end of the range is not fully verified. Section 4 does not list homeowners associations by name, but it permits incorporation for any civic purpose, and I did not retrieve a source that ties HOAs to this chapter specifically.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "M.G.L. c. 180, § 1 (Application of chapter)",
+                            "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section1",
+                            "quote": "This chapter shall apply to all corporations whenever established, except so far as such application may be inconsistent with provisions still in force of any special acts of incorporation",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T20:50:11-07:00"
+        },
+        "us/mn": {
+            "label": "us/mn",
+            "model": "unified",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "common_interest",
+                    "label": "Minnesota Common Interest Ownership Act",
+                    "citation_prefix": "Minn. Stat. §§ 515B.1-101 to 515B.4-118",
+                    "match": {
+                        "section_prefixes": [
+                            "515B.1"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium",
+                        "planned_community",
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. The Act applies to common interest communities created on or after June 1, 1994. Condominiums created earlier under ch. 515 or 515A are covered only in part (see 515B.1-102(b)) unless they elect in under subsection (d). Some sections apply by creation date, for example before or after Aug. 1, 2010.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.93,
+                    "note": "One act reported for condominium, planned_community, cooperative. Confirm no separate act governs any of them before relying on this.",
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "515B.1-102 Applicability",
+                            "url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                            "quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T21:19:23-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Minnesota Common Interest Ownership Act",
+                        "citation_range": "Minn. Stat. §§ 515B.1-101 to 515B.4-118",
+                        "scope_section": "515B.1-102 Applicability",
+                        "scope_url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                        "claimed_quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994.",
+                        "effective_date_note": "The Act applies to common interest communities created on or after June 1, 1994. Condominiums created earlier under ch. 515 or 515A are covered only in part (see 515B.1-102(b)) unless they elect in under subsection (d). Some sections apply by creation date, for example before or after Aug. 1, 2010.",
+                        "confidence": 0.93,
+                        "notes": "Condominiums are a type of common interest community under this Act. The 515B.1-102 page notes a pending amendment by 2026 Chapter 61, which I did not treat as current law. The citation range comes from the short-title wording, which refers to 515B.1-101 through 515B.4-118.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "515B.1-102 Applicability",
+                            "url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                            "quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Minnesota Common Interest Ownership Act",
+                        "citation_range": "Minn. Stat. §§ 515B.1-101 to 515B.4-118",
+                        "scope_section": "515B.1-102 APPLICABILITY",
+                        "scope_url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                        "claimed_quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994.",
+                        "effective_date_note": "The Act applies to common interest communities created on or after June 1, 1994. Planned communities created before that date, and some small planned communities of 3–12 units created June 1, 1994 to July 31, 2006, are covered only by election. Some sections apply regardless of creation date. Subsection (e) also exempts, unless the community elects in, some detached-lot communities: platted lots for detached single-family or agricultural use where the association has no duty to maintain any dwelling or agricultural building.",
+                        "confidence": 0.88,
+                        "notes": "The same act, chapter 515B, governs condominiums, cooperatives and planned communities (detached-lot HOAs). Chapter 515B also now contains a newly added section 515B.5-101 that falls outside the 'through 515B.4-118' span in the short-title section. I did not retrieve that section's text, and I took the scope quote from search-result text of 515B.1-102 rather than from a full-page view of the scope_url.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "515B.1-102 APPLICABILITY",
+                            "url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                            "quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Minnesota Common Interest Ownership Act (Chapter 515B)",
+                        "citation_range": "Minn. Stat. §§ 515B.1-101 to 515B.4-118",
+                        "scope_section": "515B.1-102 APPLICABILITY",
+                        "scope_url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                        "claimed_quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994",
+                        "effective_date_note": "Applies to common interest communities created on or after June 1, 1994. Cooperatives created before then are covered only by election, apart from certain sections such as 515B.1-116 and 515B.4-107, and some cooperatives are exempt, such as those whose proprietary leases have unexpired terms under 20 years or that are limited to nonresidential use.",
+                        "confidence": 0.6,
+                        "notes": "Cooperatives are governed by the same act as condominiums and planned communities. 515B.1-103(13) defines 'cooperative' as a common interest community owned by an association whose members hold proprietary leases. The last section number (4-118) comes from an older retrieved version of the chapter and may be out of date. Separately, Chapter 308C (Cooperative Housing Act, effective Aug. 1, 2026) governs housing cooperatives as entities, and 308C.003 says chapter 515B controls if the two conflict. I could not retrieve a scope section or full section range for 308C.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "515B.1-102 APPLICABILITY",
+                            "url": "https://www.revisor.mn.gov/statutes/cite/515B.1-102",
+                            "quote": "this chapter, and not chapters 515 and 515A, applies to all common interest communities created within this state on and after June 1, 1994",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.8,
+                        "notes": "Minnesota has no provision applying nonprofit-corporation director duties to associations whether or not they are incorporated. Section 515B.3-101 requires the association to be incorporated, and section 515B.3-103(a) applies the care standard of 302A.251, 308B.455, 308C.455 or 317A.251 \"as applicable\" to unit-owner-elected directors, with no regardless-of-incorporation wording.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Minnesota Nonprofit Corporation Act (Chapter 317A, Nonprofit Corporations)",
+                        "citation_range": "Minn. Stat. §§ 317A.001 to 317A.909",
+                        "scope_section": "Minn. Stat. § 317A.051 (Scope of Chapter)",
+                        "scope_url": "https://www.revisor.mn.gov/statutes/cite/317A/pdf",
+                        "claimed_quote": "This chapter does not apply to cooperative associations, public cemetery corporations and associations, and private cemeteries.",
+                        "effective_date_note": "None known. Section 317A.021 says a corporation within the chapter's scope formed on or after Jan. 1, 1991 may be incorporated only under this chapter. Older corporations could elect in, and some were brought in by § 317A.021.",
+                        "confidence": 0.8,
+                        "notes": "Section 317A.051 is stated as exclusions (cooperatives, cemeteries, and certain religious corporations), so it does not list the entities covered. The URL is the 2025 chapter PDF, because I did not retrieve a page showing only § 317A.051.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "quote_missing",
+                            "detail": "section text retrieved but quote absent; the law or the page may have changed"
+                        },
+                        "status": "unverified_quote_missing",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "Minn. Stat. § 317A.051 (Scope of Chapter)",
+                            "url": "https://www.revisor.mn.gov/statutes/cite/317A/pdf",
+                            "quote": "This chapter does not apply to cooperative associations, public cemetery corporations and associations, and private cemeteries.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "quote_missing",
+                                "detail": "section text retrieved but quote absent; the law or the page may have changed"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T21:19:23-07:00"
+        },
+        "us/ms": {
+            "label": "us/ms",
+            "model": "unified",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Mississippi Condominium Law",
+                    "citation_prefix": "Miss. Code Ann. §§ 89-9-1 to 89-9-37",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "89-9-1",
+                                "max": "89-9-37"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. None known as a date cut-off. The Act applies to a property only once a condominium plan is recorded with the chancery clerk, and it continues to apply until a revocation is recorded.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.88,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "§ 89-9-9 (Recordation of plan; amendment or revocation)",
+                            "url": "https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/",
+                            "quote": "The provisions of this chapter shall apply to property divided or to be divided into condominiums only if there shall be recorded in the office of the chancery clerk",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-09-30T23:24:18-07:00",
+                        "found": false,
+                        "reason": "I could not meet the official-source requirement. The provision I found is Miss. Code Ann. § 89-9-9, 'Recordation of plan; amendment or revocation', in the Mississippi Condominium Law. It says the chapter applies to property divided or to be divided into condominiums only if a plan is recorded with the chancery clerk, and it keeps applying until a revocation is recorded. I saw that text only on no No code publisher's page proved it either: The quote was not found on https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/ (could not fetch https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/).",
+                        "version": 4,
+                        "transient": true,
+                        "retries": 1,
+                        "for_unreadable_proof": true
+                    }
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T23:43:15-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Mississippi Condominium Law",
+                        "citation_range": "Miss. Code Ann. §§ 89-9-1 to 89-9-37",
+                        "scope_section": "§ 89-9-9 (Recordation of plan; amendment or revocation)",
+                        "scope_url": "https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/",
+                        "claimed_quote": "The provisions of this chapter shall apply to property divided or to be divided into condominiums only if there shall be recorded in the office of the chancery clerk",
+                        "effective_date_note": "No vintage cut-off known. The chapter applies to a property only once the required condominium plan is recorded with the chancery clerk, and it continues to apply until a revocation is recorded.",
+                        "confidence": 0.85,
+                        "notes": "The name comes from § 89-9-1, and the range comes from Justia's 2019 Title 89 index (Chapter 9, §§ 89-9-1 to 89-9-37). The scope page is FindLaw (last updated Jan 2025), not an official government site; I did not retrieve an official Mississippi legislature or code page.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "§ 89-9-9 (Recordation of plan; amendment or revocation)",
+                            "url": "https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/",
+                            "quote": "The provisions of this chapter shall apply to property divided or to be divided into condominiums only if there shall be recorded in the office of the chancery clerk",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://codes.findlaw.com/ms/title-89-real-and-personal-property/ms-code-sect-89-9-9/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.8,
+                        "notes": "I found no Mississippi planned-community or HOA act for detached-lot associations. The only sources I retrieved saying so were secondary (non-official) ones, which describe the Condominium Law (Title 89, Ch. 9) as covering condominiums only and leave other HOAs to their recorded covenants and the Nonprofit Corporation Act (§ 79-11-101 et seq.). Section 89-1-69 only limits transfer-fee covenants and is not a governing act.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.7,
+                        "notes": "I found no Mississippi act dedicated to housing or stock cooperatives in official sources. The Mississippi Condominium Law (Title 89, Chapter 9) covers condominiums, not cooperatives, and the secondary source runhoa.com says housing co-ops have no dedicated act and form under general corporate or nonprofit chapters (e.g., Title 79, Ch. 11), which I did not confirm against an official page.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Mississippi Nonprofit Corporation Act",
+                        "citation_range": "Miss. Code Ann. §§ 79-11-101 to 79-11-407",
+                        "scope_section": "§ 79-11-149 (Activities for which corporations may be organized)",
+                        "scope_url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/",
+                        "claimed_quote": "Corporations may be organized under Section 79-11-101 et seq. for any lawful activity.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "The act has no stand-alone applicability section in what I retrieved, so § 79-11-149 is the closest scope provision. The act is titled by § 79-11-101, which I saw only in the Justia chapter index and in a bill text, not on its own section page, and the citation range comes from the Justia heading.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "§ 79-11-149 (Activities for which corporations may be organized)",
+                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/",
+                            "quote": "Corporations may be organized under Section 79-11-101 et seq. for any lawful activity.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/"
+                            }
+                        }
+                    }
+                ]
+            },
+            "ratify_last": {
+                "at": "2026-09-30T23:43:16-07:00",
+                "transient": true,
+                "blockers_plain": [
+                    "Mississippi Condominium Law has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
+                    "Mississippi Nonprofit Corporation Act has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                ],
+                "acts": {
+                    "condominium": "unreachable",
+                    "nonprofit_corp": "unreachable"
+                }
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Mississippi Nonprofit Corporation Act",
+                    "citation_prefix": "Miss. Code Ann. §§ 79-11-101 to 79-11-407",
+                    "match": {
+                        "section_prefixes": [
+                            "79-11"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "§ 79-11-149 (Activities for which corporations may be organized)",
+                            "url": "https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/",
+                            "quote": "Corporations may be organized under Section 79-11-101 et seq. for any lawful activity.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        "us/mo": {
+            "label": "us/mo",
+            "model": "parallel",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Uniform Condominium Act",
+                    "citation_prefix": "RSMo 448.1-101 to 448.4-120",
+                    "match": {
+                        "section_prefixes": [
+                            "448.1"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums created after September 28, 1983. Certain listed sections also reach earlier condominiums, but only for events after that date. The page header shows an effective date of 28 Aug 1983, which differs from the September 28 date in the text.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.9,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "448.1-102 (Applicability)",
+                            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.1-102",
+                            "quote": "Sections 448.1-101 to 448.4-120 apply to all condominiums created within this state after September 28, 1983.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Cooperative Companies (Missouri Revised Statutes Chapter 357; chapter description, no formal short title)",
+                    "citation_prefix": "RSMo 357.010 to 357.190",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 357.01,
+                                "max": 357.19
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Section 357.015 is effective 28 Aug 1998. Section 357.010, which authorizes cooperatives to be formed for housing, is effective 28 Aug 1985. No vintage cut-off is stated in the pages retrieved.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.75,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "RSMo 357.015 - Housing cooperative, defined, limitations",
+                            "url": "https://revisor.mo.gov/main/OneSection.aspx?hl=&section=357.015",
+                            "quote": "a \"housing cooperative\" means a cooperative incorporated under this chapter, as modified by this section, for the purpose of producing or furnishing housing.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T22:19:43-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Uniform Condominium Act",
+                        "citation_range": "RSMo 448.1-101 to 448.4-120",
+                        "scope_section": "448.1-102 (Applicability)",
+                        "scope_url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.1-102",
+                        "claimed_quote": "Sections 448.1-101 to 448.4-120 apply to all condominiums created within this state after September 28, 1983.",
+                        "effective_date_note": "Applies to condominiums created after September 28, 1983. Certain listed sections also reach earlier condominiums, but only for events after that date. The page header shows an effective date of 28 Aug 1983, which differs from the September 28 date in the text.",
+                        "confidence": 0.9,
+                        "notes": "Condominiums created before September 28, 1983 are governed by the older Condominium Property Act, sections 448.005 to 448.210, which has no formal short title in the pages retrieved. Section 448.1-102(2) says those sections do not apply to condominiums created after that date.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "448.1-102 (Applicability)",
+                            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.1-102",
+                            "quote": "Sections 448.1-101 to 448.4-120 apply to all condominiums created within this state after September 28, 1983.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.8,
+                        "notes": "The searches did not turn up a Missouri act for planned communities or homeowners associations of separately owned lots. Chapter 448 (Condominium Property) covers condominiums only: RSMo 448.1-102 applies §§448.1-101 to 448.4-120 to condominiums created after Sept. 28, 1983. RSMo 442.404 only restricts HOA conduct, such as signs and solar panels, and is not a governing act.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Cooperative Companies (Missouri Revised Statutes Chapter 357; chapter description, no formal short title)",
+                        "citation_range": "RSMo 357.010 to 357.190",
+                        "scope_section": "RSMo 357.015 - Housing cooperative, defined, limitations",
+                        "scope_url": "https://revisor.mo.gov/main/OneSection.aspx?hl=&section=357.015",
+                        "claimed_quote": "a \"housing cooperative\" means a cooperative incorporated under this chapter, as modified by this section, for the purpose of producing or furnishing housing.",
+                        "effective_date_note": "Section 357.015 is effective 28 Aug 1998. Section 357.010, which authorizes cooperatives to be formed for housing, is effective 28 Aug 1985. No vintage cut-off is stated in the pages retrieved.",
+                        "confidence": 0.75,
+                        "notes": "Chapter 357 is a general cooperative incorporation statute with a housing-cooperative section. I did not retrieve any condominium or planned-community act, so I can't confirm from the retrieved pages whether those are governed separately, and Chapter 357 is not a condominium act.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "RSMo 357.015 - Housing cooperative, defined, limitations",
+                            "url": "https://revisor.mo.gov/main/OneSection.aspx?hl=&section=357.015",
+                            "quote": "a \"housing cooperative\" means a cooperative incorporated under this chapter, as modified by this section, for the purpose of producing or furnishing housing.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.7,
+                        "notes": "I found no Missouri provision that applies nonprofit-corporation director duties to associations whether or not they are incorporated. The condominium act (RSMo 448.1-101 to 448.4-120) sets its own standard in 448.3-103: ordinary and reasonable care for elected board members, and fiduciary care for declarant-appointed members. Section 448.3-101 allows a profit corporation, a nonprofit corporation, or an unincorporated association. I did not check every section of Chapter 355 or of the other Chapter 448 acts.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "Missouri Nonprofit Corporation Act",
+                        "citation_range": "RSMo 355.001 to (last section not confirmed)",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "The page for 355.001 shows an effective date of 01 Jul 1995. I found no vintage cut-off.",
+                        "confidence": 0.5,
+                        "notes": "The act is in RSMo Chapter 355. Section 355.001 (https://revisor.mo.gov/main/OneSection.aspx?section=355.001) only gives the short title \"Missouri Nonprofit Corporation Act\". I did not retrieve a scope or applicability section, so scope_section, scope_url and scope_quote are all missing.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T22:19:44-07:00"
+        },
+        "us/mt": {
+            "label": "us/mt",
+            "model": "parallel",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Unit Ownership Act",
+                    "citation_prefix": "70-23-101 to 70-23-1103",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "70-23-101",
+                                "max": "70-23-1103"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. None known. The Act applies only to property submitted by a recorded declaration, and townhomes or townhouses are covered only if a declaration is executed under this section.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.9,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "70-23-103",
+                            "url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0230/part_0010/section_0030/0700-0230-0010-0030.html",
+                            "quote": "In order to submit any property to the provisions of this chapter, the sole owner or sole lessee or all of the owners or all of the lessees of the property shall execute, acknowledge, and record a declaration in the office of the recording officer of the county in which the property is located.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Cooperative Associations (Title 35, chapter 15, MCA; chapter description, no formal short title)",
+                    "citation_prefix": "35-15-101 to 35-15-211 and any later sections (Title 35, chapter 15). I only confirmed sections 35-15-103 through 35-15-211, so the exact first and last sections are unverified.",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "35-15-101",
+                                "max": "35-15-211"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.45,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "35-15-201. Incorporation",
+                            "url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0150/part_0020/section_0010/0350-0150-0020-0010.html",
+                            "quote": "Whenever three or more persons desire to incorporate as a cooperative association for the purpose of trade or of carrying out any branch of industry",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T22:40:28-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Unit Ownership Act",
+                        "citation_range": "70-23-101 to 70-23-1103",
+                        "scope_section": "70-23-103",
+                        "scope_url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0230/part_0010/section_0030/0700-0230-0010-0030.html",
+                        "claimed_quote": "In order to submit any property to the provisions of this chapter, the sole owner or sole lessee or all of the owners or all of the lessees of the property shall execute, acknowledge, and record a declaration in the office of the recording officer of the county in which the property is located.",
+                        "effective_date_note": "None known. The Act applies only to property submitted by a recorded declaration, and townhomes or townhouses are covered only if a declaration is executed under this section.",
+                        "confidence": 0.9,
+                        "notes": "Chapter 23 of Title 70 is titled 'Unit Ownership Act -- Condominiums' and includes Part 11 on converting condominiums to townhouses. I confirmed 70-23-1101 as a section in Part 11, but I did not retrieve the chapter's final section, so the end of the citation range (1103) is inferred from a cross-reference.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "70-23-103",
+                            "url": "https://mca.legmt.gov/bills/mca/title_0700/chapter_0230/part_0010/section_0030/0700-0230-0010-0030.html",
+                            "quote": "In order to submit any property to the provisions of this chapter, the sole owner or sole lessee or all of the owners or all of the lessees of the property shall execute, acknowledge, and record a declaration in the office of the recording officer of the county in which the property is located.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Cooperative Associations (Title 35, chapter 15, MCA; chapter description, no formal short title)",
+                        "citation_range": "35-15-101 to 35-15-211 and any later sections (Title 35, chapter 15). I only confirmed sections 35-15-103 through 35-15-211, so the exact first and last sections are unverified.",
+                        "scope_section": "35-15-201. Incorporation",
+                        "scope_url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0150/part_0020/section_0010/0350-0150-0020-0010.html",
+                        "claimed_quote": "Whenever three or more persons desire to incorporate as a cooperative association for the purpose of trade or of carrying out any branch of industry",
+                        "effective_date_note": "none known",
+                        "confidence": 0.45,
+                        "notes": "Montana has no housing-cooperative-specific act that I found. Chapter 15 is a general cooperative associations chapter, and 90-6-103(15) refers to a 'housing cooperative formed under Title 35, chapter 15'. I did not check whether cooperatives are covered by the condominium act (Unit Ownership Act) or any planned community act, and I found no express statement that they are.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "35-15-201. Incorporation",
+                            "url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0150/part_0020/section_0010/0350-0150-0020-0010.html",
+                            "quote": "Whenever three or more persons desire to incorporate as a cooperative association for the purpose of trade or of carrying out any branch of industry",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Montana Nonprofit Corporation Act",
+                        "citation_range": "35-2-101 to 35-2-1203 (Title 35, chapter 2, MCA; the chapter's last section was not verified, and part 12 is repealed)",
+                        "scope_section": "35-2-117",
+                        "scope_url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0010/section_0170/0350-0020-0010-0170.html",
+                        "claimed_quote": "A corporation incorporated under this chapter has the purpose of engaging in any lawful activity",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "Section 35-2-113 gives the short title. I found no stand-alone applicability section for the chapter, so 35-2-117 (Purposes) is the closest scope-type provision; its subsection (2) lets a corporation in an activity regulated by another statute incorporate here only if that statute does not prohibit it.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "35-2-117",
+                            "url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0010/section_0170/0350-0020-0010-0170.html",
+                            "quote": "A corporation incorporated under this chapter has the purpose of engaging in any lawful activity",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T22:40:29-07:00"
+        },
+        "us/ne": {
+            "label": "us/ne",
+            "model": "unified",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Nebraska Condominium Act",
+                    "citation_prefix": "Neb. Rev. Stat. §§ 76-825 to 76-894",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "76-825",
+                                "max": "76-894"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums created after January 1, 1984. Some listed sections also apply to pre-1984 condominiums, but only for events after that date. Condominiums created before 1984 are otherwise governed by the Condominium Property Act, §§ 76-801 to 76-823.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.93,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "Neb. Rev. Stat. § 76-826 (Sections, applicability)",
+                            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-826",
+                            "quote": "The Nebraska Condominium Act shall apply to all condominiums created within this state after January 1, 1984.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T22:48:23-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Nebraska Condominium Act",
+                        "citation_range": "Neb. Rev. Stat. §§ 76-825 to 76-894",
+                        "scope_section": "Neb. Rev. Stat. § 76-826 (Sections, applicability)",
+                        "scope_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-826",
+                        "claimed_quote": "The Nebraska Condominium Act shall apply to all condominiums created within this state after January 1, 1984.",
+                        "effective_date_note": "Applies to condominiums created after January 1, 1984. Some listed sections also apply to pre-1984 condominiums, but only for events after that date. Condominiums created before 1984 are otherwise governed by the Condominium Property Act, §§ 76-801 to 76-823.",
+                        "confidence": 0.93,
+                        "notes": "Section 76-825 gives the act's citation name and the range 76-825 to 76-894. Sections 76-824 and 76-824.01 are transition provisions linking the older Condominium Property Act (§§ 76-801 to 76-823) to this one.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "Neb. Rev. Stat. § 76-826 (Sections, applicability)",
+                            "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-826",
+                            "quote": "The Nebraska Condominium Act shall apply to all condominiums created within this state after January 1, 1984.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.8,
+                        "notes": "I found no codified Nebraska planned-community or HOA act. The Homeowner Association Act appeared only as bill LB973, and the Nebraska Condominium Act (76-825 to 76-894) covers condominiums only, while detached-lot HOAs get only narrow statutes such as the lien statute 52-2001 and the Municipal Custodianship for Dissolved Homeowners Associations Act (18-3101 et seq.).",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "My searches of nebraskalegislature.gov found no Nebraska act that specifically governs housing or stock cooperatives. The Nebraska Condominium Act (76-825 et seq.) and the Condominium Property Act (76-801 to 76-823) cover condominiums, and the Nebraska Limited Cooperative Association Act (Chapter 21) is a business-entity act, not a housing one.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.7,
+                        "notes": "I found no Nebraska provision that expressly applies nonprofit-corporation director duties to associations whether or not they are incorporated. Section 76-861 of the Nebraska Condominium Act sets its own standard, under which officers and executive board members must exercise ordinary and reasonable care, and 76-857 applies the Act's own provisions to corporations or unincorporated associations that exercise delegated powers; I did not retrieve the full text of the Nebraska Nonprofit Corporation Act or of any Homeowner Association Act.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Nebraska Nonprofit Corporation Act",
+                        "citation_range": "Neb. Rev. Stat. §§ 21-1901 to 21-19,177",
+                        "scope_section": "21-19,174",
+                        "scope_url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-19%2C174",
+                        "claimed_quote": "The Nebraska Nonprofit Corporation Act applies to all domestic corporations in existence on January 1, 1997, that were incorporated under Chapter 21, article 19",
+                        "effective_date_note": "Section 21-19,174 covers corporations existing on January 1, 1997, that were incorporated under Chapter 21, article 19 or organized under laws repealed by Laws 1959, LB 349. I did not retrieve a separate provision on corporations formed after that date.",
+                        "confidence": 0.8,
+                        "notes": "Section 21-1901 gives the act's name and range (21-1901 to 21-19,177). Section 21-19,174 is titled 'Applicability of act' and is the only scope provision I retrieved.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "21-19,174",
+                            "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-19%2C174",
+                            "quote": "The Nebraska Nonprofit Corporation Act applies to all domestic corporations in existence on January 1, 1997, that were incorporated under Chapter 21, article 19",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T22:48:23-07:00"
+        },
+        "us/nh": {
+            "label": "us/nh",
+            "model": "parallel",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "RSA 356-B:1 to RSA 356-B:70",
+                    "match": {
+                        "section_prefixes": [
+                            "356"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. The Act supersedes RSA 479-A (Unit Ownership of Real Property Act), and no condominium may be established under RSA 479-A on or after Sept. 10, 1977. Except as RSA 356-B:2, II and III provide, it does not apply to property submitted to RSA 479-A before that date.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.93,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "RSA 356-B:2 Application",
+                            "url": "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-mrg.htm",
+                            "quote": "This chapter shall apply to all condominiums and to all condominium projects.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Consumers' Cooperative Associations (RSA chapter 301-A; chapter description, no formal short title found)",
+                    "citation_prefix": "RSA 301-A:1 to RSA 301-A:37",
+                    "match": {
+                        "section_prefixes": [
+                            "301"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.55,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "RSA 301-A:2 Incorporation Under General Law",
+                            "url": "https://gc.nh.gov/rsa/html/XXVII/301-A/301-A-mrg.htm",
+                            "quote": "Five or more persons, a majority of whom are residents of this state, may form a nonprofit cooperative association with or without capital stock under the provisions of this chapter.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-09-30T23:55:33-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Condominium Act",
+                        "citation_range": "RSA 356-B:1 to RSA 356-B:70",
+                        "scope_section": "RSA 356-B:2 Application",
+                        "scope_url": "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-mrg.htm",
+                        "claimed_quote": "This chapter shall apply to all condominiums and to all condominium projects.",
+                        "effective_date_note": "The Act supersedes RSA 479-A (Unit Ownership of Real Property Act), and no condominium may be established under RSA 479-A on or after Sept. 10, 1977. Except as RSA 356-B:2, II and III provide, it does not apply to property submitted to RSA 479-A before that date.",
+                        "confidence": 0.93,
+                        "notes": "The scope_url is the full-chapter page, which displays 356-B:2; I did not retrieve a standalone 356-B:2 page. The table of contents lists 356-B:70 as repealed effective Jan. 1, 2025, so the last operative section may be earlier than 70.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "RSA 356-B:2 Application",
+                            "url": "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-mrg.htm",
+                            "quote": "This chapter shall apply to all condominiums and to all condominium projects.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.7,
+                        "notes": "I found no New Hampshire act for planned communities or homeowners associations of separately owned lots. Condominiums are governed separately by the Condominium Act (RSA 356-B), and RSA 292:8-m is a narrow rule for homeowners' associations formed as voluntary corporations under RSA 292, not a full planned-community act.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Consumers' Cooperative Associations (RSA chapter 301-A; chapter description, no formal short title found)",
+                        "citation_range": "RSA 301-A:1 to RSA 301-A:37",
+                        "scope_section": "RSA 301-A:2 Incorporation Under General Law",
+                        "scope_url": "https://gc.nh.gov/rsa/html/XXVII/301-A/301-A-mrg.htm",
+                        "claimed_quote": "Five or more persons, a majority of whom are residents of this state, may form a nonprofit cooperative association with or without capital stock under the provisions of this chapter.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.55,
+                        "notes": "RSA 301-A is a general consumer-cooperative incorporation chapter, not a housing-specific act. RSA 78-B:2 refers to a 'housing cooperative, incorporated under RSA 301-A', and I did not confirm that 301-A:37 is the chapter's last section. I did not retrieve the condominium act (RSA 356-B) here, so I can't say whether it governs cooperatives.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "RSA 301-A:2 Incorporation Under General Law",
+                            "url": "https://gc.nh.gov/rsa/html/XXVII/301-A/301-A-mrg.htm",
+                            "quote": "Five or more persons, a majority of whom are residents of this state, may form a nonprofit cooperative association with or without capital stock under the provisions of this chapter.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "yes",
+                        "act_name": "Condominium Act",
+                        "citation_range": "RSA 356-B:1 et seq. (the last section was not shown in the pages I retrieved)",
+                        "scope_section": "RSA 356-B:40 Members of the Board of Directors and Officers",
+                        "scope_url": "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-40.htm",
+                        "claimed_quote": "The standards of care and loyalty described in this paragraph apply regardless of the form in which the association is organized.",
+                        "effective_date_note": "None known. The retrieved page shows no vintage cut-off. RSA 356-B:2 (Application) was listed in the table of contents but I did not retrieve its text.",
+                        "confidence": 0.8,
+                        "notes": "RSA 356-B:40, I says non-declarant-appointed directors and officers owe the care and loyalty required of an RSA 292 corporation director or officer, and it applies this regardless of how the association is organized. This language appears in the Condominium Act only. I did not find an equivalent provision for homeowners' associations, and RSA 292:8-m did not show one in the excerpt I retrieved.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation duty import",
+                            "authority": "RSA 356-B:40 Members of the Board of Directors and Officers",
+                            "url": "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-40.htm",
+                            "quote": "The standards of care and loyalty described in this paragraph apply regardless of the form in which the association is organized.",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Voluntary Corporations and Associations (RSA chapter 292; no formal short title)",
+                        "citation_range": "RSA 292:1 to RSA 292:31",
+                        "scope_section": "RSA 292:1 Incorporators; Purposes",
+                        "scope_url": "https://gc.nh.gov/rsa/html/XXVII/292/292-mrg.htm",
+                        "claimed_quote": "Five or more persons of lawful age may associate together by articles of agreement to form a corporation",
+                        "effective_date_note": "None known. The retrieved pages show no vintage cut-off.",
+                        "confidence": 0.7,
+                        "notes": "Chapter 292 has no separate applicability section, so 292:1 (who may incorporate and for what purposes) is the closest scope provision. The chapter also contains 292:8-m Homeowners' Associations, which I did not retrieve, and the last section (292:31) comes from the chapter table of contents.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "RSA 292:1 Incorporators; Purposes",
+                            "url": "https://gc.nh.gov/rsa/html/XXVII/292/292-mrg.htm",
+                            "quote": "Five or more persons of lawful age may associate together by articles of agreement to form a corporation",
+                            "checked_on": "2026-09-30",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-09-30T23:55:36-07:00"
+        },
+        "us/nj": {
+            "label": "us/nj",
+            "model": "parallel",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "N.J.S.A. 46:8B-1 to 46:8B-38",
+                    "match": {
+                        "section_prefixes": [
+                            "8B"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. None known. The act applies to property subjected to it by recording a master deed under 46:8B-8. Its original effective date was Jan. 7, 1970.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "N.J.S.A. 46:8B-8",
+                            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/",
+                            "quote": "shall apply solely to real property of interests therein which have been subjected to the terms of P.L.1969, c.257 as provided in this section.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "planned_community",
+                    "label": "The Planned Real Estate Development Full Disclosure Act",
+                    "citation_prefix": "N.J.S.A. 45:22A-21 to 45:22A-56",
+                    "match": {
+                        "section_prefixes": [
+                            "22A"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "planned_community"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. The registration and formation provisions do not apply to portions of a development that had reached certain stages on the effective date of P.L.1977, c.419 (45:22A-42). The 1993 association provisions (45:22A-43 et seq.) apply regardless of the development's date of establishment, per the retrieved text of 45:22A-43. The Act took effect Nov. 22, 1978.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.8,
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "N.J.S.A. 45:22A-23(h) (Definitions: \"Planned real estate development\")",
+                            "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/",
+                            "quote": "\"Planned real estate development\" or \"development\" means any real property situated within the State, whether contiguous or not, which consists of or will consist of, separately owned areas, irrespective of form, be it lots, parcels, units, or interest, and which are offered or disposed of pursuant to a common promotional plan, and providing for common or shared elements or interests in real property.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "The Cooperative Recording Act of New Jersey",
+                    "citation_prefix": "N.J.S.A. 46:8D-1 to 46:8D-18",
+                    "match": {
+                        "section_prefixes": [
+                            "8D"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. A legislative bill text I retrieved says the act as enacted in 1987 applied only to cooperatives created after its effective date, unless an older cooperative elects to file a master declaration and master register. I did not confirm the current codified applicability wording.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "N.J.S.A. 46:8D-3 (Definitions, subsection f, \"Cooperative\"). This is a definition, not an applicability provision.",
+                            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/",
+                            "quote": "fee title to the land and structure is owned by a corporation or other legal entity",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-10-01T00:07:35-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Condominium Act",
+                        "citation_range": "N.J.S.A. 46:8B-1 to 46:8B-38",
+                        "scope_section": "N.J.S.A. 46:8B-8",
+                        "scope_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/",
+                        "claimed_quote": "shall apply solely to real property of interests therein which have been subjected to the terms of P.L.1969, c.257 as provided in this section.",
+                        "effective_date_note": "None known. The act applies to property subjected to it by recording a master deed under 46:8B-8. Its original effective date was Jan. 7, 1970.",
+                        "confidence": 0.85,
+                        "notes": "Section 46:8B-8 is the scope-type provision I found: the act applies only to property submitted to it by master deed. The last section, 46:8B-38, appears in the Justia Title 46 listing, but I did not confirm that nothing follows it in the act.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "N.J.S.A. 46:8B-8",
+                            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/",
+                            "quote": "shall apply solely to real property of interests therein which have been subjected to the terms of P.L.1969, c.257 as provided in this section.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "The Planned Real Estate Development Full Disclosure Act",
+                        "citation_range": "N.J.S.A. 45:22A-21 to 45:22A-56",
+                        "scope_section": "N.J.S.A. 45:22A-23(h) (Definitions: \"Planned real estate development\")",
+                        "scope_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/",
+                        "claimed_quote": "\"Planned real estate development\" or \"development\" means any real property situated within the State, whether contiguous or not, which consists of or will consist of, separately owned areas, irrespective of form, be it lots, parcels, units, or interest, and which are offered or disposed of pursuant to a common promotional plan, and providing for common or shared elements or interests in real property.",
+                        "effective_date_note": "The registration and formation provisions do not apply to portions of a development that had reached certain stages on the effective date of P.L.1977, c.419 (45:22A-42). The 1993 association provisions (45:22A-43 et seq.) apply regardless of the development's date of establishment, per the retrieved text of 45:22A-43. The Act took effect Nov. 22, 1978.",
+                        "confidence": 0.8,
+                        "notes": "The same act covers condominiums, homeowners' associations and co-ops, because it reaches any development of separately owned lots, parcels or units with shared elements. The Condominium Act (N.J.S.A. 46:8B-1 et seq.) separately governs condominiums. The end of the range, 45:22A-56, comes from a Lexis chapter heading covering all of chapter 22A, so the exact last section of this act is not independently confirmed.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "N.J.S.A. 45:22A-23(h) (Definitions: \"Planned real estate development\")",
+                            "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/",
+                            "quote": "\"Planned real estate development\" or \"development\" means any real property situated within the State, whether contiguous or not, which consists of or will consist of, separately owned areas, irrespective of form, be it lots, parcels, units, or interest, and which are offered or disposed of pursuant to a common promotional plan, and providing for common or shared elements or interests in real property.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "uncertain",
+                        "act_name": "The Cooperative Recording Act of New Jersey",
+                        "citation_range": "N.J.S.A. 46:8D-1 to 46:8D-18",
+                        "scope_section": "N.J.S.A. 46:8D-3 (Definitions, subsection f, \"Cooperative\"). This is a definition, not an applicability provision.",
+                        "scope_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/",
+                        "claimed_quote": "fee title to the land and structure is owned by a corporation or other legal entity",
+                        "effective_date_note": "A legislative bill text I retrieved says the act as enacted in 1987 applied only to cooperatives created after its effective date, unless an older cooperative elects to file a master declaration and master register. I did not confirm the current codified applicability wording.",
+                        "confidence": 0.6,
+                        "notes": "I did not retrieve a codified page for the act's actual applicability section, so the scope quote comes from the definition of \"cooperative\" and the result is uncertain. Cooperatives fall under this separate act, not the Condominium Act (46:8B). The Planned Real Estate Development Full Disclosure Act (N.J.S.A. 45:22A-21 et seq.) also expressly covers housing cooperatives.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "N.J.S.A. 46:8D-3 (Definitions, subsection f, \"Cooperative\"). This is a definition, not an applicability provision.",
+                            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/",
+                            "quote": "fee title to the land and structure is owned by a corporation or other legal entity",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.7,
+                        "notes": "I found no NJ association statute (Condominium Act, N.J.S.A. 46:8B-1 et seq., or PREDFDA governance supplement, N.J.S.A. 45:22A-43 et seq.) that applies Nonprofit Corporation Act director/trustee duties to associations whether or not incorporated. The nearest language is N.J.S.A. 45:22A-45.2(e), which applies to developments of 50 or more units and covers only the counting of ballots, not director duties; I did not retrieve the full text of every section, so a narrower provision could exist.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "New Jersey Nonprofit Corporation Act (N.J.S.A. Title 15A, Corporations, Nonprofit)",
+                        "citation_range": "N.J.S.A. 15A:1-1 et seq. (Title 15A). I did not retrieve the last section number.",
+                        "scope_section": "N.J.S.A. 15A:1-3 (Application of act)",
+                        "scope_url": "https://law.justia.com/codes/new-jersey/2013/title-15a/section-15a-1-3",
+                        "claimed_quote": "every corporation which is organized under this act",
+                        "effective_date_note": "None known. The section's history note reads L.1983, c. 127, eff. Oct. 1, 1983, and the act is not limited to associations created after a given date.",
+                        "confidence": 0.85,
+                        "notes": "The scope page I retrieved is Justia's 2013 edition of 15A:1-3. The same text appears in the 2025 Title 15A index and in a non-official PDF, but I did not open the current-year section page. Section 15A:1-1(a) names the act, and the act has no HOA-specific provisions in the sections I retrieved.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/new-jersey/2013/title-15a/section-15a-1-3"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "N.J.S.A. 15A:1-3 (Application of act)",
+                            "url": "https://law.justia.com/codes/new-jersey/2013/title-15a/section-15a-1-3",
+                            "quote": "every corporation which is organized under this act",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-jersey/2013/title-15a/section-15a-1-3"
+                            }
+                        }
+                    }
+                ]
+            },
+            "ratify_last": {
+                "at": "2026-10-01T00:07:37-07:00",
+                "transient": true,
+                "blockers_plain": [
+                    "Condominium Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
+                    "The Planned Real Estate Development Full Disclosure Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
+                    "The Cooperative Recording Act of New Jersey has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                ],
+                "acts": {
+                    "condominium": "unreachable",
+                    "planned_community": "unreachable",
+                    "cooperative": "unreachable"
+                }
+            }
+        },
+        "us/nm": {
+            "label": "us/nm",
+            "model": "parallel",
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Condominium Act",
+                    "citation_prefix": "47-7A-1 to 47-7D-20 NMSA 1978",
+                    "match": {
+                        "section_prefixes": [
+                            "1978"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums created after the Act's effective date. Older condominiums stay under the Building Unit Ownership Act (47-7-1 et seq.) unless a majority of unit owners approve and record a resolution opting into the Condominium Act. The pages I retrieved do not state the effective date itself.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.9,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "47-7A-2 (Applicability)",
+                            "url": "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/",
+                            "quote": "The Condominium Act applies to all condominiums created within this state after the effective date of that act.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "planned_community",
+                    "label": "Homeowner Association Act",
+                    "citation_prefix": "NMSA 1978, §§ 47-16-1 to 47-16-18",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "47-16-1",
+                                "max": "47-16-18"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "planned_community"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Subsection B exempts associations created before July 1, 2013 that have fewer than thirty lots from §§ 47-16-9, 47-16-10 and 47-16-14. Any amendment to their community documents must still comply with the Act.",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.88,
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "47-16-15 NMSA 1978 (Applicability)",
+                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/",
+                            "quote": "the Homeowner Association Act shall apply to all homeowner associations created and existing within this state.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Cooperative Association Act",
+                    "citation_prefix": "53-4-1 to 53-4-45 NMSA 1978",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "53-4-1",
+                                "max": "53-4-45"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
+                    "qualifier": "",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "53-4-2 NMSA 1978 (Who may incorporate)",
+                            "url": "https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/",
+                            "quote": "Any five or more natural persons or two or more associations may incorporate hereunder.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-10-01T00:08:32-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Condominium Act",
+                        "citation_range": "47-7A-1 to 47-7D-20 NMSA 1978",
+                        "scope_section": "47-7A-2 (Applicability)",
+                        "scope_url": "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/",
+                        "claimed_quote": "The Condominium Act applies to all condominiums created within this state after the effective date of that act.",
+                        "effective_date_note": "Applies to condominiums created after the Act's effective date. Older condominiums stay under the Building Unit Ownership Act (47-7-1 et seq.) unless a majority of unit owners approve and record a resolution opting into the Condominium Act. The pages I retrieved do not state the effective date itself.",
+                        "confidence": 0.9,
+                        "notes": "The Homeowner Association Act (47-16-15(C)) says it does not apply to a condominium governed by the Condominium Act. The scope quote comes from the FindLaw page, which omits the bracketed citation that Justia's text includes.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "47-7A-2 (Applicability)",
+                            "url": "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/",
+                            "quote": "The Condominium Act applies to all condominiums created within this state after the effective date of that act.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "yes",
+                        "act_name": "Homeowner Association Act",
+                        "citation_range": "NMSA 1978, §§ 47-16-1 to 47-16-18",
+                        "scope_section": "47-16-15 NMSA 1978 (Applicability)",
+                        "scope_url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/",
+                        "claimed_quote": "the Homeowner Association Act shall apply to all homeowner associations created and existing within this state.",
+                        "effective_date_note": "Subsection B exempts associations created before July 1, 2013 that have fewer than thirty lots from §§ 47-16-9, 47-16-10 and 47-16-14. Any amendment to their community documents must still comply with the Act.",
+                        "confidence": 0.88,
+                        "notes": "This is separate from the Condominium Act (47-7A-1 to 47-7D-20), because § 47-16-15(C) says the Homeowner Association Act does not apply to a condominium governed by that Act. The end of the range (47-16-18) comes from a secondary source, not from an official page I retrieved.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "47-16-15 NMSA 1978 (Applicability)",
+                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/",
+                            "quote": "the Homeowner Association Act shall apply to all homeowner associations created and existing within this state.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Cooperative Association Act",
+                        "citation_range": "53-4-1 to 53-4-45 NMSA 1978",
+                        "scope_section": "53-4-2 NMSA 1978 (Who may incorporate)",
+                        "scope_url": "https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/",
+                        "claimed_quote": "Any five or more natural persons or two or more associations may incorporate hereunder.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "This is New Mexico's general cooperative corporation act (short title in 53-4-1.1). The pages I retrieved do not mention housing cooperatives specifically, and the act is separate from the Condominium Act (47-7A to 47-7D) and the Homeowner Association Act (47-16), so housing co-ops fall under it only as ordinary cooperative associations.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "53-4-2 NMSA 1978 (Who may incorporate)",
+                            "url": "https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/",
+                            "quote": "Any five or more natural persons or two or more associations may incorporate hereunder.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.7,
+                        "notes": "I found no provision in New Mexico's Homeowner Association Act (NMSA Chapter 47, Article 16) that applies nonprofit-corporation director duties regardless of incorporation. Section 47-16-7(A) sets its own standard, a fiduciary's care and loyalty for declarant-appointed board members and ordinary and reasonable care free from undisclosed conflicts for elected members, and the Nonprofit Corporation Act appears there only conditionally, 'if the association is organized under' it (https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-7/); I did not retrieve the full text of every section of the Act.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Nonprofit Corporation Act",
+                        "citation_range": "53-8-1 to 53-8-99 NMSA 1978",
+                        "scope_section": "53-8-3 (Applicability)",
+                        "scope_url": "https://codes.findlaw.com/nm/chapter-53-corporations/nm-st-sect-53-8-3/",
+                        "claimed_quote": "The provisions of the Nonprofit Corporation Act relating to domestic corporations apply to:",
+                        "effective_date_note": "none known. Section 53-8-3(A)(2) also covers nonprofit corporations organized under acts the Nonprofit Corporation Act repealed.",
+                        "confidence": 0.88,
+                        "notes": "The short title in 53-8-1 is \"Nonprofit Corporation Act\" (Chapter 53, Article 8 NMSA 1978). The scope URL is a FindLaw page, not an official site; the NM Secretary of State's statutes page lists the range as 53-8-1 to 53-8-99.",
+                        "official_host": false,
+                        "verification": {
+                            "status": "unreachable",
+                            "detail": "could not fetch https://codes.findlaw.com/nm/chapter-53-corporations/nm-st-sect-53-8-3/"
+                        },
+                        "status": "unverified_unreachable",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "53-8-3 (Applicability)",
+                            "url": "https://codes.findlaw.com/nm/chapter-53-corporations/nm-st-sect-53-8-3/",
+                            "quote": "The provisions of the Nonprofit Corporation Act relating to domestic corporations apply to:",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://codes.findlaw.com/nm/chapter-53-corporations/nm-st-sect-53-8-3/"
+                            }
+                        }
+                    }
+                ]
+            },
+            "ratify_last": {
+                "at": "2026-10-01T00:08:34-07:00",
+                "transient": true,
+                "blockers_plain": [
+                    "Condominium Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
+                    "Homeowner Association Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
+                    "Cooperative Association Act has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                ],
+                "acts": {
+                    "condominium": "unreachable",
+                    "planned_community": "unreachable",
+                    "cooperative": "unreachable"
                 }
             }
         }

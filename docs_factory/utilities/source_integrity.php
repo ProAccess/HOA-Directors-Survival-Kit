@@ -1291,6 +1291,10 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         $checkWhy[] = 'a page holding the proof of this state\'s acts did not respond last time, so the free re-read should be tried again';
     }
     $autoWork = (bool)$checkWhy;
+    // When the governing acts are all the check has to do, say so: 'Run Check Source Health' reads as a
+    // generic re-run of something that may already have run, and hides what is actually owed.
+    $actsOnly = $autoWork && $actsConfirmed !== true && !$toSplit && !$duplicates && !$repairTopics && !$changesToCompare
+        && !($activeSources && $lastAny === '');
     // Pages never screened need only those pages read, not the whole library: the full check is
     // offered only when it has other work, and then screens them along the way.
     if ($unscreened && $lastAny !== '') {
@@ -1301,7 +1305,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         }
     }
     if ($autoWork) {
-        $steps[] = ['key' => 'check', 'text' => 'Run \'Check Source Health\'', 'why' => ucfirst(implode('; ', $checkWhy)) . '. The check does these steps on its own.', 'needs_person' => false, 'optional' => false];
+        $steps[] = ['key' => 'check', 'text' => $actsOnly ? 'Confirm this state\'s governing acts' : 'Run \'Check Source Health\'', 'why' => ucfirst(implode('; ', $checkWhy)) . '. The check does these steps on its own.', 'needs_person' => false, 'optional' => false];
     } else {
         // First: confirming the acts can clear findings and unblocks the repairs for them.
         if ($actsConfirmed !== true && $actsExhausted && is_array($registry)) {

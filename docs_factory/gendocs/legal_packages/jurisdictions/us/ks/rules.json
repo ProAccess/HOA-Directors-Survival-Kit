@@ -1,0 +1,2742 @@
+{
+    "jurisdiction": "us/ks",
+    "jurisdiction_label": "United States \u2014 Kansas",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-09-30T18:35:14-07:00",
+    "next_review_due": "2027-01-01",
+    "sources": [
+        {
+            "citation": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+            "last_verified": "2026-09-30T18:34:40-07:00",
+            "last_change_check": "2026-09-30T18:34:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2cc3e996f4e12bf8dc43e845b25525b5252c90c18da679b240be55f55ee1c4cc",
+            "notes": "Subsection (c), as shown in the ksrevisor.org copy, lets an association adopt rules to establish and enforce construction and design criteria and aesthetic standards if the declaration so provides. In that case the association must adopt procedures for enforcing the standards and approving construction applications. Those procedures must include a reasonable time for the association to act and the consequences if it fails to act. The ksrevisor.gov snippet I retrieved showed only the other subsections, so subsection (c) text comes from the ksrevisor.org mirror. Kansas has no general HOA architectural-control statute, and the act, as secondary sources describe it, applies only to common interest communities with 12 or more residential units. Condominiums under the Apartment Ownership Act (K.S.A. 58-3101 et seq.) were not found to contain a comparable architectural-approval provision. Approval authority itself comes from the recorded declaration, and the statute only enables and regulates it.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-30T18:13:45-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:13:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:13:45-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+                        "content_hash": "2cc3e996f4e12bf8dc43e845b25525b5252c90c18da679b240be55f55ee1c4cc",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
+                        "sections_observed": [
+                            "58-4617"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2328,
+                        "excerpt_opening": "58-4617. Rules; adoption procedures; notice. (a) Before adopting, amending, or repealing any rule, the board of directors shall give all unit owners notice of: (1) Its intention to adopt, amend, or repeal a rule and provide the text of the rule or the proposed change; and (2) a date on which the board of directors will act on the proposed rule or amendment after considering comments from unit owne",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (c) of K.S.A. 58-4617 lets an association adopt rules setting construction and design criteria and aesthetic standards if the declaration so provides. It also requires procedures for approving construction applications, including response deadlines. This directly addresses the basis for a"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:13:45-07:00",
+            "link_content_hash": "2cc3e996f4e12bf8dc43e845b25525b5252c90c18da679b240be55f55ee1c4cc",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:13:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
+            "last_verified": "2026-09-30T18:34:40-07:00",
+            "last_change_check": "2026-09-30T18:34:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ad37379add93ed7ee0b603d9330ec4e96f95144f6bf97a597fc3817e41202ad2",
+            "notes": "The retrieved ksrevisor page says the board must propose and adopt a budget at least annually. Owners must get at least 10 days' notice of any meeting where a budget will be considered. A copy of the proposal must be available to any owner who requests it, and owners must have a chance to comment before the board acts. The board may propose a special assessment at any time, and it follows the same notice and consideration procedure. A two-thirds board vote can make an emergency special assessment effective immediately. Prompt notice to all owners is required, and the funds may be spent only for the purposes stated in the vote. K.S.A. 58-4602(a) defines 'assessment' by reference to the budget adopted under 58-4620. The ksrevisor and 2019 legislature pages are the only sources I retrieved in full; the LawServer page is a code-publisher copy that showed only part of the text in the search results. I rated this 'partial' because the section does not cover the purpose of assessments, installment payment, or the form of the assessment notice. The Act applies only to qualifying common interest communities; third-party sources say 12 or more residential units, which I did not verify in the statute. Condominiums under the Apartment Ownership Act (K.S.A. 58-3110, common profits and expenses) are a separate regime that I did not retrieve in full.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-09-30T18:14:41-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:14:14-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:14:14-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
+                        "content_hash": "ad37379add93ed7ee0b603d9330ec4e96f95144f6bf97a597fc3817e41202ad2",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
+                        "sections_observed": [
+                            "58-4620"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1537,
+                        "excerpt_opening": "58-4620. Adoption of budget; special assessments. (a) The board of directors shall propose and adopt a budget for the common interest community at least annually. Notice of any meeting at which a budget will be considered must be given to unit owners at least 10 days prior to the meeting date and, in accordance with subsection (g) of K.S.A. 58-4612, and amendments thereto, a copy of the proposal m",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, K.S.A. 58-4620, covers board adoption of the budget and special assessments, including the 10-day notice requirement for meetings, availability of the proposal, owner comment, and emergency special assessments. This directly addresses assessments and their notice requirements."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:14:27-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:14:27-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
+                        "content_hash": "ad37379add93ed7ee0b603d9330ec4e96f95144f6bf97a597fc3817e41202ad2",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Adoption of budget; special assessments",
+                        "sections_observed": [
+                            "58-4620"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1537,
+                        "excerpt_opening": "58-4620. Adoption of budget; special assessments. (a) The board of directors shall propose and adopt a budget for the common interest community at least annually. Notice of any meeting at which a budget will be considered must be given to unit owners at least 10 days prior to the meeting date and, in accordance with subsection (g) of K.S.A. 58-4612, and amendments thereto, a copy of the proposal m",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched text of K.S.A. 58-4620 covers the board's duty to propose and adopt an annual budget, the notice and owner-comment procedures, and special assessments. This matches the topic of annual regular assessment authority and process. The visible text shows no dues-increase percentage cap or own"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:14:41-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:14:41-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
+                        "content_hash": "ad37379add93ed7ee0b603d9330ec4e96f95144f6bf97a597fc3817e41202ad2",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act), Adoption of budget; special assessments",
+                        "sections_observed": [
+                            "58-4620"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1537,
+                        "excerpt_opening": "58-4620. Adoption of budget; special assessments. (a) The board of directors shall propose and adopt a budget for the common interest community at least annually. Notice of any meeting at which a budget will be considered must be given to unit owners at least 10 days prior to the meeting date and, in accordance with subsection (g) of K.S.A. 58-4612, and amendments thereto, a copy of the proposal m",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4620 expressly covers special assessments: the board may propose them, notice and consideration follow the budget procedures, and a two-thirds board vote allows emergency special assessments to take effect immediately. This fits the topic of special assessment authority and process."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:14:41-07:00",
+            "link_content_hash": "ad37379add93ed7ee0b603d9330ec4e96f95144f6bf97a597fc3817e41202ad2",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:14:41-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T18:22:59-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act), Application of law",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+            "notes": "Kansas has no statute that requires an HOA to be a particular entity type. A Kansas Legislative Research Department summary says state statute does not expressly require HOAs to incorporate. Section 58-4622(a) says the law of corporations and any other form of organization authorized by Kansas law supplements the Act, except where inconsistent with it. So it recognizes corporate and other organizational forms without prescribing one. The definition of 'bylaws' in K.S.A. 58-4602(d) also refers to the 'form in which the association is organized'. Formation of a corporation is governed by the Kansas General Corporation Code (K.S.A. ch. 17, arts. 60-74), per the same KLRD summary. I did not retrieve those provisions. I also did not find a Kansas section that classifies HOAs as mutual benefit corporations.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-30T18:15:34-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:15:07-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:15:07-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
+                        "content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act), Application of law",
+                        "sections_observed": [
+                            "58-4622"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 704,
+                        "excerpt_opening": "58-4622. Application of law. (a) The principles of law and equity, including the law of corporations and any other form of organization authorized by the law of this state, the law of real estate, and the law relative to capacity to contract, principal and agent, eminent domain, estoppel, fraud, misrepresentation, duress, coercion, mistake, receivership, substantial performance, or other validatin",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "K.S.A. 58-4622 only says that corporate law and other forms of organization supplement the Act and that the Act prevails in a conflict. It does not classify an HOA as a mutual benefit corporation, nonprofit, or any other entity type. It is at most tangentially relevant to entity type."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:15:34-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:15:34-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
+                        "content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act, application of law)",
+                        "sections_observed": [
+                            "58-4622"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 704,
+                        "excerpt_opening": "58-4622. Application of law. (a) The principles of law and equity, including the law of corporations and any other form of organization authorized by the law of this state, the law of real estate, and the law relative to capacity to contract, principal and agent, eminent domain, estoppel, fraud, misrepresentation, duress, coercion, mistake, receivership, substantial performance, or other validatin",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section says general law and equity supplement the act and that the act prevails over conflicting state law, which touches on statute priority. It does not address the full hierarchy of CC&Rs, bylaws, and rules, so it only partly fits the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:15:34-07:00",
+            "link_content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:15:34-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 58-4622. No cited section addresses corp_structure/entity_type, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-09-30T18:23:04-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T18:23:04-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4608 (Kansas Uniform Common Interest Owners Bill of Rights Act) - Association duties; restrictions; board of directors discretion",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "6343367f2e75194639e54e6fa6122c33baab97fc7f2e676062e5d34d7fabfa23",
+            "notes": "The retrieved page for 58-4608 says the association must adopt bylaws and may adopt rules, and must adopt budgets. It may require non-binding ADR and may suspend privileges for non-payment, with limits. It must give owners notice of legal proceedings and set up a way for owners to communicate. It has all other powers of similar organizations. Subsection (b) lets the board decide whether to use its power to impose sanctions, and (c) bars arbitrary or capricious enforcement. These are the closest Kansas provisions on the association's government-like powers. They are only part of the topic. Other relevant sections of the same act, which I did not retrieve as full text, are 58-4611 (meetings and owner comment), 58-4612 (open meetings), 58-4616 (records) and 58-4617 (rule adoption). Secondary sources say the act sets no statutory fine-hearing procedure, so notice and hearing for fines would come from the governing documents. The act applies only to common interest communities with 12 or more residential units, according to secondary sources. I did not check this against the statute text.",
+            "topic_keys": [
+                "corp_structure/quasi_government"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:16:23-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:16:23-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:16:23-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
+                        "content_hash": "6343367f2e75194639e54e6fa6122c33baab97fc7f2e676062e5d34d7fabfa23",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4608 (Kansas Uniform Common Interest Owners Bill of Rights Act) - Association duties; restrictions; board of directors discretion",
+                        "sections_observed": [
+                            "58-4608"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3075,
+                        "excerpt_opening": "58-4608. Association duties; restrictions; board of directors discretion. (a) The association shall: (1) Adopt and may amend bylaws and may adopt and amend rules; (2) adopt and may amend budgets; (3) have the power to require that disputes between the association and unit owners or between two or more unit owners regarding the common interest community be submitted to nonbinding alternative disput",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section sets out association duties and limits on its powers (bylaws, budgets, notice of legal proceedings, owner communication, suspension limits), which touches on governance and quasi-governmental constraints. It does not explicitly address the business/mini-government duality, and the fetche"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:16:23-07:00",
+            "link_content_hash": "6343367f2e75194639e54e6fa6122c33baab97fc7f2e676062e5d34d7fabfa23",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:16:23-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c79f600b97f2fdc293dd3a5d81938ccae98abb1a0a3f48a09d41542428f0de5a",
+            "notes": "The retrieved Revisor page shows that an association must keep specified records for five years. These include receipts and expenditures, financial statements and tax returns for the past three years, and the most recent annual report to the secretary of state. Under subsection (b), a unit owner or the owner's agent may examine and copy these records on 10 days' written notice that reasonably identifies them, during reasonable business hours. Subsection (c) lists withholding exceptions, and subsection (f) says an association need not compile or synthesize information. This covers disclosure on member request only. The retrieved pages did not show a general requirement for annual disclosures or assessment-increase notices. A budget-disclosure provision is probably in K.S.A. 58-4620 (budgets; assessments), but I did not retrieve it, so I am not citing it. The older K.S.A. 58-3830 (budget copy on request) appeared only in a 2009 Justia copy and I have not confirmed it is still in force. K.S.A. 58-4616 applies to common interest communities with 12 or more units, per secondary sources. Condominiums under the Apartment Ownership Act have a separate books-and-records provision at K.S.A. 58-3120, which I did not retrieve.",
+            "topic_keys": [
+                "disclosures/general_disclosures",
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-09-30T18:20:53-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:16:44-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:16:44-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
+                        "content_hash": "c79f600b97f2fdc293dd3a5d81938ccae98abb1a0a3f48a09d41542428f0de5a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
+                        "sections_observed": [
+                            "58-4616"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3780,
+                        "excerpt_opening": "58-4616. Record keeping requirements; records open to unit owners; copy fees. (a) The association, or its agents, must retain the following for five years unless otherwise provided: (1) Detailed records of receipts and expenditures affecting the operation and administration of the association and other appropriate accounting records; (2) minutes of all meetings of its unit owners and board of dire",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4616 covers association record retention and unit owner access to records and copy fees, which is a member-requested disclosure under general disclosures, not a resale disclosure."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/minutes_requirement": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:20:53-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:20:53-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
+                        "content_hash": "c79f600b97f2fdc293dd3a5d81938ccae98abb1a0a3f48a09d41542428f0de5a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Record keeping requirements; records open to unit owners; copy fees",
+                        "sections_observed": [
+                            "58-4616"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3780,
+                        "excerpt_opening": "58-4616. Record keeping requirements; records open to unit owners; copy fees. (a) The association, or its agents, must retain the following for five years unless otherwise provided: (1) Detailed records of receipts and expenditures affecting the operation and administration of the association and other appropriate accounting records; (2) minutes of all meetings of its unit owners and board of dire",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4616(a)(2) requires the association to retain minutes of all unit owner and board meetings (other than executive sessions) and records of actions taken without a meeting. The section title also states that records are open to unit owners, so it covers both the recording and availability of"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:20:53-07:00",
+            "link_content_hash": "c79f600b97f2fdc293dd3a5d81938ccae98abb1a0a3f48a09d41542428f0de5a",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:20:53-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T18:23:09-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-3124 (Kansas Apartment Ownership Act) \u2014 Joint and several liability of grantor and grantee for unpaid common expenses",
+            "url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_031_0024.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "dcfc9452d2950a54b8257a0e1f9bdd841a6d95a0643690e5d4bf101d9a726c18",
+            "notes": "Kansas has no general statutory resale certificate or resale disclosure package that an association must provide. Several secondary sources say this, but I did not confirm it in the statute text. The closest provision is 58-3124. It covers condominiums and apartments under the Apartment Ownership Act. It entitles a grantee to a statement from the manager or board of the unpaid assessments against the grantor. The grantee is not liable for unpaid assessments above the stated amount, and the unit is not subject to a lien for the excess. It does not cover other resale documents, a purchaser cancellation right, fees, or deadlines. The Townhouse Ownership Act, K.S.A. 58-3711, makes the grantee jointly and severally liable for unpaid assessments but, in the text I retrieved, has no statement entitlement. Secondary sources cite K.S.A. 58-30,106 (seller's duty to disclose adverse material facts) and K.S.A. 58-4616 (records inspection under KUCIOBORA). I did not retrieve either section from an official source.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-09-30T18:16:58-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:16:58-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:16:58-07:00",
+                        "verified_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_031_0024.html",
+                        "content_hash": "dcfc9452d2950a54b8257a0e1f9bdd841a6d95a0643690e5d4bf101d9a726c18",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-3124 (Kansas Apartment Ownership Act) \u2014 Joint and several liability of grantor and grantee for unpaid common expenses",
+                        "sections_observed": [
+                            "58-3124"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 858,
+                        "excerpt_opening": "58-3124. Joint and several liability of grantor and grantee for unpaid common expenses. In a voluntary conveyance the grantee of an apartment shall be jointly and severally liable with the grantor for all unpaid assessments against the latter for his or her share of the common expenses up to the time of the grant or conveyance, without prejucice to the grantee's right to recover from the grantor t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section entitles a grantee on conveyance of an apartment to a statement from the manager or board of the unpaid assessments against the grantor. This is a document tied to resale and limits the grantee's liability, so it addresses resale disclosure, though only the assessment statement and not a"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:16:58-07:00",
+            "link_content_hash": "dcfc9452d2950a54b8257a0e1f9bdd841a6d95a0643690e5d4bf101d9a726c18",
+            "link_url_status": {
+                "https://www.ksrevisor.gov/statutes/chapters/ch58/058_031_0024.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:16:58-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4614 (Kansas Uniform Common Interest Owners Bill of Rights Act, unit owner voting procedures)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0014.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2569fa3cd57dce0220253eaa0860bc404a96b45c63cdef51de7e0839bd37b0a4",
+            "notes": "Unless the declaration or bylaws prohibit or limit it, owners may vote by secret ballot at a meeting, by absentee ballot, or by paper or electronic ballot when a vote is held without a meeting. Absentee ballots must be delivered on request made at least 3 days before the meeting. The association must be able to verify that the ballot was cast by the owner entitled to vote. For votes without a meeting, the association must deliver a ballot to every owner. It must also state the quorum, the approval percentage, and a return deadline at least 3 days after delivery. Approval is valid only if the ballots cast equal or exceed the quorum. The section does not mention a double-envelope requirement or any mail-ballot identity-separation procedure. Its secret-ballot, absentee and no-meeting provisions are default rules that the governing documents can override. The retrieved pages show only the 2019/2020 text and a partial ksrevisor snippet, so I did not confirm the current wording. I also did not check whether the Act covers a given association, for example by when the community was created.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:17:11-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:17:11-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:17:11-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0014.html",
+                        "content_hash": "2569fa3cd57dce0220253eaa0860bc404a96b45c63cdef51de7e0839bd37b0a4",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4614 (Kansas Uniform Common Interest Owners Bill of Rights Act, unit owner voting procedures)",
+                        "sections_observed": [
+                            "58-4614"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "58-4614. Unit owner voting procedures. (a) Unless prohibited or limited by the declaration or bylaws, unit owners may vote at a meeting in person, by secret ballot, by absentee ballot pursuant to subsection (b)(4), by a proxy pursuant to subsection (c), or, when a vote is conducted without a meeting, by electronic or paper ballot pursuant to subsection (d). (b) Unless contrary provisions of the de",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4614 covers unit owner voting procedures, including secret ballot, absentee ballot, and paper or electronic ballots for votes without a meeting. This is relevant to ballot requirements, though the fetched text is truncated and does not mention double-envelope rules."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:17:11-07:00",
+            "link_content_hash": "2569fa3cd57dce0220253eaa0860bc404a96b45c63cdef51de7e0839bd37b0a4",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0014.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:17:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4610(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Bylaws",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0010.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "9d8ed128fd302a017fe388c4461b6dd472ccd5ec0db231bac45c5a841ba8dc88",
+            "notes": "The search-result excerpt of the ksrevisor.gov page shows that the bylaws must specify the qualifications, powers and duties, terms of office, and manner of electing and removing directors and officers, and how vacancies are filled. The statute sets no substantive eligibility or disqualification criteria of its own, such as felony bars, term limits, or self-nomination rules. Those are left to each association's bylaws. A KLRD summary says K.S.A. 58-4609 bars the board from determining director qualifications or terms of office. I did not retrieve the 58-4609 text itself. The Act applies mainly to communities with 12 or more residential units, so it may not reach smaller communities.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:17:23-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:17:23-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:17:23-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0010.html",
+                        "content_hash": "9d8ed128fd302a017fe388c4461b6dd472ccd5ec0db231bac45c5a841ba8dc88",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4610(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Bylaws",
+                        "sections_observed": [
+                            "58-4610"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1760,
+                        "excerpt_opening": "58-4610. Bylaws. (a) The bylaws of the association must: (1) Provide the number of members of the board of directors and the titles of the officers of the association; (2) provide for election by the board of directors or, if the declaration requires, by the unit owners, of a president, treasurer, secretary, and any other officers of the association the bylaws specify; (3) specify the qualificatio",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4610(a)(3) requires the bylaws to specify the qualifications, terms, and manner of electing and removing board members and officers, which directly bears on candidate qualification rules, although it delegates the specific criteria to the bylaws."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:17:23-07:00",
+            "link_content_hash": "9d8ed128fd302a017fe388c4461b6dd472ccd5ec0db231bac45c5a841ba8dc88",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0010.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:17:23-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4613 (Kansas Uniform Common Interest Owners Bill of Rights Act), Quorum requirements; rules of order",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0013.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "54e7886d9565fa598ad992fcc9ec921ee54fbb4bbe7e711cef5676c1372468ea",
+            "notes": "Subsection (a) sets the default owner-meeting quorum. Unless the bylaws provide otherwise, a quorum exists when persons entitled to cast 20% of the votes are present in person or by proxy, have cast absentee ballots, or are present by a combination of the two. Subsection (b) sets the board quorum as a majority of board votes unless the bylaws specify a larger number. Subsection (c) requires Roberts' Rules of Order Newly Revised unless the bylaws provide otherwise. I did not see a separate quorum rule for director elections or for adjourned meetings, so the owner-meeting quorum is the one that applies. The 20% default applies to associations covered by the Act. Associations outside its scope, such as older ones or those governed only by the Apartment Ownership Act (K.S.A. 58-3119(b)), leave the quorum percentage to their bylaws. I did not check the Act's applicability provisions. The ksrevisor.gov page confirmed subsection (a)'s 20% rule only in truncated form, and I read the full wording of (a)(1)-(3) from the 2019/2020 kslegislature.gov copies.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-30T18:17:47-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:17:47-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:17:47-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0013.html",
+                        "content_hash": "54e7886d9565fa598ad992fcc9ec921ee54fbb4bbe7e711cef5676c1372468ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4613 (Kansas Uniform Common Interest Owners Bill of Rights Act), Quorum requirements; rules of order",
+                        "sections_observed": [
+                            "58-4613"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1327,
+                        "excerpt_opening": "58-4613. Quorum requirements; rules of order. (a) Unless the bylaws otherwise provide, a quorum is present throughout any meeting of the unit owners if persons entitled to cast 20% of the votes in the association: (1) Are present in person or by proxy at the beginning of the meeting; (2) have cast absentee ballots solicited in accordance with the association's procedures which have been delivered ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4613 sets the quorum threshold for unit owner meetings (20% of votes, in person, by proxy, or by absentee ballot) unless the bylaws provide otherwise, which covers owner vote and election quorum. It also sets board quorum and rules of order."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:17:47-07:00",
+            "link_content_hash": "54e7886d9565fa598ad992fcc9ec921ee54fbb4bbe7e711cef5676c1372468ea",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0013.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:17:47-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4611 (Kansas Uniform Common Interest Owners Bill of Rights Act), Association meetings; notice",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "66ff81d2debe8c7b7eb730c073258b4a99e0b414d5c0dd5f77bbbb59fec64adc",
+            "notes": "Section 58-4611(c) requires notice of the time, date and place of each annual and special unit owners meeting not less than 10 and not more than 60 days before the meeting. The notice must also list agenda items, including any proposal to remove a board member. Subsection (d) allows the minimum notice period to be reduced or waived for an emergency. I found no Kansas statute that sets a director-election timeline of the kind the topic describes: no first and second election notices, nomination period, candidate list or ballot-receipt deadline. K.S.A. 58-4610 leaves the manner of electing directors to the bylaws. K.S.A. 58-4614 covers votes without a meeting. It requires the ballot to state a return deadline at least 3 days after delivery and applies to matters other than director elections. The Kansas Apartment Ownership Act provisions I retrieved (e.g., 58-3119) contain no election notice timeline. Notice delivery methods are in K.S.A. 58-4618.",
+            "topic_keys": [
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:18:01-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:18:01-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:18:01-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html",
+                        "content_hash": "66ff81d2debe8c7b7eb730c073258b4a99e0b414d5c0dd5f77bbbb59fec64adc",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4611 (Kansas Uniform Common Interest Owners Bill of Rights Act), Association meetings; notice",
+                        "sections_observed": [
+                            "58-4611"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2147,
+                        "excerpt_opening": "58-4611. Association meetings; notice. (a) An association shall hold a meeting of unit owners annually at a time, date, and place stated in or fixed in accordance with the bylaws. (b) An association shall hold a special meeting of unit owners to address any matter affecting the common interest community or the association if its president, a majority of the board of directors or unit owners having",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4611 sets notice requirements for annual and special unit owner meetings, including the 10-to-60-day notice window and methods of notice. Elections are typically held at these meetings, so the section covers the required election notice timeline, though it does not mention elections explic"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:18:01-07:00",
+            "link_content_hash": "66ff81d2debe8c7b7eb730c073258b4a99e0b414d5c0dd5f77bbbb59fec64adc",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:18:01-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4608(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "6343367f2e75194639e54e6fa6122c33baab97fc7f2e676062e5d34d7fabfa23",
+            "notes": "K.S.A. 58-4608(a)(3) gives the association the power to require that disputes between the association and unit owners, or between unit owners, go to nonbinding alternative dispute resolution before a judicial proceeding is started. The Act applies to common interest communities with 12 or more residential units, per secondary sources, not the statute text I retrieved. The pages I retrieved show no certificate of compliance, tolling of limitations, cost allocation, or court consideration of refusal to participate. The provision is an optional association power. It is not a universal pre-suit mandate. Separately, K.S.A. 58-4621(b) lets parties agree to binding or nonbinding ADR; I saw it only on a non-official PDF, so it is not cited as the primary source. I did not retrieve the Apartment Ownership Act (K.S.A. 58-3101 et seq.) as having any ADR provision. The findlaw alternate URL showed only part of the text in the search results, and its section text carries a last-updated date of January 1, 2023.",
+            "topic_keys": [
+                "enforcement/adrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-30T18:18:16-07:00",
+            "topic_discovery": {
+                "enforcement/adrs": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:18:16-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:18:16-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
+                        "content_hash": "6343367f2e75194639e54e6fa6122c33baab97fc7f2e676062e5d34d7fabfa23",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4608(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+                        "sections_observed": [
+                            "58-4608"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3075,
+                        "excerpt_opening": "58-4608. Association duties; restrictions; board of directors discretion. (a) The association shall: (1) Adopt and may amend bylaws and may adopt and amend rules; (2) adopt and may amend budgets; (3) have the power to require that disputes between the association and unit owners or between two or more unit owners regarding the common interest community be submitted to nonbinding alternative disput",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4608(a)(3) expressly gives the association power to require that disputes between the association and unit owners, or among unit owners, be submitted to nonbinding alternative dispute resolution as a prerequisite to commencing a judicial proceeding, which directly addresses the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:18:16-07:00",
+            "link_content_hash": "6343367f2e75194639e54e6fa6122c33baab97fc7f2e676062e5d34d7fabfa23",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:18:16-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "bd8e523d7af214bbc893c1b5cf03c951c9b0779ee347f2043581a072a0250505",
+            "notes": "The pages I retrieved show no codified business judgment rule for Kansas HOAs. Section 58-4609(a) sets the fiduciary standard. Declarant-appointed officers and directors must exercise the degree of care and loyalty required of a trustee. Other officers and directors must exercise the degree of care and loyalty required of a corporate officer or director, and are subject to the conflict-of-interest rules for directors and officers under existing law. That standard applies whatever form the association takes. Any business judgment deference for non-declarant directors would come from that corporate standard and from case law. I did not retrieve any case law. The Kansas corporation code (K.S.A. 17-6301(e)) protects directors who rely in good faith on records and on information from officers, employees, committees or experts. K.S.A. 17-6002(b)(8) allows the articles of incorporation to limit director liability for monetary damages for breach of fiduciary duty. That limit cannot cover breach of loyalty, acts not in good faith, intentional misconduct, or knowing violations of law. I retrieved these two sections only as search snippets, so they are not cited as the primary source.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-30T18:34:12-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:19:17-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:19:17-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
+                        "content_hash": "bd8e523d7af214bbc893c1b5cf03c951c9b0779ee347f2043581a072a0250505",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
+                        "sections_observed": [
+                            "58-4609"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1573,
+                        "excerpt_opening": "58-4609. Officers, board of directors duties; restrictions. (a) In the performance of their duties, officers and members of the board of directors appointed by the declarant shall exercise the degree of care and loyalty to the association required of a trustee. Officers and members of the board of directors not appointed by the declarant shall exercise the degree of care and loyalty to the associa",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "K.S.A. 58-4609(a) sets standards of care and loyalty for board members (trustee standard for declarant-appointed, corporate director standard for others), which relates to fiduciary duties. It does not mention the business judgment rule or its limits, though the corporate standard it incorporates ma"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:34:12-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:34:12-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
+                        "content_hash": "bd8e523d7af214bbc893c1b5cf03c951c9b0779ee347f2043581a072a0250505",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+                        "sections_observed": [
+                            "58-4609"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1573,
+                        "excerpt_opening": "58-4609. Officers, board of directors duties; restrictions. (a) In the performance of their duties, officers and members of the board of directors appointed by the declarant shall exercise the degree of care and loyalty to the association required of a trustee. Officers and members of the board of directors not appointed by the declarant shall exercise the degree of care and loyalty to the associa",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4609(a) sets the standard of care and loyalty for association officers and directors: a trustee standard for declarant-appointed directors, and a corporate officer/director standard for others. This is the director duty of care standard."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:34:12-07:00",
+            "link_content_hash": "bd8e523d7af214bbc893c1b5cf03c951c9b0779ee347f2043581a072a0250505",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:34:12-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T18:34:54-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 17-6301(e) (Kansas General Corporation Code, reliance upon records and information provided)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0001.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2162fca01b1910a7bf7a5a3f7865a3fcf5f0f2c9409d37efd0cc389219820fb3",
+            "notes": "Subsection (e) says a director or committee member is fully protected in relying in good faith on corporate records. That protection also covers information, opinions, reports or statements from officers, employees, committees, or others. For outside persons, the director must reasonably believe the matter is within the person's professional or expert competence, and the person must have been selected with reasonable care. It is a safe harbor for informed reliance. It does not expressly impose an affirmative duty to investigate or make informed decisions. I did not find an express Kansas statutory duty of inquiry. K.S.A. 58-4609 of the Kansas Uniform Common Interest Owners Bill of Rights Act applies a trustee's degree of care and loyalty to HOA boards. I saw that only in a Kansas Legislative Research Department summary, not on the statute page, and the Act covers only communities with 12 or more residential units. The Justia and FindLaw pages appeared only as search results showing the section title, not as full text. Section (e) is quoted from the ksrevisor.gov page.",
+            "topic_keys": [
+                "fiduciary/due_diligence"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:23:26-07:00",
+            "topic_discovery": {
+                "fiduciary/due_diligence": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:23:26-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:23:26-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0001.html",
+                        "content_hash": "2162fca01b1910a7bf7a5a3f7865a3fcf5f0f2c9409d37efd0cc389219820fb3",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 17-6301(e) (Kansas General Corporation Code, which also governs nonstock/nonprofit corporations)",
+                        "sections_observed": [
+                            "17-6301"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "17-6301. Board of directors; powers; number; qualifications, terms and quorum; committees; classes of directors; reliance upon records and information provided; action of board without meeting; compensation; nonstock corporations; removal of director. (a) The business and affairs of every corporation organized under this code shall be managed by or under the direction of a board of directors, exce",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:23:26-07:00",
+            "link_content_hash": "2162fca01b1910a7bf7a5a3f7865a3fcf5f0f2c9409d37efd0cc389219820fb3",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0001.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:23:26-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: K.S.A. 17-6301(e) (Kansas General Corporation Code, which also governs nonstock/nonprofit corporations).",
+            "admission_rejected_at": "2026-09-30T18:23:27-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/due_diligence": "2026-09-30T18:23:27-07:00"
+                }
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 17-6304 (Kansas General Corporation Code), Financial interest of officer or director in corporate transaction; effect; quorum",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0004.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "970c7b2fb10021e60ec079c1c5c1cafe2375e7a0643d872cbc8a38e388fbb9ff",
+            "notes": "The section is a safe harbor. A contract or transaction between a corporation and its directors or officers, or an entity in which they are directors, officers or financially interested, is not void or voidable solely for that reason. This holds if the material facts are disclosed and a majority of disinterested directors approves in good faith, or if stockholders approve, or if the transaction is fair to the corporation. It does not flatly prohibit self-dealing, and it does not state a general duty of loyalty. K.S.A. 17-6014 applies the Code to nonstock corporations, which would include HOAs organized as nonprofit nonstock corporations. The 17-6014 results list 17-6304(a)(2), the stockholder-approval prong, among provisions treated differently for nonprofit nonstock corporations. I did not retrieve the full 17-6014 text, so how it applies to a particular HOA is unconfirmed. The 2021 legislature.gov page is an older version, and I did not verify that its text matches the current ksrevisor.gov text. I did not search or retrieve Kansas common-interest-community statutes (for example the Uniform Common Interest Owners Bill of Rights Act) for a more specific HOA conflict-of-interest rule.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.68,
+            "discovered_at": "2026-09-30T18:23:40-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.68,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:23:40-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:23:40-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0004.html",
+                        "content_hash": "970c7b2fb10021e60ec079c1c5c1cafe2375e7a0643d872cbc8a38e388fbb9ff",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum)",
+                        "sections_observed": [
+                            "17-6304"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1832,
+                        "excerpt_opening": "17-6304. Financial interest of officer or director in corporate transaction; effect; quorum. (a) No contract or transaction between a corporation and one or more of its directors or officers, or between a corporation and any other corporation, partnership, association or other organization in which one or more of its directors or officers, are directors or officers, or have a financial interest, s",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 17-6304 addresses contracts and transactions between a corporation and its directors or officers, including disclosure and disinterested-director approval. That is the conflict-of-interest and self-dealing topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:23:40-07:00",
+            "link_content_hash": "970c7b2fb10021e60ec079c1c5c1cafe2375e7a0643d872cbc8a38e388fbb9ff",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0004.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:23:40-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum).",
+            "admission_rejected_at": "2026-09-30T18:23:41-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/duty_of_loyalty": "2026-09-30T18:23:41-07:00"
+                }
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 60-3611 \u2014 Immunity from liability for volunteers of certain nonprofit homeowners organizations; limitations",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch60/060_036_0011.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c835dcf18e8b47c61ecdcdccbb4149ae990c61b0d4798932e6bacaff007a9d3e",
+            "notes": "The section covers nonprofit homeowners organizations that are tax-exempt under IRC section 528. An unpaid officer, director, or trustee is not liable for civil damages for acts or omissions as a volunteer. Exceptions apply for willful or wanton misconduct or intentionally tortious conduct. Where the volunteer is required to be insured, or is otherwise insured, liability is limited to the extent of the insurance coverage. Under subsection (c), a volunteer is also not liable for the acts of other officers, directors, or volunteers unless the volunteer actively participated in willful or wanton or intentionally tortious conduct, or the insurance exception applies. Under subsection (d), the association itself stays liable, and the volunteer's negligence is imputed to it for apportioning fault. The section does not require D&O insurance or address indemnification. Corporate-code provisions on limiting director liability, such as K.S.A. 17-6002(b)(8), may also apply but are less specific to homeowners associations.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-09-30T18:23:56-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:23:56-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:23:56-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch60/060_036_0011.html",
+                        "content_hash": "c835dcf18e8b47c61ecdcdccbb4149ae990c61b0d4798932e6bacaff007a9d3e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 60-3611 (Immunity from liability for volunteers of certain nonprofit homeowners organizations; limitations)",
+                        "sections_observed": [
+                            "60-3611"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2527,
+                        "excerpt_opening": "60-3611. Immunity from liability for volunteers of certain nonprofit homeowners organizations; limitations. (a) As used in this section: (1) \"Nonprofit homeowners organization\" means those nonprofit organizations exempt from federal income tax pursuant to section 528 of the internal revenue code of 1986, as in effect on the effective date of this act. (2) \"Compensation\" does not include actual and",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 60-3611 grants volunteer officers and directors of nonprofit homeowners organizations immunity from civil damages, with exceptions for willful or wanton misconduct and for insured acts. That directly addresses personal liability exposure and the role of insurance."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:23:56-07:00",
+            "link_content_hash": "c835dcf18e8b47c61ecdcdccbb4149ae990c61b0d4798932e6bacaff007a9d3e",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch60/060_036_0011.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:23:56-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: K.S.A. 60-3611 (Immunity from liability for volunteers of certain nonprofit homeowners organizations; limitations).",
+            "admission_rejected_at": "2026-09-30T18:23:57-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/liability_exposure": "2026-09-30T18:23:56-07:00"
+                }
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+            "notes": "Subsection (a) says board and committee meetings must be open to unit owners except during executive sessions. An executive session may be held only during a regular or special board or committee meeting, and no final vote or action may be taken in it. The section limits executive sessions to listed purposes. The retrieved page text was truncated before that list, so I did not verify the exact items. Secondary sources say the list covers attorney consultation, litigation, personnel matters, certain commercial negotiations and privacy matters. Subsection (f) says the board need not give owners materials to be considered in executive session. The Kansas Open Meetings Act (K.S.A. 75-4319) does not apply to private HOAs. The Apartment Ownership Act (K.S.A. 58-3101 et seq.) has no comparable executive-session provision in the pages I retrieved. I did not check which associations the Act covers, so applicability depends on that.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-09-30T18:20:39-07:00",
+            "topic_discovery": {
+                "meetings/executive_session": {
+                    "confidence": 0.9,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:20:23-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:20:23-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+                        "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+                        "sections_observed": [
+                            "58-4612"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "58-4612. Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures. (a) Meetings of the board of directors and committees of the association authorized to act for the association must be open to the unit owners except during executive sessions. The board of directors and those committees may hold an executive session only during a regular o",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched text of K.S.A. 58-4612 directly sets out when boards and committees may hold executive sessions, including the permitted topics (legal consultation, litigation, personnel, contract negotiations, privacy) and procedural limits such as no final votes during executive session."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:20:39-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+                        "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+                        "sections_observed": [
+                            "58-4612"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "58-4612. Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures. (a) Meetings of the board of directors and committees of the association authorized to act for the association must be open to the unit owners except during executive sessions. The board of directors and those committees may hold an executive session only during a regular o",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 58-4612(a) requires board and committee meetings to be open to unit owners except during limited executive sessions, which directly addresses member rights to attend open meetings. The excerpt does not explicitly mention a right to speak, but the open-attendance rule matches the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:20:39-07:00",
+            "link_content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:20:39-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T18:23:13-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4612(e) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+            "notes": "Subsection (e) says the secretary or other bylaw-specified officer must notify each board member and the unit owners of each board meeting. The exceptions are a meeting on a schedule already given to owners and a meeting called to deal with an emergency. The notice must state the time, date, place and agenda, and must be given at least five days before the meeting. The five-day text appears on the 2021 kslegislature.gov page. The ksrevisor.gov snippet I retrieved showed only subsections (a) and (g), and the Justia 2024 snippet was cut off after the start of (e). The ksrevisor.gov page for 58-4611 shows that the 10-to-60-day notice for annual and special owner meetings (and its emergency exception) applies to owner meetings, not board meetings. I did not retrieve a page showing the delivery method for board-meeting notices. K.S.A. 58-4618 (Delivery of Notice) is listed in the Act's table of contents but I did not retrieve its text. The Act applies to common interest communities of 12 or more residential units per the sources retrieved. Older condominium law (Apartment Ownership Act, 58-3101 et seq.) has no comparable board-meeting notice section in the pages retrieved.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-09-30T18:21:10-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text of K.S.A. 58-4612 covers open board meetings and permitted executive session topics. It does not state any advance notice period or delivery method for board meetings. The text is truncated before subsection (e), so the claimed provision cannot be confirmed."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:21:10-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:21:10-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+                        "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4612(e) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+                        "sections_observed": [
+                            "58-4612"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "58-4612. Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures. (a) Meetings of the board of directors and committees of the association authorized to act for the association must be open to the unit owners except during executive sessions. The board of directors and those committees may hold an executive session only during a regular o",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text of K.S.A. 58-4612 covers open board meetings and permitted executive session topics. It does not state any advance notice period or delivery method for board meetings. The text is truncated before subsection (e), so the claimed provision cannot be confirmed."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:21:10-07:00",
+            "link_content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:21:10-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4612(g)\u2013(h) (Kansas Uniform Common Interest Owners Bill of Rights Act), read with K.S.A. 58-4611(f) for unit owner meetings",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+            "notes": "Subsection (g) lets the board meet by telephonic, video or other conferencing unless the declaration or bylaws provide otherwise. It sets two conditions. The meeting notice must state the conferencing process and explain how owners can participate, either directly or at a central location or conference connection. The process must also let all owners hear or perceive the discussion and comment. Subsection (h) lets owners amend these procedures in the bylaws once declarant control ends. K.S.A. 58-4611(f) separately says the declaration or bylaws may allow owner meetings by telephonic, video or other conferencing, consistent with 58-4612(g). The 58-4612 page snippets I retrieved showed only subsections (g)\u2013(i). The Act sets no statutory verification-of-identity or voting-by-remote-means rules for owner meetings. I did not retrieve the Act's applicability section (58-4602), so check whether a given association is covered. Associations organized as Kansas nonprofit corporations are also subject to the corporate code. K.S.A. 17-6501(a)(2), which a search result showed for stockholder meetings, allows remote participation and voting with verification measures. Whether it extends to nonstock or HOA members was not confirmed from the pages I retrieved.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-09-30T18:21:24-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text of K.S.A. 58-4612 covers open board meetings and executive session restrictions. It says nothing about virtual or hybrid meetings, electronic participation, or remote attendance. The excerpt is truncated and does not show subsections (g)\u2013(h), and nothing in it supports the claimed virtual-meeting authority."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:21:24-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:21:24-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+                        "content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4612(g)\u2013(h) (Kansas Uniform Common Interest Owners Bill of Rights Act), read with K.S.A. 58-4611(f) for unit owner meetings",
+                        "sections_observed": [
+                            "58-4612"
+                        ],
+                        "sections_not_on_page": [
+                            "58-4611"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "58-4612. Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures. (a) Meetings of the board of directors and committees of the association authorized to act for the association must be open to the unit owners except during executive sessions. The board of directors and those committees may hold an executive session only during a regular o",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text of K.S.A. 58-4612 covers open board meetings and executive session restrictions. It says nothing about virtual or hybrid meetings, electronic participation, or remote attendance. The excerpt is truncated and does not show subsections (g)\u2013(h), and nothing in it supports the claimed v"
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:21:24-07:00",
+            "link_content_hash": "2f83f8016cdbcdc6dc87146e57e0b8dbbdc2e813a93ff38140c867d43fde2061",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:21:24-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2cc3e996f4e12bf8dc43e845b25525b5252c90c18da679b240be55f55ee1c4cc",
+            "notes": "Subsection (a) requires the board, before it adopts, amends or repeals a rule, to give all unit owners notice of its intention. The notice must include the text of the rule or the proposed change. It must also give a date on which the board will act after it considers owner comments. Subsection (b) requires the association, after it acts, to notify unit owners and provide a copy of any new or revised rule. Subsection (h) requires every rule to be reasonable. Subsection (g) says internal business operating procedures need not be adopted as rules. The statute sets no fixed notice period, no owner-petition or reversal mechanism, and no open-meeting requirement for rule adoption. The ksrevisor.gov page was retrieved only as a search snippet, so I did not read its full text. The ksrevisor.org copy showed subsections (a) through (e) and part of (f). I read subsections (g) and (h) on the Justia/LawServer copies and did not confirm them on the official page. The Kansas Apartment Ownership Act (K.S.A. 58-3119(i)) separately allows condominium bylaws to set a method for adopting and amending administrative rules, but it is subject to the Bill of Rights Act.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.93,
+            "discovered_at": "2026-09-30T18:22:15-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.93,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:22:15-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:22:15-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+                        "content_hash": "2cc3e996f4e12bf8dc43e845b25525b5252c90c18da679b240be55f55ee1c4cc",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
+                        "sections_observed": [
+                            "58-4617"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2328,
+                        "excerpt_opening": "58-4617. Rules; adoption procedures; notice. (a) Before adopting, amending, or repealing any rule, the board of directors shall give all unit owners notice of: (1) Its intention to adopt, amend, or repeal a rule and provide the text of the rule or the proposed change; and (2) a date on which the board of directors will act on the proposed rule or amendment after considering comments from unit owne",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, K.S.A. 58-4617, sets out the notice and procedural requirements for adopting, amending, or repealing association rules: notice of the proposed text, a date for board action after owner comments, and notice after adoption. That directly addresses the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:22:15-07:00",
+            "link_content_hash": "2cc3e996f4e12bf8dc43e845b25525b5252c90c18da679b240be55f55ee1c4cc",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:22:15-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 58-4604 (Kansas Uniform Common Interest Owners Bill of Rights Act), Duty of good faith",
+            "url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_046_0004.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2d6ec8038a186cbe410c39c25e82e2cd10dce55277ad9f7c0fcac224b0232dc1",
+            "notes": "The retrieved text of 58-4604(a) says every contract or duty governed by the Act carries an obligation of good faith in its performance or enforcement. That is the closest codified provision I found, but it does not use the words uniform, non-arbitrary, or non-capricious, and it does not expressly require enforcement of rules against all owners. The Act applies only to common interest communities with 12 or more residential units, according to secondary sources (K.S.A. 58-4605 and 58-4606). K.S.A. 58-4608 appears to give the board discretion over enforcement. I only saw its title and the start of its text on the official site, so I could not confirm any limits on that discretion. K.S.A. 58-4617, which requires that rules be reasonable, was described only in secondary sources, and I did not retrieve its text. The Apartment Ownership Act (K.S.A. 58-3101 et seq.) has no provision on uniform enforcement in the pages I retrieved.",
+            "topic_keys": [
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-30T18:22:31-07:00",
+            "topic_discovery": {
+                "rules/enforcement_consistency": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:22:31-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:22:31-07:00",
+                        "verified_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_046_0004.html",
+                        "content_hash": "2d6ec8038a186cbe410c39c25e82e2cd10dce55277ad9f7c0fcac224b0232dc1",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 58-4604 (Kansas Uniform Common Interest Owners Bill of Rights Act), Duty of good faith",
+                        "sections_observed": [
+                            "58-4604"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 934,
+                        "excerpt_opening": "58-4604. Duty of good faith. (a) Every contract or duty governed by this act imposes an obligation of good faith in its performance or enforcement. (b) This section shall take effect on and after January 1, 2011. History: L. 2010, ch. 116, \u00a7 4; July 1. Previous | Next LEGISLATIVE COORDINATING COUNCIL General Policies 2026 Archived LCC Documents Archived LCC Meetings LCC MEETINGS 09/29/2026 Meeting",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "K.S.A. 58-4604 is real and imposes a general good-faith obligation on performance and enforcement of contracts or duties under the act, which is related to fair enforcement. But it does not expressly require uniform, non-arbitrary, or non-capricious enforcement of association rules, so it only parti"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:22:31-07:00",
+            "link_content_hash": "2d6ec8038a186cbe410c39c25e82e2cd10dce55277ad9f7c0fcac224b0232dc1",
+            "link_url_status": {
+                "https://www.ksrevisor.gov/statutes/chapters/ch58/058_046_0004.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:22:31-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "\u00a7 58-4622",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+            "notes": "Narrowed on 2026-09-30 from: K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act), Application of law \u2014 Kansas has no statute that requires an HOA to be a particular entity type. A Kansas Legislative Research Department summary says state statute does not expressly require HOAs to incorporate. Section 58-4622(a) says the law of corporations and any other form of organization authorized by Kansas law supplements the Act, except where inconsistent with it. So it recognizes corporate and other organizational forms without prescribing one. The definition of 'bylaws' in K.S.A. 58-4602(d) also refers to the 'form in which the association is organized'. Formation of a corporation is governed by the Kansas General Corporation Code (K.S.A. ch. 17, arts. 60-74), per the same KLRD summary. I did not retrieve those provisions. I also did not find a Kansas section that classifies HOAs as mutual benefit corporations.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-09-30T18:23:04-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:23:04-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:23:04-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
+                        "content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "\u00a7 58-4622",
+                        "sections_observed": [
+                            "58-4622"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 704,
+                        "excerpt_opening": "58-4622. Application of law. (a) The principles of law and equity, including the law of corporations and any other form of organization authorized by the law of this state, the law of real estate, and the law relative to capacity to contract, principal and agent, eminent domain, estoppel, fraud, misrepresentation, duress, coercion, mistake, receivership, substantial performance, or other validatin",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act) says general principles of law and equity supplement the act unless inconsistent, and that the act prevails over conflicting state law. That touches statutory supremacy, but it does not set out the full priority order of statu"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:23:04-07:00",
+            "link_content_hash": "30a4f97fa935f34a457f2390ddd0f55fae57b9be991a9675d3685f967837e4ea",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:23:04-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-09-30T18:23:04-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum)",
+            "url": "https://www.kslegislature.gov/li_2022/b2021_22/statute/017_000_0000_chapter/017_063_0000_article/017_063_0004_section/017_063_0004_k/",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:35:14-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "d2030dbcb4d9f6466de99ed11ef48fb645612cc1eca4cee8220f9fcba257f5f1",
+            "notes": "K.S.A. 17-6304 is a safe-harbor rule for interested-director and officer transactions in the Kansas General Corporation Code. Such a transaction is not void or voidable solely because of the interest if one of three conditions is met. (1) The material facts are disclosed and a majority of disinterested directors approve in good faith. (2) The material facts are disclosed and the stockholders approve in good faith. (3) The transaction is fair to the corporation when it is authorized. Subsection (b) lets interested directors count toward a quorum. K.S.A. 17-6301 treats references to stockholders and stock as referring to members and memberships for nonprofit nonstock corporations, so the section appears to reach nonprofit HOA corporations. I did not retrieve a separate HOA-specific statute. The section does not state an express duty of loyalty or an outright self-dealing prohibition, and it does not require HOAs to adopt a conflict-of-interest policy. The alternate URL is the 2021 edition of the section on the legislature's site.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:35:14-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:35:14-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:35:14-07:00",
+                        "verified_url": "https://www.kslegislature.gov/li_2022/b2021_22/statute/017_000_0000_chapter/017_063_0000_article/017_063_0004_section/017_063_0004_k/",
+                        "content_hash": "d2030dbcb4d9f6466de99ed11ef48fb645612cc1eca4cee8220f9fcba257f5f1",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum)",
+                        "sections_observed": [
+                            "17-6304"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1764,
+                        "excerpt_opening": "17-6304. Financial interest of officer or director in corporate transaction; effect; quorum. (a) No contract or transaction between a corporation and one or more of its directors or officers, or between a corporation and any other corporation, partnership, association or other organization in which one or more of its directors or officers, are directors or officers, or have a financial interest, s",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 17-6304 addresses director/officer conflicts of interest and self-dealing transactions, setting disclosure and disinterested approval conditions so such contracts are not void or voidable, which directly relates to conflict-of-interest avoidance under the duty of loyalty."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
+                        },
+                        {
+                            "host": "www.kslegislature.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:35:14-07:00",
+            "link_content_hash": "d2030dbcb4d9f6466de99ed11ef48fb645612cc1eca4cee8220f9fcba257f5f1",
+            "link_url_status": {
+                "https://www.kslegislature.gov/li_2022/b2021_22/statute/017_000_0000_chapter/017_063_0000_article/017_063_0004_section/017_063_0004_k/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:35:14-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-09-30T18:35:14-07:00",
+                "outcome": "replacements_share_defect",
+                "found": [
+                    "K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum)"
+                ]
+            },
+            "authority_tier": "official"
+        },
+        {
+            "citation": "K.S.A. 17-6305 (Kansas General Corporation Code, which also governs Kansas nonprofit corporations) \u2013 Indemnification of officers, directors, employees and agents; advancement of expenses; insurance; definitions; district court jurisdiction",
+            "url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0005.html",
+            "last_verified": "2026-09-30T18:34:41-07:00",
+            "last_change_check": "2026-09-30T18:34:41-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4f6e08287d3fd7657a2cb4045a56272040fdb53a4b808eec06dbed3899586ad6",
+            "notes": "The title of 17-6305 covers indemnification, advancement of expenses and insurance, so it is the closest single section to the topic. The retrieved text showed the indemnification powers in (a) and (b). It also showed the mandatory indemnification in (c) when a director or officer wins on the merits. For acts after June 30, 2023, 'officer' in (c) is limited to specified officers. The snippet did not display the insurance subsection (D&O purchase power), so that part rests on the section title. The companion provision on limiting directors' personal liability is K.S.A. 17-6002(b)(8), at https://ksrevisor.gov/statutes/chapters/ch17/017_060_0002.html. It lets the articles of incorporation eliminate or limit a director's monetary liability for breach of fiduciary duty. It does not cover breach of loyalty, bad faith or intentional misconduct, K.S.A. 17-6424, or improper personal benefit. Neither section is specific to homeowners associations. They apply to HOAs only if the HOA is incorporated under the Kansas corporation code. No Kansas HOA-specific director-liability statute was found.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-09-30T18:33:54-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T18:33:54-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T18:33:54-07:00",
+                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0005.html",
+                        "content_hash": "4f6e08287d3fd7657a2cb4045a56272040fdb53a4b808eec06dbed3899586ad6",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "K.S.A. 17-6305 (Kansas General Corporation Code, which also governs Kansas nonprofit corporations) \u2013 Indemnification of officers, directors, employees and agents; advancement of expenses; insurance; definitions; district court jurisdiction",
+                        "sections_observed": [
+                            "17-6305"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "17-6305. Indemnification of officers, directors, employees and agents; advancement of expenses; insurance; definitions; district court jurisdiction. (a) A corporation shall have power to indemnify any person who was or is a party or is threatened to be made a party to any threatened, pending or completed action, suit or proceeding, whether civil, criminal, administrative or investigative, other th",
+                        "topic_match": "yes",
+                        "topic_match_reason": "K.S.A. 17-6305 covers indemnification of directors and officers, advancement of expenses, and insurance, which directly relates to personal liability exposure and D&O insurance context for HOA board members (to the extent the HOA is a Kansas corporation)."
+                    },
+                    "candidates": [
+                        {
+                            "host": "ksrevisor.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-09-30T18:33:54-07:00",
+            "link_content_hash": "4f6e08287d3fd7657a2cb4045a56272040fdb53a4b808eec06dbed3899586ad6",
+            "link_url_status": {
+                "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0005.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-09-30T18:33:54-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
+            "admission_rejected_at": "2026-09-30T18:35:34-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/liability_exposure": "2026-09-30T18:35:34-07:00"
+                }
+            },
+            "authority_tier": "official"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:13:33-07:00",
+            "recheck_after": "2026-10-30T18:13:33-07:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:13:45-07:00",
+            "recheck_after": "2026-10-30T18:13:45-07:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Kansas statute or regulation that sets a deadline for an HOA or architectural committee to decide an architectural application. I also found no deemed-approved rule. The Kansas Uniform Common Interest Owners Bill of Rights Act (K.S.A. 58-4601 et seq.) and the Apartment Ownership Act (K.S.A. 58-3101 et seq.) have no such provision in the sections I retrieved. I did not retrieve the full text of either act, and I did not retrieve the Townhouse Ownership Act, so a provision I didn't see is possible. The closest related provision is K.S.A. 58-4616(a)(10), at ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html. It only requires an association to keep records of board or committee actions approving or denying owners' design or architectural requests, and it sets no decision timeframe. Any timeline therefore comes from the community's own recorded declaration, covenants or architectural guidelines.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:13:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:14:14-07:00",
+            "recheck_after": "2026-10-30T18:14:14-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Adoption of budget; special assessments",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:14:27-07:00",
+            "recheck_after": "2026-10-30T18:14:27-07:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act), Adoption of budget; special assessments",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:14:41-07:00",
+            "recheck_after": "2026-10-30T18:14:41-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act), Application of law",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:23:04-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4622 (Kansas Uniform Common Interest Owners Bill of Rights Act, application of law)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:15:34-07:00",
+            "recheck_after": "2026-10-30T18:15:34-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4608 (Kansas Uniform Common Interest Owners Bill of Rights Act) - Association duties; restrictions; board of directors discretion",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:16:23-07:00",
+            "recheck_after": "2026-10-30T18:16:23-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:16:44-07:00",
+            "recheck_after": "2026-10-30T18:16:44-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-3124 (Kansas Apartment Ownership Act) \u2014 Joint and several liability of grantor and grantee for unpaid common expenses",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:16:58-07:00",
+            "recheck_after": "2026-10-30T18:16:58-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4614 (Kansas Uniform Common Interest Owners Bill of Rights Act, unit owner voting procedures)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:17:11-07:00",
+            "recheck_after": "2026-10-30T18:17:11-07:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4610(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Bylaws",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:17:23-07:00",
+            "recheck_after": "2026-10-30T18:17:23-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Kansas statute or regulation that creates an inspector of elections for homeowners or condominium associations. I found nothing on inspector qualifications, independence, ballot custody, certification of results or tabulation duties. The closest provisions are in the Kansas Uniform Common Interest Owners Bill of Rights Act. K.S.A. 58-4614 covers unit owner voting, including ballot votes without a meeting. K.S.A. 58-4616 requires associations to keep ballots and proxies for one year after the vote. The only page I retrieved for 58-4614 was the 2020 PDF on kslegislature.gov. The excerpt I saw did not mention an inspector. I did not retrieve the current text of 58-4616 from an official site, and I did not read all of 58-4614. The Apartment Ownership Act (K.S.A. 58-3101 et seq.) appears to have no inspector provision either, but I only retrieved its title and definitions sections. The Kansas election-contest statute K.S.A. 25-1447 uses 'inspectors', but it concerns court-ordered inspection of public-election ballots and does not apply to associations. Any inspector role would therefore come from an association's own declaration, bylaws or election rules.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:17:32-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4613 (Kansas Uniform Common Interest Owners Bill of Rights Act), Quorum requirements; rules of order",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:17:47-07:00",
+            "recheck_after": "2026-10-30T18:17:47-07:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4611 (Kansas Uniform Common Interest Owners Bill of Rights Act), Association meetings; notice",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:18:01-07:00",
+            "recheck_after": "2026-10-30T18:18:01-07:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4608(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:18:16-07:00",
+            "recheck_after": "2026-10-30T18:18:16-07:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no Kansas statute that requires notice and a hearing before an association imposes a fine. K.S.A. 58-4608(b) is the closest provision. It lets the board decide whether to enforce by imposing sanctions or bringing an action, and 58-4608(c) bars arbitrary or capricious enforcement. It sets no notice period, hearing right, or written-decision requirement. I did not retrieve the Apartment Ownership Act (K.S.A. 58-3101 et seq.) provisions on enforcement, so I can't rule out a fine-specific procedure there. K.S.A. 58-4617 requires notice to owners before a rule is adopted, amended or repealed. That is a rule-adoption notice, not notice before a fine. I saw 58-4617 only in its 2021 version. Secondary sources say the act covers only communities with 12 or more residential units, and I did not check that against the statute text. They also say any notice and hearing procedure for fines comes from the declaration and bylaws. The pages I retrieved for 58-4608 were ksrevisor.gov and FindLaw. I did not retrieve the kslegislature.gov page for the current text.",
+            "citation_proposed": "K.S.A. 58-4608 (Kansas Uniform Common Interest Owners' Bill of Rights Act) \u2013 Association duties; restrictions; board of directors discretion",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:18:34-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no Kansas statute that limits fine amounts or sets a fine schedule. That covers the Kansas Uniform Common Interest Owners Bill of Rights Act and the Apartment Ownership Act. The retrieved page for K.S.A. 58-4617 is the 2021 codification. It sets only the process for adopting, amending or repealing association rules. The board must notify owners of the proposed rule text and the date it will act. It must also consider owner comments and notify owners after adoption. That process would apply to any rule that creates a fine schedule. Fine amounts, caps and hearing procedures are not addressed in it. The secondary sources I found say Kansas has no statutory fine cap and leaves amounts to the governing documents. They are not official sources, so treat that as unverified. I did not retrieve the text of any other section, including K.S.A. 58-4604 (good faith) and K.S.A. 58-4621 (enforcement). I did not verify that the 2021 text is the current version.",
+            "citation_proposed": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 rules; adoption procedures; notice",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:18:51-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "Kansas has no statute requiring an association to offer or run an internal dispute resolution procedure. That would be a procedure with a board or committee meeting, no fee, a binding written agreement, either party free to decline, and an annual disclosure. The closest provision is K.S.A. 58-4608(a)(3). It only gives the association the power to require nonbinding ADR (such as mediation or arbitration) before a lawsuit. It does not impose an internal-procedure duty. K.S.A. 58-4621(b) separately lets parties agree to binding or nonbinding ADR; I saw it only as a search snippet and did not retrieve the full page. I did not find the Apartment Ownership Act (K.S.A. 58-3101 et seq.) to contain an IDR requirement, but I only retrieved its section 58-3101, so that is not confirmed.",
+            "citation_proposed": "K.S.A. 58-4608(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 association has the power to require nonbinding alternative dispute resolution before litigation",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:19:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:19:17-07:00",
+            "recheck_after": "2026-10-30T18:19:17-07:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "K.S.A. 17-6301(e) (Kansas General Corporation Code, applied to nonstock/nonprofit corporations through subsection (j))",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:33:25-07:00",
+            "recheck_after": "2026-10-30T18:33:25-07:00",
+            "attempts": 2
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:33:39-07:00",
+            "recheck_after": "2026-10-30T18:33:39-07:00",
+            "attempts": 2
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "K.S.A. 60-3611 (Immunity from liability for volunteers of certain nonprofit homeowners organizations; limitations)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:36:04-07:00",
+            "recheck_after": "2026-10-30T18:36:04-07:00",
+            "attempts": 3
+        },
+        "fiduciary/standard_of_care": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:34:12-07:00",
+            "recheck_after": "2026-10-30T18:34:12-07:00",
+            "attempts": 2
+        },
+        "meetings/executive_session": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:20:23-07:00",
+            "recheck_after": "2026-10-30T18:20:23-07:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:20:39-07:00",
+            "recheck_after": "2026-10-30T18:20:39-07:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Record keeping requirements; records open to unit owners; copy fees",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:20:53-07:00",
+            "recheck_after": "2026-10-30T18:20:53-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text of K.S.A. 58-4612 covers open board meetings and permitted executive session topics. It does not state any advance notice period or delivery method for board meetings. The text is truncated before subsection (e), so the claimed provision cannot be confirmed.",
+            "citation_proposed": "K.S.A. 58-4612(e) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:21:10-07:00",
+            "recheck_after": "2026-10-30T18:21:10-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text of K.S.A. 58-4612 covers open board meetings and executive session restrictions. It says nothing about virtual or hybrid meetings, electronic participation, or remote attendance. The excerpt is truncated and does not show subsections (g)\u2013(h), and nothing in it supports the claimed virtual-meeting authority.",
+            "citation_proposed": "K.S.A. 58-4612(g)\u2013(h) (Kansas Uniform Common Interest Owners Bill of Rights Act), read with K.S.A. 58-4611(f) for unit owner meetings",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:21:24-07:00",
+            "recheck_after": "2026-10-30T18:21:24-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Kansas statute that requires disclosing reserves to members or prospective buyers. That covers reserve balances, reserve studies, and notices that reserves are unfunded. The search results showed two related provisions, and neither mentions reserves. (1) K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) requires an association to keep financial records, including financial statements for the past three years. It lets unit owners examine and copy them on 10 days' written notice (https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html). It also says an association need not compile or synthesize information. (2) K.S.A. 58-3124 (Apartment Ownership Act) entitles a grantee of an apartment to a statement of the grantor's unpaid assessments (https://www.ksrevisor.gov/statutes/chapters/ch58/058_031_0024.html). I only searched, so I did not open or read the full statutes. I did not search for any Kansas condominium-specific provision on reserve disclosure beyond the Apartment Ownership Act sections the searches returned. A provision I did not retrieve could exist.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:21:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Kansas statute that sets a reserve funding level or percentage. The closest provision is K.S.A. 58-4620 (https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html), which I retrieved from the official Revisor site. It requires the board to propose and adopt a budget at least annually. It also requires 10 days' notice of the budget meeting and a chance for owners to comment, and it covers emergency special assessments. The portions of the page I retrieved say nothing about reserves or a funding standard. I did not retrieve the full text of the Apartment Ownership Act (K.S.A. 58-3101 et seq.) or the rest of the Kansas Uniform Common Interest Owners Bill of Rights Act (K.S.A. 58-4601 et seq.). My conclusion that they have no reserve mandate rests partly on a secondary, non-official source (condosignal.com), so confidence is moderate.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:21:53-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Kansas statute that requires a reserve study or sets its frequency or scope. Kansas has three relevant statutes: the Uniform Common Interest Owners Bill of Rights Act (K.S.A. 58-4601 et seq.), the Apartment Ownership Act (58-3101 et seq.) and the Townhouse Ownership Act (58-3701 et seq.). Only secondary sources, which are not official, say none of the three contains a reserve-study requirement, a reserve-funding target or an update frequency. Those sources are condosignal.com, smartproperty.com and propfusion.com. The official Kansas revisor and legislature pages I retrieved were 58-3101, 58-3110, 58-3119 and 58-3121, plus a partial view of the 58-3102 definitions. None of them mentions reserves or a reserve study. I did not retrieve the official text of K.S.A. 58-4620, which one secondary source says covers only the annual budget, so I am not citing it. K.S.A. 17-5408 (reserve accounts) appeared in results but belongs to a different statute on a different subject, so it is not relevant here. The absence of a requirement is therefore inferred from the sections I reviewed and from secondary sources, not confirmed against the full official text of every act.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:22:02-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:22:15-07:00",
+            "recheck_after": "2026-10-30T18:22:15-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "K.S.A. 58-4604 (Kansas Uniform Common Interest Owners Bill of Rights Act), Duty of good faith",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T18:22:31-07:00",
+            "recheck_after": "2026-10-30T18:22:31-07:00",
+            "attempts": 1
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-09-30T18:36:05-07:00",
+        "healthy": true
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-30",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    }
+}

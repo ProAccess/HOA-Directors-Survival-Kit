@@ -413,5 +413,294 @@
             "evidence": 21,
             "ai_used": true
         }
+    },
+    "us/ia": {
+        "template": "https://www.legis.iowa.gov/docs/code/{section}.pdf",
+        "support": 6,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://www.legis.iowa.gov/docs/code/{chapter}.pdf",
+        "ai_notes": "The section template is unchanged. I retrieved the chapter-level PDF for chapter 504 (docs/code/504.pdf). It contains the full text of the chapter's sections, so it shows every section number. For an alphanumeric chapter such as 499B, {chapter} would be '499B', which is the same as {parent}. I did not retrieve that chapter page, so the pattern is confirmed only for chapter 504. A web-page listing",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [
+                "The chapter index did not list 499C.1, so it is not used."
+            ],
+            "tests": [
+                {
+                    "citation": "Iowa Code \u00a7 499B.14 (Horizontal Property Act, Bylaws)",
+                    "section": "499B.14",
+                    "url": "https://www.legis.iowa.gov/docs/code/499B.14.pdf",
+                    "passed": true
+                },
+                {
+                    "citation": "Iowa Code \u00a7 499C.1 (Unit Owners Associations \u2014 Access to Records)",
+                    "section": "499C.1",
+                    "url": "https://www.legis.iowa.gov/docs/code/499C.1.pdf",
+                    "passed": true
+                },
+                {
+                    "citation": "Iowa Code \u00a7 504.702A (Remote participation in meetings of members), Revised Iowa Nonprofit Corporation Act",
+                    "section": "504.702A",
+                    "url": "https://www.legis.iowa.gov/docs/code/504.702A.pdf",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                "499b",
+                "499c",
+                504
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-30T18:07:10-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T18:07:12-07:00",
+            "evidence": 18,
+            "ai_used": true
+        }
+    },
+    "us/ks": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 58-4617 (https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html)."
+            ],
+            "tests": [
+                {
+                    "citation": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
+                    "section": "58-4617",
+                    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-30T18:22:31-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T18:22:40-07:00",
+            "evidence": 20,
+            "ai_used": true
+        }
+    },
+    "us/ky": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-09-30T18:32:08-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T18:32:08-07:00",
+            "evidence": 13,
+            "ai_used": true
+        }
+    },
+    "us/la": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-09-30T18:42:40-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T18:42:40-07:00",
+            "evidence": 21,
+            "ai_used": true
+        }
+    },
+    "us/me": {
+        "template": "https://legislature.maine.gov/statutes/33/title33sec{section}.html",
+        "support": 10,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://legislature.maine.gov/statutes/33/title33ch{chapter}sec0.html",
+        "ai_notes": "The proven section template is returned unchanged. The index page for Title 33, Chapter 31 (Maine Condominium Act) is https://legislature.maine.gov/statutes/33/title33ch31sec0.html. It is a table of contents grouped by article, and the Title 33 index links to it. I only saw part of the page in search results, so I did not confirm that it lists every section. The examples give no chapter value, so",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [
+                "The chapter index did not list 1603-118, so it is not used."
+            ],
+            "tests": [
+                {
+                    "citation": "33 M.R.S. \u00a7 1603-118 (Maine Condominium Act), Association records",
+                    "section": "1603-118",
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-118.html",
+                    "passed": true
+                },
+                {
+                    "citation": "33 M.R.S. \u00a7 1603-108 (Maine Condominium Act, Title 33, Chapter 31, Article 3) \u2013 Meetings",
+                    "section": "1603-108",
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-108.html",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-30T19:45:12-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T19:45:12-07:00",
+            "evidence": 26,
+            "ai_used": true
+        }
+    },
+    "us/mn": {
+        "template": "https://www.revisor.mn.gov/statutes/cite/{section}",
+        "support": 22,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://www.revisor.mn.gov/statutes/cite/{chapter}",
+        "ai_notes": "I retrieved https://www.revisor.mn.gov/statutes/cite/515B. It is a table of sections for chapter 515B, and it lists every section from 515B.1-100 through 515B.4-118. I used {chapter} rather than {parent}, because {parent} for 515B.3-102 would be 515B.3, which is not a chapter page.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act)",
+                    "section": "515B.3-103",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
+                    "passed": true
+                },
+                {
+                    "citation": "Minn. Stat. \u00a7 317A.450 (Remote Communications for Member Meetings), Minnesota Nonprofit Corporation Act. Applies to HOAs incorporated as nonprofit corporations. MCIOA, Minn. Stat. ch. 515B, has no virtual-meeting provision.",
+                    "section": "317A.450",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/317A.450",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                "515b",
+                "317a"
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-09-30T21:43:41-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T21:43:42-07:00",
+            "evidence": 25,
+            "ai_used": true
+        }
+    },
+    "us/mo": {
+        "template": "https://revisor.mo.gov/main/OneSection.aspx?section={section}",
+        "support": 12,
+        "method": "inferred_from_stored_official_urls",
+        "ai_notes": "The section template is unchanged. Section numbers are used verbatim, for example 448.4-109 and 355.416. I did not retrieve a whole-chapter page on revisor.mo.gov. The searches returned only partial-range pages (OneChapterRng.aspx?tb1=...), and each of those lists just part of a chapter. A chapter-wide page may exist, but I did not verify it, so index_template is blank.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Mo. Rev. Stat. \u00a7 448.3-103 (Executive board members and officers), subsection 1 (standard of care)",
+                    "section": "448.3-103",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-103",
+                    "passed": true
+                },
+                {
+                    "citation": "Mo. Rev. Stat. \u00a7 355.376 (Nonprofit Corporation Law \u2013 Regular and special meetings), subsection 3",
+                    "section": "355.376",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.376",
+                    "passed": true
+                },
+                {
+                    "citation": "Mo. Rev. Stat. \u00a7 537.117 (Officers or members of governing bodies of certain corporations, charities, organizations or clubs immune from personal liability for official acts, exceptions)",
+                    "section": "537.117",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=537.117",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                448,
+                355,
+                537
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-30T23:26:27-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T23:26:27-07:00",
+            "evidence": 22,
+            "ai_used": true
+        }
+    },
+    "us/ne": {
+        "template": "https://nebraskalegislature.gov/laws/statutes.php?statute={section}",
+        "support": 10,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://nebraskalegislature.gov/laws/browse-chapters.php?chapter={chapter}",
+        "ai_notes": "The chapter page for chapter 76 says to click a section number to view it, and its search result lists each section as a 'View Statute' link. Individual section pages link back to 'Chapter 76 Index'. I did not open the page directly, so I haven't confirmed that the listing is complete. I also didn't retrieve a chapter 21 page, so I inferred that it uses the same pattern.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Neb. Rev. Stat \u00a7 76-873",
+                    "section": "76-873",
+                    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-873",
+                    "passed": true
+                },
+                {
+                    "citation": "Neb. Rev. Stat. \u00a7 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)",
+                    "section": "52-2001",
+                    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=52-2001",
+                    "passed": true
+                },
+                {
+                    "citation": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act), Annual and regular meetings. Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting by any means of communication that lets all participants hear each other simultaneously. A member taking part this way is deemed present.",
+                    "section": "21-1951",
+                    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                76,
+                52,
+                21
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-09-30T23:27:51-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T23:27:52-07:00",
+            "evidence": 23,
+            "ai_used": true
+        }
+    },
+    "us/nd": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 47-10-02.3 (https://ndlegis.gov/cencode/t47c33.pdf)."
+            ],
+            "tests": [
+                {
+                    "citation": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures - Seller to provide)",
+                    "section": "47-10-02.3",
+                    "url": "https://ndlegis.gov/cencode/t47c33.pdf",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-01T00:26:05-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-01T00:26:12-07:00",
+            "evidence": 15,
+            "ai_used": true
+        }
     }
 }

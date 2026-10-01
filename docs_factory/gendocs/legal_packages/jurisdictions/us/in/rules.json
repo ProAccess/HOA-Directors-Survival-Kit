@@ -1,0 +1,950 @@
+{
+    "jurisdiction": "us/in",
+    "jurisdiction_label": "United States — Indiana",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-10-01T10:24:52-07:00",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "Ind. Code § 32-25.5-3-3 (Homeowners Associations Act): annual budget, with notice to members of any assessment change, and member inspection of records on request",
+            "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+            "last_verified": "2026-10-01T10:20:06-07:00",
+            "last_change_check": "2026-10-01T10:20:06-07:00",
+            "last_verified_method": "",
+            "content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
+            "notes": "Justia and FindLaw are code publishers. I did not retrieve the official Indiana General Assembly page. Under subsection (c), before the budget meeting the association must give each member a copy of the proposed annual budget, or written notice that a free copy is available on request. It must also give written notice of any increase or decrease in the regular annual assessment that approval would cause. Under subsection (g), financial records and board minutes must be available for member inspection on written request. The request must identify the records with reasonable particularity, and inspection cannot be unreasonably denied. Subsection (k) excludes some records, including those created more than two years before the request. Subsection (m) limits search fees. Subsection (i) makes communications about a lot available to its owner. I found no general requirement for an annual financial report, reserve study summary, or insurance summary for HOAs. Article 25.5 applies mainly to HOAs established after June 30, 2009, or to older ones that elect coverage. The records and fee provisions in subsections (g)-(m) apply to all HOAs. Condominiums fall under IC 32-25 and were not analyzed for this topic. The same annual-budget section also sets the budget-meeting and approval rules. A secondary source reports a July 2026 change (HEA 1115) to fees for document requests. I did not verify it against the codified text.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-01T10:20:06-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (media.hd.pics), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T10:20:06-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T10:20:06-07:00",
+                        "verified_url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+                        "content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code § 32-25.5-3-3 (Homeowners Associations Act): annual budget, with notice to members of any assessment change, and member inspection of records on request",
+                        "sections_observed": [
+                            "32-25.5-3-3"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "32-25.5-3-3 Annual not communications meetings; board attend members to right of members; search fees retention; records disclosure; subject to vote contracts; meeting; of certain 32-25.5-3-4 Approyal members approval by 32-25.5-3-5 Borrowing money; 32-25.5-3-6 Repealbd rights 32-25.5-3-7 Member voting 32-25.5-3-8 Repealed consents required documents; governing 32-25.5-3-9 Amending submission meth",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "media.hd.pics",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T10:20:06-07:00",
+            "link_content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
+            "link_url_status": {
+                "https://media.hd.pics/1/ajspui0dzk.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T10:20:06-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code § 32-25.5-3-5 (Borrowing money; approval by members)",
+            "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+            "last_verified": "2026-10-01T10:20:39-07:00",
+            "last_change_check": "2026-10-01T10:20:39-07:00",
+            "last_verified_method": "",
+            "content_hash": "4d3dfb75743d50ccae59dfab0f03f7056c3097dde2317719a3879bdfa39e6bc0",
+            "notes": "I did not retrieve any Indiana provision on secret ballots, double envelopes, or mail ballots for homeowners associations. The closest provision is IC 32-25.5-3-5. It requires a paper ballot for member votes on borrowing above a threshold. It also requires the association to distribute paper ballots at least 30 days before the votes are opened and counted, and to open and count them at a public meeting. IC 32-25.5-3-4 (approval of certain contracts) has a similar paper-ballot rule, but I only saw it in 2011-era or secondary copies. The section does not address ballot secrecy, envelopes, or mailing. Secondary sources say Indiana's HOA statute does not specifically address electronic voting, and I did not verify that against the statute text. I did not find or retrieve condominium (IC 32-25) election-ballot provisions. The pages came from Justia and FindLaw, not iga.in.gov, because I could not retrieve the official site.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-10-01T10:20:39-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (media.hd.pics), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched section (Ind. Code § 32-25.5-3-5) covers limits on borrowing money by a homeowners association and the member vote needed to approve it, not secret ballots, double-envelope procedures, or mail ballot rules for elections."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T10:20:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T10:20:39-07:00",
+                        "verified_url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+                        "content_hash": "4d3dfb75743d50ccae59dfab0f03f7056c3097dde2317719a3879bdfa39e6bc0",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code § 32-25.5-3-5 (Borrowing money; approval by members)",
+                        "sections_observed": [
+                            "32-25.5-3-5"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "32-25.5-3-5 Borrbwing money; approval by IC association borrowed by a homeowners not apply to money 5. (a) This section does Sec. that is needed to: against the homeowners act of enforcement settle, or otherwise satisfy an (1) resolve, local law; or association for violating a state or welfare. public health, safety, or (2) address an emergency that affects the year on behalf money during any cale",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched section (Ind. Code § 32-25.5-3-5) covers limits on borrowing money by a homeowners association and the member vote needed to approve it, not secret ballots, double-envelope procedures, or mail ballot rules for elections."
+                    },
+                    "candidates": [
+                        {
+                            "host": "forms.in.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.in.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "vote.indy.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "media.hd.pics",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T10:20:39-07:00",
+            "link_content_hash": "4d3dfb75743d50ccae59dfab0f03f7056c3097dde2317719a3879bdfa39e6bc0",
+            "link_url_status": {
+                "https://media.hd.pics/1/ajspui0dzk.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T10:20:39-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code § 32-25.5-3-3(g)(2) (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees)",
+            "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+            "last_verified": "2026-10-01T10:24:34-07:00",
+            "last_change_check": "2026-10-01T10:24:34-07:00",
+            "last_verified_method": "",
+            "content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
+            "notes": "I found no official iga.in.gov page for the section, so the URL is Justia's copy of the 2025 Indiana Code, with FindLaw as an alternate. The FindLaw page quotes subsection (g)(2). It says HOA board meeting minutes, including the annual meeting, must be available for member inspection on request, made in person, in writing or by email. Subsection (g) also gives members the right to attend board meetings. The Justia page confirms that a written inspection request must identify the information requested with reasonable particularity. It also says the member's ability to inspect cannot be unreasonably denied or conditioned on stating a purpose. Neither retrieved page text states an express duty to record minutes, their required content, or a minute-retention period. The availability duty is therefore covered, but the recording duty is only implied. Records older than two years are not required to be produced, and the retention rules appear to apply to communications. Under section 32-25.5-1-1 as summarized by a secondary source, subsections (g)-(m) apply to all HOAs, but I did not retrieve that section. Condominiums have a separate provision, IC 32-25-8-2.5, which I did not retrieve. A 2026 bill (HB 1152) proposed amending this section, but I treated the codified text as the law of record. The Justia page is labeled 2025 and may not reflect any 2026 amendments.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-10-01T10:24:34-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (media.hd.pics), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T10:24:34-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T10:24:34-07:00",
+                        "verified_url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+                        "content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code § 32-25.5-3-3(g)(2) (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees)",
+                        "sections_observed": [
+                            "32-25.5-3-3"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "32-25.5-3-3 Annual not communications meetings; board attend members to right of members; search fees retention; records disclosure; subject to vote contracts; meeting; of certain 32-25.5-3-4 Approyal members approval by 32-25.5-3-5 Borrowing money; 32-25.5-3-6 Repealbd rights 32-25.5-3-7 Member voting 32-25.5-3-8 Repealed consents required documents; governing 32-25.5-3-9 Amending submission meth",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "iga.in.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "media.hd.pics",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T10:24:34-07:00",
+            "link_content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
+            "link_url_status": {
+                "https://media.hd.pics/1/ajspui0dzk.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T10:24:34-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ind. Code § 32-25.5-3-2 (Homeowners Associations, special meetings)",
+            "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+            "last_verified": "2026-10-01T10:24:52-07:00",
+            "last_change_check": "2026-10-01T10:24:52-07:00",
+            "last_verified_method": "",
+            "content_hash": "ee4551616fc9603b45cb15cd89f3f245831a5303f399a12e81ae7483510e17c1",
+            "notes": "I did not retrieve the current codified text of the section that sets board-meeting notice. The pages I retrieved are older versions of IC 32-25.5-3-2, which covers special meetings on demand by 10% of members. They show only that the board must send notice of the date, time and place within 30 days of a valid demand. They do not set an advance-notice period or a delivery method for board meetings. Secondary sources (law-firm and HOA-guide sites) say 2026 legislation (HB 1115 / HEA 1115, effective July 1, 2026) now requires at least four days' advance written notice of any board meeting, with an agenda. They also say delivery may be by hand, US mail, email or other electronic means. The introduced bill text I retrieved (legiscan, not official codified law) amends IC 32-25.5-3-2, but a secondary source places the rule in IC 32-25.5-3-3. I could not confirm which section holds it, and I did not retrieve it from iga.in.gov or a code publisher. Verify the current text of IC 32-25.5-3-2 and 3-3 on iga.in.gov. Condominiums (IC 32-25-8-2.5) give co-owners a right to attend board meetings but, as far as I retrieved, set no notice period.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-10-01T10:24:52-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (media.hd.pics), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is a garbled table of contents for IC 32-25.5-3 plus the start of section 3-1 (roster of members and addresses). It does not contain the notice period or delivery method for board meetings, and it does not set out the special meetings provision cited."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T10:24:52-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T10:24:52-07:00",
+                        "verified_url": "https://media.hd.pics/1/ajspui0dzk.pdf",
+                        "content_hash": "ee4551616fc9603b45cb15cd89f3f245831a5303f399a12e81ae7483510e17c1",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ind. Code § 32-25.5-3-2 (Homeowners Associations, special meetings)",
+                        "sections_observed": [
+                            "32-25.5-3-2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "32-25.5-3-2 Special available to records budget approval; budget meeting; budget; 32-25.5-3-3 Annual not communications meetings; board attend members to right of members; search fees retention; records disclosure; subject to vote contracts; meeting; of certain 32-25.5-3-4 Approyal members approval by 32-25.5-3-5 Borrowing money; 32-25.5-3-6 Repealbd rights 32-25.5-3-7 Member voting 32-25.5-3-8 Re",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is a garbled table of contents for IC 32-25.5-3 plus the start of section 3-1 (roster of members and addresses). It does not contain the notice period or delivery method for board meetings, and it does not set out the special meetings provision cited."
+                    },
+                    "candidates": [
+                        {
+                            "host": "iga.in.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "iga.in.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "iga.in.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "iga.in.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "iga.in.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "media.hd.pics",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T10:24:52-07:00",
+            "link_content_hash": "ee4551616fc9603b45cb15cd89f3f245831a5303f399a12e81ae7483510e17c1",
+            "link_url_status": {
+                "https://media.hd.pics/1/ajspui0dzk.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T10:24:52-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no section of the Indiana Homeowners Associations article (IC 32-25.5) or the Condominium article (IC 32-25) that gives members a right to appeal a denied architectural application. The chapter 3 section list on Justia has no such provision. Secondary sources say Indiana leaves architectural review and its appeal process to the governing documents. Two related provisions exist but neither is a general appeal right. IC 32-25.5-3.5-4 covers only solar energy system requests: a homeowner can petition other members, and if enough sign, the board or review committee may not deny the request. IC 32-25.5 chapter 5 sets a general grievance-resolution process. I saw only search-result excerpts of these, not the full pages, so I have not cited them as the governing source. This conclusion rests on a negative search result and not on a full read of the statutes.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:17:45-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Indiana statute that creates or governs architectural approval authority for homeowners associations or condominiums. My searches covered IC 32-25.5 (Homeowners Associations) and the chapter 3 section list on Justia. That list covers rosters, meetings, budgets, contracts, borrowing, amendments and proxies, and nothing on architectural review. A secondary source says the same: the Act has no general architectural-review procedure, and authority comes from the governing documents (grihak.com, not official). The closest provisions are the solar energy sections, IC 32-25.5-3.5-4 and 32-25.5-3.5-5. They mention architectural review or control committees only to limit when a committee may deny a solar installation. They do not grant approval authority. I saw them only as FindLaw snippets, not on the official iga.in.gov site. I did not search IC 32-25 (condominiums) directly, and I did not retrieve any official-site page, so the conclusion rests on search results and secondary summaries.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:17:56-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Indiana statute in IC 32-25 (condominiums) or IC 32-25.5 (homeowners associations) that sets a general deadline for an association to decide on an architectural review submission. I did not retrieve the full text of every section, and I found no official-source page that sets such a deadline. The chapter 3 and 3.5 indexes and section texts I retrieved cover budgets, contracts, amendments, proxies and meetings. They do not cover architectural decision timing. The only architectural-review provision I found is the solar chapter, IC 32-25.5-3.5. It limits the grounds on which a board or architectural committee may deny a solar energy system (3.5-5). It also has a petition process after a denial (3.5-4). The retrieved text of 3.5-4(d) was cut off, so I could not check whether it sets a decision deadline. Secondary sources say the Act has no architectural-review procedure or approval deadline, so timelines come from each association's governing documents. Those sources are not official, so this is not confirmed from the code itself.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:18:08-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-3 (Homeowners Associations; annual budget, budget meeting, and member notice of any increase or decrease in the regular annual assessment)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:18:36-07:00",
+            "recheck_after": "2026-10-31T10:18:36-07:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-3 (Annual budget; budget meeting; budget approval; records available to members)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:18:49-07:00",
+            "recheck_after": "2026-10-31T10:18:49-07:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-4 (Approval of certain contracts; meeting; vote)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:19:03-07:00",
+            "recheck_after": "2026-10-31T10:19:03-07:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-2-4 (\"Homeowners association\")",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:19:17-07:00",
+            "recheck_after": "2026-10-31T10:19:17-07:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25-1-2 (Persons subject to law)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:19:39-07:00",
+            "recheck_after": "2026-10-31T10:19:39-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-3 (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:19:52-07:00",
+            "recheck_after": "2026-10-31T10:19:52-07:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Ind. Code § 32-25.5-3-3 (Homeowners Associations Act): annual budget, with notice to members of any assessment change, and member inspection of records on request",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:20:06-07:00",
+            "recheck_after": "2026-10-31T10:20:06-07:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-21-5-8.5 (Disclosures relating to property covered by governing documents of homeowners association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:20:21-07:00",
+            "recheck_after": "2026-10-31T10:20:21-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched section (Ind. Code § 32-25.5-3-5) covers limits on borrowing money by a homeowners association and the member vote needed to approve it, not secret ballots, double-envelope procedures, or mail ballot rules for elections.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-5 (Borrowing money; approval by members)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:20:39-07:00",
+            "recheck_after": "2026-10-31T10:20:39-07:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25-8-2 (Bylaws; contents)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:20:56-07:00",
+            "recheck_after": "2026-10-31T10:20:56-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no provision in Indiana Code Title 32, Article 25 (condominiums) or Article 25.5 (homeowners associations) that creates an inspector of elections, or sets qualifications or duties for one. In the pages I retrieved, the only related provisions are narrow. IC 32-25.5-3-5 covers votes to borrow money and requires paper ballots. Those ballots must go out at least 30 days before they are opened and counted. The ballots must be opened and counted at a public meeting. That rule is limited to borrowing votes and does not provide for an independent or neutral inspector. IC 32-25.5-3-11 covers a failure to reach a quorum at a board-election meeting. IC 32-25-8-2 lists what condominium bylaws must contain, including how the board is elected. None of these sections mentions an inspector. I could not search every section of both articles, so a provision could exist that I did not retrieve. Any inspector role in Indiana would come from an association's own governing documents or from the Nonprofit Corporation Act.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:21:09-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-11-4 (Indiana Nonprofit Corporation Act of 1991, Voting: quorum for member action)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:21:26-07:00",
+            "recheck_after": "2026-10-31T10:21:26-07:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Indiana statute that sets an election notice or preparation timeline for HOAs or condominiums. This covers nomination periods, first and second election notices, ballot deadlines and candidate lists. IC 32-25.5-3-11 is the closest provision. It refers to meetings 'called in accordance with' the association's governing documents, including meetings to elect board members. It also lets sitting directors continue to serve if a quorum is not reached. It sets no notice period. IC 32-25.5-3-2 sets a 30-day deadline for the board to notice a special meeting demanded by 10% of members. It also requires 7 calendar days' notice of the first meeting under IC 32-25.5-3-4(c) on large contracts. Neither concerns elections. For condominiums, IC 32-25-8-2 only requires the bylaws to provide for board elections and the method of calling co-owner meetings. So timing is left to the bylaws and, for nonprofit corporations, the nonprofit corporation act, which I did not retrieve. I saw secondary-source claims of a 2026 amendment (HEA 1115) requiring four days' notice of board meetings. I could not confirm it on an official page, and it concerns board meetings, not elections. The pages I retrieved were Justia and FindLaw, not the official Indiana General Assembly site. I did not retrieve the current text of these sections from the official site.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:21:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-5-12 (Impasse; Submission of Claim to Mediation or Binding Arbitration; Costs of Mediator or Arbitrator)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:21:56-07:00",
+            "recheck_after": "2026-10-31T10:21:56-07:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I could not retrieve a codified section for this topic, so I am not giving a citation. Secondary sources (a law-firm blog, a management-company guide, and others) say HEA 1115 (2026), effective July 1, 2026, added a fine provision to the Indiana HOA statute, IC 32-25.5. As they describe it, the board must first adopt a schedule of fines. It must then give the member written notice of the violation, the fine amount, the assessment date, and whether the fine recurs. The only primary-source text I retrieved was the introduced version of HB 1115 and a committee amendment. Those are bills, not the codified law, so I did not use them. The Justia pages I retrieved (IC 32-25.5-3-1, -3-9, and the Chapter 4 index) do not address fine notice or hearings. Chapter 4 covers Attorney General actions. Nothing I retrieved shows that Indiana requires a hearing, a 10-day notice period, or a written decision before fines. Some secondary sites claim a hearing is required, but I could not verify that in any statute text. The condominium act (IC 32-25) was not checked. To resolve this, find the new fine section in the current IC 32-25.5 on iga.in.gov or an official code publisher and confirm its section number.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:22:10-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-12 (Fine for member's violation of covenant; schedule of fines; amending or repealing schedule of fines; notice to member of violation and fine; other remedies not waived)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:22:24-07:00",
+            "recheck_after": "2026-10-31T10:22:24-07:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-5-9 (Requirements for Claimant to Begin Legal Proceedings), within IC 32-25.5-5, Grievance Resolution (Homeowners Associations)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 12,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:22:41-07:00",
+            "recheck_after": "2026-10-31T10:22:41-07:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-13-1 (Indiana Nonprofit Corporation Act of 1991, standards of conduct for directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:22:54-07:00",
+            "recheck_after": "2026-10-31T10:22:54-07:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-13-1 (Indiana Nonprofit Corporation Act of 1991, Standards of Conduct for Directors: Duties; Reliance on Statements of and Information Given by Others; Conditions for Liability; Director Not Trustee)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:23:07-07:00",
+            "recheck_after": "2026-10-31T10:23:07-07:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-13-1 (Indiana Nonprofit Corporation Act of 1991, standards of conduct for directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:23:24-07:00",
+            "recheck_after": "2026-10-31T10:23:24-07:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-13-1 (Indiana Nonprofit Corporation Act of 1991, standards of conduct for directors), subsection (d)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:23:37-07:00",
+            "recheck_after": "2026-10-31T10:23:37-07:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-13-1(a) (Indiana Nonprofit Corporation Act of 1991, Standards of Conduct for Directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:23:51-07:00",
+            "recheck_after": "2026-10-31T10:23:51-07:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25-8-2.5 (Board of directors meetings; co-owners entitled to attend; permissible private meetings; availability of meeting minutes)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:24:05-07:00",
+            "recheck_after": "2026-10-31T10:24:05-07:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-3 (right of HOA members to attend any meeting of the HOA board, including the annual meeting of the board)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:24:17-07:00",
+            "recheck_after": "2026-10-31T10:24:17-07:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Ind. Code § 32-25.5-3-3(g)(2) (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:24:34-07:00",
+            "recheck_after": "2026-10-31T10:24:34-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is a garbled table of contents for IC 32-25.5-3 plus the start of section 3-1 (roster of members and addresses). It does not contain the notice period or delivery method for board meetings, and it does not set out the special meetings provision cited.",
+            "citation_proposed": "Ind. Code § 32-25.5-3-2 (Homeowners Associations, special meetings)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:24:52-07:00",
+            "recheck_after": "2026-10-31T10:24:52-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 23-17-10-1 (Indiana Nonprofit Corporation Act: annual and regular membership meetings; participation by remote communication)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:25:12-07:00",
+            "recheck_after": "2026-10-31T10:25:12-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "This is the closest provision I found, and it does not require reserve disclosure. Under subsection (e), a seller must give the purchaser these items at least 10 days before closing: notice that the property is in an HOA community, the recorded governing documents, a statement of whether assessments exist and their amount, and contact details for board members and managers. Reserve balances, reserve studies, and deferred-maintenance information are not on that list. Subsection (f) caps the fee for a statement of unpaid assessments at $250. I did not retrieve any provision in IC 32-25 (condominiums) or IC 32-25.5 (HOAs) that requires reserve disclosure. A secondary source (grihak.com) says Indiana has no reserve-disclosure package, but I did not rely on it. I did not read IC 32-25.5-3-3 (annual budget) in full, so I can't rule out a reserve-related budget requirement there.",
+            "citation_proposed": "Ind. Code § 32-21-5-8.5 (Disclosures Relating to Property Covered by Governing Documents of Homeowners Association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:25:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ind. Code § 32-25-4-4(c) (Condominiums; contributions for expenses). Assessments by the association of co-owners must include the establishment and maintenance of a replacement reserve fund.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:25:42-07:00",
+            "recheck_after": "2026-10-31T10:25:42-07:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I retrieved this section from FindLaw, a code publisher. I did not retrieve the official iga.in.gov page. Subsection (c) says assessments must follow generally accepted accounting principles. It also says they must include establishing and maintaining a replacement reserve fund, which may be used for capital expenditures and for replacing and repairing common areas. It sets no reserve study, no study frequency, no scope, and no preparer qualifications. It applies only to condominiums. Secondary sources say the Homeowners Associations Act (IC 32-25.5) has no reserve or reserve-study requirement, but I did not retrieve that article's text to confirm this. The Justia chapter page for IC 32-25-4 was in the search results, but I did not open it, so it is not listed as an alternate.",
+            "citation_proposed": "Ind. Code § 32-25-4-4(c) (condominiums: replacement reserve fund). This is the closest related provision. I found no Indiana statute requiring a reserve study.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T10:25:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-01",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    }
+}

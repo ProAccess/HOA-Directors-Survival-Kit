@@ -1,0 +1,1926 @@
+{
+    "jurisdiction": "us/nh",
+    "jurisdiction_label": "United States \u2014 New Hampshire",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-10-01T00:05:55-07:00",
+    "next_review_due": "",
+    "sources": [
+        {
+            "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:45 (Liabilities for Common Expenses), New Hampshire Condominium Act",
+            "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+            "last_verified": "2026-09-30T23:56:42-07:00",
+            "last_change_check": "2026-10-01T00:04:16-07:00",
+            "last_verified_method": "",
+            "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "notes": "The retrieved page is a PDF of the whole NH Condominium Act (RSA ch. 356-B) on the squarespace domain, not a page for this one section. Section 356-B:45 says common expenses are assessed against units in proportion to their votes, less common profits. It also says the association makes assessments annually, or more often if the condominium instruments provide. It lets limited-common-area and other special expenses be specially assessed. The retrieved text has no notice or delivery requirement for assessments and no statement of purpose beyond common expenses. Section 356-B:46 (Lien for Assessments) is related but covers liens, not assessment notice. The search snippets did not show every part of the text, and the Act covers condominiums only. I did not check other association types, such as RSA 301-A cooperatives, so notice requirements may sit in the condominium instruments or elsewhere.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "corp_structure/entity_type",
+                "disclosures/general_disclosures",
+                "disclosures/resale_disclosure",
+                "election/ballot_requirements",
+                "election/candidate_eligibility",
+                "election/quorum",
+                "election/timeline",
+                "fiduciary/due_diligence",
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings",
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.35,
+            "discovered_at": "2026-10-01T00:04:16-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), which covers association meeting notice, not assessments or liability for common expenses. It does not match the claimed \u00a7 356-B:45 or the topic of assessments purpose and notice."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:56:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:56:42-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:45 (Liabilities for Common Expenses), New Hampshire Condominium Act",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), which covers association meeting notice, not assessments or liability for common expenses. It does not match the claimed \u00a7 356-B:45 or the topic of assessments purpose and notice."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering meeting notice and affidavit requirements, not RSA 356-B:40-c or the adoption of budgets, regular assessments, dues increase limits, or member-vote triggers. It only mentions budget changes as a meeting purpose."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:56:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:56:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:40-c (Adoption of Budgets and Special Assessments), New Hampshire Condominium Act",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), covering meeting notice and affidavit requirements, not RSA 356-B:40-c or the adoption of budgets, regular assessments, dues increase limits, or member-vote triggers. It only mentions budget changes as a meeting purpose."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "corp_structure/entity_type": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings: notice, timing, affidavit requirements), not \u00a7 356-B:35 on bylaw contents, and it says nothing about the association's legal entity classification (nonprofit, mutual benefit corporation, etc.)."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:57:19-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:57:19-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:35(I) (New Hampshire Condominium Act, Contents of the Bylaws)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings: notice, timing, affidavit requirements), not \u00a7 356-B:35 on bylaw contents, and it says nothing about the association's legal entity classification (nonprofit, mutual benefit corporation, etc.)."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "disclosures/general_disclosures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), which covers meeting notice and affidavit requirements, not the claimed \u00a7 356-B:37-e on disclosure of financial information and meeting minutes to unit owners. Notice of meetings is not the financial/records disclosure the topic describes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:58:08-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:58:08-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-e (Disclosure of Financial Information and Meeting Minutes to Unit Owners), New Hampshire Condominium Act",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), which covers meeting notice and affidavit requirements, not the claimed \u00a7 356-B:37-e on disclosure of financial information and meeting minutes to unit owners. Notice of meetings is not the financial/records disclosure the topic describes."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on unit owners' association meetings and notice, not \u00a7 356-B:58 or any provision on documents required at resale of a unit."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:58:25-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:58:25-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:58 (Resale by Purchaser), New Hampshire Condominium Act, RSA chapter 356-B",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on unit owners' association meetings and notice, not \u00a7 356-B:58 or any provision on documents required at resale of a unit."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "election/ballot_requirements": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering meeting notice and affidavit requirements. It does not address secret ballots, double envelopes, or mail ballots, and it is not \u00a7 356-B:39-a, the section claimed."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:58:40-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:58:40-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:39-a (Condominium Act \u2014 Voting Without a Meeting)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), covering meeting notice and affidavit requirements. It does not address secret ballots, double envelopes, or mail ballots, and it is not \u00a7 356-B:39-a, the section claimed."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "election/candidate_eligibility": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering meeting notice and affidavit requirements. It says nothing about candidate qualification or disqualification, and it is not the claimed \u00a7 356-B:35 on bylaw contents."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:58:54-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:58:54-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:35 (Condominium Act, Contents of the Bylaws)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), covering meeting notice and affidavit requirements. It says nothing about candidate qualification or disqualification, and it is not the claimed \u00a7 356-B:35 on bylaw contents."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "election/quorum": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), which covers meeting frequency and notice, not the quorum thresholds in the claimed \u00a7 356-B:38 (Quorums). The excerpt contains no quorum requirement for director elections or owner votes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:59:21-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:59:21-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:38 (Quorums), New Hampshire Condominium Act",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), which covers meeting frequency and notice, not the quorum thresholds in the claimed \u00a7 356-B:38 (Quorums). The excerpt contains no quorum requirement for director elections or owner votes."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "election/timeline": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:59:35-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:59:35-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37 (Condominium Act, Meetings)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RSA 356-B:37 requires notice at least 21 days before annual or regularly scheduled association meetings (7 days for others), specifies the content of the notice, and requires an affidavit attesting that notice was given. That covers the required notice and preparation timeline for meetings, includin"
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice requirements, not RSA 356-B:36 on declarant control or any standard of care, loyalty, or due diligence/informed decision-making for directors."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:01:05-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:01:05-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:36 (Condominium Act, Control by the Declarant), paragraph on standards of care and loyalty",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice requirements, not RSA 356-B:36 on declarant control or any standard of care, loyalty, or due diligence/informed decision-making for directors."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice requirements, not \u00a7 356-B:69 or any conflict-of-interest or self-dealing provision."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:01:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:01:29-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:69 (Condominium Act, 'Conflict of Interests')",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice requirements, not \u00a7 356-B:69 or any conflict-of-interest or self-dealing provision."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice requirements, not \u00a7 356-B:36 or any provision on standard of care, loyalty, personal liability, or D&O insurance for officers and board members."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:01:43-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:01:43-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:36 (Condominium Act) \u2014 standard of care and loyalty for unit owners' association officers and board members",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice requirements, not \u00a7 356-B:36 or any provision on standard of care, loyalty, personal liability, or D&O insurance for officers and board members."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/executive_session": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering annual meetings, notice, and affidavits. It does not address closed executive sessions, and it is not the claimed \u00a7 356-B:37-d. The excerpt is also truncated."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:02:12-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:02:12-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-d (Executive Session), New Hampshire Condominium Act",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), covering annual meetings, notice, and affidavits. It does not address closed executive sessions, and it is not the claimed \u00a7 356-B:37-d. The excerpt is also truncated."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:02:26-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:02:26-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-c (Meetings of the Board of Directors and Committees of the Association), Condominium Act; see also \u00a7 356-B:37, par. IV (unit owners' meetings)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (unit owners' association meetings, notice requirements), not \u00a7 356-B:37-c, and it is truncated before any provision on owner attendance or speaking rights, so it cannot confirm the claimed topic or citation."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/minutes_requirement": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:02:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:02:46-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37, para. VI (Condominium Act, Meetings)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is truncated after paragraph I (notice and affidavit requirements) and never reaches paragraph VI, so it cannot confirm that the section addresses minutes recording and availability. The section is about meetings, which makes minutes plausible, but the provided text does not show it"
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37, which covers notice for meetings of the unit owners' association (21 days for annual or regular meetings, 7 days for others), not board meetings. The claimed citation, \u00a7 356-B:37-c on board and committee meetings, is not shown, and the text only refers to \u00a7 37-a for delivery without setting it out."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:02:58-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:02:58-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-c (Condominium Act: Meetings of the Board of Directors and Committees of the Association), read with \u00a7 356-B:37-a (Notice to Unit Owners)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37, which covers notice for meetings of the unit owners' association (21 days for annual or regular meetings, 7 days for others), not board meetings. The claimed citation, \u00a7 356-B:37-c on board and committee meetings, is not shown, and the text only refers to \u00a7 37-a for"
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/virtual_meetings": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering annual meetings, notice periods, and affidavits. It does not address telephonic, video, or other conferencing, which is the subject of the claimed \u00a7 356-B:37-b. The text is also truncated and does not mention virtual meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:03:13-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:03:13-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-b (Meetings by Telephonic, Video, or Other Conferencing Process), New Hampshire Condominium Act, RSA chapter 356-B",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), covering annual meetings, notice periods, and affidavits. It does not address telephonic, video, or other conferencing, which is the subject of the claimed \u00a7 356-B:37-b. The text is also truncated and does not mention virtual meetings."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "rules/amendment_procedures": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering meeting frequency and notice requirements, not the contents of the bylaws (\u00a7 356-B:35) or procedures for adopting or amending operating rules. It does not address rule amendment procedures."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:04:16-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:04:16-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. \u00a7 356-B:35 (Condominium Act, Contents of the Bylaws)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 (Meetings), covering meeting frequency and notice requirements, not the contents of the bylaws (\u00a7 356-B:35) or procedures for adopting or amending operating rules. It does not address rule amendment procedures."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:04:16-07:00",
+            "link_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "link_url_status": {
+                "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:04:16-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: N.H. Rev. Stat. Ann \u00a7 356. No cited section addresses assessments/general_and_notices, assessments/regular_assessment_procedures, corp_structure/entity_type, disclosures/general_disclosures, disclosures/resale_disclosure, election/ballot_requirements, election/candidate_eligibility, election/quorum, fiduciary/due_diligence, fiduciary/duty_of_loyalty, fiduciary/liability_exposure, meetings/executive_session, rules/amendment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-10-01T00:05:29-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-01T00:05:29-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act)",
+            "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+            "last_verified": "2026-09-30T23:57:08-07:00",
+            "last_change_check": "2026-10-01T00:05:29-07:00",
+            "last_verified_method": "",
+            "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "notes": "The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+            "topic_keys": [
+                "assessments/special_assessment_procedures",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government",
+                "election/timeline",
+                "fiduciary/business_judgment",
+                "fiduciary/standard_of_care",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings",
+                "reserves/disclosures"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-10-01T00:05:29-07:00",
+            "topic_discovery": {
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice, not RSA 356-B:40-c or any provision on special assessment authority, procedures, limits, or member-vote triggers. It only mentions budget changes as a meeting purpose."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:57:08-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:57:08-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice, not RSA 356-B:40-c or any provision on special assessment authority, procedures, limits, or member-vote triggers. It only mentions budget changes as a meeting purpose."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice, not RSA 356-B:13 or 356-B:6-a. It says nothing about the priority of statutes, declaration, bylaws, or rules, or about resolving conflicts among condominium instruments."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:57:32-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:57:32-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. RSA 356-B:13 (Condominium Act, Complementarity of Condominium Instruments). If the condominium instruments conflict, the declaration controls. Particular provisions control more general ones. A construction that conforms to the statute controls over any inconsistent construction. Related: RSA 356-B:6-a(I) says RSA 356-B controls over a conflicting declaration or bylaws.",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice, not RSA 356-B:13 or 356-B:6-a. It says nothing about the priority of statutes, declaration, bylaws, or rules, or about resolving conflicts among condominium instruments."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "corp_structure/quasi_government": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice requirements, not RSA 356-B:42 on association powers and responsibilities. It also does not address the business-versus-mini-government duality."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T23:57:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T23:57:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. (RSA) 356-B:42 (Condominium Act, Powers and Responsibilities of the Unit Owners' Association)",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice requirements, not RSA 356-B:42 on association powers and responsibilities. It also does not address the business-versus-mini-government duality."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/business_judgment": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched section, RSA 356-B:37, covers unit owners' association meetings and notice requirements. It does not address board-member standard of care, loyalty, or business judgment rule protection and its limits."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:00:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:00:50-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "New Hampshire Condominium Act, RSA ch. 356-B, board-member standard of care and loyalty provision (exact section number not confirmed). It cross-references RSA 292.",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [
+                            "292"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, covers unit owners' association meetings and notice requirements. It does not address board-member standard of care, loyalty, or business judgment rule protection and its limits."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice requirements, not the standard of care or duties of directors and officers (which would be a different section, e.g., RSA 356-B:36)."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:02:01-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:02:01-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "New Hampshire Condominium Act, RSA ch. 356-B (unit owners' association officers and directors: standard of care and loyalty by cross-reference to RSA 292). The specific section number was not visible in the retrieved text.",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [
+                            "292"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice requirements, not the standard of care or duties of directors and officers (which would be a different section, e.g., RSA 356-B:36)."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "reserves/disclosures": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (static1.squarespace.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 on association meetings and notice. It mentions budget changes only as a meeting purpose and says nothing about disclosing reserves to unit owners or prospective buyers."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:03:32-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:03:32-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann. ch. 356-B (Condominium Act), budget-summary provision requiring disclosure of reserves to unit owners. I could not confirm the section number.",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37 on association meetings and notice. It mentions budget changes only as a meeting purpose and says nothing about disclosing reserves to unit owners or prospective buyers."
+                    },
+                    "candidates": [
+                        {
+                            "host": "static1.squarespace.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "election/timeline": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:29-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, sets notice requirements for annual and other association meetings (21 days for annual or regularly scheduled meetings, 7 days for others), the notice contents, and an affidavit of notice. These cover the required notice and timeline for meetings, including those a"
+                    },
+                    "candidates": []
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:29-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:29-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RSA 356-B:37 covers unit owners' association meetings, including notice, special meetings, and in paragraph IV a reasonable opportunity for owners to comment at any meeting on matters affecting the association. That speaks directly to member participation. The claimed citation '\u00a7 356' is imprecise, "
+                    },
+                    "candidates": []
+                },
+                "meetings/minutes_requirement": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:29-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:29-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37 (paragraph VI), requires minutes of all meetings and sets deadlines for making them available to owners (60 days, or 15 days after approval), plus a 3-year retention period. This directly addresses minutes recording and availability. The claimed citation \"\u00a7 356\" is "
+                    },
+                    "candidates": []
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:29-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, sets required advance notice periods (21 days for annual or regular meetings, 7 days for other meetings) and refers to the delivery method under RSA 356-B:37-a. It concerns unit owners' association meetings rather than board meetings specifically, but it still addr"
+                    },
+                    "candidates": []
+                },
+                "meetings/virtual_meetings": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:29-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, covers condominium association meetings. Paragraph V says the declaration or bylaws may allow unit owner meetings by telephonic, video, or other conferencing, as provided in RSA 356-B:37-b. That directly addresses authority for virtual meetings, though the detailed"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:05:29-07:00",
+            "link_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "link_url_status": {
+                "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:05:29-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: N.H. Rev. Stat. Ann \u00a7 356. No cited section addresses assessments/special_assessment_procedures, corp_structure/governing_hierarchy, corp_structure/quasi_government, fiduciary/business_judgment, fiduciary/standard_of_care, reserves/disclosures, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-10-01T00:05:55-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-01T00:05:55-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "N.H. Rev. Stat. Ann \u00a7 356",
+            "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+            "last_verified": "2026-10-01T00:05:55-07:00",
+            "last_change_check": "2026-10-01T00:05:55-07:00",
+            "last_verified_method": "",
+            "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+            "topic_keys": [
+                "election/timeline",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-10-01T00:05:55-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RSA 356-B:37 sets notice requirements for annual and other association meetings (21 days for annual or regularly scheduled meetings, 7 days for others), requires the notice to state the meeting's purposes, and requires an affidavit attesting that notice was given. This addresses the required notice "
+                    },
+                    "candidates": []
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:55-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "RSA 356-B:37 covers unit owners' association meetings, including notice, special meetings, and in paragraph IV the right of unit owners to a reasonable opportunity to comment on any matter at meetings, which matches member participation. The claimed citation '\u00a7 356' is imprecise, but the fetched sec"
+                    },
+                    "candidates": []
+                },
+                "meetings/minutes_requirement": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:55-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched text is RSA 356-B:37, and paragraph VI requires minutes of all meetings and sets deadlines and availability rules for providing them to unit owners. This addresses the minutes topic, though the claimed citation '\u00a7 356' is imprecise."
+                    },
+                    "candidates": []
+                },
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, sets notice periods (21 days for annual or regular meetings, 7 days for others) and refers to delivery under RSA 356-B:37-a. This addresses the notice requirement for association meetings. It covers unit owner association meetings rather than board meetings specifi"
+                    },
+                    "candidates": []
+                },
+                "meetings/virtual_meetings": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T00:05:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-01T00:05:55-07:00",
+                        "verified_url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                        "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.H. Rev. Stat. Ann \u00a7 356",
+                        "sections_observed": [
+                            "356"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, covers association meetings and in paragraph V expressly lets the declaration or bylaws allow meetings by telephonic, video, or other conferencing under RSA 356-B:37-b. That directly addresses authority for virtual meetings, though it only references the detailed r"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-01T00:05:55-07:00",
+            "link_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "link_url_status": {
+                "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-01T00:05:55-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-01T00:05:55-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "authority_tier": "secondary"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "RSA 356-B:42, I(c) is the closest provision I retrieved. It lets a condominium unit owners' association grant or withhold approval of changes to a unit's exterior appearance, or appoint an architectural control committee to do so. The retrieved text sets no appeal, hearing or reconsideration right for a denied application. Any such right would come from the association's own declaration or bylaws. The retrieved sources point to RSA 356-B for condominiums only. A secondary source (RunHOA) says non-condominium HOAs have no comprehensive act. That source also mentions guardrails at RSA 292:8-m, which I did not retrieve or check. The suggested RSA 301-A is the cooperatives chapter and was not checked. The Condominium Act is not shown to cover non-condominium HOAs. I found no codified NH statute that gives members an appeal right on a denied architectural application. The Condominium Dispute Resolution Board bills (HB 1595 of 2014, HB 336 of 2021) were proposals, not enacted law, and I did not treat them as law.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:42, I(c) (Condominium Act, Control of the Common Areas)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T23:55:51-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. This state's official site could not be verified. static1.squarespace.com was found to carry the code and has been recorded, so searching again will use it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:30 (Condominium Act), Alterations Within Units, paragraph I",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T23:56:24-07:00",
+            "recheck_after": "2026-10-30T23:56:24-07:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The only code-publisher page I retrieved was a squarespace PDF of the New Hampshire Condominium Act (RSA ch. 356-B, 'as of August 2024'). The excerpts I saw did not show any provision setting a deadline for an association or architectural committee to decide an owner's architectural or modification application, and I did not read the full text. The one 'deemed approval' provision in the excerpts is different. It says the attorney general is deemed to approve a condominium division if he fails to act within 120 days. That governs a state filing, not owner-to-association architectural review. I found no New Hampshire statute that sets an architectural review decision timeline for condominiums or other HOAs. I also did not retrieve RSA ch. 301-A (cooperatives). Any such deadline would come from the association's own declaration, bylaws or guidelines.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T23:56:32-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:45 (Liabilities for Common Expenses), New Hampshire Condominium Act",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:40-c (Adoption of Budgets and Special Assessments), New Hampshire Condominium Act",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:35(I) (New Hampshire Condominium Act, Contents of the Bylaws)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. RSA 356-B:13 (Condominium Act, Complementarity of Condominium Instruments). If the condominium instruments conflict, the declaration controls. Particular provisions control more general ones. A construction that conforms to the statute controls over any inconsistent construction. Related: RSA 356-B:6-a(I) says RSA 356-B controls over a conflicting declaration or bylaws.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. (RSA) 356-B:42 (Condominium Act, Powers and Responsibilities of the Unit Owners' Association)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-e (Disclosure of Financial Information and Meeting Minutes to Unit Owners), New Hampshire Condominium Act",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:58 (Resale by Purchaser), New Hampshire Condominium Act, RSA chapter 356-B",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:39-a (Condominium Act \u2014 Voting Without a Meeting)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:35 (Condominium Act, Contents of the Bylaws)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New Hampshire provision that creates or regulates an inspector of elections for a condominium or other homeowners association. The only matching page was an unofficial PDF of RSA chapter 356-B (Condominium Act, as of August 2024) on static1.squarespace.com: https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf. The search excerpts showed only parts of the chapter and did not show the full text of any election section. In those excerpts, RSA 356-B:39 (Voting) requires the board to devise procedures to assure proxies are valid. RSA 356-B:39-a (Voting Without a Meeting) lets an association vote without a meeting unless the declaration or bylaws prohibit it. Neither excerpt mentioned an inspector, qualifications, duties, ballot custody, or certification of results. I could not read the full text of 356-B:39-a, so a small chance remains that it addresses ballot handling. The PDF is a copy hosted by a third party, not an official code publisher's section page. I did not search for RSA 301-A or for any other association type.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T23:59:07-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:38 (Quorums), New Hampshire Condominium Act",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37 (Condominium Act, Meetings)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T23:59:35-07:00",
+            "recheck_after": "2026-10-30T23:59:35-07:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New Hampshire provision that requires alternative dispute resolution before litigation for a condominium or other homeowners association. The only copy of the Condominium Act I could retrieve was a PDF on static1.squarespace.com. In the excerpts I retrieved, RSA 356-B:15 lets the association, its board, or aggrieved unit owners bring an action for lack of compliance, and the prevailing party recovers costs and attorneys' fees. Those excerpts contain no pre-suit mediation or arbitration requirement. I saw no certificate of compliance, tolling provision, or rule about refusing to participate. RSA 356-B mentions mediation and arbitration only in the executive-session provision, which allows closed board sessions to discuss existing or potential litigation or mediation, arbitration, or administrative proceedings. I could not retrieve the full text of the Act, so a provision in an unretrieved section is possible but unlikely. The suggested RSA chapter 301-A is the consumers' cooperative statute, and I did not retrieve it.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-30T23:59:48-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I did not find a codified New Hampshire section on notice and hearing before fines. The only code-publisher page retrieved on the squarespace domain was a copy of the New Hampshire Condominium Act (RSA ch. 356-B, as of August 2024). The excerpts I saw covered quorums, meeting notice (356-B:37-a), bylaws contents (356-B:35), and condemnation hearing notices. None of them set a notice-and-hearing procedure for fines, and I did not retrieve the compliance or enforcement sections. I could not confirm that the Act has no such requirement. I also did not retrieve RSA ch. 301-A (consumers' cooperatives), which the suggested query pointed to. I am not reporting any citation or URL I could not verify.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:00:02-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The only code-publisher page I retrieved on static1.squarespace.com was a PDF compilation of the NH Condominium Act (RSA ch. 356-B, 'as of August 2024'). The search excerpts showed no section that limits fine amounts or sets fine schedules, and I could not open the full text to search it. I found no fine-schedule or fine-cap provision in what I retrieved. The other squarespace results were association rules or sample fine schedules, not statute text, so I did not use them. This 'no' means I found nothing, not that I confirmed nothing exists. The full chapter 356-B PDF should be read directly, especially 356-B:42, 356-B:46 and 356-B:37, before concluding that NH sets no statutory fine limits. I found nothing on RSA ch. 301-A (cooperatives).",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:00:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I did not find a New Hampshire provision requiring an internal dispute resolution procedure. Such a provision would have a no-fee informal process, a director or committee meeting with the member, a binding written agreement, and an explanation in the annual disclosure. The only code-publisher page I retrieved was a compilation of the Condominium Act (RSA 356-B) on static1.squarespace.com. The snippets showed 356-B:6-a, 356-B:15 and 356-B:16, the executive-session list, 356-B:37-e (financial disclosure) and 356-B:40-a. None of them set out an internal dispute resolution requirement. The executive-session text only lets the board meet privately to discuss existing or potential litigation, mediation, arbitration or administrative proceedings. I could not read the full PDF, so I can't rule out a provision that didn't appear in the snippets. The RSA 301-A chapter named in the query is the consumers' cooperative associations chapter, and I did not retrieve it.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:00:31-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "New Hampshire Condominium Act, RSA ch. 356-B, board-member standard of care and loyalty provision (exact section number not confirmed). It cross-references RSA 292.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:36 (Condominium Act, Control by the Declarant), paragraph on standards of care and loyalty",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:69 (Condominium Act, 'Conflict of Interests')",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:36 (Condominium Act) \u2014 standard of care and loyalty for unit owners' association officers and board members",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "New Hampshire Condominium Act, RSA ch. 356-B (unit owners' association officers and directors: standard of care and loyalty by cross-reference to RSA 292). The specific section number was not visible in the retrieved text.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-d (Executive Session), New Hampshire Condominium Act",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-c (Meetings of the Board of Directors and Committees of the Association), Condominium Act; see also \u00a7 356-B:37, par. IV (unit owners' meetings)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:02:27-07:00",
+            "recheck_after": "2026-10-31T00:02:27-07:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37, para. VI (Condominium Act, Meetings)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:02:46-07:00",
+            "recheck_after": "2026-10-31T00:02:46-07:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37, which covers notice for meetings of the unit owners' association (21 days for annual or regular meetings, 7 days for others), not board meetings. The claimed citation, \u00a7 356-B:37-c on board and committee meetings, is not shown, and the text only refers to \u00a7 37-a for delivery without setting it out.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-c (Condominium Act: Meetings of the Board of Directors and Committees of the Association), read with \u00a7 356-B:37-a (Notice to Unit Owners)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:02:58-07:00",
+            "recheck_after": "2026-10-31T00:02:58-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is RSA 356-B:37 (Meetings), covering annual meetings, notice periods, and affidavits. It does not address telephonic, video, or other conferencing, which is the subject of the claimed \u00a7 356-B:37-b. The text is also truncated and does not mention virtual meetings.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:37-b (Meetings by Telephonic, Video, or Other Conferencing Process), New Hampshire Condominium Act, RSA chapter 356-B",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:03:13-07:00",
+            "recheck_after": "2026-10-31T00:03:13-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. ch. 356-B (Condominium Act), budget-summary provision requiring disclosure of reserves to unit owners. I could not confirm the section number.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:55-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The retrieved text of the NH Condominium Act (RSA ch. 356-B, a PDF on the allowed squarespace domain) sets no required reserve funding level or percentage. The closest provision is the budget-ratification text, which I attribute to 356-B:40-c. I did not see that section's heading in the excerpt. I inferred the number because the retrieved text says the board adopts budgets as provided in RSA 356-B:40-c. That text requires the board, within 30 days after adopting a proposed budget, to give unit owners a budget summary that includes any reserves. It must also state the basis on which any reserves are calculated and funded. Owners may reject the budget only by a 2/3 vote. This is a disclosure and ratification rule, not a funding standard. The definition of 'common expenses' in RSA 356-B:3 refers to funds assessed for reserves 'pursuant to the provisions of the condominium instruments', which leaves reserve levels to the condominium documents. The PDF is a compilation of the statute hosted on a squarespace site, not an official code publisher, so check the section number and text against the official RSA. The topic's reference to RSA ch. 301-A (cooperatives) is not addressed here.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:40-c (New Hampshire Condominium Act, budget adoption and ratification)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:03:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The only code-publisher page I retrieved was a PDF compilation of the New Hampshire Condominium Act (RSA ch. 356-B) on static1.squarespace.com. The excerpts I saw did not require a reserve study of any frequency or scope. They mention reserves only in passing. RSA 356-B:3 defines common expenses to include funds assessed for reserves under the condominium instruments. RSA 356-B:44 allows surplus to be added to reserves if the instruments require it. These provisions leave reserves to each association's own condominium instruments. I did not retrieve the full text of the chapter, so a reserve-study provision elsewhere in it can't be ruled out. The suggested query's reference to RSA chapter 301-A appears to be wrong, since I found no link between that chapter and condominium reserves. I found no New Hampshire statute that mandates a periodic reserve study.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:03:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "N.H. Rev. Stat. Ann. \u00a7 356-B:35 (Condominium Act, Contents of the Bylaws)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The only code text I could retrieve is a PDF of the Condominium Act hosted on static1.squarespace.com. It is a whole-chapter PDF, not a page for a single section. The closest provision says the declarant, board, every unit owner and all occupants must comply with all lawful provisions of the chapter and the condominium instruments. It also says non-compliance supports suits for sums due, damages, injunctive relief or other remedies. That provision does not require uniform, non-arbitrary or non-capricious enforcement of association rules, so governs_topic is 'no'. I found no provision in the retrieved text that imposes that requirement. The search snippet did not show the heading or number for this compliance section, and I did not supply one from memory. A search for a separate consumers' cooperative statute (RSA ch. 301-A) returned nothing relevant. Any uniform-enforcement duty in New Hampshire probably comes from case law or from the association's own governing documents, not from the statute.",
+            "citation_proposed": "New Hampshire Condominium Act, RSA ch. 356-B, compliance and enforcement section (reproduced in the PDF below). I did not see the section number printed in the text I retrieved.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T00:04:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-30",
+            "found": true,
+            "host": "static1.squarespace.com",
+            "reason": ""
+        },
+        "authority_preference": "secondary_only",
+        "search_domains": [
+            "static1.squarespace.com"
+        ],
+        "reason": "The official site could not be verified for this state. static1.squarespace.com displayed the cited section and was recorded automatically.",
+        "recorded_on": "2026-09-30",
+        "learned": true
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-01T00:05:56-07:00",
+        "healthy": true
+    }
+}

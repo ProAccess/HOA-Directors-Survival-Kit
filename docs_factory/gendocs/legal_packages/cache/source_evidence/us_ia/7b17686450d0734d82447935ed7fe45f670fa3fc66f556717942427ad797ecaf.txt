@@ -1,0 +1,44 @@
+504.833 Director conlfict of interest.
+1. Aconlfictofinteresttransactionisatransactionwiththecorporationinwhichadirector
+of the corporation has a direct or indirect interest. A conlfict of interest transaction is not
+voidable by the corporation on the basis of the director’s interest in the transaction if the
+transactionwasfairatthetimeitwasenteredintoorisapprovedasprovidedinsubsection2.
+2. A transaction in which a director of a corporation has a conlfict of interest may be
+approved if either of the following occurs:
+a. Thematerialfactsofthetransactionandthedirector’sinterestweredisclosedorknown
+to the boardofdirectorsoracommitteeoftheboardandtheboardorcommitteeoftheboard
+authorized, approved, or ratiifed the transaction.
+b. Thematerialfactsofthetransactionandthedirector’sinterestweredisclosedorknown
+to the members and they authorized, approved, or ratiifed the transaction.
+3. Forthepurposesofthissection,adirectorofthecorporationhasanindirectinterestin
+a transaction under either of the following circumstances:
+a. If another entity in which the director has a material interest or in which the director
+is a general partner is a party to the transaction.
+b. If another entity of which the director is a director, ofifcer, or trustee is a party to the
+transaction.
+4. For purposes of subsection 2, a conlfict of interest transaction is authorized, approved,
+or ratiifed if it receives the afifrmative vote of a majority of the directors on the board or
+on a committee of the board who have no direct or indirect interest in the transaction, but
+a transaction shall not be authorized, approved, or ratiifed under this section by a single
+director. If a majority of the directors on the board who have no direct or indirect interest in
+the transaction vote to authorize, approve, or ratify the transaction, a quorum is present for
+the purpose of taking action under this section. The presence of, or a vote cast by, a director
+with a direct or indirect interest in the transaction does not affect the validity of any action
+takenundersubsection2,paragraph“a”,ifthetransactionisotherwiseapprovedasprovided
+in subsection 2.
+5. For purposes of subsection 2, paragraph “b”, a conlfict of interest transaction is
+authorized, approved, or ratiifed by the members if it receives a majority of the votes entitled
+to be counted under this subsection. Votes cast by or voted under the control of a director
+who has a direct or indirect interest in the transaction, and votes cast by or voted under
+the control of an entity described in subsection 3, paragraph “a”, shall not be counted in a
+vote of members to determine whether to authorize, approve, or ratify a conlfict of interest
+transaction under subsection 2, paragraph “b”. The vote of these members, however, is
+counted in determining whether the transaction is approved under other sections of this
+chapter. Amajorityofthevotingpower,whetherornotpresent,thatisentitledtobecounted
+in a vote on the transaction under this subsection constitutes a quorum for the purpose of
+taking action under this section.
+6. Thearticles, bylaws, or a resolution of the board may impose additional requirements
+on conlfict of interest transactions.
+2004 Acts, ch 1049, §92, 192; 2005 Acts, ch 19, §96, 97
+Referred to in §504.302, 504.705, 504.832, 504.836
+Fri Dec 12 22:02:57 2025 Iowa Code 2026, Section 504.833 (19, 0)

@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-09-30T21:30:02.206Z",
+        "saved_at": "2026-10-01T16:51:41.957Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -12,17 +12,17 @@
             "topics_truncated": 0,
             "summary": {
                 "requested": 35,
-                "admitted": 1,
+                "admitted": 0,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 0,
+                "no_authority_found": 1,
                 "request_errors": 0,
-                "skipped_already_reliable": 26,
-                "skipped_recently_searched": 8
+                "skipped_already_reliable": 1,
+                "skipped_recently_searched": 33
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
@@ -38,16 +38,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "architectural/approval_authority",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-140 (Additions to and alterations of condominium)",
-                    "registered_url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -56,7 +54,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
@@ -72,16 +70,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "assessments/general_and_notices",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-144 (Association fiscal matters; assessments for common expenses)",
-                    "registered_url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -90,16 +86,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and replacement reserves), read with \u00a7 514B-144(a)",
-                    "registered_url": "https://cca.hawaii.gov/reb/files/2019/12/CB1912.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -108,16 +102,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "assessments/special_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-148(e) (Association fiscal matters; budgets and replacement reserves)",
-                    "registered_url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -126,7 +118,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "corp_structure/entity_type",
                     "registered": false,
                     "registered_reliable": false,
@@ -142,14 +134,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "corp_structure/governing_hierarchy",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -158,16 +150,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "corp_structure/quasi_government",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-104 (Association; powers), Condominium Property Act, Chapter 514B",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -176,16 +166,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "disclosures/general_disclosures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -194,8 +182,92 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "disclosures/resale_disclosure",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s22-1",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        },
+                        {
+                            "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        },
+                        {
+                            "url": "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        },
+                        {
+                            "url": "https://www.hopb.co/illinois",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/hoa-document-request",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/hoa-state-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/sample-hoa-bylaws",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/blog/facts-about-selective-enforcement-by-an-hoa",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 56227,
+                    "output_tokens": 2215,
+                    "query": "Illinois Common Interest Community Association Act resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser resale certificate resale disclosure package information required before sale seller disclosure",
+                    "search_queries": [
+                        "hopb.co Illinois Common Interest Community Association Act 1-35 resale disclosure documents",
+                        "hopb.co Illinois Condominium Property Act 22.1 resale disclosure",
+                        "765 ILCS 160/1-35 member powers duties obligations prospective purchaser resale disclosure hopb.co"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "secondary_only",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "765 ILCS 605/22.1 (Illinois Condominium Property Act, resale disclosure to a prospective purchaser)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/il",
+                    "topic_key": "election/ballot_requirements",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
@@ -210,30 +282,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
-                    "topic_key": "election/ballot_requirements",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-123 (Association meetings; voting; proxies), as reproduced in the hawaiicondolaw.com PDF compilation of HRS Chapter 514B",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "election/candidate_eligibility",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "HRS \u00a7421J-3 (Planned Community Associations), limit of one board representative per unit. The text was retrieved from a 2014 chapter PDF on hawaiicondolaw.com.",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
+                    "registered_citation": "\u00a7 1-35",
+                    "registered_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -246,7 +300,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "election/inspector",
                     "registered": false,
                     "registered_reliable": false,
@@ -262,16 +316,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "election/quorum",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Condominium Property Act, as reproduced in a 2014 PDF compilation of chapter 514B on hawaiicondolaw.com",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -280,16 +332,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "election/timeline",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Condominium Property Act, as reproduced in a 2014 PDF compilation of chapter 514B on hawaiicondolaw.com",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -298,62 +348,8 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "enforcement/adrs",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 421J-13 (Mediation of disputes), Planned Community Associations",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/hi",
-                    "topic_key": "enforcement/due_process",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers), condominiums",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/hi",
-                    "topic_key": "enforcement/fine_schedule",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers), condominiums",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/hi",
-                    "topic_key": "enforcement/idrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
@@ -368,65 +364,78 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
+                    "topic_key": "enforcement/due_process",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/il",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/il",
+                    "topic_key": "enforcement/idrs",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/il",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
-                        },
-                        {
-                            "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
-                    "search_requests": 2,
-                    "input_tokens": 23631,
-                    "output_tokens": 1136,
-                    "query": "Hawaii nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors discharging the duties of a director reasonably believes to be in the best interests",
-                    "search_queries": [
-                        "Hawaii Revised Statutes 414D-149 standards of conduct for directors",
-                        "hawaiicondolaw.com HRS 514B-106 board duties fiduciary business judgment"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "secondary_only",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), Hawaii Nonprofit Corporations Act. Condominium boards are tied to it by HRS \u00a7 514B-106(a).",
-                    "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                    "authority_tier": "secondary",
-                    "confidence": 0.75,
-                    "governs_topic": "yes",
-                    "topic_match": "yes",
-                    "coverage": "full",
-                    "sections_observed": [
-                        "414D-149"
-                    ],
-                    "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
-                    "notes": "Subsection (a) requires a director to act in good faith, with the care an ordinarily prudent person in a like position would use, and in a manner the director reasonably believes is in the corporation's best interests. Subsection (b) allows good-faith reliance on officers, employees, counsel, accountants and committees. Subsection (c) removes that protection where the director has knowledge that makes reliance unwarranted. Subsection (d) says a director who complied with the section is not liable. Subsection (e) says a director is not a trustee. Subsection (f) protects unpaid directors unless they were grossly negligent. Limits on the protection appear elsewhere in chapter 414D: \u00a7 414D-62 (articles may limit liability, but not for breach of loyalty, bad faith, intentional misconduct, or improper personal benefit), and the unlawful-distribution and removal provisions. The statute does not use the phrase 'business judgment rule'. Condominium boards: per the 514B PDF, HRS \u00a7 514B-106(a) makes officers and board members fiduciaries who owe the care and loyalty required of a chapter 414D director. The retrieved PDFs are hawaiicondolaw.com reproductions of the statute text, dated about 2012 and 2014. I could not confirm that they reflect the current codified text. The \u00a7 414D-62 number comes from the content of the first PDF, where the section heading was not shown in the excerpt.",
-                    "reasons": []
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "fiduciary/due_diligence",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat \u00a7 414D-149",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -435,16 +444,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "fiduciary/duty_of_loyalty",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat \u00a7 514B-106",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -453,16 +460,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "fiduciary/liability_exposure",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 414D-149(f) (Hawaii Nonprofit Corporations Act, director standards of conduct; unpaid-director limitation of liability)",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -471,7 +476,7 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": false,
                     "registered_reliable": false,
@@ -487,16 +492,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "meetings/executive_session",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-125(a)-(b) (Board meetings; condominiums)",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -505,16 +508,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "meetings/member_participation",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-125 (Board meetings), Condominium Property Act, as reproduced in the 2014 compilation PDF on hawaiicondolaw.com",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -523,16 +524,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "meetings/minutes_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-122 (Association meetings; minutes)",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -541,16 +540,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "meetings/notice_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-125 (Board meetings), Condominium Property Act, as reproduced in the 2014 compilation PDF on hawaiicondolaw.com",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -559,16 +556,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "meetings/virtual_meetings",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Condominium Property Act, as reproduced in a 2014 PDF compilation of chapter 514B on hawaiicondolaw.com",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -577,16 +572,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "reserves/disclosures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -595,16 +588,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "reserves/funding_standard",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -613,16 +604,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "reserves/study_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -631,16 +620,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "rules/amendment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "HRS \u00a7421J-12 (Amendment of association documents when no procedure provided), Chapter 421J, Planned Community Associations, as reproduced on hawaiicondolaw.com",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -649,16 +636,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/hi",
+                    "jurisdiction": "us/il",
                     "topic_key": "rules/enforcement_consistency",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers), condominiums",
-                    "registered_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -668,16 +653,16 @@
                 }
             ],
             "url_patterns": {
-                "us/hi": {
+                "us/il": {
                     "status": "gated",
                     "detail": "This state's official site cannot be verified, so its sources come from a code publisher."
                 }
             }
         },
         "jurisdictions": [
-            "us/hi"
+            "us/il"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-09-30T14:30:02-07:00"
+    "updated_at": "2026-10-01T09:51:42-07:00"
 }

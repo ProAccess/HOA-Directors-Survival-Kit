@@ -5802,6 +5802,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             'ready_inherited' => 0,
             'ready_gray' => $total,
             'ready_pending' => 0,
+            'review_pending' => 0,
         ];
     }
 
@@ -5828,6 +5829,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
     $authorityTopics = [];
     $acceptedNotApplied = [];
     $pendingReview = [];
+    $pendingAnyDraft = [];
     $topicConfirmedAt = [];
     foreach ($records as $record) {
         if (!is_array($record)) continue;
@@ -5845,6 +5847,11 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             continue;
         }
         $decision = (string)($record['decision'] ?? '');
+        // Every draft the Topics review panel lists as pending, whether or not the topic already has a
+        // written file (a regenerated topic does): that is the count a reviewer faces.
+        if ($decision === 'deferred') {
+            $pendingAnyDraft[$topicKey] = true;
+        }
         // A drafted-but-undecided record is generated work, not "not started" - distinct
         // from acceptedNotApplied below, which counts only decided-and-accepted drafts.
         if ($decision === 'deferred' && trim((string)($record['recommended_text'] ?? '')) !== '') {
@@ -5919,6 +5926,8 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
 
     return [
         'authority_count' => count($authorityTopics),
+        // Overlaps the buckets above: ready_pending only holds topics with no written file.
+        'review_pending' => count(array_intersect_key($pendingAnyDraft, array_flip($topicKeys))),
         'ready_green' => $green,
         'ready_amber' => $amber,
         'ready_blue' => $blue,
