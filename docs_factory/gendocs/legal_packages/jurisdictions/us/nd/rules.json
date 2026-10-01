@@ -487,7 +487,7 @@
                 "disclosures/general_disclosures",
                 "meetings/minutes_requirement"
             ],
-            "admission_status": "rejected",
+            "admission_status": "admitted",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-10-01T00:24:19-07:00",
             "topic_discovery": {
@@ -584,8 +584,8 @@
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-10-01T00:27:14-07:00",
             "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-01T13:45:03-07:00",
+            "admission_restored_reason": "Rejected only because this state's recorded acts were incomplete or their match rules did not fit its citations. The acts were corrected on 2026-10-01 and nothing replaced this source.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],

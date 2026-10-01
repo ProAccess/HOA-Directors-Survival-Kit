@@ -3186,7 +3186,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-22T11:22:34-07:00",
+                "generated_on": "2026-10-01T13:12:44-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -3278,17 +3278,33 @@
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "uncertain",
+                        "act_found": "yes",
                         "act_name": "Georgia Nonprofit Corporation Code",
-                        "citation_range": "O.C.G.A. §§ 14-3-101 — 14-3-1703",
-                        "scope_section": "O.C.G.A. § 14-3-1701 (Article 17 - Applicability)",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.55,
-                        "notes": "I confirmed the act's name and full citation range (Title 14, Chapter 3, §§ 14-3-101 to 14-3-1703, with an 'Article 17 - Applicability' at §§ 14-3-1701–14-3-1703) via Justia and other secondary sources, but I could not retrieve the actual text of § 14-3-1701 on any page I accessed, so I cannot supply a verbatim scope_quote or a URL displaying that section's text.",
+                        "citation_range": "O.C.G.A. §§ 14-3-101 to 14-3-1703",
+                        "scope_section": "O.C.G.A. § 14-3-1701 (Corporations as to which chapter applicable and as to which not applicable; corporations existing on July 1, 1991; foreign and interstate commerce)",
+                        "scope_url": "https://law.onecle.com/georgia/title-14/14-3-1701.html",
+                        "claimed_quote": "To all nonprofit corporations, existing on or formed after July 1, 1991",
+                        "effective_date_note": "The chapter took effect July 1, 1991. It applies to nonprofit corporations existing on or formed after that date, including those organized under earlier Georgia law. Subsection (b) of § 14-3-1701 sets limits that I did not retrieve.",
+                        "confidence": 0.85,
+                        "notes": "The short title in § 14-3-101 is 'Georgia Nonprofit Corporation Code', and the span 14-3-101 to 14-3-1703 comes from the Justia chapter heading. The scope quote comes from a Onecle snippet of § 14-3-1701(a)(1), a code publisher rather than the official state site, and I did not retrieve subsection (b).",
                         "official_host": false,
-                        "status": "incomplete"
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "O.C.G.A. § 14-3-1701 (Corporations as to which chapter applicable and as to which not applicable; corporations existing on July 1, 1991; foreign and interstate commerce)",
+                            "url": "https://law.onecle.com/georgia/title-14/14-3-1701.html",
+                            "quote": "To all nonprofit corporations, existing on or formed after July 1, 1991",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
                     }
                 ]
             },
@@ -3304,7 +3320,36 @@
                 }
             },
             "verified_by": "person:1",
-            "verified_on": "2026-09-29T13:22:29-07:00"
+            "verified_on": "2026-09-29T13:22:29-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Georgia Nonprofit Corporation Code",
+                    "citation_prefix": "O.C.G.A. §§ 14-3-101 to 14-3-1703",
+                    "match": {
+                        "section_prefixes": [
+                            "14-3"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "O.C.G.A. § 14-3-1701 (Corporations as to which chapter applicable and as to which not applicable; corporations existing on July 1, 1991; foreign and interstate commerce)",
+                            "url": "https://law.onecle.com/georgia/title-14/14-3-1701.html",
+                            "quote": "To all nonprofit corporations, existing on or formed after July 1, 1991",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/mi": {
             "label": "us/mi",
@@ -4249,7 +4294,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-29T23:55:22-07:00",
+                "generated_on": "2026-10-01T13:12:56-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -4373,17 +4418,33 @@
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "uncertain",
+                        "act_found": "yes",
                         "act_name": "Hawaii Nonprofit Corporations Act",
-                        "citation_range": "HRS §414D-1 to §414D-324",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.4,
-                        "notes": "Chapter 414D is titled the Hawaii Nonprofit Corporations Act (§414D-1). Its last section is §414D-324, and I found the chapter index at capitol.hawaii.gov. I did not retrieve the text of a scope or applicability section (for example §414D-321) from an official page, so scope_section, scope_url and scope_quote are missing.",
+                        "citation_range": "HRS §414D-1 et seq. (chapter 414D; I did not retrieve the last section number)",
+                        "scope_section": "§414D-321 Application to existing domestic corporations",
+                        "scope_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
+                        "claimed_quote": "This chapter applies to all domestic corporations in existence on July 1, 2002 that were incorporated under any general statute of this State providing for incorporation of nonprofit corporations.",
+                        "effective_date_note": "Chapter 414D took effect July 1, 2002 and superseded former chapter 415B. §414D-321 extends it to nonprofit corporations that already existed on that date. The text I retrieved is a 2014 compilation.",
+                        "confidence": 0.6,
+                        "notes": "The retrieved text of chapter 414D has no general scope section, so §414D-321 is a transition provision and the closest applicability clause I found. The source is a 2014 PDF on hawaiicondolaw.com, not the official legislature site, and planned community associations are also governed by chapter 421J.",
                         "official_host": false,
-                        "status": "incomplete"
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "§414D-321 Application to existing domestic corporations",
+                            "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
+                            "quote": "This chapter applies to all domestic corporations in existence on July 1, 2002 that were incorporated under any general statute of this State providing for incorporation of nonprofit corporations.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
                     }
                 ]
             },
@@ -4400,7 +4461,36 @@
                 }
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T14:08:12-07:00"
+            "verified_on": "2026-09-30T14:08:12-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Hawaii Nonprofit Corporations Act",
+                    "citation_prefix": "HRS §414D-1 et seq. (chapter 414D; I did not retrieve the last section number)",
+                    "match": {
+                        "section_prefixes": [
+                            "414D"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "§414D-321 Application to existing domestic corporations",
+                            "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
+                            "quote": "This chapter applies to all domestic corporations in existence on July 1, 2002 that were incorporated under any general statute of this State providing for incorporation of nonprofit corporations.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/id": {
             "label": "us/id",
@@ -4487,7 +4577,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-29T23:56:32-07:00",
+                "generated_on": "2026-10-01T13:13:14-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -4565,13 +4655,13 @@
                         "type": "nonprofit_corporation",
                         "act_found": "yes",
                         "act_name": "Idaho Nonprofit Corporation Act",
-                        "citation_range": "Idaho Code § 30-30-101 to § 30-30-1203",
-                        "scope_section": "§ 30-30-101 (Short title; application)",
+                        "citation_range": "Idaho Code §§ 30-30-101 to 30-30-1203",
+                        "scope_section": "30-30-101",
                         "scope_url": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH30/SECT30-30-101/",
                         "claimed_quote": "This act shall be known and may be cited as the \"Idaho Nonprofit Corporation Act\" and shall apply to any type of lawful nonprofit corporation formed under the provisions of this act or other laws of this state.",
-                        "effective_date_note": "none known",
+                        "effective_date_note": "None known for the act's scope. Transition section 30-30-1201 applies the chapter to domestic nonprofit corporations in existence on July 1, 2015.",
                         "confidence": 0.85,
-                        "notes": "Section 30-30-101 combines the short title with the scope statement. I saw 30-30-1203 (Part 12, Transition Provisions) as the last section in the pages I retrieved but did not confirm it is the final section of the chapter.",
+                        "notes": "Section 30-30-101 is the short-title section, and it also contains the act's scope language. The last section I saw in the chapter was 30-30-1203 (Part 12, Transition Provisions); I did not confirm that nothing follows it.",
                         "official_host": true,
                         "verification": {
                             "status": "ok",
@@ -4580,10 +4670,10 @@
                         "status": "verified",
                         "evidence": {
                             "claim": "Nonprofit corporation act",
-                            "authority": "§ 30-30-101 (Short title; application)",
+                            "authority": "30-30-101",
                             "url": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH30/SECT30-30-101/",
                             "quote": "This act shall be known and may be cited as the \"Idaho Nonprofit Corporation Act\" and shall apply to any type of lawful nonprofit corporation formed under the provisions of this act or other laws of this state.",
-                            "checked_on": "2026-09-29",
+                            "checked_on": "2026-10-01",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "ok",
@@ -4605,7 +4695,36 @@
                 }
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T13:32:29-07:00"
+            "verified_on": "2026-09-30T13:32:29-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Idaho Nonprofit Corporation Act",
+                    "citation_prefix": "Idaho Code §§ 30-30-101 to 30-30-1203",
+                    "match": {
+                        "section_prefixes": [
+                            "30-30"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "30-30-101",
+                            "url": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH30/SECT30-30-101/",
+                            "quote": "This act shall be known and may be cited as the \"Idaho Nonprofit Corporation Act\" and shall apply to any type of lawful nonprofit corporation formed under the provisions of this act or other laws of this state.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/il": {
             "label": "us/il",
@@ -4652,25 +4771,45 @@
                         "retries": 0,
                         "for_unreadable_proof": false
                     }
+                },
+                {
+                    "key": "condominium",
+                    "label": "Condominium Property Act",
+                    "citation_prefix": "765 ILCS 605/1 to 605/35",
+                    "match": {
+                        "citation_patterns": [
+                            "\\b605\\s*/",
+                            "Condominium Property Act"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "765 ILCS 605/2.1 (Applicability)",
+                            "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s2-1",
+                            "quote": "Unless otherwise expressly provided in another Section, the provisions of this Act are applicable to all condominiums in this State.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ],
+                    "added_by_bootstrap": "2026-10-01T13:38:58-07:00",
+                    "note": "Sections are flat numbers (765 ILCS 605/22.1) shared with every other Illinois act, so the act number 605 identifies it. Set 2026-10-01; the bootstrap parsed the span as 1 to 605."
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-29T23:57:46-07:00",
+                "generated_on": "2026-10-01T13:38:58-07:00",
                 "findings": [
-                    {
-                        "type": "condominium",
-                        "act_found": "uncertain",
-                        "act_name": "Condominium Property Act",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.6,
-                        "notes": "ilga.gov lists 765 ILCS 605/ as the Condominium Property Act, but the codified section pages I retrieved (e.g. 605/3) returned no statute text. So scope_section, scope_url and scope_quote are missing, and the first-to-last section span is unconfirmed.",
-                        "official_host": false,
-                        "status": "incomplete"
-                    },
                     {
                         "type": "planned_community",
                         "act_found": "uncertain",
@@ -4749,6 +4888,37 @@
                             "verification": {
                                 "status": "incomplete",
                                 "detail": "evidence record needs both url and quote"
+                            }
+                        }
+                    },
+                    {
+                        "type": "condominium",
+                        "act_found": "uncertain",
+                        "act_name": "Condominium Property Act",
+                        "citation_range": "765 ILCS 605/1 to 605/35",
+                        "scope_section": "765 ILCS 605/2.1 (Applicability)",
+                        "scope_url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s2-1",
+                        "claimed_quote": "Unless otherwise expressly provided in another Section, the provisions of this Act are applicable to all condominiums in this State.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "The scope_quote is missing. The pages I retrieved list § 2.1 (Applicability) in the table of contents but did not show its text, so I could not quote it verbatim. The hopb.co page describes the Act as governing every condominium in Illinois, and the Common Interest Community Association Act (765 ILCS 160) is a separate act.",
+                        "official_host": false,
+                        "quote_recovered": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "765 ILCS 605/2.1 (Applicability)",
+                            "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s2-1",
+                            "quote": "Unless otherwise expressly provided in another Section, the provisions of this Act are applicable to all condominiums in this State.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
                             }
                         }
                     }
@@ -5031,7 +5201,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:08:00-07:00",
+                "generated_on": "2026-10-01T13:35:00-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -5111,11 +5281,42 @@
                         "notes": "I found no codified Iowa section that applies nonprofit-corporation director duties to associations whether or not they are incorporated. The Horizontal Property Act (ch. 499B, condominiums) is the closest act, but the only related language I retrieved was in introduced bill HF 2394, which is not codified law and refers only to a director of a corporation organized under chapter 504.",
                         "official_host": false,
                         "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "Revised Iowa Nonprofit Corporation Act",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.4,
+                        "notes": "The only page I retrieved was an IHA summary PDF. It names the Revised Iowa Nonprofit Corporation Act and cites sections of Iowa Code chapter 504 (such as 504.831 and 504.901). I could not retrieve a legislature or code-publisher page showing the scope section, so scope_section, scope_url, scope_quote and the full citation range are all missing.",
+                        "official_host": false,
+                        "status": "incomplete"
                     }
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T00:08:02-07:00"
+            "verified_on": "2026-09-30T00:08:02-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Revised Iowa Nonprofit Corporation Act",
+                    "citation_prefix": "",
+                    "match": {
+                        "section_prefixes": [
+                            "504."
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "note": "Match rule set 2026-10-01 from this state's stored citations naming the act; the bootstrap answer gave no usable range.",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.4,
+                    "evidence": []
+                }
+            ]
         },
         "us/ks": {
             "label": "us/ks",
@@ -5155,7 +5356,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:23:25-07:00",
+                "generated_on": "2026-10-01T13:13:46-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -5235,11 +5436,71 @@
                                 "detail": "quote present in section text"
                             }
                         }
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Kansas general corporation code",
+                        "citation_range": "K.S.A. 17-6001 et seq. (the last section was not confirmed from the pages I retrieved)",
+                        "scope_section": "K.S.A. 17-6001",
+                        "scope_url": "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article/017_060_0001_section/017_060_0001_k/",
+                        "claimed_quote": "shall be governed by the applicable provisions of this code",
+                        "effective_date_note": "None known. The page shows no vintage cut-off.",
+                        "confidence": 0.8,
+                        "notes": "The statute gives no formal short title; \"Kansas general corporation code\" is the name the statutes use for K.S.A. 17-6001 et seq., and nonprofit and nonstock corporations are covered by it. Section 17-6001 says the code governs corporations organized under Kansas law, but I did not retrieve a Kansas statute that names homeowners associations.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "K.S.A. 17-6001",
+                            "url": "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article/017_060_0001_section/017_060_0001_k/",
+                            "quote": "shall be governed by the applicable provisions of this code",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
                     }
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T00:23:25-07:00"
+            "verified_on": "2026-09-30T00:23:25-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Kansas general corporation code",
+                    "citation_prefix": "K.S.A. 17-6001 et seq. (the last section was not confirmed from the pages I retrieved)",
+                    "match": {
+                        "section_prefixes": [
+                            "17-6",
+                            "17-7"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.8,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "K.S.A. 17-6001",
+                            "url": "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article/017_060_0001_section/017_060_0001_k/",
+                            "quote": "shall be governed by the applicable provisions of this code",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/ky": {
             "label": "us/ky",
@@ -5316,7 +5577,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:24:37-07:00",
+                "generated_on": "2026-10-01T13:14:00-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -5427,14 +5688,14 @@
                     {
                         "type": "nonprofit_corporation",
                         "act_found": "yes",
-                        "act_name": "Kentucky Nonprofit Corporation Acts (nonstock, nonprofit corporations)",
+                        "act_name": "Nonprofit corporations (KRS Chapter 273, KRS 273.161 to 273.390). The retrieved pages give no formal short title, only the chapter description.",
                         "citation_range": "KRS 273.161 to 273.390",
                         "scope_section": "KRS 273.163 Applicability",
                         "scope_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13604",
-                        "claimed_quote": "The provisions of KRS 273.161 to 273.390 relating to domestic corporations shall apply to: (a) All corporations organized hereunder",
-                        "effective_date_note": "None known. KRS 273.163(1)(b) also extends the act to certain nonprofit corporations organized under earlier acts repealed by 1968 Acts ch. 165.",
-                        "confidence": 0.9,
-                        "notes": "KRS 273.390 gives the short title \"Kentucky Nonprofit Corporation Acts\" for KRS 273.161 to 273.390. The retrieved page for 273.163 was truncated, so I did not see subsection (2) or the rest of (1)(b).",
+                        "claimed_quote": "The provisions of KRS 273.161 to 273.390 relating to domestic corporations shall apply to",
+                        "effective_date_note": "The act also covers nonprofit corporations organized under the earlier acts repealed by 1968 Acts, ch. 165. KRS 273.387 applies it, so far as it can be made applicable, to nonstock, nonprofit corporations in existence on June 30, 1968. No other vintage cut-off is known.",
+                        "confidence": 0.85,
+                        "notes": "KRS 273.163(1) says the act applies to all corporations organized under it and to nonprofit corporations organized under the repealed pre-1968 acts. I did not retrieve any page confirming that homeowners associations are incorporated under this chapter, and I took the 273.161 to 273.390 range from the statute's own text, not from a chapter index.",
                         "official_host": true,
                         "verification": {
                             "status": "ok",
@@ -5445,8 +5706,8 @@
                             "claim": "Nonprofit corporation act",
                             "authority": "KRS 273.163 Applicability",
                             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13604",
-                            "quote": "The provisions of KRS 273.161 to 273.390 relating to domestic corporations shall apply to: (a) All corporations organized hereunder",
-                            "checked_on": "2026-09-30",
+                            "quote": "The provisions of KRS 273.161 to 273.390 relating to domestic corporations shall apply to",
+                            "checked_on": "2026-10-01",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "ok",
@@ -5457,7 +5718,36 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T00:24:38-07:00"
+            "verified_on": "2026-09-30T00:24:38-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Nonprofit corporations (KRS Chapter 273, KRS 273.161 to 273.390). The retrieved pages give no formal short title, only the chapter description.",
+                    "citation_prefix": "KRS 273.161 to 273.390",
+                    "match": {
+                        "section_prefixes": [
+                            "273"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "KRS 273.163 Applicability",
+                            "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13604",
+                            "quote": "The provisions of KRS 273.161 to 273.390 relating to domestic corporations shall apply to",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/la": {
             "label": "us/la",
@@ -5562,7 +5852,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:26:58-07:00",
+                "generated_on": "2026-10-01T13:14:17-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -5670,33 +5960,8 @@
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "yes",
-                        "act_name": "Nonprofit Corporation Law",
-                        "citation_range": "La. R.S. 12:201 et seq. (Title 12, Chapter 2). I did not retrieve the last section number.",
-                        "scope_section": "La. R.S. 12:202 (Incorporation)",
-                        "scope_url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76386",
-                        "claimed_quote": "One or more natural or artificial persons capable of contracting may form a nonprofit corporation under this Chapter.",
-                        "effective_date_note": "none known. R.S. 12:201(7) also treats a corporation formed before January 1, 1969 as covered if it is of a class that could be formed under the Chapter.",
-                        "confidence": 0.7,
-                        "notes": "R.S. 12:202 is the formation provision, and I did not find a separate applicability section. A 2024 enrolled bill (SB 23, Act 158) on homeowners association planned communities says the Nonprofit Corporation Law, R.S. 12:201 et seq., governs, but I did not treat that bill as codified law.",
-                        "official_host": true,
-                        "verification": {
-                            "status": "ok",
-                            "detail": "quote present in section text"
-                        },
-                        "status": "verified",
-                        "evidence": {
-                            "claim": "Nonprofit corporation act",
-                            "authority": "La. R.S. 12:202 (Incorporation)",
-                            "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76386",
-                            "quote": "One or more natural or artificial persons capable of contracting may form a nonprofit corporation under this Chapter.",
-                            "checked_on": "2026-09-30",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
-                            "verification": {
-                                "status": "ok",
-                                "detail": "quote present in section text"
-                            }
-                        }
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
                     }
                 ]
             },
@@ -5778,7 +6043,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:33:47-07:00",
+                "generated_on": "2026-10-01T13:14:34-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -5849,13 +6114,13 @@
                         "type": "nonprofit_corporation",
                         "act_found": "yes",
                         "act_name": "Maine Nonprofit Corporation Act",
-                        "citation_range": "Title 13-B M.R.S. §101 et seq. (last section not verified)",
-                        "scope_section": "Title 13-B, §103 (Applicability), subsection 1",
+                        "citation_range": "Title 13-B, §101 - §1406",
+                        "scope_section": "13-B M.R.S. §103 (Applicability)",
                         "scope_url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec103.html",
-                        "claimed_quote": "The provisions of this Act relating to domestic corporations shall apply to: A. All corporations organized hereunder;",
-                        "effective_date_note": "none known. Section 103 preserves valid pre-Act articles and bylaws until they are amended, and it does not displace other public laws that specifically apply to a class of corporations.",
-                        "confidence": 0.85,
-                        "notes": "Section 201(1)(C) says nonprofit corporations organized for purposes including \"home owners\" are organized under this Act, which confirms HOAs can incorporate under it. I did not retrieve the Act's final section, so the upper end of the citation range is open.",
+                        "claimed_quote": "The provisions of this Act relating to domestic corporations shall apply to:",
+                        "effective_date_note": "None known. Section 103 also covers certain nonstock corporations organized before the Act under prior general or special Acts, and Title 13-B §201 requires nonprofit corporations to be organized under the Act, with exceptions.",
+                        "confidence": 0.9,
+                        "notes": "Sub-items A to C under §103(1) are the list the quoted lead-in introduces. A is 'All corporations organized hereunder'. §201(1)(C) lists 'unit owners or home owners' corporations among permitted purposes.",
                         "official_host": true,
                         "verification": {
                             "status": "ok",
@@ -5864,10 +6129,10 @@
                         "status": "verified",
                         "evidence": {
                             "claim": "Nonprofit corporation act",
-                            "authority": "Title 13-B, §103 (Applicability), subsection 1",
+                            "authority": "13-B M.R.S. §103 (Applicability)",
                             "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec103.html",
-                            "quote": "The provisions of this Act relating to domestic corporations shall apply to: A. All corporations organized hereunder;",
-                            "checked_on": "2026-09-30",
+                            "quote": "The provisions of this Act relating to domestic corporations shall apply to:",
+                            "checked_on": "2026-10-01",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "ok",
@@ -5878,7 +6143,36 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T00:33:48-07:00"
+            "verified_on": "2026-09-30T00:33:48-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Maine Nonprofit Corporation Act",
+                    "citation_prefix": "Title 13-B, §101 - §1406",
+                    "match": {
+                        "citation_patterns": [
+                            "\\b13-B\\b"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.9,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "13-B M.R.S. §103 (Applicability)",
+                            "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec103.html",
+                            "quote": "The provisions of this Act relating to domestic corporations shall apply to:",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/md": {
             "label": "us/md",
@@ -5918,16 +6212,81 @@
                             }
                         }
                     ]
+                },
+                {
+                    "key": "condominium",
+                    "label": "Maryland Condominium Act",
+                    "citation_prefix": "Md. Code, Real Property §§ 11-101 to 11-143",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "11-101",
+                                "max": "11-143"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Section 11-142 adds a qualifier for condominiums established before July 1, 1982. The retrieved text of that qualifier was cut off, so its terms are unverified.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.8,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "Md. Code, Real Property § 11-142 (applicability of title)",
+                            "url": "https://www.hopb.co/maryland-condominium-act-title-11#s11-142",
+                            "quote": "this title is applicable to all condominiums",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ],
+                    "added_by_bootstrap": "2026-10-01T13:38:46-07:00"
+                },
+                {
+                    "key": "planned_community",
+                    "label": "Maryland Homeowners Association Act",
+                    "citation_prefix": "Md. Code, Real Property §§ 11B-101 to 11B-119",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "11B-101",
+                                "max": "11B-119"
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "planned_community"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "Md. Code, Real Property § 11B-102 (Applicability of title and §§ 11B-105 through 11B-108 and 11B-110)",
+                            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-102",
+                            "quote": "Except as expressly provided in this title, the provisions of this title apply to all homeowners associations that exist in the State after July 1, 1987.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ],
+                    "added_by_bootstrap": "2026-10-01T13:38:46-07:00"
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:46:12-07:00",
+                "generated_on": "2026-10-01T13:38:46-07:00",
                 "findings": [
-                    {
-                        "type": "planned_community",
-                        "status": "parse_error",
-                        "detail": "response was not JSON"
-                    },
                     {
                         "type": "cooperative",
                         "act_found": "yes",
@@ -5975,21 +6334,98 @@
                     {
                         "type": "nonprofit_corporation",
                         "act_found": "uncertain",
-                        "act_name": "",
-                        "citation_range": "",
-                        "scope_section": "",
+                        "act_name": "Maryland Non-Stock Corporation Act (Corporations and Associations Article, Title 5, Subtitle 2, as labeled by the publisher)",
+                        "citation_range": "Md. Code, Corps. & Ass'ns §§ 5-201 et seq. (last section not confirmed)",
+                        "scope_section": "§ 5-201 (Application of Maryland General Corporation Law)",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.3,
-                        "notes": "I retrieved only §5-202(a) of the Corporations and Associations Article (mgaleg.maryland.gov), which concerns nonstock corporation charters. The pages I retrieved did not display the text of a scope or applicability section, so I can't supply scope_section, scope_url or scope_quote, and I can't confirm the act's name or full citation range.",
+                        "confidence": 0.4,
+                        "notes": "The only page I retrieved (hopb.co) gives the act name, the § 5-201 et seq. range and a section list. It does not show the text of § 5-201, so I have no verbatim scope_quote and no section-specific URL, and I can't confirm the end of the range.",
                         "official_host": false,
                         "status": "incomplete"
+                    },
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Maryland Condominium Act",
+                        "citation_range": "Md. Code, Real Property §§ 11-101 to 11-143",
+                        "scope_section": "Md. Code, Real Property § 11-142 (applicability of title)",
+                        "scope_url": "https://www.hopb.co/maryland-condominium-act-title-11#s11-142",
+                        "claimed_quote": "this title is applicable to all condominiums",
+                        "effective_date_note": "Section 11-142 adds a qualifier for condominiums established before July 1, 1982. The retrieved text of that qualifier was cut off, so its terms are unverified.",
+                        "confidence": 0.8,
+                        "notes": "The scope quote comes from a code-publisher page (hopb.co), not mgaleg.maryland.gov. That page's text of § 11-142(a) was truncated in my results, and I did not retrieve the act's own short-title section. Title 11B (Homeowners Association Act) covers HOAs and, per § 11B-102(e), excludes condominiums and cooperatives, subject to a carve-back in § 11B-101(f)(2).",
+                        "official_host": false,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "Md. Code, Real Property § 11-142 (applicability of title)",
+                            "url": "https://www.hopb.co/maryland-condominium-act-title-11#s11-142",
+                            "quote": "this title is applicable to all condominiums",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "Maryland Homeowners Association Act",
+                        "citation_range": "Md. Code, Real Property §§ 11B-101 to 11B-119",
+                        "scope_section": "Md. Code, Real Property § 11B-102 (Applicability of title and §§ 11B-105 through 11B-108 and 11B-110)",
+                        "scope_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-102",
+                        "claimed_quote": "Except as expressly provided in this title, the provisions of this title apply to all homeowners associations that exist in the State after July 1, 1987.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "scope_quote is missing. My searches returned only the page's section listing and summary text, not the statutory wording of § 11B-102, and I won't supply a quote from memory. Condominiums (Real Property Title 11) and cooperatives (Corporations and Associations Title 5, Subtitle 6B) are governed by separate acts, so Title 11B does not cover both lot and condominium regimes; the hopb.co publisher is a private site, not a government source.",
+                        "official_host": false,
+                        "quote_recovered": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Planned communities and homeowners associations",
+                            "authority": "Md. Code, Real Property § 11B-102 (Applicability of title and §§ 11B-105 through 11B-108 and 11B-110)",
+                            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-102",
+                            "quote": "Except as expressly provided in this title, the provisions of this title apply to all homeowners associations that exist in the State after July 1, 1987.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
                     }
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T00:46:13-07:00"
+            "verified_on": "2026-09-30T00:46:13-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Maryland Non-Stock Corporation Act (Corporations and Associations Article, Title 5, Subtitle 2, as labeled by the publisher)",
+                    "citation_prefix": "Md. Code, Corps. & Ass'ns §§ 5-201 et seq. (last section not confirmed)",
+                    "match": {
+                        "section_prefixes": [
+                            "5-2"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.4,
+                    "evidence": []
+                }
+            ]
         },
         "us/ny": {
             "label": "us/ny",
@@ -6038,7 +6474,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T00:53:17-07:00",
+                "generated_on": "2026-10-01T13:35:38-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -6115,14 +6551,14 @@
                     {
                         "type": "nonprofit_corporation",
                         "act_found": "yes",
-                        "act_name": "Not-for-Profit Corporation Law",
-                        "citation_range": "N.Y. Not-for-Profit Corporation Law §§ 101–1617",
+                        "act_name": "Not-for-Profit Corporation Law (\"N-PCL\"), Consolidated Laws Chapter 35",
+                        "citation_range": "N-PCL § 101 et seq. (Chapter 35); the last section number was not in the pages I retrieved",
                         "scope_section": "N-PCL § 103 (Application)",
                         "scope_url": "https://www.nysenate.gov/legislation/laws/NPC/103",
-                        "claimed_quote": "this chapter applies to every domestic corporation as herein defined, and to every foreign corporation as herein defined which is authorized to conduct or which conducts any activities in this state.",
-                        "effective_date_note": "None known. Section 103 has special-act and exemption carve-outs, but no vintage cut-off for newly formed corporations.",
+                        "claimed_quote": "Except as otherwise provided in this section, this chapter applies to every domestic corporation as herein defined, and to every foreign corporation as herein defined which is authorized to conduct or which conducts any activities in this state.",
+                        "effective_date_note": "None known. Section 103 has special-case provisions for certain older corporations formed by special act or under the membership corporations law.",
                         "confidence": 0.85,
-                        "notes": "This is Chapter 35 of the Consolidated Laws, short title \"N-PCL\" under § 101. The end point § 1617 comes from the Justia index, which lists Article 16 (Land Banks) as 1600–1617; I did not open the last section's page.",
+                        "notes": "Section 101 says the chapter is known as the \"Not-for-Profit Corporation Law\" and may be cited as \"N-PCL\". The pages I retrieved do not say whether a homeowners association is a specific corporation type under this law, and I did not retrieve the last section number.",
                         "official_host": true,
                         "verification": {
                             "status": "unreachable",
@@ -6133,8 +6569,8 @@
                             "claim": "Nonprofit corporation act",
                             "authority": "N-PCL § 103 (Application)",
                             "url": "https://www.nysenate.gov/legislation/laws/NPC/103",
-                            "quote": "this chapter applies to every domestic corporation as herein defined, and to every foreign corporation as herein defined which is authorized to conduct or which conducts any activities in this state.",
-                            "checked_on": "2026-09-30",
+                            "quote": "Except as otherwise provided in this section, this chapter applies to every domestic corporation as herein defined, and to every foreign corporation as herein defined which is authorized to conduct or which conducts any activities in this state.",
+                            "checked_on": "2026-10-01",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "unreachable",
@@ -6153,7 +6589,38 @@
                 "acts": {
                     "condominium": "unreachable"
                 }
-            }
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Not-for-Profit Corporation Law (\"N-PCL\"), Consolidated Laws Chapter 35",
+                    "citation_prefix": "N-PCL § 101 et seq. (Chapter 35); the last section number was not in the pages I retrieved",
+                    "match": {
+                        "citation_patterns": [
+                            "Not-for-Profit Corp",
+                            "\\bN-?PCL\\b"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "note": "Match rule set 2026-10-01 from this state's stored citations naming the act; the bootstrap answer gave no usable range.",
+                    "bootstrap_status": "unverified_unreachable",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "N-PCL § 103 (Application)",
+                            "url": "https://www.nysenate.gov/legislation/laws/NPC/103",
+                            "quote": "Except as otherwise provided in this section, this chapter applies to every domestic corporation as herein defined, and to every foreign corporation as herein defined which is authorized to conduct or which conducts any activities in this state.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "unreachable",
+                                "detail": "could not fetch https://www.nysenate.gov/legislation/laws/NPC/103"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/tn": {
             "label": "us/tn",
@@ -6161,38 +6628,21 @@
             "verified": false,
             "regimes": [],
             "bootstrap": {
-                "generated_on": "2026-09-30T01:01:59-07:00",
+                "generated_on": "2026-10-01T13:40:46-07:00",
                 "findings": [
                     {
                         "type": "condominium",
                         "act_found": "uncertain",
-                        "act_name": "Tennessee Condominium Act",
+                        "act_name": "",
                         "citation_range": "",
-                        "scope_section": "66-27-202. Applicability.",
-                        "scope_url": "https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=6b0de57f-84b2-47d3-922d-ce21503e1331&nodeid=ACNABBAACAAC&nodepath=/ROOT/ACN/ACNABB/ACNABBAAC/ACNABBAACAAC&level=4&haschildren=&populated=false&title=66-27-202.+Applicability.&config=025054JABlOTJjNmIyNi0wYjI0LTRjZGEtYWE5ZC0zNGFhOWNhMjFlNDgKAFBvZENhdGFsb2cDFQ14bX2GfyBTaI9WcPX5&pddocfullpath=/shared/document/statutes-legislation/urn:contentItem:4X26-H130-R03M-M0JH-00008-00&ecomp=8gf5kkk&prid=4a3673d9-2ac8-453c-b41d-738ce921d1b8",
+                        "scope_section": "",
+                        "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.5,
-                        "notes": "The Lexis page titles I retrieved show a 'Tennessee Condominium Act' with '66-27-202. Applicability.' and a separate 'Tennessee Horizontal Property Act' section at 66-27-103. The page bodies were blocked by a CAPTCHA or sign-in wall, so the scope_quote and the full citation_range are missing.",
+                        "confidence": 0.2,
+                        "notes": "My searches returned no page content, so I could not retrieve a scope section, URL, or verbatim quote. The scope_section, scope_url and scope_quote fields are all missing, and I will not supply an act name or citation from memory.",
                         "official_host": false,
-                        "detail": "the cited section states no scope for the act, and no scope provision was found in the act's opening sections; the act itself may be wrong",
-                        "verification": {
-                            "status": "incomplete",
-                            "detail": "evidence record needs both url and quote"
-                        },
-                        "status": "unverified_incomplete",
-                        "evidence": {
-                            "claim": "Condominium associations",
-                            "authority": "66-27-202. Applicability.",
-                            "url": "https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=6b0de57f-84b2-47d3-922d-ce21503e1331&nodeid=ACNABBAACAAC&nodepath=/ROOT/ACN/ACNABB/ACNABBAAC/ACNABBAACAAC&level=4&haschildren=&populated=false&title=66-27-202.+Applicability.&config=025054JABlOTJjNmIyNi0wYjI0LTRjZGEtYWE5ZC0zNGFhOWNhMjFlNDgKAFBvZENhdGFsb2cDFQ14bX2GfyBTaI9WcPX5&pddocfullpath=/shared/document/statutes-legislation/urn:contentItem:4X26-H130-R03M-M0JH-00008-00&ecomp=8gf5kkk&prid=4a3673d9-2ac8-453c-b41d-738ce921d1b8",
-                            "quote": "",
-                            "checked_on": "2026-09-30",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
-                            "verification": {
-                                "status": "incomplete",
-                                "detail": "evidence record needs both url and quote"
-                            }
-                        }
+                        "status": "incomplete"
                     },
                     {
                         "type": "planned_community",
@@ -6203,8 +6653,8 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.3,
-                        "notes": "The pages retrieved (Lexis free public access to the Tennessee Code) showed no text, only titles and sign-in or CAPTCHA screens, so I could not confirm a detached-lot planned community act or get a scope_quote. The only related items found were the Tennessee Horizontal Property Act (§ 66-27-103, which mentions planned unit developments) and the Tennessee Condominium Act (§ 66-27-202, Applicability), and these appear to cover condominiums rather than detached-lot HOAs; scope_section, scope_url and scope_quote are all missing.",
+                        "confidence": 0.2,
+                        "notes": "My searches returned no usable pages, and I ran out of search calls before I could retrieve any Tennessee statute text. I can't confirm whether Tennessee has a planned-community or HOA act, or whether the condominium act covers detached-lot associations, so scope_section, scope_url and scope_quote are all missing.",
                         "official_host": false,
                         "status": "incomplete"
                     },
@@ -6217,8 +6667,8 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.1,
-                        "notes": "The Lexis pages my searches returned showed only sign-in or CAPTCHA text, with no statutory text. So I could not verify any act for stock or housing cooperatives, and scope_section, scope_url and scope_quote are all missing. The searches did surface the Tennessee Condominium Act (§ 66-27-202, Applicability), but I could not confirm that it covers cooperatives.",
+                        "confidence": 0,
+                        "notes": "My searches returned no usable results, so I could not retrieve any Tennessee statute page on housing or stock cooperatives. I can't give an act name, scope section, URL or quote, and I can't say whether cooperatives fall under the same act as condominiums or planned communities.",
                         "official_host": false,
                         "status": "incomplete"
                     },
@@ -6232,7 +6682,21 @@
                         "claimed_quote": "",
                         "effective_date_note": "none known",
                         "confidence": 0.1,
-                        "notes": "The Lexis pages I retrieved (including the Tennessee Condominium Act § 66-27-202 page and the Nonprofit Corporation Act page) showed only CAPTCHA or sign-in text and no statutory text. I therefore could not confirm or rule out a provision applying nonprofit-corporation director duties to associations whether or not they are incorporated, and I have no verbatim quote or section to report.",
+                        "notes": "I couldn't retrieve any pages: my searches returned no results, and I had no search calls left to retry. So I can't confirm whether a Tennessee association statute applies nonprofit-corporation director duties regardless of incorporation, and I won't name a section from memory.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "uncertain",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0,
+                        "notes": "My searches returned no page content, and I hit the search limit before I could retrieve any official source. I can't give an act name, scope section, URL or verbatim quote, so scope_section, scope_url and scope_quote are all missing.",
                         "official_host": false,
                         "status": "incomplete"
                     }
@@ -6754,7 +7218,7 @@
             "verified": false,
             "regimes": [],
             "bootstrap": {
-                "generated_on": "2026-09-30T01:17:59-07:00",
+                "generated_on": "2026-10-01T13:41:40-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -6766,28 +7230,37 @@
                         "claimed_quote": "",
                         "effective_date_note": "none known",
                         "confidence": 0.1,
-                        "notes": "My searches returned only the Title 34 PDF and unrelated pages, with no text of a condominium act, so I have no act name, scope section, URL or quote to report. All three of scope_section, scope_url and scope_quote are missing because I could not retrieve the statute text.",
+                        "notes": "My searches returned only the generic Title 34 PDF and unrelated bills. None of them showed a condominium act's name, citation range, scope section or scope text, so scope_section, scope_url and scope_quote are all missing.",
                         "official_host": false,
                         "status": "incomplete"
                     },
                     {
                         "type": "planned_community",
-                        "act_found": "uncertain",
+                        "act_found": "no",
                         "act_name": "",
                         "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.2,
-                        "notes": "My searches did not retrieve any Wyoming codified act on planned communities or homeowners associations of detached lots, so scope_section, scope_url and scope_quote are all missing. The only W.S. chapter number that surfaced, 34-29, is a digital-assets chapter, and I did not retrieve the Condominium Ownership Act, so I can't say whether any act covers both regimes.",
+                        "confidence": 0.6,
+                        "notes": "My searches of wyoleg.gov found no codified planned-community or homeowners-association act for detached lots in Wyoming. The only HOA-related results were introduced bills, not codified law, and I did not retrieve the Condominium Ownership Act, so I can't say whether it covers detached-lot associations.",
                         "official_host": false,
-                        "status": "incomplete"
+                        "status": "reported_absent"
                     },
                     {
                         "type": "cooperative",
-                        "status": "parse_error",
-                        "detail": "response was not JSON"
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.5,
+                        "notes": "My searches found no Wyoming act specific to housing or stock cooperatives. The only cooperative statutes that turned up were the Processing Cooperative Act (W.S. 17-10-203 and following) and the nonprofit corporation law, and I did not retrieve or check Wyoming's condominium or planned-community acts, so I cannot say whether they cover cooperatives.",
+                        "official_host": false,
+                        "status": "reported_absent"
                     },
                     {
                         "type": "corporate_import",
@@ -6803,8 +7276,8 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.3,
-                        "notes": "The retrieved pages (a Secretary of State rule document) refer to the \"Wyoming Nonprofit Corporation Act\" and cite W.S. 17-19-122 and 17-19-130, which places it in Chapter 19 of Title 17. None of my searches retrieved a page showing the act's applicability or scope section, so scope_section, scope_url and scope_quote are all missing, and I can't confirm the act's full citation range.",
+                        "confidence": 0.4,
+                        "notes": "A retrieved Wyoming Secretary of State rules document on wyoleg.gov refers to the \"Wyoming Nonprofit Corporation Act\" at W.S. 17-19-122. I did not retrieve the act's scope or applicability section, so scope_section, scope_url and scope_quote are all missing, and I could not confirm the full citation range.",
                         "official_host": false,
                         "status": "incomplete"
                     }
@@ -7242,7 +7715,7 @@
             "verified": false,
             "regimes": [],
             "bootstrap": {
-                "generated_on": "2026-09-30T01:42:17-07:00",
+                "generated_on": "2026-10-01T13:42:44-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -7252,23 +7725,23 @@
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "none known",
+                        "effective_date_note": "none known; the retrieved sections show no vintage cut-off, but I did not retrieve the scope or applicability section.",
                         "confidence": 0.6,
-                        "notes": "The Title 60 table of contents at oklegislature.gov shows §60-501 (Citation) through at least §60-524, and a legislative document calls it the Unit Ownership Estate Act (§503 definitions). I did not retrieve the text of the scope section (likely §60-502), so scope_section, scope_url, scope_quote and the last section of the range are missing.",
+                        "notes": "The act is Title 60, Chapter 11, starting at 60 O.S. § 501 (Short Title). It is probably the condominium statute, but I did not retrieve the text of § 502 (Creation of Unit Ownership Estate - Recording - Lands Exempt) or any other scope section. So scope_section, scope_url and scope_quote are missing, and I did not confirm the act's last section.",
                         "official_host": false,
                         "status": "incomplete"
                     },
                     {
                         "type": "planned_community",
                         "act_found": "uncertain",
-                        "act_name": "",
+                        "act_name": "Chapter 17 - Real Estate Development (Title 60, Oklahoma Statutes). This is the chapter description, and I did not see a formal short title.",
                         "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "Unverified. A bill text I retrieved suggests the act may apply only to developments created after its effective date, but I did not see the codified section.",
-                        "confidence": 0.3,
-                        "notes": "My searches returned only bills and committee substitutes from oklegislature.gov, plus a Title 60 table of contents. They did not return the codified text of Title 60 §851 et seq. (the Real Estate Development Act for separately owned lots), so scope_section, scope_url and scope_quote are all missing. Oklahoma appears to treat condominiums separately, but I could not confirm that from codified text.",
+                        "effective_date_note": "none known",
+                        "confidence": 0.4,
+                        "notes": "The Title 60 index lists Chapter 17 as §§ 851 (Nature of Developments), 852 (Owners Association), 853 (Taxes and Special Assessments) and 856. I could not retrieve the text of § 851 or § 852, so the scope section, URL and quote are missing, and I could not confirm the last section of the chapter. Condominiums are governed separately by the Unit Ownership Estate Act (60 O.S. § 501 et seq.), and I did not confirm whether Chapter 17 also covers condominiums.",
                         "official_host": false,
                         "status": "incomplete"
                     },
@@ -7281,8 +7754,8 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.55,
-                        "notes": "My searches did not find a codified Oklahoma act for housing or stock cooperatives. The only cooperative-housing text I found was a 2002 committee-substitute bill (HB2407) that would have covered cooperatives alongside condominiums and planned communities in Title 60, and it is not codified law. The cooperative statutes I found in Title 18 concern other cooperative types such as rural electric and limited cooperative associations, and condominiums and owners' associations fall under Title 60 (§501 et seq. and §851 et seq.), which I did not retrieve or verify.",
+                        "confidence": 0.5,
+                        "notes": "My searches of oscn.net found no act specific to housing or stock cooperatives. They found only the general Cooperative Corporations chapter (18 O.S. § 421 et seq.), which I could not open to confirm its scope, and I did not retrieve any condominium or planned-community act, so I can't say whether one covers cooperatives.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
@@ -7296,23 +7769,39 @@
                         "claimed_quote": "",
                         "effective_date_note": "none known",
                         "confidence": 0.6,
-                        "notes": "I found no codified Oklahoma association provision applying nonprofit-corporation director duties regardless of incorporation. The only nearby language was in uncodified bills, such as 2003 HB1668, which are not current law, and my searches returned only bills, not the codified Title 60 sections (e.g., 60 O.S. §§851-858), so I could not read the codified text to confirm.",
+                        "notes": "I found no Oklahoma association statute that expressly applies nonprofit-corporation director duties to associations whether or not they are incorporated. I did not retrieve the text of the Real Estate Development chapter (60 O.S. §§ 851 et seq.) or the full Unit Ownership Estate Act (60 O.S. § 501 et seq.), so a provision in them cannot be fully excluded; the retrieved nonprofit-corporation provisions (18 O.S. § 867 and § 1027) govern corporations only.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "uncertain",
+                        "act_found": "yes",
                         "act_name": "Oklahoma General Corporation Act",
-                        "citation_range": "18 O.S. § 1001 et seq.",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.4,
-                        "notes": "Bill texts on oklegislature.gov call 18 O.S. § 1001 et seq. the Oklahoma General Corporation Act, and it covers nonstock corporations 'whether or not organized for profit' (§ 1084). I never retrieved the codified text of a scope or applicability section, so scope_section, scope_url and scope_quote are all missing, and I could not confirm the last section of the act's range.",
+                        "citation_range": "18 O.S. §§ 1001 through 1144-1",
+                        "scope_section": "18 O.S. § 1004.1 - Application of Act to Nonstock Corporations",
+                        "scope_url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=484504",
+                        "claimed_quote": "the provisions of this chapter shall apply to nonstock corporations in the manner specified in paragraphs 1 through 4 of this subsection",
+                        "effective_date_note": "None known. The retrieved § 1004.1 page is marked OSCN 2025. The § 1001 page shows a version effective 11/01/2026 that sets the act's range as §§ 1001 through 1144-1.",
+                        "confidence": 0.6,
+                        "notes": "The OSCN index lists § 1002 'Scope of Act', but I did not retrieve its text, so I used § 1004.1, which covers nonstock and nonprofit corporations. The act's own definitions treat 'not-for-profit' and 'nonprofit' as synonymous, and I did not find a separate nonprofit corporation act.",
                         "official_host": false,
-                        "status": "incomplete"
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "18 O.S. § 1004.1 - Application of Act to Nonstock Corporations",
+                            "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=484504",
+                            "quote": "the provisions of this chapter shall apply to nonstock corporations in the manner specified in paragraphs 1 through 4 of this subsection",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
                     }
                 ]
             },
@@ -7323,7 +7812,39 @@
                     "No governing acts are recorded for this state yet, so there is nothing to confirm."
                 ],
                 "acts": []
-            }
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Oklahoma General Corporation Act",
+                    "citation_prefix": "18 O.S. §§ 1001 through 1144-1",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 1001,
+                                "max": 1144
+                            }
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "18 O.S. § 1004.1 - Application of Act to Nonstock Corporations",
+                            "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=484504",
+                            "quote": "the provisions of this chapter shall apply to nonstock corporations in the manner specified in paragraphs 1 through 4 of this subsection",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/oh": {
             "label": "us/oh",
@@ -7603,7 +8124,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T01:53:07-07:00",
+                "generated_on": "2026-10-01T13:14:59-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -7663,17 +8184,33 @@
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "uncertain",
-                        "act_name": "Nonprofit Corporations (North Dakota Century Code chapter 10-33). The chapter has no formal short title.",
-                        "citation_range": "",
-                        "scope_section": "10-33-02 (Application and election)",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.6,
-                        "notes": "The chapter index at ndlegis.gov/cencode/t10c33.html lists 10-33-02 as 'Application and election', but I never retrieved the text of that section. So scope_url and scope_quote are missing, and I could not confirm the last section of the chapter for citation_range.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "act_found": "yes",
+                        "act_name": "Nonprofit Corporations (North Dakota Century Code Chapter 10-33)",
+                        "citation_range": "N.D.C.C. §§ 10-33-01 to 10-33-149",
+                        "scope_section": "10-33-02. Application and election",
+                        "scope_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "claimed_quote": "This chapter applies to all nonprofit corporations incorporated for a purpose for which a corporation might be incorporated under this chapter.",
+                        "effective_date_note": "Chapter 10-33 was enacted in 1997. Section 10-33-02(2) addresses corporations in existence before August 1, 1997 that elect to incorporate under it; I did not retrieve that subsection's full text. No other vintage cut-off known.",
+                        "confidence": 0.85,
+                        "notes": "The chapter has no formal short title in the retrieved text, so act_name is the chapter description. The URL is the chapter PDF, which contains § 10-33-02, not a page for that section alone.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "10-33-02. Application and election",
+                            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                            "quote": "This chapter applies to all nonprofit corporations incorporated for a purpose for which a corporation might be incorporated under this chapter.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
                     }
                 ]
             },
@@ -7691,7 +8228,36 @@
                 }
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-10-01T00:17:43-07:00"
+            "verified_on": "2026-10-01T00:17:43-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Nonprofit Corporations (North Dakota Century Code Chapter 10-33)",
+                    "citation_prefix": "N.D.C.C. §§ 10-33-01 to 10-33-149",
+                    "match": {
+                        "section_prefixes": [
+                            "10-33"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "10-33-02. Application and election",
+                            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                            "quote": "This chapter applies to all nonprofit corporations incorporated for a purpose for which a corporation might be incorporated under this chapter.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/ma": {
             "label": "us/ma",
@@ -7703,7 +8269,9 @@
                     "label": "Chapter 183A: CONDOMINIUMS",
                     "citation_prefix": "M.G.L. c. 183A, §§ 1–24",
                     "match": {
-                        "section_prefixes": ["183A"],
+                        "section_prefixes": [
+                            "183A"
+                        ],
                         "section_ranges": [
                             {
                                 "min": 1,
@@ -7923,7 +8491,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T21:19:23-07:00",
+                "generated_on": "2026-10-01T13:35:25-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -8032,14 +8600,14 @@
                     {
                         "type": "nonprofit_corporation",
                         "act_found": "yes",
-                        "act_name": "Minnesota Nonprofit Corporation Act (Chapter 317A, Nonprofit Corporations)",
+                        "act_name": "Minnesota nonprofit corporation act (Chapter 317A, Nonprofit Corporations)",
                         "citation_range": "Minn. Stat. §§ 317A.001 to 317A.909",
                         "scope_section": "Minn. Stat. § 317A.051 (Scope of Chapter)",
                         "scope_url": "https://www.revisor.mn.gov/statutes/cite/317A/pdf",
                         "claimed_quote": "This chapter does not apply to cooperative associations, public cemetery corporations and associations, and private cemeteries.",
-                        "effective_date_note": "None known. Section 317A.021 says a corporation within the chapter's scope formed on or after Jan. 1, 1991 may be incorporated only under this chapter. Older corporations could elect in, and some were brought in by § 317A.021.",
+                        "effective_date_note": "None known. Section 317A.021, subd. 8 says a corporation within the scope of the chapter may be incorporated only under it on and after January 1, 1991. Older corporations could elect in or were brought in under that section.",
                         "confidence": 0.8,
-                        "notes": "Section 317A.051 is stated as exclusions (cooperatives, cemeteries, and certain religious corporations), so it does not list the entities covered. The URL is the 2025 chapter PDF, because I did not retrieve a page showing only § 317A.051.",
+                        "notes": "Section 317A.051 states the scope mainly by exclusion. It also excludes religious corporations authorized under chapter 315 unless they are formed under 317A or elect to be governed by it. The scope_url is the 2025 chapter PDF, not a single-section page, and the 'Minnesota nonprofit corporation act' short title comes from the citation section in older editions of the chapter that I retrieved.",
                         "official_host": true,
                         "verification": {
                             "status": "quote_missing",
@@ -8051,7 +8619,7 @@
                             "authority": "Minn. Stat. § 317A.051 (Scope of Chapter)",
                             "url": "https://www.revisor.mn.gov/statutes/cite/317A/pdf",
                             "quote": "This chapter does not apply to cooperative associations, public cemetery corporations and associations, and private cemeteries.",
-                            "checked_on": "2026-09-30",
+                            "checked_on": "2026-10-01",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "quote_missing",
@@ -8062,7 +8630,36 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T21:19:23-07:00"
+            "verified_on": "2026-09-30T21:19:23-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Minnesota nonprofit corporation act (Chapter 317A, Nonprofit Corporations)",
+                    "citation_prefix": "Minn. Stat. §§ 317A.001 to 317A.909",
+                    "match": {
+                        "section_prefixes": [
+                            "317A."
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "unverified_quote_missing",
+                    "bootstrap_confidence": 0.8,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "Minn. Stat. § 317A.051 (Scope of Chapter)",
+                            "url": "https://www.revisor.mn.gov/statutes/cite/317A/pdf",
+                            "quote": "This chapter does not apply to cooperative associations, public cemetery corporations and associations, and private cemeteries.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "quote_missing",
+                                "detail": "section text retrieved but quote absent; the law or the page may have changed"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/ms": {
             "label": "us/ms",
@@ -8328,7 +8925,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T22:19:43-07:00",
+                "generated_on": "2026-10-01T13:34:33-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -8422,20 +9019,37 @@
                         "type": "nonprofit_corporation",
                         "act_found": "uncertain",
                         "act_name": "Missouri Nonprofit Corporation Act",
-                        "citation_range": "RSMo 355.001 to (last section not confirmed)",
+                        "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
-                        "effective_date_note": "The page for 355.001 shows an effective date of 01 Jul 1995. I found no vintage cut-off.",
-                        "confidence": 0.5,
-                        "notes": "The act is in RSMo Chapter 355. Section 355.001 (https://revisor.mo.gov/main/OneSection.aspx?section=355.001) only gives the short title \"Missouri Nonprofit Corporation Act\". I did not retrieve a scope or applicability section, so scope_section, scope_url and scope_quote are all missing.",
+                        "effective_date_note": "The pages I retrieved show an effective date of 01 Jul 1995 for the chapter. I did not retrieve any vintage cut-off language.",
+                        "confidence": 0.4,
+                        "notes": "RSMo 355.001 (https://revisor.mo.gov/main/OneSection.aspx?section=355.001) says the chapter may be cited as the \"Missouri Nonprofit Corporation Act\" (Chapter 355, Nonprofit Corporation Law). I could not retrieve a scope or applicability section, so scope_section, scope_url and scope_quote are all missing, and I did not retrieve the chapter's last section number for citation_range.",
                         "official_host": false,
                         "status": "incomplete"
                     }
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T22:19:44-07:00"
+            "verified_on": "2026-09-30T22:19:44-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Missouri Nonprofit Corporation Act",
+                    "citation_prefix": "",
+                    "match": {
+                        "section_prefixes": [
+                            "355."
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "note": "Match rule set 2026-10-01 from this state's stored citations naming the act; the bootstrap answer gave no usable range.",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.4,
+                    "evidence": []
+                }
+            ]
         },
         "us/mt": {
             "label": "us/mt",
@@ -8660,7 +9274,7 @@
                 }
             ],
             "bootstrap": {
-                "generated_on": "2026-09-30T22:48:23-07:00",
+                "generated_on": "2026-10-01T13:34:47-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -8739,12 +9353,12 @@
                         "act_found": "yes",
                         "act_name": "Nebraska Nonprofit Corporation Act",
                         "citation_range": "Neb. Rev. Stat. §§ 21-1901 to 21-19,177",
-                        "scope_section": "21-19,174",
+                        "scope_section": "Neb. Rev. Stat. § 21-19,174 (Applicability of act)",
                         "scope_url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-19%2C174",
                         "claimed_quote": "The Nebraska Nonprofit Corporation Act applies to all domestic corporations in existence on January 1, 1997, that were incorporated under Chapter 21, article 19",
-                        "effective_date_note": "Section 21-19,174 covers corporations existing on January 1, 1997, that were incorporated under Chapter 21, article 19 or organized under laws repealed by Laws 1959, LB 349. I did not retrieve a separate provision on corporations formed after that date.",
-                        "confidence": 0.8,
-                        "notes": "Section 21-1901 gives the act's name and range (21-1901 to 21-19,177). Section 21-19,174 is titled 'Applicability of act' and is the only scope provision I retrieved.",
+                        "effective_date_note": "Section 21-19,174 covers corporations existing on Jan. 1, 1997. Section 21-1927 separately allows new corporations to incorporate under the act, and § 21-19,177 designates each existing corporation as public benefit, mutual benefit, or religious.",
+                        "confidence": 0.75,
+                        "notes": "The citation range comes from the short-title section, § 21-1901. Section 21-19,174 is a transitional applicability provision for pre-1997 corporations, and I found no broader scope section.",
                         "official_host": true,
                         "verification": {
                             "status": "ok",
@@ -8753,10 +9367,10 @@
                         "status": "verified",
                         "evidence": {
                             "claim": "Nonprofit corporation act",
-                            "authority": "21-19,174",
+                            "authority": "Neb. Rev. Stat. § 21-19,174 (Applicability of act)",
                             "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-19%2C174",
                             "quote": "The Nebraska Nonprofit Corporation Act applies to all domestic corporations in existence on January 1, 1997, that were incorporated under Chapter 21, article 19",
-                            "checked_on": "2026-09-30",
+                            "checked_on": "2026-10-01",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
                             "verification": {
                                 "status": "ok",
@@ -8767,7 +9381,37 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T22:48:23-07:00"
+            "verified_on": "2026-09-30T22:48:23-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Nebraska Nonprofit Corporation Act",
+                    "citation_prefix": "Neb. Rev. Stat. §§ 21-1901 to 21-19,177",
+                    "match": {
+                        "section_prefixes": [
+                            "21-19"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "note": "Match rule set 2026-10-01 from this state's stored citations naming the act; the bootstrap answer gave no usable range.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.75,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "Neb. Rev. Stat. § 21-19,174 (Applicability of act)",
+                            "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-19%2C174",
+                            "quote": "The Nebraska Nonprofit Corporation Act applies to all domestic corporations in existence on January 1, 1997, that were incorporated under Chapter 21, article 19",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ]
         },
         "us/nh": {
             "label": "us/nh",

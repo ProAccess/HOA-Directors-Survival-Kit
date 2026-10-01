@@ -8393,7 +8393,8 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
     $prefix = $lineAnchored ? '(?:^|\n)' : '^';
     // Pure ASCII, no /u modifier: callers rely on byte offsets, and a /u pattern fails
     // to match anywhere in a subject containing any invalid UTF-8 byte.
-    return '/' . $prefix . '(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|(?i:Sec(?:tion)?)\.?|§)\s*)?'
+    // IC: Indiana prints "IC 32-25.5-3-3" as each heading, so without it only the contents list anchored (2026-10-01).
+    return '/' . $prefix . '(?:(?:NRS|RCW|ORS|IC|HTMLPDF|F\.S\.|G\.S\.|(?i:Sec(?:tion)?)\.?|§)\s*)?'
         . $escaped . '[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
 }
 
@@ -8407,17 +8408,24 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
  */
 function looksLikeDifferentSectionHeading(string $text, string $token): bool
 {
+    $opened = sectionHeadingTokenAt($text);
+    return $opened !== '' && $opened !== $token;
+}
+
+/** The section number a heading at the start of $text opens, or '' when it opens none. */
+function sectionHeadingTokenAt(string $text): string
+{
     $probe = ltrim($text);
-    if ($probe === '') return false;
-    if (!preg_match('/^(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
-        return false;
+    if ($probe === '') return '';
+    if (!preg_match('/^(?:(?:NRS|RCW|ORS|IC|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
+        return '';
     }
     // A page footer like "Generated 10.20.2025" is a date, not the next section. poppler reads it
     // straight after the heading and it ended Maine's excerpts at 88 characters (2026-10-01).
     if (preg_match('/^(?:0?[1-9]|1[0-2])[.\-](?:0?[1-9]|[12]\d|3[01])[.\-](?:19|20)\d\d$/', (string)$m[1])) {
-        return false;
+        return '';
     }
-    return (string)$m[1] !== $token;
+    return (string)$m[1];
 }
 
 /**
@@ -14258,6 +14266,41 @@ switch ($action) {
             $result = sourceSplitBundledSource($client, $jKey, $layer, $index, true);
 
             jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'source_index' => $index] + $result);
+        }
+
+        // Free: documents already on file that could be read whole (a PDF, or a page several sources share).
+    case 'sourceReadDocumentCandidates': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            require_once __DIR__ . '/document_ingest.php';
+            jsonExit(['ok' => true, 'jurisdiction' => $jKey, 'candidates' => documentIngestCandidates($jKey, $layer)]);
+        }
+
+        // Paid: one AI reading per section of the document, plus a confirmation per subject it names.
+    case 'sourceReadDocument': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            $url = trim((string)($params['url'] ?? ''));
+            if (!$jKey || $url === '') jsonExit(['error' => 'Missing jurisdiction or document address.'], 400);
+            require_once __DIR__ . '/document_ingest.php';
+            $onFile = in_array($url, array_column(documentIngestCandidates($jKey, $layer), 'url'), true);
+            if (!$onFile && !documentIngestUrlAllowed($url)) jsonExit(['error' => 'That address cannot be read. Use a public http or https address.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
+            if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+
+            $progressId = (string)($params['progress_id'] ?? '');
+            $client = makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15));
+            $report = documentIngestRead($client, $jKey, $layer, $url, true, !empty($params['all_topics']), static function (string $activity, int $done, int $total) use ($progressId, $jKey): void {
+                if ($progressId === '') return;
+                saveSourceDiscoveryProgress($progressId, ['status' => 'running', 'jurisdiction' => $jKey, 'topic_key' => 'document', 'processed' => $done, 'total' => $total, 'activity' => $activity]);
+            });
+            appendAuditLog('sourceReadDocument', ['jurisdiction' => $jKey, 'layer' => $layer, 'url' => $url, 'admitted' => count($report['admitted']), 'sections_read' => $report['sections_read']]);
+            jsonExit(['ok' => !empty($report['ok']), 'jurisdiction' => $jKey] + $report);
         }
 
         // One small AI comparison per open law change, each pair of readings judged once.

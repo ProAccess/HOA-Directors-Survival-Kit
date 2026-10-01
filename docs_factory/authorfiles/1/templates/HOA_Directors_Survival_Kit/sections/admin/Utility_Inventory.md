@@ -154,6 +154,12 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + Run after bootstrapping or hand-editing a jurisdiction's acts. The AI proposes each act's section prefixes and nothing else checks them: Indiana's were `32-25-1` and `25`, which matched no real citation, so every Indiana source was auto-rejected as "the wrong body of law" (2026-10-01).
   + Also lists sources rejected as "does not fall under any act", split into those that match an act now (worth restoring) and those still outside every act (the citation really is another body of law, or the rule is still wrong).
   + A prefix that ends at a chapter boundary needs the trailing dash: `32-25-` for condominiums and `32-25.5-` for homeowners associations, so neither claims the other's sections.
+  + Also checks both ends of each act's and overlay's recorded span ("§ X to § Y"), which catches a rule that matches only an act's first article.
+* Read a whole statute document section by section (the 'Read a whole document' button in each jurisdiction's Sources register does the same):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/document_ingest.php --jurisdiction=us/in (free: lists documents on file worth reading)
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/document_ingest.php --jurisdiction=us/in --url=URL [--apply] [--all-topics] (costs money: one AI reading per section plus one check per subject it names)
+  + Without `--apply` nothing is saved. Without `--all-topics` only subjects with no reliable source are looked for.
+  + Use when a state's act is published as one document (a PDF) and topic-by-topic searching ends "no verifiable page". Indiana: 8 subjects covered from one PDF on 2026-10-01 (Technical Guide 12.28).
 * Inspect a single citation exactly as the parser sees it (sections, subsections, act keys, declared regimes):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/citation_regimes.php --explain="A.R.S. 33-1242 and 33-1803" --jurisdiction=us/az
   + Use before drawing any conclusion from an aggregate; act-key granularity has known limits (Technical Guide 11.6).

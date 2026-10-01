@@ -6674,7 +6674,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<i class="fa fa-plus"></i> Add Source</button>' +
                 '<button class="btn btn-sm btn-outline-secondary" title="Find records that share the same exact official source location and the same primary citation. This does not change any records." onclick="_srcPreviewDuplicateConsolidation(\'' + jKey + '\')">' +
                 '<i class="fa fa-clone"></i> Find duplicate sources</button>' +
-                '</div>';
+                '<button class="btn btn-sm btn-outline-primary" title="Read a whole statute document, such as an act published as one PDF, section by section. Each section whose own text addresses a subject still without a reliable source is added as a source. Uses one small AI check per section." onclick="_srcReadDocument(\'' + jKey + '\')">' +
+                '<i class="fa fa-book-open"></i> Read a whole document</button>' +
+                '</div>' +
+                '<div id="src-readdoc-' + _safeId(jKey) + '">' + (state.readDocumentHtml || '') + '</div>';
 
             if (sources.length > 0) {
                 const rejectedCount = sources.filter(s => String((s && s.admission_status) || '') === 'rejected').length;
@@ -7471,6 +7474,87 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
             state.duplicatePlan = null;
             _renderJurisdictionBody(jKey);
+        }
+
+        async function _srcReadDocument(jKey) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            const layer = document.getElementById('sourcesLayer').value;
+            const show = html => {
+                state.readDocumentHtml = html;
+                const el = document.getElementById('src-readdoc-' + _safeId(jKey));
+                if (el) el.innerHTML = html;
+            };
+            let candidates = [];
+            try {
+                candidates = ((await call('sourceReadDocumentCandidates', {
+                    jurisdiction: jKey,
+                    layer
+                })) || {}).candidates || [];
+            } catch (e) {
+                alert(_friendlyActionError('sources_load', e.message));
+                return;
+            }
+            const list = candidates.slice(0, 9).map((c, i) => (i + 1) + '. ' + c.url + ' (cited by ' + c.sources + ' source' + (c.sources === 1 ? '' : 's') + ')').join('\n');
+            const answer = prompt(
+                (list ? 'Documents already on file:\n' + list + '\n\nType a number from the list, or paste the address of another document.' :
+                    'Paste the address of a document that shows a whole act, such as a PDF of the statute.'),
+                candidates.length ? '1' : '');
+            if (answer === null) return;
+            const pick = answer.trim();
+            const url = /^\d+$/.test(pick) ? String((candidates[Number(pick) - 1] || {}).url || '') : pick;
+            if (!url) return;
+
+            const proceed = await _showVerificationWarningDialog({
+                title: 'Read a Whole Document Using AI',
+                message: 'Each section of this document is read once to see which subjects it addresses, and each match is checked a second time on its own. No web searches are made.\n\n' +
+                    'A section is added as a source only for subjects that have no reliable source yet and that its own text addresses. Sections already on file gain the new subjects instead of being added twice.\n\n' + url,
+            });
+            if (!proceed) return;
+
+            const progressId = 'rdoc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            const startedAt = Date.now();
+            show('<div class="alert alert-info py-2 px-3 mb-2"><i class="fa fa-spinner fa-spin"></i> Reading the document\u2026 leave this tab open</div>');
+            const poll = setInterval(async () => {
+                try {
+                    const p = ((await call('getSourceDiscoveryProgress', {
+                        progress_id: progressId
+                    })) || {}).progress || {};
+                    if (!p.activity) return;
+                    show('<div class="alert alert-info py-2 px-3 mb-2"><i class="fa fa-spinner fa-spin"></i> ' + escapeHtml(String(p.activity)) +
+                        ' \u00b7 ' + Math.round((Date.now() - startedAt) / 1000) + 's elapsed \u00b7 leave this tab open' +
+                        (Number(p.total) > 1 ? _renderProgressBar(Number(p.processed) / Number(p.total)) : '') + '</div>');
+                } catch (_) {}
+            }, 2000);
+            try {
+                const r = await call('sourceReadDocument', {
+                    jurisdiction: jKey,
+                    layer,
+                    url,
+                    progress_id: progressId
+                });
+                const subject = key => {
+                    const parts = String(key).split('/');
+                    const words = s => String(s || '').replace(/_/g, ' ');
+                    return parts.length > 1 ? words(parts[0]).replace(/^./, c => c.toUpperCase()) + ': ' + words(parts[1]) : words(key);
+                };
+                const added = Array.isArray(r.admitted) ? r.admitted : [];
+                let html = '<div class="alert ' + (r.ok ? (added.length ? 'alert-success' : 'alert-secondary') : 'alert-warning') + ' py-2 px-3 mb-2">' +
+                    '<button type="button" class="close" onclick="_srcAccordionState[\'' + jKey + '\'].readDocumentHtml=\'\';this.parentNode.remove()">&times;</button>' +
+                    '<strong>' + escapeHtml(String(r.message || '')) + '</strong>';
+                if (added.length) {
+                    html += '<ul class="mb-0 mt-1" style="font-size:0.88em">' + added.map(a =>
+                        '<li><strong>' + escapeHtml(String(a.citation)) + '</strong> \u2014 ' + escapeHtml(subject(a.topic_key)) +
+                        '<div class="text-muted">' + escapeHtml(_srcTruncate(String(a.reason || ''), 200)) + '</div></li>').join('') + '</ul>';
+                }
+                if (Number(r.ai_failures || 0) > 0) html += '<div class="text-danger mt-1">' + Number(r.ai_failures) + ' AI check(s) could not run; reading the document again will retry them.</div>';
+                show(html + '</div>');
+                if (added.length) await _loadJurisdictionSources(jKey);
+            } catch (e) {
+                show('<div class="alert alert-danger py-2 px-3 mb-2">The document could not be read: ' + escapeHtml(_friendlyActionError('source_save', e && e.message ? e.message : String(e))) + '</div>');
+            } finally {
+                clearInterval(poll);
+                _renderJurisdictionBody(jKey);
+            }
         }
 
         async function _srcApplyDuplicateConsolidation(jKey) {

@@ -172,7 +172,8 @@ function regimeParseCitationRange(string $citation): ?array
 
     // The section symbol may be repeated on the upper bound ("Civil Code §4000-§4795"), and
     // requiring digits immediately after the dash silently fails to parse that form.
-    if (!preg_match('/(\d+(?:\.\d+)?)\s*(?:[-\x{2010}-\x{2015}]|\s(?:to|through|thru)\s)\s*§?\s*(\d+(?:\.\d+)?)/u', $citation, $m)) return null;
+    // Whole numbers only: "317A.001 to 317A.909" once parsed as 1..317 (us/mn, 2026-10-01).
+    if (!preg_match('/(?<![\w.\/])(\d+(?:\.\d+)?)(?![\w\/])\s*(?:[-\x{2010}-\x{2015}]|\s(?:to|through|thru)\s)\s*§?\s*(\d+(?:\.\d+)?)(?![\w.\/])/u', $citation, $m)) return null;
 
     $min = (float)$m[1];
     $max = (float)$m[2];
@@ -186,7 +187,8 @@ function regimeParseCitationRange(string $citation): ?array
 function regimeSectionParts(string $section): ?array
 {
     $bare = (string)preg_replace('/(?:\s*\([0-9a-zA-Z]{1,4}\))+$/', '', trim($section));
-    if (!preg_match('/^(.+)-(\d+)([A-Za-z]?)$/', $bare, $m)) return null;
+    // "11B-111.10" is a section inserted after 11B-111, so it compares as 111.
+    if (!preg_match('/^(.+)-(\d+)(?:\.\d+)?([A-Za-z]?)$/', $bare, $m)) return null;
     return ['stem' => strtolower($m[1]), 'num' => (int)$m[2], 'suffix' => strtolower($m[3])];
 }
 
@@ -318,6 +320,10 @@ function matchDeclaredRegimes(string $jKey, string $citation): array
     foreach ($regimes as $regime) {
         foreach ((array)($regime['match']['chapters'] ?? []) as $chapter) {
             if (in_array((string)$chapter, $chapters, true)) $hits[(string)$regime['key']] = true;
+        }
+        // Flat-numbered codes reuse section numbers across titles (13-B M.R.S. § 718, 33 M.R.S. § 576), so only the title or law name tells acts apart.
+        foreach ((array)($regime['match']['citation_patterns'] ?? []) as $pattern) {
+            if (@preg_match('/' . str_replace('/', '\/', (string)$pattern) . '/iu', $citation) === 1) $hits[(string)$regime['key']] = true;
         }
     }
 
@@ -982,8 +988,12 @@ function validateRegimeRegistry(): int
             $prefixes = (array)($regime['match']['section_prefixes'] ?? []);
             $chapters = (array)($regime['match']['chapters'] ?? []);
             $ranges = (array)($regime['match']['section_ranges'] ?? []);
-            if (!$prefixes && !$chapters && !$ranges) {
-                $errors[] = "$where/$key has no match rule (needs section_prefixes, section_ranges or chapters)";
+            $patterns = (array)($regime['match']['citation_patterns'] ?? []);
+            if (!$prefixes && !$chapters && !$ranges && !$patterns) {
+                $errors[] = "$where/$key has no match rule (needs section_prefixes, section_ranges, chapters or citation_patterns)";
+            }
+            foreach ($patterns as $pattern) {
+                if (@preg_match('/' . str_replace('/', '\/', (string)$pattern) . '/iu', '') === false) $errors[] = "$where/$key citation_pattern '$pattern' is not a valid regular expression";
             }
 
             foreach ($ranges as $range) {

@@ -1305,6 +1305,20 @@ A second class of fault matched an act's first article only. West Virginia `36B-
 
 Illinois cites as chapter, act and section: `765 ILCS 160/1-35`. The parser read 765 and 160 as sections, so the automatic split retired every Illinois source and replaced it with an unusable "§ 765" piece. `citationStripNonSectionNumbers()` now removes the chapter-and-act designation before section parsing. Numeric ranges also accept a lettered inserted section (MCL 559.184a).
 
+**Codes whose section numbers repeat.** Maine, New York and Illinois number sections flat within each title or law, so "§ 718" can belong to any of them and the number alone cannot name the act. A match rule may therefore carry `citation_patterns`: regular expressions tested against the citation text (Maine's nonprofit act is `\b13-B\b`; Illinois' condominium act is its act number `605/`). Use one only where prefixes and ranges cannot tell acts apart.
+
+**Bootstrap-derived rules.** `bootstrapChapterStemPrefixes()` now ends every prefix in its delimiter and returns nothing for a flat number or a title-only stem. On 2026-10-01 it had produced `101` for Maine (Title 13-B, §§ 101–1406) and `5` for Maryland (§ 5-201), each claiming a whole title. A missing rule is reported for hand entry; a wrong one silently admits or rejects sources. `regimeParseCitationRange()` reads whole numbers only, after it parsed "317A.001 to 317A.909" as 1 to 317 and "605/1 to 605/35" as 1 to 605. `--add-acts` adds acts a state did not declare without replacing those it did (Maryland had only its cooperative act). A state with no acts at all also gets its nonprofit overlay now; that path used to drop the answer.
+
+### 12.28 Reading a Whole Document
+
+Discovery is topic-first: it searches once per subject and then needs a page that displays the cited section. Where a state publishes its act as one document, that fails subject by subject even though every section is already on file. Indiana's homeowners act is one PDF, and 26 of its 35 subjects ended "no verifiable page" (2026-10-01).
+
+`document_ingest.php` reads the document instead. `documentIngestSegment()` splits its text into the sections of the state's recorded acts. A section number appears several times in such a document (contents list, running header, real heading), so the occurrence with the longest body is kept. `documentIngestPairs()` asks the AI once per section which subjects its own text addresses, then confirms each proposal with the same per-section relevance check admission uses. Only a confirmed "yes" counts. Each section first passes the ordinary page check, so repealed, heading-only and contents-list text is refused here as elsewhere, and a section a person rejected is skipped. Admission goes through `addAdmittedDiscoveredSource()`, so a section already on file gains the subject rather than being added twice.
+
+Section anchoring did not recognize Indiana's "IC" heading designation, so every Indiana section anchored on the document's contents list and the relevance check read a list of section numbers. `IC` is now an accepted heading prefix, and `sectionHeadingTokenAt()` is the one place that recognizes a heading. Indiana's stored excerpts change with this; the next screening reads the real sections and its automatic comparison should settle the differences as a change in reading, not in the law.
+
+The button is 'Read a whole document' in each jurisdiction's Sources register. It offers the documents already on file (a PDF, or a page that two or more sources share) and also accepts a typed address. A typed address must be public http or https, because the server fetches it.
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.

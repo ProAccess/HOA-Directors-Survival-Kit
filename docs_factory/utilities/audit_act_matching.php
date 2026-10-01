@@ -59,12 +59,13 @@ foreach ($keys as $jKey) {
             if (in_array((string)$regime['key'], matchDeclaredRegimes($jKey, $citation), true)) continue;
             $mismatches++;
             printf(
-                "  %-8s %-18s prefixes=%s ranges=%s chapters=%s\n           %s: %s\n",
+                "  %-8s %-18s prefixes=%s ranges=%s chapters=%s patterns=%s\n           %s: %s\n",
                 $jKey,
                 $regime['key'],
                 json_encode($match['section_prefixes'] ?? []),
                 json_encode($match['section_ranges'] ?? []),
                 json_encode($match['chapters'] ?? []),
+                json_encode($match['citation_patterns'] ?? []),
                 $kind,
                 substr($citation, 0, 70)
             );

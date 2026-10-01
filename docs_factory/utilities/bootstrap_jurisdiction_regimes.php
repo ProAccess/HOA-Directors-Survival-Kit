@@ -39,6 +39,7 @@
  *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca
  *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --apply
  *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/ca --apply --force-structure
+ *   php docs_factory/utilities/bootstrap_jurisdiction_regimes.php --jurisdiction=us/md --types=condominium --apply --add-acts
  */
 
 require_once __DIR__ . '/legal_maint.php';
@@ -261,10 +262,40 @@ function bootstrapChapterStemPrefixes(string $citationRange): array
 {
     $first = (string)(citationSectionSignature($citationRange)[0] ?? '');
     if ($first === '') return [];
+    if (!preg_match('/^(.+)([.\-])\d+[A-Za-z]?$/', $first, $m) || $m[1] === '') return [];
 
-    return preg_match('/^(.+)[.\-]\d+[A-Za-z]?$/', $first, $m) && $m[1] !== ''
-        ? [$m[1]]
-        : [$first];
+    // A flat number (13-B § 101) or a title-only stem ("5" of 5-201, "17" of 17-6001) would claim
+    // a whole title: us/me got prefix '101' and us/md '5' on 2026-10-01. No rule beats a wrong one.
+    if ($m[2] === '-' && !preg_match('/[.\-]/', $m[1])) return [];
+
+    // The trailing delimiter keeps '32-25-' from claiming '32-25.5-...' (us/in, 2026-10-01).
+    return [$m[1] . $m[2]];
+}
+
+/** Nonprofit-corporation overlay from this run's findings, or null when none was found or no safe rule exists. */
+function bootstrapNonprofitOverlay(array $findings): ?array
+{
+    foreach ($findings as $f) {
+        if ((string)($f['type'] ?? '') !== 'nonprofit_corporation') continue;
+        if ((string)($f['status'] ?? '') === 'reported_absent') continue;
+        $range = regimeParseCitationRange((string)($f['citation_range'] ?? ''));
+        $match = $range ? ['section_ranges' => [$range]] : ['section_prefixes' => bootstrapChapterStemPrefixes((string)($f['citation_range'] ?? ''))];
+        if (!array_filter($match)) {
+            printf("Nonprofit act found (%s) but no safe match rule could be derived from '%s'; add one by hand.\n", (string)($f['act_name'] ?? ''), (string)($f['citation_range'] ?? ''));
+            return null;
+        }
+        return [
+            'key' => 'nonprofit_corp',
+            'label' => (string)($f['act_name'] ?: 'Nonprofit corporation act'),
+            'citation_prefix' => (string)($f['citation_range'] ?? ''),
+            'match' => $match,
+            'applies_when' => 'PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.',
+            'bootstrap_status' => (string)($f['status'] ?? ''),
+            'bootstrap_confidence' => (float)($f['confidence'] ?? 0),
+            'evidence' => !empty($f['evidence']) ? [$f['evidence']] : [],
+        ];
+    }
+    return null;
 }
 
 /** Place name only; jurisdiction labels carry "Country — Region" decoration. */
@@ -413,6 +444,7 @@ foreach (array_slice($argv, 1) as $arg) {
     if (str_starts_with($arg, '--uid=')) $options['uid'] = (int)substr($arg, 6);
     if ($arg === '--apply') $options['apply'] = true;
     if ($arg === '--force-structure') $options['forceStructure'] = true;
+    if ($arg === '--add-acts') $options['addActs'] = true;
     if ($arg === '--show-prompts') $options['showPrompts'] = true;
 }
 
@@ -774,6 +806,7 @@ if ($existingRegimes && empty($options['forceStructure'])) {
     // Everything else the run learned stays in `bootstrap.findings` for the reviewer.
     $attached = 0;
     $unmatched = [];
+    $added = [];
     foreach ($regimes as $proposed) {
         $target = null;
         foreach ($existingRegimes as $i => $current) {
@@ -786,6 +819,13 @@ if ($existingRegimes && empty($options['forceStructure'])) {
             }
         }
         if ($target === null) {
+            // --add-acts keeps every declared act and its corrected match rule (us/md had only its cooperative act).
+            if (!empty($options['addActs']) && array_filter((array)($proposed['match'] ?? []))) {
+                $proposed['added_by_bootstrap'] = date('c');
+                $existingRegimes[] = $proposed;
+                $added[] = (string)($proposed['key'] ?? '?');
+                continue;
+            }
             $unmatched[] = (string)($proposed['key'] ?? '?');
             continue;
         }
@@ -826,26 +866,9 @@ if ($existingRegimes && empty($options['forceStructure'])) {
         if (str_contains($name, 'nonprofit') || str_contains($name, 'corp')) $hasNonprofitOverlay = true;
     }
     $overlaysCreated = 0;
-    if (!$hasNonprofitOverlay) {
-        foreach ($findings as $f) {
-            if ((string)($f['type'] ?? '') !== 'nonprofit_corporation') continue;
-            if ((string)($f['status'] ?? '') === 'reported_absent') continue;
-            $prefixes = bootstrapChapterStemPrefixes((string)($f['citation_range'] ?? ''));
-            if (!$prefixes) continue;
-
-            $existingOverlays[] = [
-                'key' => 'nonprofit_corp',
-                'label' => (string)($f['act_name'] ?: 'Nonprofit corporation act'),
-                'citation_prefix' => (string)($f['citation_range'] ?? ''),
-                'match' => ['section_prefixes' => $prefixes],
-                'applies_when' => 'PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.',
-                'bootstrap_status' => (string)($f['status'] ?? ''),
-                'bootstrap_confidence' => (float)($f['confidence'] ?? 0),
-                'evidence' => !empty($f['evidence']) ? [$f['evidence']] : [],
-            ];
-            $overlaysCreated++;
-            break;
-        }
+    if (!$hasNonprofitOverlay && ($overlay = bootstrapNonprofitOverlay($findings)) !== null) {
+        $existingOverlays[] = $overlay;
+        $overlaysCreated++;
     }
 
     // Same wholesale-replace bug the regimes merge above was already fixed for, just not
@@ -878,8 +901,11 @@ if ($existingRegimes && empty($options['forceStructure'])) {
     if ($overlaysCreated > 0) {
         printf("Recorded %d nonprofit-corporation overlay(s) the state did not have, from this run's findings.\n", $overlaysCreated);
     }
+    if ($added) {
+        printf("Added %d act(s) the state did not declare: %s. Run audit_act_matching.php to check their match rules.\n", count($added), implode(', ', $added));
+    }
     if ($unmatched) {
-        printf("Not merged, no declared regime matches: %s. Re-run with --force-structure to replace the declared structure.\n", implode(', ', $unmatched));
+        printf("Not merged, no declared regime matches: %s. Re-run with --add-acts to add them, or --force-structure to replace the declared structure.\n", implode(', ', $unmatched));
     }
     printf("Run --validate and --health next.\n");
     return;
@@ -892,6 +918,8 @@ $document['jurisdictions'][$jKey] = array_merge($existingEntry, [
     'regimes' => $regimes,
     'bootstrap' => ['generated_on' => date('c'), 'findings' => $findings],
 ]);
+$newOverlay = empty($existingEntry['overlays']) ? bootstrapNonprofitOverlay($findings) : null;
+if ($newOverlay !== null) $document['jurisdictions'][$jKey]['overlays'] = [$newOverlay];
 
 file_put_contents($registryPath, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-printf("\nWrote UNVERIFIED entry for %s with %d regime(s). Run --validate and --health next.\n", $jKey, count($regimes));
+printf("\nWrote UNVERIFIED entry for %s with %d regime(s)%s. Run --validate and --health next.\n", $jKey, count($regimes), $newOverlay !== null ? ' and a nonprofit-corporation overlay' : '');

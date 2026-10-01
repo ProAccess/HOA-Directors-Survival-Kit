@@ -1939,7 +1939,7 @@
                 "enforcement/due_process",
                 "enforcement/idrs"
             ],
-            "admission_status": "rejected",
+            "admission_status": "admitted",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-30T20:43:04-07:00",
             "topic_discovery": {
@@ -2047,8 +2047,8 @@
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:48:28-07:00",
             "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-01T13:45:03-07:00",
+            "admission_restored_reason": "Rejected only because this state's recorded acts were incomplete or their match rules did not fit its citations. The acts were corrected on 2026-10-01 and nothing replaced this source.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -2843,7 +2843,7 @@
             "last_change_check": "2026-09-30T21:09:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "ad814a63cdecc12faf9923ade8d9c017476c331f5a5a8966825a206da0b573f6",
-            "notes": "I saw this section only as an anchor and heading in the table of contents of the hopb.co Title 11B page. I did not retrieve its operative text, so I could not check it against the specific elements in your query: no fee, a designated director or committee, either party may refuse, and disclosure in the annual disclosure. The page's own description says the Act contains a dispute settlement procedure that applies before a fine. The query's cooperative-housing reference (Corporations and Associations Title 5, Subtitle 6B) is a separate statute for co-ops. The hopb.co page for it (https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b) mentions a 2024 dispute procedure, but I did not retrieve a section-level page for it. For condominiums, the equivalent is Real Property \u00a7 11-113 (Dispute settlement mechanism), which I also did not retrieve. Confirm the text of \u00a7 11B-111.10 before relying on it.",
+            "notes": "I saw this section only as an anchor and heading in the table of contents of the hopb.co Title 11B page. I did not retrieve its operative text, so I could not check it against the specific elements in your query: no fee, a designated director or committee, either party may refuse, and disclosure in the annual disclosure. The page's own description says the Act contains a dispute settlement procedure that applies before a fine. The query's cooperative-housing reference (Corporations and Associations Title 5, Subtitle 6B) is a separate statute for co-ops. The hopb.co page for it (https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b) mentions a 2024 dispute procedure, but I did not retrieve a section-level page for it. For condominiums, the equivalent is Real Property \u00a7 11-113 (Dispute settlement mechanism), which I also did not retrieve. Confirm the text of \u00a7 11B-111.10 before relying on it. On 2026-10-01 its subjects were moved to source [15], which cites the same section.",
             "topic_keys": [
                 "enforcement/idrs"
             ],

@@ -64,8 +64,8 @@ $cases = [
 foreach ($cases as [$j, $citation, $act]) {
     $check("$j: $citation -> $act", in_array($act, matchDeclaredRegimes($j, $citation), true), json_encode(matchDeclaredRegimes($j, $citation)));
 }
-$check('Iowa: a nonprofit-corporation citation (chapter 504) is not claimed by the horizontal property act', !matchDeclaredRegimes('us/ia', 'Iowa Code § 504.708'), json_encode(matchDeclaredRegimes('us/ia', 'Iowa Code § 504.708')));
-$check('Minnesota: the nonprofit act (317A) is not claimed by the common interest act', !matchDeclaredRegimes('us/mn', 'Minn. Stat. § 317A.251'), json_encode(matchDeclaredRegimes('us/mn', 'Minn. Stat. § 317A.251')));
+$check('Iowa: a nonprofit-corporation citation (chapter 504) falls under the nonprofit overlay only', matchDeclaredRegimes('us/ia', 'Iowa Code § 504.708') === ['nonprofit_corp'], json_encode(matchDeclaredRegimes('us/ia', 'Iowa Code § 504.708')));
+$check('Minnesota: the nonprofit act (317A) falls under the nonprofit overlay only', matchDeclaredRegimes('us/mn', 'Minn. Stat. § 317A.251') === ['nonprofit_corp'], json_encode(matchDeclaredRegimes('us/mn', 'Minn. Stat. § 317A.251')));
 
 echo "\nF: rules that matched only the first article of their act (fixed 2026-10-01)\n";
 // Each rule matched its act's first section and missed its own recorded last section.
@@ -93,6 +93,25 @@ $check('765 ILCS 160/1-35(d) has one section', citationSectionSignature('765 ILC
 $check('an act-level cite (765 ILCS 160) has no section', citationSectionSignature('Illinois Common Interest Community Association Act, 765 ILCS 160') === [], json_encode(citationSectionSignature('Illinois Common Interest Community Association Act, 765 ILCS 160')));
 require_once 'docs_factory/utilities/source_split.php';
 $check('a single-section Illinois cite is not split', sourceSplitPieces('us/il', '765 ILCS 160/1-35(d) (Common Interest Community Association Act)') === [], json_encode(sourceSplitPieces('us/il', '765 ILCS 160/1-35(d)')));
+
+echo "\nH: acts added or corrected after the 2026-10-01 bootstrap runs\n";
+$cases = [
+    ['us/il', '765 ILCS 605/22.1', ['condominium']],
+    ['us/md', 'Md. Code, Real Property § 11B-111.10', ['planned_community']],
+    ['us/md', 'Md. Code, Real Prop. § 11-109', ['condominium']],
+    ['us/me', '13-B M.R.S. § 718', ['nonprofit_corp']],
+    ['us/me', '33 M.R.S. § 1603-108', ['condominium']],
+    ['us/ks', 'K.S.A. 17-6304', ['nonprofit_corp']],
+    ['us/ne', 'Neb. Rev. Stat. § 21-1951', ['nonprofit_corp']],
+];
+foreach ($cases as [$j, $citation, $want]) {
+    $check("$j: $citation -> " . implode(',', $want), matchDeclaredRegimes($j, $citation) === $want, json_encode(matchDeclaredRegimes($j, $citation)));
+}
+// Flat sections repeat across Maine titles, so the 13-B rule must not reach Title 33.
+$check('Maine: 33 M.R.S. § 576-A is not claimed by the nonprofit overlay', !in_array('nonprofit_corp', matchDeclaredRegimes('us/me', '33 M.R.S. § 576-A'), true), json_encode(matchDeclaredRegimes('us/me', '33 M.R.S. § 576-A')));
+$check('range parser: "317A.001 to 317A.909" is not the range 1 to 317', regimeParseCitationRange('Minn. Stat. §§ 317A.001 to 317A.909') === null, json_encode(regimeParseCitationRange('Minn. Stat. §§ 317A.001 to 317A.909')));
+$check('range parser: "765 ILCS 605/1 to 605/35" is not the range 1 to 605', regimeParseCitationRange('765 ILCS 605/1 to 605/35') === null, json_encode(regimeParseCitationRange('765 ILCS 605/1 to 605/35')));
+$check('range parser: a plain range still parses', regimeParseCitationRange('RSMo 357.010 to 357.190') === ['min' => 357.01, 'max' => 357.19], json_encode(regimeParseCitationRange('RSMo 357.010 to 357.190')));
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);
