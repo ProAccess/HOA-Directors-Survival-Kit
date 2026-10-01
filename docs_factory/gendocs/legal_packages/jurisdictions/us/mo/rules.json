@@ -16,9 +16,10 @@
             "notes": "I found no Missouri statute that expressly sets up architectural review or approval authority for HOAs or planned communities. Section 442.404 covers homeowners' associations, but the page I retrieved showed only its definition of 'homeowners' association'. Secondary sources say Missouri has no umbrella HOA act and that HOA architectural control comes from the recorded declaration and nonprofit corporate law. Section 448.3-102 applies only to condominiums. It lets the association, subject to the declaration, adopt rules and regulations and regulate the 'use, maintenance, repair, replacement, and modification of common elements'. It also lets the association exercise powers conferred by the declaration or bylaws. That is the closest statutory hook. It does not mention architectural committees, plan approval, or unit exteriors. The Justia 2011 page is an older edition, and I did not check it against the current text. The revisor page shows the 1983 enactment with no later amendments.",
             "topic_keys": [
                 "architectural/approval_authority",
-                "corp_structure/quasi_government"
+                "corp_structure/quasi_government",
+                "rules/amendment_procedures"
             ],
-            "admission_status": "rejected",
+            "admission_status": "admitted",
             "discovery_confidence": 0.5,
             "discovered_at": "2026-09-30T22:27:25-07:00",
             "topic_discovery": {
@@ -97,6 +98,44 @@
                             "reason": ""
                         }
                     ]
+                },
+                "rules/amendment_procedures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-30T22:33:50-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-30T22:33:50-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102",
+                        "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 448.3-102(1) (Powers of unit owners' association)",
+                        "sections_observed": [
+                            "448.3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2703,
+                        "excerpt_opening": "448.3-102. Powers of unit owners' association. - 1. Subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and terminate managing agents and other employees, agents, and",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "Section 448.3-102(1) lets the association adopt and amend bylaws and rules and regulations, so it touches the topic's subject matter. However, it grants only the power and sets no procedural requirements (notice, voting, or approval thresholds) for adoption or amendment. It also covers condominiums "
+                    },
+                    "candidates": [
+                        {
+                            "host": "revisor.mo.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
                 }
             },
             "link_status": "ok",
@@ -115,8 +154,8 @@
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T22:34:46-07:00",
             "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-01T12:59:05-07:00",
+            "admission_restored_reason": "Rejected only because this state's recorded act match rules did not fit its own citations. The rules were corrected on 2026-10-01 and nothing replaced this source.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -1574,7 +1613,7 @@
             "last_change_check": "2026-09-30T22:33:50-07:00",
             "last_verified_method": "",
             "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
-            "notes": "Section 448.3-102(1) lets a condominium association, subject to its declaration, adopt and amend bylaws and rules and regulations. It sets no procedure for doing so. I found no notice period, open-meeting requirement, or member-petition right for rule changes in the pages I retrieved. Section 448.3-106 covers only how bylaws are amended, not rules. It requires a majority of unit owners, or 67% while the declarant still owns 10% or more of the units. It applies to condominiums created after 1983 under the Uniform Condominium Act. A secondary source says Missouri has no general HOA governance act for non-condominium associations. I did not verify that against official text. For those associations, rule-adoption procedure comes from the recorded declaration and bylaws. The page text was retrieved through search results rather than a full-page fetch.",
+            "notes": "Section 448.3-102(1) lets a condominium association, subject to its declaration, adopt and amend bylaws and rules and regulations. It sets no procedure for doing so. I found no notice period, open-meeting requirement, or member-petition right for rule changes in the pages I retrieved. Section 448.3-106 covers only how bylaws are amended, not rules. It requires a majority of unit owners, or 67% while the declarant still owns 10% or more of the units. It applies to condominiums created after 1983 under the Uniform Condominium Act. A secondary source says Missouri has no general HOA governance act for non-condominium associations. I did not verify that against official text. For those associations, rule-adoption procedure comes from the recorded declaration and bylaws. The page text was retrieved through search results rather than a full-page fetch. On 2026-10-01 its subject was moved to source [0], the same section on the same page, which was restored instead.",
             "topic_keys": [
                 "rules/amendment_procedures"
             ],

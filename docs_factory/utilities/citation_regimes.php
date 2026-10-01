@@ -70,7 +70,9 @@ function citationCodeName(string $citation): string
  */
 function citationStripNonSectionNumbers(string $citation): string
 {
-    $clean = preg_replace('/\((?:19|20)\d{2}\)/', ' ', $citation) ?? $citation;
+    // "765 ILCS 160/1-35": 765 and 160 name the chapter and act; read as sections, the split cut sources down to "§ 765".
+    $clean = preg_replace('/\b\d{1,4}\s+ILCS\s+\d{1,5}\b(?:\s*\/\s*)?/i', 'ILCS ', $citation) ?? $citation;
+    $clean = preg_replace('/\((?:19|20)\d{2}\)/', ' ', $clean) ?? $clean;
     return preg_replace('/\$\s?[\d,]+(?:\.\d+)?/', ' ', $clean) ?? $clean;
 }
 

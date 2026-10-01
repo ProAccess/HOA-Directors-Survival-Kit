@@ -281,7 +281,9 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
   `www-data` user on the host filesystem.
 - **PDF/DOCX generation fails:** exec into the container and confirm the toolchain
   directly: `docker compose -f docker-compose.prod.yml exec web bash`, then check
-  `R --version`, `pandoc --version`, `which rsvg-convert qpdf gs`.
+  `R --version`, `pandoc --version`, `which rsvg-convert qpdf gs pdftotext`. A missing `pdftotext`
+  does not break anything: legal source PDFs fall back to Ghostscript, but are read in scrambled order
+  and slower (measured 2026-10-01: 203 s against 74 s over the 227 PDF-hosted sources).
 - **Any "file/module not found" or "connection refused to a hostname like `db`" error
   that only happens in prod, never in dev:** first ask whether the missing thing was
   supposed to exist only inside the Docker image's build layer. `docker-compose.prod.yml`

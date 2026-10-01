@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-10-01T16:51:41.957Z",
+        "saved_at": "2026-10-01T17:42:26.903Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -17,19 +17,19 @@
                 "blocked": 0,
                 "no_authority_found": 1,
                 "request_errors": 0,
-                "skipped_already_reliable": 1,
-                "skipped_recently_searched": 33
+                "skipped_already_reliable": 0,
+                "skipped_recently_searched": 34
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -38,14 +38,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "architectural/approval_authority",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -54,14 +54,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -70,14 +70,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "assessments/general_and_notices",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -86,14 +86,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "assessments/regular_assessment_procedures",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -102,14 +102,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "assessments/special_assessment_procedures",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -118,14 +118,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "corp_structure/entity_type",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -134,14 +134,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "corp_structure/governing_hierarchy",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -150,14 +150,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "corp_structure/quasi_government",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -166,14 +166,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "disclosures/general_disclosures",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -182,98 +182,132 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "disclosures/resale_disclosure",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/in",
+                    "topic_key": "election/ballot_requirements",
                     "registered": false,
                     "registered_reliable": false,
                     "regime": "",
                     "candidates_tried": [
                         {
-                            "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605#s22-1",
+                            "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1233/HB1233.01.INTR.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://iga.in.gov/laws/2024/ic/titles/32",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://iga.in.gov/laws/2022/ic/titles/32",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://iga.in.gov/legislative/laws/2023/ic/titles/32/",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://iga.in.gov/laws/2025/ic/titles/32",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0336/SB0336.01.INTR.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://iga.in.gov/ic/2025/2025%20Acts.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1633/HB1633.01.INTR.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/indiana/title-32/article-25-5/chapter-3/section-32-25-5-3-5/",
                             "origin": "model_choice",
                             "authority_tier": "secondary",
                             "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                            "reason": "Page could not be retrieved."
                         },
                         {
-                            "url": "https://www.hopb.co/illinois-condominium-property-act-765-ilcs-605",
+                            "url": "https://codes.findlaw.com/in/title-32-property/in-code-sect-32-25-5-3-5/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/indiana/2011/title32/article25-5/chapter3/",
                             "origin": "search_result",
                             "authority_tier": "secondary",
                             "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
-                        },
-                        {
-                            "url": "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
-                        },
-                        {
-                            "url": "https://www.hopb.co/illinois",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.hopb.co/hoa-document-request",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.hopb.co/hoa-state-laws/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.hopb.co/sample-hoa-bylaws",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.hopb.co/blog/facts-about-selective-enforcement-by-an-hoa",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                            "reason": "Page could not be retrieved."
                         }
                     ],
                     "search_requests": 3,
-                    "input_tokens": 56227,
-                    "output_tokens": 2215,
-                    "query": "Illinois Common Interest Community Association Act resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser resale certificate resale disclosure package information required before sale seller disclosure",
+                    "input_tokens": 49248,
+                    "output_tokens": 1108,
+                    "query": "Condominiums (Indiana Code Title 32, Article 25). The Justia code page gives no formal short title; \"Indiana Condominium Act\" is only a label used by law-firm and other secondary sites. or Homeowners Associations (Indiana Code Title 32, Article 25.5). The publisher gives no formal short title, and secondary sources call it the Indiana Homeowners Associations Act. secret ballot double envelope written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
                     "search_queries": [
-                        "hopb.co Illinois Common Interest Community Association Act 1-35 resale disclosure documents",
-                        "hopb.co Illinois Condominium Property Act 22.1 resale disclosure",
-                        "765 ILCS 160/1-35 member powers duties obligations prospective purchaser resale disclosure hopb.co"
+                        "Indiana Code 32-25.5 homeowners association voting ballot mail secret ballot",
+                        "Indiana Code 32-25.5-3 homeowners association meetings members vote",
+                        "iga.in.gov Indiana Code 32-25.5-3-5 borrowing money approval by members paper ballot"
                     ],
                     "legs": 1,
                     "model": "claude-sonnet-5-5",
-                    "authority_preference": "secondary_only",
+                    "authority_preference": "official_first",
                     "status": "no_authority_found",
                     "reason_code": "no_verifiable_page",
-                    "citation": "765 ILCS 605/22.1 (Illinois Condominium Property Act, resale disclosure to a prospective purchaser)",
+                    "citation": "Ind. Code \u00a7 32-25.5-3-5 (Borrowing Money; Approval by Members)",
                     "fallback_recommendation": "",
                     "reasons": [
                         "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
                     ]
                 },
                 {
-                    "jurisdiction": "us/il",
-                    "topic_key": "election/ballot_requirements",
+                    "jurisdiction": "us/in",
+                    "topic_key": "election/candidate_eligibility",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -282,32 +316,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
-                    "topic_key": "election/candidate_eligibility",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 1-35",
-                    "registered_url": "https://idfpr.illinois.gov/content/dam/soi/en/web/idfpr/ccico/pdfs/cicaa-full-act-2022-effective-may-27-2022.pdf",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "election/inspector",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -316,14 +332,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "election/quorum",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -332,14 +348,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "election/timeline",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -348,14 +364,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "enforcement/adrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -364,14 +380,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "enforcement/due_process",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -380,14 +396,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "enforcement/fine_schedule",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -396,14 +412,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "enforcement/idrs",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -412,14 +428,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -428,14 +444,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "fiduciary/due_diligence",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -444,14 +460,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -460,14 +476,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A source was found for this subject, but reading its sections showed none addresses it \u2014 checked Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -476,14 +492,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -492,14 +508,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "meetings/executive_session",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -508,14 +524,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "meetings/member_participation",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -524,14 +540,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "meetings/minutes_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -540,14 +556,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "meetings/notice_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -556,14 +572,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "meetings/virtual_meetings",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -572,14 +588,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "reserves/disclosures",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -588,14 +604,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -604,14 +620,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -620,14 +636,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "rules/amendment_procedures",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Sep 30, 2026. Due to be re-checked Oct 30, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -636,14 +652,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/il",
+                    "jurisdiction": "us/in",
                     "topic_key": "rules/enforcement_consistency",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Sep 30, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -653,16 +669,16 @@
                 }
             ],
             "url_patterns": {
-                "us/il": {
-                    "status": "gated",
-                    "detail": "This state's official site cannot be verified, so its sources come from a code publisher."
+                "us/in": {
+                    "status": "too_few_links",
+                    "detail": "Only 0 working official link(s) are on file; 5 are needed to learn and test a pattern."
                 }
             }
         },
         "jurisdictions": [
-            "us/il"
+            "us/in"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-01T09:51:42-07:00"
+    "updated_at": "2026-10-01T10:42:26-07:00"
 }

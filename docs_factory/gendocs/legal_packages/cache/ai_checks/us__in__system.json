@@ -1,0 +1,19 @@
+{
+    "run_id": "run_7955972c2e667c73",
+    "checked_at": "2026-10-01T10:56:10-07:00",
+    "jurisdiction": "us/in",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": 1,
+    "context_key": "",
+    "record_count": 0,
+    "completed_count": 0,
+    "total_count": 1,
+    "status": "completed",
+    "run_mode": "evidence_only",
+    "records": [],
+    "updated_at": "2026-10-01T10:56:10-07:00",
+    "sources_fingerprint": "4823f891acde1791752ed51720b7df817e0b2ec07cbecfe3f2011cbd1b43fdcd",
+    "evidence_fingerprint": "8a13df8a28519e733511f741128685b9fbf36910431f5193ac953241293d4ec3"
+}

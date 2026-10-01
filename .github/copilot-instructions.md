@@ -216,7 +216,8 @@ An *author* can select from these activities:
 - **qpdf**: For PDF linearization in RMarkdown processing
 - **ggplot2**: For rendering ggplot2 charts in RMarkdown documents
 - **Imagick**: For image processing in RMarkdown documents
-- **Ghostscript**: For PDF processing in RMarkdown documents
+- **Ghostscript**: For PDF processing in RMarkdown documents, and the fallback PDF text reader for source pages
+- **poppler (`pdftotext`)**: Preferred PDF text reader for legal source pages (reading order; Ghostscript emits scrambled fragments). Local: `brew install poppler`. Docker: `poppler-utils`. Path override: `PDFTOTEXT_BIN`; force a reader with `PDF_TEXT_READER=poppler|ghostscript`
 - **js-yaml**: For YAML parsing in JavaScript
 - **tinytex**: For LaTeX processing in RMarkdown documents
 

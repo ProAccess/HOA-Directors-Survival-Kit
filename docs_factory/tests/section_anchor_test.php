@@ -69,5 +69,24 @@ $check(
     'terminator was loosened — re-measure the estate before keeping this'
 );
 
+echo "\nE: a PDF's running page header is not the section, and a date is not the next section\n";
+// Maine's PDFs repeat "§1603-103. Executive board members..." as a page header on every page. Read in order
+// (poppler), the LAST heading match was the final page's header followed only by a footer, so the excerpt was 88
+// characters and screened heading_only. Measured 2026-10-01 over the 227 PDF-hosted sources.
+$body = str_repeat('The executive board may act in all instances on behalf of the association. ', 12);
+$pdfText = "§1603-103. Executive board members and officers\n(a) $body\n[PL 1981, c. 699 (NEW).]\n"
+    . "§1603-103. Executive board members and officers\n| 1\n"
+    . "§1603-103. Executive board members and officers\nGenerated\n10.20.2025";
+$found = [];
+$excerpts = extractCitedSectionExcerpts('', $pdfText, ['1603-103'], 3000, $found);
+$check('a trailing running header does not replace the body', !empty($excerpts) && str_word_count((string)$excerpts[0]) >= 100, (string)($excerpts[0] ?? ''));
+$check('a short section with no body still anchors on its last heading', (function () {
+    $f = [];
+    $e = extractCitedSectionExcerpts('', "Contents\n§9-1. Short title\nSec. 9-1. Short title\nThis act is the Example Act.", ['9-1'], 3000, $f);
+    return !empty($e) && str_contains((string)$e[0], 'Example Act');
+})());
+$check('a US date footer is not another section heading', !looksLikeDifferentSectionHeading("10.20.2025\nPage 2", '1603-103'));
+$check('a real neighbouring section still ends the excerpt', looksLikeDifferentSectionHeading("1603-104. Meetings\nText", '1603-103'));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

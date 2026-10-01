@@ -268,9 +268,10 @@ function regimeSectionInRange(string $section, array $range): bool
         return ($key <=> [$lo['num'], $lo['suffix']]) >= 0 && ($key <=> [$hi['num'], $hi['suffix']]) <= 0;
     }
 
-    if (!preg_match('/^\d+(?:\.\d+)?$/', $bare)) return false;
+    // A letter suffix marks an inserted section (MCL 559.184a sits between 559.184 and 559.185).
+    if (!preg_match('/^(\d+(?:\.\d+)?)[A-Za-z]?$/', $bare, $m)) return false;
 
-    $value = (float)$bare;
+    $value = (float)$m[1];
     return $value >= (float)($range['min'] ?? 0) && $value <= (float)($range['max'] ?? 0);
 }
 

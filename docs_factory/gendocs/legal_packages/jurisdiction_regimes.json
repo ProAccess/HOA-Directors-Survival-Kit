@@ -1284,8 +1284,11 @@
                     "key": "nonprofit_corp",
                     "label": "Arizona Nonprofit Corporation Act",
                     "match": {
-                        "section_prefixes": [
-                            "10-33"
+                        "section_ranges": [
+                            {
+                                "min": "10-3101",
+                                "max": "10-3999"
+                            }
                         ]
                     },
                     "applies_when": "Association is incorporated as a nonprofit corporation.",
@@ -3874,7 +3877,7 @@
                     "citation_prefix": "D.C. Code § 42-1901.01 et seq. (last section not confirmed from retrieved pages)",
                     "match": {
                         "section_prefixes": [
-                            "42-1901"
+                            "42-19"
                         ]
                     },
                     "covers_association_types": [
@@ -4615,7 +4618,7 @@
                     "citation_prefix": "765 ILCS 160/1-1 et seq. (last section not verified)",
                     "match": {
                         "section_prefixes": [
-                            "1"
+                            "1-"
                         ]
                     },
                     "covers_association_types": [
@@ -4775,7 +4778,7 @@
                     "citation_prefix": "IC 32-25-1-1 through IC 32-25-9 (Chapters 1–9, including 8.5). I did not retrieve the last section number of Chapter 9.",
                     "match": {
                         "section_prefixes": [
-                            "32-25-1"
+                            "32-25-"
                         ]
                     },
                     "covers_association_types": [
@@ -4815,7 +4818,7 @@
                     "citation_prefix": "IC 32-25.5 (Article 25.5, Chapters 1 through 5; first section IC 32-25.5-1-1; last section number not confirmed)",
                     "match": {
                         "section_prefixes": [
-                            "25"
+                            "32-25.5-"
                         ]
                     },
                     "covers_association_types": [
@@ -4998,11 +5001,8 @@
                     "label": "Horizontal Property Act (Chapter 499B, Horizontal Property (Condominiums))",
                     "citation_prefix": "Iowa Code §§499B.1–499B.21",
                     "match": {
-                        "section_ranges": [
-                            {
-                                "min": 1,
-                                "max": 499
-                            }
+                        "section_prefixes": [
+                            "499B"
                         ]
                     },
                     "covers_association_types": [
@@ -5470,7 +5470,10 @@
                     "citation_prefix": "La. R.S. 9:1121.101 et seq. (Part II of the chapter; the last section was not confirmed from retrieved pages)",
                     "match": {
                         "section_prefixes": [
-                            "1121"
+                            "1121.",
+                            "1122.",
+                            "1123.",
+                            "1124."
                         ]
                     },
                     "covers_association_types": [
@@ -5711,7 +5714,10 @@
                     "citation_prefix": "33 M.R.S. §1601-101 to §1604-118",
                     "match": {
                         "section_prefixes": [
-                            "1601"
+                            "1601-",
+                            "1602-",
+                            "1603-",
+                            "1604-"
                         ]
                     },
                     "covers_association_types": [
@@ -6397,49 +6403,24 @@
             "verified": false,
             "regimes": [
                 {
-                    "key": "condominium",
-                    "label": "Uniform Common Interest Ownership Act (1994)",
-                    "citation_prefix": "27A V.S.A. § 1-101 et seq. (last section not verified)",
-                    "match": {
-                        "section_prefixes": [
-                            "1"
-                        ]
-                    },
-                    "covers_association_types": [
-                        "condominium"
-                    ],
-                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to residential condominiums created after January 1, 1999. Condominiums created before then remain under the older Condominium Ownership Act, 27 V.S.A. ch. 15 (§§ 1301–1329), with limited 27A provisions applying to them. 27A § 1-102 also says 27 V.S.A. ch. 15, subch. 1 does not apply to communities created after Dec. 31, 1998.",
-                    "qualifier": "",
-                    "bootstrap_status": "unverified_text_unreadable",
-                    "bootstrap_confidence": 0.7,
-                    "evidence": [
-                        {
-                            "claim": "Condominium associations",
-                            "authority": "27A V.S.A. § 1-102 (Applicability)",
-                            "url": "https://legislature.vermont.gov/statutes/section/27A/001/00102",
-                            "quote": "this title applies to all condominiums in this State after January 1, 1999 that may be used for residential purposes",
-                            "checked_on": "2026-09-30",
-                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
-                            "verification": {
-                                "status": "text_unreadable",
-                                "detail": "page fetched but no section text could be read from it; the site may render its text in the browser"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "key": "planned_community",
+                    "key": "common_interest",
                     "label": "Vermont Common Interest Ownership Act (Title 27A, Uniform Common Interest Ownership Act (1994))",
                     "citation_prefix": "27A V.S.A. § 1-101 to § 4-118",
                     "match": {
                         "section_prefixes": [
-                            "1"
+                            "1-1",
+                            "1-2",
+                            "2-1",
+                            "3-1",
+                            "4-1"
                         ]
                     },
                     "covers_association_types": [
+                        "condominium",
                         "planned_community"
                     ],
-                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. The act took effect Jan. 1, 1999. It applies in full to condominiums and to other residential common interest communities with 12 or more units created after that date. Communities created before then are covered only by the sections listed in § 1-204. Small planned communities and nonresidential communities are subject to §§ 1-105 to 1-107 only, or to the sections their declaration adopts (§§ 1-203, 1-207).",
+                    "note": "One act (27A) was recorded twice, as a condominium act and a planned-community act, both with prefix '1'; merged 2026-10-01. Its own § 1-201 applies it to condominiums and other common interest communities alike. Prefixes are per article (§ 1-101 to § 4-1xx) so 11 V.S.A. § 1584 no longer matches it.",
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. The act took effect Jan. 1, 1999. Condominiums created before then remain under the older Condominium Ownership Act, 27 V.S.A. ch. 15 (§§ 1301–1329), with limited 27A provisions applying to them. It applies in full to condominiums and to other residential common interest communities with 12 or more units created after that date. Communities created before then are covered only by the sections listed in § 1-204. Small planned communities and nonresidential communities are subject to §§ 1-105 to 1-107 only, or to the sections their declaration adopts (§§ 1-203, 1-207).",
                     "qualifier": "",
                     "bootstrap_status": "verified",
                     "bootstrap_confidence": 0.8,
@@ -6622,7 +6603,7 @@
                     "citation_prefix": "W. Va. Code §36B-1-101 to §36B-4-120",
                     "match": {
                         "section_prefixes": [
-                            "36B-1"
+                            "36B-"
                         ]
                     },
                     "covers_association_types": [
@@ -6849,7 +6830,7 @@
                     "citation_prefix": "R.I. Gen. Laws § 34-36.1-1.01 to § 34-36.1-4.20",
                     "match": {
                         "section_prefixes": [
-                            "34-36.1-1"
+                            "34-36.1-"
                         ]
                     },
                     "covers_association_types": [
@@ -7017,8 +6998,8 @@
                     "match": {
                         "section_ranges": [
                             {
-                                "min": 31,
-                                "max": 34
+                                "min": 3101,
+                                "max": 3499
                             }
                         ]
                     },
@@ -7722,6 +7703,7 @@
                     "label": "Chapter 183A: CONDOMINIUMS",
                     "citation_prefix": "M.G.L. c. 183A, §§ 1–24",
                     "match": {
+                        "section_prefixes": ["183A"],
                         "section_ranges": [
                             {
                                 "min": 1,
@@ -7911,7 +7893,7 @@
                     "citation_prefix": "Minn. Stat. §§ 515B.1-101 to 515B.4-118",
                     "match": {
                         "section_prefixes": [
-                            "515B.1"
+                            "515B."
                         ]
                     },
                     "covers_association_types": [
@@ -8282,7 +8264,10 @@
                     "citation_prefix": "RSMo 448.1-101 to 448.4-120",
                     "match": {
                         "section_prefixes": [
-                            "448.1"
+                            "448.1-",
+                            "448.2-",
+                            "448.3-",
+                            "448.4-"
                         ]
                     },
                     "covers_association_types": [
@@ -9258,7 +9243,10 @@
                     "citation_prefix": "47-7A-1 to 47-7D-20 NMSA 1978",
                     "match": {
                         "section_prefixes": [
-                            "1978"
+                            "47-7A-",
+                            "47-7B-",
+                            "47-7C-",
+                            "47-7D-"
                         ]
                     },
                     "covers_association_types": [

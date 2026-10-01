@@ -7895,6 +7895,22 @@ function reviewStatusForRules(array $rules, DateTimeImmutable $today): string
 // ALL of them here; see also SOURCE URL SPECIALIZERS near sourceDuplicateGroupKey()
 // for the related but distinct concern of building a section-specific link)
 // ============================================================================
+// ============================================================================
+// READERS INDEX - every way this file turns a source URL into statute text.
+// Format readers apply to EVERY jurisdiction; only host adapters are per-site.
+//   1. Format readers (generic)
+//        fetchUrlDocument()              HTML -> text + DOM; hands PDFs to the reader below
+//        extractPdfTextFromBytes()       PDF -> text: poppler pdftotext, else Ghostscript
+//   2. Section locators (generic; run on whatever a reader returned)
+//        extractSectionExcerptsByDom() / extractSectionExcerptsByTextScan()
+//        citedSectionHeadingRegex() / looksLikeDifferentSectionHeading()
+//   3. Host adapters (per site, ONLY where the page is not readable by a plain fetch)
+//        sourceContentFetchers()         below: Alabama, Alaska, Texas
+//   4. Link builders (build a section-specific URL; they read nothing)
+//        sourceOfficialUrlBuilders(), sourceDiscoveryUrlSpecializers()
+// Before adding a host adapter, check whether a generic reader already covers the site:
+// 23 states already store PDF sources through reader 1.
+// ============================================================================
 // Some official sites render their actual statute text client-side via a JSON/GraphQL
 // API rather than serving it in the page HTML a plain HTTP fetch receives — for those
 // sites, the generic scrape-and-anchor logic in fetchSourceExcerptForRecommendation()
@@ -8159,15 +8175,48 @@ function fetchTexasStatutesSectionText(string $url, string $citation): string
 // mentioned in passing" entries.
 
 /**
- * Extracts text from a PDF using Ghostscript's txtwrite device.
+ * Extracts text from a PDF.
  *
  * Official statute text is published as PDF in several jurisdictions (Colorado
  * among them), so an HTML-only fetcher silently treats those authorities as
- * unreachable. Ghostscript is already required by the document pipeline, so this
- * adds no new dependency. Returns '' when extraction is unavailable or yields
- * nothing usable.
+ * unreachable. poppler's pdftotext is preferred because it reads in reading order;
+ * Ghostscript's txtwrite emits positioned word fragments, which scrambles the
+ * sentences the anchoring and relevance steps depend on (measured on Indiana's
+ * Article 25.5 PDF, 2026-10-01). Ghostscript remains the fallback for hosts without
+ * poppler. PDF_TEXT_READER=poppler|ghostscript forces one, for measuring.
+ * Returns '' when extraction is unavailable or yields nothing usable.
  */
 function extractPdfTextFromBytes(string $pdfBytes): string
+{
+    if ($pdfBytes === '') return '';
+    $mode = strtolower(trim((string)(getenv('PDF_TEXT_READER') ?: 'auto')));
+    if ($mode !== 'ghostscript') {
+        $text = extractPdfTextWithPoppler($pdfBytes);
+        if ($text !== '' || $mode === 'poppler') return $text;
+    }
+    return extractPdfTextWithGhostscript($pdfBytes);
+}
+
+function extractPdfTextWithPoppler(string $pdfBytes): string
+{
+    if (!defined('PDFTOTEXT_BIN') || !is_executable((string)PDFTOTEXT_BIN)) return '';
+
+    $tmpPdf = tempnam(sys_get_temp_dir(), 'lm_pdf_');
+    if ($tmpPdf === false) return '';
+
+    $text = '';
+    try {
+        if (@file_put_contents($tmpPdf, $pdfBytes) === false) return '';
+        $output = @shell_exec(escapeshellarg((string)PDFTOTEXT_BIN) . ' -enc UTF-8 ' . escapeshellarg($tmpPdf) . ' - 2>/dev/null');
+        $text = is_string($output) ? str_replace("\f", "\n", $output) : '';
+    } finally {
+        @unlink($tmpPdf);
+    }
+
+    return trim($text);
+}
+
+function extractPdfTextWithGhostscript(string $pdfBytes): string
 {
     if ($pdfBytes === '' || !defined('GS_BIN')) return '';
 
@@ -8363,6 +8412,11 @@ function looksLikeDifferentSectionHeading(string $text, string $token): bool
     if (!preg_match('/^(?:(?:NRS|RCW|ORS|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
         return false;
     }
+    // A page footer like "Generated 10.20.2025" is a date, not the next section. poppler reads it
+    // straight after the heading and it ended Maine's excerpts at 88 characters (2026-10-01).
+    if (preg_match('/^(?:0?[1-9]|1[0-2])[.\-](?:0?[1-9]|[12]\d|3[01])[.\-](?:19|20)\d\d$/', (string)$m[1])) {
+        return false;
+    }
     return (string)$m[1] !== $token;
 }
 
@@ -8522,8 +8576,19 @@ function extractSectionExcerptsByTextScan(string $text, array $sectionTokens, in
         $pattern = citedSectionHeadingRegex((string)$token, true);
         if (preg_match_all($pattern, $text, $mm, PREG_OFFSET_CAPTURE) > 0) {
             // A table-of-contents listing matches this same pattern and always
-            // precedes the real definition, so the LAST match wins.
+            // precedes the real definition, so the LAST match wins - among matches that carry a
+            // body. A PDF repeats the heading as a running page header, and the last of those
+            // is followed only by a footer ("Generated 10.20.2025"), which cut Maine's excerpts to
+            // 88 characters once poppler read the text in order (2026-10-01). Falls back to the
+            // plain last match when none has a body, so a genuinely short section still anchors.
             $last = end($mm[0]);
+            foreach (array_reverse($mm[0]) as $candidate) {
+                $body = substr($text, (int)$candidate[1], 600);
+                if (str_word_count($body) >= 40) {
+                    $last = $candidate;
+                    break;
+                }
+            }
             $start = (int)$last[1];
             if (isset($text[$start]) && $text[$start] === "\n") {
                 $start++;

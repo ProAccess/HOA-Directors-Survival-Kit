@@ -71,6 +71,10 @@ if (!defined('RSVG_BIN')) {
 if (!defined('GS_BIN')) {
     define('GS_BIN', resolveExternalBinary('GS_BIN', 'gs', ['/opt/homebrew/bin/gs', '/usr/local/bin/gs', '/usr/bin/gs']));
 }
+// poppler's pdftotext reads statute PDFs in reading order; Ghostscript's txtwrite emits positioned word fragments.
+if (!defined('PDFTOTEXT_BIN')) {
+    define('PDFTOTEXT_BIN', resolveExternalBinary('PDFTOTEXT_BIN', 'pdftotext', ['/opt/homebrew/bin/pdftotext', '/usr/local/bin/pdftotext', '/usr/bin/pdftotext']));
+}
 // PHP_BINARY points at the web server under Apache/FPM, so a command-line PHP has to be found
 // the same way as any other external tool.
 if (!defined('PHP_CLI_BIN')) {

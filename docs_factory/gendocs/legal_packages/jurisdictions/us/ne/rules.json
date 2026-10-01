@@ -1,13 +1,13 @@
 {
     "jurisdiction": "us/ne",
-    "jurisdiction_label": "United States — Nebraska",
+    "jurisdiction_label": "United States \u2014 Nebraska",
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-09-30T23:28:06-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
-            "citation": "Neb. Rev. Stat. § 76-848 (Nebraska Condominium Act – Alteration of units), subsection (2)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-848 (Nebraska Condominium Act \u2013 Alteration of units), subsection (2)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-848",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
@@ -38,7 +38,7 @@
                         "content_hash": "5cc5f1958aee078f73dd58b476053f9413eb29504851017cd2a9417bf7e8c072",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-848 (Nebraska Condominium Act – Alteration of units), subsection (2)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-848 (Nebraska Condominium Act \u2013 Alteration of units), subsection (2)",
                         "sections_observed": [
                             "76-848"
                         ],
@@ -47,7 +47,7 @@
                         "excerpt_chars": 969,
                         "excerpt_opening": "76-848. Alteration of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) may make any improvements or alterations to his or her unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; (2) may not change the appearance of the common elements, or the exterior appearance of a unit o",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (2) of § 76-848 bars a unit owner from changing the appearance of common elements or a unit's exterior without the association's permission. That gives the association statutory authority over exterior alterations, which is the basis for architectural approval authority."
+                        "topic_match_reason": "Subsection (2) of \u00a7 76-848 bars a unit owner from changing the appearance of common elements or a unit's exterior without the association's permission. That gives the association statutory authority over exterior alterations, which is the basis for architectural approval authority."
                     },
                     "candidates": [
                         {
@@ -92,13 +92,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-873 (Nebraska Condominium Act) – Assessment for common expenses",
+            "citation": "Neb. Rev. Stat. \u00a7 76-873 (Nebraska Condominium Act) \u2013 Assessment for common expenses",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-873",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "aae1c4ac9fab84c3e88f91ec787ac002a0d53891d728e353b2e8f5216ead176b",
-            "notes": "The retrieved text of § 76-873 covers how common expense assessments are made. The declarant pays until the association assesses. Assessments must then be made at least annually and, once owners other than the declarant elect one-third of the executive board, must be based on an annually adopted budget. Common expenses are assessed by the declaration's allocations, with limited-common-element and benefited-unit exceptions. Past-due assessments bear interest at the association's rate, capped at 18% a year. The section applies to condominiums, mainly those created after Jan 1, 1984. Older condominiums fall under the Condominium Property Act (e.g., § 76-817). The retrieved text does not include an owner-notice requirement for assessments. I found no general Nebraska statute on assessment notice for non-condominium HOAs. The only related HOA statute is § 52-2001, on liens and payment statements, which I did not retrieve. Lien provisions are in § 76-874, which I retrieved.",
+            "notes": "The retrieved text of \u00a7 76-873 covers how common expense assessments are made. The declarant pays until the association assesses. Assessments must then be made at least annually and, once owners other than the declarant elect one-third of the executive board, must be based on an annually adopted budget. Common expenses are assessed by the declaration's allocations, with limited-common-element and benefited-unit exceptions. Past-due assessments bear interest at the association's rate, capped at 18% a year. The section applies to condominiums, mainly those created after Jan 1, 1984. Older condominiums fall under the Condominium Property Act (e.g., \u00a7 76-817). The retrieved text does not include an owner-notice requirement for assessments. I found no general Nebraska statute on assessment notice for non-condominium HOAs. The only related HOA statute is \u00a7 52-2001, on liens and payment statements, which I did not retrieve. Lien provisions are in \u00a7 76-874, which I retrieved.",
             "topic_keys": [
                 "assessments/general_and_notices",
                 "assessments/special_assessment_procedures"
@@ -124,7 +124,7 @@
                         "content_hash": "aae1c4ac9fab84c3e88f91ec787ac002a0d53891d728e353b2e8f5216ead176b",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-873 (Nebraska Condominium Act) – Assessment for common expenses",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-873 (Nebraska Condominium Act) \u2013 Assessment for common expenses",
                         "sections_observed": [
                             "76-873"
                         ],
@@ -162,7 +162,7 @@
                         "content_hash": "aae1c4ac9fab84c3e88f91ec787ac002a0d53891d728e353b2e8f5216ead176b",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-873 (Nebraska Condominium Act – Assessment for common expenses)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-873 (Nebraska Condominium Act \u2013 Assessment for common expenses)",
                         "sections_observed": [
                             "76-873"
                         ],
@@ -197,7 +197,7 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Neb. Rev. Stat § 76-873. No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: Neb. Rev. Stat \u00a7 76-873. No cited section addresses assessments/special_assessment_procedures, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T22:56:33-07:00",
             "admission_rejected_by": "auto_split",
             "admission_restored_at": "",
@@ -221,7 +221,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-861(c) (Nebraska Condominium Act), read with § 76-873(a) on annual assessments based on an annually adopted budget",
+            "citation": "Neb. Rev. Stat. \u00a7 76-861(c) (Nebraska Condominium Act), read with \u00a7 76-873(a) on annual assessments based on an annually adopted budget",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-861",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
@@ -252,7 +252,7 @@
                         "content_hash": "d5f2e84614bca938f3352a72fe66f74d532e7832ba99397dc76746ad96098bb3",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-861(c) (Nebraska Condominium Act), read with § 76-873(a) on annual assessments based on an annually adopted budget",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-861(c) (Nebraska Condominium Act), read with \u00a7 76-873(a) on annual assessments based on an annually adopted budget",
                         "sections_observed": [
                             "76-861"
                         ],
@@ -308,13 +308,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-859 (Nebraska Condominium Act, Unit owners association; organization)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-859 (Nebraska Condominium Act, Unit owners association; organization)",
             "url": "https://nebraskalegislature.gov/laws/display_html.php?begin_section=76-825&end_section=76-894",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "ae901a4055425c9b9e95f57a1d895751541fb0c2361c4bc505dffef1816caedd",
-            "notes": "The Justia page for § 76-859 says the association must be organized as a profit or nonprofit corporation or as an unincorporated association. The official legislature URL is a range page for §§ 76-825 to 76-894. Its retrieved text showed the opening of § 76-859 but was cut off before the entity-type sentence, so that sentence is confirmed only on Justia. I did not retrieve the single-section page on nebraskalegislature.gov. The section applies only to condominiums created under the Nebraska Condominium Act (post-1984). Nebraska has no general planned-community or HOA act that sets an entity type. Non-condominium HOAs are typically incorporated under the Nebraska Nonprofit Corporation Act (§ 21-1901 et seq.), but I did not retrieve that Act from an official source.",
+            "notes": "The Justia page for \u00a7 76-859 says the association must be organized as a profit or nonprofit corporation or as an unincorporated association. The official legislature URL is a range page for \u00a7\u00a7 76-825 to 76-894. Its retrieved text showed the opening of \u00a7 76-859 but was cut off before the entity-type sentence, so that sentence is confirmed only on Justia. I did not retrieve the single-section page on nebraskalegislature.gov. The section applies only to condominiums created under the Nebraska Condominium Act (post-1984). Nebraska has no general planned-community or HOA act that sets an entity type. Non-condominium HOAs are typically incorporated under the Nebraska Nonprofit Corporation Act (\u00a7 21-1901 et seq.), but I did not retrieve that Act from an official source.",
             "topic_keys": [
                 "corp_structure/entity_type"
             ],
@@ -339,7 +339,7 @@
                         "content_hash": "ae901a4055425c9b9e95f57a1d895751541fb0c2361c4bc505dffef1816caedd",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-859 (Nebraska Condominium Act, Unit owners association; organization)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-859 (Nebraska Condominium Act, Unit owners association; organization)",
                         "sections_observed": [
                             "76-859"
                         ],
@@ -393,13 +393,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 52-2001(9)",
+            "citation": "Neb. Rev. Stat. \u00a7 52-2001(9)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?amp=&print=true&statute=52-2001",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "abeb1498ee31e37abbe1ba91adfdcea8c8c556614e4c7108eec1493a93701970",
-            "notes": "Subsection (9) says that if a homeowners' association's declaration conflicts with its bylaws, rules, regulations or any other agreement, the declaration prevails. The exception is where the declaration is inconsistent with § 52-2001 itself. This covers only the declaration-over-bylaws/rules step of the hierarchy. It does not set a general statute-over-declaration order, and the statute's primacy is limited to § 52-2001. Section 52-2001 excludes condominium associations from the definition of homeowners' association. Condominiums are governed separately by § 76-840(c) of the Nebraska Condominium Act, which says the declaration prevails over the bylaws except where it is inconsistent with §§ 76-825 to 76-894. I saw that text only on a multi-section range page and in a third-party PDF, not on a page showing § 76-840 alone. I found no Nebraska umbrella planned-community act.",
+            "notes": "Subsection (9) says that if a homeowners' association's declaration conflicts with its bylaws, rules, regulations or any other agreement, the declaration prevails. The exception is where the declaration is inconsistent with \u00a7 52-2001 itself. This covers only the declaration-over-bylaws/rules step of the hierarchy. It does not set a general statute-over-declaration order, and the statute's primacy is limited to \u00a7 52-2001. Section 52-2001 excludes condominium associations from the definition of homeowners' association. Condominiums are governed separately by \u00a7 76-840(c) of the Nebraska Condominium Act, which says the declaration prevails over the bylaws except where it is inconsistent with \u00a7\u00a7 76-825 to 76-894. I saw that text only on a multi-section range page and in a third-party PDF, not on a page showing \u00a7 76-840 alone. I found no Nebraska umbrella planned-community act.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy"
             ],
@@ -412,7 +412,7 @@
                     "reasons": [
                         "Cited section located on the retrieved official page.",
                         "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text of § 52-2001 covers homeowners' association assessment liens, foreclosure, and lien priority against other liens. It does not set the priority order of statutes, CC&Rs, bylaws, and rules. The visible text also stops before subsection (9), so it does not show that subsection supporting this topic."
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 52-2001 covers homeowners' association assessment liens, foreclosure, and lien priority against other liens. It does not set the priority order of statutes, CC&Rs, bylaws, and rules. The visible text also stops before subsection (9), so it does not show that subsection supporting this topic."
                     ],
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-30T22:50:02-07:00",
@@ -425,7 +425,7 @@
                         "content_hash": "abeb1498ee31e37abbe1ba91adfdcea8c8c556614e4c7108eec1493a93701970",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 52-2001(9)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 52-2001(9)",
                         "sections_observed": [
                             "52-2001"
                         ],
@@ -434,7 +434,7 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "52-2001. Lien; foreclosure; notice; priority; costs and attorney's fees; homeowners' association; furnish statement; restrictions on lien; payments to escrow account; use. (1) A homeowners' association has a lien on a member's real estate for any assessment levied against real estate from the time the assessment becomes due and a notice containing the dollar amount of such lien is recorded in the ",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text of § 52-2001 covers homeowners' association assessment liens, foreclosure, and lien priority against other liens. It does not set the priority order of statutes, CC&Rs, bylaws, and rules. The visible text also stops before subsection (9), so it does not show that subsection supporti"
+                        "topic_match_reason": "The fetched text of \u00a7 52-2001 covers homeowners' association assessment liens, foreclosure, and lien priority against other liens. It does not set the priority order of statutes, CC&Rs, bylaws, and rules. The visible text also stops before subsection (9), so it does not show that subsection supporti"
                     },
                     "candidates": [
                         {
@@ -479,19 +479,19 @@
                 "at": "2026-09-30T22:57:09-07:00",
                 "outcome": "replacements_share_defect",
                 "found": [
-                    "Neb. Rev. Stat. § 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)"
+                    "Neb. Rev. Stat. \u00a7 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)"
                 ]
             },
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-860 (Nebraska Condominium Act, Unit owners association; powers)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-860 (Nebraska Condominium Act, Unit owners association; powers)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-860",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
-            "notes": "Section 76-860 lists the powers of a unit owners association under the Nebraska Condominium Act. These include adopting and amending bylaws and rules, regulating common elements, and exercising powers of comparable legal entities. They also include imposing late charges and, 'after notice and opportunity to be heard', levying reasonable fines for violations of the declaration, bylaws and rules. The search snippets showed only parts of the section, so I did not confirm the full text. The section covers fines and rulemaking only. It does not address open meetings, records access, sign restrictions or uniform enforcement. Meetings are covered in 76-866, which I did not retrieve. It applies only to condominiums created after Jan. 1, 1984. The separate Condominium Property Act covers earlier condominiums. Neb. Rev. Stat. § 52-2001 covers non-condominium homeowners' associations. Its definition of such an association refers to notice and opportunity to be heard before fines, but it is mainly a lien statute. Nebraska has no general statute for planned-community HOAs that imposes a government-like due-process framework.",
+            "notes": "Section 76-860 lists the powers of a unit owners association under the Nebraska Condominium Act. These include adopting and amending bylaws and rules, regulating common elements, and exercising powers of comparable legal entities. They also include imposing late charges and, 'after notice and opportunity to be heard', levying reasonable fines for violations of the declaration, bylaws and rules. The search snippets showed only parts of the section, so I did not confirm the full text. The section covers fines and rulemaking only. It does not address open meetings, records access, sign restrictions or uniform enforcement. Meetings are covered in 76-866, which I did not retrieve. It applies only to condominiums created after Jan. 1, 1984. The separate Condominium Property Act covers earlier condominiums. Neb. Rev. Stat. \u00a7 52-2001 covers non-condominium homeowners' associations. Its definition of such an association refers to notice and opportunity to be heard before fines, but it is mainly a lien statute. Nebraska has no general statute for planned-community HOAs that imposes a government-like due-process framework.",
             "topic_keys": [
                 "corp_structure/quasi_government"
             ],
@@ -516,7 +516,7 @@
                         "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-860 (Nebraska Condominium Act, Unit owners association; powers)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-860 (Nebraska Condominium Act, Unit owners association; powers)",
                         "sections_observed": [
                             "76-860"
                         ],
@@ -570,13 +570,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-876 (Nebraska Condominium Act, Association records)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-876 (Nebraska Condominium Act, Association records)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-876&print=true",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "e146a6553258f8aada8ab8399b5070a34bb885671c0002e1e445d5cd4267098d",
-            "notes": "Section 76-876 covers the member-requested part of the topic. The association must keep financial records detailed enough to comply with § 76-884. It must make all financial and other records reasonably available for examination by any unit owner and the owner's agents. Owners can examine the records but have no right to copies. The section controls over the Nebraska Nonprofit Corporation Act for condominium owners. It sets no annual-disclosure requirement or deadline. The closest proactive disclosure duty is in § 76-861(c). That subsection requires the executive board to give all unit owners a budget summary within 30 days after adopting a proposed budget. It then requires a ratification meeting 14 to 30 days after the summary is mailed (https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-861&print=true). Pre-1984 condominiums fall under § 76-816, which allows examination of the receipts and expenditures book. I did not retrieve § 76-884. Planned communities and other homeowners' associations are not covered by the Condominium Act. I did not retrieve the Nonprofit Corporation Act provisions that may apply to them.",
+            "notes": "Section 76-876 covers the member-requested part of the topic. The association must keep financial records detailed enough to comply with \u00a7 76-884. It must make all financial and other records reasonably available for examination by any unit owner and the owner's agents. Owners can examine the records but have no right to copies. The section controls over the Nebraska Nonprofit Corporation Act for condominium owners. It sets no annual-disclosure requirement or deadline. The closest proactive disclosure duty is in \u00a7 76-861(c). That subsection requires the executive board to give all unit owners a budget summary within 30 days after adopting a proposed budget. It then requires a ratification meeting 14 to 30 days after the summary is mailed (https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-861&print=true). Pre-1984 condominiums fall under \u00a7 76-816, which allows examination of the receipts and expenditures book. I did not retrieve \u00a7 76-884. Planned communities and other homeowners' associations are not covered by the Condominium Act. I did not retrieve the Nonprofit Corporation Act provisions that may apply to them.",
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
@@ -601,14 +601,14 @@
                         "content_hash": "e146a6553258f8aada8ab8399b5070a34bb885671c0002e1e445d5cd4267098d",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-876 (Nebraska Condominium Act, Association records)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-876 (Nebraska Condominium Act, Association records)",
                         "sections_observed": [
                             "76-876"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 1207,
-                        "excerpt_opening": "76-876. Association records. The association shall keep financial records sufficiently detailed to enable the association to comply with section 76-884. All financial and other records of the association shall be made reasonably available for examination by any unit owner and his or her authorized agents. Source:Laws 1983, LB 433, § 52. Annotations The Nebraska Nonprofit Corporation Act applies br",
+                        "excerpt_opening": "76-876. Association records. The association shall keep financial records sufficiently detailed to enable the association to comply with section 76-884. All financial and other records of the association shall be made reasonably available for examination by any unit owner and his or her authorized agents. Source:Laws 1983, LB 433, \u00a7 52. Annotations The Nebraska Nonprofit Corporation Act applies br",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 76-876 requires the association to keep financial records and make all financial and other records reasonably available for examination by any unit owner. This is a member-requested disclosure (records access) and falls within general disclosures, not resale disclosures. It sets no specific "
                     },
@@ -655,13 +655,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-884 (Resale of unit; information required)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-884 (Resale of unit; information required)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-884",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "d4b92f455b5e31f169a04a7e3346195e3839ae436fe78aa0dac90f01af2b535c",
-            "notes": "Part of the Nebraska Condominium Act. Before conveyance, a unit owner or other person in the business of selling real estate must give the purchaser the declaration (without plats and plans), the bylaws, the association rules, and specified information. That information covers the monthly assessment and any unpaid assessments, other fees, the latest balance sheet and income statement, the current budget, an insurance availability statement, leasehold term, and any threatened or pending litigation. The association must furnish the information in writing within ten days after the owner requests it. The purchaser is not liable for unpaid assessments or fees above the amount the association stated. The section does not apply where a public-offering statement is required, or where an exemption in § 76-878(b) applies, such as a condominium of 25 or fewer units with no development rights. Nebraska has no resale cancellation right comparable to the public-offering-statement right in § 76-883. Applies to condominiums only; HOAs under § 52-2001 have a separate statement-of-unpaid-assessments provision.",
+            "notes": "Part of the Nebraska Condominium Act. Before conveyance, a unit owner or other person in the business of selling real estate must give the purchaser the declaration (without plats and plans), the bylaws, the association rules, and specified information. That information covers the monthly assessment and any unpaid assessments, other fees, the latest balance sheet and income statement, the current budget, an insurance availability statement, leasehold term, and any threatened or pending litigation. The association must furnish the information in writing within ten days after the owner requests it. The purchaser is not liable for unpaid assessments or fees above the amount the association stated. The section does not apply where a public-offering statement is required, or where an exemption in \u00a7 76-878(b) applies, such as a condominium of 25 or fewer units with no development rights. Nebraska has no resale cancellation right comparable to the public-offering-statement right in \u00a7 76-883. Applies to condominiums only; HOAs under \u00a7 52-2001 have a separate statement-of-unpaid-assessments provision.",
             "topic_keys": [
                 "disclosures/resale_disclosure",
                 "reserves/disclosures"
@@ -686,7 +686,7 @@
                         "content_hash": "d4b92f455b5e31f169a04a7e3346195e3839ae436fe78aa0dac90f01af2b535c",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-884 (Resale of unit; information required)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-884 (Resale of unit; information required)",
                         "sections_observed": [
                             "76-884"
                         ],
@@ -724,7 +724,7 @@
                         "content_hash": "d4b92f455b5e31f169a04a7e3346195e3839ae436fe78aa0dac90f01af2b535c",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-884 (Nebraska Condominium Act) - Resale of unit; information required",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-884 (Nebraska Condominium Act) - Resale of unit; information required",
                         "sections_observed": [
                             "76-884"
                         ],
@@ -782,7 +782,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-861 (Nebraska Condominium Act), Executive board; members and officers; powers and duties",
+            "citation": "Neb. Rev. Stat. \u00a7 76-861 (Nebraska Condominium Act), Executive board; members and officers; powers and duties",
             "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-861&print=true",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
@@ -813,7 +813,7 @@
                         "content_hash": "08b35a399c87dd0aa6e178dc1adc49e21040546be12157b965b68b8a8a955809",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-861 (Nebraska Condominium Act), Executive board; members and officers; powers and duties",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-861 (Nebraska Condominium Act), Executive board; members and officers; powers and duties",
                         "sections_observed": [
                             "76-861"
                         ],
@@ -867,13 +867,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-867 (Quorums) – Nebraska Condominium Act",
+            "citation": "Neb. Rev. Stat. \u00a7 76-867 (Quorums) \u2013 Nebraska Condominium Act",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-867&print=true",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "8b46c9806492134d3e2b5a5ae9a7ea8c621e23411de3f0227baf9526e0deebda",
-            "notes": "Subsection (a) says that, unless the bylaws provide otherwise, a quorum is present throughout an association meeting if persons entitled to cast 35% of the votes for electing the executive board are present in person or by proxy at the start of the meeting. Subsection (b) sets the executive board quorum at 50% of board votes, unless the bylaws specify a larger percentage. This applies only to condominium unit owners associations under the Nebraska Condominium Act. I did not retrieve the pages for planned-community HOAs or nonprofit-corporation associations. Their quorum rules would come from the Nebraska Nonprofit Corporation Act and the association's bylaws. A secondary site (buildingboard.com) says the nonprofit default is 10% of the votes to be cast, but I did not verify that against the statute. Under § 76-861(c), a budget is ratified unless a majority of all votes reject it, whether or not a quorum is present.",
+            "notes": "Subsection (a) says that, unless the bylaws provide otherwise, a quorum is present throughout an association meeting if persons entitled to cast 35% of the votes for electing the executive board are present in person or by proxy at the start of the meeting. Subsection (b) sets the executive board quorum at 50% of board votes, unless the bylaws specify a larger percentage. This applies only to condominium unit owners associations under the Nebraska Condominium Act. I did not retrieve the pages for planned-community HOAs or nonprofit-corporation associations. Their quorum rules would come from the Nebraska Nonprofit Corporation Act and the association's bylaws. A secondary site (buildingboard.com) says the nonprofit default is 10% of the votes to be cast, but I did not verify that against the statute. Under \u00a7 76-861(c), a budget is ratified unless a majority of all votes reject it, whether or not a quorum is present.",
             "topic_keys": [
                 "election/quorum"
             ],
@@ -897,7 +897,7 @@
                         "content_hash": "8b46c9806492134d3e2b5a5ae9a7ea8c621e23411de3f0227baf9526e0deebda",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-867 (Quorums) – Nebraska Condominium Act",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-867 (Quorums) \u2013 Nebraska Condominium Act",
                         "sections_observed": [
                             "76-867"
                         ],
@@ -951,13 +951,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act – Association; meetings)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act \u2013 Association; meetings)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-866",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "348befc70aa473b15ad6fc2d0cfa55e5a054c956aca370a8bb9f69028770003c",
-            "notes": "Nebraska has no statute for condominium board elections with first and second notices, candidate nomination periods, or ballot deadlines. The closest provision is § 76-866. It requires an association meeting at least once a year. Notice must be hand-delivered or mailed 10 to 50 days before any meeting, and it must state the time, place and agenda. That covers only the meeting-notice part of an election timeline. The retrieved pages show nothing on candidate nominations or ballot procedures. § 76-861(b) bars the executive board from electing board members, which leaves elections to the unit owners. The print-view page I retrieved for § 76-866 showed only the annual-meeting and special-meeting text, while the standard page showed the notice text. Election details are left to the declaration and bylaws. This applies to condominiums under the Nebraska Condominium Act, not to other homeowners associations.",
+            "notes": "Nebraska has no statute for condominium board elections with first and second notices, candidate nomination periods, or ballot deadlines. The closest provision is \u00a7 76-866. It requires an association meeting at least once a year. Notice must be hand-delivered or mailed 10 to 50 days before any meeting, and it must state the time, place and agenda. That covers only the meeting-notice part of an election timeline. The retrieved pages show nothing on candidate nominations or ballot procedures. \u00a7 76-861(b) bars the executive board from electing board members, which leaves elections to the unit owners. The print-view page I retrieved for \u00a7 76-866 showed only the annual-meeting and special-meeting text, while the standard page showed the notice text. Election details are left to the declaration and bylaws. This applies to condominiums under the Nebraska Condominium Act, not to other homeowners associations.",
             "topic_keys": [
                 "election/timeline"
             ],
@@ -982,7 +982,7 @@
                         "content_hash": "348befc70aa473b15ad6fc2d0cfa55e5a054c956aca370a8bb9f69028770003c",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act – Association; meetings)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act \u2013 Association; meetings)",
                         "sections_observed": [
                             "76-866"
                         ],
@@ -1036,13 +1036,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-860",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
-            "notes": "Subsection (11) lets a condominium association levy reasonable fines for violations of the declaration, bylaws and rules only after notice and opportunity to be heard. The retrieved text does not set out a minimum notice period, hearing procedure, or written-decision requirement, so it covers only part of the topic. Related provisions I retrieved: § 52-2001 (homeowners' association definition, which refers to fines after notice and opportunity to be heard; it excludes condominium associations) and § 21-1947 (Nonprofit Corporation Act, fair and reasonable procedure for suspending or expelling members; 15 days' written notice and a hearing at least 5 days before the effective date are one safe harbor). I saw the § 21-1947 text only through search-result snippets and a 2007 govdocs copy, not the full current page. Nebraska has no general statute prescribing detailed fine hearing procedures for associations.",
+            "notes": "Subsection (11) lets a condominium association levy reasonable fines for violations of the declaration, bylaws and rules only after notice and opportunity to be heard. The retrieved text does not set out a minimum notice period, hearing procedure, or written-decision requirement, so it covers only part of the topic. Related provisions I retrieved: \u00a7 52-2001 (homeowners' association definition, which refers to fines after notice and opportunity to be heard; it excludes condominium associations) and \u00a7 21-1947 (Nonprofit Corporation Act, fair and reasonable procedure for suspending or expelling members; 15 days' written notice and a hearing at least 5 days before the effective date are one safe harbor). I saw the \u00a7 21-1947 text only through search-result snippets and a 2007 govdocs copy, not the full current page. Nebraska has no general statute prescribing detailed fine hearing procedures for associations.",
             "topic_keys": [
                 "enforcement/due_process",
                 "enforcement/fine_schedule"
@@ -1056,7 +1056,7 @@
                     "reasons": [
                         "Cited section located on the retrieved official page.",
                         "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text of § 76-860 lists general association powers (bylaws, budgets, contracts, litigation). The visible portion has no notice-and-hearing requirement before fines, and the text is cut off before any fine-related provision such as item (11)."
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 76-860 lists general association powers (bylaws, budgets, contracts, litigation). The visible portion has no notice-and-hearing requirement before fines, and the text is cut off before any fine-related provision such as item (11)."
                     ],
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-30T22:52:12-07:00",
@@ -1069,7 +1069,7 @@
                         "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
                         "sections_observed": [
                             "76-860"
                         ],
@@ -1078,7 +1078,7 @@
                         "excerpt_chars": 2997,
                         "excerpt_opening": "76-860. Unit owners association; powers. (a) Except as provided in subsection (b) of this section and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenue, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text of § 76-860 lists general association powers (bylaws, budgets, contracts, litigation). The visible portion has no notice-and-hearing requirement before fines, and the text is cut off before any fine-related provision such as item (11)."
+                        "topic_match_reason": "The fetched text of \u00a7 76-860 lists general association powers (bylaws, budgets, contracts, litigation). The visible portion has no notice-and-hearing requirement before fines, and the text is cut off before any fine-related provision such as item (11)."
                     },
                     "candidates": [
                         {
@@ -1107,7 +1107,7 @@
                         "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
                         "sections_observed": [
                             "76-860"
                         ],
@@ -1116,7 +1116,7 @@
                         "excerpt_chars": 2997,
                         "excerpt_opening": "76-860. Unit owners association; powers. (a) Except as provided in subsection (b) of this section and subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenue, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and discharge",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is the start of § 76-860 on association powers, but it is truncated before subsection (11) or any fine-related power. Subsections (1)-(8) say nothing about fine amounts or schedules, so the text shown cannot confirm that the section sets limits or guidance on fines."
+                        "topic_match_reason": "The fetched text is the start of \u00a7 76-860 on association powers, but it is truncated before subsection (11) or any fine-related power. Subsections (1)-(8) say nothing about fine amounts or schedules, so the text shown cannot confirm that the section sets limits or guidance on fines."
                     },
                     "candidates": [
                         {
@@ -1165,13 +1165,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act – General standards for directors)",
+            "citation": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act \u2013 General standards for directors)",
             "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-1986",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
-            "notes": "Nebraska has no HOA-specific business judgment rule statute. Incorporated HOAs fall under the Nonprofit Corporation Act, and § 21-1986 is the closest fit. Subsection (a) requires directors to act in good faith, with the care an ordinarily prudent person in a like position would use, and in a manner they reasonably believe is in the corporation's best interests. Subsection (b) lets directors rely on reports from officers, counsel, accountants, or committees. Subsection (c) says a director does not act in good faith if they have knowledge that makes that reliance unwarranted. Subsection (d) says a director who complies is not liable. Subsection (e) says a director is not a trustee of the corporation or its property. Together these supply the protection and its limits, but the section does not use the phrase 'business judgment rule'. It applies to HOAs only if they are incorporated as nonprofits. Condominium executive boards are under § 76-861(a), which I saw only in a search snippet and did not retrieve in full. It requires ordinary and reasonable care.",
+            "notes": "Nebraska has no HOA-specific business judgment rule statute. Incorporated HOAs fall under the Nonprofit Corporation Act, and \u00a7 21-1986 is the closest fit. Subsection (a) requires directors to act in good faith, with the care an ordinarily prudent person in a like position would use, and in a manner they reasonably believe is in the corporation's best interests. Subsection (b) lets directors rely on reports from officers, counsel, accountants, or committees. Subsection (c) says a director does not act in good faith if they have knowledge that makes that reliance unwarranted. Subsection (d) says a director who complies is not liable. Subsection (e) says a director is not a trustee of the corporation or its property. Together these supply the protection and its limits, but the section does not use the phrase 'business judgment rule'. It applies to HOAs only if they are incorporated as nonprofits. Condominium executive boards are under \u00a7 76-861(a), which I saw only in a search snippet and did not retrieve in full. It requires ordinary and reasonable care.",
             "topic_keys": [
                 "fiduciary/business_judgment",
                 "fiduciary/due_diligence",
@@ -1197,7 +1197,7 @@
                         "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act – General standards for directors)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act \u2013 General standards for directors)",
                         "sections_observed": [
                             "21-1986"
                         ],
@@ -1235,7 +1235,7 @@
                         "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act) — General standards for directors",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act) \u2014 General standards for directors",
                         "sections_observed": [
                             "21-1986"
                         ],
@@ -1272,7 +1272,7 @@
                         "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act – General standards for directors)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act \u2013 General standards for directors)",
                         "sections_observed": [
                             "21-1986"
                         ],
@@ -1281,7 +1281,7 @@
                         "excerpt_chars": 2081,
                         "excerpt_opening": "21-1986. General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a member of a committee: (1) In good faith; (2) With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) In a manner he or she reasonably believes to be in the best interests of the corporation. (b) In disc",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, Neb. Rev. Stat. § 21-1986, sets out the general standards for directors of nonprofit corporations, including the duty to act in good faith and with the care an ordinarily prudent person in a like position would exercise. That is the director duty of care standard the topic asks "
+                        "topic_match_reason": "The fetched section, Neb. Rev. Stat. \u00a7 21-1986, sets out the general standards for directors of nonprofit corporations, including the duty to act in good faith and with the care an ordinarily prudent person in a like position would exercise. That is the director duty of care standard the topic asks "
                     },
                     "candidates": [
                         {
@@ -1330,19 +1330,19 @@
                 "at": "2026-09-30T22:57:24-07:00",
                 "outcome": "replacements_share_defect",
                 "found": [
-                    "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)"
+                    "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)"
                 ]
             },
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act), Director; conflict of interest",
+            "citation": "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act), Director; conflict of interest",
             "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-1987",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "732f5b5d65f7fde02297607c3911ebae44299d5b807231703b9b2102fa24348e",
-            "notes": "Section 21-1987 covers director conflict-of-interest (self-dealing) transactions for nonprofit corporations. A transaction in which a director has a direct or indirect interest is not voidable, and creates no director liability, if it was fair when entered into or was approved under subsections (b) or (c). Approval requires disclosure of the material facts and the director's interest, and a vote of a majority of the disinterested directors. A single director cannot approve a transaction. Subsection (g) lets the articles, bylaws, or a board resolution add stricter requirements. I found no HOA-specific Nebraska statute on this topic in my searches. The section applies to an HOA only if it is incorporated as a Nebraska nonprofit corporation. It does not reach unincorporated associations. The Nebraska Attorney General's nonprofit guidance page also cites § 21-1987 for conflict-of-interest transactions. The general director duties (good faith, care, best interests of the corporation) are in related sections 21-1986 to 21-1989, which I did not retrieve.",
+            "notes": "Section 21-1987 covers director conflict-of-interest (self-dealing) transactions for nonprofit corporations. A transaction in which a director has a direct or indirect interest is not voidable, and creates no director liability, if it was fair when entered into or was approved under subsections (b) or (c). Approval requires disclosure of the material facts and the director's interest, and a vote of a majority of the disinterested directors. A single director cannot approve a transaction. Subsection (g) lets the articles, bylaws, or a board resolution add stricter requirements. I found no HOA-specific Nebraska statute on this topic in my searches. The section applies to an HOA only if it is incorporated as a Nebraska nonprofit corporation. It does not reach unincorporated associations. The Nebraska Attorney General's nonprofit guidance page also cites \u00a7 21-1987 for conflict-of-interest transactions. The general director duties (good faith, care, best interests of the corporation) are in related sections 21-1986 to 21-1989, which I did not retrieve.",
             "topic_keys": [
                 "fiduciary/duty_of_loyalty"
             ],
@@ -1366,7 +1366,7 @@
                         "content_hash": "732f5b5d65f7fde02297607c3911ebae44299d5b807231703b9b2102fa24348e",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act), Director; conflict of interest",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act), Director; conflict of interest",
                         "sections_observed": [
                             "21-1987"
                         ],
@@ -1420,13 +1420,13 @@
                 "at": "2026-09-30T22:58:09-07:00",
                 "outcome": "replacements_share_defect",
                 "found": [
-                    "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act) – Director; conflict of interest"
+                    "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act) \u2013 Director; conflict of interest"
                 ]
             },
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act), Association; meetings",
+            "citation": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act), Association; meetings",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-866&print=true",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
@@ -1457,7 +1457,7 @@
                         "content_hash": "258420bc54c743fd055f53468b8e72933a3c8e65dccb71c67892bd33f137aab7",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act), Association; meetings",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act), Association; meetings",
                         "sections_observed": [
                             "76-866"
                         ],
@@ -1511,7 +1511,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting, or conduct it, by any means of communication that lets all participating members hear each other simultaneously. A member who participates this way is deemed present.",
+            "citation": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting, or conduct it, by any means of communication that lets all participating members hear each other simultaneously. A member who participates this way is deemed present.",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951&print=true",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
@@ -1542,7 +1542,7 @@
                         "content_hash": "90a24dc9e03aff5453063ff39091536266256be244076af65dd19d53c346ff3b",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). The Nebraska Condominium Act has no remote-meeting provision, so this is the closest governing statute. It applies to associations incorporated as nonprofits.",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). The Nebraska Condominium Act has no remote-meeting provision, so this is the closest governing statute. It applies to associations incorporated as nonprofits.",
                         "sections_observed": [
                             "21-1951"
                         ],
@@ -1577,7 +1577,7 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). The Nebraska Condominium Act has no remote-meeting provision, so this is the closest governing statute. It applies to associations incorporated as nonprofits..",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act, annual and regular meetings). The Nebraska Condominium Act has no remote-meeting provision, so this is the closest governing statute. It applies to associations incorporated as nonprofits..",
             "admission_rejected_at": "2026-09-30T22:58:37-07:00",
             "admission_rejected_by": "auto_repair",
             "admission_restored_at": "",
@@ -1600,13 +1600,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-842(a)(10) (Nebraska Condominium Act – Declaration; contents)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act \u2013 Declaration; contents)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-842",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "598c5c381dcfda380133076ae17b975eb0de26525d8c1012d87ff59508b5c6f4",
-            "notes": "The official page shows that for a condominium project with more than fifteen units (exclusive of common area), the declaration must include an engineer- or architect-prepared preventive-maintenance plan. The plan must include depreciation studies and reserve analyses, an annually updated five-year capital plan, and minimum financial reserves based on the reserve analyses. Nebraska sets no statutory percent-funded or minimum contribution formula. The required reserve level is whatever the declaration sets. The requirement covers only condominiums with more than 15 units. It does not cover smaller condominiums or non-condominium planned communities. Secondary sources say planned communities have no dedicated statute. I did not retrieve § 76-860(a)(2), which only authorizes the association to adopt budgets that include reserves, or § 76-827, which defines common expenses to include allocations to reserves. Neither imposes a funding level. The official page was only partly displayed in the search results. Subsection numbering varies slightly across publishers: FindLaw lists the last item as (11), while the official page and a legislative amendment text show (10).",
+            "notes": "The official page shows that for a condominium project with more than fifteen units (exclusive of common area), the declaration must include an engineer- or architect-prepared preventive-maintenance plan. The plan must include depreciation studies and reserve analyses, an annually updated five-year capital plan, and minimum financial reserves based on the reserve analyses. Nebraska sets no statutory percent-funded or minimum contribution formula. The required reserve level is whatever the declaration sets. The requirement covers only condominiums with more than 15 units. It does not cover smaller condominiums or non-condominium planned communities. Secondary sources say planned communities have no dedicated statute. I did not retrieve \u00a7 76-860(a)(2), which only authorizes the association to adopt budgets that include reserves, or \u00a7 76-827, which defines common expenses to include allocations to reserves. Neither imposes a funding level. The official page was only partly displayed in the search results. Subsection numbering varies slightly across publishers: FindLaw lists the last item as (11), while the official page and a legislative amendment text show (10).",
             "topic_keys": [
                 "reserves/funding_standard"
             ],
@@ -1631,7 +1631,7 @@
                         "content_hash": "598c5c381dcfda380133076ae17b975eb0de26525d8c1012d87ff59508b5c6f4",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-842(a)(10) (Nebraska Condominium Act – Declaration; contents)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act \u2013 Declaration; contents)",
                         "sections_observed": [
                             "76-842"
                         ],
@@ -1685,13 +1685,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-842(a)(10) (Nebraska Condominium Act, declaration contents)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act, declaration contents)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-842&print=true",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "6bc88d1750ac86e4f73edeacd16bd29abf14f9f6d0ba4f64fdd16504eb69f19f",
-            "notes": "Section 76-842(a)(10) says the declaration of a condominium project with more than fifteen units, excluding common area, must contain a preventive-maintenance plan prepared by a licensed engineer or architect. The plan must cover the condominium and all common elements. It must include depreciation studies and reserve analyses, an annually updated five-year capital plan, and minimum financial reserves based on the reserve analyses. This is a declaration-content requirement, not a stand-alone reserve study mandate. It sets no fixed study frequency (such as every three years) and no on-site inspection or preparer-qualification rules beyond a licensed engineer or architect. It does not apply to condominiums with 15 or fewer units. It also does not cover non-condominium HOAs. The only sources I found saying Nebraska has no general statutory reserve-study mandate were secondary sites, not official ones. I retrieved only the print-view page of § 76-842 from the Nebraska Legislature, and it was truncated after subsection (a).",
+            "notes": "Section 76-842(a)(10) says the declaration of a condominium project with more than fifteen units, excluding common area, must contain a preventive-maintenance plan prepared by a licensed engineer or architect. The plan must cover the condominium and all common elements. It must include depreciation studies and reserve analyses, an annually updated five-year capital plan, and minimum financial reserves based on the reserve analyses. This is a declaration-content requirement, not a stand-alone reserve study mandate. It sets no fixed study frequency (such as every three years) and no on-site inspection or preparer-qualification rules beyond a licensed engineer or architect. It does not apply to condominiums with 15 or fewer units. It also does not cover non-condominium HOAs. The only sources I found saying Nebraska has no general statutory reserve-study mandate were secondary sites, not official ones. I retrieved only the print-view page of \u00a7 76-842 from the Nebraska Legislature, and it was truncated after subsection (a).",
             "topic_keys": [
                 "reserves/study_requirement"
             ],
@@ -1717,7 +1717,7 @@
                         "content_hash": "6bc88d1750ac86e4f73edeacd16bd29abf14f9f6d0ba4f64fdd16504eb69f19f",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-842(a)(10) (Nebraska Condominium Act, declaration contents)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act, declaration contents)",
                         "sections_observed": [
                             "76-842"
                         ],
@@ -1771,13 +1771,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-860(a)(1) (Nebraska Condominium Act – Unit owners association; powers)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-860(a)(1) (Nebraska Condominium Act \u2013 Unit owners association; powers)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-860",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
-            "notes": "Section 76-860(a)(1) lets a condominium association, subject to the declaration, adopt and amend bylaws and rules and regulations. The pages I retrieved show no notice, comment, waiting-period or owner-petition steps for adopting or amending rules. So the procedure is left to the declaration and bylaws. Section 76-854 covers amending the declaration, not rules. The Act applies to condominiums created after Jan 1, 1984. Older condominiums fall under the Condominium Property Act (§§ 76-801 to 76-823). I found no Nebraska statute on rule-amendment procedure for non-condominium HOAs. A Homeowner Association Act bill (LB973) was introduced but I did not treat it as law.",
+            "notes": "Section 76-860(a)(1) lets a condominium association, subject to the declaration, adopt and amend bylaws and rules and regulations. The pages I retrieved show no notice, comment, waiting-period or owner-petition steps for adopting or amending rules. So the procedure is left to the declaration and bylaws. Section 76-854 covers amending the declaration, not rules. The Act applies to condominiums created after Jan 1, 1984. Older condominiums fall under the Condominium Property Act (\u00a7\u00a7 76-801 to 76-823). I found no Nebraska statute on rule-amendment procedure for non-condominium HOAs. A Homeowner Association Act bill (LB973) was introduced but I did not treat it as law.",
             "topic_keys": [
                 "rules/amendment_procedures"
             ],
@@ -1802,7 +1802,7 @@
                         "content_hash": "b389488c42e18527d3deded3e8f258aa338cbf6baeab84045633f4a3d0476af6",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-860(a)(1) (Nebraska Condominium Act – Unit owners association; powers)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-860(a)(1) (Nebraska Condominium Act \u2013 Unit owners association; powers)",
                         "sections_observed": [
                             "76-860"
                         ],
@@ -1856,13 +1856,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 76-836 (Nebraska Condominium Act: obligation of good faith)",
+            "citation": "Neb. Rev. Stat. \u00a7 76-836 (Nebraska Condominium Act: obligation of good faith)",
             "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=76-836",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "f9d0703651a8cae7fd8b62e34801726f0313cac9d59eace87ef360a6511023c9",
-            "notes": "Section 76-836 says every contract governed by sections 76-825 to 76-894 imposes an obligation of good faith in its performance. That is the closest general provision I found, but it does not expressly require uniform, non-arbitrary or non-capricious enforcement of rules, and it does not mention selective enforcement or waiver. Section 76-861(a)–(g) is narrower. It says successor boards after declarant control may not discriminate nor act arbitrarily with respect to units still owned by a declarant, and it requires board members to exercise ordinary and reasonable care (https://nebraskalegislature.gov/laws/statutes.php?statute=76-861). Nebraska's Condominium Act applies only to condominiums, and my searches found no equivalent statute for non-condominium homeowners' associations. Any broader consistent-enforcement duty probably comes from the declaration or case law rather than from a statute.",
+            "notes": "Section 76-836 says every contract governed by sections 76-825 to 76-894 imposes an obligation of good faith in its performance. That is the closest general provision I found, but it does not expressly require uniform, non-arbitrary or non-capricious enforcement of rules, and it does not mention selective enforcement or waiver. Section 76-861(a)\u2013(g) is narrower. It says successor boards after declarant control may not discriminate nor act arbitrarily with respect to units still owned by a declarant, and it requires board members to exercise ordinary and reasonable care (https://nebraskalegislature.gov/laws/statutes.php?statute=76-861). Nebraska's Condominium Act applies only to condominiums, and my searches found no equivalent statute for non-condominium homeowners' associations. Any broader consistent-enforcement duty probably comes from the declaration or case law rather than from a statute.",
             "topic_keys": [
                 "rules/enforcement_consistency"
             ],
@@ -1887,14 +1887,14 @@
                         "content_hash": "f9d0703651a8cae7fd8b62e34801726f0313cac9d59eace87ef360a6511023c9",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 76-836 (Nebraska Condominium Act: obligation of good faith)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 76-836 (Nebraska Condominium Act: obligation of good faith)",
                         "sections_observed": [
                             "76-836"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 438,
-                        "excerpt_opening": "76-836. Obligation of good faith. Every contract governed by sections 76-825 to 76-894 imposes an obligation of good faith in its performance. Source Laws 1983, LB 433, § 12. View Statute 76-835.01 Chapter 76 Index View Statute76-837 Frequent Questions Americans with Disabilities Act Notice Privacy Policy Glossary of Terms Contact Us Disclaimer OFFICIAL NEBRASKA GOVERNMENT WEBSITE Copyright © Nebr",
+                        "excerpt_opening": "76-836. Obligation of good faith. Every contract governed by sections 76-825 to 76-894 imposes an obligation of good faith in its performance. Source Laws 1983, LB 433, \u00a7 12. View Statute 76-835.01 Chapter 76 Index View Statute76-837 Frequent Questions Americans with Disabilities Act Notice Privacy Policy Glossary of Terms Contact Us Disclaimer OFFICIAL NEBRASKA GOVERNMENT WEBSITE Copyright \u00a9 Nebr",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 76-836 only imposes a general obligation of good faith in performing contracts under the Condominium Act. It says nothing about uniform, non-arbitrary, or non-capricious rule enforcement. It might support such a principle indirectly, but it does not address enforcement consistency."
                     },
@@ -1941,13 +1941,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat § 76-873",
+            "citation": "Neb. Rev. Stat \u00a7 76-873",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-873",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "aae1c4ac9fab84c3e88f91ec787ac002a0d53891d728e353b2e8f5216ead176b",
-            "notes": "Narrowed on 2026-09-30 from: Neb. Rev. Stat. § 76-873 (Nebraska Condominium Act) – Assessment for common expenses — The retrieved text of § 76-873 covers how common expense assessments are made. The declarant pays until the association assesses. Assessments must then be made at least annually and, once owners other than the declarant elect one-third of the executive board, must be based on an annually adopted budget. Common expenses are assessed by the declaration's allocations, with limited-common-element and benefited-unit exceptions. Past-due assessments bear interest at the association's rate, capped at 18% a year. The section applies to condominiums, mainly those created after Jan 1, 1984. Older condominiums fall under the Condominium Property Act (e.g., § 76-817). The retrieved text does not include an owner-notice requirement for assessments. I found no general Nebraska statute on assessment notice for non-condominium HOAs. The only related HOA statute is § 52-2001, on liens and payment statements, which I did not retrieve. Lien provisions are in § 76-874, which I retrieved.",
+            "notes": "Narrowed on 2026-09-30 from: Neb. Rev. Stat. \u00a7 76-873 (Nebraska Condominium Act) \u2013 Assessment for common expenses \u2014 The retrieved text of \u00a7 76-873 covers how common expense assessments are made. The declarant pays until the association assesses. Assessments must then be made at least annually and, once owners other than the declarant elect one-third of the executive board, must be based on an annually adopted budget. Common expenses are assessed by the declaration's allocations, with limited-common-element and benefited-unit exceptions. Past-due assessments bear interest at the association's rate, capped at 18% a year. The section applies to condominiums, mainly those created after Jan 1, 1984. Older condominiums fall under the Condominium Property Act (e.g., \u00a7 76-817). The retrieved text does not include an owner-notice requirement for assessments. I found no general Nebraska statute on assessment notice for non-condominium HOAs. The only related HOA statute is \u00a7 52-2001, on liens and payment statements, which I did not retrieve. Lien provisions are in \u00a7 76-874, which I retrieved.",
             "topic_keys": [
                 "assessments/general_and_notices"
             ],
@@ -1971,7 +1971,7 @@
                         "content_hash": "aae1c4ac9fab84c3e88f91ec787ac002a0d53891d728e353b2e8f5216ead176b",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat § 76-873",
+                        "citation_claimed": "Neb. Rev. Stat \u00a7 76-873",
                         "sections_observed": [
                             "76-873"
                         ],
@@ -2021,13 +2021,13 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)",
+            "citation": "Neb. Rev. Stat. \u00a7 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=52-2001",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "9d9abbf0f86fd06d725c310c1e6faa5b52687fa0703f41e54520148c6c319698",
-            "notes": "Retrieved from the Nebraska Legislature's official statute site. Subsection (9) sets the priority for homeowners' associations. The declaration prevails over bylaws, rules, regulations and other association agreements. The statute prevails over the declaration only to the extent of § 52-2001 itself. It does not rank bylaws against rules, and it does not give a general rule that all statutes override the declaration. The definition in § 52-2001 excludes condominium associations. Those are governed by the separate Condominium Property Act (§§ 76-801 to 76-824) and Nebraska Condominium Act (§§ 76-825 to 76-894). The range search I retrieved lists § 76-840, 'Construction and validity of declaration and bylaws'. I did not retrieve that section's text, so I have not relied on it.",
+            "notes": "Retrieved from the Nebraska Legislature's official statute site. Subsection (9) sets the priority for homeowners' associations. The declaration prevails over bylaws, rules, regulations and other association agreements. The statute prevails over the declaration only to the extent of \u00a7 52-2001 itself. It does not rank bylaws against rules, and it does not give a general rule that all statutes override the declaration. The definition in \u00a7 52-2001 excludes condominium associations. Those are governed by the separate Condominium Property Act (\u00a7\u00a7 76-801 to 76-824) and Nebraska Condominium Act (\u00a7\u00a7 76-825 to 76-894). The range search I retrieved lists \u00a7 76-840, 'Construction and validity of declaration and bylaws'. I did not retrieve that section's text, so I have not relied on it.",
             "topic_keys": [
                 "corp_structure/governing_hierarchy"
             ],
@@ -2040,7 +2040,7 @@
                     "reasons": [
                         "Cited section located on the retrieved official page.",
                         "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text of § 52-2001 covers homeowners' association liens, foreclosure, and lien priority. The excerpt ends in subsection (2) and never reaches subsection (9) or any provision saying the declaration prevails over bylaws or rules, so it does not support the governing-hierarchy claim."
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 52-2001 covers homeowners' association liens, foreclosure, and lien priority. The excerpt ends in subsection (2) and never reaches subsection (9) or any provision saying the declaration prevails over bylaws or rules, so it does not support the governing-hierarchy claim."
                     ],
                     "admission_status": "admitted",
                     "discovered_at": "2026-09-30T22:57:08-07:00",
@@ -2053,7 +2053,7 @@
                         "content_hash": "9d9abbf0f86fd06d725c310c1e6faa5b52687fa0703f41e54520148c6c319698",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)",
                         "sections_observed": [
                             "52-2001"
                         ],
@@ -2062,7 +2062,7 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "52-2001. Lien; foreclosure; notice; priority; costs and attorney's fees; homeowners' association; furnish statement; restrictions on lien; payments to escrow account; use. (1) A homeowners' association has a lien on a member's real estate for any assessment levied against real estate from the time the assessment becomes due and a notice containing the dollar amount of such lien is recorded in the ",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text of § 52-2001 covers homeowners' association liens, foreclosure, and lien priority. The excerpt ends in subsection (2) and never reaches subsection (9) or any provision saying the declaration prevails over bylaws or rules, so it does not support the governing-hierarchy claim."
+                        "topic_match_reason": "The fetched text of \u00a7 52-2001 covers homeowners' association liens, foreclosure, and lien priority. The excerpt ends in subsection (2) and never reaches subsection (9) or any provision saying the declaration prevails over bylaws or rules, so it does not support the governing-hierarchy claim."
                     },
                     "candidates": [
                         {
@@ -2107,19 +2107,19 @@
                 "at": "2026-09-30T22:57:09-07:00",
                 "outcome": "replacements_share_defect",
                 "found": [
-                    "Neb. Rev. Stat. § 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)"
+                    "Neb. Rev. Stat. \u00a7 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)"
                 ]
             },
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)",
+            "citation": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1986",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
-            "notes": "Nebraska has no general HOA act, so incorporated HOAs fall under the Nonprofit Corporation Act. The search snippets of § 21-1986 show these provisions. A director must act in good faith, with the care an ordinarily prudent person in a like position would use, and in a manner reasonably believed to be in the corporation's best interests. A director may rely on information from officers, employees, counsel, accountants and committees. That reliance is unavailable if the director has knowledge that makes it unwarranted. A director who complies with the section is not liable to the corporation, a member or anyone else. Directors are not deemed trustees. The statute does not use the phrase 'business judgment rule'; this protection is the statutory equivalent. For condominium associations, § 76-861(a) separately requires board members and officers to use ordinary and reasonable care. The for-profit counterpart is § 21-2,102. I retrieved only snippets of the official page, not its full text, and the subsection (a)(2) and (a)(3) wording comes mainly from the official print snippet and FindLaw.",
+            "notes": "Nebraska has no general HOA act, so incorporated HOAs fall under the Nonprofit Corporation Act. The search snippets of \u00a7 21-1986 show these provisions. A director must act in good faith, with the care an ordinarily prudent person in a like position would use, and in a manner reasonably believed to be in the corporation's best interests. A director may rely on information from officers, employees, counsel, accountants and committees. That reliance is unavailable if the director has knowledge that makes it unwarranted. A director who complies with the section is not liable to the corporation, a member or anyone else. Directors are not deemed trustees. The statute does not use the phrase 'business judgment rule'; this protection is the statutory equivalent. For condominium associations, \u00a7 76-861(a) separately requires board members and officers to use ordinary and reasonable care. The for-profit counterpart is \u00a7 21-2,102. I retrieved only snippets of the official page, not its full text, and the subsection (a)(2) and (a)(3) wording comes mainly from the official print snippet and FindLaw.",
             "topic_keys": [
                 "fiduciary/business_judgment",
                 "fiduciary/due_diligence",
@@ -2145,7 +2145,7 @@
                         "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)",
                         "sections_observed": [
                             "21-1986"
                         ],
@@ -2183,7 +2183,7 @@
                         "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)",
                         "sections_observed": [
                             "21-1986"
                         ],
@@ -2220,7 +2220,7 @@
                         "content_hash": "8e393560f962ebbe8e0664a0e767116ee7bd04a0f81e854829f73aa859ca8821",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act – General standards for directors)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act \u2013 General standards for directors)",
                         "sections_observed": [
                             "21-1986"
                         ],
@@ -2229,7 +2229,7 @@
                         "excerpt_chars": 2081,
                         "excerpt_opening": "21-1986. General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a member of a committee: (1) In good faith; (2) With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) In a manner he or she reasonably believes to be in the best interests of the corporation. (b) In disc",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, Neb. Rev. Stat. § 21-1986, sets the general standards for directors of a nonprofit corporation. It requires directors to act in good faith, with the care an ordinarily prudent person in a like position would exercise, and in the corporation's best interests. That is the duty-of-"
+                        "topic_match_reason": "The fetched section, Neb. Rev. Stat. \u00a7 21-1986, sets the general standards for directors of a nonprofit corporation. It requires directors to act in good faith, with the care an ordinarily prudent person in a like position would exercise, and in the corporation's best interests. That is the duty-of-"
                     },
                     "candidates": [
                         {
@@ -2278,13 +2278,13 @@
                 "at": "2026-09-30T22:57:24-07:00",
                 "outcome": "replacements_share_defect",
                 "found": [
-                    "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)"
+                    "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act, General standards for directors)"
                 ]
             },
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act) – Director; conflict of interest",
+            "citation": "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act) \u2013 Director; conflict of interest",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1987",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
@@ -2314,7 +2314,7 @@
                         "content_hash": "732f5b5d65f7fde02297607c3911ebae44299d5b807231703b9b2102fa24348e",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act) – Director; conflict of interest",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act) \u2013 Director; conflict of interest",
                         "sections_observed": [
                             "21-1987"
                         ],
@@ -2323,7 +2323,7 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "21-1987. Director; conflict of interest. (a) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable or the basis for imposing liability on the director if the transaction was fair at the time it was entered into or is approved as provided in subsection (b) ",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section (Neb. Rev. Stat. § 21-1987) governs director conflict-of-interest transactions in nonprofit corporations, including when such self-dealing transactions are voidable or subject to liability and how they may be approved. This directly addresses conflict-of-interest avoidance and se"
+                        "topic_match_reason": "The fetched section (Neb. Rev. Stat. \u00a7 21-1987) governs director conflict-of-interest transactions in nonprofit corporations, including when such self-dealing transactions are voidable or subject to liability and how they may be approved. This directly addresses conflict-of-interest avoidance and se"
                     },
                     "candidates": [
                         {
@@ -2368,19 +2368,19 @@
                 "at": "2026-09-30T22:58:09-07:00",
                 "outcome": "replacements_share_defect",
                 "found": [
-                    "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act) – Director; conflict of interest"
+                    "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act) \u2013 Director; conflict of interest"
                 ]
             },
             "authority_tier": "official"
         },
         {
-            "citation": "Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act), Annual and regular meetings. Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting by any means of communication that lets all participants hear each other simultaneously. A member taking part this way is deemed present.",
+            "citation": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act), Annual and regular meetings. Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting by any means of communication that lets all participants hear each other simultaneously. A member taking part this way is deemed present.",
             "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951",
             "last_verified": "2026-09-30T23:54:18-07:00",
             "last_change_check": "2026-09-30T23:54:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
-            "notes": "The Nebraska Condominium Act (§§ 76-825 to 76-894, including § 76-866 on association meetings) has no virtual-meeting provision in the pages I retrieved. A secondary source, BuildingBoard, says the same. I did not retrieve the full text of § 76-866. Section 21-1951 applies only to associations incorporated as nonprofit corporations with members, and it covers annual and regular member meetings only. It has no hybrid-meeting, platform, identity-verification, or voting-opportunity requirements. Board meetings of nonprofit associations are covered separately by § 21-295(b), and I retrieved that page. Section 21-261 (remote participation with verification measures) applies to business-corporation shareholders, not to HOAs. A homeowner-association bill, LB973, was introduced in the 106th Legislature, but it is a bill and not codified law. Nebraska has no general HOA statute. The § 21-1951 text above comes from the print-view page. The search snippet of the standard page shows only part of the text.",
+            "notes": "The Nebraska Condominium Act (\u00a7\u00a7 76-825 to 76-894, including \u00a7 76-866 on association meetings) has no virtual-meeting provision in the pages I retrieved. A secondary source, BuildingBoard, says the same. I did not retrieve the full text of \u00a7 76-866. Section 21-1951 applies only to associations incorporated as nonprofit corporations with members, and it covers annual and regular member meetings only. It has no hybrid-meeting, platform, identity-verification, or voting-opportunity requirements. Board meetings of nonprofit associations are covered separately by \u00a7 21-295(b), and I retrieved that page. Section 21-261 (remote participation with verification measures) applies to business-corporation shareholders, not to HOAs. A homeowner-association bill, LB973, was introduced in the 106th Legislature, but it is a bill and not codified law. Nebraska has no general HOA statute. The \u00a7 21-1951 text above comes from the print-view page. The search snippet of the standard page shows only part of the text.",
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
@@ -2405,7 +2405,7 @@
                         "content_hash": "8563a465fc3a3483fec8dfe82cb54fd232384ac26efc42e0ac8ac1a1170e8025",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act – Annual and regular meetings)",
+                        "citation_claimed": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act \u2013 Annual and regular meetings)",
                         "sections_observed": [
                             "21-1951"
                         ],
@@ -2440,7 +2440,7 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act – Annual and regular meetings).",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act \u2013 Annual and regular meetings).",
             "admission_rejected_at": "2026-09-30T23:28:07-07:00",
             "admission_rejected_by": "auto_repair",
             "admission_restored_at": "",
@@ -2482,7 +2482,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-848 (Nebraska Condominium Act – Alteration of units), subsection (2)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-848 (Nebraska Condominium Act \u2013 Alteration of units), subsection (2)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2510,7 +2510,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-873 (Nebraska Condominium Act) – Assessment for common expenses",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-873 (Nebraska Condominium Act) \u2013 Assessment for common expenses",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2524,7 +2524,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-861(c) (Nebraska Condominium Act), read with § 76-873(a) on annual assessments based on an annually adopted budget",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-861(c) (Nebraska Condominium Act), read with \u00a7 76-873(a) on annual assessments based on an annually adopted budget",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2538,7 +2538,7 @@
             "status": "no_authority_found",
             "reason_code": "no_relevant_section",
             "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Neb. Rev. Stat. § 76-873 (Nebraska Condominium Act – Assessment for common expenses)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-873 (Nebraska Condominium Act \u2013 Assessment for common expenses)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2552,7 +2552,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-859 (Nebraska Condominium Act, Unit owners association; organization)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-859 (Nebraska Condominium Act, Unit owners association; organization)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2565,8 +2565,8 @@
         "corp_structure/governing_hierarchy": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text of § 52-2001 covers homeowners' association assessment liens, foreclosure, and lien priority against other liens. It does not set the priority order of statutes, CC&Rs, bylaws, and rules. The visible text also stops before subsection (9), so it does not show that subsection supporting this topic.",
-            "citation_proposed": "Neb. Rev. Stat. § 52-2001(9)",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text of \u00a7 52-2001 covers homeowners' association assessment liens, foreclosure, and lien priority against other liens. It does not set the priority order of statutes, CC&Rs, bylaws, and rules. The visible text also stops before subsection (9), so it does not show that subsection supporting this topic.",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 52-2001(9)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2580,7 +2580,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-860 (Nebraska Condominium Act, Unit owners association; powers)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-860 (Nebraska Condominium Act, Unit owners association; powers)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2594,7 +2594,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-876 (Nebraska Condominium Act, Association records)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-876 (Nebraska Condominium Act, Association records)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2608,7 +2608,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-884 (Resale of unit; information required)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-884 (Resale of unit; information required)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2621,8 +2621,8 @@
         "election/ballot_requirements": {
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
-            "detail": "I found no Nebraska statute that requires secret ballots, double envelopes, or mail-ballot procedures for HOA or condominium elections. Section 76-868 is the closest condominium voting provision I retrieved. It covers votes by multiple owners of one unit, proxies, lessee votes, and the bar on votes for association-owned units. It says nothing about ballots. The Nebraska Nonprofit Corporation Act (Neb. Rev. Stat. ch. 21, art. 19) may allow written-ballot voting for incorporated associations. I did not retrieve that section from an official site, so I am not citing it. The official page I did retrieve in that Act, § 21-1917, covers court-ordered written ballots only. A 2020 homeowner association bill (LB973) proposed paper-ballot rules, but it was only a bill and is not codified law.",
-            "citation_proposed": "Neb. Rev. Stat. § 76-868 (Nebraska Condominium Act, Voting; proxies)",
+            "detail": "I found no Nebraska statute that requires secret ballots, double envelopes, or mail-ballot procedures for HOA or condominium elections. Section 76-868 is the closest condominium voting provision I retrieved. It covers votes by multiple owners of one unit, proxies, lessee votes, and the bar on votes for association-owned units. It says nothing about ballots. The Nebraska Nonprofit Corporation Act (Neb. Rev. Stat. ch. 21, art. 19) may allow written-ballot voting for incorporated associations. I did not retrieve that section from an official site, so I am not citing it. The official page I did retrieve in that Act, \u00a7 21-1917, covers court-ordered written ballots only. A 2020 homeowner association bill (LB973) proposed paper-ballot rules, but it was only a bill and is not codified law.",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-868 (Nebraska Condominium Act, Voting; proxies)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
@@ -2636,7 +2636,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-861 (Nebraska Condominium Act), Executive board; members and officers; powers and duties",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-861 (Nebraska Condominium Act), Executive board; members and officers; powers and duties",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2664,7 +2664,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-867 (Quorums) – Nebraska Condominium Act",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-867 (Quorums) \u2013 Nebraska Condominium Act",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2678,7 +2678,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act – Association; meetings)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act \u2013 Association; meetings)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2705,8 +2705,8 @@
         "enforcement/due_process": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text of § 76-860 lists general association powers (bylaws, budgets, contracts, litigation). The visible portion has no notice-and-hearing requirement before fines, and the text is cut off before any fine-related provision such as item (11).",
-            "citation_proposed": "Neb. Rev. Stat. § 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text of \u00a7 76-860 lists general association powers (bylaws, budgets, contracts, litigation). The visible portion has no notice-and-hearing requirement before fines, and the text is cut off before any fine-related provision such as item (11).",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2720,7 +2720,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-860(11) (Nebraska Condominium Act, unit owners association powers)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2733,7 +2733,7 @@
         "enforcement/idrs": {
             "status": "no_authority_found",
             "reason_code": "no_authority_found",
-            "detail": "I found no Nebraska statute or regulation that requires an internal dispute resolution procedure for condominium or homeowners associations. The Nebraska Condominium Act's bylaws section, § 76-864, lists the mandatory bylaw contents: executive board and officers, elections, delegation of powers, who may amend the declaration, and how bylaws are amended. It does not mention dispute resolution. It only says the bylaws may cover other matters the association considers appropriate (https://nebraskalegislature.gov/laws/statutes.php?statute=76-864&print=true). The homeowners' association provisions I retrieved, § 52-2001, deal with liens and assessment statements, and they exclude condominium unit owners associations. The only item I found with a claim-dispute framework was LB973, a 2020 introduced bill (Homeowner Association Act). A bill is not codified law, and I did not confirm it was enacted. I did not check the Nebraska Uniform Common Interest Ownership Act or the Condominium Property Act (pre-1984 regimes) directly, so a small chance remains that I missed something.",
+            "detail": "I found no Nebraska statute or regulation that requires an internal dispute resolution procedure for condominium or homeowners associations. The Nebraska Condominium Act's bylaws section, \u00a7 76-864, lists the mandatory bylaw contents: executive board and officers, elections, delegation of powers, who may amend the declaration, and how bylaws are amended. It does not mention dispute resolution. It only says the bylaws may cover other matters the association considers appropriate (https://nebraskalegislature.gov/laws/statutes.php?statute=76-864&print=true). The homeowners' association provisions I retrieved, \u00a7 52-2001, deal with liens and assessment statements, and they exclude condominium unit owners associations. The only item I found with a claim-dispute framework was LB973, a 2020 introduced bill (Homeowner Association Act). A bill is not codified law, and I did not confirm it was enacted. I did not check the Nebraska Uniform Common Interest Ownership Act or the Condominium Property Act (pre-1984 regimes) directly, so a small chance remains that I missed something.",
             "citation_proposed": "",
             "authority_tier": "",
             "fallback_recommendation": "",
@@ -2748,7 +2748,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act – General standards for directors)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act \u2013 General standards for directors)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2762,7 +2762,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act) — General standards for directors",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act) \u2014 General standards for directors",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2776,7 +2776,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 21-1987 (Nebraska Nonprofit Corporation Act), Director; conflict of interest",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1987 (Nebraska Nonprofit Corporation Act), Director; conflict of interest",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2790,7 +2790,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
-            "citation_proposed": "Neb. Rev. Stat. § 25-21,191 (Not-for-profit organization; director, officer, or trustee; immunity from civil liability)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 25-21,191 (Not-for-profit organization; director, officer, or trustee; immunity from civil liability)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 9,
@@ -2804,7 +2804,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 21-1986 (Nebraska Nonprofit Corporation Act – General standards for directors)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1986 (Nebraska Nonprofit Corporation Act \u2013 General standards for directors)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2831,8 +2831,8 @@
         "meetings/member_participation": {
             "status": "no_authority_found",
             "reason_code": "topic_not_governed",
-            "detail": "Nebraska has no statute giving members a right to attend or speak at board or open meetings. The closest provision is § 76-866 of the Nebraska Condominium Act. The retrieved text only requires an annual association meeting and notice by hand delivery or mail 10 to 50 days before any meeting. The search snippet of the official page also says special meetings may be called by the president, a majority of the board, or owners holding 20% of the votes (or a lower bylaw percentage). The section says nothing on owner attendance rights, speaking rights, comment periods, or open board meetings. A 2020 bill (LB973, Homeowner Association Act) would have given HOA members a right to attend board meetings, but the search results show only the introduced bill and nothing showing it was enacted. The Nebraska Open Meetings Act applies to public bodies, not private associations. Pre-1984 condominiums fall under the Condominium Property Act (§§ 76-801 to 76-823), which I did not retrieve or review. Nonprofit-corporation provisions (Ch. 21) may add member-meeting rules, but I did not review them for this topic.",
-            "citation_proposed": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act) — Association; meetings",
+            "detail": "Nebraska has no statute giving members a right to attend or speak at board or open meetings. The closest provision is \u00a7 76-866 of the Nebraska Condominium Act. The retrieved text only requires an annual association meeting and notice by hand delivery or mail 10 to 50 days before any meeting. The search snippet of the official page also says special meetings may be called by the president, a majority of the board, or owners holding 20% of the votes (or a lower bylaw percentage). The section says nothing on owner attendance rights, speaking rights, comment periods, or open board meetings. A 2020 bill (LB973, Homeowner Association Act) would have given HOA members a right to attend board meetings, but the search results show only the introduced bill and nothing showing it was enacted. The Nebraska Open Meetings Act applies to public bodies, not private associations. Pre-1984 condominiums fall under the Condominium Property Act (\u00a7\u00a7 76-801 to 76-823), which I did not retrieve or review. Nonprofit-corporation provisions (Ch. 21) may add member-meeting rules, but I did not review them for this topic.",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act) \u2014 Association; meetings",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
@@ -2846,7 +2846,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Neb. Rev. Stat. § 21-19,165 (Nebraska Nonprofit Corporation Act – Corporate records)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-19,165 (Nebraska Nonprofit Corporation Act \u2013 Corporate records)",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 9,
@@ -2860,7 +2860,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-866 (Nebraska Condominium Act), Association; meetings",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-866 (Nebraska Condominium Act), Association; meetings",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2874,7 +2874,7 @@
             "status": "no_authority_found",
             "reason_code": "no_verifiable_page",
             "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Neb. Rev. Stat. § 21-1951 (Nebraska Nonprofit Corporation Act), annual and regular meetings, remote participation by members",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act), annual and regular meetings, remote participation by members",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 8,
@@ -2888,7 +2888,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-884 (Nebraska Condominium Act) - Resale of unit; information required",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-884 (Nebraska Condominium Act) - Resale of unit; information required",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2902,7 +2902,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-842(a)(10) (Nebraska Condominium Act – Declaration; contents)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act \u2013 Declaration; contents)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2916,7 +2916,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "The section text on the page does not appear to address this topic: The fetched text covers required declaration contents (name, location, unit boundaries, allocated interests, use restrictions). Nothing in the visible text mentions reserve studies, and subdivision (10) is cut off before its subject appears, so it cannot be shown to require a reserve study's frequency or scope.",
-            "citation_proposed": "Neb. Rev. Stat. § 76-842(a)(10) (Nebraska Condominium Act, declaration contents)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-842(a)(10) (Nebraska Condominium Act, declaration contents)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2930,7 +2930,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-860(a)(1) (Nebraska Condominium Act – Unit owners association; powers)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-860(a)(1) (Nebraska Condominium Act \u2013 Unit owners association; powers)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2944,7 +2944,7 @@
             "status": "admitted",
             "reason_code": "admitted",
             "detail": "",
-            "citation_proposed": "Neb. Rev. Stat. § 76-836 (Nebraska Condominium Act: obligation of good faith)",
+            "citation_proposed": "Neb. Rev. Stat. \u00a7 76-836 (Nebraska Condominium Act: obligation of good faith)",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
@@ -2964,7 +2964,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T23:54:19-07:00",
+        "checked_at": "2026-10-01T10:53:15-07:00",
         "healthy": true
     }
 }

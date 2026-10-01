@@ -798,7 +798,7 @@ There is deliberately **no official-host requirement**. Source discovery had alr
 
 Three measured behaviours, each of which turned a sound Utah provision into a false failure:
 
-* **PDFs are read.** `regimeFetchPdfText()` uses the same Ghostscript extractor as the extraction pipeline. Utah's chapter PDF yields 240,000 characters of clean statute text while its per-section HTML yields none.
+* **PDFs are read.** `regimeFetchPdfText()` uses the same extractor as source screening, `extractPdfTextFromBytes()`: poppler's `pdftotext` when installed, Ghostscript otherwise (section 12.26). Utah's chapter PDF yields 240,000 characters of clean statute text while its per-section HTML yields none.
 * **A shell page is followed.** `regimeRecoverSectionPageUrls()` looks for same-directory pages whose filename repeats the cited section's numbers in order. Utah's `57-8a-S103.html` is a 3KB navigation shell; the versioned page beside it carries the section. Several candidates are returned because the first filename match is often a related page — Utah lists a `_bills.html` first — and a wrong guess simply fails to verify.
 * **Quote matching tolerates a missing space.** Collapsing runs of whitespace is not enough when the space is *absent* rather than doubled: le.utah.gov renders `(2)This chapter applies` where the record reads `(2) This chapter applies`. That one character was the entire failure.
 
@@ -1274,6 +1274,37 @@ Every action that writes a state's files takes the lock immediately after authen
 
 Adding a new action that writes a jurisdiction's files means calling `requireJurisdictionRunLock()` right after its auth checks. It is easy to forget because nothing fails without it: two tabs simply corrupt each other, rarely, and only under overlap. Release Gate item 13 lists it for that reason.
 
+### 12.26 Reading PDFs: poppler First, And What Better Text Exposed
+
+Indiana's only text source was a PDF. The app read it with Ghostscript's `txtwrite`, which emits positioned word fragments, so a section such as IC 32-25.5-3-1 arrived as `Sec. 1. (a) A / and / association; / members of the / current roster of all`. Sections still anchored, because the number is found by heading, but the relevance and synthesis steps were reading scrambled sentences.
+
+**The reader.** `extractPdfTextFromBytes()` now prefers poppler's `pdftotext` (reading order) and falls back to Ghostscript when poppler is absent. `PDFTOTEXT_BIN` overrides the path; `PDF_TEXT_READER=poppler|ghostscript` forces one reader, for measuring. The production image already carried `poppler-utils`; the dependency lists and the deployment verification commands now name it. A host without poppler still works, only slower and with scrambled order.
+
+**Measured over all 227 PDF-hosted sources (23 states), each reader in its own process:** poppler 74 s, Ghostscript 203 s. 226 sources screen identically. The one difference, a South Carolina Attorney General opinion letter cited as § 33-31-1601, is poppler being right: the section is only mentioned in prose, and Ghostscript's fragments had matched it as if it were a heading.
+
+**Better text exposed two latent anchoring faults.** Both cost sound Maine and Minnesota sources their `ok` on the first run (5 of 227 became `heading_only`):
+
+* **Running page headers.** Maine's PDFs repeat the section heading at the top of every page. `extractSectionExcerptsByTextScan()` took the LAST heading match, correct for a table of contents that precedes the real section, but here the last match was the final page's header followed only by a footer: an 88-character excerpt. It now takes the last match that has a body (40 words within 600 characters) and falls back to the plain last match, so a genuinely short section still anchors.
+* **Date footers.** `Generated 10.20.2025` reads as a section number to `looksLikeDifferentSectionHeading()` and ended the excerpt. A US date is now never a section heading.
+
+Both are pinned in `section_anchor_test.php` (group E).
+
+**Limits poppler does not remove.** Indiana's PDF is a scan with an OCR text layer, so headings carry OCR slips ("Approyal", "Repealbd", "homeowners asSociation"). Section numbers still read correctly and the AI steps tolerate the slips, but this is a weaker source than an official page; its host (`media.hd.pics`) is a third-party file host, so it is tiered secondary. Ghostscript's other `-dTextFormat` modes were tried and do not help.
+
+**Do not treat `-` and `.` as interchangeable in section numbers.** Tested on all 14 sources that currently screen `section_missing`: it rescues none, and it would let `32-25.5-3-3` match `32-25-5-3-3`, a different section. The variation that does occur, Unicode hyphens and dashes on publisher pages, is already folded by `normalizeLegalTextWhitespace()` before matching.
+
+**How readers are organised.** One index above `sourceContentFetchers()` in `legal_maint.php` lists every reader: format readers (HTML, PDF), section locators, host adapters, and link builders. Format readers are generic and serve every jurisdiction; only host adapters (Alabama, Alaska, Texas) are per-site, and only for sites a plain fetch cannot read. Before adding an adapter, check whether a generic reader already covers the site.
+
+**Measuring a reader or anchoring change.** `compare_pdf_readers.php` screens every PDF-hosted source with each reader and lists verdicts that differ, then `screen_source_links.php --jurisdictions=all --dry-run` covers the rest. Fetched pages and extracted text are cached per process, so the tool runs each reader in its own process; two readers in one process silently reuse the first one's text. A caution on the live estate screen: flsenate.gov currently answers the same URL intermittently with a 376-byte stub (HTTP 200, no statute text) and takes 7 to 15 seconds otherwise, so Florida sources flip between `ok` and `section_missing` between runs and `test_governs_topic_gate.php` skips most of its cases. Neither is a regression.
+
+### 12.27 Act Match Rules Must Match Their Own Evidence
+
+Each act's `match` rule decides whether a citation "falls under" that act. The AI proposes the rules at bootstrap and nothing checked them. Indiana recorded `32-25-1` (Chapter 1 of a nine-chapter article) for condominiums and `25` for the homeowners act whose sections begin `32-25.5-`; every Indiana citation matched no act, and the automatic check rejected all five sources as "the wrong body of law" (2026-10-01). The trailing dash is deliberate: `32-25-` and `32-25.5-` cannot claim each other's sections, which a bare `32-25` would. `audit_act_matching.php` reports any act that cannot match its own evidence citation, and the sources rejected for that reason; `act_match_rules_test.php` pins Indiana.
+
+A second class of fault matched an act's first article only. West Virginia `36B-1`, Rhode Island `34-36.1-1`, Missouri `448.1`, Maine `1601` and Louisiana `1121` each matched the evidence section but missed the last section their own `citation_prefix` records, so most real citations matched nothing. Vermont recorded one act (27A) twice, as condominium and planned-community acts, both with prefix `1`, which also claimed the cooperative act's 11 V.S.A. § 1584; it is now one `common_interest` act with per-article prefixes. The audit therefore also tests both ends of every act's and overlay's recorded span ("§ X to § Y"). Overlays are span-checked only, because their evidence may be the importing section in the association act (ORS 94.640).
+
+Illinois cites as chapter, act and section: `765 ILCS 160/1-35`. The parser read 765 and 160 as sections, so the automatic split retired every Illinois source and replaced it with an unusable "§ 765" piece. `citationStripNonSectionNumbers()` now removes the chapter-and-act designation before section parsing. Numeric ranges also accept a lettered inserted section (MCL 559.184a).
+
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
 Use this checklist for PR review and release readiness. If any item fails, stop and fix before merge.
@@ -1366,6 +1397,9 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 + A new `legal_maint.php` action that writes a jurisdiction's files calls `requireJurisdictionRunLock()` right after its authentication and parameter checks, and a new action that must write `$_SESSION` is added to the `listJurisdictions` exception before the router's `session_write_close()`. Nothing fails without either: two tabs corrupt each other rarely, or a session write is silently dropped (section 12.25).
 + `$staleSecs` in `acquireJurisdictionRunLock()` remains above the longest client-side request cap (`absoluteTimeoutMs` in `_runSynthesisPass()`), or a run still in progress can have its lock reclaimed (section 12.25).
 + No `JSON.stringify()` output is embedded inside an `onclick="..."` attribute; call a function that reads its state instead (section 12.25).
++ A change to PDF extraction or to section anchoring is measured with `compare_pdf_readers.php` and a whole-estate `screen_source_links.php --dry-run`, each verdict change read before shipping (section 12.26).
++ `-` and `.` in a section number are never made interchangeable in a matching pattern; Unicode dashes are folded by `normalizeLegalTextWhitespace()` instead (section 12.26).
++ `audit_act_matching.php` reports no act whose match rule fails its own evidence citation for any jurisdiction you bootstrapped or hand-edited; prefixes that end at a chapter boundary keep their trailing dash (section 12.27).
 
 ## Companion References
 

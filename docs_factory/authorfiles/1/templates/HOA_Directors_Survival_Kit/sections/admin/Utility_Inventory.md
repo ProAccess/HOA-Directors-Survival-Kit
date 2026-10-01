@@ -144,6 +144,16 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + Run after any statutory amendment, when a jurisdiction starts behaving oddly, or when counsel reports a change.
 * Regime coverage report (which declared acts have sources, which citations span several acts):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/regime_registry.php --report [--jurisdictions=us/az,us/va]
+* Compare PDF text readers across every PDF-hosted source (free, read-only; exits non-zero when the readers disagree):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/compare_pdf_readers.php [--jurisdictions=us/in,us/me] [--reader=poppler]
+  + Run after any change to PDF extraction or to section anchoring (Technical Guide 12.26). 227 sources across 23 states are PDFs; poppler's first run turned 6 of them from `ok` to worse, which only this comparison showed.
+  + Runs each reader in its own process on purpose: pages and extracted text are cached per process, so two readers in one process would silently share text.
+  + Follow it with `screen_source_links.php --jurisdictions=all --dry-run` for the HTML sources. Florida's Senate site answers intermittently with a 376-byte stub, so its sources flip between runs; do not read that as a regression.
+* Audit the act-matching rules (free, read-only; exits non-zero when an act cannot match its own evidence citation):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/audit_act_matching.php [--jurisdictions=us/in,us/ia]
+  + Run after bootstrapping or hand-editing a jurisdiction's acts. The AI proposes each act's section prefixes and nothing else checks them: Indiana's were `32-25-1` and `25`, which matched no real citation, so every Indiana source was auto-rejected as "the wrong body of law" (2026-10-01).
+  + Also lists sources rejected as "does not fall under any act", split into those that match an act now (worth restoring) and those still outside every act (the citation really is another body of law, or the rule is still wrong).
+  + A prefix that ends at a chapter boundary needs the trailing dash: `32-25-` for condominiums and `32-25.5-` for homeowners associations, so neither claims the other's sections.
 * Inspect a single citation exactly as the parser sees it (sections, subsections, act keys, declared regimes):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/citation_regimes.php --explain="A.R.S. 33-1242 and 33-1803" --jurisdiction=us/az
   + Use before drawing any conclusion from an aggregate; act-key granularity has known limits (Technical Guide 11.6).
