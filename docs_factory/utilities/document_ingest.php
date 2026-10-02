@@ -116,8 +116,7 @@ function documentIngestClassify($client, string $citation, string $text, array $
     if (empty($result['ok'])) return ['topics' => [], 'failed' => true];
 
     $reply = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
-    if (preg_match('/\{.*\}/s', $reply, $m)) $reply = $m[0];
-    $decoded = json_decode($reply, true);
+    $decoded = aiExtractJsonObject($reply, ['topics']);
     if (!is_array($decoded)) return ['topics' => [], 'failed' => false];
 
     $known = array_flip(array_map(static fn(array $t): string => (string)$t['topic_key'], $topics));
@@ -331,11 +330,10 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
 /** Notes that a document was read, so searches do not pay to read it again. */
 function documentIngestRecordRead(string $jKey, string $layer, string $url, int $sectionsFound, int $admitted): void
 {
-    $rules = loadRulesJson($jKey, $layer);
-    if (!$rules) return;
-    $rules['documents_read'][$url] = ['read_at' => date('c'), 'sections_found' => $sectionsFound, 'pairs_admitted' => $admitted];
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    updateRulesJson($jKey, $layer, static function (array &$rules) use ($url, $sectionsFound, $admitted): bool {
+        $rules['documents_read'][$url] = ['read_at' => date('c'), 'sections_found' => $sectionsFound, 'pairs_admitted' => $admitted];
+        return true;
+    });
 }
 
 /**

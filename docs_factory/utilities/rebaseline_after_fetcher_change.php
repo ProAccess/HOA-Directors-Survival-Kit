@@ -120,7 +120,7 @@ foreach ($jurisdictions as $jKey) {
 
     if ($apply) {
         $rules['sources'] = $sources;
-        file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        saveRulesJson($jKey, $layer, $rules);
         appendAuditLog('rebaselineAfterFetcherChange', [
             'jurisdiction' => $jKey,
             'layer' => $layer,

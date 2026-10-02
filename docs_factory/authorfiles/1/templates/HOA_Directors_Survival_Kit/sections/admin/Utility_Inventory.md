@@ -155,6 +155,10 @@ Background and findings: [Technical Guide, Chapter 11](Technical_Guide.md). All 
   + Also lists sources rejected as "does not fall under any act", split into those that match an act now (worth restoring) and those still outside every act (the citation really is another body of law, or the rule is still wrong).
   + A prefix that ends at a chapter boundary needs the trailing dash: `32-25-` for condominiums and `32-25.5-` for homeowners associations, so neither claims the other's sections.
   + Also checks both ends of each act's and overlay's recorded span ("§ X to § Y"), which catches a rule that matches only an act's first article.
+* Daily free checks across every state (the admin page runs this by itself when the last run is over 20 hours old):
+  + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/estate_check.php [--dry-run]
+  + Corrects act rules where it can prove the correction, restores sources a corrected act now covers, and lists what needs a person (the registry validator's errors, in plain words). No AI, no searches, no fetching.
+  + Its report is shown at the top of the Review Status tab only when something changed or needs a person. A server cron entry may also run it nightly; none is required.
 * Read a whole statute document section by section (the 'Read a whole document' button in each jurisdiction's Sources register does the same):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/document_ingest.php --jurisdiction=us/in (free: lists documents on file worth reading)
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/document_ingest.php --jurisdiction=us/in --url=URL [--apply] [--all-topics] (costs money: one AI reading per section plus one check per subject it names)

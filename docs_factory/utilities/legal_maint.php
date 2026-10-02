@@ -68,6 +68,7 @@ include_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
+require_once __DIR__ . '/ai_json.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
@@ -1905,9 +1906,7 @@ function applySourceDuplicateConsolidation(string $jKey, string $layer): array
     }
 
     $rules['sources'] = $consolidated;
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
-    if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+    if (!saveRulesJson($jKey, $layer, $rules)) {
         return ['ok' => false, 'error' => 'Unable to save consolidated sources.'];
     }
     renumberCheckRunSourcePositions($jKey, $layer, $positions);
@@ -2187,8 +2186,7 @@ function verifyFetchedContentMatchesTopic($client, array $topic, string $citatio
     }
 
     $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
-    $text = trim((string)preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim($text)));
-    $decoded = json_decode($text, true);
+    $decoded = aiExtractJsonObject($text, ['matches']);
     if (!is_array($decoded)) {
         return ['matches' => 'uncertain', 'reason' => ''];
     }
@@ -2663,8 +2661,13 @@ function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, ar
     $retrieved = \HOAKit\AI\AbstractAiClient::extractWebSearchResults($result['response'] ?? null);
     $cited = \HOAKit\AI\AbstractAiClient::extractWebSearchCitations($result['response'] ?? null);
 
-    $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
+    $text = aiResponseTextForJson($result['response'] ?? null);
     $proposal = sourceDiscoveryParseProposal($text);
+    if (!empty($proposal['error'])) {
+        // The search was paid for and its findings are in the reply; ask once for just the object.
+        $repaired = aiJsonRepair($client, $system, (string)$user, $text, ['source_found', 'source_citation', 'source_url', 'confidence', 'notes']);
+        if ($repaired !== null) $proposal = sourceDiscoveryParseProposal((string)json_encode($repaired));
+    }
 
     // Model's own pick first, then pages it cited, then anything else the search
     // returned — so a failed pick falls through to the next best real page instead
@@ -3558,8 +3561,7 @@ function sourceReviewTextChanges($client, string $jKey, string $layer): array
 
     if ($touched) {
         $rules['sources'] = $sources;
-        $base = $layer === 'system' ? systemBase() : authorBase();
-        if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        saveRulesJson($jKey, $layer, $rules);
     }
     return $out;
 }
@@ -3893,10 +3895,7 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
     $dir = $base . '/jurisdictions/' . $jKey;
     if (!is_dir($dir) && !@mkdir($dir, 0775, true)) return false;
 
-    return @file_put_contents(
-        $dir . '/rules.json',
-        json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
-    ) !== false;
+    return saveRulesJson($jKey, $layer, $rules);
 }
 
 /**
@@ -4435,7 +4434,7 @@ function sourceDiscoveryRecordPublisherProbe(string $jKey, string $layer, array 
     }
 
     $rules['source_discovery'] = $discovery;
-    return @file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) !== false;
+    return saveRulesJson($jKey, $layer, $rules);
 }
 
 function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
@@ -4467,16 +4466,7 @@ function sourceDiscoveryTopicDefinitions(array $requestedTopicKeys = []): array
 
 function sourceDiscoveryParseProposal(string $text): array
 {
-    $text = trim($text);
-    $text = preg_replace('/^```(?:json)?\s*|\s*```$/i', '', $text) ?? $text;
-    $decoded = json_decode(trim($text), true);
-    if (!is_array($decoded)) {
-        $firstBrace = strpos($text, '{');
-        $lastBrace = strrpos($text, '}');
-        if ($firstBrace !== false && $lastBrace !== false && $lastBrace > $firstBrace) {
-            $decoded = json_decode(substr($text, $firstBrace, $lastBrace - $firstBrace + 1), true);
-        }
-    }
+    $decoded = aiExtractJsonObject($text);
     if (!is_array($decoded)) {
         return ['error' => 'AI response did not include a readable source proposal.'];
     }
@@ -4844,7 +4834,7 @@ function addAdmittedDiscoveredSource(string $jKey, string $layer, array $proposa
         return ['ok' => false, 'error' => 'Unable to create jurisdiction source directory.'];
     }
     $path = $dir . '/rules.json';
-    if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+    if (!saveRulesJson($jKey, $layer, $rules)) {
         return ['ok' => false, 'error' => 'Unable to save admitted source.'];
     }
 
@@ -5372,7 +5362,7 @@ function applySourceLibraryBootstrapPlan(array $planData, string $layer, bool $d
 
         $rules['sources'] = $sources;
         $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
-        $ok = @file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        $ok = saveRulesJson((string)$jKey, $layer, $rules);
         if ($ok === false) {
             $result['write_errors'][] = [
                 'jurisdiction' => $jKey,
@@ -5424,6 +5414,83 @@ function loadRulesJson(string $jKey, string $layer): array
 {
     $base = $layer === 'system' ? systemBase() : authorBase();
     return loadRulesJsonFromBase($jKey, $base);
+}
+
+function rulesJsonPath(string $jKey, string $layer): string
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    return $base === '' ? '' : $base . '/jurisdictions/' . $jKey . '/rules.json';
+}
+
+/** Lock file for a data file, kept in the cache so data folders hold only data. */
+function legalDataLockPath(string $dataPath): string
+{
+    $dir = systemBase() . '/cache/locks';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    return $dir . '/' . sha1($dataPath) . '.lock';
+}
+
+/**
+ * Runs $work while holding this state's rules lock. Re-entrant within one process, because flock on
+ * a second handle to the same file blocks even its own process.
+ */
+function withRulesJsonLock(string $jKey, string $layer, callable $work): mixed
+{
+    static $held = [];
+    $path = rulesJsonPath($jKey, $layer);
+    if ($path === '' || isset($held[$path])) return $work();
+    $dir = dirname($path);
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $lock = @fopen(legalDataLockPath($path), 'c');
+    if ($lock) flock($lock, LOCK_EX);
+    $held[$path] = true;
+    try {
+        return $work();
+    } finally {
+        unset($held[$path]);
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+}
+
+/**
+ * The one way a state's rules file is written: under its lock, and atomically, so a reader never
+ * sees half a file and two writers never interleave. Prefer updateRulesJson() when the change is
+ * small, since it applies the change to the file as it is now rather than to an older copy.
+ */
+function saveRulesJson(string $jKey, string $layer, array $rules): bool
+{
+    $path = rulesJsonPath($jKey, $layer);
+    if ($path === '') return false;
+    return (bool)withRulesJsonLock($jKey, $layer, static function () use ($path, $rules): bool {
+        $json = json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        if ($json === false) return false;
+        $tmp = $path . '.tmp' . getmypid();
+        if (@file_put_contents($tmp, $json) === false) return false;
+        if (!@rename($tmp, $path)) {
+            @unlink($tmp);
+            return false;
+        }
+        return true;
+    });
+}
+
+/**
+ * Loads the rules as they are now, lets $mutate change them, and saves, all under the lock, so a
+ * search or check that ran for minutes cannot overwrite what another wrote meanwhile. $mutate
+ * receives the rules by reference; returning false skips the save. Returns $mutate's result.
+ */
+function updateRulesJson(string $jKey, string $layer, callable $mutate): mixed
+{
+    return withRulesJsonLock($jKey, $layer, static function () use ($jKey, $layer, $mutate) {
+        $rules = loadRulesJson($jKey, $layer);
+        if (!$rules) $rules = initialSourceRulesJson($jKey);
+        $result = $mutate($rules);
+        if ($result !== false && !saveRulesJson($jKey, $layer, $rules)) return false;
+        return $result;
+    });
 }
 
 /** Load and normalize rules.json from an explicit base path. */
@@ -5485,9 +5552,11 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                             // the first read and leave only guesswork about why a topic
                             // landed where it did.
                             'candidates' => is_array($entry['candidates'] ?? null) ? $entry['candidates'] : [],
-                        ];
+                        ] + $entry;
                     }
                 }
+                // Known fields are typed and defaulted; any other field is kept as written. Dropping unknown
+                // fields deleted data written by six features before each was added to this list.
                 return [
                     'citation'          => (string)($s['citation'] ?? ''),
                     'url'               => (string)($s['url'] ?? ''),
@@ -5553,7 +5622,7 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'folded_into'            => isset($s['folded_into']) ? (int)$s['folded_into'] : null,
                     // Always derived: a stored value goes stale whenever any path rewrites the URL.
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
-                ];
+                ] + $s;
             }
             return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'admission_replaced' => null, 'folded_into' => null, 'authority_tier' => ''];
         }, $data['sources']);
@@ -7280,8 +7349,7 @@ function recordTopicSourceBases(string $jKey, string $layer, array $bases): void
     foreach ($bases as $topicKey => $signature) {
         $rules['topic_basis'][strtolower((string)$topicKey)] = ['sources_signature' => $signature, 'recorded_at' => date('c')];
     }
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    saveRulesJson($jKey, $layer, $rules);
 }
 
 /** Whether a subject is supported by a source of this jurisdiction's own that is still in use. */
@@ -7351,7 +7419,7 @@ function retireUnsupportedTopicFiles(string $jKey, string $layer, bool $apply): 
     }
 
     if ($apply && $retired) {
-        @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        saveRulesJson($jKey, $layer, $rules);
         appendAuditLog('topicTextRetired', [
             'jurisdiction' => $jKey,
             'layer' => $layer,
@@ -7701,7 +7769,7 @@ function stampRulesSourceVerificationDates(string $jKey, string $layer, ?int $so
         $rulesDoc['next_review_due'] = computeNextReviewDueDateFromVerification(new DateTimeImmutable($timestamp));
     }
 
-    @file_put_contents($rulesPath, json_encode($rulesDoc, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    saveRulesJson($jKey, $layer, $rulesDoc);
     return $updated;
 }
 
@@ -11362,10 +11430,7 @@ switch ($action) {
                     applySourceLinkVerdict($sourcesToScreen[$screenIdx], $verdict, $screenedAt, $jKey, $layer);
                 }
                 $rules['sources'] = $sourcesToScreen;
-                $rulesBase = $layer === 'system' ? systemBase() : authorBase();
-                if ($rulesBase !== '') {
-                    @file_put_contents($rulesBase . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-                }
+                saveRulesJson($jKey, $layer, $rules);
             }
 
             $sourcesForRequest = normalizeSourcesForCheck($rules);
@@ -12450,9 +12515,7 @@ switch ($action) {
                     $verParts[count($verParts) - 1] = (int)($verParts[count($verParts) - 1]) + 1;
                     $rules['version'] = implode('.', $verParts);
                     $rules['last_verified'] = date('c');
-                    $rBase = $layer === 'system' ? systemBase() : authorBase();
-                    $rPath = $rBase . '/jurisdictions/' . $jKey . '/rules.json';
-                    @file_put_contents($rPath, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                    saveRulesJson($jKey, $layer, $rules);
                 }
 
                 saveCheckRun($jKey, $layer, $run);
@@ -12947,7 +13010,7 @@ switch ($action) {
             foreach ($allowed as $k) {
                 if (array_key_exists($k, $rules)) $existing[$k] = $rules[$k];
             }
-            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            saveRulesJson($jKey, $layer, $existing);
             // A manual rejection can take away a subject's last source just as a split can.
             $retiredTopics = retireUnsupportedTopicFiles($jKey, $layer, true);
             jsonExit(['ok' => true, 'rules' => $retiredTopics ? loadRulesJson($jKey, $layer) : $existing, 'retired_topics' => $retiredTopics]);
@@ -13126,7 +13189,7 @@ switch ($action) {
                 'sources'            => [],
                 'notes'              => 'Created ' . date('Y-m-d'),
             ];
-            file_put_contents($dir . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            saveRulesJson($jKey, $layer, $rules);
 
             // Optionally seed by copying from us/default (system layer only) when requested.
             $seedFrom = preg_replace('/[^a-z0-9_\-\/]/', '', $params['seed_from'] ?? '');
@@ -13804,7 +13867,7 @@ switch ($action) {
                 $existing['next_review_due'] = computeNextReviewDueDateFromVerification(new DateTimeImmutable($timestamp));
             }
             $existing['sources'] = $sources;
-            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            saveRulesJson($jKey, $layer, $existing);
 
             appendAuditLog('markSourceVerified', [
                 'jurisdiction' => $jKey,
@@ -13894,8 +13957,7 @@ switch ($action) {
                     'checked_at' => date('c'),
                     'healthy' => ((int)($report['counts']['blocking'] ?? 0) + (int)($report['counts']['review'] ?? 0)) === 0,
                 ];
-                $checkedBase = $layer === 'system' ? systemBase() : authorBase();
-                if ($checkedBase !== '') @file_put_contents($checkedBase . '/jurisdictions/' . $jKey . '/rules.json', json_encode($checkedRules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                saveRulesJson($jKey, $layer, $checkedRules);
             }
 
             jsonExit(array_merge([
@@ -14044,7 +14106,7 @@ switch ($action) {
                         . ' does not apply to associations in this state, and this source cites only that act. Nothing was deleted; it can be restored.';
                     $setAside[] = (string)($rules['sources'][$idx]['citation'] ?? '');
                 }
-                if ($setAside) @file_put_contents(systemBase() . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+                if ($setAside) saveRulesJson($jKey, 'system', $rules);
             }
             appendAuditLog('regimeActRemovedByPerson', ['jurisdiction' => $jKey, 'act' => $actKey, 'by' => $who, 'sources_set_aside' => $setAside]);
             // The removed act may have been the only thing holding the rest back, so they are re-checked now (free).
@@ -14216,10 +14278,7 @@ switch ($action) {
                     $screened[$verdict['status'] === 'ok' ? 'ok' : 'failed']++;
                 }
                 $rules['sources'] = $sources;
-                $rulesBase = $layer === 'system' ? systemBase() : authorBase();
-                if ($rulesBase !== '') {
-                    @file_put_contents($rulesBase . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
-                }
+                saveRulesJson($jKey, $layer, $rules);
             }
 
             appendAuditLog('sourceIntegrityFixContentsLinks', [
@@ -14351,6 +14410,18 @@ switch ($action) {
         // Free, read-only: reports whatever the three per-source checks have already
         // recorded, and runs none of them. Feeds the Health column on the Review Status
         // table, which is a passive snapshot, not a check in itself.
+        // Free, no AI or fetching. Runs the estate-wide checks when the last report is over 20 hours old.
+    case 'runEstateCheck': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            require_once __DIR__ . '/estate_check.php';
+            $last = estateCheckLastReport();
+            $age = isset($last['checked_at']) ? time() - (int)strtotime((string)$last['checked_at']) : PHP_INT_MAX;
+            if (empty($params['force']) && $age < ESTATE_CHECK_MAX_AGE_SECS) jsonExit(['ok' => true, 'ran' => false] + $last);
+            if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+            jsonExit(['ok' => true, 'ran' => true] + estateCheckRun(true));
+        }
+
     case 'getJurisdictionHealth': {
             requireLegalMaint();
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
@@ -14466,7 +14537,7 @@ switch ($action) {
             }
 
             $existing['sources'] = $sources;
-            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            saveRulesJson($jKey, $layer, $existing);
 
             appendAuditLog('checkSourceLinks', [
                 'jurisdiction' => $jKey,
@@ -14505,7 +14576,7 @@ switch ($action) {
                 }
                 $existing['version'] = $major . '.' . $minor;
             }
-            file_put_contents($path, json_encode($existing, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            saveRulesJson($jKey, $layer, $existing);
 
             appendAuditLog('markJurisdictionVerified', [
                 'jurisdiction' => $jKey,

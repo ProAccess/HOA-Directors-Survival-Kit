@@ -186,6 +186,7 @@ function bootstrapRegimesOverlap(array $a, array $b): bool
     return false;
 }
 require_once __DIR__ . '/propose_regime_evidence.php';
+require_once __DIR__ . '/ai_json.php';
 
 /**
  * The association types worth probing, and how to ask about each.
@@ -338,9 +339,7 @@ function bootstrapParseAnswer(string $text): array
 {
     $text = trim($text);
     if ($text === '') return ['error' => 'empty response'];
-    if (preg_match('/\{.*\}/s', $text, $m)) $text = $m[0];
-
-    $decoded = json_decode($text, true);
+    $decoded = aiExtractJsonObject($text, ['act_found']);
     if (!is_array($decoded)) return ['error' => 'response was not JSON'];
 
     return [
@@ -571,7 +570,12 @@ foreach ($probes as $typeKey => $probe) {
         continue;
     }
 
-    $answer = bootstrapParseAnswer(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null));
+    $replyText = aiResponseTextForJson($result['response'] ?? null);
+    $answer = bootstrapParseAnswer($replyText);
+    if (!empty($answer['error'])) {
+        $repaired = aiJsonRepair($client, $system, (string)$user, $replyText, ['act_found', 'act_name', 'citation_range', 'scope_section', 'scope_url', 'scope_quote', 'effective_date_note', 'confidence', 'notes']);
+        if ($repaired !== null) $answer = bootstrapParseAnswer((string)json_encode($repaired));
+    }
     if (!empty($answer['error'])) {
         fwrite(STDERR, "unparseable\n");
         $findings[] = ['type' => $typeKey, 'status' => 'parse_error', 'detail' => (string)$answer['error']];

@@ -123,7 +123,7 @@ foreach ($jurisdictionKeys as $jKey) {
 
     if (!$flags['dry-run']) {
         $rules['sources'] = $sources;
-        file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        saveRulesJson($jKey, 'system', $rules);
     }
 
     ksort($summary);

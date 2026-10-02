@@ -248,8 +248,7 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
     if ($plan['unchanged']) {
         if ($apply) {
             $rules['sources'][$index]['split_checked'] = ['version' => SOURCE_SPLIT_VERSION, 'at' => date('c'), 'outcome' => 'all_subjects_confirmed'];
-            $base = $layer === 'system' ? systemBase() : authorBase();
-            if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+            saveRulesJson($jKey, $layer, $rules);
         }
         return $none('Its own text addresses every subject it is filed under, so it was left as it is.');
     }
@@ -345,8 +344,7 @@ function sourceSplitBundledSource($client, string $jKey, string $layer, int $ind
     }
     $rules['sources'] = $sources;
     if ($retire) sourceSplitSettleUncoveredTopics($rules, $plan['uncovered'], $now);
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base === '' || @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+    if (!saveRulesJson($jKey, $layer, $rules)) {
         return $none('The split sources were saved, but the original could not be updated.');
     }
 
@@ -445,8 +443,7 @@ function sourceSplitPurgeReplacedOriginals(string $jKey, string $layer, bool $ap
     renumberCheckRunSourcePositions($jKey, $layer, $map);
 
     $rules['sources'] = array_values(array_diff_key($sources, $purge));
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base === '' || @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) return [];
+    if (!saveRulesJson($jKey, $layer, $rules)) return [];
 
     appendAuditLog('sourceSplitOriginalsPurged', [
         'jurisdiction' => $jKey,

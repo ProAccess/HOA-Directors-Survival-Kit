@@ -161,7 +161,7 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
     $base = $layer === 'system' ? systemBase() : authorBase();
     if ($base === '') return ['rejected' => [], 'restored' => []];
     $rules['sources'] = array_values($sources);
-    if (@file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+    if (!saveRulesJson($jKey, $layer, $rules)) {
         return ['rejected' => [], 'restored' => []];
     }
 
@@ -197,7 +197,9 @@ function sourceIntegrityRestoreActMatched(string $jKey, string $layer = 'system'
         if (!is_array($source) || (string)($source['admission_status'] ?? '') !== 'rejected') continue;
         if ((string)($source['admission_rejected_by'] ?? '') !== 'auto_repair') continue;
         $reason = (string)($source['admission_rejected_reason'] ?? '');
-        if (!str_contains($reason, 'does not fall under any act')) continue;
+        // Older records carry the finding only in the reason text.
+        $code = (string)($source['admission_rejected_code'] ?? '');
+        if ($code !== '' ? $code !== 'citation_unmatched' : !str_contains($reason, 'does not fall under any act')) continue;
         // Older records carry the replacement only in the reason text.
         $replacedFlag = $source['admission_replaced'] ?? null;
         $replaced = $replacedFlag !== null ? (bool)$replacedFlag : !str_contains($reason, 'confirmed nothing');
@@ -231,7 +233,7 @@ function sourceIntegrityRestoreActMatched(string $jKey, string $layer = 'system'
     $base = $layer === 'system' ? systemBase() : authorBase();
     if ($base === '') return ['restored' => [], 'folded' => []];
     $rules['sources'] = $sources;
-    if (@file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+    if (!saveRulesJson($jKey, $layer, $rules)) {
         return ['restored' => [], 'folded' => []];
     }
     return ['restored' => $restored, 'folded' => $folded];
@@ -921,8 +923,7 @@ function sourceIntegrityNoteRepairSearched(string $jKey, string $layer, string $
         $checked['searched'][$topicKey] = date('c');
         $rules['sources'][$i]['repair_checked'] = $checked;
     }
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    saveRulesJson($jKey, $layer, $rules);
 }
 
 /**
@@ -1089,8 +1090,7 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
         if (!isset($rules['sources'][$idx])) continue;
         $rules['sources'][$idx]['repair_checked'] = ['at' => date('c'), 'outcome' => 'replacements_share_defect', 'found' => $added];
     }
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+    saveRulesJson($jKey, $layer, $rules);
 
     return [
         'repaired' => false,
@@ -1118,8 +1118,7 @@ function sourceIntegrityNoteOutsideActs(string $jKey, string $layer, string $top
     foreach (array_keys($indexes) as $idx) {
         if (isset($rules['sources'][$idx])) $rules['sources'][$idx]['repair_checked'] = ['at' => date('c'), 'outcome' => 'no_replacement_found'];
     }
-    $base = $layer === 'system' ? systemBase() : authorBase();
-    if ($base === '' || @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) return 0;
+    if (!saveRulesJson($jKey, $layer, $rules)) return 0;
     return count($indexes);
 }
 
@@ -1159,6 +1158,7 @@ function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $
             . ($replacedBy !== '' ? ' ' . $replacedBy : ' A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.');
         $sources[$sourceIndex]['admission_rejected_at'] = date('c');
         $sources[$sourceIndex]['admission_rejected_by'] = 'auto_repair';
+        $sources[$sourceIndex]['admission_rejected_code'] = (string)$f['code'];
         $sources[$sourceIndex]['admission_replaced'] = $replacedBy !== '';
         $rejected[] = [
             'index' => $sourceIndex,
@@ -1169,7 +1169,7 @@ function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $
     if (!$rejected) return [];
 
     $rules['sources'] = $sources;
-    if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) return [];
+    if (!saveRulesJson($jKey, $layer, $rules)) return [];
 
     return $rejected;
 }
@@ -1226,7 +1226,7 @@ function sourceIntegrityRebuildContentsPageLinks(string $jKey, string $layer): a
 
     if ($fixed) {
         $rules['sources'] = $sources;
-        if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        if (!saveRulesJson($jKey, $layer, $rules)) {
             return ['fixed' => [], 'unfixable' => $unfixable];
         }
     }
@@ -1289,7 +1289,7 @@ function sourceIntegrityRebuildFailedAlternateLinks(string $jKey, string $layer)
 
     if ($fixed) {
         $rules['sources'] = $sources;
-        if (@file_put_contents($path, json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        if (!saveRulesJson($jKey, $layer, $rules)) {
             return ['fixed' => [], 'unfixable' => $unfixable];
         }
     }

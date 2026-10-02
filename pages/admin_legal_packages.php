@@ -1781,6 +1781,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         </button>
                     </p>
                 </div>
+                <div id="estateCheckPanel" class="mb-2"></div>
                 <div id="sourcesSetupSection" class="border rounded mb-3" style="background:#f8fbff;border:3px solid #2f4f71;box-shadow:inset 0 0 0 1px #7f9fbe;margin-top:20px">
                     <div class="d-flex align-items-center px-3 py-2" style="cursor:pointer;border-bottom:2px solid #6f90b2;gap:10px" onclick="_toggleSourcesSetupSection()">
                         <i class="fa fa-caret-down" id="sourcesSetupCaret" style="font-size:1.35em;color:#1f5d8f;background:#e7f1fb;border:1px solid #9fc3e6;border-radius:4px;padding:2px 8px;line-height:1"></i>
@@ -4334,6 +4335,37 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // The daily free checks across every state. Shown only when they changed something or need a person.
+        let _estateCheckLoading = false;
+        async function _loadEstateCheck() {
+            const panel = document.getElementById('estateCheckPanel');
+            if (!panel || _estateCheckLoading) return;
+            _estateCheckLoading = true;
+            try {
+                const r = await call('runEstateCheck', {});
+                const changes = r.changes || [];
+                const people = r.needs_person || [];
+                if (!changes.length && !people.length) {
+                    panel.innerHTML = '';
+                    return;
+                }
+                const when = r.checked_at ? fmtDateText(r.checked_at) : '';
+                const list = items => '<ul class="mb-0 mt-1" style="font-size:0.9em">' + items.map(i =>
+                    '<li><strong>' + escapeHtml(String(i.jurisdiction || '').toUpperCase().replace('US/', '')) + ':</strong> ' + escapeHtml(String(i.text || '')) + '</li>').join('') + '</ul>';
+                panel.innerHTML = '<div class="alert ' + (people.length ? 'alert-warning' : 'alert-info') + ' py-2 px-3 mb-0" style="font-size:0.92em">' +
+                    '<strong>Daily automatic checks</strong>' + (when ? ' <span class="text-muted">(' + escapeHtml(when) + ')</span>' : '') + ': ' +
+                    (changes.length ? changes.length + ' correction(s) made automatically. ' : '') +
+                    (people.length ? people.length + ' item(s) need a person.' : '') +
+                    (changes.length ? '<details class="mt-1"><summary style="cursor:pointer">What was corrected</summary>' + list(changes) + '</details>' : '') +
+                    (people.length ? '<details class="mt-1" open><summary style="cursor:pointer">What needs a person</summary>' + list(people) + '</details>' : '') +
+                    '</div>';
+            } catch (_) {
+                panel.innerHTML = '';
+            } finally {
+                _estateCheckLoading = false;
+            }
+        }
+
         async function loadReviewStatus() {
             const refreshStatus = document.getElementById('reviewRefreshStatus');
             if (refreshStatus) {
@@ -4351,6 +4383,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 applyControlTooltips(document.getElementById('tab-review'));
                 _loadJurisdictionHealth(data.rows);
                 _loadSourceReadinessInBatches(data.rows);
+                _loadEstateCheck();
                 if (refreshStatus) {
                     const stamp = new Date().toLocaleTimeString([], {
                         hour: '2-digit',

@@ -541,7 +541,7 @@ function regimeRepairMatchRules(string $jKey, string $layer, bool $apply): array
     }
 
     $path = regimeRegistryPath();
-    $lock = @fopen($path . '.lock', 'c');
+    $lock = @fopen(legalDataLockPath($path), 'c');
     if ($lock) flock($lock, LOCK_EX);
     try {
         $document = json_decode((string)@file_get_contents($path), true);
@@ -570,7 +570,7 @@ function regimeRepairMatchRules(string $jKey, string $layer, bool $apply): array
 function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
 {
     $path = regimeRegistryPath();
-    $lock = @fopen($path . '.lock', 'c');
+    $lock = @fopen(legalDataLockPath($path), 'c');
     if ($lock) flock($lock, LOCK_EX);
     try {
         $document = json_decode((string)@file_get_contents($path), true);
@@ -1189,11 +1189,22 @@ function regimeHealthCheck(array $only = []): int
  */
 function validateRegimeRegistry(): int
 {
-    $registry = loadRegimeRegistry();
-    if (!$registry) {
+    if (!loadRegimeRegistry()) {
         fwrite(STDERR, "No registry at " . regimeRegistryPath() . "\n");
         return 1;
     }
+    $problems = regimeRegistryProblems();
+    foreach ($problems['warnings'] as $w) echo "WARN   $w\n";
+    foreach ($problems['errors'] as $e) echo "ERROR  $e\n";
+    printf("\n%d error(s), %d warning(s) across %d jurisdiction(s).\n", count($problems['errors']), count($problems['warnings']), count(loadRegimeRegistry()));
+    return $problems['errors'] ? 1 : 0;
+}
+
+/** @return array{errors:string[],warnings:string[]} each message begins "[us/xx]" */
+function regimeRegistryProblems(): array
+{
+    $registry = loadRegimeRegistry();
+    if (!$registry) return ['errors' => [], 'warnings' => []];
 
     $base = systemBase();
     $errors = [];
@@ -1322,8 +1333,21 @@ function validateRegimeRegistry(): int
         // nothing the rules are mis-specified, so that is an error; when some match and
         // others do not, the others are coverage gaps and --report is where they belong.
         if ($prefixHits && max($prefixHits) === 0) {
-            $errors[] = "$where NO declared prefix matches any stored section — match rules are probably in the wrong format (corpus sample: "
-                . implode(', ', array_slice(array_unique($corpusSections), 0, 3)) . ')';
+            // Sources that all cite law applying alongside the acts (us/ny: nonprofit law only) mean the
+            // acts have no sources yet, not that their rules are malformed.
+            $overlayCovered = false;
+            foreach ((array)(loadRulesJson($jKey, 'system')['sources'] ?? []) as $stored) {
+                if (is_array($stored) && matchDeclaredRegimes($jKey, (string)($stored['citation'] ?? ''))) {
+                    $overlayCovered = true;
+                    break;
+                }
+            }
+            if ($overlayCovered) {
+                $warnings[] = "$where no stored source cites its declared acts yet; the sources on file cite only overlay law";
+            } else {
+                $errors[] = "$where NO declared prefix matches any stored section — match rules are probably in the wrong format (corpus sample: "
+                    . implode(', ', array_slice(array_unique($corpusSections), 0, 3)) . ')';
+            }
         } else {
             foreach ($prefixHits as $prefix => $hits) {
                 if ($hits === 0) {
@@ -1333,11 +1357,7 @@ function validateRegimeRegistry(): int
         }
     }
 
-    foreach ($warnings as $w) echo "WARN   $w\n";
-    foreach ($errors as $e) echo "ERROR  $e\n";
-    printf("\n%d error(s), %d warning(s) across %d jurisdiction(s).\n", count($errors), count($warnings), count($registry));
-
-    return $errors ? 1 : 0;
+    return ['errors' => $errors, 'warnings' => $warnings];
 }
 
 /**
