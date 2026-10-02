@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-10-01T17:42:26.903Z",
+        "saved_at": "2026-10-01T23:55:24.647Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -12,17 +12,17 @@
             "topics_truncated": 0,
             "summary": {
                 "requested": 35,
-                "admitted": 0,
+                "admitted": 7,
                 "needs_review": 0,
-                "blocked": 0,
-                "no_authority_found": 1,
+                "blocked": 1,
+                "no_authority_found": 25,
                 "request_errors": 0,
                 "skipped_already_reliable": 0,
-                "skipped_recently_searched": 34
+                "skipped_recently_searched": 2
             },
             "outcomes": [
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
@@ -38,23 +38,84 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "architectural/approval_authority",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/documents/2015ProtectingHomeownerInterests.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/109/Bill/SB0405.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/113/Bill/SB2000.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 40551,
+                    "output_tokens": 936,
+                    "query": "Tennessee community association condominium or cooperative statute architectural control architectural review committee design guidelines design criteria approval of plans prior written approval exterior modification improvement to a unit alteration",
+                    "search_queries": [
+                        "Tennessee Code condominium unit owner alterations improvements board approval 66-27-",
+                        "Tennessee Code homeowners association architectural review committee statute",
+                        "66-27-311 Alterations of units Tennessee Code Annotated may not change the appearance of the common elements without permission of the association"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-311(2) (Tennessee Condominium Act of 2008, Alterations of units)",
+                    "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-311"
+                    ],
+                    "content_hash": "f6a52a9d029ad3aee302fd11f259f30108e039a46a3c07f751141d7fe4f129a8",
+                    "notes": "Subdivision (2) says that, subject to the declaration and other law, a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or other part of the condominium without the association's permission. That is the only statutory basis I found for association approval of exterior or architectural changes. It covers condominiums only, and it does not create an architectural review committee, design guidelines, or a review process. Tennessee has no general statute on architectural control for single-family HOAs or planned communities, so that authority comes from the recorded declaration or covenants. A secondary source says the same thing, and a Tennessee Homeowners Association Act bill (SB 405) was reported as not enacted. I could not retrieve the official Tennessee legislature or Tennessee Code Annotated (LexisNexis) page for this section. The pages I did retrieve are Justia, which is a code publisher, and a law-firm reproduction of the Act. I did not retrieve a page showing the Horizontal Property Act provisions that apply to pre-2009 condominiums.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text is a garbled comparison table of section numbers and headings (e.g., Monuments as Boundaries, Amendment of Declaration) and contains no provision on alterations of units or architectural approval authority."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
@@ -70,209 +131,75 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "assessments/general_and_notices",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "assessments/special_assessment_procedures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "corp_structure/entity_type",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "corp_structure/governing_hierarchy",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "corp_structure/quasi_government",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "disclosures/general_disclosures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "disclosures/resale_disclosure",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/in",
-                    "topic_key": "election/ballot_requirements",
                     "registered": false,
                     "registered_reliable": false,
                     "regime": "",
                     "candidates_tried": [
                         {
-                            "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1233/HB1233.01.INTR.pdf",
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
                             "origin": "search_result",
                             "passed": false,
                             "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
                         },
                         {
-                            "url": "https://iga.in.gov/laws/2024/ic/titles/32",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://iga.in.gov/laws/2022/ic/titles/32",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://iga.in.gov/legislative/laws/2023/ic/titles/32/",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://iga.in.gov/laws/2025/ic/titles/32",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://iga.in.gov/pdf-documents/124/2025/senate/bills/SB0336/SB0336.01.INTR.pdf",
+                            "url": "https://capitol.tn.gov/Bills/109/Bill/HB2401.pdf",
                             "origin": "search_result",
                             "passed": false,
                             "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
                         },
                         {
-                            "url": "https://iga.in.gov/ic/2025/2025%20Acts.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://iga.in.gov/pdf-documents/124/2025/house/bills/HB1633/HB1633.01.INTR.pdf",
-                            "origin": "search_result",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/indiana/title-32/article-25-5/chapter-3/section-32-25-5-3-5/",
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-414/",
                             "origin": "model_choice",
                             "authority_tier": "secondary",
                             "passed": false,
                             "reason": "Page could not be retrieved."
                         },
                         {
-                            "url": "https://codes.findlaw.com/in/title-32-property/in-code-sect-32-25-5-3-5/",
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-414/",
                             "origin": "model_alternate",
                             "authority_tier": "secondary",
                             "passed": false,
                             "reason": "Page could not be retrieved."
                         },
                         {
-                            "url": "https://law.justia.com/codes/indiana/2011/title32/article25-5/chapter3/",
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/section-66-27-414/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-66/chapter-27/part-4/section-66-27-415",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-4/66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-66/chapter-27/part-4/section-66-27-415/",
                             "origin": "search_result",
                             "authority_tier": "secondary",
                             "passed": false,
@@ -280,405 +207,2409 @@
                         }
                     ],
                     "search_requests": 3,
-                    "input_tokens": 49248,
-                    "output_tokens": 1108,
-                    "query": "Condominiums (Indiana Code Title 32, Article 25). The Justia code page gives no formal short title; \"Indiana Condominium Act\" is only a label used by law-firm and other secondary sites. or Homeowners Associations (Indiana Code Title 32, Article 25.5). The publisher gives no formal short title, and secondary sources call it the Indiana Homeowners Associations Act. secret ballot double envelope written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
+                    "input_tokens": 46693,
+                    "output_tokens": 992,
+                    "query": "Tennessee community association condominium or cooperative statute assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be common expense assessment notice of assessment assessments levied allocated interests",
                     "search_queries": [
-                        "Indiana Code 32-25.5 homeowners association voting ballot mail secret ballot",
-                        "Indiana Code 32-25.5-3 homeowners association meetings members vote",
-                        "iga.in.gov Indiana Code 32-25.5-3-5 borrowing money approval by members paper ballot"
+                        "Tennessee Code 66-27-415 assessments for common expenses condominium",
+                        "Tennessee Code 66-27-415 common expense liability assessments lien",
+                        "Tennessee Code \u00a7 66-27-414 Assessments for common expenses Justia"
                     ],
                     "legs": 1,
                     "model": "claude-sonnet-5-5",
                     "authority_preference": "official_first",
                     "status": "no_authority_found",
                     "reason_code": "no_verifiable_page",
-                    "citation": "Ind. Code \u00a7 32-25.5-3-5 (Borrowing Money; Approval by Members)",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-414 (Assessments for Common Expenses), Tennessee Condominium Act of 2008",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+                        "No code publisher carrying this state's code could be found either, so this was recorded and will not be retried."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/bills/99/Bill/HB2097.PDF",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-414/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-414/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-66/chapter-27/part-4/section-66-27-415",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-4/66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21312,
+                    "output_tokens": 966,
+                    "query": "Tennessee community association condominium or cooperative statute adopt annual budget summary of the budget budget ratification meeting annual assessment increase limit percentage increase over previous fiscal year fiscal year assessment levied budget rejected by owners reserve study budget regular assessment ratify the budget assessment increase",
+                    "search_queries": [
+                        "Tenn. Code Ann. 66-27-415 condominium common expenses assessments budget",
+                        "Tennessee Code 66-27-307 condominium association budget assessment"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-414 (Tennessee Condominium Act of 2008 \u2013 Assessments for common expenses)",
                     "fallback_recommendation": "",
                     "reasons": [
                         "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
                     ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/113/Bill/SB2000.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/109/Bill/HB0610.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/112/Bill/HB2209.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-414/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-414/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-4/66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-66/chapter-27/part-4/section-66-27-415",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-503/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 48783,
+                    "output_tokens": 1239,
+                    "query": "Tennessee community association condominium or cooperative statute capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting special assessment levy a special assessment unbudgeted expense",
+                    "search_queries": [
+                        "Tennessee Code 66-27-415 condominium assessments special assessment",
+                        "Tennessee Code 66-27-310 common expenses assessments budget Tennessee Uniform Condominium Act",
+                        "Tennessee Code 66-27-414 (g) assessments for common expenses interim assessment unbudgeted capital expenditures"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-414 (Tennessee Condominium Act of 2008) \u2013 Assessments for common expenses; subsection (g) lets the board levy assessments for residential units without owner vote",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.tncourts.gov/sites/default/files/OPINIONS/TCA/PDF/023/Cheroke2.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/attorneygeneral/documents/ops/2025/op25-012.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-401/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.cedarmanagementgroup.com/tennessee-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/tennessee",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-1/section-66-27-102/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hoamanagement.com/hoa-state-laws/tennessee/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21963,
+                    "output_tokens": 823,
+                    "query": "Tennessee community association condominium or cooperative statute mutual benefit corporation articles of incorporation shall nonstock corporation membership corporation corporate existence of the association profit or nonprofit corporation trust or limited liability company status as a corporation does not affect",
+                    "search_queries": [
+                        "Tennessee Code 66-27 condominium unit owners association organization incorporated nonprofit corporation",
+                        "Tennessee Code 48-51-101 nonprofit corporation act mutual benefit homeowners association"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-401 (Tennessee Condominium Act of 2008 \u2014 Organization of unit owners' association)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://capitol.tn.gov/bills/105/Chapter/PC0766.PDF",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/bills/99/Bill/HB2097.PDF",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-3/section-66-27-303/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://publications.tnsosfiles.com/acts/105/pub/pc0766.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-2/section-66-27-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-66/chapter-27/part-2/section-66-27-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-2/section-66-27-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-203/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 22817,
+                    "output_tokens": 908,
+                    "query": "Tennessee community association condominium or cooperative statute order of priority void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
+                    "search_queries": [
+                        "Tennessee Code 66-27 condominium bylaws conflict master deed provisions of this part control",
+                        "Tennessee Code 66-27-308 bylaws declaration conflict condominium"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-303(c) (Tennessee Condominium Act of 2008)",
+                    "url": "https://communityassociations.law/tennessee-condominium-act/",
+                    "authority_tier": "secondary",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-303"
+                    ],
+                    "content_hash": "5d04cf3f4d40772cedf5a91f1436d38fa381fc59eb84cf4fb11c82dba639fe08",
+                    "notes": "I retrieved this from Justia, a code publisher. I did not retrieve the official Tennessee site. Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails, except to the extent the declaration is inconsistent with the Condominium Act (parts 2-5 of ch. 27). This gives only part of the hierarchy: statute over declaration over bylaws. It says nothing about the rank of rules, and I found no Tennessee statute that does. Section 66-27-202 makes \u00a7 66-27-303 apply to condominiums created before 2009, but only for events after January 1, 2009. It does not override their existing documents. I found no general Tennessee statute setting this order for non-condominium HOAs. Those associations rely mainly on their own documents and the nonprofit corporation law.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://capitol.tn.gov/bills/99/Bill/HB2097.PDF",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/bills/105/Chapter/PC0766.PDF",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 2,
+                    "input_tokens": 21136,
+                    "output_tokens": 864,
+                    "query": "Tennessee community association condominium or cooperative statute notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions powers of the association general powers",
+                    "search_queries": [
+                        "Tennessee Code 66-27-413 condominium association powers fines rules",
+                        "Tenn. Code Ann. 66-27-307 condominium association powers"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-402 (Tennessee Condominium Act of 2008 \u2013 Powers of unit owners' association)",
+                    "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.65,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-402"
+                    ],
+                    "content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
+                    "notes": "I could not retrieve an official Tennessee government or legislative page for this section. The URLs are code publishers (Justia, FindLaw) that reproduce it. The section lets a condominium association adopt and amend bylaws and rules, regulate use of the common elements, and levy reasonable fines for violations after notice and an opportunity to be heard. It also grants general powers: it can do anything legal entities of the same type may do, and anything necessary and proper for the governance and operation of the association. It applies only to condominiums. The search results suggest that single-family or planned-community HOAs and pre-2009 condominiums (the Horizontal Property Act) have no comparable statute, though I did not check that against official sources. I did not retrieve the text on uniform enforcement, open meetings, records access, or sign restrictions. Records access for condominiums appears to be in \u00a7 66-27-417, based on a secondary source.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text is only a table of concordance section numbers and headings (a comparison chart of Tennessee and uniform act sections), with no substantive text on association powers or on the business versus mini-government nature of an HOA."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.tncourts.gov/sites/default/files/OPINIONS/TCA/PDF/093/City%20of%20Franklin%20v%20Middle%20TN%20Electric%20Membership%20Corp%20Opn.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-66/part-1/section-48-66-102/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-66-102/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_48-66-102",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2015/title-48/nonprofit/chapter-66/part-1/section-48-66-102/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-48/nonprofit-corporations/chapter-66/part-1/section-48-66-103/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-48/chapter-66/part-1/48-66-102/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-48/chapter-66/part-1/section-48-66-102/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50935,
+                    "output_tokens": 1552,
+                    "query": "Tennessee community association condominium or cooperative statute annual budget delivered to members financial statement made available to members notice of increase in periodic assessment reserve study summary provided annually insurance coverage summary furnished to members inspection of books and records upon written request annual report of receipts and expenditures written notice within thirty days of adoption annual disclosure financial disclosure annual report to members",
+                    "search_queries": [
+                        "Tennessee Code 48-66-102 members inspection of records nonprofit corporation",
+                        "Tennessee Code 66-27-415 condominium association records available for examination unit owners",
+                        "Tennessee Code 48-66-102 inspection of records by members justia 2025 section"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-66-102 (Tennessee Nonprofit Corporation Act, inspection of records by members)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-5/section-66-27-502/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-502/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-4/66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-415/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 50789,
+                    "output_tokens": 979,
+                    "query": "Tennessee community association condominium or cooperative statute resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser resale certificate resale disclosure package information required before sale seller disclosure",
+                    "search_queries": [
+                        "Tennessee Code 66-27 condominium resale certificate unpaid assessments purchaser unit owner statement",
+                        "Tennessee Code 66-27-504 or 66-27-415 condominium association certificate unit resale",
+                        "Tennessee Code \u00a7 66-27-502 association shall provide information within ten business days purchaser"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-502 (Tennessee Condominium Act of 2008), Responsibility to provide information. The section works with \u00a7 66-27-503, which lists the information to be provided.",
+                    "url": "https://communityassociations.law/tennessee-condominium-act/",
+                    "authority_tier": "secondary",
+                    "confidence": 0.8,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-502",
+                        "66-27-503"
+                    ],
+                    "content_hash": "5d50aca0f0bab26ef68e03f181b18c07b5b594717ac2d5b999eb2c97299cc623",
+                    "notes": "Justia and FindLaw are code publishers. I did not retrieve the official Tennessee site. Under \u00a7 66-27-502(a), on request from a unit owner, purchaser, or their lender, the condominium association must provide the \u00a7 66-27-503 information within 10 business days. The association may charge a reasonable fee, and the fee may be assessed against the unit if unpaid. \u00a7 66-27-503 lists the contents, including declaration documents, financial information, and declarant-control status. Related provision: \u00a7 66-27-415(h) requires a statement of unpaid assessments within 7 days of a written request. The scope is partial for three reasons. It covers condominiums only. It is request-triggered, not an automatic delivery before closing. I found no purchaser right-to-cancel provision in the pages I retrieved. I found no comparable statute for non-condominium HOAs. I did not retrieve \u00a7 66-27-503 in full, only its opening lines.",
+                    "reasons": []
+                },
+                {
+                    "jurisdiction": "us/tn",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-57/part-1/section-48-57-108/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-57-108/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_48-57-108",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-4",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-410/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-66/chapter-27/part-4/section-66-27-410/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/section-66-27-410/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-409/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
+                    ],
+                    "search_requests": 3,
+                    "input_tokens": 46130,
+                    "output_tokens": 1019,
+                    "query": "Tennessee community association condominium or cooperative statute secret ballot double envelope written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
+                    "search_queries": [
+                        "Tennessee Code 66-27-414 condominium association voting ballot proxies",
+                        "Tennessee Code 48-56-109 action by written ballot nonprofit corporation members",
+                        "2025 Tennessee Code \u00a7 48-57-108 Action by written ballot"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-57-108 (Action by written ballot), Tennessee Nonprofit Corporation Act",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
+                },
+                {
+                    "jurisdiction": "us/tn",
                     "topic_key": "election/candidate_eligibility",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-403/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-403/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-4/section-66-27-403/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-203/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21309,
+                    "output_tokens": 1022,
+                    "query": "Tennessee community association condominium or cooperative statute disqualified from serving eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
+                    "search_queries": [
+                        "Tennessee Code condominium association board member eligibility candidate qualification director 66-27",
+                        "Tennessee Code Title 48 nonprofit corporation director qualifications bylaws 48-58-101"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-403 (Tennessee Condominium Act of 2008 \u2013 Board of directors and officers)",
+                    "url": "https://communityassociations.law/tennessee-condominium-act/",
+                    "authority_tier": "secondary",
+                    "confidence": 0.55,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-403"
+                    ],
+                    "content_hash": "3e4394d5def1d0c83d4cca6e76668fba3fafbd7ca00268fca54162a16c283988",
+                    "notes": "This section applies only to condominium associations. Subsection (e) requires an elected board of at least three members, and a majority of them must be unit owners. Subsection (b) bars the board from determining director qualifications or terms on its own. That power sits with the unit owners, who exercise it through the bylaws (the search snippet of \u00a7 66-27-406 says the bylaws must provide for director qualifications and terms). The statute sets no felony bar, self-nomination rule, or term limit. I found no Tennessee statute on candidate eligibility for non-condominium HOAs. Those associations rely on their governing documents and the Nonprofit Corporation Act (Title 48, e.g., \u00a7 48-58-102 on director qualifications), which I did not retrieve in full.",
+                    "reasons": []
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "election/inspector",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-405.28",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0140/part_0070/section_0290/0350-0140-0070-0290.html",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-57/part-2/section-48-57-209/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-48/nonprofit-corporations/chapter-58/part-1/section-48-58-104/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-48/nonprofit/chapter-58/part-1/section-48-58-104/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://independentsector.org/wp-content/uploads/2016/12/PrinciplesStateTennessee2016.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-2/chapter-4/section-2-4-102/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://en.wikipedia.org/wiki/Nashville_Community_Oversight_Board",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.ctas.tennessee.edu/eli/appointment-and-education-election-officials",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21663,
+                    "output_tokens": 1091,
+                    "query": "Tennessee community association condominium or cooperative statute duties of the inspector sign the certification of results custody of the ballots verify eligibility to vote impartial third party retention of election materials count and tabulate inspector of elections independent third party neutral third party",
+                    "search_queries": [
+                        "Tennessee Code inspector of elections nonprofit corporation members meeting inspectors appointed",
+                        "Tennessee homeowners association statute election inspector ballots tabulate"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-57-209 (Inspectors) \u2014 Tennessee Nonprofit Corporation Act",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "election/quorum",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-409/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-48/nonprofit/chapter-58/part-2/section-48-58-206/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-48/nonprofit-corporations/chapter-58/part-2/section-48-58-206",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-2/section-48-58-206/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://independentsector.org/wp-content/uploads/2016/12/PrinciplesStateTennessee2016.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.caionline.org/advocacy/advocacy-priorities-overview/electronic-voting-and-virtual-meetings/tennessee-s-virtual-meeting-statute/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-58-206/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.tschsociety.org/files/bylaws.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49994,
+                    "output_tokens": 1513,
+                    "query": "Tennessee community association condominium or cooperative statute quorum quorum requirement present in person or by proxy members entitled to vote percentage of the voting power quorum shall consist of no quorum is required to elect directors one-third of the voting interests adjourned meeting quorum",
+                    "search_queries": [
+                        "Tennessee Code 48-58-206 quorum members meeting nonprofit corporation",
+                        "Tennessee Code 66-27-307 condominium association quorum unit owners meeting",
+                        "Tennessee Code 48-57-208 quorum voting groups members ten percent of the votes entitled to be cast"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-409 (Tennessee Condominium Act of 2008 \u2013 Quorums)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "election/timeline",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20667,
+                    "output_tokens": 1404,
+                    "query": "Tennessee community association condominium or cooperative statute first notice of election second notice of election not less than thirty days prior candidate nomination period date time and place of the election deadline for receipt of ballots list of candidates delivered to members notice of election days before the election",
+                    "search_queries": [
+                        "Tennessee Code condominium association election of board notice of meeting days 66-27",
+                        "Tennessee Code 48-60-203 notice of meeting members nonprofit corporation"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "blocked",
+                    "reason_code": "unreadable_response",
+                    "reasons": [
+                        "AI response did not include a readable source proposal."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "enforcement/adrs",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49249,
+                    "output_tokens": 852,
+                    "query": "Tennessee community association condominium or cooperative statute alternative dispute resolution certificate of compliance with prefiling requirements acceptance of the request for resolution tolling of the applicable statute of limitations costs and fees of the dispute resolution proceeding service of the request on the other party refusal to participate considered by the court",
+                    "search_queries": [
+                        "Tennessee Code homeowners association alternative dispute resolution before litigation statute",
+                        "Tennessee Code 66-27-417 condominium alternative dispute resolution",
+                        "Tennessee Code Title 66 Chapter 27 Part 7 Part 8 homeowners' association mediation dispute 66-27-701"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Tennessee statute that requires alternative dispute resolution before litigation for homeowners, condominium or cooperative associations. The Tennessee Condominium Act of 2008 (Tenn. Code Ann. 66-27-201 et seq.) and the HOA provisions in Title 66, Chapter 27, Parts 6-8 don't appear to contain a pre-suit ADR provision. I did not open the full text of every section, so this rests on search results and secondary sources. Those sources describe Tennessee as having no comprehensive HOA act and say mediation is left to the governing documents. I found no certificate of compliance, tolling, cost-allocation or refusal-to-participate provisions. Part 7 (66-27-701 to 66-27-706) deals with long-term rentals, voting records and special assessments, not ADR. Any ADR duty would have to come from an association's own declaration or bylaws, or from general court-annexed mediation rules, which are not association-specific statutes."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "enforcement/due_process",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://capitol.tn.gov/Bills/99/Bill/HB2097.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-402/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-66/chapter-27/part-4/section-66-27-415",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.cedarmanagementgroup.com/tennessee-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 22059,
+                    "output_tokens": 841,
+                    "query": "Tennessee community association condominium or cooperative statute notice and hearing at least ten days prior to the hearing date time and place of the hearing nature of the alleged violation and the provision violated decision in writing provided to the member disciplinary action against a member suspension of rights or privileges of membership right to attend and present a defense",
+                    "search_queries": [
+                        "Tennessee Code 66-27-414 condominium association fines notice hearing",
+                        "Tennessee Code 48-60-207 discipline of members nonprofit corporation notice hearing"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, association powers)",
+                    "url": "https://communityassociations.law/tennessee-condominium-act/",
+                    "authority_tier": "secondary",
+                    "confidence": 0.7,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-402"
+                    ],
+                    "content_hash": "472e230fa42fffde600ee2a76aa7ef7b496bc7fb7ef2be960eb63f6bf037e72e",
+                    "notes": "The retrieved page is FindLaw's reproduction of the section. I did not retrieve a tn.gov or other official legislative page. Subsection (a)(11) lets the association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules. It sets no minimum notice period, hearing format, or written-decision requirement, so it covers only part of the topic. It applies to condominiums under the 2008 Act, and I did not find an equivalent statute for non-condominium HOAs. The Nonprofit Corporation Act, Tenn. Code Ann. \u00a7 48-56-302, requires fair procedures, including 15 days' written notice, before a member is expelled or suspended. It does not address fines, so I did not use it as the primary cite.",
+                    "reasons": []
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "enforcement/fine_schedule",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 48984,
+                    "output_tokens": 743,
+                    "query": "Tennessee community association condominium or cooperative statute may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine schedule of fines monetary penalty continuing violation",
+                    "search_queries": [
+                        "Tennessee Code 66-27-417 condominium fines violations association",
+                        "Tennessee Code 48-60-102 homeowners association fines reasonable schedule of fines",
+                        "Tennessee Code 66-27-402 powers of unit owners' association levy reasonable fines"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, powers of unit owners' association). After notice and an opportunity to be heard, the association may levy reasonable fines for violations of the declaration, bylaws, and rules and regulations.",
+                    "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "66-27-402"
+                    ],
+                    "content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
+                    "notes": "I could not retrieve an official Tennessee legislative or government page, so the URLs are code publishers (Justia, FindLaw, LAWS.com). The pages I retrieved show only a 'reasonable' fines standard plus notice and hearing. They set no dollar cap, no per-day limit, and no required fine schedule. This applies only to condominiums, and the secondary sources I saw say it covers condos created on or after Jan. 1, 2009. I found no statute on fine amounts for single-family HOAs or planned communities. Section 66-27-415(a) makes fines enforceable as assessments with a lien. I read that only in a FindLaw snippet, not on a full page.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text is only a fragmentary table of section numbers and headings (a comparison chart) with no operative language about levying fines or limits on fine amounts, and it doesn't include \u00a7 66-27-402(a)(11)."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "enforcement/idrs",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 24559,
+                    "output_tokens": 748,
+                    "query": "Tennessee community association condominium or cooperative statute internal dispute resolution informal procedure to resolve a dispute written agreement reached by the parties is binding no fee charged for participation in the procedure director or committee designated to meet with the member either party may refuse to participate deemed to have satisfied the procedure explanation of the internal procedure in the annual disclosure",
+                    "search_queries": [
+                        "Tennessee Code homeowners association internal dispute resolution alternative dispute resolution condominium 66-27",
+                        "Tennessee Code 66-27-414 condominium association mediation dispute"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Tennessee statute requiring an association to offer an internal dispute resolution procedure. The procedure described in the topic would include a no-fee informal process, a designated director or committee, voluntary participation, a binding written agreement and an annual disclosure. The Tennessee provisions I retrieved cover condominium association powers and organization (\u00a7\u00a7 66-27-401, 66-27-402, 66-27-411, 66-27-414) and definitions for the homeowners' association part (\u00a7\u00a7 66-27-601, 66-27-701). None of them sets out an internal dispute resolution process. Secondary sources describe Tennessee as light-touch, with HOAs relying mostly on their governing documents and nonprofit corporation law (Title 48). I could not open the full text of Part 7 (homeowners' associations) or Title 48 on an official site, so a narrow provision may exist that I did not see."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-3/section-48-58-301/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-58-301/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_48-58-301",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-48/nonprofit/chapter-58/part-3/section-48-58-301",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-48/nonprofit-corporations/chapter-58/part-3/section-48-58-301/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-101-806",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-48/chapter-58/part-3/48-58-301/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://publications.tnsosfiles.com/acts/108/pub/pc0899.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21626,
+                    "output_tokens": 919,
+                    "query": "Tennessee nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors discharging the duties of a director reasonably believes to be in the best interests",
+                    "search_queries": [
+                        "Tennessee Code 48-58-301 standards of conduct for directors nonprofit corporation",
+                        "Tenn. Code Ann. 48-58-301 general standards for directors"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-58-301 (General standards for directors) (Tennessee Nonprofit Corporation Act)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "fiduciary/due_diligence",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-48/nonprofit-corporations/chapter-58/part-3/section-48-58-301/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-58-301/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_48-58-301",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-48/nonprofit/chapter-58/part-3/section-48-58-301",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-48/nonprofit-corporations/chapter-58/part-4/section-48-58-403",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-48/chapter-58/part-3/48-58-301/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-48/chapter-58/part-4/section-48-58-403/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.napalegalinstitute.org/tax-matrix/tennessee",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 1,
+                    "input_tokens": 14103,
+                    "output_tokens": 992,
+                    "query": "Tennessee nonprofit corporation act reasonable inquiry informed decision reliance on reports reliance on experts officers and directors entitled to rely on information opinions reports or statements professional or expert competence",
+                    "search_queries": [
+                        "Tennessee Code 48-58-301 general standards for directors nonprofit corporation reliance on information opinions reports"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-58-301 (General standards for directors), Tennessee Nonprofit Corporation Act",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/attorneygeneral/documents/nonprofits/nonprofit-conversions.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/attorneygeneral/documents/ops/2025/op25-012.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/104/Chapter/PC0620.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tncourts.gov/sites/default/files/OPINIONS/TCA/PDF/023/Cheroke2.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/attorneygeneral/documents/nonprofits/nonprofitguidebook.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-58-702/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-48/chapter-58/part-7/section-48-58-702/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-48/nonprofit-corporations/chapter-58/part-7/section-48-58-702/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-3/section-48-58-301/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49528,
+                    "output_tokens": 1386,
+                    "query": "Tennessee nonprofit corporation act duty of loyalty conflict of interest self-dealing interested director transaction disclosure of interest",
+                    "search_queries": [
+                        "Tennessee Code 48-58-301 conflict of interest director nonprofit corporation",
+                        "Tennessee Nonprofit Corporation Act director conflict of interest transactions 48-58-301 through 48-58-303",
+                        "Tennessee Code 48-58-702 judicial action director's or officer's conflicting interest transaction"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-58-702 (Tennessee Nonprofit Corporation Act, Director's or Officer's Conflicting Interest Transactions)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://capitol.tn.gov/Bills/104/Chapter/PC0620.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-6/section-48-58-601/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-58-601.html",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-48/nonprofit-corporations/chapter-58/part-6/section-48-58-601",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2015/title-48/nonprofit/chapter-58/part-6/section-48-58-601",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-48/nonprofit/chapter-58/part-6/section-48-58-601",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-48/chapter-58/part-6/section-48-58-601/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-48/chapter-58/part-6/48-58-601/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-5/section-48-58-508/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21983,
+                    "output_tokens": 1114,
+                    "query": "Tennessee nonprofit corporation act personal liability of directors indemnification volunteer immunity limitation of liability directors and officers insurance not personally liable immunity from civil liability indemnify and hold harmless",
+                    "search_queries": [
+                        "Tennessee Code 48-58-601 nonprofit director personal liability limitation",
+                        "Tennessee Code 48-58-505 insurance nonprofit corporation directors officers"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-58-601 (Limitation of and immunity from actions for breach of fiduciary duty)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-58-301/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-3/section-48-58-301/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-48/nonprofit/chapter-58/part-3/section-48-58-301",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2019/title-48/nonprofit-corporations/chapter-58/part-3/section-48-58-301/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-101-806",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-48/chapter-58/part-3/48-58-301/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://publications.tnsosfiles.com/acts/108/pub/pc0899.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.napalegalinstitute.org/tax-matrix/tennessee",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 1,
+                    "input_tokens": 14931,
+                    "output_tokens": 867,
+                    "query": "Tennessee nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation standards of conduct for directors under similar circumstances reasonably believes",
+                    "search_queries": [
+                        "Tennessee Code 48-58-301 standards of conduct for directors nonprofit corporation"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-58-301(a)(2) (General standards for directors)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "meetings/executive_session",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 24492,
+                    "output_tokens": 785,
+                    "query": "Tennessee community association condominium or cooperative statute executive session closed meeting closed session may be closed to discuss closed to the members employment and personnel matters alleged violations of the declaration collection of unpaid assessments attorney-client privileged communications reconvene in open session general subject matter noted in the minutes disciplinary hearing of a member",
+                    "search_queries": [
+                        "Tennessee Code 66-27-4 condominium board meetings open to unit owners executive session",
+                        "Tennessee Code 48-58 nonprofit corporation board meetings closed executive session homeowners association"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Tennessee statute on closed or executive sessions of a homeowners, condominium or cooperative association board. The Tennessee Condominium Act of 2008 section on meetings, T.C.A. 66-27-408, covers only the annual and special unit-owner meetings and their notice. It says nothing about closed sessions or the topics they may cover. A secondary source (zorexhoa.com) says the Condominium Act has no comprehensive open-board-meeting or executive-session regime. It says board-meeting openness depends on the declaration, bylaws, corporate law and board policy. The Nonprofit Corporation Act board-meeting provisions (T.C.A. 48-58-201 to 48-58-205) cover only call, notice, remote participation, action without a meeting, quorum and voting. They also say nothing about executive sessions. The Tennessee Sunshine Law (T.C.A. 8-44-102) applies to public bodies and certain public-funded nonprofits, not private HOAs. I did not retrieve the full text of every part of Title 66, Chapter 27 or Title 48, so a narrow provision elsewhere is not completely ruled out."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "meetings/member_participation",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21841,
+                    "output_tokens": 917,
+                    "query": "Tennessee community association condominium or cooperative statute right to attend right to speak meetings shall be open to all members reasonable opportunity to be heard designated period for owner comment prior to a vote on an agenda item rules governing member comments subject to reasonable rules of order before board action is taken",
+                    "search_queries": [
+                        "Tennessee Code condominium association board meetings open to unit owners 66-27",
+                        "Tennessee Code 48-58 nonprofit board meetings open to members homeowners association"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Tennessee statute that gives HOA, condominium or cooperative members a right to attend and speak at open meetings. The Tennessee Condominium Act's meetings section, Tenn. Code Ann. \u00a7 66-27-408, only requires an annual association meeting and says who may call special meetings. The page I retrieved (Justia) shows nothing on member attendance or comment. The Nonprofit Corporation Act provisions I saw, such as \u00a7 48-58-201 on board meetings, cover meeting types, calling, and remote participation. I saw nothing in them on member attendance or comment. The Tennessee Open Meetings Act does not apply to private associations, according to a secondary source (verdeigroup.com), not an official one. Member participation rights therefore come only from an association's own bylaws and declaration. I could not retrieve official legislative pages (tn.gov, capitol.tn.gov); my results came from Justia, FindLaw and secondary sources, and that is the main limit on my confidence."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "meetings/minutes_requirement",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-66/part-1/section-48-66-101/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-48-corporations-and-associations/tn-code-sect-48-66-101/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-48/chapter-66/part-1/section-48-66-101/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-48/nonprofit-corporations/chapter-66/part-1/section-48-66-101",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://independentsector.org/wp-content/uploads/2016/12/PrinciplesStateTennessee2016.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2014/title-48/nonprofit/chapter-58/part-4/section-48-58-401/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/for-profit-business-corporations/chapter-26/part-1/section-48-26-101/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 47532,
+                    "output_tokens": 1182,
+                    "query": "Tennessee community association condominium or cooperative statute minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
+                    "search_queries": [
+                        "Tennessee Code 48-58-501 corporate records minutes of all meetings of members and board nonprofit",
+                        "Tennessee Code 66-27-415 condominium association records minutes available for examination",
+                        "48-66-101 Corporate records Tennessee Code Annotated permanent records minutes"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-66-101 (Tennessee Nonprofit Corporation Act, corporate records)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "meetings/notice_requirement",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/108/Bill/SB1505.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-58/part-2/section-48-58-203/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-48/chapter-58/part-2/section-48-58-203/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-408/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-4/66-27-410",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2012/title-66/chapter-27/part-4/section-66-27-403/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-403/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.buildingboard.com/law-explorer/tennessee",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 48969,
+                    "output_tokens": 1208,
+                    "query": "Tennessee community association condominium or cooperative statute notice of the meeting notice of a board meeting at least ten days before the meeting days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
+                    "search_queries": [
+                        "Tennessee Code condominium association board meeting notice 66-27 open to unit owners",
+                        "Tennessee Code 48-58-401 notice of board of directors meetings nonprofit corporation",
+                        "Tennessee Code 48-58-203 Notice of meetings special meetings of the board two days' notice"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-58-203 (Tennessee Nonprofit Corporation Act, notice of board meetings)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "meetings/virtual_meetings",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/109/Bill/SB0405.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/112/Bill/HB0106.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.revisor.mn.gov/statutes/2022/2022-10-11%2023:00:04+00:00/cite/308B.531/pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-57/part-1/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.lawserver.com/law/state/tennessee/tn-code/tennessee_code_title_48_nonprofit_corporations_chapter_57_part_1",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.caionline.org/advocacy/advocacy-priorities-overview/electronic-voting-and-virtual-meetings/tennessee-s-virtual-meeting-statute/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-8/chapter-44/part-1/section-8-44-108/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-48/nonprofit-corporations/chapter-51/part-2/section-48-51-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2015/title-48/nonprofit/chapter-51/part-2/section-48-51-201",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49813,
+                    "output_tokens": 1128,
+                    "query": "Tennessee community association condominium or cooperative statute without a physical location deemed present in person electronic means telephonically video conference remote participation concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
+                    "search_queries": [
+                        "Tennessee Code nonprofit corporation meeting remote communication members participate electronic means 48-56-",
+                        "Tennessee Uniform Condominium Act 66-27-  meetings association electronic participation",
+                        "Tennessee Code 48-57-109 Participation of member or proxyholder in meeting by means of remote communication"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 48-57-109 (Participation of member or proxyholder in meeting by means of remote communication), Tennessee Nonprofit Corporation Act",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "reserves/disclosures",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-5/section-66-27-503/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-503/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-32/part-1/section-66-32-112/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2010/title-66/chapter-27/part-5/66-27-503/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.propfusion.com/law-guide/tennessee-reserve-study-requirements",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-2/section-66-27-203/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-403/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 48251,
+                    "output_tokens": 1027,
+                    "query": "Tennessee community association condominium or cooperative statute public offering statement reserve information resale package statement of reserves statement of the balance of reserve accounts estimated current replacement cost of components budget summary delivered to unit owners disclosure of deferred maintenance notice that reserves are not funded certificate of assessments and reserve balances reserve disclosure summary of the reserve study",
+                    "search_queries": [
+                        "Tennessee Code 66-27 condominium public offering statement reserves budget disclosure",
+                        "Tennessee Code 66-27-502 resale certificate condominium unit owner statement",
+                        "66-27-503 Information to be provided General Tennessee Code Annotated official"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-503 (Information to be provided \u2013 General), operating with \u00a7 66-27-502 (association must provide the information within 10 business days of a request)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 45468,
+                    "output_tokens": 1372,
+                    "query": "Tennessee community association condominium or cooperative statute percent funded minimum annual reserve contribution reserve fund reserve account funding plan waiver of reserve funding by vote of the members baseline funding threshold funding special assessment in lieu of reserve contributions reserves for major repair and replacement establish a reserve account for capital expenditures reduce or waive reserve contributions",
+                    "search_queries": [
+                        "Tennessee Code 66-27 condominium reserve fund capital expenditures budget reserves",
+                        "Tennessee Code Annotated 66-27-415 common expenses assessments reserves",
+                        "Tenn. Code 66-27-403 reserve study board of directors review reserve funding annually"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "topic_not_governed",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-403(g)(5) (Tennessee Condominium Act of 2008). This is the closest provision, not a funding-level rule: it requires only an annual review of reserve funding for adequacy.",
+                    "governs_topic": "no",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The retrieved text of \u00a7 66-27-403(g) requires a reserve study for condominium boards overseeing common elements with aggregate replacement cost above $10,000, updated every five years. Subsection (g)(5) says the board shall review the reserve funding annually for adequacy. The pages I retrieved set no minimum reserve contribution, percent-funded standard, or waiver or vote mechanism. Secondary sources (CAI and law-firm summaries) say Tennessee has no statutory requirement to fund reserves. I found no Tennessee statute that sets a reserve funding level for non-condominium HOAs. The pages are Justia and FindLaw, not the official Tennessee legislature or code site, which I did not retrieve. Related provisions are \u00a7 66-27-402(a)(2) (power to adopt budgets and reserves) and \u00a7 66-27-503 (reserve disclosure in resale information)."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-403/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-403/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-2/section-66-27-203/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.propfusion.com/law-guide/tennessee-reserve-study-requirements",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2021/title-66/chapter-27/part-2/section-66-27-203/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.hoamanagement.com/hoa-state-laws/tennessee/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.smartproperty.com/reserve-requirements-and-funding/tennessee",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://hoaweekly.com/tennessee-reserve-studies/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21611,
+                    "output_tokens": 1187,
+                    "query": "Tennessee community association condominium or cooperative statute structural integrity reserve study reserve analysis reserve study study of the reserves conducted at least once every three years qualifications of the person preparing the study identification of common element components estimated cost of repair or replacement of components date of the last reserve study on-site inspection of components scope of the study",
+                    "search_queries": [
+                        "Tennessee Code condominium reserve study reserves common expenses 66-27",
+                        "Tennessee Code Title 66 Chapter 27 Part 4 condominium association reserve fund capital replacement"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-403(g) (Tennessee Condominium Act of 2008). It requires a reserve study and an update at least every five years. The definition of \"reserve study\" is in \u00a7 66-27-203(21).",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "rules/amendment_procedures",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 1, 2026. Due to be re-checked Oct 31, 2026. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/109/Bill/SB0405.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/Bills/109/Amend/SA0781.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB2209&ga=112",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-402/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-402/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-2/section-66-27-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/2016/title-66/chapter-27/part-3/section-66-27-317",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-3/section-66-27-317/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-5/section-66-27-503/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/tn/title-66-property/tn-code-sect-66-27-202/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 22407,
+                    "output_tokens": 861,
+                    "query": "Tennessee community association condominium or cooperative statute adopt amend or repeal rules notice of proposed rule change thirty days before adoption rule becomes effective members may petition for reversal rule adopted at open meeting notice of rule change to members board authority to adopt rules operating rules rule change",
+                    "search_queries": [
+                        "Tennessee Code condominium bylaws rules and regulations amendment 66-27-",
+                        "Tennessee homeowners association rules adopt amend notice members statute"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(1) (Tennessee Condominium Act of 2008, powers of unit owners' association)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 },
                 {
-                    "jurisdiction": "us/in",
+                    "jurisdiction": "us/tn",
                     "topic_key": "rules/enforcement_consistency",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 1, 2026. Due to be re-checked Jan 1, 2027. Use \"Also re-search topics that already have a verified source\" to ask again now."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.capitol.tn.gov/Bills/105/Bill/HB2752.pdf",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://capitol.tn.gov/bills/99/Bill/HB2097.PDF",
+                            "origin": "search_result",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/tennessee/title-66/chapter-27/part-4/section-66-27-402/",
+                            "origin": "model_choice",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://fightmyhoa.com/rights/tennessee",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.lubinphamcaplin.com/hoa-selective-enforcement/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.hopb.co/blog/facts-about-selective-enforcement-by-an-hoa",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://hoaweekly.com/tennessee-architectural-review/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.payhoa.com/tennessee-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://www.cedarmanagementgroup.com/tennessee-hoa-laws/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://clarksimsonmiller.com/tennessee-hoa-laws-and-regulations/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 45307,
+                    "output_tokens": 1182,
+                    "query": "Tennessee community association condominium or cooperative statute enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive uniform enforcement selective enforcement arbitrary and capricious",
+                    "search_queries": [
+                        "Tennessee Code homeowners association rules enforcement uniformly arbitrary capricious",
+                        "Tennessee Code 66-27-414 condominium rules association powers enforcement",
+                        "Tennessee Code Title 66 Chapter 27 Part 7 Homeowners' Association 66-27-702 66-27-703 rules and regulations"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_verifiable_page",
+                    "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, powers of unit owners' association)",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
+                    ]
                 }
             ],
             "url_patterns": {
-                "us/in": {
+                "us/tn": {
                     "status": "too_few_links",
-                    "detail": "Only 0 working official link(s) are on file; 5 are needed to learn and test a pattern."
+                    "detail": "Only 3 working official link(s) are on file; 5 are needed to learn and test a pattern."
                 }
             }
         },
         "jurisdictions": [
-            "us/in"
+            "us/tn"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-01T10:42:26-07:00"
+    "updated_at": "2026-10-01T16:55:24-07:00"
 }

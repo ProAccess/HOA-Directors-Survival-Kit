@@ -41,20 +41,16 @@ $mismatches = 0;
 $checked = 0;
 foreach ($keys as $jKey) {
     $entry = $registry[$jKey] ?? [];
-    $acts = declaredRegimes($jKey);
-    // An overlay's evidence may be the importing section in the association act (ORS 94.640), so only its span is checked.
-    foreach ((is_array($entry['overlays'] ?? null) ? $entry['overlays'] : []) as $overlay) $acts[] = ['evidence' => []] + $overlay;
-    foreach ($acts as $regime) {
+    $acts = [];
+    foreach (declaredRegimes($jKey) as $regime) $acts[] = [$regime, false];
+    foreach ((is_array($entry['overlays'] ?? null) ? $entry['overlays'] : []) as $overlay) $acts[] = [$overlay, true];
+    foreach ($acts as [$regime, $isOverlay]) {
         $match = (array)($regime['match'] ?? []);
-        $citations = [];
-        foreach ((array)($regime['evidence'] ?? []) as $evidence) $citations[] = ['evidence', (string)($evidence['authority'] ?? '')];
-        // Both ends of "X to Y": West Virginia's '36B-1' matched its first article and nothing in articles 2-4.
-        if (preg_match('/(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+)\s*(?:to|through|thru|[\x{2013}\x{2014}])\s*§*\s*(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+)/iu', (string)($regime['citation_prefix'] ?? ''), $span)) {
-            $citations[] = ['span start', '§ ' . $span[1]];
-            $citations[] = ['span end', '§ ' . $span[2]];
-        }
+        // The same citations the automatic repair in regimeRepairEntry() tests.
+        $citations = regimeOwnCitations($regime, $isOverlay);
         foreach ($citations as [$kind, $citation]) {
-            if ($citation === '') continue;
+            // Evidence naming no section (us/ma "Section 2: Application of chapter") cannot be matched by any rule.
+            if ($citation === '' || citationSectionSignature($citation) === []) continue;
             $checked++;
             if (in_array((string)$regime['key'], matchDeclaredRegimes($jKey, $citation), true)) continue;
             $mismatches++;

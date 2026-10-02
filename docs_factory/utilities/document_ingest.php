@@ -246,6 +246,7 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     $sections = documentIngestSegment($jKey, (string)$document['text'], $designation);
     $report['sections_found'] = count($sections);
     if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
+        if ($apply) documentIngestRecordRead($jKey, $layer, $url, count($sections), 0);
         return ['message' => count($sections) . ' section(s) of this state\'s recorded acts were found in the document, too few to be a whole act. Single sections are found by the ordinary search.'] + $report;
     }
     if (count($sections) > DOCUMENT_INGEST_MAX_SECTIONS) $sections = array_slice($sections, 0, DOCUMENT_INGEST_MAX_SECTIONS, true);
@@ -313,6 +314,7 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     }
 
     $subjects = count(array_unique(array_column($report['admitted'], 'topic_key')));
+    if ($apply) documentIngestRecordRead($jKey, $layer, $url, $report['sections_found'], count($report['admitted']));
     $report['ok'] = true;
     $report['message'] = sprintf(
         '%s %d section(s) of %d found; %d subject(s) %s by %d section(s).',
@@ -324,6 +326,35 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
         count(array_unique(array_column($report['admitted'], 'citation')))
     );
     return $report;
+}
+
+/** Notes that a document was read, so searches do not pay to read it again. */
+function documentIngestRecordRead(string $jKey, string $layer, string $url, int $sectionsFound, int $admitted): void
+{
+    $rules = loadRulesJson($jKey, $layer);
+    if (!$rules) return;
+    $rules['documents_read'][$url] = ['read_at' => date('c'), 'sections_found' => $sectionsFound, 'pairs_admitted' => $admitted];
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base !== '') @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+}
+
+/**
+ * Reads every document on file that has not been read yet, before a search pays to look for the
+ * same law subject by subject. A document is read once; a law change in it is caught by screening.
+ *
+ * @return array<int,array> one documentIngestRead() report per document read
+ */
+function documentIngestReadPending($client, string $jKey, string $layer, ?callable $onProgress = null): array
+{
+    $read = (array)(loadRulesJson($jKey, $layer)['documents_read'] ?? []);
+    $reports = [];
+    foreach (documentIngestCandidates($jKey, $layer) as $candidate) {
+        if (isset($read[$candidate['url']])) continue;
+        $report = documentIngestRead($client, $jKey, $layer, $candidate['url'], true, false, $onProgress);
+        $reports[] = $report;
+        if (str_contains((string)$report['message'], 'AI service could not be reached')) break;
+    }
+    return $reports;
 }
 
 if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {

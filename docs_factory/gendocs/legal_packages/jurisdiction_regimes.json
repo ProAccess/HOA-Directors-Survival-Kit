@@ -6623,80 +6623,112 @@
             ]
         },
         "us/tn": {
-            "label": "us/tn",
+            "label": "Tennessee",
             "model": "unified",
             "verified": false,
-            "regimes": [],
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Tennessee Condominium Act of 2008",
+                    "citation_prefix": "Tenn. Code Ann. § 66-27-201 et seq. (Title 66, Chapter 27, Parts 2–5; the final section number was not retrieved)",
+                    "match": {
+                        "section_prefixes": [
+                            "66-27-"
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Applies to condominiums created after January 1, 2009. Earlier condominiums remain under the Horizontal Property Act (Part 1) unless they elect into the 2008 Act.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.85,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "§ 66-27-202 (Applicability)",
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "quote": "This part and parts 3-5 of this chapter apply to all condominiums created within this state after January 1, 2009.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
+                    ]
+                }
+            ],
             "bootstrap": {
-                "generated_on": "2026-10-01T13:40:46-07:00",
+                "generated_on": "2026-10-01T17:18:34-07:00",
                 "findings": [
                     {
                         "type": "condominium",
-                        "act_found": "uncertain",
-                        "act_name": "",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.2,
-                        "notes": "My searches returned no page content, so I could not retrieve a scope section, URL, or verbatim quote. The scope_section, scope_url and scope_quote fields are all missing, and I will not supply an act name or citation from memory.",
+                        "act_found": "yes",
+                        "act_name": "Tennessee Condominium Act of 2008",
+                        "citation_range": "Tenn. Code Ann. § 66-27-201 et seq. (Title 66, Chapter 27, Parts 2–5; the final section number was not retrieved)",
+                        "scope_section": "§ 66-27-202 (Applicability)",
+                        "scope_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "claimed_quote": "This part and parts 3-5 of this chapter apply to all condominiums created within this state after January 1, 2009.",
+                        "effective_date_note": "Applies to condominiums created after January 1, 2009. Earlier condominiums remain under the Horizontal Property Act (Part 1) unless they elect into the 2008 Act.",
+                        "confidence": 0.85,
+                        "notes": "The page is a law-firm republication of the code on an allowed domain, not the official Tennessee code site, and the last section of Part 5 was not shown. Pre-2009 condominiums are governed by the Horizontal Property Act, §§ 66-27-101 et seq. (Part 1).",
                         "official_host": false,
-                        "status": "incomplete"
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in section text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "§ 66-27-202 (Applicability)",
+                            "url": "https://communityassociations.law/tennessee-condominium-act/",
+                            "quote": "This part and parts 3-5 of this chapter apply to all condominiums created within this state after January 1, 2009.",
+                            "checked_on": "2026-10-01",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in section text"
+                            }
+                        }
                     },
                     {
                         "type": "planned_community",
-                        "act_found": "uncertain",
-                        "act_name": "",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.2,
-                        "notes": "My searches returned no usable pages, and I ran out of search calls before I could retrieve any Tennessee statute text. I can't confirm whether Tennessee has a planned-community or HOA act, or whether the condominium act covers detached-lot associations, so scope_section, scope_url and scope_quote are all missing.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
                     },
                     {
                         "type": "cooperative",
-                        "act_found": "uncertain",
-                        "act_name": "",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0,
-                        "notes": "My searches returned no usable results, so I could not retrieve any Tennessee statute page on housing or stock cooperatives. I can't give an act name, scope section, URL or quote, and I can't say whether cooperatives fall under the same act as condominiums or planned communities.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "status": "parse_error",
+                        "detail": "response was not JSON"
                     },
                     {
                         "type": "corporate_import",
-                        "act_found": "uncertain",
+                        "act_found": "no",
                         "act_name": "",
                         "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.1,
-                        "notes": "I couldn't retrieve any pages: my searches returned no results, and I had no search calls left to retry. So I can't confirm whether a Tennessee association statute applies nonprofit-corporation director duties regardless of incorporation, and I won't name a section from memory.",
+                        "confidence": 0.6,
+                        "notes": "The pages I retrieved (Tennessee Condominium Act, §§ 66-27-201 to -203 and 66-27-401 to -403, and the Horizontal Property Act) contained no provision applying nonprofit-corporation director duties regardless of incorporation. I did not retrieve the full text of § 66-27-403 and found no Tennessee HOA act, so this negative is not fully verified.",
                         "official_host": false,
-                        "status": "incomplete"
+                        "status": "reported_absent"
                     },
                     {
                         "type": "nonprofit_corporation",
                         "act_found": "uncertain",
-                        "act_name": "",
-                        "citation_range": "",
+                        "act_name": "Tennessee Nonprofit Corporation Act",
+                        "citation_range": "Tenn. Code Ann. §§ 48-51-101 et seq. (title 48, chapters 51-68)",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0,
-                        "notes": "My searches returned no page content, and I hit the search limit before I could retrieve any official source. I can't give an act name, scope section, URL or verbatim quote, so scope_section, scope_url and scope_quote are all missing.",
+                        "confidence": 0.6,
+                        "notes": "The act's name and range come from tn.gov Attorney General pages and from § 66-27-102, which places it in title 48, chapters 51-68. I never retrieved a page showing the act's own scope or applicability section, so scope_section, scope_url and scope_quote are all missing.",
                         "official_host": false,
                         "status": "incomplete"
                     }
@@ -6709,7 +6741,31 @@
                     "No governing acts are recorded for this state yet, so there is nothing to confirm."
                 ],
                 "acts": []
-            }
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Tennessee Nonprofit Corporation Act",
+                    "citation_prefix": "Tenn. Code Ann. §§ 48-51-101 et seq. (title 48, chapters 51-68)",
+                    "match": {
+                        "section_prefixes": [
+                            "48-51-"
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": []
+                }
+            ],
+            "acceptance_withdrawn": [
+                {
+                    "accepted_by": "person:1",
+                    "accepted_on": "2026-10-01T16:26:15-07:00",
+                    "withdrawn_by": "person:1",
+                    "withdrawn_on": "2026-10-01T17:47:16-07:00"
+                }
+            ]
         },
         "us/sd": {
             "label": "us/sd",

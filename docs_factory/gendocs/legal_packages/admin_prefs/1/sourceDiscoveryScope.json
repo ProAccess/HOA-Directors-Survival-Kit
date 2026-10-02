@@ -1,26 +1,9 @@
 {
     "value": {
         "jurisdictions": [
-            "us/ne",
-            "us/nh",
-            "us/nj",
-            "us/nm",
-            "us/ny",
-            "us/nd",
-            "us/oh",
-            "us/ok",
-            "us/pa",
-            "us/ri",
-            "us/sd",
-            "us/tn",
-            "us/tx",
-            "us/vt",
-            "us/wv",
-            "us/wi",
-            "us/va",
-            "us/wy"
+            "us/tn"
         ],
         "topics": []
     },
-    "updated_at": "2026-09-30T23:52:15-07:00"
+    "updated_at": "2026-10-01T16:30:05-07:00"
 }

@@ -5547,11 +5547,15 @@ function loadRulesJsonFromBase(string $jKey, string $base): array
                     'split_checked'          => is_array($s['split_checked'] ?? null) ? $s['split_checked'] : [],
                     // A repair whose replacements shared the fault, so it is not offered again.
                     'repair_checked'         => is_array($s['repair_checked'] ?? null) ? $s['repair_checked'] : [],
+                    // Whether an automatic rejection was replaced; null on older records. Only an unreplaced one may be restored.
+                    'admission_replaced'     => isset($s['admission_replaced']) ? (bool)$s['admission_replaced'] : null,
+                    // The record this one's subjects were moved to, so it is never restored beside it.
+                    'folded_into'            => isset($s['folded_into']) ? (int)$s['folded_into'] : null,
                     // Always derived: a stored value goes stale whenever any path rewrites the URL.
                     'authority_tier'         => sourceAuthorityTierForUrl((string)($s['url'] ?? '')),
                 ];
             }
-            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'authority_tier' => ''];
+            return ['citation' => '', 'url' => '', 'last_verified' => '', 'last_change_check' => '', 'last_verified_method' => '', 'content_hash' => '', 'notes' => '', 'topic_keys' => [], 'admission_status' => '', 'discovery_confidence' => null, 'discovered_at' => '', 'topic_discovery' => [], 'link_status' => '', 'link_status_detail' => '', 'link_checked_at' => '', 'link_content_hash' => '', 'link_url_status' => [], 'link_unanswered_count' => 0, 'link_unanswered_at' => '', 'admission_rejected_reason' => '', 'admission_rejected_at' => '', 'admission_rejected_by' => '', 'admission_restored_at' => '', 'admission_restored_reason' => '', 'baseline_rebased_at' => '', 'baseline_rebased_reason' => '', 'consolidated_citations' => [], 'consolidated_notes' => [], 'consolidated_at' => '', 'url_rewritten_at' => '', 'url_rewritten_reason' => '', 'citation_corrections' => [], 'nonexistent_sections' => [], 'split_checked' => [], 'repair_checked' => [], 'admission_replaced' => null, 'folded_into' => null, 'authority_tier' => ''];
         }, $data['sources']);
     }
 
@@ -13849,6 +13853,18 @@ switch ($action) {
             requireJurisdictionRunLock($jKey, $layer);
 
             require_once __DIR__ . '/source_integrity.php';
+            // Act rules first: a corrected rule is what lets the restore below bring sources back.
+            require_once __DIR__ . '/regime_registry.php';
+            $actRules = regimeRepairMatchRules($jKey, $layer, true);
+            $actRestored = sourceIntegrityRestoreActMatched($jKey, $layer, true);
+            if ($actRules['changes'] || $actRestored['restored'] || $actRestored['folded']) {
+                appendAuditLog('sourceIntegrityActRules', [
+                    'jurisdiction' => $jKey,
+                    'rule_changes' => $actRules['changes'],
+                    'restored' => array_column($actRestored['restored'], 'citation'),
+                    'folded' => array_column($actRestored['folded'], 'citation'),
+                ]);
+            }
             // Settled before reporting, so the report never lists a defect that no action can
             // clear. Free and deterministic, and it restores as well as rejects.
             $settled = sourceIntegritySettleExhaustedSources($jKey, $layer, true);
@@ -13893,6 +13909,10 @@ switch ($action) {
                 'auto_purged' => $purged,
                 'auto_retired_topics' => $retiredTopics,
                 'auto_merged' => (int)($merged['records_removed'] ?? 0),
+                'auto_act_rule_changes' => $actRules['changes'],
+                'act_rules_unresolved' => $actRules['unresolved'],
+                'auto_act_restored' => $actRestored['restored'],
+                'auto_act_folded' => $actRestored['folded'],
                 // A repair searches once per governing act, so this is what turns a count of
                 // subjects into the number of searches the operator is about to pay for.
                 'search_passes' => count(discoveryRegimePasses($jKey)),
@@ -13954,6 +13974,7 @@ switch ($action) {
                 'verified' => !empty($entry['verified']),
                 'promoted' => ($ratify['outcome'] ?? '') === 'promoted',
                 'verified_by' => (string)($entry['verified_by'] ?? ''),
+                'verified_on' => (string)($entry['verified_on'] ?? ''),
                 'blockers_plain' => array_values((array)($ratify['blockers_plain'] ?? [])),
                 'acts' => $acts,
             ]);
@@ -13965,8 +13986,16 @@ switch ($action) {
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $decision = (string)($params['decision'] ?? '');
-            if (!$jKey || !in_array($decision, ['accept', 'remove_act'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
+            if (!$jKey || !in_array($decision, ['accept', 'remove_act', 'withdraw'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
             require_once __DIR__ . '/regime_registry.php';
+
+            if ($decision === 'withdraw') {
+                $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
+                $withdrawn = regimeWithdrawPersonAcceptance($jKey, $who);
+                if (empty($withdrawn['ok'])) jsonExit(['error' => $withdrawn['message']], 409);
+                appendAuditLog('regimeActsAcceptanceWithdrawn', ['jurisdiction' => $jKey, 'by' => $who]);
+                jsonExit($withdrawn);
+            }
 
             $path = regimeRegistryPath();
             $document = json_decode((string)file_get_contents($path), true);
@@ -15032,6 +15061,19 @@ switch ($action) {
             foreach (array_keys($jurisdictionKeys) as $jKey) {
                 $jurisdiction = $knownJurisdictions[$jKey] ?? ['key' => $jKey, 'label' => $jKey];
                 $jurisdictionPosition++;
+
+                // Known material before paid searching: a whole act already on file covers many subjects in one
+                // reading, and a subject it covers is then skipped below as already covered.
+                require_once __DIR__ . '/document_ingest.php';
+                foreach (
+                    documentIngestReadPending($client, $jKey, $layer, static function (string $activity) use ($reportDiscoveryProgress): void {
+                        $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity);
+                    }) as $docReport
+                ) {
+                    $savedSources += count((array)($docReport['admitted'] ?? []));
+                    if (!empty($docReport['admitted'])) $reportDiscoveryProgress((string)$docReport['message']);
+                }
+
                 foreach ($topics as $topicIndex => $topic) {
                     // Sources admitted so far are already saved, so stopping here loses no work.
                     if (

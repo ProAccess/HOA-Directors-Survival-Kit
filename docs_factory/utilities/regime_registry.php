@@ -279,6 +279,12 @@ function regimeSectionInRange(string $section, array $range): bool
 
 function matchDeclaredRegimes(string $jKey, string $citation): array
 {
+    return matchRegimesInEntry(loadRegimeRegistry()[$jKey] ?? [], $citation);
+}
+
+/** matchDeclaredRegimes() against an entry that may not be saved yet, so a proposed rule can be tried first. */
+function matchRegimesInEntry(array $entry, string $citation): array
+{
     // Overlays (a narrower import like an interested-director cross-reference, or ordinary
     // corporate law that applies simply because the association is itself incorporated
     // under that title) are a real, recorded act - just not one that should multiply the
@@ -286,9 +292,8 @@ function matchDeclaredRegimes(string $jKey, string $citation): array
     // reason declaredRegimes() deliberately excludes them. Leaving them out here instead
     // reported a source citing a recorded overlay as citing an act "not recorded for this
     // state" - wrong, since it plainly was recorded, just in the other array.
-    $entry = loadRegimeRegistry()[$jKey] ?? [];
     $overlays = is_array($entry['overlays'] ?? null) ? $entry['overlays'] : [];
-    $regimes = array_merge(declaredRegimes($jKey), $overlays);
+    $regimes = array_merge(is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [], $overlays);
 
     $prefixMap = [];
     foreach ($regimes as $regime) {
@@ -330,6 +335,267 @@ function matchDeclaredRegimes(string $jKey, string $citation): array
     $hits = array_keys($hits);
     sort($hits);
     return $hits;
+}
+
+/** "§ X to § Y" in an act's recorded span, as [X, Y], or null. */
+function regimeSpanEnds(string $citationPrefix): ?array
+{
+    $section = '\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+';
+    if (!preg_match('/(' . $section . ')\s*(?:to|through|thru|[\x{2013}\x{2014}])\s*§*\s*(' . $section . ')/iu', $citationPrefix, $m)) return null;
+    return [$m[1], $m[2]];
+}
+
+/**
+ * The chapter an act occupies, from the first section its span names, ending in its delimiter:
+ * "18-13-101" gives "18-13-", "57-8a-101" gives "57-8a-". Nothing for a flat number (13-B § 101)
+ * or a title-only stem ("5" of 5-201, "17" of 17-6001): us/me got '101' and us/md '5' that way,
+ * each claiming a whole title (2026-10-01). No rule is better than a wrong one.
+ */
+function regimeChapterStemPrefixes(string $citationRange): array
+{
+    // The first section as written, not citationSectionSignature()'s sorted first: "IC 32-25.5 (Article 25.5 ...)" sorted to "25.5".
+    if (!preg_match('/\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+/', citationStripNonSectionNumbers($citationRange), $first)) return [];
+    if (!preg_match('/^(.+)([.\-])\d+[A-Za-z]?$/', $first[0], $m) || $m[1] === '') return [];
+    if ($m[2] === '-' && !preg_match('/[.\-]/', $m[1])) return [];
+    return [$m[1] . $m[2]];
+}
+
+/**
+ * Prefixes covering every section from $first to $last. Where the two first differ in a numbered
+ * segment, one prefix per value of it ("36B-1-101" to "36B-4-120" gives 36B-1- to 36B-4-; "1601-101"
+ * to "1604-118" gives 1601- to 1604-), which leaves the title's other chapters alone. Otherwise
+ * their shared leading segments, unless that is only a title, as in regimeChapterStemPrefixes().
+ */
+function regimeSpanPrefixes(string $first, string $last): array
+{
+    $a = preg_split('/([.\-])/', $first, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
+    $b = preg_split('/([.\-])/', $last, -1, PREG_SPLIT_DELIM_CAPTURE) ?: [];
+    if (count($a) < 3 || count($b) < 3) return [];
+
+    $common = '';
+    $i = 0;
+    while ($i + 1 < count($a) - 1 && $i + 1 < count($b) - 1 && $a[$i] === $b[$i] && $a[$i + 1] === $b[$i + 1]) {
+        $common .= $a[$i] . $a[$i + 1];
+        $i += 2;
+    }
+
+    // The differing segment, enumerated, when it is a short run of numbers followed by a delimiter.
+    if (
+        $i + 1 < count($a) - 1 && $i + 1 < count($b) - 1 && $a[$i + 1] === $b[$i + 1]
+        && ctype_digit($a[$i]) && ctype_digit($b[$i]) && strlen($a[$i]) === strlen($b[$i])
+        && (int)$b[$i] > (int)$a[$i] && (int)$b[$i] - (int)$a[$i] <= 20
+    ) {
+        $out = [];
+        for ($n = (int)$a[$i]; $n <= (int)$b[$i]; $n++) $out[] = $common . str_pad((string)$n, strlen($a[$i]), '0', STR_PAD_LEFT) . $a[$i + 1];
+        return $out;
+    }
+
+    if ($common === '' || ($i === 2 && $a[1] === '-' && count($a) === 3)) return [];
+    return [$common];
+}
+
+/**
+ * The match rule an act's own recorded span implies, or [] when none can be derived safely.
+ * Built from both ends of the span: a rule taken from the first section alone matched only the
+ * first article of West Virginia's, Rhode Island's, Missouri's and Maine's acts (2026-10-01).
+ */
+function regimeRuleFromSpan(string $citationPrefix): array
+{
+    $range = regimeParseCitationRange($citationPrefix);
+    if ($range) return ['section_ranges' => [$range]];
+    $ends = regimeSpanEnds($citationPrefix);
+    $prefixes = $ends ? regimeSpanPrefixes($ends[0], $ends[1]) : [];
+    if (!$prefixes) $prefixes = regimeChapterStemPrefixes($citationPrefix);
+    return $prefixes ? ['section_prefixes' => $prefixes] : [];
+}
+
+/**
+ * Citations an act must match: both ends of its recorded span, and for an act (not an overlay,
+ * whose evidence may be the importing section in the association act, as ORS 94.640 is) its
+ * evidence. Shared with audit_act_matching.php.
+ *
+ * @return array<int,array{0:string,1:string}> [kind, citation]
+ */
+function regimeOwnCitations(array $act, bool $isOverlay): array
+{
+    $out = [];
+    if (!$isOverlay) {
+        foreach ((array)($act['evidence'] ?? []) as $evidence) {
+            $citation = trim((string)($evidence['authority'] ?? ''));
+            if ($citation !== '') $out[] = ['evidence', $citation];
+        }
+    }
+    $ends = regimeSpanEnds((string)($act['citation_prefix'] ?? ''));
+    if ($ends) {
+        $out[] = ['span start', '§ ' . $ends[0]];
+        $out[] = ['span end', '§ ' . $ends[1]];
+    }
+    return $out;
+}
+
+/**
+ * Corrects an entry's act-matching rules where it can prove the correction, and reports the rest.
+ *
+ *  - The same act recorded twice: two acts with identical rules can never be told apart (Vermont's
+ *    27A was a condominium act and a planned-community act, both '1'), so they become one act.
+ *  - A rule that misses its own span or evidence is replaced by the rule the span implies, but
+ *    only if the new rule matches everything the old one missed and takes no stored citation
+ *    away from another act. The old rule is kept on the act as match_replaced.
+ *
+ * Pure: $stored is every citation on file for the state. Returns the entry and what changed.
+ *
+ * @return array{entry:array,changes:string[],unresolved:string[]}
+ */
+function regimeRepairEntry(array $entry, array $stored): array
+{
+    $changes = [];
+    $unresolved = [];
+    $now = date('c');
+
+    $regimes = array_values(is_array($entry['regimes'] ?? null) ? $entry['regimes'] : []);
+    $byRule = [];
+    foreach ($regimes as $i => $regime) {
+        $rule = array_filter((array)($regime['match'] ?? []));
+        if (!$rule) continue;
+        ksort($rule);
+        $byRule[json_encode($rule)][] = $i;
+    }
+    foreach ($byRule as $indexes) {
+        if (count($indexes) < 2) continue;
+        $keep = $indexes[0];
+        foreach ($indexes as $i) {
+            if ((string)($regimes[$i]['bootstrap_status'] ?? '') === 'verified') {
+                $keep = $i;
+                break;
+            }
+        }
+        $merged = $regimes[$keep];
+        $types = [];
+        $evidence = [];
+        $names = [];
+        foreach ($indexes as $i) {
+            $types = array_merge($types, (array)($regimes[$i]['covers_association_types'] ?? [$regimes[$i]['key'] ?? '']));
+            foreach ((array)($regimes[$i]['evidence'] ?? []) as $e) $evidence[(string)($e['authority'] ?? '') . '|' . (string)($e['url'] ?? '')] = $e;
+            $names[] = (string)($regimes[$i]['key'] ?? '?');
+        }
+        $merged['covers_association_types'] = array_values(array_unique(array_filter(array_map('strval', $types))));
+        $merged['evidence'] = array_values($evidence);
+        $existingKeys = array_map(static fn(array $r): string => (string)($r['key'] ?? ''), $regimes);
+        if (count($merged['covers_association_types']) > 1 && !in_array('common_interest', $existingKeys, true)) $merged['key'] = 'common_interest';
+        $merged['note'] = trim((string)($merged['note'] ?? '') . ' Recorded twice with the same rule (' . implode(', ', $names) . '); merged into one act on ' . substr($now, 0, 10) . '.');
+        $regimes[$keep] = $merged;
+        foreach ($indexes as $i) if ($i !== $keep) unset($regimes[$i]);
+        $changes[] = 'The same act was recorded twice (' . implode(' and ', $names) . ', identical rules), so they were merged into one: ' . (string)($merged['label'] ?? $merged['key']) . '.';
+    }
+    $entry['regimes'] = array_values($regimes);
+
+    foreach (['regimes' => false, 'overlays' => true] as $bucket => $isOverlay) {
+        foreach ((array)($entry[$bucket] ?? []) as $i => $act) {
+            if (!is_array($act)) continue;
+            $key = (string)($act['key'] ?? '');
+            // Evidence that names no section (us/ma "Section 2: Application of chapter") cannot be matched by any rule.
+            $own = array_values(array_filter(regimeOwnCitations($act, $isOverlay), static fn(array $c): bool => citationSectionSignature($c[1]) !== []));
+            $missed = array_values(array_filter($own, static fn(array $c): bool => !in_array($key, matchRegimesInEntry($entry, $c[1]), true)));
+            if (!$missed) continue;
+
+            $label = (string)($act['label'] ?? $key);
+            $candidate = regimeRuleFromSpan((string)($act['citation_prefix'] ?? ''));
+            if (!$candidate || $candidate == array_filter((array)($act['match'] ?? []))) {
+                $unresolved[] = $label . ': its rule does not match its own ' . $missed[0][0] . ' (' . $missed[0][1] . '), and no better rule can be derived from its recorded span.';
+                continue;
+            }
+            $trial = $entry;
+            $trial[$bucket][$i]['match'] = $candidate;
+            $stillMissed = array_filter($own, static fn(array $c): bool => !in_array($key, matchRegimesInEntry($trial, $c[1]), true));
+            $taken = [];
+            foreach ($stored as $citation) {
+                $before = matchRegimesInEntry($entry, (string)$citation);
+                if (!$before || in_array($key, $before, true)) continue;
+                if (in_array($key, matchRegimesInEntry($trial, (string)$citation), true)) $taken[] = (string)$citation;
+            }
+            if ($stillMissed || $taken) {
+                $unresolved[] = $label . ': its rule misses its own ' . $missed[0][0] . ' (' . $missed[0][1] . '); the rule its span implies '
+                    . ($taken ? 'would also claim citations of another act (' . mb_substr($taken[0], 0, 60) . ')' : 'still misses it') . ', so it was left for review.';
+                continue;
+            }
+            $trial[$bucket][$i]['match_replaced'] = ['previous' => $act['match'] ?? [], 'at' => $now, 'reason' => 'Did not match its own ' . $missed[0][0] . ' (' . $missed[0][1] . ').'];
+            $entry = $trial;
+            $changes[] = $label . ': its rule missed its own ' . $missed[0][0] . ' (' . $missed[0][1] . '), so it was replaced by the rule its recorded span implies.';
+        }
+    }
+
+    return ['entry' => $entry, 'changes' => $changes, 'unresolved' => $unresolved];
+}
+
+/**
+ * Runs regimeRepairEntry() on one state and saves the result. Free: no AI and no network. The
+ * registry is one file for every state, so the write holds a lock against parallel runs.
+ *
+ * @return array{changes:string[],unresolved:string[]}
+ */
+function regimeRepairMatchRules(string $jKey, string $layer, bool $apply): array
+{
+    $stored = [];
+    foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $source) {
+        if (is_array($source) && trim((string)($source['citation'] ?? '')) !== '') $stored[] = (string)$source['citation'];
+    }
+
+    $path = regimeRegistryPath();
+    $lock = @fopen($path . '.lock', 'c');
+    if ($lock) flock($lock, LOCK_EX);
+    try {
+        $document = json_decode((string)@file_get_contents($path), true);
+        if (!is_array($document['jurisdictions'][$jKey] ?? null)) return ['changes' => [], 'unresolved' => []];
+        $result = regimeRepairEntry($document['jurisdictions'][$jKey], $stored);
+        if ($apply && $result['changes']) {
+            $document['jurisdictions'][$jKey] = $result['entry'];
+            file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        }
+        return ['changes' => $result['changes'], 'unresolved' => $result['unresolved']];
+    } finally {
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+}
+
+/**
+ * Undoes a person's acceptance of a state's acts, leaving the state unconfirmed as it was before.
+ * Only a person's acceptance can be withdrawn; an automatic confirmation rests on its evidence and
+ * is re-checked on its own. The withdrawn acceptance is kept on the entry for the record.
+ *
+ * @return array{ok:bool,message:string}
+ */
+function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
+{
+    $path = regimeRegistryPath();
+    $lock = @fopen($path . '.lock', 'c');
+    if ($lock) flock($lock, LOCK_EX);
+    try {
+        $document = json_decode((string)@file_get_contents($path), true);
+        $entry = $document['jurisdictions'][$jKey] ?? null;
+        if (!is_array($entry)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state.'];
+        if (!str_starts_with((string)($entry['verified_by'] ?? ''), 'person:')) {
+            return ['ok' => false, 'message' => 'These acts were not accepted by a person, so there is no acceptance to withdraw.'];
+        }
+        $entry['acceptance_withdrawn'][] = [
+            'accepted_by' => (string)$entry['verified_by'],
+            'accepted_on' => (string)($entry['verified_on'] ?? ''),
+            'withdrawn_by' => $who,
+            'withdrawn_on' => date('c'),
+        ];
+        unset($entry['verified_by'], $entry['verified_on']);
+        $entry['verified'] = false;
+        $document['jurisdictions'][$jKey] = $entry;
+        file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        return ['ok' => true, 'message' => 'Your acceptance was withdrawn. This state\'s acts are unconfirmed again, as they were before you accepted them.'];
+    } finally {
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
 }
 
 /** Single regime for a citation, or '' when it matches none or several. */

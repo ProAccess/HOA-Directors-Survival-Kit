@@ -248,39 +248,14 @@ function bootstrapOverlayProbeTypes(): array
     return ['corporate_import', 'nonprofit_corporation'];
 }
 
-/**
- * The chapter an act occupies, taken from the opening section of its citation range.
- *
- * A range that cannot be parsed numerically used to fall back to the opening SECTION, which
- * then matched only that one section. Measured on us/ar 2026-09-20: the bootstrap declared
- * the Horizontal Property Act with prefix "18-13-101", so the state's own § 18-13-116 matched
- * no declared act moments after the act had been declared for it. The last delimited element
- * is the section in every citation style seen here (18-13-101, 34.08.010, 57-8a-101), so
- * dropping it yields the chapter the act actually occupies.
- */
-function bootstrapChapterStemPrefixes(string $citationRange): array
-{
-    $first = (string)(citationSectionSignature($citationRange)[0] ?? '');
-    if ($first === '') return [];
-    if (!preg_match('/^(.+)([.\-])\d+[A-Za-z]?$/', $first, $m) || $m[1] === '') return [];
-
-    // A flat number (13-B § 101) or a title-only stem ("5" of 5-201, "17" of 17-6001) would claim
-    // a whole title: us/me got prefix '101' and us/md '5' on 2026-10-01. No rule beats a wrong one.
-    if ($m[2] === '-' && !preg_match('/[.\-]/', $m[1])) return [];
-
-    // The trailing delimiter keeps '32-25-' from claiming '32-25.5-...' (us/in, 2026-10-01).
-    return [$m[1] . $m[2]];
-}
-
 /** Nonprofit-corporation overlay from this run's findings, or null when none was found or no safe rule exists. */
 function bootstrapNonprofitOverlay(array $findings): ?array
 {
     foreach ($findings as $f) {
         if ((string)($f['type'] ?? '') !== 'nonprofit_corporation') continue;
         if ((string)($f['status'] ?? '') === 'reported_absent') continue;
-        $range = regimeParseCitationRange((string)($f['citation_range'] ?? ''));
-        $match = $range ? ['section_ranges' => [$range]] : ['section_prefixes' => bootstrapChapterStemPrefixes((string)($f['citation_range'] ?? ''))];
-        if (!array_filter($match)) {
+        $match = regimeRuleFromSpan((string)($f['citation_range'] ?? ''));
+        if (!$match) {
             printf("Nonprofit act found (%s) but no safe match rule could be derived from '%s'; add one by hand.\n", (string)($f['act_name'] ?? ''), (string)($f['citation_range'] ?? ''));
             return null;
         }
@@ -425,14 +400,37 @@ function bootstrapDiscoverOfficialDomain($client, array $jurisdiction, array $po
     $probeUrl = trim((string)($decoded['url'] ?? ''));
 
     if ($probeUrl !== '') {
-        $ctx = stream_context_create(['http' => ['header' => "User-Agent: Mozilla/5.0\r\n", 'timeout' => 30, 'follow_location' => 1], 'ssl' => ['verify_peer' => false, 'verify_peer_name' => false]]);
-        $raw = @file_get_contents($probeUrl, false, $ctx);
-        if ($raw === false || strlen((string)$raw) < 2000) {
-            return ['domain' => '', 'detail' => 'proposed domain ' . $domain . ' could not be read (' . ($raw === false ? 'fetch failed' : 'page too small') . ')', 'searches' => (int)($result['web_search_requests'] ?? 0)];
+        // A size test passed Lexis's "prove you're human" page for Tennessee (2026-10-01); statute text has section headings.
+        $page = fetchUrlDocument($probeUrl, 30);
+        $headings = 0;
+        foreach (explode("\n", (string)($page['text'] ?? '')) as $line) {
+            if (sectionHeadingTokenAt(trim($line)) !== '' && ++$headings >= 2) break;
+        }
+        if (empty($page['ok']) || $headings < 2) {
+            return ['domain' => '', 'detail' => 'proposed domain ' . $domain . ' could not be read (' . (empty($page['ok']) ? 'fetch refused or failed' : 'no statute text on the page') . ')', 'searches' => (int)($result['web_search_requests'] ?? 0)];
         }
     }
 
     return ['domain' => $domain, 'detail' => 'confirmed readable', 'searches' => (int)($result['web_search_requests'] ?? 0)];
+}
+
+/**
+ * Hosts on which this state's own admitted sources were last read showing their cited section.
+ * They are proven to carry the state's code and to answer an automated read, which is exactly
+ * what the act search needs when the official publisher refuses one.
+ */
+function bootstrapProvenSourceHosts(string $jKey): array
+{
+    $hosts = [];
+    foreach ((array)(loadRulesJson($jKey, 'system')['sources'] ?? []) as $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        if ((string)($source['link_status'] ?? '') !== 'ok') continue;
+        foreach (array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))) as $url) {
+            $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+            if ($host !== '') $hosts[$host] = true;
+        }
+    }
+    return array_keys($hosts);
 }
 
 $options = ['jurisdiction' => '', 'model' => null, 'types' => [], 'apply' => false, 'showPrompts' => false, 'progressId' => '', 'uid' => 0];
@@ -518,8 +516,16 @@ if (!$domains) {
         $domains = [$discovered['domain']];
         fwrite(STDERR, $discovered['domain'] . "\n");
     } else {
-        fwrite(STDERR, 'NOT FOUND (' . (string)$discovered['detail'] . ") — searching openly; expect unverifiable citations\n");
+        fwrite(STDERR, 'NOT FOUND (' . (string)$discovered['detail'] . ")\n");
     }
+    // Hosts where this state's own sources already showed their sections. Tennessee's official code
+    // is on Lexis, which refuses automated reads, so every probe searched it and found nothing.
+    $proven = bootstrapProvenSourceHosts($jKey);
+    if ($proven) {
+        $domains = array_values(array_unique(array_merge($domains, $proven)));
+        fwrite(STDERR, "also searching      ... " . implode(', ', $proven) . " (already verified for this state's sources)\n");
+    }
+    if (!$domains) fwrite(STDERR, "searching openly; expect unverifiable citations\n");
 }
 
 foreach ($probes as $typeKey => $probe) {
@@ -642,6 +648,8 @@ foreach ($probes as $typeKey => $probe) {
         'quote' => (string)$answer['scope_quote'],
         'checked_on' => date('Y-m-d'),
         'proposed_by' => 'bootstrap_jurisdiction_regimes.php',
+        // 'secondary' marks a publisher such as a law firm's reproduction, used where the official text cannot be read.
+        'authority_tier' => sourceAuthorityTierForUrl((string)$answer['scope_url']),
     ];
     $check = checkRegimeEvidence($evidence);
 
@@ -721,16 +729,22 @@ foreach ($findings as $f) {
     // Same act if the names agree once decoration is removed, or the ranges share sections.
     $name = regimeActNameKey((string)($f['act_name'] ?: $f['citation_range']), $place);
     $range = regimeParseCitationRange((string)$f['citation_range']);
+    $opening = preg_match('/\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+/', citationStripNonSectionNumbers((string)$f['citation_range']), $om) ? $om[0] : '';
     $actKey = null;
     foreach ($byAct as $key => $group) {
-        if ($group['name'] === $name || ($range && $group['range'] && regimeRangesOverlap($range, $group['range']))) {
+        if (
+            $group['name'] === $name
+            || ($range && $group['range'] && regimeRangesOverlap($range, $group['range']))
+            // Vermont's 27A came back under two names, "1-101 et seq." and "1-101 to 4-118" (2026-10-01).
+            || ($opening !== '' && $opening === $group['opening'])
+        ) {
             $actKey = $key;
             break;
         }
     }
     if ($actKey === null) {
         $actKey = count($byAct);
-        $byAct[$actKey] = ['name' => $name, 'range' => $range, 'finding' => $f, 'types' => [], 'all' => []];
+        $byAct[$actKey] = ['name' => $name, 'range' => $range, 'opening' => $opening, 'finding' => $f, 'types' => [], 'all' => []];
     }
     $byAct[$actKey]['types'][] = (string)$f['type'];
     $byAct[$actKey]['all'][] = $f;
@@ -765,7 +779,7 @@ foreach ($byAct as $group) {
 
     $match = $widest
         ? ['section_ranges' => [['min' => $widest['min'], 'max' => $widest['max']]]]
-        : ['section_prefixes' => bootstrapChapterStemPrefixes((string)$f['citation_range'])];
+        : regimeRuleFromSpan((string)$f['citation_range']);
 
     $regime = [
         'key' => count($types) > 1 ? 'common_interest' : (string)$types[0],

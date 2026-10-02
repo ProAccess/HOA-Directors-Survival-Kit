@@ -169,6 +169,75 @@ function sourceIntegritySettleExhaustedSources(string $jKey, string $layer = 'sy
 }
 
 /**
+ * Brings back sources rejected only because their citation fell under no recorded act, once an
+ * act that covers them is recorded or its rule corrected. Free and deterministic.
+ *
+ * Only automatic rejections are reversed, and only those nothing replaced: a replaced source's
+ * subject is already covered, so restoring it would put a duplicate back. A source whose section
+ * is already on file in use gives that record its subjects instead of returning beside it.
+ *
+ * @return array{restored:array<int,array>,folded:array<int,array>}
+ */
+function sourceIntegrityRestoreActMatched(string $jKey, string $layer = 'system', bool $apply = true): array
+{
+    require_once __DIR__ . '/regime_registry.php';
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+
+    $inUse = [];
+    foreach ($sources as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        $inUse[sourceExtractPrimarySectionToken((string)($source['citation'] ?? ''))] ??= (int)$i;
+    }
+
+    $restored = [];
+    $folded = [];
+    $now = date('c');
+    foreach ($sources as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') !== 'rejected') continue;
+        if ((string)($source['admission_rejected_by'] ?? '') !== 'auto_repair') continue;
+        $reason = (string)($source['admission_rejected_reason'] ?? '');
+        if (!str_contains($reason, 'does not fall under any act')) continue;
+        // Older records carry the replacement only in the reason text.
+        $replacedFlag = $source['admission_replaced'] ?? null;
+        $replaced = $replacedFlag !== null ? (bool)$replacedFlag : !str_contains($reason, 'confirmed nothing');
+        if ($replaced || isset($source['folded_into']) || str_contains((string)($source['notes'] ?? ''), 'moved to source')) continue;
+        $citation = (string)($source['citation'] ?? '');
+        if (!matchDeclaredRegimes($jKey, $citation)) continue;
+
+        $section = sourceExtractPrimarySectionToken($citation);
+        if ($section !== '' && isset($inUse[$section])) {
+            $target = $inUse[$section];
+            $folded[] = ['index' => (int)$i, 'citation' => $citation, 'into' => (string)($sources[$target]['citation'] ?? '')];
+            if (!$apply) continue;
+            $topics = array_values(array_unique(array_merge((array)($sources[$target]['topic_keys'] ?? []), (array)($source['topic_keys'] ?? []))));
+            sort($topics);
+            $sources[$target]['topic_keys'] = $topics;
+            $sources[$target]['topic_discovery'] = (array)($sources[$target]['topic_discovery'] ?? []) + (array)($source['topic_discovery'] ?? []);
+            $sources[$i]['folded_into'] = $target;
+            $sources[$i]['notes'] = trim((string)($source['notes'] ?? '') . ' On ' . substr($now, 0, 10) . ' its subjects were moved to source [' . $target . '], which cites the same section.');
+            continue;
+        }
+
+        $restored[] = ['index' => (int)$i, 'citation' => $citation];
+        if ($section !== '') $inUse[$section] = (int)$i;
+        if (!$apply) continue;
+        $sources[$i]['admission_status'] = 'admitted';
+        $sources[$i]['admission_restored_at'] = $now;
+        $sources[$i]['admission_restored_reason'] = 'Rejected only because its citation fell under no act recorded for this state. A recorded act now covers it, and nothing replaced it.';
+    }
+
+    if (!$apply || (!$restored && !$folded)) return ['restored' => $restored, 'folded' => $folded];
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return ['restored' => [], 'folded' => []];
+    $rules['sources'] = $sources;
+    if (@file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) {
+        return ['restored' => [], 'folded' => []];
+    }
+    return ['restored' => $restored, 'folded' => $folded];
+}
+
+/**
  * Every defect found in one jurisdiction's stored sources.
  *
  * @return array<int,array{severity:string,code:string,topic_key:string,citation:string,url:string,detail:string,repair:string,source_index:int}>
@@ -185,6 +254,7 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
     // citation because that entry is still awaiting review.
     $isParallel = count(declaredRegimes($jKey)) > 1;
     $actKeys = array_map(static fn($r): string => (string)($r['key'] ?? ''), declaredRegimes($jKey));
+    $actsOnRecord = (bool)$actKeys;
 
     foreach ((array)($rules['sources'] ?? []) as $sourceIndex => $source) {
         if (!is_array($source)) continue;
@@ -204,7 +274,8 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // it never makes a citation ambiguous between acts. Counting it did so for us/al's quorum
         // source, which cites the HOA Act and the Nonprofit Corporation Law it imports.
         $matchedActs = array_values(array_intersect($matched, $actKeys));
-        $reportsUnmatched = $citation !== '' && !$matched && extractCitedSectionTokens($citation);
+        // With no act recorded at all, every sectioned citation would read as "the wrong body of law".
+        $reportsUnmatched = $citation !== '' && !$matched && extractCitedSectionTokens($citation) && $actsOnRecord;
 
         $add = static function (string $severity, string $code, string $topicKey, string $detail, string $repair, array $acts = []) use (&$findings, $citation, $url, $sourceIndex): void {
             $findings[] = [
@@ -378,12 +449,14 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
         // mismatches on 2026-09-20 were named bodies of guidance - CAI, UCIOA, general
         // nonprofit governance - being told they "may be the wrong body of law" for not
         // having a section number they were never going to have.
-        if ($reportsUnmatched && (string)($source['repair_checked']['outcome'] ?? '') === 'replacements_share_defect') {
+        if ($reportsUnmatched && in_array((string)($source['repair_checked']['outcome'] ?? ''), ['replacements_share_defect', 'no_replacement_found'], true)) {
             $add(
                 'info',
                 'citation_outside_recorded_acts',
                 implode(', ', $topicKeys),
-                'This citation is outside the acts recorded for this state, and a repair search found only more law outside them. That usually means an act that applies here is not recorded yet, rather than that this source is wrong.',
+                'This citation is outside the acts recorded for this state, and a repair search found '
+                    . ((string)($source['repair_checked']['outcome'] ?? '') === 'no_replacement_found' ? 'nothing to replace it.' : 'only more law outside them.')
+                    . ' That usually means an act that applies here is not recorded yet, rather than that this source is wrong.',
                 'No automated step. If this law governs associations here, it belongs among the state\'s recorded acts; until then this source stays in use.'
             );
         } elseif ($reportsUnmatched) {
@@ -968,14 +1041,18 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
     sourceIntegrityNoteRepairSearched($jKey, $layer, $topicKey);
 
     if (!$added) {
-        $rejected = sourceIntegrityRejectUnrepairable($jKey, $layer, $topicKey);
+        // Outside the recorded acts is not proof of wrong law: on 2026-10-01 every such rejection examined
+        // (Indiana, Maryland, Illinois, nonprofit law in 13 states) was a gap in the acts, so those are kept.
+        $kept = sourceIntegrityNoteOutsideActs($jKey, $layer, $topicKey);
+        $rejected = sourceIntegrityRejectUnrepairable($jKey, $layer, $topicKey, '', array_values(array_diff(sourceIntegrityCitationLevelCodes(), ['citation_unmatched'])));
         return [
             'repaired' => false,
             'added' => [],
             'rejected' => $rejected,
-            'detail' => $rejected
+            'detail' => ($rejected
                 ? 'No replacement could be confirmed on an official page, so ' . count($rejected) . ' source(s) whose citation could not be validated were rejected. They stay on file, marked Rejected, and can be restored; general guidance is used for their subjects meanwhile.'
-                : 'No replacement could be confirmed on an official page, so the current source has been left in place.',
+                : 'No replacement could be confirmed on an official page, so the current source has been left in place.')
+                . ($kept ? ' ' . $kept . ' source(s) citing law outside this state\'s recorded acts were kept: that usually means an act is not recorded yet, not that the source is wrong.' : ''),
         ];
     }
 
@@ -1024,6 +1101,29 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
 }
 
 /**
+ * Marks a subject's sources that fall outside every recorded act as searched with nothing found,
+ * so they stay in use, are reported as information, and are not offered for repair again.
+ * Returns how many were marked.
+ */
+function sourceIntegrityNoteOutsideActs(string $jKey, string $layer, string $topicKey): int
+{
+    $indexes = [];
+    foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
+        if ((string)$f['code'] !== 'citation_unmatched') continue;
+        if (!in_array($topicKey, array_filter(array_map('trim', explode(',', (string)$f['topic_key']))), true)) continue;
+        $indexes[(int)$f['source_index']] = true;
+    }
+    if (!$indexes) return 0;
+    $rules = loadRulesJson($jKey, $layer);
+    foreach (array_keys($indexes) as $idx) {
+        if (isset($rules['sources'][$idx])) $rules['sources'][$idx]['repair_checked'] = ['at' => date('c'), 'outcome' => 'no_replacement_found'];
+    }
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '' || @file_put_contents($base . '/jurisdictions/' . $jKey . '/rules.json', json_encode($rules, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)) === false) return 0;
+    return count($indexes);
+}
+
+/**
  * Rejects sources whose own citation could not be validated, after a repair search has
  * genuinely been tried and found nothing. Soft rejection only: this sets the same
  * admission_status the reviewer's own "Reject this entire source" button sets, so the record,
@@ -1031,11 +1131,12 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
  *
  * @return array<int,array{index:int,citation:string,code:string}>
  */
-function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $topicKey, string $replacedBy = ''): array
+function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $topicKey, string $replacedBy = '', ?array $codes = null): array
 {
+    $codes ??= sourceIntegrityCitationLevelCodes();
     $condemning = [];
     foreach (sourceIntegrityFindings($jKey, $layer) as $f) {
-        if (!in_array((string)$f['code'], sourceIntegrityCitationLevelCodes(), true)) continue;
+        if (!in_array((string)$f['code'], $codes, true)) continue;
         $findingTopics = array_filter(array_map('trim', explode(',', (string)$f['topic_key'])));
         if (!in_array($topicKey, $findingTopics, true)) continue;
         $condemning[(int)$f['source_index']] = $f;
@@ -1058,6 +1159,7 @@ function sourceIntegrityRejectUnrepairable(string $jKey, string $layer, string $
             . ($replacedBy !== '' ? ' ' . $replacedBy : ' A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.');
         $sources[$sourceIndex]['admission_rejected_at'] = date('c');
         $sources[$sourceIndex]['admission_rejected_by'] = 'auto_repair';
+        $sources[$sourceIndex]['admission_replaced'] = $replacedBy !== '';
         $rejected[] = [
             'index' => $sourceIndex,
             'citation' => (string)($sources[$sourceIndex]['citation'] ?? ''),

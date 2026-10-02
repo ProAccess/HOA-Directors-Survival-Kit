@@ -3934,7 +3934,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             // The free re-read can itself settle it; then there is nothing left for a person to decide.
-            if (data.promoted || data.verified) {
+            // A person's acceptance still shows the acts, so they can be inspected and the acceptance withdrawn.
+            const personAccepted = !!data.verified && String(data.verified_by || '').startsWith('person:');
+            if (data.promoted || (data.verified && !personAccepted)) {
                 modalEl.querySelector('.modal-body').innerHTML = '<span class="text-success"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong></span> ' +
                     (data.promoted ? 'Every recorded passage was found on its official page just now, so they were confirmed automatically. Nothing for you to do.' : 'Nothing for you to do.');
                 await _loadSourceReadiness([{
@@ -3974,6 +3976,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="modal-header"><h5 class="modal-title">Review ' + escapeHtml(data.label || jKey) + '\'s governing acts</h5>' +
                 '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
                 '<div class="modal-body" style="font-size:0.95em">' +
+                (personAccepted ? '<div class="alert alert-info py-2">You accepted these acts' + (data.verified_on ? ' on ' + escapeHtml(fmtDateText(data.verified_on)) : '') +
+                    '. Searches and repairs treat them as confirmed. If that was not intended, click \'Withdraw my acceptance\' below; the acts stay on file, unconfirmed.</div>' : '') +
                 '<p>These are the laws recorded as governing associations in this state. ' +
                 (confirmedCount ? '<strong>' + confirmedCount + ' of ' + actsSorted.length + '</strong> check out against their official pages. ' : '') +
                 'The automatic checks cannot confirm the other' + (unconfirmed === 1 ? '' : 's') + ' on their own, so ' + (unconfirmed === 1 ? 'it is' : 'they are') + ' listed first for your decision.</p>' +
@@ -3981,8 +3985,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 actsSorted.map(actHtml).join('') +
                 '<div data-role="status" class="mt-2"></div>' +
                 '</div><div class="modal-footer">' +
-                '<button type="button" class="btn btn-secondary" data-dismiss="modal">Leave for later</button>' +
-                '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at these acts and they are the ones that govern associations in this state. The automatic checks never override a person\'s confirmation.">Accept these acts</button>' +
+                (personAccepted ?
+                    '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' +
+                    '<button type="button" class="btn btn-outline-danger" data-role="withdraw" title="Returns this state\'s acts to unconfirmed, as they were before you accepted them. Nothing else changes.">Withdraw my acceptance</button>' :
+                    '<button type="button" class="btn btn-secondary" data-dismiss="modal">Leave for later</button>' +
+                    '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at these acts and they are the ones that govern associations in this state. The automatic checks never override a person\'s confirmation.">Accept these acts</button>') +
                 '</div>';
             const status = modalEl.querySelector('[data-role="status"]');
             const decide = async (params) => {
@@ -4006,9 +4013,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
                 }
             };
-            modalEl.querySelector('[data-role="accept"]').addEventListener('click', () => decide({
-                decision: 'accept'
-            }));
+            modalEl.querySelector('[data-role="accept"]')?.addEventListener('click', () => {
+                if (!confirm('Accept these acts as the ones governing associations in ' + (data.label || jKey) + '?\n\nSearches and repairs will treat them as confirmed. You can withdraw this later from this same dialog.')) return;
+                decide({
+                    decision: 'accept'
+                });
+            });
+            modalEl.querySelector('[data-role="withdraw"]')?.addEventListener('click', () => {
+                if (!confirm('Withdraw your acceptance of ' + (data.label || jKey) + '\'s acts? They stay on file, unconfirmed.')) return;
+                decide({
+                    decision: 'withdraw'
+                });
+            });
             modalEl.querySelectorAll('[data-role="remove"]').forEach(btn => btn.addEventListener('click', () => {
                 const box = btn.closest('[data-act]').querySelector('[data-role="remove-confirm"]');
                 if (box) box.style.display = box.style.display === 'none' ? '' : 'none';
@@ -9572,9 +9588,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const purged = (result && result.auto_purged) || [];
             const retiredTopics = (result && result.auto_retired_topics) || [];
             const mergedCount = Number((result && result.auto_merged) || 0);
-            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount) return '';
+            const ruleChanges = (result && result.auto_act_rule_changes) || [];
+            const actRestored = (result && result.auto_act_restored) || [];
+            const actFolded = (result && result.auto_act_folded) || [];
+            if (!rejected.length && !restored.length && !purged.length && !retiredTopics.length && !mergedCount && !ruleChanges.length && !actRestored.length && !actFolded.length) return '';
 
             let html = '';
+            if (ruleChanges.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-info">Acts corrected</span> <strong>' + ruleChanges.length + ' recorded act(s) corrected automatically.</strong> ' +
+                    '<span class="text-muted">Each rule now matches the sections the act itself records. The previous rule is kept with the act.</span>' +
+                    ruleChanges.map(c => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(String(c)) + '</div>').join('') + '</div>';
+            }
+            if (actRestored.length || actFolded.length) {
+                html += '<div class="mt-2 mb-1"><span class="badge badge-success">Restored</span> <strong>' + (actRestored.length + actFolded.length) + ' source(s) set aside as "no recorded act" are back in use.</strong> ' +
+                    '<span class="text-muted">A recorded act now covers each one and nothing had replaced it.' + (actFolded.length ? ' ' + actFolded.length + ' cited a section already on file, so that record took their subjects instead.' : '') + '</span>' +
+                    actRestored.concat(actFolded).map(r => '<div class="text-muted" style="font-size:0.95em">• ' + escapeHtml(_srcTruncate(String((r && r.citation) || ''), 90)) + '</div>').join('') + '</div>';
+            }
             if (mergedCount) {
                 html += '<div class="mt-2 mb-1 text-muted"><span class="badge badge-secondary">Merged</span> ' +
                     mergedCount + ' duplicate record(s) folded into the record for the same section on the same page. Their subjects, wording and notes were kept on that record.</div>';
@@ -10346,7 +10375,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // The check can settle, restore, clean up or merge records on the server. The page saves by
                 // sending its whole list back, so a stale copy here could quietly undo those changes.
                 const removed = Number((r && r.auto_merged) || 0) + ((r && r.auto_purged) || []).length;
-                const changed = removed > 0 || ((r && r.auto_rejected) || []).length > 0 || ((r && r.auto_restored) || []).length > 0;
+                const changed = removed > 0 || ((r && r.auto_rejected) || []).length > 0 || ((r && r.auto_restored) || []).length > 0 ||
+                    ((r && r.auto_act_rule_changes) || []).length > 0 || ((r && r.auto_act_restored) || []).length > 0 || ((r && r.auto_act_folded) || []).length > 0;
                 if (removed > 0) {
                     state.sessionVerifiedSources = {};
                     state.sessionVerifiedSourceModes = {};
