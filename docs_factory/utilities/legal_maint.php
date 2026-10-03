@@ -3462,6 +3462,16 @@ function acceptSourceTextChanges(array &$source, string $jKey, string $layer, st
     return $accepted;
 }
 
+// Bumped when the comparison prompt gains a verdict, so results reached under the old prompt are judged again once.
+const SOURCE_CHANGE_REVIEW_VERSION = 2;
+
+function sourceChangeReviewIsCurrent(array $change): bool
+{
+    $pair = (string)($change['baseline_content_hash'] ?? '') . '|' . (string)($change['current_content_hash'] ?? '');
+    $review = (array)($change['ai_review'] ?? []);
+    return (string)($review['pair'] ?? '') === $pair && (int)($review['version'] ?? 1) >= SOURCE_CHANGE_REVIEW_VERSION;
+}
+
 /**
  * Asks whether two readings of one section differ in the law or only in how the page was read.
  *
@@ -3481,8 +3491,11 @@ function sourceTextChangeAdjudicate($client, string $citation, string $before, s
         '(print or "rendered" dates, "complete through" notices, page numbers), history notes, whitespace, or hyphenation.',
         'Answer "not_a_law_change" only when every difference is of that capture kind. A single changed, added or removed',
         'operative word, number, deadline, amount or condition in text present in both readings is "law_changed".',
+        'Answer "earlier_not_the_section" when the earlier reading never held the cited section\'s own text (for example only a',
+        'table of contents, an index, a neighbouring section or a different page) AND the later reading does hold that section\'s text.',
+        'There is then nothing to compare, and the later reading is simply the first good capture.',
         'Return one compact JSON object only, with exactly these keys: verdict, summary.',
-        'verdict must be exactly "law_changed", "not_a_law_change" or "uncertain".',
+        'verdict must be exactly "law_changed", "not_a_law_change", "earlier_not_the_section" or "uncertain".',
         'summary: one or two plain sentences. For law_changed, say what the law now says differently; otherwise say why the readings differ.',
     ]);
     $user = json_encode([
@@ -3507,7 +3520,7 @@ function sourceTextChangeAdjudicate($client, string $citation, string $before, s
     // An unreadable reply answered nothing, so it is retried next time rather than recorded.
     if (!is_array($decoded)) return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
     $verdict = (string)($decoded['verdict'] ?? '');
-    if (!in_array($verdict, ['law_changed', 'not_a_law_change', 'uncertain'], true)) $verdict = 'uncertain';
+    if (!in_array($verdict, ['law_changed', 'not_a_law_change', 'earlier_not_the_section', 'uncertain'], true)) $verdict = 'uncertain';
 
     return ['verdict' => $verdict, 'summary' => mb_substr(trim((string)($decoded['summary'] ?? '')), 0, 600)];
 }
@@ -3536,7 +3549,7 @@ function sourceReviewTextChanges($client, string $jKey, string $layer): array
             $to = trim((string)($change['current_content_hash'] ?? ''));
             if ($from === '' || $to === '') continue;
             $pair = $from . '|' . $to;
-            if ((string)($change['ai_review']['pair'] ?? '') === $pair) continue;
+            if (sourceChangeReviewIsCurrent($change)) continue;
 
             if (!isset($verdicts[$pair])) {
                 $before = loadSourceEvidence($jKey, $layer, $from);
@@ -3552,7 +3565,7 @@ function sourceReviewTextChanges($client, string $jKey, string $layer): array
             }
 
             $verification = &$sources[$i]['topic_discovery'][$topicKey]['verification'];
-            if ($v['verdict'] === 'not_a_law_change') {
+            if ($v['verdict'] === 'not_a_law_change' || $v['verdict'] === 'earlier_not_the_section') {
                 $verification['content_hash'] = $to;
                 $verification['last_change_check'] = $now;
                 $verification['baseline_accepted_from'] = $from;
@@ -3560,7 +3573,7 @@ function sourceReviewTextChanges($client, string $jKey, string $layer): array
                 unset($verification['change']);
                 $out['not_law']++;
             } else {
-                $verification['change']['ai_review'] = ['pair' => $pair, 'verdict' => $v['verdict'], 'summary' => $v['summary'], 'at' => $now];
+                $verification['change']['ai_review'] = ['pair' => $pair, 'verdict' => $v['verdict'], 'summary' => $v['summary'], 'at' => $now, 'version' => SOURCE_CHANGE_REVIEW_VERSION];
                 $out[$v['verdict'] === 'law_changed' ? 'law_changed' : 'uncertain']++;
             }
             unset($verification);

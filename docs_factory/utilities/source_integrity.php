@@ -1365,8 +1365,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
         foreach ((array)($s['topic_discovery'] ?? []) as $entry) {
             $change = (array)($entry['verification']['change'] ?? []);
             if (!$change) continue;
-            $pair = (string)($change['baseline_content_hash'] ?? '') . '|' . (string)($change['current_content_hash'] ?? '');
-            if ((string)($change['ai_review']['pair'] ?? '') === $pair) $changesToConfirm++;
+            if (sourceChangeReviewIsCurrent($change)) $changesToConfirm++;
             else $changesToCompare++;
         }
     }
