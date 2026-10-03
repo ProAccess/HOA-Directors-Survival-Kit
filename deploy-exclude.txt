@@ -64,3 +64,5 @@ dependency_index_*.json
 # Per-machine AI account state; a local one would show a false notice on the server.
 docs_factory/gendocs/legal_packages/cache/ai_account_status.json
 *.lock
+
+docs_factory/gendocs/legal_packages/cache/statutes_nj

@@ -12,6 +12,8 @@
  * vintage, or incorporation status.
  */
 
+require_once __DIR__ . '/citation_profile.php';
+
 /**
  * Reduces a section token to the regime (act/chapter) it belongs to.
  *
@@ -41,19 +43,10 @@ function citationRegimeKey(string $token, string $codeName): string
     return $prefix . $parts[0];
 }
 
-/** Distinguishes same-numbered chapters in different codes (Tex. Prop. 22 vs Bus. Orgs. 22). */
-function citationCodeName(string $citation): string
+/** Distinguishes same-numbered chapters in different codes (Tex. Prop. 22 vs Bus. Orgs. 22); the names come from the state's citation profile. */
+function citationCodeName(string $citation, string $jKey = ''): string
 {
-    $map = [
-        '/Bus\.?\s*Orgs?/i'             => 'BusOrgs',
-        '/Prop(erty)?\.?\s*Code/i'      => 'Prop',
-        '/Civ(il)?\.?\s*Code/i'         => 'Civ',
-        '/Corp(orations?)?\.?\s*Code/i' => 'Corp',
-    ];
-    foreach ($map as $pattern => $label) {
-        if (preg_match($pattern, $citation)) return $label;
-    }
-    return '';
+    return citationCodeNameFor($citation, $jKey);
 }
 
 /**
@@ -68,10 +61,10 @@ function citationCodeName(string $citation): string
  * Years are restricted to 1900-2099 inside parentheses, and currency must carry a leading
  * '$', so ordinary section numbers (Cal. Civ. 4775, Fla. Stat. 720.303) survive untouched.
  */
-function citationStripNonSectionNumbers(string $citation): string
+function citationStripNonSectionNumbers(string $citation, string $jKey = ''): string
 {
-    // "765 ILCS 160/1-35": 765 and 160 name the chapter and act; read as sections, the split cut sources down to "§ 765".
-    $clean = preg_replace('/\b\d{1,4}\s+ILCS\s+\d{1,5}\b(?:\s*\/\s*)?/i', 'ILCS ', $citation) ?? $citation;
+    // Act prefixes (Illinois "765 ILCS 160/") name a chapter and act, and read as sections cut sources down to "§ 765".
+    $clean = citationWithoutActPrefixes($citation, $jKey);
     $clean = preg_replace('/\((?:19|20)\d{2}\)/', ' ', $clean) ?? $clean;
     return preg_replace('/\$\s?[\d,]+(?:\.\d+)?/', ' ', $clean) ?? $clean;
 }
@@ -82,11 +75,11 @@ function citationStripNonSectionNumbers(string $citation): string
  *
  * @return string[] sorted, unique regime keys
  */
-function citationRegimeKeys(string $citation): array
+function citationRegimeKeys(string $citation, string $jKey = ''): array
 {
-    $citation = citationStripNonSectionNumbers($citation);
+    $citation = citationStripNonSectionNumbers($citation, $jKey);
     $tokens = extractCitedSectionTokens($citation);
-    $codeNameGlobal = citationCodeName($citation);
+    $codeNameGlobal = citationCodeName($citation, $jKey);
 
     $regimes = [];
     foreach ($tokens as $token) {
@@ -94,7 +87,7 @@ function citationRegimeKeys(string $citation): array
         // each token to the nearest code name appearing before it in the citation string.
         $pos = strpos($citation, $token);
         $before = $pos === false ? $citation : substr($citation, 0, $pos);
-        $codeName = citationCodeName($before) ?: $codeNameGlobal;
+        $codeName = citationCodeName($before, $jKey) ?: $codeNameGlobal;
         $regimes[citationRegimeKey($token, $codeName)] = true;
     }
 
@@ -142,9 +135,9 @@ function citationRegimeOverlays(string $jKey): array
  *
  * @return string[] sorted, unique section signatures
  */
-function citationSectionSignature(string $citation): array
+function citationSectionSignature(string $citation, string $jKey = ''): array
 {
-    $clean = citationStripNonSectionNumbers($citation);
+    $clean = citationStripNonSectionNumbers($citation, $jKey);
 
     if (!preg_match_all(
         '/\b(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)\b((?:\s*\([0-9a-zA-Z]{1,4}\))*)/',
@@ -240,10 +233,11 @@ if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
     }
 
     printf("citation          %s\n", $citation);
-    printf("after cleanup     %s\n", trim((string)preg_replace('/\s+/', ' ', citationStripNonSectionNumbers($citation))));
-    printf("section tokens    %s\n", json_encode(extractCitedSectionTokens(citationStripNonSectionNumbers($citation))));
-    printf("section signature %s\n", json_encode(citationSectionSignature($citation)));
-    printf("regime keys       %s\n", json_encode(citationRegimeKeys($citation)));
+    printf("after cleanup     %s\n", trim((string)preg_replace('/\s+/', ' ', citationStripNonSectionNumbers($citation, $jKey))));
+    printf("section tokens    %s\n", json_encode(extractCitedSectionTokens(citationStripNonSectionNumbers($citation, $jKey))));
+    printf("section signature %s\n", json_encode(citationSectionSignature($citation, $jKey)));
+    printf("parts (act, sec.) %s\n", json_encode(citationParts($citation, $jKey)));
+    printf("regime keys       %s\n", json_encode(citationRegimeKeys($citation, $jKey)));
 
     if ($jKey !== '') {
         $labels = citationRegimeLabels($jKey);

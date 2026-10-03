@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Connecticut",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-09-26T19:06:43-07:00",
+    "last_verified": "2026-10-02T13:49:44-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -95,6 +95,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -180,6 +182,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -379,6 +383,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -462,6 +468,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -548,6 +556,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -632,6 +642,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -729,6 +741,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -867,6 +881,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -980,6 +996,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1079,6 +1097,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1163,6 +1183,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1326,6 +1348,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1424,6 +1448,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1507,6 +1533,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1597,6 +1625,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1687,6 +1717,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1770,6 +1802,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1854,6 +1888,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1937,6 +1973,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2021,6 +2059,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2104,6 +2144,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2202,6 +2244,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2286,6 +2330,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2398,6 +2444,242 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Conn. Gen. Stat. \u00a7 47-261g",
+            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+            "last_verified": "2026-10-02T13:49:44-07:00",
+            "last_change_check": "2026-10-02T13:49:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "271d811c8751a0e3baabd16082a3c767ae9788eef2aaaa1a6475ce7df4c07bc2",
+            "notes": "Found by reading the whole document at www.cga.ct.gov.",
+            "topic_keys": [
+                "architectural/decision_timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:49:44-07:00",
+            "topic_discovery": {
+                "architectural/decision_timeline": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection (d) sets decision timeframes after an owner submits an application for an EV charging station: written acknowledgment within 30 days, written approval or denial within 60 days, and deemed approval if no denial. This is a required decision timeline for an architectural-type request, though it is limited to EV charging stations."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:49:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:49:44-07:00",
+                        "verified_url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                        "content_hash": "271d811c8751a0e3baabd16082a3c767ae9788eef2aaaa1a6475ce7df4c07bc2",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Conn. Gen. Stat. \u00a7 47-261g",
+                        "sections_observed": [
+                            "47-261g"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3952,
+                        "excerpt_opening": "Sec. 47-261g. Electric vehicle charging station in unit parking space or limited common element parking space. (a) As used in this section: (1) \u201cAssociation\u201d, \u201cbylaws\u201d, \u201ccommon elements\u201d, \u201cdeclaration\u201d, \u201cexecutive board\u201d, \u201climited common element\u201d, \u201cpurchaser\u201d, \u201crule\u201d, \u201cunit\u201d and \u201cunit owner\u201d have the same meanings as provided in section 47-202; (2) \u201cElectric vehicle charging station\u201d has the same ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (d) sets decision timeframes after an owner submits an application for an EV charging station: written acknowledgment within 30 days, written approval or denial within 60 days, and deemed approval if no denial. This is a required decision timeline for an architectural-type request, though"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:49:44-07:00",
+            "link_content_hash": "271d811c8751a0e3baabd16082a3c767ae9788eef2aaaa1a6475ce7df4c07bc2",
+            "link_url_status": {
+                "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:49:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Conn. Gen. Stat. \u00a7 47-250",
+            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+            "last_verified": "2026-10-02T13:49:44-07:00",
+            "last_change_check": "2026-10-02T13:49:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
+            "notes": "Found by reading the whole document at www.cga.ct.gov.",
+            "topic_keys": [
+                "meetings/member_participation"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:49:44-07:00",
+            "topic_discovery": {
+                "meetings/member_participation": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 47-250 provides that unit owners get a reasonable opportunity to comment at owner meetings (subsection (a)(4)) and that executive board and committee meetings are open to unit owners except during permitted executive sessions (subsection (b)(1)). This directly covers the right to attend and speak at open meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:49:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:49:44-07:00",
+                        "verified_url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                        "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Conn. Gen. Stat. \u00a7 47-250",
+                        "sections_observed": [
+                            "47-250"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "Sec. 47-250. Meetings. Rules. (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit owners annually at a time, date and place stated in or fixed in accordance with the bylaws; (2) An association shall hold a special meeting of unit owners if its president, a majority of the executive board, or unit owners having at least twenty per cent, or an",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 47-250 provides that unit owners get a reasonable opportunity to comment at owner meetings (subsection (a)(4)) and that executive board and committee meetings are open to unit owners except during permitted executive sessions (subsection (b)(1)). This directly covers the right to attend and "
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:49:44-07:00",
+            "link_content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
+            "link_url_status": {
+                "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:49:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Conn. Gen. Stat. \u00a7 47-261b",
+            "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+            "last_verified": "2026-10-02T13:49:44-07:00",
+            "last_change_check": "2026-10-02T13:49:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "e86e72e6c10113dde0803f1daf9b81edef17ab8d9e89e9b67a7a1d6498ef07a9",
+            "notes": "Found by reading the whole document at www.cga.ct.gov.",
+            "topic_keys": [
+                "architectural/decision_timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:49:44-07:00",
+            "topic_discovery": {
+                "architectural/decision_timeline": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection (c) requires associations that adopt architectural/design rules to adopt procedures for approving applications, including a reasonable time within which the association must act after submission and the consequences of failing to act. This addresses the decision timeframe, though it sets no specific number of days."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:49:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:49:44-07:00",
+                        "verified_url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
+                        "content_hash": "e86e72e6c10113dde0803f1daf9b81edef17ab8d9e89e9b67a7a1d6498ef07a9",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Conn. Gen. Stat. \u00a7 47-261b",
+                        "sections_observed": [
+                            "47-261b"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 487,
+                        "excerpt_opening": "Sec. 47-261b. Rules. (a) At least ten days before adopting, amending or repealing any rule, the executive board shall give all unit owners notice of (1) The executive board's intention to adopt, amend or repeal a rule and shall include with such notice the text of the proposed rule or amendment, or the text of the rule proposed to be repealed; and (2) the date on which the executive board will act",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (c) requires associations that adopt architectural/design rules to adopt procedures for approving applications, including a reasonable time within which the association must act after submission and the consequences of failing to act. This addresses the decision timeframe, though it sets "
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:49:44-07:00",
+            "link_content_hash": "e86e72e6c10113dde0803f1daf9b81edef17ab8d9e89e9b67a7a1d6498ef07a9",
+            "link_url_status": {
+                "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:49:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -2431,18 +2713,18 @@
             "attempts": 1
         },
         "architectural/decision_timeline": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. Title 47, Chapter 828 (\u00a7\u00a747-200 to 47-299), does not contain a provision imposing a specific decision timeframe (e.g., a deemed-approved rule or a mandatory number of days to approve/disapprove) for architectural or design modification requests. The only architecture-related provision located is \u00a747-260(a), which requires associations to retain records of executive board or committee actions approving or denying design/architectural requests, but this is a recordkeeping duty, not a decision-timeline requirement. Searches of the official CGA site (cga.ct.gov) and Justia/FindLaw reproductions of CIOA sections (e.g., \u00a747-250 on meetings, \u00a747-278 on enforcement/hearings) did not surface any section directly analogous to statutes like California Civil Code \u00a74765 that impose a required decision timeframe after submission of an architectural application. Accordingly, no single CT statute appears to govern this specific topic; any such timeline in Connecticut common interest communities would derive from the association's own declaration or bylaws rather than from CIOA itself.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.cga.ct.gov.",
+            "citation_proposed": "Conn. Gen. Stat. \u00a7 47-261b",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T18:28:40-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T13:49:44-07:00",
+            "recheck_after": "2026-11-01T12:49:44-08:00",
+            "attempts": 3
         },
         "assessments/general_and_notices": {
             "status": "admitted",
@@ -2767,18 +3049,18 @@
             "attempts": 1
         },
         "meetings/member_participation": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Conn. Gen. Stat. \u00a7 47-250 (Common Interest Ownership Act, Meetings. Rules.), subsections (a)(4) and (b)(1), (b)(4)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.cga.ct.gov.",
+            "citation_proposed": "Conn. Gen. Stat. \u00a7 47-250",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-28T13:06:01-07:00",
-            "recheck_after": "2026-10-28T13:06:01-07:00",
-            "attempts": 2
+            "checked_at": "2026-10-02T13:49:44-07:00",
+            "recheck_after": "2026-11-01T12:49:44-08:00",
+            "attempts": 3
         },
         "meetings/minutes_requirement": {
             "status": "admitted",

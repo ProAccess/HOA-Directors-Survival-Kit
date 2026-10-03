@@ -3934,16 +3934,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 modalEl.querySelector('.modal-body').innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
                 return;
             }
-            // The free re-read can itself settle it; then there is nothing left for a person to decide.
-            // A person's acceptance still shows the acts, so they can be inspected and the acceptance withdrawn.
+            // The free re-read can itself settle it; then there is nothing left for a person to decide, but the list stays
+            // visible so the acts can still be inspected. A person's acceptance can be withdrawn from here.
             const personAccepted = !!data.verified && String(data.verified_by || '').startsWith('person:');
-            if (data.promoted || (data.verified && !personAccepted)) {
-                modalEl.querySelector('.modal-body').innerHTML = '<span class="text-success"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong></span> ' +
-                    (data.promoted ? 'Every recorded passage was found on its official page just now, so they were confirmed automatically. Nothing for you to do.' : 'Nothing for you to do.');
+            const autoConfirmed = !!(data.promoted || (data.verified && !personAccepted));
+            if (autoConfirmed) {
                 await _loadSourceReadiness([{
                     jurisdiction: jKey
                 }]);
-                return;
             }
             const actsSorted = (data.acts || []).slice().sort((x, y) => (x.status === 'confirmed') - (y.status === 'confirmed'));
             data.acts = actsSorted;
@@ -3977,18 +3975,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="modal-header"><h5 class="modal-title">Review ' + escapeHtml(data.label || jKey) + '\'s governing acts</h5>' +
                 '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
                 '<div class="modal-body" style="font-size:0.95em">' +
+                (autoConfirmed ? '<div class="alert alert-success py-2"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong> ' +
+                    (data.promoted ? 'Every recorded passage was found on its official page just now, so they were confirmed automatically. ' : '') +
+                    'Nothing for you to decide; this is the list.</div>' : '') +
                 (personAccepted ? '<div class="alert alert-info py-2">You accepted these acts' + (data.verified_on ? ' on ' + escapeHtml(fmtDateText(data.verified_on)) : '') +
                     '. Searches and repairs treat them as confirmed. If that was not intended, click \'Withdraw my acceptance\' below; the acts stay on file, unconfirmed.</div>' : '') +
-                '<p>These are the laws recorded as governing associations in this state. ' +
-                (confirmedCount ? '<strong>' + confirmedCount + ' of ' + actsSorted.length + '</strong> check out against their official pages. ' : '') +
-                'The automatic checks cannot confirm the other' + (unconfirmed === 1 ? '' : 's') + ' on their own, so ' + (unconfirmed === 1 ? 'it is' : 'they are') + ' listed first for your decision.</p>' +
-                '<p>Look over each one, using the passage and the official page where one is on file. If the list is right, accept it. If an act does not govern associations here, use \'Mark as inapplicable\' to remove it. Not sure? Click \'Leave for later\'; nothing else is held up except searches and repairs that go one act at a time.</p>' +
+                (autoConfirmed ? '' : '<p>These are the laws recorded as governing associations in this state. ' +
+                    (confirmedCount ? '<strong>' + confirmedCount + ' of ' + actsSorted.length + '</strong> check out against their official pages. ' : '') +
+                    'The automatic checks cannot confirm the other' + (unconfirmed === 1 ? '' : 's') + ' on their own, so ' + (unconfirmed === 1 ? 'it is' : 'they are') + ' listed first for your decision.</p>' +
+                    '<p>Look over each one, using the passage and the official page where one is on file. Acceptance applies to the state\'s whole list, not to one act: if the list is right, accept it. If an act does not govern associations here, use \'Mark as inapplicable\' to remove it first. Not sure? Click \'Leave for later\'; nothing else is held up except searches and repairs that go one act at a time.</p>') +
                 actsSorted.map(actHtml).join('') +
+                '<div class="mt-2"><button type="button" class="btn btn-sm btn-outline-primary" data-role="add-act-open" title="Record an act this state\'s list is missing. Its citations are recognised from then on; it has no passage on file until one is found."><i class="fa fa-plus"></i> Add an act\u2026</button></div>' +
+                '<div data-role="add-act-form" class="border rounded p-2 mt-2" style="display:none;background:#f8f9fb">' +
+                '<div class="form-group mb-2"><label class="mb-0"><strong>Name of the act</strong></label>' +
+                '<input type="text" class="form-control form-control-sm" data-f="label" maxlength="120" placeholder="Condominium Act"></div>' +
+                '<div class="form-group mb-2"><label class="mb-0"><strong>Citation range</strong></label>' +
+                '<input type="text" class="form-control form-control-sm" data-f="citation" maxlength="200" placeholder="N.J.S.A. 46:8B-1 to 46:8B-38">' +
+                '<small class="text-muted">The first and last section of the act, as they are cited.</small></div>' +
+                '<div class="form-group mb-2"><label class="mb-0">What it governs <span class="text-muted">(optional)</span></label>' +
+                '<input type="text" class="form-control form-control-sm" data-f="applies_when" maxlength="300" placeholder="Condominium associations"></div>' +
+                '<div class="form-group mb-2"><label class="mb-0">Section numbers start with <span class="text-muted">(optional)</span></label>' +
+                '<input type="text" class="form-control form-control-sm" data-f="prefixes" maxlength="80" placeholder="8B-">' +
+                '<small class="text-muted">Only needed if saving says the section numbers cannot be worked out from the range. Separate several with commas.</small></div>' +
+                '<div class="form-check mb-2"><input type="checkbox" class="form-check-input" data-f="overlay" id="' + modalId + '-overlay">' +
+                '<label class="form-check-label" for="' + modalId + '-overlay">It applies in addition to the state\'s main act (for example a nonprofit corporation act for incorporated associations)</label></div>' +
+                '<button type="button" class="btn btn-sm btn-primary" data-role="add-act-go">Save this act</button> ' +
+                '<button type="button" class="btn btn-sm btn-link" data-role="add-act-cancel">Cancel</button>' +
+                '</div>' +
                 '<div data-role="status" class="mt-2"></div>' +
                 '</div><div class="modal-footer">' +
                 (personAccepted ?
                     '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' +
                     '<button type="button" class="btn btn-outline-danger" data-role="withdraw" title="Returns this state\'s acts to unconfirmed, as they were before you accepted them. Nothing else changes.">Withdraw my acceptance</button>' :
+                    autoConfirmed ? '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' :
                     '<button type="button" class="btn btn-secondary" data-dismiss="modal">Leave for later</button>' +
                     '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at these acts and they are the ones that govern associations in this state. The automatic checks never override a person\'s confirmation.">Accept these acts</button>') +
                 '</div>';
@@ -4014,6 +4033,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
                 }
             };
+            const addForm = modalEl.querySelector('[data-role="add-act-form"]');
+            modalEl.querySelector('[data-role="add-act-open"]')?.addEventListener('click', () => {
+                addForm.style.display = addForm.style.display === 'none' ? '' : 'none';
+            });
+            modalEl.querySelector('[data-role="add-act-cancel"]')?.addEventListener('click', () => {
+                addForm.style.display = 'none';
+            });
+            modalEl.querySelector('[data-role="add-act-go"]')?.addEventListener('click', async () => {
+                const field = f => addForm.querySelector('[data-f="' + f + '"]');
+                const params = {
+                    jurisdiction: jKey,
+                    decision: 'add_act',
+                    label: field('label').value,
+                    citation: field('citation').value,
+                    applies_when: field('applies_when').value,
+                    prefixes: field('prefixes').value,
+                    overlay: field('overlay').checked ? 1 : 0
+                };
+                modalEl.querySelectorAll('button').forEach(b => b.disabled = true);
+                if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Saving\u2026';
+                try {
+                    const r = await call('reviewActsDecision', params);
+                    $('#' + modalId).modal('hide');
+                    alert(String((r && r.message) || 'Saved.'));
+                    await _loadSourceReadiness([{
+                        jurisdiction: jKey
+                    }]);
+                    _openActsReview(jKey);
+                } catch (e) {
+                    modalEl.querySelectorAll('button').forEach(b => b.disabled = false);
+                    if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
+                }
+            });
             modalEl.querySelector('[data-role="accept"]')?.addEventListener('click', () => {
                 if (!confirm('Accept these acts as the ones governing associations in ' + (data.label || jKey) + '?\n\nSearches and repairs will treat them as confirmed. You can withdraw this later from this same dialog.')) return;
                 decide({
@@ -4148,7 +4200,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (!d) return '<td id="ready-tidy-' + id + '" style="text-align:center" class="text-muted" title="Still loading">\u2026</td><td id="ready-acts-' + id + '" style="text-align:center" class="text-muted" title="Still loading">\u2026</td><td id="ready-gaps-' + id + '" style="text-align:center" class="text-muted" title="Still loading">\u2026</td><td id="ready-next-' + id + '" style="min-width:170px">' + _nextStepCellHtml(r.jurisdiction) + '</td>';
             const tidy = Number(d.to_tidy || 0);
             const tidyTitle = d.to_split + ' to split or narrow, ' + d.duplicates + ' duplicate(s) to merge' + (d.actions ? '; ' + d.actions + ' finding(s) need a look' : '') + '. Click to open.';
-            const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" title="Governing acts confirmed.">\u2713</span>' :
+            const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" style="cursor:pointer" onclick="_openActsReview(\'' + r.jurisdiction + '\')" title="Governing acts confirmed. Click to see this state\'s acts.">\u2713</span>' :
                 '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Jurisdiction Sources tab, then click \'Check Source Health\' to confirm them. For several states at once, use \'Check Health of Selected Sources\' in \'Setup & Maintenance\' with \'Also do what the check does on its own\' ticked.">\u2717</span>');
             const gapsTitle = d.uncovered + ' subject(s) with no source of this jurisdiction\'s own; a new search would make about ' + d.searches + ' paid search(es). Click to open.';
             return '<td id="ready-tidy-' + id + '" ' + open + ' title="' + escapeHtml(tidyTitle) + '">' + (tidy || d.actions ? '<strong>' + tidy + '</strong>' + (d.actions ? ' <span class="text-warning">!</span>' : '') : '<span class="text-success">\u2713</span>') + '</td>' +
@@ -4733,7 +4785,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const isNationBoundary = r.jurisdiction !== 'global/default' && /\/default$/.test(String(r.jurisdiction || ''));
                 const selectable = !String(r.jurisdiction || '').endsWith('/default');
                 h += '<tr class="' + (isNationBoundary ? 'nation-boundary' : '') + '" title="' + escapeHtml(rowTooltip(r)) + '">' +
-                    '<td style="text-align:center">' + (selectable ? '<input type="checkbox" class="lp-review-select" data-j="' + escapeHtml(r.jurisdiction) + '" title="Include this state in \'Run Next Steps for Selected\' and the other selected-jurisdiction tools." onchange="_reviewToggleSelect(this.dataset.j, this.checked)">' : '') + '</td>' +
+                    '<td style="text-align:center">' + (selectable ? '<input type="checkbox" class="lp-review-select" data-j="' + escapeHtml(r.jurisdiction) + '" title="Include this state in \'Run Next Steps for Selected\' and the other selected-jurisdiction tools." onchange="_reviewToggleSelect(this.dataset.j, this.checked)">' + _workingSpinnerHtml(r.jurisdiction) : '') + '</td>' +
                     '<td style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')">' +
                     '<strong style="color:#007bff">' + escapeHtml(primaryLine) + '</strong><br>' +
                     '<small class="text-muted">' + escapeHtml(r.jurisdiction) + '</small></td>' +
@@ -4784,7 +4836,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _discoveryApplySelection(checked ? kept.concat(_reviewSelectableKeys) : kept, _discoverySelection.topics);
         }
 
+        // A small spinner under a state's checkbox while a group run is working on that state.
+        function _workingSpinnerHtml(jKey) {
+            const on = !!(_estateHealthRun && _estateHealthRun.running && _estateHealthRun.currentJKey === jKey);
+            return '<div class="lp-row-working text-info" data-j="' + escapeHtml(jKey) + '" title="Being worked on now" style="line-height:1;margin-top:3px;' + (on ? '' : 'display:none;') + '">' +
+                '<i class="fa fa-spinner fa-spin" style="font-size:0.8rem"></i></div>';
+        }
+
+        function _syncWorkingSpinner() {
+            const current = (_estateHealthRun && _estateHealthRun.running) ? String(_estateHealthRun.currentJKey || '') : '';
+            document.querySelectorAll('#reviewTableWrap .lp-row-working').forEach(el => {
+                el.style.display = (current && el.dataset.j === current) ? '' : 'none';
+            });
+        }
+
         function _reviewSyncSelectionUi() {
+            _syncWorkingSpinner();
             const selected = new Set(_discoverySelection.jurisdictions);
             document.querySelectorAll('#reviewTableWrap input.lp-review-select').forEach(cb => {
                 cb.checked = selected.has(cb.dataset.j);
@@ -6618,7 +6685,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 'title="Screens each source\'s live page, verifies topic relevance and checks the stored records, then does on its own what the report would otherwise ask you to click: confirming the governing acts, rebuilding links from their citations, splitting bundled sources and repairing flagged ones. Paid steps run at most once per item and are recorded, so they are never repeated. Nothing is deleted." ' +
                 'onclick="_runFullSourceHealthCheck(\'' + jKey + '\')">' +
                 (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> <span class="lp-full-check-step">' + escapeHtml(fullCheckStepLabel) + '</span>' : '<i class="fas fa-briefcase-medical"></i> Check Source Health') + '</button>' +
-                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
+                (!fullCheckRunning ? '<span style="font-size:0.82em">' + (sources.length === 0 ?
+                        '<span class="text-muted" title="No sources are on file for this jurisdiction yet, so health cannot be assessed. This is not the same as Healthy."><strong>&ndash;</strong> Nothing to check yet</span>' :
+                        integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
                         (rules.integrity_last_check && rules.integrity_last_check.checked_at ?
                             _srcHealthBadge(!!rules.integrity_last_check.healthy) :
                             '<span class="text-muted">not checked yet</span>')) +
@@ -13497,12 +13566,35 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // messageHtml must already be escaped.
+        // Two bars while a group run is active: the states, and the actions being done for the state in hand.
+        function _estateBeginAction(run, key) {
+            const at = (run.actions || []).findIndex(a => a[0] === key);
+            if (at < 0) return;
+            run.actionIndex = at;
+            run.actionFraction = 0;
+        }
+
+        function _estateProgressBarsHtml(fallbackFraction) {
+            const run = _estateHealthRun;
+            if (!(run && run.running && Array.isArray(run.actions) && run.actions.length)) return _renderProgressBar(fallbackFraction);
+            const states = run.jurisdictions.length;
+            const actions = run.actions.length;
+            const sub = Math.max(0, Math.min(1, Number(run.actionFraction) || 0));
+            const actionFrac = Math.min(1, (run.actionIndex + sub) / actions);
+            const current = run.actions[Math.min(run.actionIndex, actions - 1)];
+            const caption = text => '<span class="d-block text-muted" style="font-size:0.78rem;margin-top:4px">' + text + '</span>';
+            return caption('States: ' + Math.min(states, run.currentIndex + 1) + ' of ' + states) +
+                _renderProgressBar((run.currentIndex + actionFrac) / states) +
+                caption('Actions for ' + escapeHtml(String(run.currentJKey || '')) + ': ' + escapeHtml(String(current[1])) + ' (' + (Math.min(run.actionIndex, actions - 1) + 1) + ' of ' + actions + ')') +
+                _renderProgressBar(actionFrac, '#2f7d6d');
+        }
+
         function _estateHealthStatusHtml(messageHtml, fraction) {
             // Full width of its container, not shrink-to-fit: otherwise the bar is as wide as the message,
             // and its filled part changes length every time the text does.
             return '<span style="display:flex;align-items:center;width:100%;min-width:320px">' +
                 '<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i>' +
-                '<span style="flex:1;min-width:0;margin-left:8px"><span class="text-info">' + messageHtml + '</span>' + _renderProgressBar(fraction) + '</span>' +
+                '<span style="flex:1;min-width:0;margin-left:8px"><span class="text-info">' + messageHtml + '</span>' + _estateProgressBarsHtml(fraction) + '</span>' +
                 '</span>';
         }
 
@@ -13719,6 +13811,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _estateSearchMissing(run, jKey, i, total, statusEl) {
             const progressId = 'bs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
             run.searchProgressId = progressId;
+            _estateBeginAction(run, 'search');
             const label = escapeHtml(jKey) + ': searching for missing sources (jurisdiction ' + (i + 1) + ' of ' + total + ')';
             if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(label + '\u2026', i / total);
             const poll = setInterval(async () => {
@@ -13727,8 +13820,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         progress_id: progressId
                     })) || {}).progress || {};
                     if (run.searchProgressId !== progressId || !statusEl || !p.total) return;
+                    run.actionFraction = Number(p.processed || 0) / Number(p.total);
+                    const found = Number(p.saved_so_far || 0);
                     statusEl.innerHTML = _estateHealthStatusHtml(label + ': ' + Number(p.processed || 0) + ' of ' + Number(p.total) +
                         (p.topic_key ? ', ' + escapeHtml(String(p.topic_key)) : '') +
+                        ' \u00b7 <strong>' + found + ' subject' + (found === 1 ? '' : 's') + ' newly covered</strong>' +
+                        (p.sources_on_file !== undefined ? ' (' + Number(p.sources_on_file) + ' source' + (Number(p.sources_on_file) === 1 ? '' : 's') + ' on file)' : '') +
                         (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : '') + '\u2026', i / total);
                 } catch (_) {}
             }, 1500);
@@ -13775,6 +13872,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const c = _reviewTopicCounts(jKey);
             const fresh = !!run.checks.topicsFresh;
             if (!c || (!fresh && !(c.gray + c.amber))) return 'no topics to draft';
+            _estateBeginAction(run, 'topics');
             if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': ' + (fresh ? 'redrafting every Adaptive Topic' : 'drafting ' + (c.gray + c.amber) + ' Adaptive Topic(s)') + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')\u2026', i / total);
             await _ecEnsureLanguageSynthesisScaffolding(jKey);
             run.synthesisJKey = jKey;
@@ -13789,6 +13887,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const totalTopics = Number(p.total_count || 0);
                 const countText = totalTopics ? processed + ' of ' + totalTopics + ' topic(s)' : '';
                 const text = [countText, activityLabel].filter(Boolean).join(', ');
+                run.actionFraction = totalTopics ? processed / totalTopics : 0;
                 if (text) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + text) + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
             }, 1000);
             let outcome;
@@ -13839,6 +13938,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 searchResults: null,
                 searchedJurisdictions: [],
                 synthesisJKey: '',
+                currentJKey: '',
+                currentIndex: 0,
+                actionIndex: 0,
+                actionFraction: 0,
+                // In the order the loop does them; an action a state has nothing to do for is simply passed over.
+                actions: [
+                    (checks.integrity && !checks.autoFixes) ? ['integrity', 'Structural check'] : null,
+                    checks.links ? ['links', 'Screening source pages'] : null,
+                    checks.relevance ? ['relevance', 'Verifying source relevance'] : null,
+                    checks.autoFixes ? ['autoFixes', 'Checking sources and automatic steps'] : null,
+                    (checks.autoFixes && checks.searchMissing) ? ['search', 'Searching for missing sources'] : null,
+                    checks.generateTopics ? ['topics', 'Drafting Adaptive Topics'] : null,
+                ].filter(Boolean),
             };
             _estateHealthRun = run;
             _reviewSyncSelectionUi();
@@ -13888,6 +14000,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
 
                 const jKey = jurisdictions[i];
+                run.currentJKey = jKey;
+                run.currentIndex = i;
+                run.actionIndex = 0;
+                run.actionFraction = 0;
+                _syncWorkingSpinner();
                 const elapsed = _formatElapsed(Date.now() - started);
                 if (statusEl) {
                     statusEl.innerHTML = _estateHealthStatusHtml('Checking ' + escapeHtml(jKey) + ' (' + (i + 1) + ' of ' + total + ')… <span class="text-muted">' + escapeHtml(elapsed) + '</span>', i / total);
@@ -13898,6 +14015,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 try {
                     // With automatic steps, the integrity check runs last instead, so the steps see fresh results.
                     if (checks.integrity && !checks.autoFixes) {
+                        _estateBeginAction(run, 'integrity');
                         const r = await call('sourceIntegrityCheck', {
                             jurisdiction: jKey,
                             layer
@@ -13913,6 +14031,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
 
                     if (checks.links) {
+                        _estateBeginAction(run, 'links');
                         if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
                             await _loadJurisdictionSources(jKey);
                         }
@@ -13933,6 +14052,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 current++;
                                 continue;
                             }
+                            run.actionFraction = sources.length ? s / sources.length : 0;
                             if (statusEl) {
                                 statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': screening source ' + (s + 1) + ' of ' + sources.length +
                                     ' (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
@@ -13957,6 +14077,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
 
                     if (checks.relevance) {
+                        _estateBeginAction(run, 'relevance');
                         const contextKey = _getCheckContextKey(jKey);
                         let polling = true;
                         const poll = setInterval(async () => {
@@ -13974,6 +14095,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 const totalTopics = Number(snapshot && snapshot.total_count || 0);
                                 const countText = totalTopics ? processed + ' of ' + totalTopics + ' topic(s)' : '';
                                 const text = [countText, activityLabel].filter(Boolean).join(', ') || 'checking source relevance';
+                                run.actionFraction = totalTopics ? processed / totalTopics : 0;
                                 statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + text) + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
                             } catch (_) {}
                         }, 1000);
@@ -13997,6 +14119,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     }
 
                     if (checks.autoFixes && !run.pauseRequested) {
+                        _estateBeginAction(run, 'autoFixes');
                         if (statusEl) {
                             statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': checking saved sources and doing the automatic steps (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
                         }
@@ -14004,6 +14127,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         // The automatic steps report into the state's own pane; this repeats them here, with the state named.
                         const stepTimer = setInterval(() => {
                             const t = String(state.autoStepText || '');
+                            run.actionFraction = Number(state.autoStepFraction || 0);
                             if (t && statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + t.charAt(0).toLowerCase() + t.slice(1)) +
                                 ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
                         }, 1000);

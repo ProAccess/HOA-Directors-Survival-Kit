@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Oregon",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-28T18:20:30-07:00",
+    "last_verified": "2026-10-02T13:25:59-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -60,6 +60,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -115,6 +117,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -170,6 +174,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -225,6 +231,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -280,6 +288,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -335,6 +345,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -388,6 +400,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -443,6 +457,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -496,6 +512,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -551,6 +569,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -604,6 +624,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -659,6 +681,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -714,6 +738,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -769,6 +795,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -824,6 +852,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -879,6 +909,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -934,6 +966,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -990,6 +1024,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1047,6 +1083,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1106,6 +1144,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1162,6 +1202,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1218,6 +1260,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1273,6 +1317,8 @@
                 "outcome": "no_relevant_section"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1329,6 +1375,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1384,6 +1432,8 @@
                 "outcome": "split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1463,6 +1513,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1612,6 +1664,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1691,6 +1745,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1770,6 +1826,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1878,6 +1936,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1957,6 +2017,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2036,6 +2098,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2115,6 +2179,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2194,6 +2260,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2273,6 +2341,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2352,6 +2422,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2431,6 +2503,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2510,6 +2584,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2589,6 +2665,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2668,6 +2746,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2747,6 +2827,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2826,6 +2908,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2905,6 +2989,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3071,6 +3157,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3266,6 +3354,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3443,6 +3533,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3580,6 +3672,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3700,6 +3794,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3779,6 +3875,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3887,6 +3985,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3995,6 +4095,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4074,6 +4176,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4153,6 +4257,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4238,6 +4344,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4409,6 +4517,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4502,6 +4612,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4681,6 +4793,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4791,6 +4905,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4879,6 +4995,86 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "ORS \u00a7 94.762",
+            "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+            "last_verified": "2026-10-02T13:25:59-07:00",
+            "last_change_check": "2026-10-02T13:25:59-07:00",
+            "last_verified_method": "",
+            "content_hash": "a8de5b2208dcc80d800c3a7c1acb5729e9582f851c19a8b693a1f52fe4d870c0",
+            "notes": "Found by reading the whole document at www.oregonlegislature.gov.",
+            "topic_keys": [
+                "architectural/decision_timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:25:59-07:00",
+            "topic_discovery": {
+                "architectural/decision_timeline": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: ORS 94.762(2) requires an HOA or declarant to approve a completed architectural application for an EV charging station within 60 days of submission, unless a reasonable request for additional information causes delay. This sets a decision timeframe after submission, though only for EV charging stations rather than architectural review generally."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:25:59-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:25:59-07:00",
+                        "verified_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                        "content_hash": "a8de5b2208dcc80d800c3a7c1acb5729e9582f851c19a8b693a1f52fe4d870c0",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "ORS \u00a7 94.762",
+                        "sections_observed": [
+                            "94.762"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "94.762 Electric vehicle charging stations. (1) Notwithstanding contrary provisions of a declaration or bylaws of a planned community: (a) An owner may submit an application to install an electric vehicle charging station for the personal, noncommercial use of the owner, in compliance with the requirements of this section, in a parking space, on a lot or in any other area subject to the exclusive u",
+                        "topic_match": "yes",
+                        "topic_match_reason": "ORS 94.762(2) requires an HOA or declarant to approve a completed architectural application for an EV charging station within 60 days of submission, unless a reasonable request for additional information causes delay. This sets a decision timeframe after submission, though only for EV charging stati"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:25:59-07:00",
+            "link_content_hash": "a8de5b2208dcc80d800c3a7c1acb5729e9582f851c19a8b693a1f52fe4d870c0",
+            "link_url_status": {
+                "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:25:59-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -4918,22 +5114,22 @@
             "attempts": 1
         },
         "architectural/decision_timeline": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "The Manufactured Dwelling Park Nonprofit Cooperative Corporation Act, ORS 62.800 to 62.815, was reviewed in full (all sections: 62.800 short title/purpose, 62.803 definitions, 62.806 election as nonprofit cooperative, 62.809 membership requirements, 62.811 recordation of cooperative documents, 62.812 distribution of assets on dissolution, 62.813 lienholder rights, and 62.815 prohibited actions). None of these sections address architectural review, design approval procedures, or any decision timeframe for submissions to the cooperative's board or architectural committee. The Act is narrowly focused on cooperative formation, membership, lien/title matters, and dissolution \u2014 it contains no provision analogous to condominium/planned-community architectural review deadline statutes found elsewhere in Oregon law (e.g., ORS chapters 94 or 100). Therefore this jurisdiction's manufactured dwelling park cooperative statute does not impose an architectural decision-timeline duty.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.oregonlegislature.gov.",
+            "citation_proposed": "ORS \u00a7 94.762",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "manufactured_dwelling_park_coop",
+            "regime": "",
             "acts_searched": [
                 "condominium",
                 "manufactured_dwelling_park_coop",
                 "planned_community"
             ],
-            "checked_at": "2026-09-25T15:24:26-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-02T13:25:59-07:00",
+            "recheck_after": "2026-11-01T12:25:59-08:00",
+            "attempts": 4
         },
         "assessments/general_and_notices": {
             "status": "admitted",

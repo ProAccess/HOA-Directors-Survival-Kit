@@ -279,11 +279,11 @@ function regimeSectionInRange(string $section, array $range): bool
 
 function matchDeclaredRegimes(string $jKey, string $citation): array
 {
-    return matchRegimesInEntry(loadRegimeRegistry()[$jKey] ?? [], $citation);
+    return matchRegimesInEntry(loadRegimeRegistry()[$jKey] ?? [], $citation, $jKey);
 }
 
 /** matchDeclaredRegimes() against an entry that may not be saved yet, so a proposed rule can be tried first. */
-function matchRegimesInEntry(array $entry, string $citation): array
+function matchRegimesInEntry(array $entry, string $citation, string $jKey = ''): array
 {
     // Overlays (a narrower import like an interested-director cross-reference, or ordinary
     // corporate law that applies simply because the association is itself incorporated
@@ -304,7 +304,7 @@ function matchRegimesInEntry(array $entry, string $citation): array
     uksort($prefixMap, static fn($a, $b) => strlen($b) <=> strlen($a));
 
     $hits = [];
-    foreach (citationSectionSignature($citation) as $section) {
+    foreach (citationSectionSignature($citation, $jKey) as $section) {
         foreach ($prefixMap as $prefix => $key) {
             if (str_starts_with($section, $prefix)) {
                 $hits[$key] = true;
@@ -321,8 +321,13 @@ function matchRegimesInEntry(array $entry, string $citation): array
         }
     }
 
-    $chapters = citationRegimeKeys($citation);
+    $chapters = citationRegimeKeys($citation, $jKey);
+    $acts = citationActs($citation, $jKey);
     foreach ($regimes as $regime) {
+        // An act named by its own prefix (765 ILCS 160) is the surest match: no section number has to be guessed from.
+        foreach ((array)($regime['match']['acts'] ?? []) as $act) {
+            if (in_array(preg_replace('/\s+/', ' ', trim((string)$act)), $acts, true)) $hits[(string)$regime['key']] = true;
+        }
         foreach ((array)($regime['match']['chapters'] ?? []) as $chapter) {
             if (in_array((string)$chapter, $chapters, true)) $hits[(string)$regime['key']] = true;
         }
@@ -590,6 +595,99 @@ function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
         $document['jurisdictions'][$jKey] = $entry;
         file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
         return ['ok' => true, 'message' => 'Your acceptance was withdrawn. This state\'s acts are unconfirmed again, as they were before you accepted them.'];
+    } finally {
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+}
+
+/**
+ * The node a person's new act becomes, or the reason it cannot. Pure.
+ *
+ * Its match rule comes from the span it governs ("46:8B-1 to 46:8B-38"), or from the section prefixes the person gives
+ * when the span cannot be worked out (a code whose sections carry a title and a colon, as New Jersey's do). Nothing is
+ * guessed: no rule means no act, because a missing rule is reported and a wrong one silently admits or rejects sources.
+ *
+ * @param array{label?:string,citation?:string,applies_when?:string,overlay?:bool,prefixes?:string} $input
+ * @return array{ok:bool,message?:string,bucket?:string,node?:array}
+ */
+function regimeBuildActNode(array $input, array $entry, string $who, string $now): array
+{
+    $clean = static fn($v): string => trim((string)preg_replace('/\s+/', ' ', (string)$v));
+    $label = $clean($input['label'] ?? '');
+    $citation = $clean($input['citation'] ?? '');
+    if (mb_strlen($label) < 3 || mb_strlen($label) > 120) return ['ok' => false, 'message' => 'Give the act\'s name (3 to 120 characters).'];
+    if ($citation === '' || mb_strlen($citation) > 200) return ['ok' => false, 'message' => 'Give the act\'s citation range, for example "N.J.S.A. 46:8B-1 to 46:8B-38".'];
+
+    $prefixes = [];
+    foreach (preg_split('/\s*,\s*/', trim((string)($input['prefixes'] ?? ''))) ?: [] as $prefix) {
+        if ($prefix === '') continue;
+        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9.\-:]{0,19}$/', $prefix)) return ['ok' => false, 'message' => '"' . $prefix . '" cannot be used as the start of a section number. Use letters, digits, dots and dashes, such as "8B-".'];
+        $prefixes[$prefix] = true;
+    }
+    $match = $prefixes ? ['section_prefixes' => array_map('strval', array_keys($prefixes))] : regimeRuleFromSpan($citation);
+    if (!$match) {
+        return ['ok' => false, 'message' => 'The section numbers could not be worked out from that range. Fill in "Section numbers start with", for example "8B-", so this act\'s citations can be recognised.'];
+    }
+
+    $existing = array_merge(is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [], is_array($entry['overlays'] ?? null) ? $entry['overlays'] : []);
+    $normalized = static function (array $m): string {
+        foreach ($m as &$list) if (is_array($list) && array_is_list($list) && !is_array($list[0] ?? null)) sort($list);
+        unset($list);
+        ksort($m);
+        return (string)json_encode($m);
+    };
+    $taken = [];
+    foreach ($existing as $node) {
+        if (!is_array($node)) continue;
+        $taken[(string)($node['key'] ?? '')] = true;
+        if (mb_strtolower($clean($node['label'] ?? '')) === mb_strtolower($label)) return ['ok' => false, 'message' => 'An act named "' . $label . '" is already recorded for this state.'];
+        if ($normalized((array)($node['match'] ?? [])) === $normalized($match)) return ['ok' => false, 'message' => 'That range is already recorded as "' . (string)($node['label'] ?? $node['key'] ?? '') . '", so a second act would match the same citations.'];
+    }
+
+    $base = trim((string)preg_replace('/[^a-z0-9]+/', '_', strtolower($label)), '_');
+    $base = substr($base !== '' ? $base : 'act', 0, 40);
+    $key = $base;
+    for ($n = 2; isset($taken[$key]); $n++) $key = $base . '_' . $n;
+
+    return [
+        'ok' => true,
+        'bucket' => !empty($input['overlay']) ? 'overlays' : 'regimes',
+        'node' => [
+            'key' => $key,
+            'label' => $label,
+            'citation_prefix' => $citation,
+            'match' => $match,
+            'applies_when' => $clean($input['applies_when'] ?? ''),
+            'qualifier' => '',
+            'bootstrap_status' => 'person_added',
+            'evidence' => [],
+            'added_by' => $who,
+            'added_on' => $now,
+        ],
+    ];
+}
+
+/** Adds an act a person entered to a state's registry entry, under the registry's lock. @return array{ok:bool,message:string} */
+function regimeAddAct(string $jKey, array $input, string $who): array
+{
+    $path = regimeRegistryPath();
+    $lock = @fopen(legalDataLockPath($path), 'c');
+    if ($lock) flock($lock, LOCK_EX);
+    try {
+        $document = json_decode((string)@file_get_contents($path), true);
+        $entry = $document['jurisdictions'][$jKey] ?? null;
+        if (!is_array($entry)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state yet.'];
+        $built = regimeBuildActNode($input, $entry, $who, date('c'));
+        if (empty($built['ok'])) return ['ok' => false, 'message' => (string)$built['message']];
+        $entry[$built['bucket']][] = $built['node'];
+        $document['jurisdictions'][$jKey] = $entry;
+        if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) {
+            return ['ok' => false, 'message' => 'The act could not be saved.'];
+        }
+        return ['ok' => true, 'message' => 'Added "' . $built['node']['label'] . '". It has no passage on file yet showing which associations it governs; citations to it are now recognised.'];
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
@@ -1047,6 +1145,12 @@ function checkRegimeEvidence(array $evidence): array
 
     $raw = @file_get_contents($url, false, regimeFetchContext());
     if ($raw === false && $excerpt === '') {
+        // A refusal repeats identically, so it is not "try again later": Justia answers 403 to every automated read, and
+        // calling that unreachable offered the same button on New Jersey forever (2026-10-02).
+        $status = (int)(fetchUrlDocument($url)['status'] ?? 0);
+        if (regimeFetchStatusIsRefusal($status)) {
+            return ['status' => 'text_unreadable', 'detail' => 'the site refuses automated reading (HTTP ' . $status . ')'];
+        }
         return ['status' => 'unreachable', 'detail' => 'could not fetch ' . $url];
     }
 
@@ -1086,6 +1190,12 @@ function checkRegimeEvidence(array $evidence): array
     // located in the page at all (client-rendered sites are the usual cause), so nothing has
     // been learned about the law and saying otherwise misreports a website limitation.
     return ['status' => 'text_unreadable', 'detail' => 'page fetched but no section text could be read from it; the site may render its text in the browser'];
+}
+
+/** Whether an HTTP status means the site will not serve software, as opposed to being down or slow. */
+function regimeFetchStatusIsRefusal(int $status): bool
+{
+    return in_array($status, [401, 403, 451], true);
 }
 
 /**
@@ -1223,6 +1333,15 @@ function regimeRegistryProblems(): array
             $warnings[] = "$where is UNVERIFIED — do not rediscover against it";
         }
 
+        $rawProfile = (array)($entry['citation_profile'] ?? []);
+        $profile = citationNormalizeProfile($rawProfile);
+        if (trim((string)($rawProfile['act_prefix'] ?? '')) !== '' && $profile['act_prefix'] === '') {
+            $errors[] = "$where citation_profile act_prefix is not a valid regular expression";
+        }
+        foreach ((array)($rawProfile['code_names'] ?? []) as $label => $pattern) {
+            if (!isset($profile['code_names'][(string)$label])) $errors[] = "$where citation_profile code_names '$label' is not a valid regular expression";
+        }
+
         $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
         $corpusSections = [];
         if (is_file($path)) {
@@ -1266,8 +1385,12 @@ function regimeRegistryProblems(): array
             $chapters = (array)($regime['match']['chapters'] ?? []);
             $ranges = (array)($regime['match']['section_ranges'] ?? []);
             $patterns = (array)($regime['match']['citation_patterns'] ?? []);
-            if (!$prefixes && !$chapters && !$ranges && !$patterns) {
-                $errors[] = "$where/$key has no match rule (needs section_prefixes, section_ranges, chapters or citation_patterns)";
+            $actIds = (array)($regime['match']['acts'] ?? []);
+            if (!$prefixes && !$chapters && !$ranges && !$patterns && !$actIds) {
+                $errors[] = "$where/$key has no match rule (needs section_prefixes, section_ranges, chapters, citation_patterns or acts)";
+            }
+            if ($actIds && citationNormalizeProfile((array)($entry['citation_profile'] ?? []))['act_prefix'] === '') {
+                $errors[] = "$where/$key matches by acts, but the state's citation_profile has no usable act_prefix to read them with";
             }
             foreach ($patterns as $pattern) {
                 if (@preg_match('/' . str_replace('/', '\/', (string)$pattern) . '/iu', '') === false) $errors[] = "$where/$key citation_pattern '$pattern' is not a valid regular expression";

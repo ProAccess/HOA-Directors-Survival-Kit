@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "documents": {
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=76-860": {
+            "read_at": "2026-10-02T20:35:30-07:00",
+            "designation": "Neb. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1987": {
+            "read_at": "2026-10-02T20:35:30-07:00",
+            "designation": "Neb. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://nebraskalegislature.gov/laws/statutes.php?statute=76-873": {
+            "read_at": "2026-10-02T20:35:30-07:00",
+            "designation": "Neb. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://www.nebraskalegislature.gov/laws/statutes.php?statute=21-1987": {
+            "read_at": "2026-10-02T20:35:31-07:00",
+            "designation": "Neb. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        }
+    }
+}

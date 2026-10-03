@@ -1,0 +1,71 @@
+181.1021 Amendment of bylaws by directors and
+members. (1) BY BOARD. A corporation’s board may amend
+or repeal the corporation’s bylaws or adopt new bylaws except to
+the extent that any of the following applies:
+(a) The articles of incorporation or any other provision of this
+chapter reserves that power exclusively to the members.
+(b) The members, in adopting, amending or repealing a particular bylaw, provide within the bylaw that the board may not
+amend, repeal or readopt that bylaw.
+(2) BY MEMBERS WITH VOTING RIGHTS. A corporation’s
+members with voting rights may amend or repeal the corporation’s bylaws or adopt new bylaws even though the board may
+also amend or repeal the corporation’s bylaws or adopt new
+bylaws.
+History: 1997 a. 79.
+181.1022 Class voting by members on amendments
+of bylaws. (1) WHEN CLASS ENTITLED TO VOTE. The members of a class in a corporation are entitled to vote as a class on a
+proposed amendment to the bylaws if the amendment does any of
+the following:
+(a) Affects the rights, privileges, preferences, restrictions or
+conditions of that class as to voting, dissolution, redemption or
+transfer of memberships in a manner different than such amendment would affect another class.
+(b) Changes the rights, privileges, preferences, restrictions or
+conditions of that class as to voting, dissolution, redemption or
+transfer by changing the rights, privileges, preferences, restrictions or conditions of another class.
+26
+(c) Increases or decreases the number of memberships authorized for that class.
+(e) Effects an exchange, reclassification or termination of all
+or part of the memberships of that class.
+(2) APPROVAL BY EACH CLASS REQUIRED. If a class is to be
+divided into 2 or more classes as a result of an amendment to the
+bylaws, the amendment must be approved by the members of
+each class that would be created by the amendment.
+(3) VOTING REQUIREMENTS. Unless otherwise provided in
+the articles of incorporation or bylaws, if a class vote is required
+to approve an amendment to the bylaws, the amendment must be
+approved by the members of the class by two-thirds of the votes
+cast by the class or a majority of the voting power of the class,
+whichever is less.
+History: 1997 a. 79.
+181.1030 Approval by 3rd persons. The articles of incorporation may require an amendment to the articles of incorporation or bylaws to be approved in writing by a specified person
+other than the board. Such an article provision may only be
+amended with the approval in writing of the person.
+History: 1997 a. 79.
+SUBCHAPTER XI
+MERGER, INTEREST EXCHANGE,
+CONVERSION, AND DOMESTICATION
+181.1100 Definitions. In this subchapter:
+(1c) “Acquired entity” means the entity all of one or more
+classes or series of interests of which are acquired in an interest
+exchange.
+(1e) “Acquiring entity” means the entity that acquires all of
+one or more classes or series of interests of the acquired entity in
+an interest exchange.
+(1g) “Business entity” means a domestic business entity and
+a foreign business entity.
+(1j) “Constituent entity” means a merging entity or a surviving entity in a merger.
+(1m) “Conversion” means a transaction authorized by ss.
+181.1161 to 181.1165.
+(1o) “Converted entity” means the converting entity as it
+continues in existence after a conversion.
+(1q) “Converting entity” means an entity that engages in a
+conversion.
+(1s) “Domesticated entity” means the domesticating entity as
+it continues in existence after a domestication.
+(1u) “Domesticating entity” means either a non-United
+States entity or a Wisconsin corporation that engages in a
+domestication.
+(1w) “Domestication” means a transaction authorized by ss.
+181.1171 to 181.1175.
+(2) “Domestic business entity” means a corporation, as defined in s. 180.0103 (5), a limited liability company, as defined in
+s. 183.0102 (8), a foreign partnership, as defined in s. 178.0102
+(6), a partnership, as defined in s. 178.0102 (11), a limited partnership

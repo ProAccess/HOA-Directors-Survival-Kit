@@ -524,9 +524,15 @@ if ($source_discovery_policy['recent_search_reuse_window_hours'] < 0) {
 // standard model while synthesis uses the legal specialist, and they differ by an
 // order of magnitude. Tiers are matched by substring against the model id, so dated
 // variants ("claude-haiku-5-0-20260115") resolve to the same row as the family.
+//
+// Checked against the published pricing table on 2026-10-02. The first matching tier wins, so a narrower name must
+// come before the family it belongs to: Sonnet 5 and 5.5 ($2/$10) before Sonnet 4.x ($3/$15), Opus 5.5 ($4/$20)
+// before the other current Opus models ($5/$25). Until then Sonnet 5.5 was costed at the 4.x rate, 50% too high.
 $ai_cost_estimates = [
     'tiers' => [
-        'opus' => ['per_million_input_usd' => 15.0, 'per_million_output_usd' => 75.0],
+        'opus-5-5' => ['per_million_input_usd' => 4.0, 'per_million_output_usd' => 20.0],
+        'opus' => ['per_million_input_usd' => 5.0, 'per_million_output_usd' => 25.0],
+        'sonnet-5' => ['per_million_input_usd' => 2.0, 'per_million_output_usd' => 10.0],
         'sonnet' => ['per_million_input_usd' => 3.0, 'per_million_output_usd' => 15.0],
         'haiku' => ['per_million_input_usd' => 1.0, 'per_million_output_usd' => 5.0],
     ],

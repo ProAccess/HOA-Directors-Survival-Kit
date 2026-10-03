@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Nevada",
     "version": "0.2",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-28T14:13:22-07:00",
+    "last_verified": "2026-10-02T12:48:21-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -70,6 +70,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -129,6 +131,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -189,6 +193,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -244,6 +250,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -305,6 +313,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -360,6 +370,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -501,6 +513,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -553,6 +567,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -617,6 +633,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -728,6 +746,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -841,6 +861,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -920,6 +942,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -972,6 +996,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1084,6 +1110,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1135,6 +1163,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1187,6 +1217,8 @@
                 "had_builder": true
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1233,6 +1265,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1279,6 +1313,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1325,6 +1361,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1371,6 +1409,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1417,6 +1457,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1463,6 +1505,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1538,6 +1582,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1613,6 +1659,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1688,6 +1736,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1763,6 +1813,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1844,6 +1896,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1919,6 +1973,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1994,6 +2050,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2069,6 +2127,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2146,6 +2206,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2221,6 +2283,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2302,6 +2366,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2377,6 +2443,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2464,6 +2532,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2669,6 +2739,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2750,6 +2822,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2862,6 +2936,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3005,6 +3081,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3148,6 +3226,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3291,6 +3371,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3474,6 +3556,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3555,6 +3639,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3746,6 +3832,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3858,6 +3946,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3970,6 +4060,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4082,6 +4174,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4194,6 +4288,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4306,6 +4402,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4387,6 +4485,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4468,6 +4568,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4580,6 +4682,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4665,6 +4769,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4749,6 +4855,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4834,6 +4942,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4919,6 +5029,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5003,6 +5115,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5090,6 +5204,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5175,6 +5291,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5262,6 +5380,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5347,6 +5467,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5432,6 +5554,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5516,6 +5640,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5600,6 +5726,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5726,6 +5854,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5811,6 +5941,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5904,6 +6036,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -5988,6 +6122,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6072,6 +6208,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6237,6 +6375,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6321,6 +6461,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6406,6 +6548,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6490,6 +6634,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6574,6 +6720,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6658,6 +6806,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6742,6 +6892,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6829,6 +6981,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -6916,6 +7070,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -7001,6 +7157,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -7085,6 +7243,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -7170,6 +7330,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -7257,6 +7419,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -7341,6 +7505,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -7428,6 +7594,86 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Nev. Rev. Stat. \u00a7 116.333",
+            "url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
+            "last_verified": "2026-10-02T12:48:21-07:00",
+            "last_change_check": "2026-10-02T12:48:21-07:00",
+            "last_verified_method": "",
+            "content_hash": "ffb7e7a95870210b0904d8e3be1719d6e7d2e3ce8ac98de9ff2851fa54032eec",
+            "notes": "Found by reading the whole document at www.leg.state.nv.us.",
+            "topic_keys": [
+                "architectural/decision_timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:48:21-07:00",
+            "topic_discovery": {
+                "architectural/decision_timeline": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section sets decision deadlines for an association after an owner submits an architectural improvement request (35 days, 15 days on resubmission, deemed approved if no response). It is limited to distributed generation systems, but it does address a required decision timeframe after submission."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:48:21-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:48:21-07:00",
+                        "verified_url": "https://www.leg.state.nv.us/NRS/NRS-116.html",
+                        "content_hash": "ffb7e7a95870210b0904d8e3be1719d6e7d2e3ce8ac98de9ff2851fa54032eec",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Nev. Rev. Stat. \u00a7 116.333",
+                        "sections_observed": [
+                            "116.333"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2786,
+                        "excerpt_opening": "NRS 116.333 Request by unit\u2019s owner to install distributed generation system; approval or denial of request; resubmission of request. 1. A unit\u2019s owner in an association whose governing documents authorize the association to impose restrictions on architectural improvements who wishes to install a distributed generation system within such physical portion of the common-interest community as that o",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets decision deadlines for an association after an owner submits an architectural improvement request (35 days, 15 days on resubmission, deemed approved if no response). It is limited to distributed generation systems, but it does address a required decision timeframe after submission."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:48:21-07:00",
+            "link_content_hash": "ffb7e7a95870210b0904d8e3be1719d6e7d2e3ce8ac98de9ff2851fa54032eec",
+            "link_url_status": {
+                "https://www.leg.state.nv.us/NRS/NRS-116.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:48:21-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -7466,21 +7712,21 @@
             "attempts": 5
         },
         "architectural/decision_timeline": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "NRS 116B.360 is the closest chapter 116B provision. The excerpt I retrieved says a residential unit owner may alter the unit if structural integrity and mechanical systems are unaffected. It also says the owner may not change the appearance of common elements, shared components, the hotel unit, or exterior areas. That excerpt sets no deadline for deciding an application, and no deemed-approval or failure-to-act rule. I saw only the opening of the section, not its full text, so I can't rule out a timeline in a later subsection. My searches turned up no other chapter 116B section on architectural-review decision timing. The URL is the official chapter page, not a page showing only this section. The chapter 116 counterpart is NRS 116.2111, but it is outside the requested scope.",
-            "citation_proposed": "NRS 116B.360 (Alterations of units; access to units)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.leg.state.nv.us.",
+            "citation_proposed": "Nev. Rev. Stat. \u00a7 116.333",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "condo_hotel",
+            "regime": "",
             "acts_searched": [
                 "cic",
                 "condo_hotel"
             ],
-            "checked_at": "2026-09-28T14:03:14-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-02T12:48:21-07:00",
+            "recheck_after": "2026-11-01T11:48:21-08:00",
+            "attempts": 3
         },
         "assessments/general_and_notices": {
             "status": "admitted",

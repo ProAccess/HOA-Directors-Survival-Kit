@@ -3,15 +3,15 @@
     "jurisdiction_label": "United States \u2014 North Dakota",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "2026-10-01T00:31:17-07:00",
-    "next_review_due": "",
+    "last_verified": "2026-10-02T12:12:28-07:00",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "N.D. Cent. Code \u00a7 47-04.1-16 (Electric vehicle charging station installation - Penalty)",
             "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-            "last_verified": "2026-10-01T00:18:25-07:00",
-            "last_change_check": "2026-10-01T00:18:25-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "1e2f00d05230178f7b69d7f006f74cedcb88ff88e1f6481e7ff581eec8ad332d",
             "notes": "The retrieved chapter text for 47-04.1-16 says approval or denial of an application must be in writing. It also says an application not denied in writing within 60 days of receipt is deemed approved, unless the delay results from a reasonable request for additional information. This applies only to condominium applications to install an EV charging station. I found no general North Dakota statute setting a decision deadline for architectural review of other alterations in condominiums or other associations. I did not retrieve anything on chapter 10-15 (cooperatives). The URL is the chapter page, not a page showing only this section. The .html page I retrieved showed only the chapter's table of contents, with the section title listed as 47-04.1-16. The 60-day text comes from the PDF. The PDF excerpt did not print the section number beside that text, so I matched it to 47-04.1-16 using the table of contents and the 2023 session law, which created the EV section.",
             "topic_keys": [
@@ -35,7 +35,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:18:25-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-                        "content_hash": "1e2f00d05230178f7b69d7f006f74cedcb88ff88e1f6481e7ff581eec8ad332d",
+                        "content_hash": "9cb6e0f926f135f16cab8caf6aa35d965df7ee7e14b55cf8d05271d48c54d4ce",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 47-04.1-16 (Electric vehicle charging station installation - Penalty)",
@@ -47,7 +47,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "47-04.1-16. Electric vehicle charging station installation - Penalty. 1. For purposes of this section: a. \"Electric vehicle charging station\" means a station that delivers electricity from a source outside an electric vehicle into one or more electric vehicles. An electric vehicle charging station may include several charge points simultaneously connecting several electric vehicles to the station ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text covers EV charging station definitions and the rule against covenants that prohibit or unreasonably restrict installation. It is truncated before any approval process or decision deadline appears. Nothing visible sets a decision timeframe after submission, but the cut-off portion mi"
+                        "topic_match_reason": "The fetched text covers EV charging station definitions and the rule against covenants that prohibit or unreasonably restrict installation. It is truncated before any approval process or decision deadline appears. Nothing visible sets a decision timeframe after submission, but the cut-off portion mi",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -62,13 +63,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:18:25-07:00",
-            "link_content_hash": "1e2f00d05230178f7b69d7f006f74cedcb88ff88e1f6481e7ff581eec8ad332d",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "9cb6e0f926f135f16cab8caf6aa35d965df7ee7e14b55cf8d05271d48c54d4ce",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:18:25-07:00"
+                    "checked_at": "2026-10-02T20:55:43-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -89,14 +90,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-04.1-11 (Liens against units for common expenses - Removal from lien - Effect of part payment)",
             "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-            "last_verified": "2026-10-01T00:18:39-07:00",
-            "last_change_check": "2026-10-01T00:19:04-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a7a9d51beb2829d4626528d893f7f1636b1c6cdc181a9b899fa30d8d632e3312",
             "notes": "The retrieved ndlegis.gov chapter PDF shows that a reasonable assessment for common expenses, made by the administrative body under the recorded declaration and bylaws, is a debt of the owner when the assessment is made. The assessment plus interest, costs and penalties becomes a lien when the administrative body records it. I retrieved only excerpts, not the full section text. Section 47-04.1-07 separately requires the bylaws to provide for assessment of expenses. The condominium chapter imposes no statutory notice-of-assessment, installment or surplus-funds requirements in the excerpts I retrieved. The URL is a chapter-level PDF, not a page for the single section. Only condominiums were checked. I did not retrieve the cooperative chapter (10-15) and did not confirm whether any provision covers non-condominium HOAs.",
             "topic_keys": [
@@ -219,14 +222,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-04.1-07 (Administration - Bylaws - Rules and regulations)",
             "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-            "last_verified": "2026-10-01T00:18:50-07:00",
-            "last_change_check": "2026-10-01T00:25:52-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "162d886d6b218259c2158002cd80ebb1720e564b091918a76b7deb5aa86dad18",
             "notes": "The retrieved text of \u00a7 47-04.1-07 says the unit owners or their administrative body must provide by bylaws for the maintenance of common elements, assessment of expenses, payment of losses and similar matters. It sets no annual budget procedure, no cap on dues increases, and no owner vote or ratification trigger. Related section \u00a7 47-04.1-11 says a reasonable assessment for common expenses, made by the administrative body under the recorded declaration and bylaws, is a debt of the owner. That section concerns the lien and debt, not the assessment procedure. The URL is the official chapter PDF, which I retrieved and which contains the section text. It is not a page showing only this section. The ndlegis.gov chapter HTML page I retrieved showed only the section list. I did not retrieve the planned-community statute (chapter 47-25.1) or the cooperative chapter (10-15), so I cannot say what they provide on this topic.",
             "topic_keys": [
@@ -387,14 +392,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-04.1-08 (Compliance with covenants, bylaws, and administrative provisions)",
             "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-            "last_verified": "2026-10-01T00:19:36-07:00",
-            "last_change_check": "2026-10-01T00:19:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "46e00ee7e131a7bd2680bd8bd163720d98bc62721f336e8cf11a2787dbbb9923",
             "notes": "The retrieved text of \u00a7 47-04.1-08 requires each condominium unit owner to comply strictly with the bylaws, the administrative rules adopted under them, and the declaration's covenants, conditions and restrictions. It does not rank statutes, declaration, bylaws and rules, and it has no conflict or priority clause. The same chapter's \u00a7 47-04.1-07 requires bylaws, rules and regulations to be written and made available to owners. I found no North Dakota provision that sets this priority order, and I did not retrieve chapter 10-15 or 10-33. The URL is the official chapter PDF, which contains the section. I did not retrieve a page showing only this section. The statute covers condominiums only. North Dakota has no general HOA act, so this does not reach non-condominium HOAs.",
             "topic_keys": [
@@ -431,7 +438,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "47-04.1-08. Compliance with covenants, bylaws, and administrative provisions. Each unit owner shall comply strictly with the bylaws and with the administrative rules and regulations adopted pursuant thereto, as either of the same may be lawfully amended from time to time, and with the covenants, conditions, and restrictions set forth in the declarations or in the deed to that owner's unit. Failure",
                         "topic_match": "no",
-                        "topic_match_reason": "The section requires unit owners to comply with bylaws, rules, and covenants and provides remedies for noncompliance, but it sets no priority order among statutes, CC&Rs, bylaws, and rules, so it does not address a governing hierarchy."
+                        "topic_match_reason": "The section requires unit owners to comply with bylaws, rules, and covenants and provides remedies for noncompliance, but it sets no priority order among statutes, CC&Rs, bylaws, and rules, so it does not address a governing hierarchy.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -446,13 +454,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:19:36-07:00",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
             "link_content_hash": "46e00ee7e131a7bd2680bd8bd163720d98bc62721f336e8cf11a2787dbbb9923",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:19:36-07:00"
+                    "checked_at": "2026-10-02T20:55:43-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -473,14 +481,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-80 (Nonprofit Corporations \u2014 Books and records; Financial statement)",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:20:15-07:00",
-            "last_change_check": "2026-10-01T00:24:19-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a87bae740ea1138ae73271a5d2a0c65bab06be9e1a860230a57800b00dad6c7b",
             "notes": "North Dakota has no HOA-specific statute requiring annual, assessment-related, or member-requested disclosures. The closest provision is \u00a7 10-33-80, which applies only if the association is organized as a nonprofit corporation. It requires the corporation to keep articles, bylaws, accounting records and minutes for six years. A member or director may inspect those records for a proper purpose at a reasonable time. On request, the corporation must give a member or director a statement of the financial result of the last annual accounting period and a balance sheet. It sets no annual distribution duty and no deadline. Condominium chapter 47-04.1, as listed on ndlegis.gov, has no disclosure section. Section 47-10-02.3 requires disclosures only when a unit or property is sold, so it falls under resale disclosures and is excluded here. The 2025 bills SB 2394 and SB 2395 would have created general disclosure duties. I saw no evidence that they were enacted, so I did not rely on them. I retrieved the text of \u00a7 10-33-80 in the ndlegis.gov chapter PDF, which shows the full chapter rather than only this section. FindLaw shows the section alone but is not an official source. I did not retrieve the Cooperative Associations chapter (10-15) text, apart from a listing of its section titles.",
             "topic_keys": [
@@ -505,7 +515,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:20:15-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
-                        "content_hash": "a87bae740ea1138ae73271a5d2a0c65bab06be9e1a860230a57800b00dad6c7b",
+                        "content_hash": "b44f2d62fae87fea5bea59bc54272eea47ef0daf06b823e938cd820497e9067b",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 10-33-80 (Nonprofit Corporations \u2014 Books and records; Financial statement)",
@@ -517,7 +527,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-80. Books and records - Financial statement. 1. A corporation shall keep at its principal executive office correct and complete copies of its articles and bylaws, accounting records, voting agreements, and minutes of meetings of members, board of directors, and committees having any of the authority of the board of directors for the last six years. 2. A member or a director, or the agent or ",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section covers member and director access to corporate records and a financial statement and balance sheet furnished on request, which are member-requested disclosures. It is the general nonprofit corporation statute rather than an HOA-specific one, but it fits the topic."
+                        "topic_match_reason": "The section covers member and director access to corporate records and a financial statement and balance sheet furnished on request, which are member-requested disclosures. It is the general nonprofit corporation statute rather than an HOA-specific one, but it fits the topic.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -543,7 +554,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:24:19-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
-                        "content_hash": "a87bae740ea1138ae73271a5d2a0c65bab06be9e1a860230a57800b00dad6c7b",
+                        "content_hash": "b44f2d62fae87fea5bea59bc54272eea47ef0daf06b823e938cd820497e9067b",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 10-33-80 (Nonprofit Corporations \u2014 Books and records; Financial statement)",
@@ -555,7 +566,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-80. Books and records - Financial statement. 1. A corporation shall keep at its principal executive office correct and complete copies of its articles and bylaws, accounting records, voting agreements, and minutes of meetings of members, board of directors, and committees having any of the authority of the board of directors for the last six years. 2. A member or a director, or the agent or ",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection 1 requires the corporation to keep minutes of meetings of members, the board, and board-authority committees for six years, and subsection 2 gives members and directors the right to inspect them. This covers both minutes recording and availability."
+                        "topic_match_reason": "Subsection 1 requires the corporation to keep minutes of meetings of members, the board, and board-authority committees for six years, and subsection 2 gives members and directors the right to inspect them. This covers both minutes recording and availability.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -570,13 +582,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:24:19-07:00",
-            "link_content_hash": "a87bae740ea1138ae73271a5d2a0c65bab06be9e1a860230a57800b00dad6c7b",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "b44f2d62fae87fea5bea59bc54272eea47ef0daf06b823e938cd820497e9067b",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:24:19-07:00"
+                    "checked_at": "2026-10-02T20:55:44-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -605,14 +617,16 @@
                     "disclosures/general_disclosures": "2026-10-01T00:27:13-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures\u2014Seller to provide)",
             "url": "https://ndlegis.gov/cencode/t47c10.pdf",
-            "last_verified": "2026-10-01T00:20:31-07:00",
-            "last_change_check": "2026-10-01T00:28:01-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "e65c9090c36d205caa32607c0d24f515e1524d2876226c642c5cb55e8b7928bd",
             "notes": "The section is in chapter 47-10, not the condominium chapter 47-04.1 or the cooperative chapter 10-15. The ndlegis.gov chapter PDF reproduces the text. The section number appears on the FindLaw page, not in the ndlegis snippet I saw. It covers condominium units and property subject to a homeowners' association. The seller must give the buyer written disclosures by an agreed date or within ten days of signing the sale agreement. The disclosures include assessments, special assessments, governing documents, the last two sets of minutes, insurance documents, judgments and lawsuits, uncured violations, transfer fees, remedies for nonpayment, the collection policy, leasing restrictions, amenities and manager contact information. The buyer is not liable for unpaid assessments or fees above the amount stated in the association's documents. The purchase contract is voidable by the buyer until the documents are provided and for five days after receipt, or until conveyance if that comes first. I did not retrieve a page showing the subsection numbering or the full text of the association's duty to furnish documents. The FindLaw page is marked last updated January 2024, so its currency is uncertain. The section was enacted by 2025 session law (SB 2204/2229), which I did not use as the source.",
             "topic_keys": [
@@ -693,14 +707,16 @@
                     "disclosures/resale_disclosure": "2026-10-01T00:28:01-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-72 (Nonprofit Corporation Act, member action, including mailed ballot and electronic communication)",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:20:47-07:00",
-            "last_change_check": "2026-10-01T00:20:47-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c2b2068ea4c4957d1f2d2bcd695158e208770882a24e9c7277e46e33aaafc8b7",
             "notes": "I did not retrieve a page showing the text of \u00a7 10-33-72 or the member-ballot provisions. The URL is the official chapter PDF for chapter 10-33, which I only saw as a search snippet, so it does not display the cited section. The FindLaw page for \u00a7 10-33-06 says that, unless the articles or bylaws change it, members with voting rights may act by voice or ballot, by unanimous action without a meeting, by mailed ballot, or by electronic communication, as provided in \u00a7 10-33-72. Section 10-33-01 defines 'ballot' as a written ballot or one sent by electronic communication. I found nothing that requires secret ballots or double envelopes for HOAs, so those details are probably left to bylaws, though I could not confirm that. Chapter 10-33 applies only to HOAs incorporated as nonprofit corporations. North Dakota has no HOA-specific statute, and I did not retrieve condominium chapter 47-04.1. The suggested chapter 10-15 (cooperative associations) was not shown to govern HOA elections. A reviewer should check the full text of \u00a7\u00a7 10-33-72 to 10-33-75 on ndlegis.gov.",
             "topic_keys": [
@@ -736,7 +752,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-72. Act of the members. 1. Unless this chapter or the articles or bylaws require a greater vote or voting by class and except for the election of directors which is governed by section 10-32.1-45, the members shall take action by the affirmative vote of the greater of: a. A majority of the members with voting rights present and entitled to vote on that item of business; or b. A majority of t",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "Section 10-33-72 covers the vote required for member action and says members may act by voice or ballot, by ballot under \u00a7 10-33-74, or by remote communication. It does not set out secret ballot, double-envelope, or mail ballot procedures. Those details would be in \u00a7 10-33-74, which was not fetched."
+                        "topic_match_reason": "Section 10-33-72 covers the vote required for member action and says members may act by voice or ballot, by ballot under \u00a7 10-33-74, or by remote communication. It does not set out secret ballot, double-envelope, or mail ballot procedures. Those details would be in \u00a7 10-33-74, which was not fetched.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -751,13 +768,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:20:47-07:00",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
             "link_content_hash": "c2b2068ea4c4957d1f2d2bcd695158e208770882a24e9c7277e46e33aaafc8b7",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:20:47-07:00"
+                    "checked_at": "2026-10-02T20:55:44-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -784,14 +801,16 @@
                     "N.D. Cent. Code \u00a7 10-33-74 (Member action by ballot), Nonprofit Corporations"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-29 (Qualifications and election of directors), North Dakota Nonprofit Corporation Act, ch. 10-33",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:21:01-07:00",
-            "last_change_check": "2026-10-01T00:28:43-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "82e9fc768a358c351041c8e77cf7efd3b60eadb1951af3aec37b30e2f8b793e0",
             "notes": "The retrieved text of \u00a7 10-33-29 says directors must be individuals. It says the method of election and any additional director qualifications may be imposed by or in the manner provided in the articles or bylaws. It sets no specific disqualifiers such as felony convictions, co-owner limits or term limits. The URL is the full chapter 10-33 PDF, not a page showing only this section. It applies to an HOA only if the HOA is incorporated as a nonprofit under ch. 10-33. That applicability comes from a secondary source (hoamanagement.com), not an official page. I retrieved only a search excerpt of condominium chapter 47-04.1 (ndlegis.gov/cencode/t47c04-1.pdf), not the full chapter. The excerpts did not show any director-eligibility rule, so I could not confirm that ch. 47-04.1 has none. I did not retrieve or search cooperative chapter 10-15.",
             "topic_keys": [
@@ -875,14 +894,16 @@
                     "election/candidate_eligibility": "2026-10-01T00:28:43-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-76 (Quorum of members), Nonprofit Corporations chapter 10-33",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:21:26-07:00",
-            "last_change_check": "2026-10-01T00:29:05-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9908ef6203872afef22c84fd2442f74950ce13b0ee2ad77f4acce463ff194f61",
             "notes": "The retrieved text of \u00a7 10-33-76(1) says that, unless the articles or bylaws provide otherwise, a quorum for a members' meeting is ten percent of the members entitled to vote at the meeting. The retrieved page is the official ndlegis.gov chapter PDF, not a page for the single section. It was a search snippet, so I did not see the rest of the section, including any subsection 2 or later provisions. This applies only to associations organized as nonprofit corporations under chapter 10-33. A secondary source (hoamanagement.com) says North Dakota has no specific HOA statute. Another secondary source (buildingboard.com) says the condominium chapter 47-04.1 does not address quorums, voting or proxies. I did not retrieve the text of chapter 47-04.1 to check this myself. Cooperatives under chapter 10-15 were not checked.",
             "topic_keys": [
@@ -920,7 +941,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-76. Quorum of members. 1. Unless otherwise provided by the articles or bylaws, a quorum for a meeting of members is ten percent of the members entitled to vote at the meeting. 2. Except as provided in subdivision b, a quorum is necessary for the transaction of business at a meeting of members. a. If a quorum is not present, a meeting may be adjourned from time to time for that reason. b. If ",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 10-33-76 sets the default quorum for member meetings (ten percent of members entitled to vote, unless articles or bylaws provide otherwise) and addresses quorum needed to transact business, which covers owner votes and director elections at member meetings."
+                        "topic_match_reason": "Section 10-33-76 sets the default quorum for member meetings (ten percent of members entitled to vote, unless articles or bylaws provide otherwise) and addresses quorum needed to transact business, which covers owner votes and director elections at member meetings.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -935,13 +957,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:29:05-07:00",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
             "link_content_hash": "9908ef6203872afef22c84fd2442f74950ce13b0ee2ad77f4acce463ff194f61",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:29:05-07:00"
+                    "checked_at": "2026-10-02T20:55:44-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -968,14 +990,16 @@
                     "N.D. Cent. Code \u00a7 10-33-76 (Quorum of members), Nonprofit Corporations chapter 10-33"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-68 (Notice of member meetings), Nonprofit Corporations, ch. 10-33",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:21:44-07:00",
-            "last_change_check": "2026-10-01T00:29:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "2497a374b0be7584913f3c6225c6678794619bb225a327f91709c99a52e32baa",
             "notes": "The retrieved official chapter pages list \u00a7 10-33-68 as 'Notice of member meetings'. The PDF snippets cross-reference it for the notice period for member meetings and the up-to-50-day record date. I did not retrieve the section's full text, and the URL is the chapter page, not a page showing only that section. A secondary, non-official summary says annual-meeting notice must be given 5 to 50 days before the meeting. That is unverified here. Section 10-33-74 (member action by ballot) may also be relevant. North Dakota has no statute with a dedicated HOA director-election timeline. It has no first and second election notices, no candidate nomination period, no ballot-receipt deadline, and no requirement to deliver a candidate list. Chapter 47-04.1 (condominiums) leaves administration to the bylaws and has no election notice rule. Chapter 10-15 (cooperatives) requires written notice of member meetings, but the retrieved text is cut off after 'not less than ten'. Chapter 10-33 applies only if the HOA is incorporated as a nonprofit corporation, and then only as a general meeting-notice rule, not a full election-preparation timeline.",
             "topic_keys": [
@@ -1060,24 +1084,27 @@
                     "election/timeline": "2026-10-01T00:29:27-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-45 (Standard of conduct for directors), Nonprofit Corporations",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:22:40-07:00",
-            "last_change_check": "2026-10-01T00:30:17-07:00",
-            "last_verified_method": "",
-            "content_hash": "6ac4fbe505c28f0a6f24fb3665c29337bbf9b64e829db8dd2fad68d550e9febe",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ff23ee3b174301a89effc929c55b4ed477ccdaf78143c18029e0b62385474e43",
             "notes": "The retrieved text of \u00a7 10-33-45(1) requires a director to act in good faith, in a manner the director reasonably believes is in the corporation's best interests, and with the care an ordinarily prudent person in a like position would use. It says a person who does so is not liable for being or having been a director. That is the statutory safe harbor, but the retrieved text does not use the phrase 'business judgment rule'. The URL is the official ndlegis.gov chapter PDF for 10-33, not a page showing only this section. Section 10-33-44 says that establishing a committee or delegating to it does not alone satisfy the \u00a7 10-33-45 standard. The excerpt I retrieved did not show the rest of \u00a7 10-33-45, including any reliance provisions. North Dakota's condominium chapter (47-04.1) and the 2025 bill I found do not appear to enact a separate HOA business judgment rule. A bill is not law of record, so I did not use it. The section applies to HOAs only if they are organized as nonprofit corporations under chapter 10-33.",
             "topic_keys": [
                 "fiduciary/business_judgment",
                 "fiduciary/due_diligence",
+                "fiduciary/liability_exposure",
                 "fiduciary/standard_of_care"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.85,
-            "discovered_at": "2026-10-01T00:30:17-07:00",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
             "topic_discovery": {
                 "fiduciary/business_judgment": {
                     "confidence": 0.7,
@@ -1093,7 +1120,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:29:43-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
-                        "content_hash": "6ac4fbe505c28f0a6f24fb3665c29337bbf9b64e829db8dd2fad68d550e9febe",
+                        "content_hash": "ff23ee3b174301a89effc929c55b4ed477ccdaf78143c18029e0b62385474e43",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 10-33-45 (Standard of conduct for directors), Nonprofit Corporations",
@@ -1105,7 +1132,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-45. Standard of conduct for directors. 1. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liable by reason of bei",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section sets the directors' standard of conduct (good faith, reasonable belief in the corporation's best interests, ordinary prudent care), shields directors who meet it from liability, and allows reliance on officers, experts, and committees. These are the core elements of business judgment pro"
+                        "topic_match_reason": "The section sets the directors' standard of conduct (good faith, reasonable belief in the corporation's best interests, ordinary prudent care), shields directors who meet it from liability, and allows reliance on officers, experts, and committees. These are the core elements of business judgment pro",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -1131,7 +1159,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:30:01-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
-                        "content_hash": "6ac4fbe505c28f0a6f24fb3665c29337bbf9b64e829db8dd2fad68d550e9febe",
+                        "content_hash": "ff23ee3b174301a89effc929c55b4ed477ccdaf78143c18029e0b62385474e43",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 10-33-45 (Standard of conduct for directors), Nonprofit Corporations",
@@ -1143,7 +1171,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-45. Standard of conduct for directors. 1. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liable by reason of bei",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 10-33-45 sets the director standard of care (ordinarily prudent person) and addresses reliance on information, reports, and experts, which relates to informed decision-making and reasonable inquiry. It does not use the term 'investigation' explicitly in the visible text, but it covers the du"
+                        "topic_match_reason": "Section 10-33-45 sets the director standard of care (ordinarily prudent person) and addresses reliance on information, reports, and experts, which relates to informed decision-making and reasonable inquiry. It does not use the term 'investigation' explicitly in the visible text, but it covers the du",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -1168,7 +1197,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:30:17-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
-                        "content_hash": "6ac4fbe505c28f0a6f24fb3665c29337bbf9b64e829db8dd2fad68d550e9febe",
+                        "content_hash": "ff23ee3b174301a89effc929c55b4ed477ccdaf78143c18029e0b62385474e43",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 10-33-45 (Standard of conduct for directors), Nonprofit Corporations",
@@ -1180,7 +1209,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-45. Standard of conduct for directors. 1. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liable by reason of bei",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, N.D. Cent. Code \u00a7 10-33-45, sets the director standard of conduct: good faith, reasonable belief in the corporation's best interests, and the care of an ordinarily prudent person in a like position. That is the duty of care standard the topic describes."
+                        "topic_match_reason": "The fetched section, N.D. Cent. Code \u00a7 10-33-45, sets the director standard of conduct: good faith, reasonable belief in the corporation's best interests, and the care of an ordinarily prudent person in a like position. That is the duty of care standard the topic describes.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": [
                         {
@@ -1191,17 +1221,47 @@
                             "reason": ""
                         }
                     ]
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section sets the director standard of conduct (good faith, ordinary prudence) and states that a director who performs these duties is not liable by reason of being a director. It also covers reliance defenses, presumed assent, and the rule that a director is not a trustee. These provisions bear directly on personal liability exposure, though the section does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "ff23ee3b174301a89effc929c55b4ed477ccdaf78143c18029e0b62385474e43",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-45",
+                        "sections_observed": [
+                            "10-33-45"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-45. Standard of conduct for directors. 1. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liable by reason of bei",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets the director standard of conduct (good faith, ordinary prudence) and states that a director who performs these duties is not liable by reason of being a director. It also covers reliance defenses, presumed assent, and the rule that a director is not a trustee. These provisions bear ",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:30:17-07:00",
-            "link_content_hash": "6ac4fbe505c28f0a6f24fb3665c29337bbf9b64e829db8dd2fad68d550e9febe",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "ff23ee3b174301a89effc929c55b4ed477ccdaf78143c18029e0b62385474e43",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:30:17-07:00"
+                    "checked_at": "2026-10-02T20:55:44-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1232,14 +1292,16 @@
                     "N.D. Cent. Code \u00a7 10-33-45 (Standard of conduct for directors), Nonprofit Corporations"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-46 (Director conflicts of interest), Nonprofit Corporations chapter",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:23:09-07:00",
-            "last_change_check": "2026-10-01T00:30:34-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "ad3721cfacb420ecc549c1983debbacee4b865917e3f6fb985d5776402eaf365",
             "notes": "The official ndlegis.gov chapter 10-33 PDF prints \u00a7 10-33-46. It covers contracts or transactions between a nonprofit corporation and its director or the director's family or related organizations. A transaction is protected if the material facts and the director's interest are fully disclosed and it is approved by the disinterested directors, approved by the members, or otherwise approved in good faith. Interested directors may not vote and are not counted toward the vote. The section also defines when a director has a material financial interest, including family members and compensation resolutions. The URL is the whole-chapter PDF, because I found no section-specific page. The chapter also has a general standard of conduct in \u00a7 10-33-45. I did not retrieve every part of \u00a7 10-33-46 in full, because the search excerpts were partial. Applying it to homeowners associations assumes the HOA is incorporated as a nonprofit under chapter 10-33. North Dakota's separate common interest ownership law (UCIOA, chapter 47-04.1) was not searched.",
             "topic_keys": [
@@ -1322,14 +1384,16 @@
                     "fiduciary/duty_of_loyalty": "2026-10-01T00:30:35-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-47 (Immunity of officers, directors, and trustees) \u2014 Nonprofit Corporation Act",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:23:28-07:00",
-            "last_change_check": "2026-10-01T00:30:53-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a569e2ae13190d66f07b39df81f259c687da1661ac9f53569e7d077678739f0d",
             "notes": "The URL is the official ndlegis.gov PDF of all of chapter 10-33. It is not a page limited to this section, and \u00a7 10-33-47 appears inside it. Section 10-33-47 makes a director, officer, or trustee immune from civil liability for acts or omissions if three conditions hold. The person must have acted in good faith within the scope of official duties. The act must not be willful misconduct or gross negligence. The person must not receive compensation or expense reimbursement above $2,000 per year. The immunity applies only to corporations that are, or would qualify as, IRC 501(c)(3), (4), (5), (6), (7), (10), or (19) organizations. So it covers only part of the topic, and compensated directors are not covered. The D&O insurance and indemnification side is in \u00a7 10-33-84 (Indemnification), which the retrieved chapter text cross-references. A FindLaw copy of \u00a7 10-33-84 appeared in search results, but I did not retrieve its full text, and it is marked current only as of 2020. The ndlegis.gov chapter PDF also showed \u00a7 10-33-48 (immunity of volunteers). I did not check whether North Dakota's Uniform Common Interest Ownership Act (ch. 47-04.1) adds any HOA-specific provision on this topic. Chapter 32-03 (\u00a7\u00a7 32-03-44 and 32-03-45) has parallel immunity provisions for nonprofit organizations generally.",
             "topic_keys": [
@@ -1411,14 +1475,16 @@
                     "fiduciary/liability_exposure": "2026-10-01T00:30:54-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-39 (Board meetings), Nonprofit Corporations",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:24:39-07:00",
-            "last_change_check": "2026-10-01T00:31:17-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "078668806685853f7b01cc6e0b9399c35dd19a06e93c732c81516e9d17ed1690",
             "notes": "I did not retrieve the text of \u00a7 10-33-39, so I could not confirm its notice period or delivery method. The retrieved chapter pages show that \u00a7 10-33-39 is titled 'Board meetings'. They also show it lets a director call a board meeting without the notice stating the purpose, and lets the date, time and place of board meetings be fixed. The URL is the official ndlegis.gov chapter 10-33 PDF, which contains the section. It is not a page showing only that section, and the .html alternate is only a section index. I found no North Dakota statute aimed at homeowners associations that sets a board-meeting notice period. The condominium chapter (47-04.1) results gave no board-meeting notice rule. Chapter 10-33 would apply only if the association is incorporated as a nonprofit corporation (or nonprofit LLC under 10-36). A 2025 bill (25.1130.01000) would have created an association-community chapter that refers to \u00a7 10-33-68 for meeting notice. It is a bill and not codified law, so I did not rely on it. The ten-day board-notice rule that appeared in chapter 10-19.1 (business corporations) does not apply to nonprofit associations. Verify the exact notice period and delivery method in the text of \u00a7 10-33-39 and in the association's bylaws.",
             "topic_keys": [
@@ -1545,14 +1611,16 @@
                     "meetings/notice_requirement": "2026-10-01T00:31:17-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures - Seller to provide)",
             "url": "https://ndlegis.gov/cencode/T47C10.pdf",
-            "last_verified": "2026-10-01T00:25:15-07:00",
-            "last_change_check": "2026-10-01T00:25:15-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "e65c9090c36d205caa32607c0d24f515e1524d2876226c642c5cb55e8b7928bd",
             "notes": "Subsection 2 requires a seller of property in a homeowners' association or condominium project to give the buyer written disclosures. They are due by a mutually agreed date or within ten days of signing the sale agreement. The reserve-related items are: (d) reserve and capital funds available and committed to current or pending projects; (e) whether a reserve study is used; and (f) current operating and reserve budgets, the year-to-date financial statement, and any reserves designated for specific projects. Subsection 3 says the documents must include information from at least the 90 days before the effective date of the agreement. The official ndlegis.gov URL is the chapter 47-10 PDF, which contains the section but is not a section-only page. The ndlegis.gov HTML chapter page was retrieved only as an index. The FindLaw copy shows the same section text but says it was last updated January 2024, so it may not be the latest version. I did not retrieve a full-text copy of the section from the official site. The statute covers only disclosure to prospective buyers on resale or transfer. I found no provision requiring reserve disclosure to existing members. I also found no public-offering-statement, reserve-study, or reserve-funding mandate in chapter 47-04.1, which is the condominium chapter. The main search results did not show any such provisions, but I did not read that chapter in full.",
             "topic_keys": [
@@ -1576,7 +1644,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:25:15-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/T47C10.pdf",
-                        "content_hash": "e65c9090c36d205caa32607c0d24f515e1524d2876226c642c5cb55e8b7928bd",
+                        "content_hash": "4abef3eeb5ae4b43f107bc7124f10789745eaeb97149dbd697fdb91a14edd835",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures - Seller to provide)",
@@ -1588,7 +1656,14 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "47-10-02.3. Required disclosures - Seller to provide. 1. As used in this section: a. \"Condominium\" has the same meaning as provided under section 47-04.1-01. b. \"Condominium project\" means a real property development or plan consisting of a condominium. c. \"Homeowners' association\" means an organization making and enforcing rules and guidelines for a residential subdivision or planned community. 2",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T23:12:14-07:00",
+                        "baseline_accepted_from": "e65c9090c36d205caa32607c0d24f515e1524d2876226c642c5cb55e8b7928bd",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:12:14-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The wording of the statute is the same in both readings. They differ only in capture: the later reading has stray subsection numbers \"6.\" and \"7.\" displaced after the page break, and the two readings are cut off at slightly different points at the end."
+                        }
                     },
                     "candidates": [
                         {
@@ -1603,13 +1678,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:25:15-07:00",
-            "link_content_hash": "e65c9090c36d205caa32607c0d24f515e1524d2876226c642c5cb55e8b7928bd",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "4abef3eeb5ae4b43f107bc7124f10789745eaeb97149dbd697fdb91a14edd835",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/T47C10.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:25:15-07:00"
+                    "checked_at": "2026-10-02T20:55:45-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1629,15 +1704,20 @@
             "citation_corrections": [],
             "nonexistent_sections": [],
             "split_checked": [],
-            "repair_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T17:43:13-07:00",
+                "outcome": "no_replacement_found"
+            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-04.1-11",
             "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-            "last_verified": "2026-10-01T00:26:19-07:00",
-            "last_change_check": "2026-10-01T00:26:19-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a7a9d51beb2829d4626528d893f7f1636b1c6cdc181a9b899fa30d8d632e3312",
             "notes": "Narrowed on 2026-10-01 from: N.D. Cent. Code \u00a7 47-04.1-11 (Liens against units for common expenses - Removal from lien - Effect of part payment) \u2014 The retrieved ndlegis.gov chapter PDF shows that a reasonable assessment for common expenses, made by the administrative body under the recorded declaration and bylaws, is a debt of the owner when the assessment is made. The assessment plus interest, costs and penalties becomes a lien when the administrative body records it. I retrieved only excerpts, not the full section text. Section 47-04.1-07 separately requires the bylaws to provide for assessment of expenses. The condominium chapter imposes no statutory notice-of-assessment, installment or surplus-funds requirements in the excerpts I retrieved. The URL is a chapter-level PDF, not a page for the single section. Only condominiums were checked. I did not retrieve the cooperative chapter (10-15) and did not confirm whether any provision covers non-condominium HOAs.",
             "topic_keys": [
@@ -1672,20 +1752,21 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "47-04.1-11. Liens against units for common expenses - Removal from lien - Effect of part payment. A reasonable assessment for common expenses made by the administrative body upon any condominium and made in accordance with the recorded declaration and bylaws shall be a debt of the owner thereof at the time the assessment is made. The amount of any such assessment plus any other charges thereon, su",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 47-04.1-11 covers condominium common-expense assessments: they must be reasonable and made under the declaration and bylaws, they become a debt of the owner, and they become a lien once a notice of assessment is recorded. The notice must state the amount and the owner's name and be signed by"
+                        "topic_match_reason": "Section 47-04.1-11 covers condominium common-expense assessments: they must be reasonable and made under the declaration and bylaws, they become a debt of the owner, and they become a lien once a notice of assessment is recorded. The notice must state the amount and the owner's name and be signed by",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:26:19-07:00",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
             "link_content_hash": "a7a9d51beb2829d4626528d893f7f1636b1c6cdc181a9b899fa30d8d632e3312",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:26:19-07:00"
+                    "checked_at": "2026-10-02T20:55:45-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1710,14 +1791,16 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 47-04.1-07",
             "url": "https://ndlegis.gov/cencode/t47c04-1.pdf",
-            "last_verified": "2026-10-01T00:26:27-07:00",
-            "last_change_check": "2026-10-01T00:26:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "162d886d6b218259c2158002cd80ebb1720e564b091918a76b7deb5aa86dad18",
             "notes": "Narrowed on 2026-10-01 from: N.D. Cent. Code \u00a7 47-04.1-07 (Administration - Bylaws - Rules and regulations) \u2014 The retrieved text of \u00a7 47-04.1-07 says the unit owners or their administrative body must provide by bylaws for the maintenance of common elements, assessment of expenses, payment of losses and similar matters. It sets no annual budget procedure, no cap on dues increases, and no owner vote or ratification trigger. Related section \u00a7 47-04.1-11 says a reasonable assessment for common expenses, made by the administrative body under the recorded declaration and bylaws, is a debt of the owner. That section concerns the lien and debt, not the assessment procedure. The URL is the official chapter PDF, which I retrieved and which contains the section text. It is not a page showing only this section. The ndlegis.gov chapter HTML page I retrieved showed only the section list. I did not retrieve the planned-community statute (chapter 47-25.1) or the cooperative chapter (10-15), so I cannot say what they provide on this topic.",
             "topic_keys": [
@@ -1752,20 +1835,21 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "47-04.1-07. Administration - Bylaws - Rules and regulations. 1. The unit owners of each project shall provide for the administration of each project. The unit owners or administrative body established by the unit owners shall provide by bylaws for the maintenance of common elements, limited common elements where applicable, assessment of expenses, payment of losses, division of profits, dispositio",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 47-04.1-07 addresses bylaws and rules: amendments to bylaws must be set out in a recorded amendment to the declaration, and bylaws, rules, and regulations must be put in writing and made available to every owner. These are procedural requirements for adopting or amending operating rules, tho"
+                        "topic_match_reason": "Section 47-04.1-07 addresses bylaws and rules: amendments to bylaws must be set out in a recorded amendment to the declaration, and bylaws, rules, and regulations must be put in writing and made available to every owner. These are procedural requirements for adopting or amending operating rules, tho",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:26:27-07:00",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
             "link_content_hash": "162d886d6b218259c2158002cd80ebb1720e564b091918a76b7deb5aa86dad18",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t47c04-1.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:26:27-07:00"
+                    "checked_at": "2026-10-02T20:55:45-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1790,14 +1874,16 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "N.D. Cent. Code \u00a7 10-33-74 (Member action by ballot), Nonprofit Corporations",
             "url": "https://ndlegis.gov/cencode/t10c33.pdf",
-            "last_verified": "2026-10-01T00:28:22-07:00",
-            "last_change_check": "2026-10-01T00:28:22-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "cdc03813473f0d21fc6e294d39f91495616d60920254c4e7b30eb94dbffe6031",
             "notes": "The URL is the official ndlegis.gov chapter 10-33 page, not a page showing only \u00a7 10-33-74. The search snippets from that page showed the \u00a7 10-33-74 heading and the chapter's section list, but not the full text of the section. I took the section's substance from a non-official site (votehoanow.com), which I did not list as an alternate because it is not an official source. As summarized there, \u00a7 10-33-74 lets members act by mailed or delivered ballot unless the articles or bylaws prohibit or limit it. Each ballot must set out the proposed actions and allow a vote for or against each one. Approval is valid only if the votes cast meet the quorum and the approvals meet the required vote. The solicitation must state the response and approval thresholds and the deadline for receipt. A ballot cannot be revoked unless the articles or bylaws allow it. The retrieved material shows no North Dakota requirement for a secret ballot or double-envelope procedure for association elections. Section 10-33-74 applies to HOAs only if they are incorporated as nonprofit corporations under chapter 10-33. The condominium chapter 47-04.1 snippets showed no ballot or voting-procedure provisions. I did not retrieve anything on chapter 10-15 (cooperative associations). Secrecy and envelope rules are probably left to the association's bylaws.",
             "topic_keys": [
@@ -1821,7 +1907,7 @@
                     "verification": {
                         "verified_at": "2026-10-01T00:28:22-07:00",
                         "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
-                        "content_hash": "cdc03813473f0d21fc6e294d39f91495616d60920254c4e7b30eb94dbffe6031",
+                        "content_hash": "9ec49c59a502294dbbd8ca05fe6b0551587abbffa6cd91ef705c35884dbc1867",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "N.D. Cent. Code \u00a7 10-33-74 (Member action by ballot), Nonprofit Corporations",
@@ -1833,7 +1919,14 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "10-33-74. Member action by ballot. 1. Except as provided in subsection 5 and unless prohibited or limited by the articles or bylaws, an action that may be taken at a regular or special meeting of members may be taken without a meeting if the corporation mails or delivers a ballot to every member entitled to vote on the matter. 2. A ballot must set forth each proposed action and provide an opportun",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section governs member voting by mailed or delivered ballot, including ballot content, quorum and approval thresholds, and solicitation requirements. This is mail ballot rules, which falls within the topic. It does not address secret ballots or double envelopes in the visible text, but the mail "
+                        "topic_match_reason": "The section governs member voting by mailed or delivered ballot, including ballot content, quorum and approval thresholds, and solicitation requirements. This is mail ballot rules, which falls within the topic. It does not address secret ballots or double envelopes in the visible text, but the mail ",
+                        "last_change_check": "2026-10-02T23:12:14-07:00",
+                        "baseline_accepted_from": "cdc03813473f0d21fc6e294d39f91495616d60920254c4e7b30eb94dbffe6031",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:12:14-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings contain the same statutory wording; the later one only has page-extraction artifacts (stray list numbers \"4.\", \"5.\", \"6.\" displaced and paragraphs reordered around the page break). Both readings simply end at slightly different points, and no operative word, number, or condition differs."
+                        }
                     },
                     "candidates": [
                         {
@@ -1855,13 +1948,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:28:22-07:00",
-            "link_content_hash": "cdc03813473f0d21fc6e294d39f91495616d60920254c4e7b30eb94dbffe6031",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "9ec49c59a502294dbbd8ca05fe6b0551587abbffa6cd91ef705c35884dbc1867",
             "link_url_status": {
                 "https://ndlegis.gov/cencode/t10c33.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:28:22-07:00"
+                    "checked_at": "2026-10-02T20:55:45-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1888,6 +1981,1070 @@
                     "N.D. Cent. Code \u00a7 10-33-74 (Member action by ballot), Nonprofit Corporations"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-02",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "d433b2fa68486073dfaa996bc5ed477b6dafd83a2439524ddf97a2d50cc01597",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 10-33-02 states that the North Dakota Nonprofit Corporation Act (chapter 10-33) applies to nonprofit corporations, including pre-existing ones. That establishes the governing entity type (nonprofit corporation) for associations incorporated under it, so it addresses entity classification. It does not mention HOAs or mutual benefit corporations specifically."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "d433b2fa68486073dfaa996bc5ed477b6dafd83a2439524ddf97a2d50cc01597",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-02",
+                        "sections_observed": [
+                            "10-33-02"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-02. Application and election. 1. This chapter applies to all nonprofit corporations incorporated for a purpose for which a corporation might be incorporated under this chapter. 2. A corporation in existence before August 1, 1997, which has incorporated under chapters 10-24, 10-25, 10-26, 10-27, and 10-28 as they existed on July 31, 1997, or any other chapter that provides that corporations i",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 10-33-02 states that the North Dakota Nonprofit Corporation Act (chapter 10-33) applies to nonprofit corporations, including pre-existing ones. That establishes the governing entity type (nonprofit corporation) for associations incorporated under it, so it addresses entity classification. It",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "d433b2fa68486073dfaa996bc5ed477b6dafd83a2439524ddf97a2d50cc01597",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-04",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "432fab54344f3a75fcf2d8e6856975749c150972b916e29dbcb7aa631ef9b2cb",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: N.D. Cent. Code \u00a7 10-33-04 sets the purposes of a nonprofit corporation (lawful nonprofit activity, with no pecuniary gain or dividends to members). That bears directly on entity classification as a nonprofit, though it does not mention mutual benefit corporations or HOAs by name."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "432fab54344f3a75fcf2d8e6856975749c150972b916e29dbcb7aa631ef9b2cb",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-04",
+                        "sections_observed": [
+                            "10-33-04"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-04. Purposes. 1. Unless otherwise limited in its articles, a corporation has a general purpose of engaging in any lawful nonprofit activity. 2. A corporation may be incorporated under this chapter for any lawful nonprofit purpose, unless another statute requires incorporation under a different law. A corporation of this type engaging in conduct that is regulated by another statute is subject",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.D. Cent. Code \u00a7 10-33-04 sets the purposes of a nonprofit corporation (lawful nonprofit activity, with no pecuniary gain or dividends to members). That bears directly on entity classification as a nonprofit, though it does not mention mutual benefit corporations or HOAs by name.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "432fab54344f3a75fcf2d8e6856975749c150972b916e29dbcb7aa631ef9b2cb",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-29",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c1fcbb8853d5aaa67a96996ac355bc686a5d90eebd30264450e8f21eb7374257",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section addresses director qualifications, stating that directors must be individuals and that additional qualifications and the election method may be imposed through the articles or bylaws. This bears directly on candidate eligibility, though it is a general nonprofit corporation statute and not HOA-specific."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "c1fcbb8853d5aaa67a96996ac355bc686a5d90eebd30264450e8f21eb7374257",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-29",
+                        "sections_observed": [
+                            "10-33-29"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-29. Qualifications and election of directors. Directors must be individuals. The method of election and any additional qualifications for directors may be imposed by or in the manner provided in the articles or bylaws. 10-33-30. Terms of directors. 1. With respect to length of terms: a. Directors are elected or appointed and hold office for fixed terms provided for in the articles or bylaws.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section addresses director qualifications, stating that directors must be individuals and that additional qualifications and the election method may be imposed through the articles or bylaws. This bears directly on candidate eligibility, though it is a general nonprofit corporation statute and n",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "c1fcbb8853d5aaa67a96996ac355bc686a5d90eebd30264450e8f21eb7374257",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-39",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0a9e10426ef45d6af102fde7d61552582c2ad1581f6e6432416f093e5eb18140",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "meetings/notice_requirement",
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection 3 of the fetched section sets the default advance notice for board meetings (ten days, or three days for organizational meetings) and covers delivery method, including electronic communication with consent, plus waiver and exceptions. This directly addresses the topic, though it applies to nonprofit corporation boards generally rather than HOAs specifically."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "0a9e10426ef45d6af102fde7d61552582c2ad1581f6e6432416f093e5eb18140",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-39",
+                        "sections_observed": [
+                            "10-33-39"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-39. Board meetings. 1. Meetings of the board may be held from time to time as provided in the articles or bylaws at any place within or without the state that the board may select or by any means described in subsection 2. a. Unless the articles or bylaws provide otherwise, a meeting of the board must be held at least once per year. b. If the articles, bylaws, or board fails to select a plac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection 3 of the fetched section sets the default advance notice for board meetings (ten days, or three days for organizational meetings) and covers delivery method, including electronic communication with consent, plus waiver and exceptions. This directly addresses the topic, though it applies t",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                },
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section allows board meetings to be held solely by remote communication or by conference telephone, treats remote participation as presence in person, and sets notice and quorum conditions. This directly addresses virtual and hybrid meeting authority. It is part of the nonprofit corporation chapter, so it applies to HOAs organized as nonprofits and covers board meetings only, not member meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "0a9e10426ef45d6af102fde7d61552582c2ad1581f6e6432416f093e5eb18140",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-39",
+                        "sections_observed": [
+                            "10-33-39"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-39. Board meetings. 1. Meetings of the board may be held from time to time as provided in the articles or bylaws at any place within or without the state that the board may select or by any means described in subsection 2. a. Unless the articles or bylaws provide otherwise, a meeting of the board must be held at least once per year. b. If the articles, bylaws, or board fails to select a plac",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section allows board meetings to be held solely by remote communication or by conference telephone, treats remote participation as presence in person, and sets notice and quorum conditions. This directly addresses virtual and hybrid meeting authority. It is part of the nonprofit corporation chap",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "0a9e10426ef45d6af102fde7d61552582c2ad1581f6e6432416f093e5eb18140",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T17:42:40-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-46",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "1c329551de493eea6ac34e5fd3b75fca10ed629a1e1837b1d78330ba303aac1c",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched section, N.D. Cent. Code \u00a7 10-33-46, covers director conflicts of interest. It sets out when contracts or transactions between a nonprofit corporation and its directors or related parties are valid, including disclosure, approval by disinterested members or directors, and a fairness test. That directly addresses conflict-of-interest avoidance and self-dealing."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "1c329551de493eea6ac34e5fd3b75fca10ed629a1e1837b1d78330ba303aac1c",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-46",
+                        "sections_observed": [
+                            "10-33-46"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-46. Director conflicts of interest. 1. A contract or other transaction between a corporation and its director or a member of the family of its director; a director of a related organization, or a member of the family of a director of a related organization; or an organization in or of which the corporation's director, or a member of the family of its director, is a director, officer, or lega",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, N.D. Cent. Code \u00a7 10-33-46, covers director conflicts of interest. It sets out when contracts or transactions between a nonprofit corporation and its directors or related parties are valid, including disclosure, approval by disinterested members or directors, and a fairness test",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "1c329551de493eea6ac34e5fd3b75fca10ed629a1e1837b1d78330ba303aac1c",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-85",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ac5db9765142cba95efda2a31140807c1197893ec8c94ca2dc4478f16921eae8",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: N.D. Cent. Code \u00a7 10-33-85 is the nonprofit corporation director conflict-of-interest provision. The fetched text defines when a director has a material financial interest, including via family members or other organizations, and excepts related-organization transactions. This directly addresses conflict-of-interest and self-dealing rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "ac5db9765142cba95efda2a31140807c1197893ec8c94ca2dc4478f16921eae8",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-85",
+                        "sections_observed": [
+                            "10-33-85"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-85. Merger, consolidation, or transfer. 1. Two or more corporations may merge or consolidate, resulting in a single corporation subject to this chapter. A merger or consolidation must be made as provided in sections 10-33-86 through 10-33-92. 2. A corporation may sell, lease, transfer, or dispose of all or substantially all of its property and assets under section 10-33-94. 3. If applicable,",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.D. Cent. Code \u00a7 10-33-85 is the nonprofit corporation director conflict-of-interest provision. The fetched text defines when a director has a material financial interest, including via family members or other organizations, and excepts related-organization transactions. This directly addresses con",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "ac5db9765142cba95efda2a31140807c1197893ec8c94ca2dc4478f16921eae8",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-47",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a569e2ae13190d66f07b39df81f259c687da1661ac9f53569e7d077678739f0d",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section grants conditional civil immunity to nonprofit directors and officers, including those of 501(c)(4) and (7) organizations that can cover HOAs. This directly addresses personal liability exposure, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "a569e2ae13190d66f07b39df81f259c687da1661ac9f53569e7d077678739f0d",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-47",
+                        "sections_observed": [
+                            "10-33-47"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-47. Immunity of officers, directors, and trustees. Any person that serves as a director, officer, or trustee of a corporation that is, or would qualify as a nonprofit organization that is described in paragraphs 3, 4, 5, 6, 7, 10, and 19 of section 501(c) of the Internal Revenue Code of 1954, as amended [26 U.S.C. 501(c)(3), (4), (5), (6), (7), (10), and (19)], is immune from civil liability",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section grants conditional civil immunity to nonprofit directors and officers, including those of 501(c)(4) and (7) organizations that can cover HOAs. This directly addresses personal liability exposure, though it does not mention D&O insurance.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "a569e2ae13190d66f07b39df81f259c687da1661ac9f53569e7d077678739f0d",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-48",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "cc834ecd111a8e95eafc3c429fb1229bbe23680ebbda220f3f129a5aeb72084d",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: N.D. Cent. Code \u00a7 10-33-48 grants volunteers who serve a nonprofit corporation immunity from civil liability when they act in good faith and without willful misconduct or gross negligence. That bears directly on the personal liability exposure of volunteer HOA directors and officers. It does not mention D&O insurance, but the personal liability risk is addressed."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "cc834ecd111a8e95eafc3c429fb1229bbe23680ebbda220f3f129a5aeb72084d",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-48",
+                        "sections_observed": [
+                            "10-33-48"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-48. Immunity of volunteers. 1. Any person who, on a volunteer basis, provides services or performs duties on behalf of a corporation is immune from civil liability for any act or omission resulting in damage or injury if at the time of the act or omission all of the following are met: a. The person who caused the damage or injury was acting in good faith and in the scope of that person's dut",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.D. Cent. Code \u00a7 10-33-48 grants volunteers who serve a nonprofit corporation immunity from civil liability when they act in good faith and without willful misconduct or gross negligence. That bears directly on the personal liability exposure of volunteer HOA directors and officers. It does not men",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "cc834ecd111a8e95eafc3c429fb1229bbe23680ebbda220f3f129a5aeb72084d",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-65",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e51641a2eac936a091fed1b62f483bc776fbc0392694e8353af9ca5ea714bbc7",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection 3 authorizes the board, to the extent allowed by the articles or bylaws, to hold an annual members' meeting solely by remote communication under section 10-33-75(2). That directly addresses authority for virtual meetings, though only for annual meetings and by cross-reference."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "e51641a2eac936a091fed1b62f483bc776fbc0392694e8353af9ca5ea714bbc7",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-65",
+                        "sections_observed": [
+                            "10-33-65"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "10-33-65. Annual meetings of voting members. 1. Unless the articles or bylaws provide otherwise, a corporation with voting members shall hold at least an annual meeting of voting members. 2. If an annual meeting of voting members has not been held during the preceding fifteen months, at least fifty members with voting rights or ten percent of the members with voting rights, whichever is less, may ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection 3 authorizes the board, to the extent allowed by the articles or bylaws, to hold an annual members' meeting solely by remote communication under section 10-33-75(2). That directly addresses authority for virtual meetings, though only for annual meetings and by cross-reference.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "e51641a2eac936a091fed1b62f483bc776fbc0392694e8353af9ca5ea714bbc7",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-66",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e0259db9c34544b5698f0bf0ac05ef9a82b000ce5a94144f66df477dd1bf6a2b",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection 3 expressly authorizes the board, to the extent allowed by the articles or bylaws, to hold a special members' meeting solely by remote communication under \u00a7 10-33-75(2). This addresses authority for virtual meetings, though the section is mainly about special meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "e0259db9c34544b5698f0bf0ac05ef9a82b000ce5a94144f66df477dd1bf6a2b",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-66",
+                        "sections_observed": [
+                            "10-33-66"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "10-33-66. Special meetings of voting members. 1. A corporation with voting members shall hold a special meeting of members: a. On call of its board or persons authorized to do so by the articles or bylaws; or b. If at least fifty members with voting rights or ten percent of the members with voting rights, whichever is less, sign, date, and deliver to the president or the secretary one or more writ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection 3 expressly authorizes the board, to the extent allowed by the articles or bylaws, to hold a special members' meeting solely by remote communication under \u00a7 10-33-75(2). This addresses authority for virtual meetings, though the section is mainly about special meetings.",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "e0259db9c34544b5698f0bf0ac05ef9a82b000ce5a94144f66df477dd1bf6a2b",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-75",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e8edfbd7dd10a0bcae272abb694402b3e83cb7742170454cdddaba49173e7b3f",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section covers remote communication for member meetings in North Dakota nonprofit corporations, allowing meetings held solely by remote means or hybrid participation, with verification and participation requirements. This is directly about virtual and hybrid meetings, and it applies to HOAs organized as nonprofit corporations."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "e8edfbd7dd10a0bcae272abb694402b3e83cb7742170454cdddaba49173e7b3f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-75",
+                        "sections_observed": [
+                            "10-33-75"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-75. Remote communications for member meetings. 1. This section shall be construed and applied to: a. Facilitate remote communication consistent with the applicable law; and b. Be consistent with reasonable practices concerning remote communication and with continued expansion of these practices. 2. Unless otherwise provided by the articles or bylaws: a. A meeting of the members may be held s",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers remote communication for member meetings in North Dakota nonprofit corporations, allowing meetings held solely by remote means or hybrid participation, with verification and participation requirements. This is directly about virtual and hybrid meetings, and it applies to HOAs orga",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "e8edfbd7dd10a0bcae272abb694402b3e83cb7742170454cdddaba49173e7b3f",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-82",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a8a016a8895ef066f8ed97e8db4472286458dd5005524d923f37cc9828e90006",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 10-33-82(2) prohibits a nonprofit corporation from lending money to or guaranteeing obligations of directors, officers, or their relatives, and makes directors who approve such loans jointly and severally liable. This is a self-dealing prohibition that falls under conflict-of-interest avoidance, though it covers only loans and guarantees and not the full range of loyalty duties."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "a8a016a8895ef066f8ed97e8db4472286458dd5005524d923f37cc9828e90006",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-82",
+                        "sections_observed": [
+                            "10-33-82"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-82. Loans - Guarantees - Suretyship. 1. Except as provided in subsection 2, a corporation may lend money to, guarantee or pledge its assets as security for an obligation of, become a surety for, or otherwise financially assist a person, if the transaction, or a class of transactions to which the transaction belongs, is approved by the board and: a. Is in the usual and regular course of activ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 10-33-82(2) prohibits a nonprofit corporation from lending money to or guaranteeing obligations of directors, officers, or their relatives, and makes directors who approve such loans jointly and severally liable. This is a self-dealing prohibition that falls under conflict-of-interest avoida",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "a8a016a8895ef066f8ed97e8db4472286458dd5005524d923f37cc9828e90006",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "N.D. Cent. Code \u00a7 10-33-84",
+            "url": "https://ndlegis.gov/cencode/t10c33.pdf",
+            "last_verified": "2026-10-02T21:04:40-07:00",
+            "last_change_check": "2026-10-02T21:04:40-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ec7151475c813e39e44dcee1dd9781d6bc964dd5b86a47c427980f6ffc2ded07",
+            "notes": "Found by reading the whole document at ndlegis.gov.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:12:28-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: N.D. Cent. Code \u00a7 10-33-84 covers corporate indemnification of directors and officers against judgments, fines, settlements and expenses from proceedings, which bears directly on personal liability exposure. The fetched text does not mention D&O insurance, though that is usually addressed in a later subsection of the same section."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:12:28-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:12:28-07:00",
+                        "verified_url": "https://ndlegis.gov/cencode/t10c33.pdf",
+                        "content_hash": "ec7151475c813e39e44dcee1dd9781d6bc964dd5b86a47c427980f6ffc2ded07",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.D. Cent. Code \u00a7 10-33-84",
+                        "sections_observed": [
+                            "10-33-84"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "10-33-84. Indemnification. 1. For purposes of this section: a. \"Corporation\" includes a domestic or foreign corporation that was the predecessor of the corporation referred to in this section in a merger or other transaction in which the predecessor's existence ceased upon consummation of the transaction. b. \"Official capacity\" means: (1) With respect to a director, the position of director in a c",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.D. Cent. Code \u00a7 10-33-84 covers corporate indemnification of directors and officers against judgments, fines, settlements and expenses from proceedings, which bears directly on personal liability exposure. The fetched text does not mention D&O insurance, though that is usually addressed in a later",
+                        "last_change_check": "2026-10-02T20:55:43-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:55:43-07:00",
+            "link_content_hash": "ec7151475c813e39e44dcee1dd9781d6bc964dd5b86a47c427980f6ffc2ded07",
+            "link_url_status": {
+                "https://ndlegis.gov/cencode/t10c33.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:55:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -1977,18 +3134,18 @@
             "attempts": 1
         },
         "corp_structure/entity_type": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "The pages I retrieved show no North Dakota statute that requires an HOA or condominium association to take a particular entity type (nonprofit corporation, mutual benefit corporation, LLC). Section 47-04.1-07 says only that the unit owners provide for administration of the project, and that the unit owners or an administrative body they establish set up bylaws. It does not name an entity form. The nonprofit corporation chapter (10-33, e.g. \u00a7 10-33-04 on purposes) applies only if an association chooses to incorporate under it. The Secretary of State page lists nonprofit corporation, nonprofit LLC and unincorporated entity as the options for nonprofits. The chapter 47-04.1 retrieval was a PDF of the whole chapter and a chapter index, so the section is not on its own page. Secondary sources say North Dakota has no dedicated HOA statute, but I did not confirm that on an official page. A 2025 bill defining 'association' as a nonprofit corporation, nonprofit LLC or other entity appeared in the results. It is a bill, not codified law, so I did not use it.",
-            "citation_proposed": "N.D. Cent. Code \u00a7 47-04.1-07 (Administration - Bylaws - Rules and regulations), Chapter 47-04.1, Condominium Ownership of Real Property",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at ndlegis.gov.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-04",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:19:22-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:12:28-07:00",
+            "recheck_after": "2026-11-01T11:12:28-08:00",
+            "attempts": 3
         },
         "corp_structure/governing_hierarchy": {
             "status": "admitted",
@@ -2033,18 +3190,18 @@
             "attempts": 1
         },
         "disclosures/resale_disclosure": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures\u2014Seller to provide)",
-            "authority_tier": "official",
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures \u2014 Seller to provide)",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:20:31-07:00",
-            "recheck_after": "2026-10-31T00:20:31-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T17:43:29-07:00",
+            "recheck_after": "2026-11-01T16:43:29-08:00",
+            "attempts": 2
         },
         "election/ballot_requirements": {
             "status": "admitted",
@@ -2063,16 +3220,16 @@
         "election/candidate_eligibility": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-29 (Qualifications and election of directors), North Dakota Nonprofit Corporation Act, ch. 10-33",
+            "detail": "Found by reading the whole document at ndlegis.gov.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-29",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:21:01-07:00",
-            "recheck_after": "2026-10-31T00:21:01-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:12:28-07:00",
+            "recheck_after": "2026-11-01T11:12:28-08:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -2103,18 +3260,18 @@
             "attempts": 1
         },
         "election/timeline": {
-            "status": "admitted",
-            "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: The fetched text for 10-33-68 covers waiver of notice through remote participation, then quorum and proxies. It does not set out the required notice of member meetings or an election notice and preparation timeline.",
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
             "citation_proposed": "N.D. Cent. Code \u00a7 10-33-68 (Notice of member meetings), Nonprofit Corporations, ch. 10-33",
-            "authority_tier": "official",
+            "authority_tier": "",
             "fallback_recommendation": "",
-            "candidates_tried": 2,
+            "candidates_tried": 8,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:21:44-07:00",
-            "recheck_after": "2026-10-31T00:21:44-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T17:43:47-07:00",
+            "recheck_after": "2026-11-01T16:43:47-08:00",
+            "attempts": 2
         },
         "enforcement/adrs": {
             "status": "no_authority_found",
@@ -2203,30 +3360,30 @@
         "fiduciary/duty_of_loyalty": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-46 (Director conflicts of interest), Nonprofit Corporations chapter",
+            "detail": "Found by reading the whole document at ndlegis.gov.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-82",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:23:09-07:00",
-            "recheck_after": "2026-10-31T00:23:09-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:12:28-07:00",
+            "recheck_after": "2026-11-01T11:12:28-08:00",
+            "attempts": 4
         },
         "fiduciary/liability_exposure": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-47 (Immunity of officers, directors, and trustees) \u2014 Nonprofit Corporation Act",
+            "detail": "Found by reading the whole document at ndlegis.gov.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-84",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:23:28-07:00",
-            "recheck_after": "2026-10-31T00:23:28-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:12:28-07:00",
+            "recheck_after": "2026-11-01T11:12:28-08:00",
+            "attempts": 5
         },
         "fiduciary/standard_of_care": {
             "status": "admitted",
@@ -2287,30 +3444,30 @@
         "meetings/notice_requirement": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-39 (Board meetings), Nonprofit Corporations",
+            "detail": "Found by reading the whole document at ndlegis.gov.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-39",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:24:39-07:00",
-            "recheck_after": "2026-10-31T00:24:39-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:12:28-07:00",
+            "recheck_after": "2026-11-01T11:12:28-08:00",
+            "attempts": 2
         },
         "meetings/virtual_meetings": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "",
-            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-39 (Nonprofit Corporation Act, board meetings; remote-communication participation counts as presence in person)",
+            "detail": "Found by reading the whole document at ndlegis.gov.",
+            "citation_proposed": "N.D. Cent. Code \u00a7 10-33-75",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-10-01T00:24:55-07:00",
-            "recheck_after": "2026-10-31T00:24:55-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:12:28-07:00",
+            "recheck_after": "2026-11-01T11:12:28-08:00",
+            "attempts": 5
         },
         "reserves/disclosures": {
             "status": "admitted",
@@ -2384,7 +3541,15 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-01T10:53:17-07:00",
-        "healthy": false
+        "checked_at": "2026-10-02T23:12:20-07:00",
+        "healthy": true
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-02",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
     }
 }

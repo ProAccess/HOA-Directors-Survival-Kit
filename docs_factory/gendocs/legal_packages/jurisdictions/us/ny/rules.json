@@ -124,7 +124,13 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
-            "authority_tier": "secondary"
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T20:55:12-07:00",
+                "probe_result": "none_found"
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
@@ -279,7 +285,13 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
-            "authority_tier": "secondary"
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T20:55:32-07:00",
+                "probe_result": "none_found"
+            }
         },
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
@@ -427,7 +439,13 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
-            "authority_tier": "secondary"
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T20:55:32-07:00",
+                "probe_result": "none_found"
+            }
         },
         {
             "citation": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
@@ -555,7 +573,13 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
-            "authority_tier": "secondary"
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T20:55:23-07:00",
+                "probe_result": "none_found"
+            }
         }
     ],
     "topic_status": {
@@ -1059,7 +1083,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-01T10:53:16-07:00",
+        "checked_at": "2026-10-02T23:12:13-07:00",
         "healthy": true
     }
 }

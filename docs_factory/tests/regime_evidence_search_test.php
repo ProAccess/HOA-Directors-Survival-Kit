@@ -89,5 +89,10 @@ $check('a dotted chapter reads its first sections', array_slice(regimeOpeningSec
 $check('a bare chapter reads 1, 2, 3...', array_slice(regimeOpeningSectionCandidates(['match' => ['section_prefixes' => ['47A']]]), 0, 2) === ['47A-1', '47A-2']);
 $check('a hyphenated range reads from its start', array_slice(regimeOpeningSectionCandidates(['citation_prefix' => 'Conn. Gen. Stat. §§ 47-200 to 47-295']), 0, 2) === ['47-200', '47-201']);
 
+echo "\nD: a refusal is not a reason to try again later\n";
+// Justia answers 403 to every automated read; reading it as "unreachable" kept New Jersey's step on offer forever (2026-10-02).
+$check('403, 401 and 451 are refusals', regimeFetchStatusIsRefusal(403) && regimeFetchStatusIsRefusal(401) && regimeFetchStatusIsRefusal(451));
+$check('a timeout, a server error and a missing page are not', !regimeFetchStatusIsRefusal(0) && !regimeFetchStatusIsRefusal(500) && !regimeFetchStatusIsRefusal(404) && !regimeFetchStatusIsRefusal(200));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

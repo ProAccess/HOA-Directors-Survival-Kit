@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Michigan",
     "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-09-28T14:01:14-07:00",
+    "last_verified": "2026-10-02T13:08:32-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -143,6 +143,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -282,6 +284,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -411,6 +415,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -495,6 +501,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -580,6 +588,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -745,6 +755,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -830,6 +842,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -914,6 +928,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -998,6 +1014,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1089,6 +1107,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1180,6 +1200,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1270,6 +1292,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1362,6 +1386,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1469,6 +1495,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1640,6 +1668,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1730,6 +1760,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1821,6 +1853,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1948,6 +1982,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2039,6 +2075,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2129,6 +2167,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2214,6 +2254,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2306,6 +2348,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2398,6 +2442,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2479,6 +2525,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2560,6 +2608,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2641,6 +2691,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2781,6 +2833,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2862,6 +2916,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2943,6 +2999,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3024,6 +3082,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3105,6 +3165,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3186,6 +3248,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3271,6 +3335,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3356,6 +3422,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3441,6 +3509,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3532,6 +3602,8 @@
                     "MCL 559.184a (Michigan Condominium Act, 1978 PA 59, Sec. 84a)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3630,6 +3702,554 @@
                     "MCL 559.184a (Michigan Condominium Act, 1978 PA 59, Sec. 84a)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 450.2304",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+            "last_verified": "2026-10-02T13:04:44-07:00",
+            "last_change_check": "2026-10-02T13:04:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "9c3b6dbd060f3b69fec16ea852a651b67cf4c20aefa0a13cd2bc6e713cf14ad9",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "rules/enforcement_consistency"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:04:44-07:00",
+            "topic_discovery": {
+                "rules/enforcement_consistency": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection (7) says a corporation's membership rules must be reasonable, germane to its purposes, and 'equally enforced as to all members.' This is a uniform, non-arbitrary enforcement requirement and applies to homeowners associations organized as nonprofit corporations. It covers rules of admission, retention, and expulsion, not every kind of rule, so the match is somewhat limited in scope."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:04:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:04:44-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+                        "content_hash": "9c3b6dbd060f3b69fec16ea852a651b67cf4c20aefa0a13cd2bc6e713cf14ad9",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 450.2304",
+                        "sections_observed": [
+                            "450.2304"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "450.2304 Corporation organized on membership basis; provisions of articles or bylaws; rights, preferences, and limitations of or on members; classes of members; voting rights; condominium association; homeowners or property owners association; transferability and termination of membership; rules of qualification and government; limitations on membership. Sec. 304. Rendered Thursday, September 24, ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (7) says a corporation's membership rules must be reasonable, germane to its purposes, and 'equally enforced as to all members.' This is a uniform, non-arbitrary enforcement requirement and applies to homeowners associations organized as nonprofit corporations. It covers rules of admissio"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:04:44-07:00",
+            "link_content_hash": "9c3b6dbd060f3b69fec16ea852a651b67cf4c20aefa0a13cd2bc6e713cf14ad9",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:04:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 450.2409",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+            "last_verified": "2026-10-02T13:04:44-07:00",
+            "last_change_check": "2026-10-02T13:04:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "908755986435f22d66b6f193c53ebc3fed0aa3936594e9d24c6a0a6fea19c8e2",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:04:44-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: MCL 450.2409 requires that notice of a polling-place ballot vote (including election of directors) be given within the same time and manner as meeting notices, and specifies the notice contents. This addresses election notice timing, though it is not a full election preparation timeline."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:04:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:04:44-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+                        "content_hash": "908755986435f22d66b6f193c53ebc3fed0aa3936594e9d24c6a0a6fea19c8e2",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 450.2409",
+                        "sections_observed": [
+                            "450.2409"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "450.2409 Taking corporate action without meeting; voting by shareholder or member at polling place; accessibility; requirements; revocation of ballot; inclusion of proposed action in ballot; statement on certificate. Sec. 409. (1) A corporation may provide in its articles of incorporation or in bylaws that are approved by the shareholders or members that any action the shareholders or members are ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 450.2409 requires that notice of a polling-place ballot vote (including election of directors) be given within the same time and manner as meeting notices, and specifies the notice contents. This addresses election notice timing, though it is not a full election preparation timeline."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:04:44-07:00",
+            "link_content_hash": "908755986435f22d66b6f193c53ebc3fed0aa3936594e9d24c6a0a6fea19c8e2",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:04:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 450.2412",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+            "last_verified": "2026-10-02T13:04:44-07:00",
+            "last_change_check": "2026-10-02T13:04:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "bb9fff490458898207f36af1350b2a11dc73952c32703d6fd3d429f54ed14c0d",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:04:44-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: MCL 450.2412 sets record-date timing (10 to 60 days before a meeting, 20 to 60 days before the ballot deadline) for determining who may receive notice and vote or cast ballots. This is part of the election notice and preparation timeline, though it does not cover the full notice requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:04:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:04:44-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf",
+                        "content_hash": "bb9fff490458898207f36af1350b2a11dc73952c32703d6fd3d429f54ed14c0d",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 450.2412",
+                        "sections_observed": [
+                            "450.2412"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "450.2412 Record date. Sec. 412. (1) Except as provided in this subsection, for the purpose of determining which shareholders or members are entitled to notice of and to vote at a meeting of shareholders or members, notice of an adjournment of a meeting, or notice of or to cast a ballot at a polling place, and for the purpose of determining the shareholders or members that are entitled to receive a",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 450.2412 sets record-date timing (10 to 60 days before a meeting, 20 to 60 days before the ballot deadline) for determining who may receive notice and vote or cast ballots. This is part of the election notice and preparation timeline, though it does not cover the full notice requirements."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:04:44-07:00",
+            "link_content_hash": "bb9fff490458898207f36af1350b2a11dc73952c32703d6fd3d429f54ed14c0d",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:04:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 559.154",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+            "last_verified": "2026-10-02T13:08:32-07:00",
+            "last_change_check": "2026-10-02T13:08:32-07:00",
+            "last_verified_method": "",
+            "content_hash": "4179224c07186d7087d7f8fb5488f7cccfe57949a493f737dbbd6538a87c1b6e",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "enforcement/adrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:08:32-07:00",
+            "topic_discovery": {
+                "enforcement/adrs": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: MCL 559.154 subsections (8)-(10) address arbitration of condominium disputes, requiring bylaws to provide for voluntary arbitration upon written consent and allowing court petitions absent such consent. This is an ADR provision, though it is voluntary rather than a mandatory pre-litigation requirement."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:08:32-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:08:32-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+                        "content_hash": "4179224c07186d7087d7f8fb5488f7cccfe57949a493f737dbbd6538a87c1b6e",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 559.154",
+                        "sections_observed": [
+                            "559.154"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.154 Bylaws; mandatory provisions; allocation of votes; dispute, claim, or grievance; applicability of subsections (8), (9), and (10). Sec. 54. (1) The bylaws shall contain provisions for the designation of persons to administer the affairs of the condominium project and shall require that those persons keep books and records with a detailed account of the expenditures and receipts affecting th",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 559.154 subsections (8)-(10) address arbitration of condominium disputes, requiring bylaws to provide for voluntary arbitration upon written consent and allowing court petitions absent such consent. This is an ADR provision, though it is voluntary rather than a mandatory pre-litigation requireme"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:08:32-07:00",
+            "link_content_hash": "4179224c07186d7087d7f8fb5488f7cccfe57949a493f737dbbd6538a87c1b6e",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:08:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 559.190",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+            "last_verified": "2026-10-02T13:08:32-07:00",
+            "last_change_check": "2026-10-02T13:08:32-07:00",
+            "last_verified_method": "",
+            "content_hash": "f6be2453a6abee7ade1b05958cb3c51cc92d61fe25397818a5bf67bec60723e2",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:08:32-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: MCL 559.190 sets procedural requirements for amending condominium documents, including the bylaws: the 2/3 co-owner and mortgagee vote, notice at least 10 days before recording, and cost allocation. This covers amendment procedures, although it addresses the master deed and bylaws rather than 'operating rules' by that name."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:08:32-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:08:32-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+                        "content_hash": "f6be2453a6abee7ade1b05958cb3c51cc92d61fe25397818a5bf67bec60723e2",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 559.190",
+                        "sections_observed": [
+                            "559.190"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.190 Amendment of condominium documents; consent; void provision superseded by subsection (2); reservation of right to amend; notice of proposed amendments; costs and expenses; master deed amendment; affirmative vote. Sec. 90. (1) The condominium documents may be amended without the consent of co-owners or mortgagees if the amendment does not materially alter or change the rights of a co-owner ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 559.190 sets procedural requirements for amending condominium documents, including the bylaws: the 2/3 co-owner and mortgagee vote, notice at least 10 days before recording, and cost allocation. This covers amendment procedures, although it addresses the master deed and bylaws rather than 'opera"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:08:32-07:00",
+            "link_content_hash": "f6be2453a6abee7ade1b05958cb3c51cc92d61fe25397818a5bf67bec60723e2",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:08:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 559.206",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+            "last_verified": "2026-10-02T13:08:32-07:00",
+            "last_change_check": "2026-10-02T13:08:32-07:00",
+            "last_verified_method": "",
+            "content_hash": "894897a6d22e80bbaa675252b05e2585d5870a204d080eedb2290650ea5c26e0",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "enforcement/due_process"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:08:32-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: MCL 559.206(c) expressly authorizes levying fines against co-owners 'after notice and hearing thereon' under the condominium documents, which directly addresses notice and hearing before fines, though it does not detail the procedure."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:08:32-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:08:32-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+                        "content_hash": "894897a6d22e80bbaa675252b05e2585d5870a204d080eedb2290650ea5c26e0",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 559.206",
+                        "sections_observed": [
+                            "559.206"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.206 Default by co-owner; relief. Sec. 106. A default by a co-owner shall entitle the association of co-owners to the following relief: Rendered Friday, September 25, 2026 Page 42 of 61 Michigan Compiled Laws Complete Through PA 103 of 2026 Courtesy of legislature.mi.gov (a) Failure to comply with any of the terms or provisions of the condominium documents, shall be grounds for relief, which ma",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 559.206(c) expressly authorizes levying fines against co-owners 'after notice and hearing thereon' under the condominium documents, which directly addresses notice and hearing before fines, though it does not detail the procedure."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:08:32-07:00",
+            "link_content_hash": "894897a6d22e80bbaa675252b05e2585d5870a204d080eedb2290650ea5c26e0",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:08:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "MCL \u00a7 559.244",
+            "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+            "last_verified": "2026-10-02T13:08:32-07:00",
+            "last_change_check": "2026-10-02T13:08:32-07:00",
+            "last_verified_method": "",
+            "content_hash": "d4015a58169992538e2a3641e0c3dcc0d7ed89f200e13b5abe09e7da524c6146",
+            "notes": "Found by reading the whole document at www.legislature.mi.gov.",
+            "topic_keys": [
+                "enforcement/adrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:08:32-07:00",
+            "topic_discovery": {
+                "enforcement/adrs": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: MCL 559.244 addresses arbitration as alternative dispute resolution for condominium claims, requiring the developer to execute arbitration contracts at the option of co-owners or the association. It is limited to claims against the developer and does not require ADR before litigation generally, but it does cover ADR."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:08:32-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:08:32-07:00",
+                        "verified_url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf",
+                        "content_hash": "d4015a58169992538e2a3641e0c3dcc0d7ed89f200e13b5abe09e7da524c6146",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "MCL \u00a7 559.244",
+                        "sections_observed": [
+                            "559.244"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "559.244 Contract to settle by arbitration; execution; option; period of limitations; allocation of costs; conduct; appointment of arbitrator; procedures; rules; arbitration award as binding. Sec. 144. (1) A contract to settle by arbitration may be executed by the developer and any claimant with respect to any claim against the developer that might be the subject of a civil action. (2) At the exclu",
+                        "topic_match": "yes",
+                        "topic_match_reason": "MCL 559.244 addresses arbitration as alternative dispute resolution for condominium claims, requiring the developer to execute arbitration contracts at the option of co-owners or the association. It is limited to claims against the developer and does not require ADR before litigation generally, but "
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:08:32-07:00",
+            "link_content_hash": "d4015a58169992538e2a3641e0c3dcc0d7ed89f200e13b5abe09e7da524c6146",
+            "link_url_status": {
+                "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:08:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -3817,46 +4437,46 @@
             "attempts": 1
         },
         "election/timeline": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "MCL 450.2404 (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.legislature.mi.gov.",
+            "citation_proposed": "MCL \u00a7 450.2412",
             "authority_tier": "official",
-            "fallback_recommendation": "",
-            "candidates_tried": 1,
-            "regime": "",
-            "acts_searched": [],
-            "checked_at": "2026-09-26T17:16:45-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
-        },
-        "enforcement/adrs": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "Michigan's Condominium Act does not impose a mandatory pre-litigation ADR/certificate-of-compliance regime of the kind described in the topic (no requirement for a request for resolution, service on the opposing party, tolling of the statute of limitations, or court consideration of a refusal to participate). The only relevant provision, MCL 559.154(8)-(10), requires condominium bylaws to contain an arbitration clause, but arbitration under it is triggered only 'upon the election and written consent of the parties' \u2014 i.e., it is consent-based, not a mandatory prerequisite to filing suit. A 2016 bill (HB 5980) that would have required mandatory pre-suit mediation under MCL 559.154 was proposed but did not become law. Michigan Admin. Rule 559.512 similarly states bylaws 'may' (not must) provide for arbitration or other dispute-resolution methods. Accordingly, no Michigan statute or regulation imposes the mandatory pre-filing ADR duty the topic describes; MCL 559.154 is reported as the closest related provision only.",
-            "citation_proposed": "MCL 559.154 (Michigan Condominium Act, Section 54)",
-            "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T11:13:34-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T13:04:44-07:00",
+            "recheck_after": "2026-11-01T12:04:44-08:00",
+            "attempts": 3
         },
-        "enforcement/due_process": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "MCL 559.206(c) \u2014 Michigan Condominium Act, Act 59 of 1978, Default by co-owner; relief",
-            "authority_tier": "",
+        "enforcement/adrs": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.legislature.mi.gov.",
+            "citation_proposed": "MCL \u00a7 559.244",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T11:15:13-07:00",
-            "recheck_after": "2026-10-23T11:15:13-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T13:08:32-07:00",
+            "recheck_after": "2026-11-01T12:08:32-08:00",
+            "attempts": 3
+        },
+        "enforcement/due_process": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.legislature.mi.gov.",
+            "citation_proposed": "MCL \u00a7 559.206",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T13:08:32-07:00",
+            "recheck_after": "2026-11-01T12:08:32-08:00",
+            "attempts": 2
         },
         "enforcement/fine_schedule": {
             "status": "no_authority_found",
@@ -4069,32 +4689,32 @@
             "attempts": 1
         },
         "rules/amendment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Michigan's Condominium Act (MCL 559.101 et seq.) does not prescribe a statutory rule-making procedure (e.g., a mandatory notice period before a rule takes effect, or a member-petition right to reverse a board-adopted rule) of the kind described in the topic. MCL 559.165 (Sec. 65) only requires that co-owners, tenants, and occupants comply with rules and regulations once adopted; it does not govern how rules are adopted or amended. Sources confirm that in Michigan, rule-adoption authority and procedure (notice to co-owners, method of delivery, effective date) come from the condominium's own bylaws/master deed and, where a meeting or written-consent action is used, from generally applicable nonprofit corporation law (e.g., MCL 450.2525 for board action without a meeting), not from a dedicated statutory rulemaking procedure in the Condominium Act itself. No Michigan statute was found imposing a mandatory notice-and-petition rulemaking scheme comparable to that described in the topic.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.legislature.mi.gov.",
+            "citation_proposed": "MCL \u00a7 559.190",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T11:28:24-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T13:08:32-07:00",
+            "recheck_after": "2026-11-01T12:08:32-08:00",
+            "attempts": 2
         },
         "rules/enforcement_consistency": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.legislature.mi.gov.",
+            "citation_proposed": "MCL \u00a7 450.2304",
             "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-26T17:18:01-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T13:04:44-07:00",
+            "recheck_after": "2026-11-01T12:04:44-08:00",
+            "attempts": 2
         }
     },
     "source_discovery": {

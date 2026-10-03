@@ -1,0 +1,53 @@
+{
+    "version": 1,
+    "documents": {
+        "https://legis.la.gov/Legis/LawPrint.aspx?d=76415": {
+            "read_at": "2026-10-02T20:14:02-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 0
+        },
+        "https://legis.la.gov/Legis/Law.aspx?d=1387294": {
+            "read_at": "2026-10-02T20:14:02-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=1387301": {
+            "read_at": "2026-10-02T20:14:03-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=1387291": {
+            "read_at": "2026-10-02T20:14:04-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=106586": {
+            "read_at": "2026-10-02T20:14:04-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://legis.la.gov/Legis/Law.aspx?d=107225": {
+            "read_at": "2026-10-02T20:14:04-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 0
+        },
+        "https://www.legis.la.gov/legis/Law.aspx?d=76415": {
+            "read_at": "2026-10-02T20:14:05-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 0
+        },
+        "https://law.loyno.edu/sites/law.loyno.edu/files/Wolfe-Proof.pdf": {
+            "read_at": "2026-10-02T20:14:07-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 0
+        }
+    }
+}

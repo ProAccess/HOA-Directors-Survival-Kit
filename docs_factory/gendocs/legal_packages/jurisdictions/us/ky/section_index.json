@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "documents": {
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668": {
+            "read_at": "2026-10-02T20:05:41-07:00",
+            "designation": "KRS",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656": {
+            "read_at": "2026-10-02T20:05:41-07:00",
+            "designation": "KRS",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663": {
+            "read_at": "2026-10-02T20:05:41-07:00",
+            "designation": "KRS",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664": {
+            "read_at": "2026-10-02T20:05:42-07:00",
+            "designation": "KRS",
+            "sections": [],
+            "too_few": 1
+        }
+    }
+}

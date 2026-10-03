@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "documents": {
+        "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102": {
+            "read_at": "2026-10-02T20:24:53-07:00",
+            "designation": "Mo. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-115": {
+            "read_at": "2026-10-02T20:24:53-07:00",
+            "designation": "Mo. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://revisor.mo.gov/main/OneSection.aspx?section=355.376": {
+            "read_at": "2026-10-02T20:24:54-07:00",
+            "designation": "Mo. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111": {
+            "read_at": "2026-10-02T20:24:54-07:00",
+            "designation": "Mo. Rev. Stat.",
+            "sections": [],
+            "too_few": 1
+        }
+    }
+}

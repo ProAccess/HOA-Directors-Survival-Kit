@@ -1,0 +1,29 @@
+{
+    "version": 1,
+    "documents": {
+        "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html": {
+            "read_at": "2026-10-02T19:56:58-07:00",
+            "designation": "",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html": {
+            "read_at": "2026-10-02T19:56:59-07:00",
+            "designation": "",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html": {
+            "read_at": "2026-10-02T19:56:59-07:00",
+            "designation": "",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html": {
+            "read_at": "2026-10-02T19:56:59-07:00",
+            "designation": "",
+            "sections": [],
+            "too_few": 1
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "version": 1,
+    "documents": {
+        "https://code.wvlegislature.gov/36B-3-102/": {
+            "read_at": "2026-10-02T21:27:32-07:00",
+            "designation": "W. Va. Code",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://code.wvlegislature.gov/36B-3-103/": {
+            "read_at": "2026-10-02T21:27:33-07:00",
+            "designation": "W. Va. Code",
+            "sections": [],
+            "too_few": 1
+        },
+        "https://code.wvlegislature.gov/36B-3-108/": {
+            "read_at": "2026-10-02T21:27:34-07:00",
+            "designation": "W. Va. Code",
+            "sections": [],
+            "too_few": 1
+        }
+    }
+}

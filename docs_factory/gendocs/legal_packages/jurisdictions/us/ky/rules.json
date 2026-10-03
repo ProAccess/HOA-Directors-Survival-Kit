@@ -4,14 +4,14 @@
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-09-30T18:34:07-07:00",
-    "next_review_due": "",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "KRS 381.9145(2) (Kentucky Condominium Act, Alteration of units)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40010",
-            "last_verified": "2026-09-30T18:24:21-07:00",
-            "last_change_check": "2026-09-30T18:24:21-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "cb0aab7ce2f35392af0e9a3b4a85ba4fd24ac8b90bba1ef095961bc7bebb8fe1",
             "notes": "KRS 381.9145(2) says a unit owner shall not change the appearance of the common elements, or the exterior appearance of a unit or any other portion of the condominium, without the association's written permission. It applies to condominiums only, and its terms are subject to the declaration. I did not find any provision on architectural approval in the Planned Community Act (KRS 381.785 to 381.801). I saw only its definitions section and a chapter index. In planned communities, approval authority therefore appears to come from the declaration and covenants, not from a statute. I did not retrieve the text of every section of the Planned Community Act, so I can't rule out such a provision.",
             "topic_keys": [
@@ -47,7 +47,8 @@
                         "excerpt_chars": 1270,
                         "excerpt_opening": "381.9145 Alteration of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any improvements or alterations to his or her unit that do not impair the structural integrity, utility components, or mechanical systems or lessen the support of any portion of the condominium; (2) Shall not change the appearance of the common elements, or the exterio",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.9145(2) bars unit owners from changing the appearance of common elements or a unit's exterior without the association's written permission. This establishes the association's architectural approval authority in condominiums."
+                        "topic_match_reason": "KRS 381.9145(2) bars unit owners from changing the appearance of common elements or a unit's exterior without the association's written permission. This establishes the association's architectural approval authority in condominiums.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -62,13 +63,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:24:21-07:00",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
             "link_content_hash": "cb0aab7ce2f35392af0e9a3b4a85ba4fd24ac8b90bba1ef095961bc7bebb8fe1",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40010": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:24:21-07:00"
+                    "checked_at": "2026-10-02T20:05:46-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -89,14 +90,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.797 \u2014 Elements of assessments for each lot; notice of charges; special assessments; claimed breach of fiduciary duty; annual budget (Kentucky Planned Community Act, KRS 381.785\u2013381.801)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-            "last_verified": "2026-09-30T18:24:45-07:00",
-            "last_change_check": "2026-09-30T18:25:14-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
             "notes": "This is the Kentucky Legislature's page for the section. Subsection (1) lists what makes up a lot's assessment: allocated common expense liability, fines, utility charges, damage costs, and enforcement costs. Subsection (2) requires written notice and an opportunity to be heard before the board imposes fines, damages, or individual assessments. Subsection (3) lets the board levy special assessments that serve the association's best interests and are used mainly for maintenance of common areas. Subsection (4) requires a majority board vote after the declarant control period ends, and I saw only the start of its provisions. I did not retrieve the rest of the section, including the claimed-breach-of-fiduciary-duty and annual-budget provisions. The Planned Community Act applies only to associations created after June 29, 2023, according to a secondary source (RunHOA). Older HOAs rely mainly on their governing documents. Closely related sections are KRS 381.796 (common expense assessment, increases, interest and late fees) and KRS 381.790 (budget and assessments). For condominiums, KRS 381.9191 covers assessments for common expenses and was retrieved from the same legislature site (statute.aspx?id=36859).",
             "topic_keys": [
@@ -257,14 +260,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.787 (Kentucky Planned Community Act, KRS 381.785 to 381.801) \u2013 Establishment and organization of planned community",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656",
-            "last_verified": "2026-09-30T18:25:34-07:00",
-            "last_change_check": "2026-09-30T18:26:07-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "76c392ade5241339817a831556a1e786ace13990516ef5ad44b7f9ef9c74fb0d",
             "notes": "The official KRS Chapter 381 index (enactments through the 2026 Regular Session) lists KRS 381.787 as 'Establishment and organization of planned community'. I could not retrieve the 381.787 section page, so this URL is a chapter index and does not display the section text. The operative wording comes from the 2023 session law (SB 120, Ch. 23), which is not the law of record. It says the declarant must establish the association by the first lot conveyance. It also says the association must be organized either as a nonprofit corporation under KRS Chapter 273 or as an unincorporated nonprofit association under KRS Chapter 273A. The codified definition at KRS 381.785(2), which I did retrieve (https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656), defines 'association' as a nonprofit corporation or unincorporated organization of lot owners. This applies to planned communities. Condominiums are covered separately by KRS 381.9165 (organization of the unit owners' association), which I did not retrieve. KRS 381.9167 refers to the association 'even if unincorporated'.",
             "topic_keys": [
@@ -406,14 +411,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.794 \u2013 Financial records -- Financial report -- Standards for report",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53665",
-            "last_verified": "2026-09-30T18:26:22-07:00",
-            "last_change_check": "2026-09-30T18:26:22-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "688ad04002b0ccce71800916e04beba7c050771d7c5c5ab9f0ef595a1cedcbe7",
             "notes": "The retrieved official page requires a planned-community association to have an annual financial report prepared. The deadline is 180 days after fiscal year-end, or a date set in the declaration or bylaws. The association must make the report available to a lot owner within 30 days after the board receives it. It can do this electronically at no charge, or by paper copy for a reasonable fee. Subsection (3) sets the report standard by revenue tier, starting with a cash receipts and disbursements statement below $125,000. This covers only part of the topic. Other related provisions are KRS 381.795, which lets owners examine and copy association records, with exceptions, and KRS 381.790, which covers budget, assessments, insurance and financial records. I did not retrieve the full text of KRS 381.790, so I can't confirm whether it requires annual budget or assessment-increase notices. For condominiums, KRS 381.9197 has similar report and records rules. A 2026 bill (SB 233) proposes amending KRS 381.794, and I could not confirm whether it was enacted. The page I retrieved is the codified text, but it may not reflect any later changes.",
             "topic_keys": [
@@ -437,7 +444,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:26:22-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53665",
-                        "content_hash": "688ad04002b0ccce71800916e04beba7c050771d7c5c5ab9f0ef595a1cedcbe7",
+                        "content_hash": "4729809b4ddd4e4612cafd5700783a10632f79e6a8f4e9cc59c89901796a69b9",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.794 \u2013 Financial records -- Financial report -- Standards for report",
@@ -449,7 +456,14 @@
                         "excerpt_chars": 2110,
                         "excerpt_opening": "381.794 Financial records -- Financial report -- Standards for report. (1) An association shall keep financial records sufficiently detailed to enable the association to prepare financial statements in accordance with generally accepted accounting principles. (2) No later than one hundred eighty (180) days after the end of the fiscal year, or annually on a date provided in the declaration or bylaw",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.794 requires an annual financial report within set deadlines and requires the association to make it available to lot owners, which is a required annual financial disclosure and is not a resale disclosure."
+                        "topic_match_reason": "KRS 381.794 requires an annual financial report within set deadlines and requires the association to make it available to lot owners, which is a required annual financial disclosure and is not a resale disclosure.",
+                        "last_change_check": "2026-10-02T23:11:51-07:00",
+                        "baseline_accepted_from": "688ad04002b0ccce71800916e04beba7c050771d7c5c5ab9f0ef595a1cedcbe7",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:11:51-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The operative text is identical in both readings. The only differences are layout: the subsection markers (1), (2), (3) are separated from their paragraphs in the later reading, and \"twenty-\nfive\" is hyphenated differently at a line break."
+                        }
                     },
                     "candidates": [
                         {
@@ -464,13 +478,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:26:22-07:00",
-            "link_content_hash": "688ad04002b0ccce71800916e04beba7c050771d7c5c5ab9f0ef595a1cedcbe7",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "4729809b4ddd4e4612cafd5700783a10632f79e6a8f4e9cc59c89901796a69b9",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53665": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:26:22-07:00"
+                    "checked_at": "2026-10-02T20:05:47-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -491,14 +505,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.9203 \u2013 Documentation to be furnished by seller of unit; certificate (Kentucky Condominium Act)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40017",
-            "last_verified": "2026-09-30T18:26:34-07:00",
-            "last_change_check": "2026-09-30T18:31:12-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "3b94de5d447a792bd0efd0718d53f676c1228904e37a03ead09cbed07f26f8b2",
             "notes": "The page is the official Kentucky LRC statute page. Its text, as retrieved, says a unit seller must give the purchaser a certificate before contract execution or otherwise before conveyance. The certificate is signed by the association's manager or agent and covers: right of first refusal; monthly and unpaid assessments; other fees; and anticipated capital expenditures and reserves. It also covers insurance. The association must furnish the certificate within 10 days of a written request from the unit owner. The purchase contract is voidable until the certificate is provided and for five days after, or until conveyance, whichever is first. Failure to provide the certificate does not void the deed. The fee cap is in KRS 381.9167(1)(l), which I did not retrieve in full. The section applies to condominium units. Planned-community (HOA) lot resales appear to be covered separately, and I did not retrieve that codified provision. The retrieved page showed an effective date of April 11, 2012.",
             "topic_keys": [
@@ -522,7 +538,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:26:34-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40017",
-                        "content_hash": "3b94de5d447a792bd0efd0718d53f676c1228904e37a03ead09cbed07f26f8b2",
+                        "content_hash": "3b6fa1938cd6b598ba1e10f134ae4fe7e76e2f96f54fb6d69989750f8df9703b",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.9203 \u2013 Documentation to be furnished by seller of unit; certificate (Kentucky Condominium Act)",
@@ -534,7 +550,8 @@
                         "excerpt_chars": 3338,
                         "excerpt_opening": "381.9203 Documentation to be furnished by seller of unit -- Certificate. (1) Except as provided in KRS 381.9201(2), a seller of a unit shall furnish to a purchaser or purchaser's agent before execution of any contract for sale of a unit, or otherwise before conveyance, a copy of the declaration, other than the plats and plans, and a copy of the bylaws, the rules or regulations of the association, ",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.9203 requires a unit seller to give the purchaser the declaration, bylaws, association rules, and an association certificate covering assessments, fees, and reserves before contract or conveyance. This is a resale disclosure requirement."
+                        "topic_match_reason": "KRS 381.9203 requires a unit seller to give the purchaser the declaration, bylaws, association rules, and an association certificate covering assessments, fees, and reserves before contract or conveyance. This is a resale disclosure requirement.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -560,7 +577,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:31:12-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40017",
-                        "content_hash": "3b94de5d447a792bd0efd0718d53f676c1228904e37a03ead09cbed07f26f8b2",
+                        "content_hash": "3b6fa1938cd6b598ba1e10f134ae4fe7e76e2f96f54fb6d69989750f8df9703b",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.9203 (Kentucky Condominium Act) \u2014 Documentation to be furnished by seller of unit; certificate, subsection (1)(e)",
@@ -572,7 +589,8 @@
                         "excerpt_chars": 3338,
                         "excerpt_opening": "381.9203 Documentation to be furnished by seller of unit -- Certificate. (1) Except as provided in KRS 381.9201(2), a seller of a unit shall furnish to a purchaser or purchaser's agent before execution of any contract for sale of a unit, or otherwise before conveyance, a copy of the declaration, other than the plats and plans, and a copy of the bylaws, the rules or regulations of the association, ",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.9203(1) requires the seller to give the purchaser a certificate that includes, in (1)(e), a statement of the amount of any reserves for capital expenditures. It also covers anticipated capital expenditures in (1)(d). This is reserve disclosure to prospective buyers. The fetched text cuts off"
+                        "topic_match_reason": "KRS 381.9203(1) requires the seller to give the purchaser a certificate that includes, in (1)(e), a statement of the amount of any reserves for capital expenditures. It also covers anticipated capital expenditures in (1)(d). This is reserve disclosure to prospective buyers. The fetched text cuts off",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -587,13 +605,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:31:12-07:00",
-            "link_content_hash": "3b94de5d447a792bd0efd0718d53f676c1228904e37a03ead09cbed07f26f8b2",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "3b6fa1938cd6b598ba1e10f134ae4fe7e76e2f96f54fb6d69989750f8df9703b",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40017": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:31:12-07:00"
+                    "checked_at": "2026-10-02T20:05:47-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -618,14 +636,16 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.792 (Required provisions in declaration or bylaws -- Meetings -- Notice -- Quorum), Kentucky planned community provisions, KRS 381.785 to 381.801",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
-            "last_verified": "2026-09-30T18:26:49-07:00",
-            "last_change_check": "2026-09-30T18:30:45-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
             "notes": "The retrieved page for KRS 381.792 shows only subsections (1) and (2), on the annual meeting, the 10% quorum and special meetings. A search snippet of the 2023 session law (SB 120, Ch. 23, not the codified law) has a section on quorum and voting. It says votes may be cast in person or by proxy, that each lot has one vote with no cumulative voting, and that the declaration or bylaws may provide for electronic voting or voting by mail. I could not confirm that this text is in codified KRS 381.792, so the match is uncertain. I found no Kentucky planned-community statute that requires secret ballots, double envelopes or specific mail-ballot procedures. Mail and electronic voting appear only as options for the bylaws. The condominium voting provision, KRS 381.9181 (Voting; proxies), was seen only on a non-official site, communityassociations.law, and I did not retrieve it from the legislature's site.",
             "topic_keys": [
@@ -828,14 +848,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.797(2) \u2014 Elements of assessments for each lot; Notice of charges (Kentucky Planned Community Act)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-            "last_verified": "2026-09-30T18:28:07-07:00",
-            "last_change_check": "2026-09-30T18:28:07-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
             "notes": "Subsection (2) says the board must give the owner a written notice and the opportunity to be heard before imposing a charge for fines, damages, or an individual assessment. This applies to planned communities. It sets no minimum notice period, no hearing details, no written-decision requirement, and no rules on suspending privileges, so it covers only part of the topic. For condominiums, KRS 381.9167(1)(k) allows fines only after notice and an opportunity to be heard. The page for KRS 381.9167 was at https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40011. That condominium provision is also general and has no detailed procedure.",
             "topic_keys": [
@@ -859,7 +881,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:28:07-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-                        "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
+                        "content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.797(2) \u2014 Elements of assessments for each lot; Notice of charges (Kentucky Planned Community Act)",
@@ -871,7 +893,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "381.797 Elements of assessments for each lot -- Notice of charges -- Special assessments -- Claimed breach of fiduciary duty -- Annual budget. (1) In addition to the provisions of the declaration, bylaws, rules, or regulations of the association the assessment for each lot shall consist of: (a) The allocated common expense liability; (b) Fines for violations levied by the board; (c) Individual ass",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.797(2) requires the board to give the owner written notice and an opportunity to be heard before imposing charges for fines, damages, or individual assessments, which is the notice-and-hearing due process requirement for fines."
+                        "topic_match_reason": "KRS 381.797(2) requires the board to give the owner written notice and an opportunity to be heard before imposing charges for fines, damages, or individual assessments, which is the notice-and-hearing due process requirement for fines.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -886,13 +909,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:28:07-07:00",
-            "link_content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:28:07-07:00"
+                    "checked_at": "2026-10-02T20:05:47-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -913,14 +936,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.9167(1)(k) (Kentucky Condominium Act, powers of unit owners' association)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40011",
-            "last_verified": "2026-09-30T18:28:27-07:00",
-            "last_change_check": "2026-09-30T18:28:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "46415c910bd5829d91df65a142b4550ce78b94e81f0eb5a0355a3e0ec5f5e694",
             "notes": "The retrieved official page for KRS 381.9167 lets a condominium association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws and rules. The fines may include reimbursement of reasonable enforcement fees and costs, including attorney fees. The only standard it sets is 'reasonable'. I found no dollar cap, per-day or aggregate limit, or fine-schedule requirement in the pages I retrieved. This section covers condominiums only. For planned communities (HOAs), secondary sources point to KRS 381.797(2), which requires written notice and a hearing before fines. I did not retrieve that section from an official site, so I am not citing it. A fuller check of KRS 381.797 might show a better match for planned communities.",
             "topic_keys": [
@@ -944,7 +969,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:28:27-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40011",
-                        "content_hash": "46415c910bd5829d91df65a142b4550ce78b94e81f0eb5a0355a3e0ec5f5e694",
+                        "content_hash": "e53a31e72b47d1a2b81cce4f23716e9fcfd140adedefe5ed3106a14ff563a10c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.9167(1)(k) (Kentucky Condominium Act, powers of unit owners' association)",
@@ -956,7 +981,14 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "381.9167 Powers of unit owners' association -- Emergency assessments. (1) Except as provided in subsection (2) of this section and subject to the provisions of the declaration, the association, even if unincorporated, may: (a) Adopt and amend bylaws, rules, and regulations; (b) Adopt and amend budgets for revenues, expenditures, and reserves, and collect assessments for common expenses from unit o",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T23:11:51-07:00",
+                        "baseline_accepted_from": "46415c910bd5829d91df65a142b4550ce78b94e81f0eb5a0355a3e0ec5f5e694",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:11:51-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The wording of the statute is the same in both readings. The differences are capture artifacts: line breaks after numbering, the subsection labels (2), (3) and (4) appearing out of place, and the two readings ending at slightly different points in the truncated text."
+                        }
                     },
                     "candidates": [
                         {
@@ -971,13 +1003,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:28:27-07:00",
-            "link_content_hash": "46415c910bd5829d91df65a142b4550ce78b94e81f0eb5a0355a3e0ec5f5e694",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "e53a31e72b47d1a2b81cce4f23716e9fcfd140adedefe5ed3106a14ff563a10c",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40011": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:28:27-07:00"
+                    "checked_at": "2026-10-02T20:05:48-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -998,14 +1030,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "Ky. Rev. Stat. \u00a7 273.215 (General standards for directors)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633",
-            "last_verified": "2026-09-30T18:28:52-07:00",
-            "last_change_check": "2026-09-30T18:33:41-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9f0cf63951f6b1031d6c23ff94987e1a5e32550a9341a0582d1565e2fe815264",
             "notes": "This is the official LRC page for the section. It applies to directors of nonstock nonprofit corporations under KRS 273.161 to 273.387, which covers an HOA only if it is incorporated under that chapter. The section does not use the words 'business judgment rule'. It requires directors to act in good faith, on an informed basis, and in a manner they honestly believe is in the corporation's best interests. A director is informed if they inquire with the care an ordinarily prudent person in a like position would use. A director may rely on officers, employees, counsel, accountants or board committees, but reliance is unwarranted if the director has contrary knowledge. The Justia copy says that, beyond the articles' liability limits, a director faces monetary damages or injunctive relief only for a breach of this section. For monetary damages, the breach must also be willful misconduct or wanton or reckless disregard for human rights, safety or property. I did not retrieve the full text of subsections (5) and (6) from the official page, so that limit comes from Justia's summary. HOAs incorporated under KRS Chapter 271B would instead fall under KRS 271B.8-300, which has similar standards. I did not retrieve that section from an official source. I found no general Kentucky HOA statute that sets a business judgment rule.",
             "topic_keys": [
@@ -1032,7 +1066,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:33:00-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633",
-                        "content_hash": "9f0cf63951f6b1031d6c23ff94987e1a5e32550a9341a0582d1565e2fe815264",
+                        "content_hash": "b3906ccfb08e213818f864ed0c4a6a2123b9b93a05e4e7009fd571998d96486c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Ky. Rev. Stat. \u00a7 273.215 (General standards for directors)",
@@ -1044,7 +1078,8 @@
                         "excerpt_chars": 3024,
                         "excerpt_opening": "273.215 General standards for directors. (1) A director of a nonprofit corporation subject to the provisions of KRS 273.161 to 273.387 shall discharge his duties as a director, including his duties as a member of a committee: (a) In good faith; (b) On an informed basis; and (c) In a manner he honestly believes to be in the best interests of the corporation. (2) Such director shall be considered to",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 273.215 sets director standards of good faith, informed basis, and honest belief in the corporation's best interests, and allows reliance on officers, counsel, and experts. These are the core elements of business judgment protection. The text does not use the phrase 'business judgment rule' and "
+                        "topic_match_reason": "KRS 273.215 sets director standards of good faith, informed basis, and honest belief in the corporation's best interests, and allows reliance on officers, counsel, and experts. These are the core elements of business judgment protection. The text does not use the phrase 'business judgment rule' and ",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -1069,7 +1104,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:33:13-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633",
-                        "content_hash": "9f0cf63951f6b1031d6c23ff94987e1a5e32550a9341a0582d1565e2fe815264",
+                        "content_hash": "b3906ccfb08e213818f864ed0c4a6a2123b9b93a05e4e7009fd571998d96486c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 273.215 (General standards for directors)",
@@ -1081,7 +1116,8 @@
                         "excerpt_chars": 3024,
                         "excerpt_opening": "273.215 General standards for directors. (1) A director of a nonprofit corporation subject to the provisions of KRS 273.161 to 273.387 shall discharge his duties as a director, including his duties as a member of a committee: (a) In good faith; (b) On an informed basis; and (c) In a manner he honestly believes to be in the best interests of the corporation. (2) Such director shall be considered to",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 273.215 requires directors to act on an informed basis, defined as making inquiry with the care of an ordinarily prudent person into the corporation's affairs or a particular decision, and it allows reliance on reports from reliable sources. This directly addresses the duty of due diligence, mea"
+                        "topic_match_reason": "KRS 273.215 requires directors to act on an informed basis, defined as making inquiry with the care of an ordinarily prudent person into the corporation's affairs or a particular decision, and it allows reliance on reports from reliable sources. This directly addresses the duty of due diligence, mea",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -1107,7 +1143,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:33:30-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633",
-                        "content_hash": "9f0cf63951f6b1031d6c23ff94987e1a5e32550a9341a0582d1565e2fe815264",
+                        "content_hash": "b3906ccfb08e213818f864ed0c4a6a2123b9b93a05e4e7009fd571998d96486c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Ky. Rev. Stat. \u00a7 273.215 (General standards for directors; subsection (5) limits director liability for monetary damages and injunctive relief)",
@@ -1119,7 +1155,8 @@
                         "excerpt_chars": 3024,
                         "excerpt_opening": "273.215 General standards for directors. (1) A director of a nonprofit corporation subject to the provisions of KRS 273.161 to 273.387 shall discharge his duties as a director, including his duties as a member of a committee: (a) In good faith; (b) On an informed basis; and (c) In a manner he honestly believes to be in the best interests of the corporation. (2) Such director shall be considered to",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -1144,7 +1181,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:33:41-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633",
-                        "content_hash": "9f0cf63951f6b1031d6c23ff94987e1a5e32550a9341a0582d1565e2fe815264",
+                        "content_hash": "b3906ccfb08e213818f864ed0c4a6a2123b9b93a05e4e7009fd571998d96486c",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 273.215 General standards for directors",
@@ -1156,7 +1193,8 @@
                         "excerpt_chars": 3024,
                         "excerpt_opening": "273.215 General standards for directors. (1) A director of a nonprofit corporation subject to the provisions of KRS 273.161 to 273.387 shall discharge his duties as a director, including his duties as a member of a committee: (a) In good faith; (b) On an informed basis; and (c) In a manner he honestly believes to be in the best interests of the corporation. (2) Such director shall be considered to",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 273.215 sets the general standards for nonprofit corporation directors: good faith, an informed basis, and a reasonable belief in the corporation's best interests. It also applies an ordinarily prudent person standard of care and permits reliance on reports. This is the director duty of care sta"
+                        "topic_match_reason": "KRS 273.215 sets the general standards for nonprofit corporation directors: good faith, an informed basis, and a reasonable belief in the corporation's best interests. It also applies an ordinarily prudent person standard of care and permits reliance on reports. This is the director duty of care sta",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -1171,13 +1209,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:33:41-07:00",
-            "link_content_hash": "9f0cf63951f6b1031d6c23ff94987e1a5e32550a9341a0582d1565e2fe815264",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "b3906ccfb08e213818f864ed0c4a6a2123b9b93a05e4e7009fd571998d96486c",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13633": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:33:41-07:00"
+                    "checked_at": "2026-10-02T20:05:48-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1208,14 +1246,16 @@
                     "Ky. Rev. Stat. \u00a7 273.215 (General standards for directors)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "Ky. Rev. Stat. \u00a7 273.219 (Conflict-of-interest transaction), Kentucky Nonstock, Nonprofit Corporations Act",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48304",
-            "last_verified": "2026-09-30T18:29:21-07:00",
-            "last_change_check": "2026-09-30T18:33:52-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "f01d710acc53015f1e1aa0b371e715ac47eb40b74fb98771455a5791f50a8f39",
             "notes": "Kentucky has no HOA-specific loyalty or conflict statute that I found. KRS 273.219 applies to HOAs incorporated as nonprofit corporations under KRS 273.161 to 273.390. It defines a director's direct or indirect interest in a transaction. It also sets safe-harbor conditions: the director's interest and the material facts must be disclosed or known, and disinterested directors must approve or ratify the transaction, or the transaction must be fair to the corporation. It limits equitable relief rather than flatly prohibiting self-dealing. The page text I retrieved was cut off before the burden-of-proof subsection. A 2018 Justia copy, which I did not list as an alternate, shows a director with an interest bears the burden of proving fairness. KRS 273.215 (id=13633) is the general director standard of good faith, informed basis and the corporation's best interests, and it does not specifically address conflicts. Unincorporated associations are not covered by this section.",
             "topic_keys": [
@@ -1299,14 +1339,16 @@
                     "fiduciary/duty_of_loyalty": "2026-09-30T18:33:52-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.793(2) (Kentucky Planned Communities) \u2014 Quorum -- Open board meetings -- Standards for board directors",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664",
-            "last_verified": "2026-09-30T18:30:02-07:00",
-            "last_change_check": "2026-09-30T18:30:02-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
             "notes": "The retrieved page says that, unless the bylaws provide otherwise, board meetings must be open to owners except during executive sessions. It does not list permitted executive-session topics, and it sets no procedures such as stating the subject in open session, recording it in the minutes, or reconvening in open session. Those details are left to the bylaws or other law. The section was effective June 29, 2023, and per a secondary source (not official) applies to planned communities formed after that date. I did not retrieve the condominium provisions (KRS 381.9101 to 381.9207). A secondary source (kycondo.com) says Kentucky's condominium statutes do not mandate open board meetings. I did not verify that against the statute text.",
             "topic_keys": [
@@ -1330,7 +1372,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:30:02-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664",
-                        "content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
+                        "content_hash": "b060bd55e06bb3b64540670dc59963a11c3afbcff2ad27707a58aa35cc8e16b8",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.793(2) (Kentucky Planned Communities) \u2014 Quorum -- Open board meetings -- Standards for board directors",
@@ -1342,7 +1384,8 @@
                         "excerpt_chars": 692,
                         "excerpt_opening": "381.793 Quorum -- Open board meetings -- Standards for board directors. (1) Unless the bylaws specify a larger percentage, a quorum of a board is established if fifty-one percent (51%) of the directors are present at the beginning of the meeting. (2) Unless otherwise specified in the bylaws, board meetings shall be open to the owners except during executive sessions. (3) A board director of an uni",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "KRS 381.793(2) says board meetings are open to owners except during executive sessions, so it acknowledges that executive sessions exist. It does not say which topics may be discussed in them or what procedures apply. It only partly addresses the topic."
+                        "topic_match_reason": "KRS 381.793(2) says board meetings are open to owners except during executive sessions, so it acknowledges that executive sessions exist. It does not say which topics may be discussed in them or what procedures apply. It only partly addresses the topic.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -1357,13 +1400,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:30:02-07:00",
-            "link_content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "b060bd55e06bb3b64540670dc59963a11c3afbcff2ad27707a58aa35cc8e16b8",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:30:02-07:00"
+                    "checked_at": "2026-10-02T20:05:49-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1384,14 +1427,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.793 Quorum -- Open board meetings -- Standards for board directors (Kentucky Planned Community Act, KRS 381.785 to 381.801), subsection (2)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664",
-            "last_verified": "2026-09-30T18:30:15-07:00",
-            "last_change_check": "2026-09-30T18:30:15-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
             "notes": "Subsection (2) opens board meetings to owners except during executive sessions, unless the bylaws provide otherwise. It does not give owners a right to speak, a comment period, or rules for member comments. The retrieved page text shows no such provision. The Planned Community Act covers planned communities only. For condominiums, the Kentucky Condominium Act's KRS 381.9177 (https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36855) covers association meetings, with notice and agenda requirements. The retrieved text of 381.9177 has no open-meeting or right-to-speak language. A secondary source, not an official one, says Kentucky condominium board meetings have no open-meeting mandate. Secondary sources say the 2023 Act applies to communities formed after June 29, 2023. I did not verify that applicability limit on an official page.",
             "topic_keys": [
@@ -1415,7 +1460,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:30:15-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664",
-                        "content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
+                        "content_hash": "b060bd55e06bb3b64540670dc59963a11c3afbcff2ad27707a58aa35cc8e16b8",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.793 Quorum -- Open board meetings -- Standards for board directors (Kentucky Planned Community Act, KRS 381.785 to 381.801), subsection (2)",
@@ -1430,7 +1475,8 @@
                         "excerpt_chars": 692,
                         "excerpt_opening": "381.793 Quorum -- Open board meetings -- Standards for board directors. (1) Unless the bylaws specify a larger percentage, a quorum of a board is established if fifty-one percent (51%) of the directors are present at the beginning of the meeting. (2) Unless otherwise specified in the bylaws, board meetings shall be open to the owners except during executive sessions. (3) A board director of an uni",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (2) of KRS 381.793 says board meetings are open to owners unless the bylaws provide otherwise, except during executive sessions. This covers owners' right to attend open meetings. The text does not mention a right to speak, so that part is only partly addressed."
+                        "topic_match_reason": "Subsection (2) of KRS 381.793 says board meetings are open to owners unless the bylaws provide otherwise, except during executive sessions. This covers owners' right to attend open meetings. The text does not mention a right to speak, so that part is only partly addressed.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -1445,13 +1491,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:30:15-07:00",
-            "link_content_hash": "a46732aecc51ba4dcfb199434cef4f552786cabc6f3a08ce651d40d8c5366b2d",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "b060bd55e06bb3b64540670dc59963a11c3afbcff2ad27707a58aa35cc8e16b8",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53664": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:30:15-07:00"
+                    "checked_at": "2026-10-02T20:05:49-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1472,14 +1518,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 273.233 (Books and records), Kentucky Nonprofit Corporation Act",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=48306",
-            "last_verified": "2026-09-30T18:30:29-07:00",
-            "last_change_check": "2026-09-30T18:30:29-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c4ec3d0a678d227c9e2e1e18d6549065085b9ea1620cb430d4779215d4eb21bb",
             "notes": "The page I retrieved says each nonprofit corporation must keep minutes of the proceedings of its members, its board, and board-authorized committees. It also says members can inspect and copy all books and records for a proper purpose at a reasonable time. The statute lets articles or bylaws abolish or limit that inspection right. It applies only to HOAs incorporated under KRS Chapter 273. I did not find a Kentucky HOA-specific rule on minutes. I retrieved KRS 381.792 (planned communities) and KRS 381.9177 (condominiums); both cover meeting notice and quorum and say nothing about minutes. I did not retrieve the planned-community records section (KRS 381.794) or the condominium records section (KRS 381.9197). A search snippet for 381.9197 says only that records must be reasonably available to unit owners, and I did not open that page. So a minutes-specific provision may exist in those sections, and I could not confirm or rule it out.",
             "topic_keys": [
@@ -1561,14 +1609,16 @@
                     "meetings/minutes_requirement": "2026-09-30T18:34:07-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS \u00a7 381.797",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-            "last_verified": "2026-09-30T18:32:18-07:00",
-            "last_change_check": "2026-09-30T18:32:18-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
             "notes": "Narrowed on 2026-09-30 from: KRS 381.797 \u2014 Elements of assessments for each lot; notice of charges; special assessments; claimed breach of fiduciary duty; annual budget (Kentucky Planned Community Act, KRS 381.785\u2013381.801) \u2014 This is the Kentucky Legislature's page for the section. Subsection (1) lists what makes up a lot's assessment: allocated common expense liability, fines, utility charges, damage costs, and enforcement costs. Subsection (2) requires written notice and an opportunity to be heard before the board imposes fines, damages, or individual assessments. Subsection (3) lets the board levy special assessments that serve the association's best interests and are used mainly for maintenance of common areas. Subsection (4) requires a majority board vote after the declarant control period ends, and I saw only the start of its provisions. I did not retrieve the rest of the section, including the claimed-breach-of-fiduciary-duty and annual-budget provisions. The Planned Community Act applies only to associations created after June 29, 2023, according to a secondary source (RunHOA). Older HOAs rely mainly on their governing documents. Closely related sections are KRS 381.796 (common expense assessment, increases, interest and late fees) and KRS 381.790 (budget and assessments). For condominiums, KRS 381.9191 covers assessments for common expenses and was retrieved from the same legislature site (statute.aspx?id=36859).",
             "topic_keys": [
@@ -1593,7 +1643,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:18-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-                        "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
+                        "content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.797",
@@ -1605,7 +1655,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "381.797 Elements of assessments for each lot -- Notice of charges -- Special assessments -- Claimed breach of fiduciary duty -- Annual budget. (1) In addition to the provisions of the declaration, bylaws, rules, or regulations of the association the assessment for each lot shall consist of: (a) The allocated common expense liability; (b) Fines for violations levied by the board; (c) Individual ass",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.797 sets out the components of assessments, written notice and a hearing before fines or individual charges, special assessment authority and procedures, and annual budget notice. This covers assessment purpose and notice requirements."
+                        "topic_match_reason": "KRS 381.797 sets out the components of assessments, written notice and a hearing before fines or individual charges, special assessment authority and procedures, and annual budget notice. This covers assessment purpose and notice requirements.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": []
                 },
@@ -1622,7 +1673,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:18-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-                        "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
+                        "content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.797",
@@ -1634,7 +1685,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "381.797 Elements of assessments for each lot -- Notice of charges -- Special assessments -- Claimed breach of fiduciary duty -- Annual budget. (1) In addition to the provisions of the declaration, bylaws, rules, or regulations of the association the assessment for each lot shall consist of: (a) The allocated common expense liability; (b) Fines for violations levied by the board; (c) Individual ass",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.797 covers the elements of assessments, special assessments, and annual budget adoption. Subsection (7) requires member ratification when the budget increases more than 15%, which directly addresses regular assessment procedures, increase limits, and member-vote triggers."
+                        "topic_match_reason": "KRS 381.797 covers the elements of assessments, special assessments, and annual budget adoption. Subsection (7) requires member ratification when the budget increases more than 15%, which directly addresses regular assessment procedures, increase limits, and member-vote triggers.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": []
                 },
@@ -1651,7 +1703,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:18-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668",
-                        "content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
+                        "content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.797",
@@ -1663,20 +1715,21 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "381.797 Elements of assessments for each lot -- Notice of charges -- Special assessments -- Claimed breach of fiduciary duty -- Annual budget. (1) In addition to the provisions of the declaration, bylaws, rules, or regulations of the association the assessment for each lot shall consist of: (a) The allocated common expense liability; (b) Fines for violations levied by the board; (c) Individual ass",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.797 directly addresses special assessments: board power to levy them (sub 3), purpose limits, the post-declarant-control board vote requirement, and the owner meeting within 30 days to rescind or reduce by a majority of lots (sub 4)."
+                        "topic_match_reason": "KRS 381.797 directly addresses special assessments: board power to levy them (sub 3), purpose limits, the post-declarant-control board vote requirement, and the owner meeting within 30 days to rescind or reduce by a majority of lots (sub 4).",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:32:18-07:00",
-            "link_content_hash": "4d1a2f5c2267c11c69d968502d26446c8b48f159268fc54990d1e6433b31bdb4",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "cbc5ba22c86c53f9ee23edf51cefeb2e7803e0524a4e0c37ee061c7421f015c6",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53668": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:32:18-07:00"
+                    "checked_at": "2026-10-02T20:05:49-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1701,14 +1754,16 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS \u00a7 381.785",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656",
-            "last_verified": "2026-09-30T18:32:22-07:00",
-            "last_change_check": "2026-09-30T18:32:22-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "76c392ade5241339817a831556a1e786ace13990516ef5ad44b7f9ef9c74fb0d",
             "notes": "Narrowed on 2026-09-30 from: KRS 381.787 (Kentucky Planned Community Act, KRS 381.785 to 381.801) \u2013 Establishment and organization of planned community \u2014 The official KRS Chapter 381 index (enactments through the 2026 Regular Session) lists KRS 381.787 as 'Establishment and organization of planned community'. I could not retrieve the 381.787 section page, so this URL is a chapter index and does not display the section text. The operative wording comes from the 2023 session law (SB 120, Ch. 23), which is not the law of record. It says the declarant must establish the association by the first lot conveyance. It also says the association must be organized either as a nonprofit corporation under KRS Chapter 273 or as an unincorporated nonprofit association under KRS Chapter 273A. The codified definition at KRS 381.785(2), which I did retrieve (https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656), defines 'association' as a nonprofit corporation or unincorporated organization of lot owners. This applies to planned communities. Condominiums are covered separately by KRS 381.9165 (organization of the unit owners' association), which I did not retrieve. KRS 381.9167 refers to the association 'even if unincorporated'.",
             "topic_keys": [
@@ -1731,7 +1786,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:22-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656",
-                        "content_hash": "76c392ade5241339817a831556a1e786ace13990516ef5ad44b7f9ef9c74fb0d",
+                        "content_hash": "965bc6a16d45a99f525b77238c35583b586b32ef9d23fe8ff2c9791e85972ee2",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.785",
@@ -1743,20 +1798,21 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "381.785 Definitions for KRS 381.785 to 381.801. As used in KRS 381.785 to 381.801: (1) \"Assessment\" means the liability for an expense that is allocated to a lot in a planned community in accordance with governing documents; (2) \"Association\" means a nonprofit corporation or unincorporated organization that is composed of lot owners in a planned community that is responsible for the administrative",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "KRS 381.785 is a definitions section. It defines \"association\" as a nonprofit corporation or unincorporated organization, which touches on entity type. It does not set out a legal entity classification scheme such as mutual benefit versus public benefit corporation, so it only partly addresses the t"
+                        "topic_match_reason": "KRS 381.785 is a definitions section. It defines \"association\" as a nonprofit corporation or unincorporated organization, which touches on entity type. It does not set out a legal entity classification scheme such as mutual benefit versus public benefit corporation, so it only partly addresses the t",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:32:22-07:00",
-            "link_content_hash": "76c392ade5241339817a831556a1e786ace13990516ef5ad44b7f9ef9c74fb0d",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "965bc6a16d45a99f525b77238c35583b586b32ef9d23fe8ff2c9791e85972ee2",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53656": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:32:22-07:00"
+                    "checked_at": "2026-10-02T20:05:49-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1781,14 +1837,16 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS \u00a7 381.792",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
-            "last_verified": "2026-09-30T18:32:37-07:00",
-            "last_change_check": "2026-09-30T18:32:37-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
             "notes": "Narrowed on 2026-09-30 from: KRS 381.792 (Required provisions in declaration or bylaws -- Meetings -- Notice -- Quorum), Kentucky planned community provisions, KRS 381.785 to 381.801 \u2014 The retrieved page for KRS 381.792 shows only subsections (1) and (2), on the annual meeting, the 10% quorum and special meetings. A search snippet of the 2023 session law (SB 120, Ch. 23, not the codified law) has a section on quorum and voting. It says votes may be cast in person or by proxy, that each lot has one vote with no cumulative voting, and that the declaration or bylaws may provide for electronic voting or voting by mail. I could not confirm that this text is in codified KRS 381.792, so the match is uncertain. I found no Kentucky planned-community statute that requires secret ballots, double envelopes or specific mail-ballot procedures. Mail and electronic voting appear only as options for the bylaws. The condominium voting provision, KRS 381.9181 (Voting; proxies), was seen only on a non-official site, communityassociations.law, and I did not retrieve it from the legislature's site.",
             "topic_keys": [
@@ -1814,7 +1872,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:37-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
-                        "content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "content_hash": "b561e996c1d643bee2febf0f1e71ed81efef170492b3edb10f4ac7843df1a30d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.792",
@@ -1826,7 +1884,14 @@
                         "excerpt_chars": 2127,
                         "excerpt_opening": "381.792 Required provisions in declaration or bylaws -- Meetings -- Notice -- Quorum. In an association's declaration or bylaws, an association shall include the following: (1) An annual meeting of the association shall be held at least once per year. A quorum for an association meeting is ten percent (10%) of the lot owners; (2) Special meetings of the association may be called by the president, ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "KRS 381.792 covers meetings, notice, quorum, proxies, and says the declaration or bylaws may allow electronic or mail voting. It has no secret ballot or double-envelope rules and no detailed mail-ballot procedures, so it only touches the topic marginally."
+                        "topic_match_reason": "KRS 381.792 covers meetings, notice, quorum, proxies, and says the declaration or bylaws may allow electronic or mail voting. It has no secret ballot or double-envelope rules and no detailed mail-ballot procedures, so it only touches the topic marginally.",
+                        "last_change_check": "2026-10-02T23:11:51-07:00",
+                        "baseline_accepted_from": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:11:51-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The statutory text is identical in both readings. The only difference is in the heading, where the dash separator changed from \"--\" to \"-\" and the line break shifted, which is a formatting/capture artifact."
+                        }
                     },
                     "candidates": []
                 },
@@ -1843,7 +1908,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:37-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
-                        "content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "content_hash": "b561e996c1d643bee2febf0f1e71ed81efef170492b3edb10f4ac7843df1a30d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.792",
@@ -1855,7 +1920,14 @@
                         "excerpt_chars": 2127,
                         "excerpt_opening": "381.792 Required provisions in declaration or bylaws -- Meetings -- Notice -- Quorum. In an association's declaration or bylaws, an association shall include the following: (1) An annual meeting of the association shall be held at least once per year. A quorum for an association meeting is ten percent (10%) of the lot owners; (2) Special meetings of the association may be called by the president, ",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.792 sets the quorum for association meetings at 10% of lot owners, present in person or by proxy, and covers voting rules and majority approval for owner actions. This directly addresses quorum thresholds for owner votes and meetings, which would include director elections."
+                        "topic_match_reason": "KRS 381.792 sets the quorum for association meetings at 10% of lot owners, present in person or by proxy, and covers voting rules and majority approval for owner actions. This directly addresses quorum thresholds for owner votes and meetings, which would include director elections.",
+                        "last_change_check": "2026-10-02T23:11:51-07:00",
+                        "baseline_accepted_from": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:11:51-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The statutory text is identical in both readings. The only difference is in the heading, where the dash separator changed from \"--\" to \"-\" and the line break shifted, which is a formatting/capture artifact."
+                        }
                     },
                     "candidates": []
                 },
@@ -1872,7 +1944,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:37-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
-                        "content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "content_hash": "b561e996c1d643bee2febf0f1e71ed81efef170492b3edb10f4ac7843df1a30d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.792",
@@ -1884,7 +1956,14 @@
                         "excerpt_chars": 2127,
                         "excerpt_opening": "381.792 Required provisions in declaration or bylaws -- Meetings -- Notice -- Quorum. In an association's declaration or bylaws, an association shall include the following: (1) An annual meeting of the association shall be held at least once per year. A quorum for an association meeting is ten percent (10%) of the lot owners; (2) Special meetings of the association may be called by the president, ",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.792 sets the required notice window for association meetings (10 to 30 days), the delivery methods, and the required notice contents. It also covers annual meeting, quorum, and proxy and voting rules. This addresses the notice and timeline for meetings, including elections, though it does no"
+                        "topic_match_reason": "KRS 381.792 sets the required notice window for association meetings (10 to 30 days), the delivery methods, and the required notice contents. It also covers annual meeting, quorum, and proxy and voting rules. This addresses the notice and timeline for meetings, including elections, though it does no",
+                        "last_change_check": "2026-10-02T23:11:51-07:00",
+                        "baseline_accepted_from": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:11:51-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The statutory text is identical in both readings. The only difference is in the heading, where the dash separator changed from \"--\" to \"-\" and the line break shifted, which is a formatting/capture artifact."
+                        }
                     },
                     "candidates": []
                 },
@@ -1901,7 +1980,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:32:37-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663",
-                        "content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "content_hash": "b561e996c1d643bee2febf0f1e71ed81efef170492b3edb10f4ac7843df1a30d",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS \u00a7 381.792",
@@ -1913,20 +1992,27 @@
                         "excerpt_chars": 2127,
                         "excerpt_opening": "381.792 Required provisions in declaration or bylaws -- Meetings -- Notice -- Quorum. In an association's declaration or bylaws, an association shall include the following: (1) An annual meeting of the association shall be held at least once per year. A quorum for an association meeting is ten percent (10%) of the lot owners; (2) Special meetings of the association may be called by the president, ",
                         "topic_match": "yes",
-                        "topic_match_reason": "KRS 381.792(3) sets the notice period (no less than 10 nor more than 30 days) and delivery methods (U.S. mail, hand delivery, or electronic) for association meetings, and requires the notice to state the time, place and agenda. It covers owner/association meetings rather than board meetings specific"
+                        "topic_match_reason": "KRS 381.792(3) sets the notice period (no less than 10 nor more than 30 days) and delivery methods (U.S. mail, hand delivery, or electronic) for association meetings, and requires the notice to state the time, place and agenda. It covers owner/association meetings rather than board meetings specific",
+                        "last_change_check": "2026-10-02T23:11:51-07:00",
+                        "baseline_accepted_from": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:11:51-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The statutory text is identical in both readings. The only difference is in the heading, where the dash separator changed from \"--\" to \"-\" and the line break shifted, which is a formatting/capture artifact."
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:32:37-07:00",
-            "link_content_hash": "4623ad8e8a40a964bd1091c67b52e334ccbae8e9431d5b58548377724ae58632",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "b561e996c1d643bee2febf0f1e71ed81efef170492b3edb10f4ac7843df1a30d",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53663": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:32:37-07:00"
+                    "checked_at": "2026-10-02T20:05:50-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1951,14 +2037,16 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "KRS 381.795 Examination of records by owner (Kentucky Revised Statutes, planned communities, KRS 381.785 to 381.801)",
             "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666",
-            "last_verified": "2026-09-30T18:34:07-07:00",
-            "last_change_check": "2026-09-30T18:34:07-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:13:59-07:00",
+            "last_change_check": "2026-10-02T20:13:59-07:00",
+            "last_verified_method": "ai",
             "content_hash": "133978281ba06526f6e0de26bc6c71c6baccd3f40260ba0c01c7b3eb81bb35ee",
             "notes": "The retrieved page says an owner may examine and copy the association's books, records, and minutes. Access follows reasonable standards in the declaration, bylaws, or board rules, including copying fees and the time and place of examination. Under subsection (2), the board must approve access to some categories: personnel matters, legal-counsel communications, contracts under negotiation, assessment-collection information, and information whose disclosure is prohibited by law. The page does not require the association to keep minutes, set content standards for minutes, or set a retention period. It covers only the availability side of the topic. History on the page: created by 2023 Ky. Acts ch. 23, sec. 11, effective June 29, 2023. A 2026 bill (SB 9) was mentioned in search results but not retrieved, so any later amendment is unchecked. For condominiums, KRS 381.9197(1) (https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=40015) says financial and other records must be reasonably available for examination by unit owners. It does not mention minutes specifically. I did not retrieve KRS 381.9177 (condominium association meetings) or KRS 381.793 (planned community board meetings), so I can't say whether either addresses minutes.",
             "topic_keys": [
@@ -1982,7 +2070,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T18:34:07-07:00",
                         "verified_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666",
-                        "content_hash": "133978281ba06526f6e0de26bc6c71c6baccd3f40260ba0c01c7b3eb81bb35ee",
+                        "content_hash": "26586cb44d7ee84beea7429f6cde8e6450d7bf5f5572fa6bf1ae0bfff968a845",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "KRS 381.795 Examination of records by owner (Kentucky Revised Statutes, planned communities, KRS 381.785 to 381.801)",
@@ -1997,7 +2085,8 @@
                         "excerpt_chars": 1374,
                         "excerpt_opening": "381.795 Examination of records by owner. (1) Except as provided in subsection (2) of this section, an owner may examine and copy the books, records, and minutes of the association pursuant to reasonable standards set forth in the declaration, bylaws, or other rules and regulations promulgated by the board, including standards governing the type of documents to be examined and copies and the time a",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "KRS 381.795 lets owners examine and copy association minutes, which bears on their availability. It does not require the association to record or keep minutes, so it only partly covers the topic's 'recording' obligation. The fetched text is also truncated."
+                        "topic_match_reason": "KRS 381.795 lets owners examine and copy association minutes, which bears on their availability. It does not require the association to record or keep minutes, so it only partly covers the topic's 'recording' obligation. The fetched text is also truncated.",
+                        "last_change_check": "2026-10-02T20:05:45-07:00"
                     },
                     "candidates": [
                         {
@@ -2012,13 +2101,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:34:07-07:00",
-            "link_content_hash": "133978281ba06526f6e0de26bc6c71c6baccd3f40260ba0c01c7b3eb81bb35ee",
+            "link_checked_at": "2026-10-02T20:05:45-07:00",
+            "link_content_hash": "26586cb44d7ee84beea7429f6cde8e6450d7bf5f5572fa6bf1ae0bfff968a845",
             "link_url_status": {
                 "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=53666": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:34:07-07:00"
+                    "checked_at": "2026-10-02T20:05:50-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2039,6 +2128,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -2535,7 +2626,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T19:12:15-07:00",
+        "checked_at": "2026-10-02T23:11:58-07:00",
         "healthy": true
     },
     "source_discovery": {

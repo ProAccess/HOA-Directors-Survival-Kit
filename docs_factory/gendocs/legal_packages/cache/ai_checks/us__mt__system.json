@@ -1,19 +1,508 @@
 {
-    "run_id": "run_00437d51ed1bfaf6",
-    "checked_at": "2026-09-30T22:39:25-07:00",
+    "run_id": "run_f96d82358e872b09",
+    "checked_at": "2026-10-02T20:33:12-07:00",
     "jurisdiction": "us/mt",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 0,
-    "completed_count": 0,
+    "record_count": 6,
+    "completed_count": 6,
     "total_count": 35,
     "status": "completed",
-    "run_mode": "evidence_only",
-    "records": [],
-    "updated_at": "2026-09-30T22:39:25-07:00",
-    "sources_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "evidence_fingerprint": "98c482fa03b546fec50ade6a314857ec34a9fa7212d4cfe164b029cdf1fb1248"
+    "run_mode": "synthesis_only",
+    "records": [
+        {
+            "record_id": "chk_c2964a192cf4cdc7a8f6",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:33:28-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "assessments/general_and_notices",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/assessments/general_and_notices.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 70-23-501 (Unit Ownership Act -- Condominiums), Common profits and expenses",
+                    "consulted_at": "2026-10-02T20:33:12-07:00",
+                    "source_index": 0,
+                    "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                    "snapshot_hash": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
+                    "notes": "The page I retrieved says common expenses are charged to condominium unit owners in proportion to each owner's percentage of undivided interest in the common elements. That covers how assessments are allocated. It says nothing about notice of assessments. I found no Montana statute with an assessment notice requirement. Other Unit Ownership Act sections are only tangential: 70-23-102(5) defines common expenses, 70-23-607 gives the lien for unpaid common expenses, and the bylaws provision lists how common expenses are collected. The Unit Ownership Act covers condominiums only. Montana has no general HOA statute, so non-condominium associations rely on their declarations and the Nonprofit Corporation Act (Title 35, ch. 2). The topic's suggested reference to Title 35, chapter 15 does not match what I found, and I did not verify it.",
+                    "topic_keys": [
+                        "assessments/general_and_notices"
+                    ]
+                }
+            ],
+            "previous_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} and state law require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nNotice periods, permitted fees, and lien rights differ substantially from state to state. Confirm the current requirements in {state}, and read them together with our {docs_abbrev}, which may impose stricter limits than the statute.",
+            "canonical_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} and state law require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nNotice periods, permitted fees, and lien rights differ substantially from state to state. Confirm the current requirements in {state}, and read them together with our {docs_abbrev}, which may impose stricter limits than the statute.",
+            "superseded_record_id": "",
+            "recommended_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act also governs how we divide costs. Mont. Code Ann. \u00a7 70-23-501 requires common expenses to be charged to each owner according to that unit's percentage of undivided interest in the common elements. Under \u00a7 70-23-505, no owner avoids that share by choosing not to use the common elements or by abandoning the unit.\", \"Our governing documents set the formula for dividing costs among owners. Each owner's share should follow that formula exactly, and the board should be able to show the calculation for any account.\")}\n\nEvery assessment notice should answer four questions a member will ask:\n\n- How much is due?\n- For what period?\n- On what authority?\n- What happens if it is not paid on time?\n\nState the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later. Showing how each owner's share was calculated also heads off many questions before they start.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} require, and keep proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nOur {docs_abbrev} may set specific notice content, timing, or delivery rules. We should follow them as written and have counsel confirm any current Montana requirements before we change how we notify owners.",
+            "accepted_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act also governs how we divide costs. Mont. Code Ann. \u00a7 70-23-501 requires common expenses to be charged to each owner according to that unit's percentage of undivided interest in the common elements. Under \u00a7 70-23-505, no owner avoids that share by choosing not to use the common elements or by abandoning the unit.\", \"Our governing documents set the formula for dividing costs among owners. Each owner's share should follow that formula exactly, and the board should be able to show the calculation for any account.\")}\n\nEvery assessment notice should answer four questions a member will ask:\n\n- How much is due?\n- For what period?\n- On what authority?\n- What happens if it is not paid on time?\n\nState the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later. Showing how each owner's share was calculated also heads off many questions before they start.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} require, and keep proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nOur {docs_abbrev} may set specific notice content, timing, or delivery rules. We should follow them as written and have counsel confirm any current Montana requirements before we change how we notify owners.",
+            "adaptive_topic_parameters": {
+                "must_include": [
+                    "purpose and required notice"
+                ],
+                "must_avoid": [
+                    "Discussion of limits, which are covered elsewhere."
+                ],
+                "search_terms_reference": [
+                    "assessment liability begins",
+                    "common expense liability allocated",
+                    "statement of assessments due",
+                    "assessments payable in installments",
+                    "surplus funds common expenses",
+                    "delivery of notice to unit owners",
+                    "assessment for common expenses shall be",
+                    "common expense assessment",
+                    "notice of assessment",
+                    "assessments levied",
+                    "allocated interests"
+                ],
+                "topic_description_reference": "Assessments purpose and notice requirements"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.6,
+            "ai_self_confidence_reason": "The excerpts directly support the condominium cost-allocation and no-exemption points, but they contain no notice requirements, so the notice guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:33:28-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_dac2b724d43e9fe34e0c",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:33:49-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "assessments/special_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/assessments/special_assessment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 70-23-504 (Unit Ownership Act, Title 70, ch. 23), maintenance and improvement of common elements",
+                    "consulted_at": "2026-10-02T20:33:12-07:00",
+                    "source_index": 1,
+                    "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                    "snapshot_hash": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
+                    "notes": "The only esign.com page I retrieved is a PDF of the whole Unit Ownership Act (condominiums), not a page for this one section. The retrieved text of \u00a7 70-23-504(1) says maintenance, repair and replacement of common elements, and additions or improvements to them, are done only as provided in the bylaws. It sets no special-assessment procedure, cap, notice rule or member-vote trigger. The retrieved excerpts also show a lien for unpaid common expenses (section number not visible in the excerpt) and \u00a7 70-23-308 on bylaw contents. Neither excerpt covers special assessments, and the excerpts were truncated. I found no Montana provision in the retrieved text that governs special assessments directly. Those rules appear to be left to each association's bylaws and declaration. I did not retrieve anything on non-condominium HOAs or on Title 35 nonprofit corporations.",
+                    "topic_keys": [
+                        "assessments/special_assessment_procedures"
+                    ]
+                }
+            ],
+            "previous_text": "A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether a member vote is required.\n\nDo the threshold analysis first. Many states, and most well-drafted governing documents, limit what a board may levy without owner approval, often as a percentage of the annual budget. Determine before announcing anything whether the amount we need falls under our {docs_abbrev} limit and under the statutory limit, and follow whichever is stricter.\n\nExplain why reserves are not covering it. Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, and the board's deliberation. If the assessment is later challenged, that file is the defense. Confirm the current notice, approval, and collection requirements in {state} before proceeding.",
+            "canonical_text": "A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether a member vote is required.\n\nDo the threshold analysis first. Many states, and most well-drafted governing documents, limit what a board may levy without owner approval, often as a percentage of the annual budget. Determine before announcing anything whether the amount we need falls under our {docs_abbrev} limit and under the statutory limit, and follow whichever is stricter.\n\nExplain why reserves are not covering it. Members reasonably ask that question, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, and the board's deliberation. If the assessment is later challenged, that file is the defense. Confirm the current notice, approval, and collection requirements in {state} before proceeding.",
+            "superseded_record_id": "",
+            "recommended_text": "A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether a member vote is required.\n\nDo the threshold analysis first. Many governing documents limit what a board may levy without owner approval, often as a percentage of the annual budget. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act says that maintenance, repair, and replacement of the common elements, and any additions or improvements to them, may be carried out only as provided in our bylaws (Mont. Code Ann. \u00a7 70-23-504(1)). That makes our bylaws, read together with the declaration, the controlling source for how we fund that work, including any cap on board-levied assessments and any owner vote required.\", \"The Unit Ownership Act provisions on common-element work apply to condominiums, so for ours the {docs_abbrev} are the starting point for any cap on board-levied assessments and any owner vote required.\")}\n\nBefore announcing anything, confirm whether the amount we need falls within those limits. Also check whether any other Montana statute imposes its own limit, notice, or vote requirement. If more than one limit applies, follow the stricter one. If the amount exceeds what the board may approve alone, schedule the owner vote the documents call for before levying.\n\n{ifThen(hasText(lowerCase(assn_type), \"condo\"), \"When members ask whether they can opt out, the answer is in the Act. No owner can avoid a share of common expenses by giving up use of the common elements or by abandoning the unit (\u00a7 70-23-505). \")}Explain why reserves are not covering the cost. Members reasonably ask that question. A clear answer does more to preserve confidence than procedural correctness alone. That answer might be an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, and the minutes reflecting the board's deliberation and vote. If the assessment is later challenged, that file is our defense. Confirm current notice, approval, and collection requirements under Montana law and our governing documents before proceeding.",
+            "accepted_text": "A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether a member vote is required.\n\nDo the threshold analysis first. Many governing documents limit what a board may levy without owner approval, often as a percentage of the annual budget. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act says that maintenance, repair, and replacement of the common elements, and any additions or improvements to them, may be carried out only as provided in our bylaws (Mont. Code Ann. \u00a7 70-23-504(1)). That makes our bylaws, read together with the declaration, the controlling source for how we fund that work, including any cap on board-levied assessments and any owner vote required.\", \"The Unit Ownership Act provisions on common-element work apply to condominiums, so for ours the {docs_abbrev} are the starting point for any cap on board-levied assessments and any owner vote required.\")}\n\nBefore announcing anything, confirm whether the amount we need falls within those limits. Also check whether any other Montana statute imposes its own limit, notice, or vote requirement. If more than one limit applies, follow the stricter one. If the amount exceeds what the board may approve alone, schedule the owner vote the documents call for before levying.\n\n{ifThen(hasText(lowerCase(assn_type), \"condo\"), \"When members ask whether they can opt out, the answer is in the Act. No owner can avoid a share of common expenses by giving up use of the common elements or by abandoning the unit (\u00a7 70-23-505). \")}Explain why reserves are not covering the cost. Members reasonably ask that question. A clear answer does more to preserve confidence than procedural correctness alone. That answer might be an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting.\n\nKeep the supporting material: bids, engineering reports, insurance correspondence, and the minutes reflecting the board's deliberation and vote. If the assessment is later challenged, that file is our defense. Confirm current notice, approval, and collection requirements under Montana law and our governing documents before proceeding.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 400,
+                "must_include": [
+                    "any special assessment limits, considering both statutes and governing documents"
+                ],
+                "must_avoid": [
+                    "material unrelated to special assessments"
+                ],
+                "search_terms_reference": [
+                    "capital improvement assessment",
+                    "assessment in excess of",
+                    "emergency special assessment",
+                    "vote of owners required for assessment",
+                    "one-time assessment",
+                    "extraordinary expense assessment",
+                    "special assessment notice and meeting",
+                    "special assessment",
+                    "levy a special assessment",
+                    "unbudgeted expense"
+                ],
+                "topic_description_reference": "Special assessment authority, process, limits and member-vote triggers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.6,
+            "ai_self_confidence_reason": "The excerpts support the bylaws-control rule and the no-waiver rule for condominiums, but they contain no Montana special assessment cap or vote statute, so limit guidance is framed as document-driven best practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:33:49-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_eea3e6fa357d087bbb72",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:34:09-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "disclosures/general_disclosures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/general_disclosures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 70-23-606 (Unit Ownership Act): Records of receipts and expenditures affecting common elements -- inspection",
+                    "consulted_at": "2026-10-02T20:33:49-07:00",
+                    "source_index": 2,
+                    "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                    "snapshot_hash": "ddbc02ab2c4dc697b1eac906a724ca4b03db0db566d00107c52e3508c223a627",
+                    "notes": "The retrieved page is a PDF of all of Title 70, ch. 23 (Unit Ownership Act, condominiums) hosted on esign.com. It is not a page for the single section, and esign.com is a forms publisher, so I could not confirm it is an official code publisher. Section 70-23-606 requires the manager to keep detailed, chronological records of receipts and expenditures affecting the common elements. Under it, unit owners can examine those records and the supporting vouchers and receipts at the manager's place of business at convenient hours on weekdays. It covers only the member-inspection part of the topic. It has no annual budget, financial statement, assessment-increase notice, reserve study, or insurance disclosure requirement. I found no general Montana HOA statute with those duties. I did not retrieve anything under Title 35, ch. 15, so I cannot say whether it contains a relevant provision. Section 70-23-613, which I saw cited only on an esign.com summary page, covers disclosures to buyers on resale, which is excluded from this topic.",
+                    "topic_keys": [
+                        "disclosures/general_disclosures"
+                    ]
+                }
+            ],
+            "previous_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.",
+            "canonical_text": "Most US state common-interest statutes require associations to provide members with one or more annual disclosures. Although the contents vary, the typical package includes:\n\n- **Operating budget** for the upcoming fiscal year, with comparison to the prior year;\n- **Reserve study summary** or equivalent, showing reserve balances, contributions, and projected funding adequacy;\n- **Insurance summary**, identifying the carriers, coverage limits, deductibles, and any material gaps;\n- **Assessment and collection policy**, including the schedule of fines and the procedure for late payments and liens;\n- **Dispute resolution procedures** (internal dispute resolution and any pre-litigation alternative dispute resolution requirements);\n- **Notice and electronic-delivery preferences** that members may elect.\n\nMember-record inspection rights are typically separate from the annual disclosure: members may, on request and within statutory timeframes, inspect or obtain copies of specified records, subject to reasonable redaction. Personal information about other members, attorney-client privileged material, and certain personnel matters are typically excluded from the inspection right.\n\nBecause deadlines, delivery methods, and the precise content list vary substantially by state, associations should confirm the current requirements with counsel and document each annual disclosure in the association's records.",
+            "superseded_record_id": "",
+            "recommended_text": "Montana's Unit Ownership Act imposes a records-and-inspection duty rather than a detailed annual disclosure package. Under Mont. Code Ann. \u00a7 70-23-606, the manager must keep detailed, accurate records, in chronological order, of the receipts and expenditures affecting the common elements. The records must itemize maintenance and repair expenses and any other expenses incurred. Those records, along with the vouchers authorizing payments (the approvals behind each check or transfer) and the receipts for payments, must be available for unit owners to examine at the manager's place of business at convenient weekday hours.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, this duty applies to us directly.\", \"The Unit Ownership Act governs condominiums, so this section does not directly bind us. Following it is still sound practice, and our owners will reasonably expect the same transparency.\")}\n\nTo meet this standard, the board should make sure that:\n\n- Whoever serves as our manager keeps a running, chronological ledger of all money received and spent on the common elements, with maintenance and repair costs itemized separately from other expenses.\n- Payment approvals and receipts are filed with the ledger so each entry can be traced to its supporting paperwork.\n- The location and weekday hours for owner review are set, published to owners, and kept convenient.\n- Each inspection request is logged with the date received and the date the owner reviewed the records.\n\nSection 70-23-606 does not itself require an annual mailing. As best practice, though, we should also give owners these items each year:\n\n- The operating budget for the coming fiscal year, compared with the prior year.\n- A year-end summary of income and expenses.\n- A reserve summary showing balances, contributions, and planned major repairs.\n- An insurance summary listing carriers, coverage limits, and deductibles.\n- Our assessment collection policy, including late fees and lien procedures.\n- Advance written notice of any change in regular assessments.\n\nOur declaration and bylaws may add disclosure duties, content requirements, or deadlines. The board should follow them, confirm current requirements with counsel, and keep a dated copy of each disclosure and its delivery method in the association's records.",
+            "accepted_text": "Montana's Unit Ownership Act imposes a records-and-inspection duty rather than a detailed annual disclosure package. Under Mont. Code Ann. \u00a7 70-23-606, the manager must keep detailed, accurate records, in chronological order, of the receipts and expenditures affecting the common elements. The records must itemize maintenance and repair expenses and any other expenses incurred. Those records, along with the vouchers authorizing payments (the approvals behind each check or transfer) and the receipts for payments, must be available for unit owners to examine at the manager's place of business at convenient weekday hours.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, this duty applies to us directly.\", \"The Unit Ownership Act governs condominiums, so this section does not directly bind us. Following it is still sound practice, and our owners will reasonably expect the same transparency.\")}\n\nTo meet this standard, the board should make sure that:\n\n- Whoever serves as our manager keeps a running, chronological ledger of all money received and spent on the common elements, with maintenance and repair costs itemized separately from other expenses.\n- Payment approvals and receipts are filed with the ledger so each entry can be traced to its supporting paperwork.\n- The location and weekday hours for owner review are set, published to owners, and kept convenient.\n- Each inspection request is logged with the date received and the date the owner reviewed the records.\n\nSection 70-23-606 does not itself require an annual mailing. As best practice, though, we should also give owners these items each year:\n\n- The operating budget for the coming fiscal year, compared with the prior year.\n- A year-end summary of income and expenses.\n- A reserve summary showing balances, contributions, and planned major repairs.\n- An insurance summary listing carriers, coverage limits, and deductibles.\n- Our assessment collection policy, including late fees and lien procedures.\n- Advance written notice of any change in regular assessments.\n\nOur declaration and bylaws may add disclosure duties, content requirements, or deadlines. The board should follow them, confirm current requirements with counsel, and keep a dated copy of each disclosure and its delivery method in the association's records.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations.",
+                "search_terms_reference": [
+                    "annual budget delivered to members",
+                    "financial statement made available to members",
+                    "notice of increase in periodic assessment",
+                    "reserve study summary provided annually",
+                    "insurance coverage summary furnished to members",
+                    "inspection of books and records upon written request",
+                    "annual report of receipts and expenditures",
+                    "written notice within thirty days of adoption",
+                    "annual disclosure",
+                    "financial disclosure",
+                    "annual report to members"
+                ],
+                "topic_description_reference": "Required disclosures and deadlines, including any required annual, assessment, those requested by members, or other. Don't include resale disclosures as they are covered separately."
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.72,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "The \u00a7 70-23-606 claims are directly supported by the excerpt, but the condominium applicability rests on the Act's title and the annual items are framed only as best practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:34:09-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_5520903b2e506d2625da",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:34:33-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "disclosures/resale_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/resale_disclosure.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 70-23-611 (Unit Ownership Act, Title 70, ch. 23) \u2014 Joint liability of grantor and grantee for unpaid common expenses",
+                    "consulted_at": "2026-10-02T20:33:49-07:00",
+                    "source_index": 3,
+                    "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                    "snapshot_hash": "4a5a6ae98069142df000147aba36359d5e600155d39733f96197490ef0b4f08d",
+                    "notes": "The retrieved text of \u00a7 70-23-611 says that on a prospective purchaser's request, the manager must make and deliver a statement of unpaid charges against the prospective grantor. The grantee is not liable, and the unit is not subject to a lien, for unpaid charges above the amount in that statement. This covers only the unpaid-assessment statement. It does not cover a full resale package, a fee, a deadline, litigation or violation disclosures, or a right to cancel. The esign.com page is a PDF of the whole Unit Ownership Act (condominiums only), not a page for the single section. The search snippet also showed a separate provision, in a section whose number I could not read, requiring the seller or the seller's agent to give a prospective buyer certain documents before a buy-sell agreement is signed. I could not confirm its text or section number. I found no Montana provision requiring resale disclosure for non-condominium HOAs, and the Title 35, ch. 15 reference in the query was not verified.",
+                    "topic_keys": [
+                        "disclosures/resale_disclosure"
+                    ]
+                }
+            ],
+            "previous_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
+            "canonical_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
+            "superseded_record_id": "",
+            "recommended_text": "{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act sets the ground rules for what happens when an owner sells.\", \"Montana's Unit Ownership Act governs condominiums rather than associations like ours, but its resale provisions are a sound model for how we handle sales.\")} Two of its provisions shape our role.\n\n*Statement of unpaid charges.* The Act provides that a buyer is jointly and severally liable with the seller for the seller's unpaid share of common expenses up to the date of sale. \"Jointly and severally\" means we may collect the full amount from either party, and the buyer may then recover it from the seller. When a prospective purchaser asks, the manager must prepare and deliver a statement of the seller's unpaid charges (Mont. Code Ann. \u00a7 70-23-611).\n\nThat statement is binding. The buyer is not liable for more than the amount shown, and the unit cannot be subject to a lien for any unpaid charges beyond it. If we understate the balance, we lose the right to collect the difference from the buyer or the unit and can pursue only the seller. Before releasing any statement, reconcile it against the current ledger, including late fees and any special assessment installments.\n\n*Documents before the buy-sell agreement.* The duty to furnish documents falls on the seller, not on us. Even so, sellers will look to us for them. On request, the seller or the seller's agent must give the prospective buyer copies of the Unit Ownership Act, our bylaws, and any administrative regulations before the buy-sell agreement is signed. The agreement cannot take effect until 72 hours after the buyer receives them, and during that window the buyer may withdraw without penalty (\u00a7 70-23-613(2)\u2013(3)).\n\nWhen one person or entity, such as a developer, holds a majority of units, the seller must also give a specific notice. It must state that the majority owner adopted the bylaws and regulations and that changes require that owner's approval (\u00a7 70-23-613(1)).\n\nKeeping a current set of these documents ready helps sellers meet their obligations. It also helps keep the 72-hour clock from delaying closings.\n\n*Best-practice package.* Buyers and lenders usually want more than the Act requires. A useful package adds the following:\n\n- our declaration and rules\n- the current budget and financial statements\n- reserve information and an insurance summary\n- the regular assessment and any approved increase\n- any special assessment\n- open violations on the unit\n- any pending litigation\n\nThe excerpts above set no deadline for our response and no fee cap. We should therefore adopt a written turnaround standard and a reasonable preparation fee consistent with our governing documents.\n\n*Make it repeatable.*\n\n- Designate one recipient for resale requests.\n- Keep a dated log of what was delivered, to whom, and when.\n- Refresh the standing document set whenever the budget, rules, or insurance change.\n\nConsult counsel before responding when litigation is pending, a violation is unresolved, or the unpaid-charges figure is disputed.\n\n-",
+            "accepted_text": "{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act sets the ground rules for what happens when an owner sells.\", \"Montana's Unit Ownership Act governs condominiums rather than associations like ours, but its resale provisions are a sound model for how we handle sales.\")} Two of its provisions shape our role.\n\n*Statement of unpaid charges.* The Act provides that a buyer is jointly and severally liable with the seller for the seller's unpaid share of common expenses up to the date of sale. \"Jointly and severally\" means we may collect the full amount from either party, and the buyer may then recover it from the seller. When a prospective purchaser asks, the manager must prepare and deliver a statement of the seller's unpaid charges (Mont. Code Ann. \u00a7 70-23-611).\n\nThat statement is binding. The buyer is not liable for more than the amount shown, and the unit cannot be subject to a lien for any unpaid charges beyond it. If we understate the balance, we lose the right to collect the difference from the buyer or the unit and can pursue only the seller. Before releasing any statement, reconcile it against the current ledger, including late fees and any special assessment installments.\n\n*Documents before the buy-sell agreement.* The duty to furnish documents falls on the seller, not on us. Even so, sellers will look to us for them. On request, the seller or the seller's agent must give the prospective buyer copies of the Unit Ownership Act, our bylaws, and any administrative regulations before the buy-sell agreement is signed. The agreement cannot take effect until 72 hours after the buyer receives them, and during that window the buyer may withdraw without penalty (\u00a7 70-23-613(2)\u2013(3)).\n\nWhen one person or entity, such as a developer, holds a majority of units, the seller must also give a specific notice. It must state that the majority owner adopted the bylaws and regulations and that changes require that owner's approval (\u00a7 70-23-613(1)).\n\nKeeping a current set of these documents ready helps sellers meet their obligations. It also helps keep the 72-hour clock from delaying closings.\n\n*Best-practice package.* Buyers and lenders usually want more than the Act requires. A useful package adds the following:\n\n- our declaration and rules\n- the current budget and financial statements\n- reserve information and an insurance summary\n- the regular assessment and any approved increase\n- any special assessment\n- open violations on the unit\n- any pending litigation\n\nThe excerpts above set no deadline for our response and no fee cap. We should therefore adopt a written turnaround standard and a reasonable preparation fee consistent with our governing documents.\n\n*Make it repeatable.*\n\n- Designate one recipient for resale requests.\n- Keep a dated log of what was delivered, to whom, and when.\n- Refresh the standing document set whenever the budget, rules, or insurance change.\n\nConsult counsel before responding when litigation is pending, a violation is unresolved, or the unpaid-charges figure is disputed.\n\n-",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 500,
+                "search_terms_reference": [
+                    "resale certificate furnished by association",
+                    "documents delivered before closing of sale",
+                    "certificate of unpaid assessments for the unit",
+                    "purchaser right to cancel contract after receipt",
+                    "fee for preparation of resale documents",
+                    "association shall furnish within ten days of written request",
+                    "statement of pending litigation and violations",
+                    "transfer of title to prospective purchaser",
+                    "resale certificate",
+                    "resale disclosure package",
+                    "information required before sale",
+                    "seller disclosure"
+                ],
+                "topic_description_reference": "Documents required at time of unit resale"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "Statutory claims track \u00a7\u00a7 70-23-611 and 70-23-613 directly, but the excerpts may not capture every Montana resale requirement, and applicability depends on condominium status.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:34:33-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_bad68a9a37bf4b603a64",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:34:53-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/quorum.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann \u00a7 70-23-308",
+                    "consulted_at": "2026-10-02T20:34:34-07:00",
+                    "source_index": 6,
+                    "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                    "snapshot_hash": "9a9a9528ca243fb57cf02af90cfa2423e55469aa405a134f4304663723ad9f62",
+                    "notes": "Found by reading the whole document at esign.com.",
+                    "topic_keys": [
+                        "election/quorum"
+                    ]
+                }
+            ],
+            "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "superseded_record_id": "",
+            "recommended_text": "Quorum is the minimum participation required before a meeting of our members can validly elect directors or take an owner vote. Before every annual or special meeting, the board should settle three things in advance: the threshold, what counts toward it, and what we will do if we fall short.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Because ours is a condominium under Montana's Unit Ownership Act, Mont. Code Ann. \u00a7 70-23-308(2) requires our bylaws to state how unit owner meetings are called and what percentage constitutes a quorum. Unless our bylaws set a different percentage, a quorum is a majority as defined in \u00a7 70-23-102.\", \"Our bylaws set the quorum threshold for member meetings, and the board should apply that number exactly as written.\")}\n\nNext, confirm what counts toward quorum. As a matter of best practice, check our bylaws for whether these participants count:\n\n- owners attending in person\n- owners represented by proxy\n- owners voting by written or absentee ballot\n- owners participating electronically\n\nCounting the wrong participants can invalidate an otherwise sound election or vote. Count consistently and before any business begins.\n\nPlan for falling short. Encourage early proxy or ballot returns, and track them so we know before the meeting whether we are close to the threshold. If attendance comes up short, follow the adjournment procedure in our bylaws, including any notice required for the reconvened meeting. Settle that procedure before the meeting so we are not improvising in front of the membership.\n\nFinally, have the secretary record in the minutes:\n\n- the number of owners present in person\n- the number represented by proxy or ballot\n- the threshold applied\n- the basis on which quorum was determined\n\nIf an election or vote is later challenged, that entry is often what resolves it.",
+            "accepted_text": "Quorum is the minimum participation required before a meeting of our members can validly elect directors or take an owner vote. Before every annual or special meeting, the board should settle three things in advance: the threshold, what counts toward it, and what we will do if we fall short.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Because ours is a condominium under Montana's Unit Ownership Act, Mont. Code Ann. \u00a7 70-23-308(2) requires our bylaws to state how unit owner meetings are called and what percentage constitutes a quorum. Unless our bylaws set a different percentage, a quorum is a majority as defined in \u00a7 70-23-102.\", \"Our bylaws set the quorum threshold for member meetings, and the board should apply that number exactly as written.\")}\n\nNext, confirm what counts toward quorum. As a matter of best practice, check our bylaws for whether these participants count:\n\n- owners attending in person\n- owners represented by proxy\n- owners voting by written or absentee ballot\n- owners participating electronically\n\nCounting the wrong participants can invalidate an otherwise sound election or vote. Count consistently and before any business begins.\n\nPlan for falling short. Encourage early proxy or ballot returns, and track them so we know before the meeting whether we are close to the threshold. If attendance comes up short, follow the adjournment procedure in our bylaws, including any notice required for the reconvened meeting. Settle that procedure before the meeting so we are not improvising in front of the membership.\n\nFinally, have the secretary record in the minutes:\n\n- the number of owners present in person\n- the number represented by proxy or ballot\n- the threshold applied\n- the basis on which quorum was determined\n\nIf an election or vote is later challenged, that entry is often what resolves it.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
+                "must_include": [
+                    "Discussion of quorum for elections of directors and member votes"
+                ],
+                "must_avoid": [
+                    "discussion of directors' quorum",
+                    "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses",
+                    "analysis narration or drafting-process commentary",
+                    "tutorial-style HOA type explainers unless legally necessary for the topic",
+                    "branchy narrative prose where expression-safe conditional wording is more accurate"
+                ],
+                "search_terms_reference": [
+                    "quorum",
+                    "quorum requirement",
+                    "present in person or by proxy",
+                    "members entitled to vote",
+                    "percentage of the voting power",
+                    "quorum shall consist of",
+                    "no quorum is required to elect directors",
+                    "one-third of the voting interests",
+                    "adjourned meeting quorum"
+                ],
+                "topic_description_reference": "Quorum thresholds for director elections and owner votes"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.6,
+            "ai_self_confidence_reason": "The excerpt directly supports the condominium bylaw-content and default-majority quorum point, but the counting, adjournment, and minutes guidance is best practice not drawn from the supplied authority.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:34:53-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7a4d63e834e64aa33228",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:35:14-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "rules/amendment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/rules/amendment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann \u00a7 70-23-307",
+                    "consulted_at": "2026-10-02T20:34:53-07:00",
+                    "source_index": 5,
+                    "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                    "snapshot_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
+                    "notes": "Narrowed on 2026-09-30 from: Mont. Code Ann. \u00a7 70-23-307 (Unit Ownership Act, Title 70, ch. 23, part 3). The bylaw-contents text on directors appears to follow this heading in the retrieved PDF. \u2014 The only retrieved page is a chapter-wide PDF of the Unit Ownership Act on esign.com, not a page for one section. It prints the heading 70-23-307 (Bylaws -- adoption, recording, and amendment). Right after it, the text says the bylaws must provide for election of the board 'from among the unit owners', with at least one-third of director terms expiring annually. The extracted text does not show a separate section number for that contents list, so it may be a different section, such as the next one. I did not verify that. The Act's only eligibility rule is that directors are chosen from among unit owners, which is a partial answer to the topic. I found no felony disqualification, self-nomination rule, co-owner rule or term-limit rule in the retrieved text. Montana has no general HOA statute for planned communities, and the Act covers condominiums only. Title 35, ch. 15 (cooperative associations) was not retrieved or checked.",
+                    "topic_keys": [
+                        "rules/amendment_procedures"
+                    ]
+                }
+            ],
+            "previous_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
+            "canonical_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
+            "superseded_record_id": "",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Use the same sequence of notice, comment, and vote whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule and the procedure for doing so.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" Montana's Unit Ownership Act requires our bylaws to set out the method for adopting and amending administrative rules that govern the operation and use of the common elements (Mont. Code Ann. \u00a7 70-23-308(7)). Our bylaws, not board preference, therefore set the procedure. Restrictions on the use of units and common elements that are not in the declaration belong in the bylaws themselves (\u00a7 70-23-308(8)). Changing one of those is a bylaw amendment. It takes effect only after 75% of unit owners approve it and a copy of the amended bylaws, certified by the presiding officer and secretary, is recorded (\u00a7 70-23-307(3)).\")}\n\nA rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board vote, however the vote goes. It requires an amendment with the owner approval our documents specify.\n\n*Keep rules reasonable.* A defensible rule is consistent with our governing documents and applicable law, is reasonably related to a legitimate association purpose, and is applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, flags, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Beyond what our documents require, good practice is to:\n\n- give owners written notice of the proposed rule, typically 30 days before the vote\n- offer a genuine opportunity to comment\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\nCheck whether our documents let owners petition to reconsider or reverse a board-adopted rule. Don't treat adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set rather than a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n-",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Use the same sequence of notice, comment, and vote whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule and the procedure for doing so.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" Montana's Unit Ownership Act requires our bylaws to set out the method for adopting and amending administrative rules that govern the operation and use of the common elements (Mont. Code Ann. \u00a7 70-23-308(7)). Our bylaws, not board preference, therefore set the procedure. Restrictions on the use of units and common elements that are not in the declaration belong in the bylaws themselves (\u00a7 70-23-308(8)). Changing one of those is a bylaw amendment. It takes effect only after 75% of unit owners approve it and a copy of the amended bylaws, certified by the presiding officer and secretary, is recorded (\u00a7 70-23-307(3)).\")}\n\nA rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board vote, however the vote goes. It requires an amendment with the owner approval our documents specify.\n\n*Keep rules reasonable.* A defensible rule is consistent with our governing documents and applicable law, is reasonably related to a legitimate association purpose, and is applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, flags, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Beyond what our documents require, good practice is to:\n\n- give owners written notice of the proposed rule, typically 30 days before the vote\n- offer a genuine opportunity to comment\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\nCheck whether our documents let owners petition to reconsider or reverse a board-adopted rule. Don't treat adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set rather than a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n-",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "adopt amend or repeal rules",
+                    "notice of proposed rule change",
+                    "thirty days before adoption",
+                    "rule becomes effective",
+                    "members may petition for reversal",
+                    "rule adopted at open meeting",
+                    "notice of rule change to members",
+                    "board authority to adopt rules",
+                    "operating rules",
+                    "rule change"
+                ],
+                "topic_description_reference": "Procedural requirements for adopting or amending operating rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.7,
+            "ai_self_confidence_reason": "The condominium bylaw and amendment claims come directly from the supplied \u00a7\u00a7 70-23-307 and -308 excerpts, but the notice and comment steps are framed as best practice without statutory support.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:35:14-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ],
+    "updated_at": "2026-10-02T20:35:14-07:00",
+    "sources_fingerprint": "3ac348de3eb123112d811f91cb139e50d5384db0f7a91c8975cff3be78107280",
+    "evidence_fingerprint": "8db30d6b3bf4fd31b3438d3709e093453bd3b87a8b81c286c1cd3284b3c27102"
 }

@@ -350,7 +350,7 @@
     },
     "us/de": {
         "template": "https://delcode.delaware.gov/title25/c0{head_padded}/sc03",
-        "support": 7,
+        "support": 13,
         "method": "inferred_from_stored_official_urls",
         "human_confirmed": false,
         "proof": {
@@ -358,14 +358,14 @@
             "reasons": [],
             "tests": [
                 {
-                    "citation": "25 Del. C. \u00a7 81-320(a) (Delaware Uniform Common Interest Ownership Act, Rules)",
-                    "section": "81-320",
+                    "citation": "25 Del. C. \u00a7 81-315",
+                    "section": "81-315",
                     "url": "https://delcode.delaware.gov/title25/c081/sc03",
                     "passed": true
                 },
                 {
-                    "citation": "25 Del. C. \u00a7 81-308A(c) (Delaware Uniform Common Interest Ownership Act, Executive board meeting)",
-                    "section": "81-308A",
+                    "citation": "25 Del. C. \u00a7 81-311",
+                    "section": "81-311",
                     "url": "https://delcode.delaware.gov/title25/c081/sc03",
                     "passed": true
                 }
@@ -375,11 +375,11 @@
             ],
             "chapter_wide": true,
             "index_passed": false,
-            "checked_at": "2026-09-30T10:22:17-07:00"
+            "checked_at": "2026-10-02T18:13:32-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T10:22:18-07:00",
-            "evidence": 21,
+            "on": "2026-10-02T18:13:33-07:00",
+            "evidence": 27,
             "ai_used": false
         }
     },
@@ -506,11 +506,11 @@
             "reasons": [
                 "No consistent pattern could be inferred from the stored links."
             ],
-            "checked_at": "2026-09-30T18:42:40-07:00"
+            "checked_at": "2026-10-02T20:14:24-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T18:42:40-07:00",
-            "evidence": 21,
+            "on": "2026-10-02T20:14:24-07:00",
+            "evidence": 23,
             "ai_used": true
         }
     },
@@ -522,32 +522,26 @@
         "ai_notes": "The proven section template is returned unchanged. The index page for Title 33, Chapter 31 (Maine Condominium Act) is https://legislature.maine.gov/statutes/33/title33ch31sec0.html. It is a table of contents grouped by article, and the Title 33 index links to it. I only saw part of the page in search results, so I did not confirm that it lists every section. The examples give no chapter value, so",
         "human_confirmed": false,
         "proof": {
-            "passed": true,
+            "passed": false,
             "reasons": [
-                "The chapter index did not list 1603-118, so it is not used."
+                "The pattern did not build a page displaying 1603-102 (https://legislature.maine.gov/statutes/33/title33sec1603-102.html)."
             ],
             "tests": [
                 {
-                    "citation": "33 M.R.S. \u00a7 1603-118 (Maine Condominium Act), Association records",
-                    "section": "1603-118",
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-118.html",
-                    "passed": true
-                },
-                {
-                    "citation": "33 M.R.S. \u00a7 1603-108 (Maine Condominium Act, Title 33, Chapter 31, Article 3) \u2013 Meetings",
-                    "section": "1603-108",
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-108.html",
-                    "passed": true
+                    "citation": "33 M.R.S. \u00a7 1603-102",
+                    "section": "1603-102",
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
+                    "passed": false
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-30T19:45:12-07:00"
+            "checked_at": "2026-10-02T17:40:48-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T19:45:12-07:00",
-            "evidence": 26,
+            "on": "2026-10-02T17:41:13-07:00",
+            "evidence": 27,
             "ai_used": true
         }
     },
@@ -591,24 +585,24 @@
     },
     "us/mo": {
         "template": "https://revisor.mo.gov/main/OneSection.aspx?section={section}",
-        "support": 12,
+        "support": 15,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "The section template is unchanged. Section numbers are used verbatim, for example 448.4-109 and 355.416. I did not retrieve a whole-chapter page on revisor.mo.gov. The searches returned only partial-range pages (OneChapterRng.aspx?tb1=...), and each of those lists just part of a chapter. A chapter-wide page may exist, but I did not verify it, so index_template is blank.",
+        "ai_notes": "The section template is unchanged. The search only returned partial range pages (OneChapterRng.aspx?tb1=...), and each of those lists just part of a chapter. I did not retrieve a full-chapter page that lists every section, so index_template is empty.",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Mo. Rev. Stat. \u00a7 448.3-103 (Executive board members and officers), subsection 1 (standard of care)",
-                    "section": "448.3-103",
-                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-103",
+                    "citation": "Mo. Rev. Stat. \u00a7 448.2-111 (Alterations of units)",
+                    "section": "448.2-111",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111",
                     "passed": true
                 },
                 {
-                    "citation": "Mo. Rev. Stat. \u00a7 355.376 (Nonprofit Corporation Law \u2013 Regular and special meetings), subsection 3",
-                    "section": "355.376",
-                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.376",
+                    "citation": "Mo. Rev. Stat. \u00a7 355.426 (Missouri Nonprofit Corporation Law, director liability for unlawful distributions; subsection 3 reliance on information, reports and experts)",
+                    "section": "355.426",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.426",
                     "passed": true
                 },
                 {
@@ -625,11 +619,11 @@
             ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-30T23:26:27-07:00"
+            "checked_at": "2026-10-02T20:25:06-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T23:26:27-07:00",
-            "evidence": 22,
+            "on": "2026-10-02T20:25:06-07:00",
+            "evidence": 25,
             "ai_used": true
         }
     },
@@ -682,12 +676,12 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 47-10-02.3 (https://ndlegis.gov/cencode/t47c33.pdf)."
+                "The pattern did not build a page displaying 47-04.1-07 (https://ndlegis.gov/cencode/t47c33.pdf)."
             ],
             "tests": [
                 {
-                    "citation": "N.D. Cent. Code \u00a7 47-10-02.3 (Required disclosures - Seller to provide)",
-                    "section": "47-10-02.3",
+                    "citation": "N.D. Cent. Code \u00a7 47-04.1-07",
+                    "section": "47-04.1-07",
                     "url": "https://ndlegis.gov/cencode/t47c33.pdf",
                     "passed": false
                 }
@@ -695,11 +689,114 @@
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-01T00:26:05-07:00"
+            "checked_at": "2026-10-02T17:43:47-07:00"
         },
         "attempt": {
-            "on": "2026-10-01T00:26:12-07:00",
-            "evidence": 15,
+            "on": "2026-10-02T17:43:54-07:00",
+            "evidence": 23,
+            "ai_used": true
+        }
+    },
+    "us/wv": {
+        "template": "https://code.wvlegislature.gov/{section}/",
+        "support": 16,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://code.wvlegislature.gov/{parent}/",
+        "ai_notes": "Section pages are /{section}/. The article page, e.g. /36B-3/, is a table of contents of that article's sections. {parent} is the section minus its last segment, so 36B-3-103 gives 36B-3. The chapter page /36B/ lists only articles, not sections, so it does not qualify. I only saw a truncated search snippet of /36B-3/ (it showed 101, 102, 103 and 119), so I did not check that every section is liste",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "W. Va. Code \u00a7 36B-1-112 (Obligation of good faith)",
+                    "section": "36B-1-112",
+                    "url": "https://code.wvlegislature.gov/36B-1-112/",
+                    "passed": true
+                },
+                {
+                    "citation": "W. Va. Code \u00a7 31E-7-708(e)-(g) (West Virginia Nonprofit Corporation Act, conduct of member meetings; remote communication)",
+                    "section": "31E-7-708",
+                    "url": "https://code.wvlegislature.gov/31E-7-708/",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                "36b",
+                "31e"
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-10-02T17:54:37-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T17:54:41-07:00",
+            "evidence": 20,
+            "ai_used": true
+        }
+    },
+    "us/wy": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-02T18:06:41-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T18:06:41-07:00",
+            "evidence": 13,
+            "ai_used": true
+        }
+    },
+    "us/sd": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-02T21:12:04-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T21:12:04-07:00",
+            "evidence": 9,
+            "ai_used": true
+        }
+    },
+    "us/wi": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 181.1021 (https://docs.legis.wisconsin.gov/statutes/statutes/181/1021)."
+            ],
+            "tests": [
+                {
+                    "citation": "Wis. Stat. \u00a7 703.20(1)(a)1.\u20132. (Association records; inspection by unit owners; financial audits). A condominium association must keep minutes of association and board meetings for at least 6 years, and must keep records of actions taken without a meeting for at least 6 years. Owner inspection and copying of records is covered in sub. (1g).",
+                    "section": "703.20",
+                    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/20",
+                    "passed": true
+                },
+                {
+                    "citation": "Wis. Stat. \u00a7 710.18(4) (Homeowners' associations; regulation) \u2013 Notice of association meetings required",
+                    "section": "710.18",
+                    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/710/18",
+                    "passed": true
+                },
+                {
+                    "citation": "Wis. Stat. \u00a7 181.1021",
+                    "section": "181.1021",
+                    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/1021",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-02T23:32:37-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T23:32:50-07:00",
+            "evidence": 20,
             "ai_used": true
         }
     }

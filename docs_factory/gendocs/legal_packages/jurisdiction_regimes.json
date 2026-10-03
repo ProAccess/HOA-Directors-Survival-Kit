@@ -11,7 +11,9 @@
         "match.section_prefixes": "Use where several acts share one chapter and chapter matching cannot separate them (Virginia title 55.1).",
         "overlays": "Acts that apply IN ADDITION to the selected regime rather than instead of it, typically the nonprofit corporation act for an incorporated association.",
         "default_regime": "Which regime an unqualified search has historically drifted to. Recorded so silent default bias is visible rather than invisible.",
-        "verified": "false until a qualified reviewer confirms the acts, dates and boundaries."
+        "verified": "false until a qualified reviewer confirms the acts, dates and boundaries.",
+        "citation_profile": "How this state cites, read by citation_profile.php. heading_prefixes: what its pages print before a section number (IC, NRS). act_prefix: regex for the act a section sits under (765 ILCS 160/), with act_prefix_replacement standing in for it when section numbers are read. code_names: label => regex, to tell same-numbered chapters of different codes apart.",
+        "match.acts": "Act identities as the state's act_prefix reads them (e.g. '765 ILCS 160'); needs citation_profile.act_prefix."
     },
     "jurisdictions": {
         "us/or": {
@@ -140,7 +142,12 @@
             "known_thresholds": "CONFIRMED FROM STATUTE 2026-09-13: ORS 94.550 defines a Class I planned community as one that contains at least 13 lots (or in which the declarant reserved the right to exceed 12) AND has an estimated annual assessment, including reserves under ORS 94.595, exceeding $10,000 for all lots or $100 per lot. Lot count and budget are therefore BOTH statutory thresholds in Oregon, not merely observed model behaviour. ORS 94.570 governs applicability. Measured: an 8-lot association pulled in 94.570 and 94.550(3), consistent with falling outside Class I, where 30-lot and 400-lot associations did not.",
             "notes": "Measured 2026-09-13: 25 of 25 stored sources bundle chapters 94 and 100. Regime-qualified discovery returned 5/5 clean on each side. NAMING CAVEAT: neither ORS chapter 94 nor chapter 100 contains a statutory short title ('cited as') provision, so 'Oregon Planned Community Act' and 'Oregon Condominium Act' are conventional usage rather than enacted names. Contrast Alabama, where 35-20-1 states its short title expressly. The labels are still safe to use in qualifier text, but should not be treated as statutory titles.",
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-13T19:19:51-07:00"
+            "verified_on": "2026-09-13T19:19:51-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "ORS"
+                ]
+            }
         },
         "us/fl": {
             "label": "Florida",
@@ -354,7 +361,12 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-25T19:40:32-07:00"
+            "verified_on": "2026-09-25T19:40:32-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "F.S."
+                ]
+            }
         },
         "us/wa": {
             "label": "Washington",
@@ -531,7 +543,13 @@
             ],
             "notes": "Measured 2026-09-13: regime-qualified discovery returned 4/4 clean on each of WUCIOA and the legacy HOA Act. The UNQUALIFIED baseline silently flipped between 64.38 and 64.90 depending on the topic, so there is no single default to correct for.",
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-26T18:10:22-07:00"
+            "verified_on": "2026-09-26T18:10:22-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "RCW",
+                    "HTMLPDF"
+                ]
+            }
         },
         "us/tx": {
             "label": "Texas",
@@ -781,7 +799,13 @@
                 }
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-28T18:25:39-07:00"
+            "verified_on": "2026-09-28T18:25:39-07:00",
+            "citation_profile": {
+                "code_names": {
+                    "BusOrgs": "Bus\\.?\\s*Orgs?",
+                    "Prop": "Prop(erty)?\\.?\\s*Code"
+                }
+            }
         },
         "us/va": {
             "label": "Virginia",
@@ -1202,7 +1226,12 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-26T17:18:32-07:00"
+            "verified_on": "2026-09-26T17:18:32-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "NRS"
+                ]
+            }
         },
         "us/az": {
             "label": "Arizona",
@@ -1895,7 +1924,12 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-24T17:31:22-07:00"
+            "verified_on": "2026-09-24T17:31:22-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "G.S."
+                ]
+            }
         },
         "us/al": {
             "label": "Alabama",
@@ -2731,7 +2765,13 @@
                 }
             ],
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-13T19:19:52-07:00"
+            "verified_on": "2026-09-13T19:19:52-07:00",
+            "citation_profile": {
+                "code_names": {
+                    "Civ": "Civ(il)?\\.?\\s*Code",
+                    "Corp": "Corp(orations?)?\\.?\\s*Code"
+                }
+            }
         },
         "us/ar": {
             "label": "Arkansas",
@@ -4738,6 +4778,9 @@
                     "match": {
                         "section_prefixes": [
                             "1-"
+                        ],
+                        "acts": [
+                            "765 ILCS 160"
                         ]
                     },
                     "covers_association_types": [
@@ -4780,6 +4823,9 @@
                         "citation_patterns": [
                             "\\b605\\s*/",
                             "Condominium Property Act"
+                        ],
+                        "acts": [
+                            "765 ILCS 605"
                         ]
                     },
                     "covers_association_types": [
@@ -4935,7 +4981,11 @@
                 }
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T13:43:59-07:00"
+            "verified_on": "2026-09-30T13:43:59-07:00",
+            "citation_profile": {
+                "act_prefix": "\\b\\d{1,4}\\s+ILCS\\s+\\d{1,5}\\b(?:\\s*\\/\\s*)?",
+                "act_prefix_replacement": "ILCS "
+            }
         },
         "us/in": {
             "label": "us/in",
@@ -5159,7 +5209,12 @@
                 }
             },
             "verified_by": "person:1",
-            "verified_on": "2026-10-01T10:16:38-07:00"
+            "verified_on": "2026-10-01T10:16:38-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "IC"
+                ]
+            }
         },
         "us/ia": {
             "label": "us/ia",
@@ -6581,13 +6636,15 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-09-30T00:53:18-07:00",
-                "transient": true,
+                "at": "2026-10-02T15:29:48-07:00",
+                "transient": false,
                 "blockers_plain": [
-                    "Condominium Act (Real Property Law Article 9-B) has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                    "Condominium Act (Real Property Law Article 9-B) has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
+                    "Not-for-Profit Corporation Law (\"N-PCL\"), Consolidated Laws Chapter 35 has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "condominium": "unreachable"
+                    "condominium": "unreadable",
+                    "nonprofit_corp": "unreadable"
                 }
             },
             "overlays": [
@@ -6618,14 +6675,23 @@
                                 "detail": "could not fetch https://www.nysenate.gov/legislation/laws/NPC/103"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T20:54:58-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://www.nysenate.gov/legislation/laws/NPC/103 (the site refuses automated reading (HTTP 403)). No code publisher's page proved it either: The quote was not found on https://codes.findlaw.com/ny/notforprofit-corporation-law/npc-sect-103/ (the site refuses automated reading (HTTP 403)).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 }
             ]
         },
         "us/tn": {
             "label": "Tennessee",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -6735,12 +6801,15 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-09-30T01:01:59-07:00",
+                "at": "2026-10-02T17:44:18-07:00",
                 "transient": false,
                 "blockers_plain": [
-                    "No governing acts are recorded for this state yet, so there is nothing to confirm."
+                    "Nothing has been recorded showing that Tennessee Nonprofit Corporation Act applies to associations in this state."
                 ],
-                "acts": []
+                "acts": {
+                    "condominium": "confirmed",
+                    "nonprofit_corp": "no_evidence"
+                }
             },
             "overlays": [
                 {
@@ -6755,7 +6824,30 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.6,
-                    "evidence": []
+                    "evidence": [
+                        {
+                            "claim": "Tennessee Nonprofit Corporation Act",
+                            "authority": "Tenn. Code Ann. § 48-51-104",
+                            "url": "https://channelpointehoa.org/phocadownload/tnca.pdf",
+                            "quote": "The provisions of chapters 51-68 of this title shall apply to every nonprofit corporation now existing or hereafter formed",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "secondary",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T17:44:41-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    }
                 }
             ],
             "acceptance_withdrawn": [
@@ -6765,7 +6857,9 @@
                     "withdrawn_by": "person:1",
                     "withdrawn_on": "2026-10-01T17:47:16-07:00"
                 }
-            ]
+            ],
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-02T17:44:41-07:00"
         },
         "us/sd": {
             "label": "us/sd",
@@ -7402,7 +7496,16 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known; not verified because the text of § 7-6.1-2 was not retrieved",
                     "qualifier": "",
                     "bootstrap_status": "incomplete",
-                    "bootstrap_confidence": 0.6
+                    "bootstrap_confidence": 0.6,
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T17:44:10-07:00",
+                        "found": false,
+                        "reason": "I could not retrieve the text of R.I. Gen. Laws § 7-6.1-2 from an official source. The official chapter index (webserver.rilegislature.gov/Statutes/TITLE7/7-6.1/INDEX.htm) lists § 7-6.1-2 as 'Applicability of chapter — Amendment of articles of incorporation to comply with chapter'. The only page I retrieved with the section text was a Justia copy (2020 edition), which is not an official government No code publisher's page proved it either: The quote was not found on https://law.justia.com/codes/rhode-island/2020/title-7/chapter-7-6-1/section-7-6-1-2/ (the site refuses automated reading (HTTP 403)).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    }
                 }
             ],
             "bootstrap": {
@@ -8865,15 +8968,15 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-09-30T23:43:16-07:00",
-                "transient": true,
+                "at": "2026-10-02T15:29:49-07:00",
+                "transient": false,
                 "blockers_plain": [
-                    "Mississippi Condominium Law has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "Mississippi Nonprofit Corporation Act has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                    "Mississippi Condominium Law has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
+                    "Mississippi Nonprofit Corporation Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "condominium": "unreachable",
-                    "nonprofit_corp": "unreachable"
+                    "condominium": "unreadable",
+                    "nonprofit_corp": "unreadable"
                 }
             },
             "overlays": [
@@ -8902,7 +9005,16 @@
                                 "detail": "could not fetch https://law.justia.com/codes/mississippi/title-79/chapter-11/mississippi-nonprofit-corporation-act/section-79-11-149/"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T12:17:35-07:00",
+                        "found": false,
+                        "reason": "No qualifying official page was retrieved. The clearest provision is Miss. Code Ann. § 79-11-149 (Activities for which corporations may be organized). It says corporations may be organized under Section 79-11-101 et seq. for any lawful activity, and it limits that for activities regulated by other statutes. I saw it only on Justia (law.justia.com), which is a private publisher and not an official  No code publisher's page proved it either: I could not verify a provision on a permitted publisher page. The Mississippi Nonprofit Corporation Act (Miss. Code Ann. §§ 79-11-101 to 79-11-407) has no scope section that I could retrieve in full from Justia, FindLaw or Onecle. FindLaw's § 79-11-101 page only gives the short title. The Justia index page lists § 79-11-103 (Amendments and repeals), § 79-11-395 (Application to pre-existing domesti",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 }
             ]
         },
@@ -9682,7 +9794,7 @@
         "us/nj": {
             "label": "us/nj",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -9713,7 +9825,16 @@
                                 "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8b-8/"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T15:21:31-07:00",
+                        "found": false,
+                        "reason": "I could not verify the provision on an official government page. The section that appears to answer the question is N.J.S.A. 46:8B-8. Its last sentence says the Condominium Act applies solely to real property or interests in it that have been subjected to the Act as provided in that section. The only pages that showed that sentence were FindLaw and Justia, which are commercial sites and not offici No code publisher's page proved it either: The quote was not found on https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-8.html/ (could not fetch https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-8.html/).",
+                        "version": 4,
+                        "transient": true,
+                        "retries": 1,
+                        "for_unreadable_proof": true
+                    }
                 },
                 {
                     "key": "planned_community",
@@ -9733,6 +9854,30 @@
                     "bootstrap_confidence": 0.8,
                     "evidence": [
                         {
+                            "claim": "The Planned Real Estate Development Full Disclosure Act",
+                            "authority": "§ N.J.S.A. 45:22A-23(h)",
+                            "url": "https://pub.njleg.gov/bills/2016/PL17/106_.HTM",
+                            "quote": "means any real property situated within the State, whether contiguous or not, which consists of or will consist of, separately owned areas, irrespective of form, be it lots, parcels, units, or interest, and which are offered or disposed of pursuant to a common promotional plan, and providing for common or shared elements or interests in real property.",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T15:20:34-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    },
+                    "superseded_evidence": [
+                        {
                             "claim": "Planned communities and homeowners associations",
                             "authority": "N.J.S.A. 45:22A-23(h) (Definitions: \"Planned real estate development\")",
                             "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/",
@@ -9742,7 +9887,9 @@
                             "verification": {
                                 "status": "unreachable",
                                 "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-45/section-45-22a-23/"
-                            }
+                            },
+                            "superseded_on": "2026-10-02",
+                            "superseded_because": "its page could not be read"
                         }
                     ]
                 },
@@ -9764,6 +9911,30 @@
                     "bootstrap_confidence": 0.6,
                     "evidence": [
                         {
+                            "claim": "The Cooperative Recording Act of New Jersey",
+                            "authority": "P.L.1987, c.381, s.20 (C.46:8D-1 et seq.), as shown in amending bill S348",
+                            "url": "https://pub.njleg.gov/bills/9697/S0500/348_I1.htm",
+                            "quote": "This act applies to all cooperatives created within this State after the effective date of this act",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T15:21:49-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 1,
+                        "for_unreadable_proof": true
+                    },
+                    "superseded_evidence": [
+                        {
                             "claim": "Housing cooperatives",
                             "authority": "N.J.S.A. 46:8D-3 (Definitions, subsection f, \"Cooperative\"). This is a definition, not an applicability provision.",
                             "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/",
@@ -9773,7 +9944,9 @@
                             "verification": {
                                 "status": "unreachable",
                                 "detail": "could not fetch https://law.justia.com/codes/new-jersey/title-46/section-46-8d-3/"
-                            }
+                            },
+                            "superseded_on": "2026-10-02",
+                            "superseded_because": "its page could not be read"
                         }
                     ]
                 }
@@ -9918,19 +10091,19 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-10-01T00:07:37-07:00",
-                "transient": true,
+                "at": "2026-10-02T15:29:30-07:00",
+                "transient": false,
                 "blockers_plain": [
-                    "Condominium Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "The Planned Real Estate Development Full Disclosure Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "The Cooperative Recording Act of New Jersey has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                    "Condominium Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "condominium": "unreachable",
-                    "planned_community": "unreachable",
-                    "cooperative": "unreachable"
+                    "condominium": "unreadable",
+                    "planned_community": "confirmed",
+                    "cooperative": "confirmed"
                 }
-            }
+            },
+            "verified_by": "person:1",
+            "verified_on": "2026-10-02T15:35:59-07:00"
         },
         "us/nm": {
             "label": "us/nm",
@@ -9969,7 +10142,16 @@
                                 "detail": "could not fetch https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T17:41:50-07:00",
+                        "found": false,
+                        "reason": "I could not retrieve an official source, so I left the fields empty. My searches returned only Justia, FindLaw and other private sites. None came from nmonesource.com, nmlegis.gov or another official New Mexico site, and I did not get to run another search. The Justia and FindLaw pages show that the applicability provision of the Condominium Act (47-7A-1 to 47-7D-20 NMSA 1978) is Section 47-7A-2(A No code publisher's page proved it either: The quote was not found on https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-7a-2/ (the site refuses automated reading (HTTP 403)).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 },
                 {
                     "key": "planned_community",
@@ -10003,7 +10185,16 @@
                                 "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/"
                             }
                         }
-                    ]
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T17:42:13-07:00",
+                        "found": false,
+                        "reason": "The quote was not found on https://www.nmlegis.gov/Sessions/19%20Regular/final/SB0150.pdf (PDF read in full but the quote is absent; the law or the document may have changed). No code publisher's page proved it either: The quote was not found on https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-15/ (the site refuses automated reading (HTTP 403)).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    }
                 },
                 {
                     "key": "cooperative",
@@ -10026,6 +10217,30 @@
                     "bootstrap_confidence": 0.6,
                     "evidence": [
                         {
+                            "claim": "Cooperative Association Act",
+                            "authority": "53-4-40 NMSA 1978",
+                            "url": "https://www.nmlegis.gov/sessions/01%20Regular/FinalVersions/SB0331FV.PDF",
+                            "quote": "to secure the benefits of and be bound by the provisions of the Cooperative Association Act",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ],
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T17:42:28-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": true
+                    },
+                    "superseded_evidence": [
+                        {
                             "claim": "Housing cooperatives",
                             "authority": "53-4-2 NMSA 1978 (Who may incorporate)",
                             "url": "https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/",
@@ -10035,7 +10250,9 @@
                             "verification": {
                                 "status": "unreachable",
                                 "detail": "could not fetch https://law.justia.com/codes/new-mexico/chapter-53/article-4/section-53-4-2/"
-                            }
+                            },
+                            "superseded_on": "2026-10-02",
+                            "superseded_because": "its page could not be read"
                         }
                     ]
                 }
@@ -10180,19 +10397,311 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-10-01T00:08:34-07:00",
-                "transient": true,
+                "at": "2026-10-02T17:42:31-07:00",
+                "transient": false,
                 "blockers_plain": [
-                    "Condominium Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "Homeowner Association Act has a passage on file, but the page it cites did not respond, so the passage could not be checked.",
-                    "Cooperative Association Act has a passage on file, but the page it cites did not respond, so the passage could not be checked."
+                    "Condominium Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
+                    "Homeowner Association Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "condominium": "unreachable",
-                    "planned_community": "unreachable",
-                    "cooperative": "unreachable"
+                    "condominium": "unreadable",
+                    "planned_community": "unreadable",
+                    "cooperative": "confirmed"
                 }
             }
+        },
+        "us/wi": {
+            "label": "us/wi",
+            "model": "parallel",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Condominium Ownership Act (Chapter 703, Condominiums)",
+                    "citation_prefix": "Wis. Stat. §§ 703.01–703.38",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 703.01,
+                                "max": 703.38
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Under s. 703.38(1), the chapter applies to all condominiums, whether established before or after August 1, 1978. Existing condominiums need not amend their declaration, bylaws or plat to comply. Some provisions, such as the small-condominium rules in s. 703.365 and the condemnation provision in s. 703.195, apply only to condominiums created after set dates.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.93,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "703.03 Application of chapter",
+                            "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/02",
+                            "quote": "This chapter applies only to property, a sole owner or all of the owners of which submit the property to the provisions of this chapter by duly executing and recording a declaration as provided in this chapter.",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "planned_community",
+                    "label": "Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title",
+                    "citation_prefix": "Wis. Stat. § 710.18",
+                    "match": {
+                        "section_prefixes": [
+                            "710."
+                        ]
+                    },
+                    "covers_association_types": [
+                        "planned_community"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Unverified; none known.",
+                    "qualifier": "",
+                    "bootstrap_status": "incomplete",
+                    "bootstrap_confidence": 0.3,
+                    "evidence_search": {
+                        "attempted_on": "2026-10-02T21:29:19-07:00",
+                        "found": true,
+                        "reason": "",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "evidence": [
+                        {
+                            "claim": "Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title",
+                            "authority": "Wis. Stat. § 710.18(1)(b)",
+                            "url": "https://docs.legis.wisconsin.gov/document/statutes/710.18",
+                            "quote": "“Association” means an entity that is created to manage or regulate, or to enforce covenants and restrictions for, a residential planned community and that consists of members, stockholders, or other owners substantially all of whom are owners of residential lots that are part of the residential planned community.",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "regime_evidence_search.php (AI proposed; quote confirmed on the page)",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Wisconsin Cooperative Association Act (ch. 185, Cooperatives)",
+                    "citation_prefix": "Wis. Stat. 185.01 to 185.99",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 185.01,
+                                "max": 185.99
+                            }
+                        ]
+                    },
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. None known. Under s. 185.96, all cooperatives formed after July 13, 1955 must be formed under ch. 185.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "185.02",
+                            "url": "https://docs.legis.wisconsin.gov/document/statutes/185.02",
+                            "quote": "Cooperatives may be organized under this chapter for any lawful purpose except banking and insurance",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-10-02T17:58:45-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Condominium Ownership Act (Chapter 703, Condominiums)",
+                        "citation_range": "Wis. Stat. §§ 703.01–703.38",
+                        "scope_section": "703.03 Application of chapter",
+                        "scope_url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/02",
+                        "claimed_quote": "This chapter applies only to property, a sole owner or all of the owners of which submit the property to the provisions of this chapter by duly executing and recording a declaration as provided in this chapter.",
+                        "effective_date_note": "Under s. 703.38(1), the chapter applies to all condominiums, whether established before or after August 1, 1978. Existing condominiums need not amend their declaration, bylaws or plat to comply. Some provisions, such as the small-condominium rules in s. 703.365 and the condemnation provision in s. 703.195, apply only to condominiums created after set dates.",
+                        "confidence": 0.93,
+                        "notes": "Section 703.01 names the chapter the \"Condominium Ownership Act\". The scope_url is the s. 703.02 page, which also displays the s. 703.03 text; I did not retrieve a separate 703.03 page.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "703.03 Application of chapter",
+                            "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/02",
+                            "quote": "This chapter applies only to property, a sole owner or all of the owners of which submit the property to the provisions of this chapter by duly executing and recording a declaration as provided in this chapter.",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title",
+                        "citation_range": "Wis. Stat. § 710.18",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "Unverified; none known.",
+                        "confidence": 0.3,
+                        "notes": "I did not retrieve any page in this session, so scope_section, scope_url and scope_quote are all missing, and my earlier reply's URL and quote cannot be relied on because the URL pointed to a different subsection than the one I named. Wisconsin appears to regulate planned-community associations through a single section, § 710.18, with condominiums under ch. 703, but this is unverified.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Wisconsin Cooperative Association Act (ch. 185, Cooperatives)",
+                        "citation_range": "Wis. Stat. 185.01 to 185.99",
+                        "scope_section": "185.02",
+                        "scope_url": "https://docs.legis.wisconsin.gov/document/statutes/185.02",
+                        "claimed_quote": "Cooperatives may be organized under this chapter for any lawful purpose except banking and insurance",
+                        "effective_date_note": "None known. Under s. 185.96, all cooperatives formed after July 13, 1955 must be formed under ch. 185.",
+                        "confidence": 0.6,
+                        "notes": "Wisconsin has no housing-cooperative-specific act and no condominium or planned-community act that covers cooperatives. s. 710.17(1)(a) defines a housing cooperative as one incorporated under ch. 185 or organized under ch. 193 (Wisconsin Cooperative Associations Act, unincorporated), so ch. 193 is an alternative; I did not confirm that 185.99 is the last section of ch. 185.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "185.02",
+                            "url": "https://docs.legis.wisconsin.gov/document/statutes/185.02",
+                            "quote": "Cooperatives may be organized under this chapter for any lawful purpose except banking and insurance",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "",
+                        "confidence": 0.6,
+                        "notes": "The retrieved pages for the Condominium Ownership Act (ch. 703) had no provision applying nonprofit-corporation director duties to associations whether or not they are incorporated. The only related text was s. 703.15(1), which makes an unincorporated association a legal entity, and s. 703.20(5), which makes ss. 181.1601 to 181.1603 (records) inapplicable to incorporated associations. I did not retrieve the full text of ch. 703, so a provision elsewhere in it cannot be fully ruled out.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Nonstock Corporations (Chapter 181, Wisconsin Statutes; the chapter title as published, with no formal short title seen)",
+                        "citation_range": "Wis. Stat. ss. 181.0103 to 181.1703",
+                        "scope_section": "181.1701 Applicability of chapter",
+                        "scope_url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/xvii/1701",
+                        "claimed_quote": "this chapter applies to all corporations in existence on January 1, 1999",
+                        "effective_date_note": "Under s. 181.1701(1)(a), the chapter applies to corporations in existence on Jan. 1, 1999 that were incorporated under or elected into ch. 181, 1995 stats., and to corporations without stock organized under the corresponding prior general corporation laws. Under s. 181.1701(1)(b), other domestic corporations without stock are not subject to it unless they elect in by filing restated articles. Corporations formed under ch. 181 since then are covered by the s. 181.0103(5) definition of a domestic corporation.",
+                        "confidence": 0.8,
+                        "notes": "The retrieved pages show the chapter running from s. 181.0103 (Definitions) to s. 181.1703 (Saving provisions). I did not retrieve s. 181.0101 or s. 181.0102, so the true first section of the range may be earlier.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present on page"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "181.1701 Applicability of chapter",
+                            "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/xvii/1701",
+                            "quote": "this chapter applies to all corporations in existence on January 1, 1999",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    }
+                ]
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Nonstock Corporations (Chapter 181, Wisconsin Statutes; the chapter title as published, with no formal short title seen)",
+                    "citation_prefix": "Wis. Stat. ss. 181.0103 to 181.1703",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 181.0103,
+                                "max": 181.1703
+                            }
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.8,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "181.1701 Applicability of chapter",
+                            "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/xvii/1701",
+                            "quote": "this chapter applies to all corporations in existence on January 1, 1999",
+                            "checked_on": "2026-10-02",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present on page"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "ratify_last": {
+                "at": "2026-10-02T17:58:48-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title was proposed with too little certainty to accept without a person looking at it.",
+                    "Nothing has been recorded showing where Homeowners' associations; regulation (Wis. Stat. § 710.18), which is the section heading and not a formal short title says which associations it governs."
+                ],
+                "acts": {
+                    "condominium": "confirmed",
+                    "planned_community": "low_confidence",
+                    "cooperative": "confirmed",
+                    "nonprofit_corp": "confirmed"
+                }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-02T21:29:21-07:00"
         }
     }
 }

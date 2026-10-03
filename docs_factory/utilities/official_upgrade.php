@@ -1,0 +1,339 @@
+<?php
+
+/**
+ * Replaces a secondary source's primary link with the state's own official page, when one can be proven.
+ *
+ * A source found on a code publisher or a law-firm page is admitted as a fallback (see
+ * addAdmittedDiscoveredSource), on the understanding that it is upgraded once an official page is
+ * reachable. This is that upgrade, and it needs no one to remember to ask:
+ *
+ *   free pass    a state with an official URL pattern (hand-built, or learned and proven by
+ *                url_pattern_learning.php) rebuilds each secondary source's official address and keeps it only if
+ *                the page displays the cited section.
+ *   probe        a state with no pattern cannot learn one, because learning needs working official links to learn
+ *                from. One bounded web search per source finds an official page for that exact citation, and the
+ *                same containment gate proves it. Probes are spread across chapters so their proofs also teach the pattern.
+ *   learn        once five official links exist, urlPatternEnsure() learns the state's pattern, and the free pass
+ *                finishes every remaining source at no cost.
+ *
+ * Every source keeps the secondary page as an alternate link, and its stored passage is re-recorded as a change of
+ * location, not an amendment. What was tried is remembered per source (`official_upgrade`): a free check repeats
+ * only when the state's pattern changes, a paid probe at most once a year.
+ */
+
+require_once __DIR__ . '/legal_maint.php';
+require_once __DIR__ . '/url_pattern_learning.php';
+
+const OFFICIAL_UPGRADE_RECHECK_DAYS = 365;
+const OFFICIAL_UPGRADE_PROBES_PER_RUN = 8;
+const OFFICIAL_UPGRADE_MISSES_TO_SETTLE = 3;
+
+/** Which version of a state's pattern a free check used: 'builder', the learned pattern's attempt date, or '' for none. */
+function officialUpgradePatternStamp(string $jKey): string
+{
+    if (isset(sourceOfficialUrlBuilders()[$jKey])) return 'builder';
+    $entry = loadSourceInferredUrlPatterns()[$jKey] ?? [];
+    return trim((string)($entry['template'] ?? '')) === '' ? '' : (string)($entry['attempt']['on'] ?? 'learned');
+}
+
+/** Admitted sources whose primary link is not an official site. */
+function officialUpgradeCandidates(array $sources): array
+{
+    $out = [];
+    foreach ($sources as $index => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        if (sourceExtractPrimarySectionToken((string)($source['citation'] ?? '')) === '') continue;
+        if (sourceAuthorityTierForUrl((string)($source['url'] ?? '')) !== 'secondary') continue;
+        $out[(int)$index] = $source;
+    }
+    return $out;
+}
+
+function officialUpgradeOlderThanRecheck(string $when, int $now): bool
+{
+    $at = strtotime($when);
+    return $at === false || $at < $now - OFFICIAL_UPGRADE_RECHECK_DAYS * 86400;
+}
+
+/** Whether a free check is owed: a pattern exists that this source has not yet been tried against. */
+function officialUpgradeFreeDue(array $source, string $patternStamp, int $now): bool
+{
+    if ($patternStamp === '') return false;
+    $memory = (array)($source['official_upgrade'] ?? []);
+    return ($memory['pattern_on'] ?? '') !== $patternStamp || officialUpgradeOlderThanRecheck((string)($memory['free_checked_at'] ?? ''), $now);
+}
+
+/** Whether a paid probe is owed: never probed, or last probed over a year ago. */
+function officialUpgradeProbeDue(array $source, int $now): bool
+{
+    $memory = (array)($source['official_upgrade'] ?? []);
+    return officialUpgradeOlderThanRecheck((string)($memory['probe_checked_at'] ?? ''), $now);
+}
+
+/**
+ * Sources to probe, spread across chapters so the proofs they yield teach the state's pattern, at most $limit.
+ *
+ * @param array<int,array> $due index => source
+ * @return int[] source indexes
+ */
+function officialUpgradeProbeOrder(array $due, int $limit): array
+{
+    $byChapter = [];
+    foreach ($due as $index => $source) {
+        $chapter = strtolower(sourceSectionChapter(sourceExtractPrimarySectionToken((string)($source['citation'] ?? ''))));
+        $byChapter[$chapter][] = (int)$index;
+    }
+    $order = [];
+    while ($byChapter && count($order) < $limit) {
+        foreach ($byChapter as $chapter => $indexes) {
+            $order[] = array_shift($byChapter[$chapter]);
+            if (!$byChapter[$chapter]) unset($byChapter[$chapter]);
+            if (count($order) >= $limit) break;
+        }
+    }
+    return $order;
+}
+
+/**
+ * One bounded web search for official pages showing exactly this citation. Official hosts only; whether a page
+ * really displays the section is decided by the caller's containment gate, not by the model.
+ *
+ * @return array{urls:string[],usage:array{input_tokens:int,output_tokens:int,search_requests:int},error:string}
+ */
+function officialUpgradeProbe($client, string $jurisdictionLabel, string $citation, string $knownUrl): array
+{
+    $usage = ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0];
+    $system = implode("\n", [
+        'You find the official web page that displays one specific statute section.',
+        'Use the web search tool. Official means the state legislature\'s or state government\'s own website.',
+        'The section is already known from an unofficial publisher; you are looking for the state\'s own page for the same section.',
+        'Report only pages you actually retrieved. Never supply a URL from memory.',
+        'Prefer a page that displays the cited section itself over a chapter index or landing page. Do not report a bill or session law.',
+        'Return one compact JSON object only, with no markdown fences: {"official_urls":["..."],"notes":"..."}.',
+        'Use an empty list when no official page displaying the section could be retrieved.',
+    ]);
+    $user = (string)json_encode(['jurisdiction' => $jurisdictionLabel, 'citation' => $citation, 'unofficial_page' => $knownUrl], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    $policy = sourceDiscoveryPolicy();
+    $tool = ['type' => (string)$policy['web_search_tool_version'], 'name' => 'web_search', 'max_uses' => 2, 'allowed_callers' => ['direct']];
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_search', $client->resolveEffectiveModel());
+    $baseChars = mb_strlen($user);
+    $startedAt = microtime(true);
+    try {
+        $result = $client->createMessageWithTools([['role' => 'user', 'content' => $user]], $system, $calibrator->maxTokens($baseChars, 2.0, 1500, 4000), [$tool]);
+    } catch (Throwable $e) {
+        return ['urls' => [], 'usage' => $usage, 'error' => 'The AI request failed: ' . $e->getMessage()];
+    }
+    $calibrator->record($baseChars, $result, $startedAt, 1);
+    $usage = [
+        'input_tokens' => (int)($result['input_tokens'] ?? 0),
+        'output_tokens' => (int)($result['output_tokens'] ?? 0),
+        'search_requests' => (int)($result['web_search_requests'] ?? 0),
+    ];
+    if (empty($result['ok'])) return ['urls' => [], 'usage' => $usage, 'error' => (string)($result['error'] ?? 'Search request failed.')];
+
+    $urls = [];
+    $add = static function (string $url) use (&$urls): void {
+        $url = trim($url);
+        if ($url !== '' && sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: ''))) $urls[$url] = true;
+    };
+    $decoded = aiExtractJsonObject(aiResponseTextForJson($result['response'] ?? null), ['official_urls']);
+    foreach ((array)($decoded['official_urls'] ?? []) as $url) $add((string)$url);
+    foreach (\HOAKit\AI\AbstractAiClient::extractWebSearchCitations($result['response'] ?? null) as $cited) $add((string)($cited['url'] ?? ''));
+    foreach (\HOAKit\AI\AbstractAiClient::extractWebSearchResults($result['response'] ?? null) as $page) $add((string)($page['url'] ?? ''));
+
+    return ['urls' => array_slice(array_keys($urls), 0, 4), 'usage' => $usage, 'error' => ''];
+}
+
+/**
+ * The source with its official page first and the old pages kept as alternates, re-screened, and its stored passage
+ * re-recorded as a change of location. Fetches; touches no file.
+ */
+function officialUpgradeRepointed(array $source, string $official, string $jKey, string $layer, int $timeout): array
+{
+    $urls = array_values(array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))));
+    array_unshift($urls, $official);
+    $source['url'] = implode('|', array_values(array_unique($urls)));
+    $source['authority_tier'] = sourceAuthorityTierForUrl($source['url']);
+    // Per-URL verdicts describe the old ordering, so a new primary would inherit a page it has nothing to do with.
+    unset($source['link_url_status']);
+
+    applySourceLinkVerdict($source, screenSourceLink($source, $timeout), date('c'), $jKey, $layer);
+    if (acceptSourceTextChanges($source, $jKey, $layer, date('c')) > 0) {
+        $source['baseline_rebased_at'] = date('c');
+        $source['baseline_rebased_reason'] = 'The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.';
+    }
+    return $source;
+}
+
+/**
+ * Upgrades one state's secondary sources as far as it can.
+ *
+ * With $apply false it runs only the free check, writes nothing and spends nothing, and reports what a paid probe
+ * would cover. $client may be null for a free-only run.
+ *
+ * @return array{upgraded:array,free_failed:int,probed:int,probe_found:int,probe_owed:int,pattern:string,usage:array,message:string,gated:bool}
+ */
+function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool $apply, int $probeLimit = OFFICIAL_UPGRADE_PROBES_PER_RUN, ?callable $progress = null): array
+{
+    $report = ['upgraded' => [], 'free_failed' => 0, 'probed' => 0, 'probe_found' => 0, 'probe_owed' => 0, 'pattern' => '', 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0], 'message' => '', 'gated' => false];
+    $note = static function (string $text) use ($progress): void {
+        if ($progress) $progress($text);
+    };
+
+    $rules = loadRulesJson($jKey, $layer);
+    if (jurisdictionAuthorityPreference($jKey, $rules) === 'secondary_only') {
+        $report['gated'] = true;
+        $report['message'] = 'This state\'s official site cannot be read by software, so its sources stay on a code publisher on purpose.';
+        return $report;
+    }
+
+    $timeout = sourceValidationPolicy()['fetch_timeout_secs'];
+    $label = (string)($rules['jurisdiction_label'] ?? $jKey);
+    // Changes to apply to the file, keyed by the source's identity so an index shifting meanwhile does no harm.
+    $pending = [];
+
+    $freePass = function () use (&$report, &$pending, $jKey, $layer, $apply, $timeout, $note): void {
+        $stamp = officialUpgradePatternStamp($jKey);
+        $report['pattern'] = $stamp;
+        $now = time();
+        foreach (officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])) as $source) {
+            if (!officialUpgradeFreeDue($source, $stamp, $now)) continue;
+            $citation = (string)$source['citation'];
+            $key = $citation . "\n" . (string)$source['url'];
+            if (isset($pending[$key]['replacement'])) continue;
+            $official = sourceOfficialUrlForCitation($jKey, $citation);
+            if ($official === '') continue;
+
+            $note('Checking the official page for ' . $citation . '…');
+            $check = verifyCandidateContainsSection($official, $citation, $timeout);
+            $memory = ['pattern_on' => $stamp, 'free_checked_at' => date('c')];
+            if (empty($check['contains'])) {
+                $report['free_failed']++;
+                $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['free_result' => 'official_page_failed: ' . (string)($check['reason'] ?? '')]];
+                continue;
+            }
+            $report['upgraded'][] = ['citation' => $citation, 'url' => $official, 'method' => 'pattern'];
+            $replacement = $apply ? officialUpgradeRepointed($source, $official, $jKey, $layer, $timeout) : null;
+            $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['free_result' => 'upgraded'], 'replacement' => $replacement];
+        }
+    };
+
+    $commit = function () use (&$pending, $jKey, $layer, $apply): void {
+        if (!$apply || !$pending) return;
+        $changes = $pending;
+        $pending = [];
+        updateRulesJson($jKey, $layer, static function (array &$rules) use ($changes): bool {
+            foreach ((array)($rules['sources'] ?? []) as $i => $source) {
+                $change = $changes[(string)($source['citation'] ?? '') . "\n" . (string)($source['url'] ?? '')] ?? null;
+                if ($change === null) continue;
+                $next = is_array($change['replacement'] ?? null) ? $change['replacement'] : $source;
+                $next['official_upgrade'] = array_merge((array)($source['official_upgrade'] ?? []), $change['memory']);
+                $rules['sources'][$i] = $next;
+            }
+            return true;
+        });
+    };
+
+    $freePass();
+    $commit();
+
+    $now = time();
+    $due = [];
+    foreach (officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])) as $index => $source) {
+        if (officialUpgradeProbeDue($source, $now)) $due[$index] = $source;
+    }
+    $report['probe_owed'] = count($due);
+
+    // A state whose official pages cannot be found is not searched source by source: three misses settle it for the year.
+    $misses = count(array_filter(officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])), static fn(array $s): bool => ($s['official_upgrade']['probe_result'] ?? '') === 'none_found' && !officialUpgradeOlderThanRecheck((string)($s['official_upgrade']['probe_checked_at'] ?? ''), $now)));
+    $hopeless = $misses >= OFFICIAL_UPGRADE_MISSES_TO_SETTLE && $report['pattern'] === '';
+
+    if ($apply && $due && $client !== null && $probeLimit > 0 && !$hopeless) {
+        $run = 0;
+        foreach (officialUpgradeProbeOrder($due, $probeLimit) as $index) {
+            if ($report['probe_found'] === 0 && $misses + $run >= OFFICIAL_UPGRADE_MISSES_TO_SETTLE) break;
+            $run++;
+            $source = $due[$index];
+            $citation = (string)$source['citation'];
+            $note('Looking for the official page for ' . $citation . '…');
+            $probe = officialUpgradeProbe($client, $label, $citation, trim(explode('|', (string)$source['url'])[0]));
+            foreach ($probe['usage'] as $k => $v) $report['usage'][$k] += $v;
+            $report['probed']++;
+
+            $found = '';
+            foreach ($probe['urls'] as $url) {
+                if (!empty(verifyCandidateContainsSection($url, $citation, $timeout)['contains'])) {
+                    $found = $url;
+                    break;
+                }
+            }
+            $memory = ['probe_checked_at' => date('c'), 'probe_result' => $found !== '' ? 'upgraded' : ($probe['error'] !== '' ? 'search_failed: ' . $probe['error'] : 'none_found')];
+            $replacement = null;
+            if ($found !== '') {
+                $report['probe_found']++;
+                $report['upgraded'][] = ['citation' => $citation, 'url' => $found, 'method' => 'probe'];
+                $replacement = officialUpgradeRepointed($source, $found, $jKey, $layer, $timeout);
+            }
+            $pending[$citation . "\n" . (string)$source['url']] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory, 'replacement' => $replacement];
+            $commit();
+            unset($due[$index]);
+        }
+
+        // Nothing found anywhere in the state: the rest are settled with the others, not searched next time.
+        if ($report['probe_found'] === 0 && $report['probed'] > 0) {
+            foreach ($due as $source) {
+                $pending[(string)$source['citation'] . "\n" . (string)$source['url']] = ['citation' => (string)$source['citation'], 'url' => (string)$source['url'], 'memory' => ['probe_checked_at' => date('c'), 'probe_result' => 'none_found']];
+            }
+            $commit();
+        }
+
+        // The proofs just gathered may be enough to learn the state's pattern, which finishes the rest for free.
+        if ($report['probe_found'] > 0) {
+            $note('Learning how this state\'s official site links to each section…');
+            $learned = urlPatternEnsure($client, $jKey, $layer, true, true);
+            foreach ($learned['usage'] as $k => $v) $report['usage'][$k] += (int)$v;
+            $freePass();
+            $commit();
+        }
+    }
+
+    if ($apply) {
+        appendAuditLog('officialUpgrade', ['jurisdiction' => $jKey, 'layer' => $layer, 'upgraded' => count($report['upgraded']), 'probed' => $report['probed'], 'probe_found' => $report['probe_found']]);
+    }
+
+    $left = count(officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])));
+    $report['message'] = sprintf(
+        '%s %d source(s) to the state\'s official page%s; %d still rely%s on a secondary site.',
+        $apply ? 'Moved' : 'Could move',
+        count($report['upgraded']),
+        $report['probed'] ? ' (' . $report['probed'] . ' searched for)' : '',
+        $left,
+        $left === 1 ? 's' : ''
+    );
+    return $report;
+}
+
+if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
+    $jKey = '';
+    $apply = false;
+    $limit = OFFICIAL_UPGRADE_PROBES_PER_RUN;
+    foreach (array_slice($argv, 1) as $arg) {
+        if (str_starts_with($arg, '--jurisdiction=')) $jKey = trim(substr($arg, 15));
+        if ($arg === '--apply') $apply = true;
+        if (str_starts_with($arg, '--probes=')) $limit = max(0, (int)substr($arg, 9));
+    }
+    if ($jKey === '') {
+        fwrite(STDERR, "Usage: --jurisdiction=us/xx [--apply] [--probes=N]\nWithout --apply: free check only, nothing written. With --apply: may COST MONEY (up to N searches, default " . OFFICIAL_UPGRADE_PROBES_PER_RUN . ").\n");
+        exit(1);
+    }
+    $client = $apply ? makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15)) : null;
+    $report = officialUpgradeJurisdiction($client, $jKey, 'system', $apply, $limit, static function (string $text): void {
+        fwrite(STDERR, "\r" . str_pad(mb_substr($text, 0, 90), 90));
+    });
+    fwrite(STDERR, "\n");
+    echo $report['message'], "\n";
+    foreach ($report['upgraded'] as $row) printf("  %-6s %-40s %s\n", $row['method'], mb_substr($row['citation'], 0, 40), $row['url']);
+    if ($report['probe_owed'] && !$apply) echo $report['probe_owed'], " source(s) would be searched for with --apply.\n";
+    exit(0);
+}

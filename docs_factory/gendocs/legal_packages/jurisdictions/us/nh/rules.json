@@ -4,14 +4,14 @@
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-10-01T00:05:55-07:00",
-    "next_review_due": "",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:45 (Liabilities for Common Expenses), New Hampshire Condominium Act",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
-            "last_verified": "2026-09-30T23:56:42-07:00",
-            "last_change_check": "2026-10-01T00:04:16-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:47:57-07:00",
+            "last_change_check": "2026-10-02T20:47:57-07:00",
+            "last_verified_method": "ai",
             "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
             "notes": "The retrieved page is a PDF of the whole NH Condominium Act (RSA ch. 356-B) on the squarespace domain, not a page for this one section. Section 356-B:45 says common expenses are assessed against units in proportion to their votes, less common profits. It also says the association makes assessments annually, or more often if the condominium instruments provide. It lets limited-common-area and other special expenses be specially assessed. The retrieved text has no notice or delivery requirement for assessments and no statement of purpose beyond common expenses. Section 356-B:46 (Lien for Assessments) is related but covers liens, not assessment notice. The search snippets did not show every part of the text, and the Act covers condominiums only. I did not check other association types, such as RSA 301-A cooperatives, so notice requirements may sit in the condominium instruments or elsewhere.",
             "topic_keys": [
@@ -765,14 +765,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act)",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
-            "last_verified": "2026-09-30T23:57:08-07:00",
-            "last_change_check": "2026-10-01T00:05:29-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:47:57-07:00",
+            "last_change_check": "2026-10-02T20:47:57-07:00",
+            "last_verified_method": "ai",
             "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
             "notes": "The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
             "topic_keys": [
@@ -1209,14 +1211,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "N.H. Rev. Stat. Ann \u00a7 356",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
-            "last_verified": "2026-10-01T00:05:55-07:00",
-            "last_change_check": "2026-10-01T00:05:55-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:47:57-07:00",
+            "last_change_check": "2026-10-02T20:47:57-07:00",
+            "last_verified_method": "ai",
             "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
             "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
             "topic_keys": [
@@ -1255,7 +1259,22 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
                         "topic_match": "yes",
-                        "topic_match_reason": "RSA 356-B:37 sets notice requirements for annual and other association meetings (21 days for annual or regularly scheduled meetings, 7 days for others), requires the notice to state the meeting's purposes, and requires an affidavit attesting that notice was given. This addresses the required notice "
+                        "topic_match_reason": "RSA 356-B:37 sets notice requirements for annual and other association meetings (21 days for annual or regularly scheduled meetings, 7 days for others), requires the notice to state the meeting's purposes, and requires an affidavit attesting that notice was given. This addresses the required notice ",
+                        "last_change_check": "2026-10-02T20:45:15-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T20:45:15-07:00",
+                            "baseline_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                            "current_content_hash": "07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                            "words_added": 10,
+                            "words_removed": 10,
+                            "current_excerpt_opening": "356 B:37. This section shall be strictly construed to protect the rights of the unit owners. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly schedule",
+                            "ai_review": {
+                                "pair": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad|07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                                "verdict": "law_changed",
+                                "summary": "The later reading adds a new sentence, \"This section shall be strictly construed to protect the rights of the unit owners,\" which is absent from the earlier reading. The remaining text is identical and differs only in where each capture cuts off.",
+                                "at": "2026-10-02T23:12:07-07:00"
+                            }
+                        }
                     },
                     "candidates": []
                 },
@@ -1284,7 +1303,22 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
                         "topic_match": "yes",
-                        "topic_match_reason": "RSA 356-B:37 covers unit owners' association meetings, including notice, special meetings, and in paragraph IV the right of unit owners to a reasonable opportunity to comment on any matter at meetings, which matches member participation. The claimed citation '\u00a7 356' is imprecise, but the fetched sec"
+                        "topic_match_reason": "RSA 356-B:37 covers unit owners' association meetings, including notice, special meetings, and in paragraph IV the right of unit owners to a reasonable opportunity to comment on any matter at meetings, which matches member participation. The claimed citation '\u00a7 356' is imprecise, but the fetched sec",
+                        "last_change_check": "2026-10-02T20:45:15-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T20:45:15-07:00",
+                            "baseline_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                            "current_content_hash": "07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                            "words_added": 10,
+                            "words_removed": 10,
+                            "current_excerpt_opening": "356 B:37. This section shall be strictly construed to protect the rights of the unit owners. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly schedule",
+                            "ai_review": {
+                                "pair": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad|07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                                "verdict": "law_changed",
+                                "summary": "The later reading adds a new sentence, \"This section shall be strictly construed to protect the rights of the unit owners,\" which is absent from the earlier reading. The remaining text is identical and differs only in where each capture cuts off.",
+                                "at": "2026-10-02T23:12:07-07:00"
+                            }
+                        }
                     },
                     "candidates": []
                 },
@@ -1313,7 +1347,22 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched text is RSA 356-B:37, and paragraph VI requires minutes of all meetings and sets deadlines and availability rules for providing them to unit owners. This addresses the minutes topic, though the claimed citation '\u00a7 356' is imprecise."
+                        "topic_match_reason": "The fetched text is RSA 356-B:37, and paragraph VI requires minutes of all meetings and sets deadlines and availability rules for providing them to unit owners. This addresses the minutes topic, though the claimed citation '\u00a7 356' is imprecise.",
+                        "last_change_check": "2026-10-02T20:45:15-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T20:45:15-07:00",
+                            "baseline_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                            "current_content_hash": "07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                            "words_added": 10,
+                            "words_removed": 10,
+                            "current_excerpt_opening": "356 B:37. This section shall be strictly construed to protect the rights of the unit owners. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly schedule",
+                            "ai_review": {
+                                "pair": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad|07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                                "verdict": "law_changed",
+                                "summary": "The later reading adds a new sentence, \"This section shall be strictly construed to protect the rights of the unit owners,\" which is absent from the earlier reading. The remaining text is identical and differs only in where each capture cuts off.",
+                                "at": "2026-10-02T23:12:07-07:00"
+                            }
+                        }
                     },
                     "candidates": []
                 },
@@ -1342,7 +1391,22 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, RSA 356-B:37, sets notice periods (21 days for annual or regular meetings, 7 days for others) and refers to delivery under RSA 356-B:37-a. This addresses the notice requirement for association meetings. It covers unit owner association meetings rather than board meetings specifi"
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, sets notice periods (21 days for annual or regular meetings, 7 days for others) and refers to delivery under RSA 356-B:37-a. This addresses the notice requirement for association meetings. It covers unit owner association meetings rather than board meetings specifi",
+                        "last_change_check": "2026-10-02T20:45:15-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T20:45:15-07:00",
+                            "baseline_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                            "current_content_hash": "07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                            "words_added": 10,
+                            "words_removed": 10,
+                            "current_excerpt_opening": "356 B:37. This section shall be strictly construed to protect the rights of the unit owners. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly schedule",
+                            "ai_review": {
+                                "pair": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad|07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                                "verdict": "law_changed",
+                                "summary": "The later reading adds a new sentence, \"This section shall be strictly construed to protect the rights of the unit owners,\" which is absent from the earlier reading. The remaining text is identical and differs only in where each capture cuts off.",
+                                "at": "2026-10-02T23:12:07-07:00"
+                            }
+                        }
                     },
                     "candidates": []
                 },
@@ -1371,20 +1435,35 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "356 B:37. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly scheduled meeting, and at least 7 days in advance of any other meeting, provide to each uni",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, RSA 356-B:37, covers association meetings and in paragraph V expressly lets the declaration or bylaws allow meetings by telephonic, video, or other conferencing under RSA 356-B:37-b. That directly addresses authority for virtual meetings, though it only references the detailed r"
+                        "topic_match_reason": "The fetched section, RSA 356-B:37, covers association meetings and in paragraph V expressly lets the declaration or bylaws allow meetings by telephonic, video, or other conferencing under RSA 356-B:37-b. That directly addresses authority for virtual meetings, though it only references the detailed r",
+                        "last_change_check": "2026-10-02T20:45:15-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T20:45:15-07:00",
+                            "baseline_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                            "current_content_hash": "07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                            "words_added": 10,
+                            "words_removed": 10,
+                            "current_excerpt_opening": "356 B:37. This section shall be strictly construed to protect the rights of the unit owners. Meetings. I. Meetings of the unit owners' association shall be held in accordance with the provisions of the condominium instruments at least once each year after the formation of the association. The bylaws shall specify an officer who shall, at least 21 days in advance of any annual or regularly schedule",
+                            "ai_review": {
+                                "pair": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad|07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
+                                "verdict": "law_changed",
+                                "summary": "The later reading adds a new sentence, \"This section shall be strictly construed to protect the rights of the unit owners,\" which is absent from the earlier reading. The remaining text is identical and differs only in where each capture cuts off.",
+                                "at": "2026-10-02T23:12:07-07:00"
+                            }
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T00:05:55-07:00",
-            "link_content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+            "link_checked_at": "2026-10-02T20:45:15-07:00",
+            "link_content_hash": "07de614bc130debb9f234e92a2f330f4d61f1ccd9d20ee5c9dd60f6c87de3d15",
             "link_url_status": {
                 "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T00:05:55-07:00"
+                    "checked_at": "2026-10-02T20:45:15-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1409,6 +1488,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         }
     ],
@@ -1920,7 +2001,7 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-01T10:53:16-07:00",
+        "checked_at": "2026-10-02T23:12:09-07:00",
         "healthy": true
     }
 }

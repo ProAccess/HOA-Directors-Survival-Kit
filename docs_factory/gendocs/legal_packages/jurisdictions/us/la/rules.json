@@ -4,13 +4,13 @@
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-09-30T19:17:27-07:00",
-    "next_review_due": "2027-01-01",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "La. R.S. 9:1141.2 (Louisiana Planned Community Act, Definitions; \"special declarant right\" includes control of any construction, design review, or aesthetic standards committee or process)",
             "url": "https://legis.la.gov/legis/Law.aspx?d=106630",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "b8050ebe7b68593065b36bfdd62d05145a89cf7b5d684923e1898cdbd9c9821a",
             "notes": "I did not find a codified section that squarely grants or regulates architectural approval authority. The official page I retrieved (legis.la.gov Law.aspx?d=106630) shows definitions, including a declarant special right to control any construction, design review, or aesthetic standards committee or process. The page text I saw did not print the section number. I inferred 1141.2 from the definitions content and from the neighboring document id d=106635, which is R.S. 9:1141.7. Please confirm that number. Related, but not verified on official code pages: a 2024 bill digest says R.S. 9:1141 et seq. lets an association adopt more burdensome construction, design-criteria and aesthetic restrictions by two-thirds vote. A Louisiana Bar Journal article says architectural control committees approve plans under the Planned Community Act. Neither was retrieved from a codified section. Any rule that gives an architectural committee approval power probably sits in community documents (building restrictions) rather than in a statutory section, so I could not name a single direct statutory basis. The Condominium Act (R.S. 9:1121.101 et seq.) was not checked.",
@@ -47,7 +47,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.2. Definitions As used in this Part, the following terms have the meanings indicated below: (1) \"Affiliate of the declarant\" means any person who controls, is controlled by, or is under common control with a declarant. For purposes of this Paragraph: (a) A person controls a declarant if the person satisfies any of the following: (i) The person is a general partner, officer, director, employe",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -62,17 +63,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:34:41-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "b8050ebe7b68593065b36bfdd62d05145a89cf7b5d684923e1898cdbd9c9821a",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=106630": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:34:41-07:00"
+                    "checked_at": "2026-10-02T20:14:31-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -89,13 +88,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.32 (Assessments), Louisiana Planned Community Act",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387320",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "d5f08abdc9642f8939a77555d0db85fed77a94f0bd3bc3a9bd3366ba1e0b7d56",
             "notes": "This is the codified section on assessments in the Louisiana Planned Community Act. It covers planned communities only, not condominiums. Subsection A says the declarant pays common expenses until the association authorizes an assessment. After that, assessments must be made at least annually from an adopted budget. Subsection B says common expenses are assessed against lots according to the allocations in the declaration (R.S. 9:1141.6), and owners are personally liable for assessments levied during their ownership. Subsection B also allows late fees and interest. Subsection C lets the association accelerate 12 months of common-area assessments after three months or more of nonpayment in an eight-month period, once it has given notice of delinquency. The retrieved text sets no general notice requirement for levying assessments, which is why governs_topic is partial. A digest of the 2024 Act (SB 23) says R.S. 9:1141.31 also covers assessment procedure, but I did not retrieve that section, so I could not check it for notice requirements. Condominiums are governed separately by the Louisiana Condominium Act (R.S. 9:1121.101 et seq.). Under that Act, R.S. 9:1123.102 gives the association power to make and collect assessments. I retrieved only a search snippet of that section, not the full page. The Louisiana Condominium Act is not covered by the citation above.",
@@ -132,7 +133,8 @@
                         "excerpt_chars": 2632,
                         "excerpt_opening": "\u00a71141.32. Assessments A. Until the association authorizes an assessment, the declarant shall pay all common expenses. After the initial assessment has been made by the association, assessments shall be made at least annually, based on a budget adopted by the association. The association shall not incur expenses except for the benefit of the planned community. B. Except for assessments made in acco",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, La. R.S. 9:1141.32 titled 'Assessments', covers the purpose of assessments (common expenses for the benefit of the planned community, budget-based, made at least annually) and references notice of delinquency, which fits the topic of assessments purpose and notice."
+                        "topic_match_reason": "The fetched section, La. R.S. 9:1141.32 titled 'Assessments', covers the purpose of assessments (common expenses for the benefit of the planned community, budget-based, made at least annually) and references notice of delinquency, which fits the topic of assessments purpose and notice.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -147,17 +149,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:35:07-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "d5f08abdc9642f8939a77555d0db85fed77a94f0bd3bc3a9bd3366ba1e0b7d56",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=1387320": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:35:07-07:00"
+                    "checked_at": "2026-10-02T20:14:31-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -174,13 +174,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.34 (Louisiana Planned Community Act) \u2014 Adoption of budgets; special assessments",
             "url": "https://legis.la.gov/legis/Law.aspx?d=1387323",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "88f711cd8ab6e198488dd536b63797ce141cf4dd73186753a0c9ed983bd53f10",
             "notes": "The section covers planned communities with more than twenty-five lots. The association must submit a proposed budget at least annually at a duly called meeting. The board must give owners a budget summary, including reserves and the basis for them, within 30 days after it adopts the proposed budget. It must also set a ratification meeting 10 to 60 days after the summary is provided. Ratification takes a majority vote, or any greater vote the declaration specifies. Special assessments need the same ratification process. An emergency special assessment can take effect immediately on a two-thirds board vote. The retrieved text shows no cap on annual dues increases, and it does not address planned communities with 25 or fewer lots. Condominiums are governed separately: R.S. 9:1123.102(2) gives the condominium association budget and assessment powers, but I did not retrieve its full text. A 2026 bill, HB 817, would add a 20% increase limit, but it was only a proposal and I did not treat it as law.",
@@ -218,7 +220,8 @@
                         "excerpt_chars": 2426,
                         "excerpt_opening": "\u00a71141.34. Adoption of budgets; special assessments A.(1) For planned communities consisting of more than twenty-five lots, the association shall submit, at least annually, a proposed budget for the planned community for consideration by the lot owners at a duly called meeting of the association. Not later than thirty days after adoption of a proposed budget, the board of directors shall provide to",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section covers annual budget adoption for planned communities, including the board's proposal, owner ratification by majority vote (or a higher declaration threshold), and the carryover of the last budget if not ratified. These are core regular assessment procedures with a member-vote tr"
+                        "topic_match_reason": "The fetched section covers annual budget adoption for planned communities, including the board's proposal, owner ratification by majority vote (or a higher declaration threshold), and the carryover of the last budget if not ratified. These are core regular assessment procedures with a member-vote tr",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -255,7 +258,8 @@
                         "excerpt_chars": 2426,
                         "excerpt_opening": "\u00a71141.34. Adoption of budgets; special assessments A.(1) For planned communities consisting of more than twenty-five lots, the association shall submit, at least annually, a proposed budget for the planned community for consideration by the lot owners at a duly called meeting of the association. Not later than thirty days after adoption of a proposed budget, the board of directors shall provide to",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section is titled 'Adoption of budgets; special assessments' and subsection B begins to address the board's authority to propose special assessments. This is the statute the topic concerns, though the text is truncated before the full procedure appears."
+                        "topic_match_reason": "The fetched section is titled 'Adoption of budgets; special assessments' and subsection B begins to address the board's authority to propose special assessments. This is the statute the topic concerns, though the text is truncated before the full procedure appears.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -270,17 +274,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:35:34-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "88f711cd8ab6e198488dd536b63797ce141cf4dd73186753a0c9ed983bd53f10",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=1387323": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:35:34-07:00"
+                    "checked_at": "2026-10-02T20:14:32-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -301,13 +303,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.19 (Organization of lot owners association), Louisiana Planned Community Act, Part II-B, Subpart C",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387289",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "9f9c22495dad7b68044d502711c8903c362550a4f38a6a9e07cf1445569382d2",
             "notes": "The retrieved page says a lot owners association must be organized as a nonprofit corporation authorized to do business in Louisiana. It also gives the association authority to impose assessments, limits membership to lot owners, requires a board of directors, and requires the association to be formed before the declaration is filed. The page shows the section as added by Acts 2024, No. 158, effective Jan. 1, 2025. It applies to planned communities, which is the usual HOA form. Condominium associations are governed by a different section, La. R.S. 9:1123.101 (https://legis.la.gov/legis/Law.aspx?d=106563). That section allows a profit or nonprofit corporation, or an unincorporated association. I did not choose it as the single best section. The retrieved page for 9:1141.19 shows the section heading, not a formal Act short title. I did not retrieve the Part heading from that page. Other sources describe the Part as the Louisiana Planned Community Act.",
@@ -343,7 +347,8 @@
                         "excerpt_chars": 837,
                         "excerpt_opening": "\u00a71141.19. Organization of lot owners association A lot owners association shall be organized as a nonprofit corporation authorized to do business in Louisiana and shall have the authority to impose assessments on its members. The membership of the association at all times consists exclusively of all lot owners or, following termination of the planned community, of all former lot owners entitled to",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section states that a lot owners association must be organized as a nonprofit corporation authorized to do business in Louisiana, which directly addresses the legal entity classification of an HOA."
+                        "topic_match_reason": "The fetched section states that a lot owners association must be organized as a nonprofit corporation authorized to do business in Louisiana, which directly addresses the legal entity classification of an HOA.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -358,17 +363,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:35:48-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "9f9c22495dad7b68044d502711c8903c362550a4f38a6a9e07cf1445569382d2",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=1387289": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:35:48-07:00"
+                    "checked_at": "2026-10-02T20:14:32-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -385,13 +388,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.4(C) (Louisiana Planned Community Act, Part II-B, Subpart B)",
             "url": "https://legis.la.gov/legis/Law.aspx?d=106632",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "18abdf45af65eba8319290c98d1f64693baea2397546ab76b0ce7dde96fbee5c",
             "notes": "Subsection C of the legis.la.gov page says that if the declaration conflicts with any other community document, the declaration prevails. This covers only part of the topic, and only planned communities (HOAs). It does not rank bylaws against rules, and it does not say statute controls over the declaration. The search results showed no equivalent hierarchy provision for condominiums. The Condominium Act sections I retrieved (R.S. 9:1122.103 and 9:1124.115) say the declaration and bylaws are severable and have the force of law between unit owners, and neither sets a priority order. The retrieved text of Civil Code art. 783 appeared only in bill drafts, not as codified. In those drafts it says the Condominium, Timesharing and planned-community acts supersede the Civil Code building-restriction articles in a conflict. I did not retrieve the codified version of art. 783, so I did not use it as the source.",
@@ -428,7 +433,8 @@
                         "excerpt_chars": 1953,
                         "excerpt_opening": "\u00a71141.4. Creation, alteration, and termination of a planned community A. A planned community is established by the execution of a declaration by all owners of the immovable property to be affected or by the lessee in the case of a leasehold planned community. The declaration shall be effective when filed for registry in the conveyance records of each parish in which any portion of the immovable pr",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 1141.4(C) states that if a conflict exists between the declaration (CC&Rs) and any other community document (e.g., bylaws, rules), the declaration prevails. This directly addresses part of the governing hierarchy, although it does not cover the statute's own priority over the declaration."
+                        "topic_match_reason": "Section 1141.4(C) states that if a conflict exists between the declaration (CC&Rs) and any other community document (e.g., bylaws, rules), the declaration prevails. This directly addresses part of the governing hierarchy, although it does not cover the statute's own priority over the declaration.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -443,17 +449,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:36:05-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "18abdf45af65eba8319290c98d1f64693baea2397546ab76b0ce7dde96fbee5c",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=106632": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:36:05-07:00"
+                    "checked_at": "2026-10-02T20:14:33-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -470,13 +474,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.20 (Powers and duties of the lot owners association), Louisiana Planned Community Act, Part II-B, Ch. 1, Code Title I, Code Book II, Title 9",
             "url": "https://legis.la.gov/legis/Law.aspx?d=1387291",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "1653b1eb7d6b9f884197e7908eae4b05412c05d6ccce9d16a6a53e79fd6bb986",
             "notes": "The retrieved page is the codified section on the legislature's site. It requires the association to adopt bylaws and budgets and to set up reasonable procedures for owner complaints. It also lets the association impose reasonable fines on owners and occupants for violations of the community documents, in accordance with Part III of the Chapter. The page excerpt I retrieved was truncated, so I did not see the full text of the section. Louisiana appears to have no single provision that describes an HOA as both a business and a mini-government. I did not retrieve any provision on open meetings, notice and hearing before fines, uniform enforcement, or sign restrictions. Related provisions are R.S. 9:1141.19 (organization as a nonprofit corporation) and R.S. 9:1141.34 (budgets), and I did not retrieve either one. The condominium analogue, the Louisiana Condominium Act (R.S. 9:1121.101 et seq.), was not retrieved either. The Planned Community Act replaced the earlier Louisiana Homeowners Association Act, with an effective date of Jan. 1, 2025. This is based on a Justia note and a legislative digest, which I did not verify on the official code page.",
@@ -514,7 +520,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.20. Powers and duties of the lot owners association A.(1) Except as otherwise provided in this Part, the association shall do the following: (a) Adopt bylaws. (b) Adopt budgets as provided in R.S. 9:1141.34. (c) Establish reasonable procedures for addressing and resolving written complaints from lot owners. The procedures may include any of the following: (i) A sample form for lodging the wr",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section sets out the association's powers and duties, such as adopting bylaws and budgets and establishing complaint-resolution procedures for owners. These are governmental-style functions that the association must carry out alongside its business role, so it addresses the dual business and min"
+                        "topic_match_reason": "The section sets out the association's powers and duties, such as adopting bylaws and budgets and establishing complaint-resolution procedures for owners. These are governmental-style functions that the association must carry out alongside its business role, so it addresses the dual business and min",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -552,7 +559,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.20. Powers and duties of the lot owners association A.(1) Except as otherwise provided in this Part, the association shall do the following: (a) Adopt bylaws. (b) Adopt budgets as provided in R.S. 9:1141.34. (c) Establish reasonable procedures for addressing and resolving written complaints from lot owners. The procedures may include any of the following: (i) A sample form for lodging the wr",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is truncated before the permissive powers in A(2). It shows only mandatory duties (bylaws, budgets, complaint procedures) and nothing on fines, interest, or attorney fees. The claimed fine authority may appear later in the section, but the text cannot confirm it, and no fine amount "
+                        "topic_match_reason": "The fetched text is truncated before the permissive powers in A(2). It shows only mandatory duties (bylaws, budgets, complaint procedures) and nothing on fines, interest, or attorney fees. The claimed fine authority may appear later in the section, but the text cannot confirm it, and no fine amount ",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -567,17 +575,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:38:41-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "1653b1eb7d6b9f884197e7908eae4b05412c05d6ccce9d16a6a53e79fd6bb986",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=1387291": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:38:41-07:00"
+                    "checked_at": "2026-10-02T20:14:33-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -598,13 +604,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.36 (Louisiana Homeowners Association Planned Community Act, Association records)",
             "url": "https://legis.la.gov/legis/LawPrint.aspx?d=1387331",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "b325be4250cd86987e80f2587e5b022d85a94c90862dcc1f637046b546421540",
             "notes": "The retrieved page text covers the association's duty to keep records and to make them available when a lot owner requests specific records. That includes financial statements and tax returns for the past three years, minutes, and the owner list. It also covers inspection at reasonable times and the withholding exceptions. The snippet I retrieved did not show the section heading or number. I took 1141.36 from the legislative digests and the Justia Title 9 index, which list 9:1141.36 as 'Association records'. The URL is therefore not fully confirmed as that section. The page shows no fixed deadline for responding to a request, and I found no general annual-disclosure duty in it. The annual budget requirement is in R.S. 9:1141.34, which I did not retrieve. A digest says it applies only to communities with 25 or more lots. Condominiums are governed separately by the Louisiana Condominium Act, R.S. 9:1121.101 et seq., which I did not retrieve. Resale disclosures are excluded from this topic. A 2026 bill, HB 817, would add a 14-day records deadline and other disclosure duties. It is only a proposal, so I did not treat it as law.",
@@ -642,7 +650,8 @@
                         "excerpt_chars": 3672,
                         "excerpt_opening": "\u00a71141.36. Association records A. An association shall retain all of the following, which may be maintained in an electronic format: (1) Appropriate accounting records concerning the operation and administration of the association. (2) Minutes of all meetings of the lot owners and board of directors other than executive sessions, a record of all actions taken by the lot owners or board of directors",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The section covers records an association must retain, which is related to member-requested disclosures. The fetched text is truncated and does not show the member inspection or request provisions or any disclosure deadlines, so it cannot be confirmed as addressing required disclosures."
+                        "topic_match_reason": "The section covers records an association must retain, which is related to member-requested disclosures. The fetched text is truncated and does not show the member inspection or request provisions or any disclosure deadlines, so it cannot be confirmed as addressing required disclosures.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -679,7 +688,8 @@
                         "excerpt_chars": 3672,
                         "excerpt_opening": "\u00a71141.36. Association records A. An association shall retain all of the following, which may be maintained in an electronic format: (1) Appropriate accounting records concerning the operation and administration of the association. (2) Minutes of all meetings of the lot owners and board of directors other than executive sessions, a record of all actions taken by the lot owners or board of directors",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section requires associations to retain minutes of all lot owner and board meetings (other than executive sessions) and records of actions taken without a meeting. That directly addresses minutes recording and retention. The text is truncated, so the availability provisions are not visib"
+                        "topic_match_reason": "The fetched section requires associations to retain minutes of all lot owner and board meetings (other than executive sessions) and records of actions taken without a meeting. That directly addresses minutes recording and retention. The text is truncated, so the availability provisions are not visib",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -694,17 +704,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:40:50-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "b325be4250cd86987e80f2587e5b022d85a94c90862dcc1f637046b546421540",
             "link_url_status": {
                 "https://legis.la.gov/legis/LawPrint.aspx?d=1387331": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:40:50-07:00"
+                    "checked_at": "2026-10-02T20:14:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -725,13 +733,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1124.107 (Louisiana Condominium Act) \u2013 Resales of units",
             "url": "https://legis.la.gov/legis/Law.aspx?d=106586",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
             "notes": "The resale rule is in the Condominium Act. On a resale by a non-declarant owner, the owner must give the purchaser the declaration (without plats and plans), the association's articles or creating documents, and the bylaws. The owner must also give a certificate before the purchase contract is signed, or otherwise before conveyance. The certificate has eight items: current common expense assessments, approved capital expenditures, reserves, the latest financial statements, the budget, unsatisfied judgments and pending suits, insurance coverage, and any ground lease term. The association must furnish the certificate within ten days after the owner's request. The contract is voidable by the purchaser until the certificate is provided and for five days after, or until conveyance if that comes first. The retrieved text of Subsection C was cut off after the words \"five days\", so the \"or until conveyance, whichever first occurs\" wording comes from the LawPrint page. R.S. 9:1123.102(12) lets the association charge reasonable fees for resale certificates, but I saw that only on a Justia snippet. Separately, R.S. 9:1146(D) requires a statement of unpaid assessments within ten business days of a written request. I did not find an equivalent resale-document package for planned communities and HOAs in the Planned Community Act (R.S. 9:1141.1 et seq.), but I did not check every section of that Act.",
@@ -813,13 +823,15 @@
                     "disclosures/resale_disclosure": "2026-09-30T18:43:24-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.28 (Voting; proxies; ballots), Louisiana Homeowners Association Planned Community Act",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387303",
-            "last_verified": "2026-09-30T19:14:46-07:00",
-            "last_change_check": "2026-09-30T19:14:46-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "76e2057e9f653ed027456a65a1c6d72fa60ab527a60a88c03ce2e7fc2ba3d3b9",
             "notes": "This is the codified section on HOA voting and ballots. It lets lot owners vote in person, by absentee ballot, by proxy, or by paper or electronic ballot when no meeting is held. An association must deliver an absentee ballot promptly on request made at least three days before the meeting. For votes by ballot, it requires notice that the vote will be by ballot and delivery of a paper or electronic ballot. The ballot must list each proposed action, give a for/against choice, and state the quorum and approval thresholds. It must also set a return deadline at least seven days after delivery. The retrieved text did not show any secret-ballot or double-envelope requirement, and it was cut off at subsection (5) on ballots after delivery, so I could not confirm whether such a requirement exists. Louisiana condominium associations are governed by a separate act (La. R.S. 9:1121.101 et seq.), which I did not retrieve.",
@@ -856,7 +868,8 @@
                         "excerpt_chars": 3998,
                         "excerpt_opening": "\u00a71141.28. Voting; proxies; ballots A. Directors may not vote by proxy at any meeting of the board of directors or at any committee thereof. B. Lot owners may vote at a meeting of the association in person, by absentee ballot, by proxy or, when a vote is conducted without a meeting, by electronic transmission or paper ballot. C. The voting interest allocated to lots owned by the association shall b",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The section addresses voting methods, including absentee and paper ballots, but the fetched text is truncated. It does not show secret ballot, double-envelope, or mail ballot rules, which may appear in the cut-off portion."
+                        "topic_match_reason": "The section addresses voting methods, including absentee and paper ballots, but the fetched text is truncated. It does not show secret ballot, double-envelope, or mail ballot rules, which may appear in the cut-off portion.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -871,17 +884,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:37:00-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "76e2057e9f653ed027456a65a1c6d72fa60ab527a60a88c03ce2e7fc2ba3d3b9",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=1387303": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:37:00-07:00"
+                    "checked_at": "2026-10-02T20:14:34-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -898,13 +909,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.21(A) (Louisiana Homeowners Association Planned Community Act) \u2013 Board of directors and officers of the association",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387294",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "4493ae779922eead3be64ed042c53c0c3c2ed4e7c7c8c56cb2151891396e2c07",
             "notes": "Subsection A is the only candidate-eligibility rule I found in the statute text. It requires the board to have at least three natural persons, each a lot owner or the representative of a lot owner that is a juridical person. It sets no felony, term-limit, self-nomination or other disqualification rules. Section 1141.21 also covers election timing, quorum and director duties. R.S. 9:1141.25 (bylaws) is described in a legislative digest as addressing required director qualifications, but I did not retrieve its codified text. Any further qualifications therefore appear to be left to the bylaws or community documents. The Condominium Act (R.S. 9:1121.101 et seq.) was not checked for an equivalent rule.",
@@ -941,7 +954,8 @@
                         "excerpt_chars": 2772,
                         "excerpt_opening": "\u00a71141.21. Board of directors and officers of the association A. The board of directors shall consist of at least three natural persons, each of whom shall be a lot owner or a representative of a lot owner if the lot is owned by a juridical person. If the planned community consists of fewer than three lots, the board of directors shall consist of the same number of persons as there are lots. Except",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 1141.21(A) sets board candidate qualifications: at least three natural persons, each a lot owner or a representative of a juridical-person lot owner. This directly addresses who is eligible to serve on the board."
+                        "topic_match_reason": "Section 1141.21(A) sets board candidate qualifications: at least three natural persons, each a lot owner or a representative of a juridical-person lot owner. This directly addresses who is eligible to serve on the board.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -956,17 +970,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:37:13-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "4493ae779922eead3be64ed042c53c0c3c2ed4e7c7c8c56cb2151891396e2c07",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=1387294": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:37:13-07:00"
+                    "checked_at": "2026-10-02T20:14:35-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -983,13 +995,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.27 (Louisiana Planned Community Act, formerly the Homeowners Association Act) \u2013 Quorum",
             "url": "https://legis.la.gov/legis/Law.aspx?d=1387302",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "988b59aa454df9eaddb063221a74b85756d6e93e431637b6ec3e865ad328ad2a",
             "notes": "Subsection A sets the default owner-meeting quorum. Unless the bylaws provide otherwise, a quorum is lot owners holding 20% of the voting interest. They may be present in person, by proxy, by timely absentee ballot, or by any combination of these. Subsection B counts voting interest allocated to association-owned lots toward the quorum. Subsection C sets the board quorum at a majority of directors unless the documents require more. Subsection D sets an emergency quorum of 10%, provided notice is given under R.S. 9:1141.38. The legis.la.gov page text I retrieved was only partial, so subsections B to D come from the Justia copy. The Planned Community Act covers planned-community HOAs. Condominiums fall under the separate Condominium Act (R.S. 9:1121.101 et seq.), and nonprofit-corporation associations may also be affected by R.S. 12:231 (majority-of-voting-members default quorum). I did not retrieve the condominium provisions.",
@@ -1025,7 +1039,8 @@
                         "excerpt_chars": 1421,
                         "excerpt_opening": "\u00a71141.27. Quorum A. Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if lot owners holding twenty percent of the voting interest in the association are present in person or by proxy at the beginning of the meeting, have cast absentee ballots that were solicited in accordance with R.S. 9:1141.28(D)(3) and delivered to the secretary in a timely manne",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, La. R.S. 9:1141.27, sets quorum for association meetings (20% of voting interest in person, by proxy, or by absentee ballot) and for board action. That covers quorum thresholds for owner votes, including director elections. The text is truncated at Subsection D, but the core con"
+                        "topic_match_reason": "The fetched section, La. R.S. 9:1141.27, sets quorum for association meetings (20% of voting interest in person, by proxy, or by absentee ballot) and for board action. That covers quorum thresholds for owner votes, including director elections. The text is truncated at Subsection D, but the core con",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1040,17 +1055,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:37:41-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "988b59aa454df9eaddb063221a74b85756d6e93e431637b6ec3e865ad328ad2a",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=1387302": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:37:41-07:00"
+                    "checked_at": "2026-10-02T20:14:35-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1067,13 +1080,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.26 (Louisiana Homeowners Association Planned Community Act), Meetings",
             "url": "https://legis.la.gov/legis/Law.aspx?d=1387301",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "2cf0a8cfe9da4f7ec0c18c8eb9c2ed11ab32e0ae614cf11f7e56f27786a3d84f",
             "notes": "Louisiana has no statute prescribing a formal association election process with first and second election notices, a nomination period, ballot deadlines, or candidate lists. Section 1141.26 is the closest provision. It requires lot owners to be notified of the time, date and place of each annual and special meeting not more than 60 and not fewer than 30 days before the meeting, by any method allowed under R.S. 9:1141.38. Where the bylaws are silent, it sets the same 30-to-60-day window for the annual meeting. It does not mention elections, nominations or ballots. Section 1141.21(A) (alternate URL) separately sets the same 30-to-60-day notice for the special meeting that elects the board at the end of declarant control, which must be held at least 30 days before that control ends. I did not retrieve the text of R.S. 9:1141.38 itself. The Nonprofit Corporation Law (R.S. 12:230, notice of members' meetings) would apply by default, but I did not retrieve that text from an official page. Both retrieved legis.la.gov pages are for the Planned Community Act, which applies to planned communities; I did not check condominium or cooperative provisions.",
@@ -1112,7 +1127,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.26. Meetings A. The following requirements apply to association meetings: (1) The association shall hold an annual meeting in accordance with the bylaws. In the absence of a provision in the bylaws, an annual meeting shall be held upon the giving of not more than sixty days' nor less than thirty days' notice in accordance with R.S. 9:1141.38. (2) The association shall hold a special meeting ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The section sets notice periods (30-60 days) for annual and special association meetings, which could cover an election meeting. The fetched text is truncated and does not explicitly mention elections, ballots, or election preparation steps, so it is unclear it addresses the election timeline specif"
+                        "topic_match_reason": "The section sets notice periods (30-60 days) for annual and special association meetings, which could cover an election meeting. The fetched text is truncated and does not explicitly mention elections, ballots, or election preparation steps, so it is unclear it addresses the election timeline specif",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1151,7 +1167,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.26. Meetings A. The following requirements apply to association meetings: (1) The association shall hold an annual meeting in accordance with the bylaws. In the absence of a provision in the bylaws, an annual meeting shall be held upon the giving of not more than sixty days' nor less than thirty days' notice in accordance with R.S. 9:1141.38. (2) The association shall hold a special meeting ",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched section covers notice for annual and special meetings of the association (lot owners), not board meetings. The topic asks about the notice period and delivery method for board meetings, which this text does not address."
+                        "topic_match_reason": "The fetched section covers notice for annual and special meetings of the association (lot owners), not board meetings. The topic asks about the notice period and delivery method for board meetings, which this text does not address.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1188,7 +1205,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.26. Meetings A. The following requirements apply to association meetings: (1) The association shall hold an annual meeting in accordance with the bylaws. In the absence of a provision in the bylaws, an annual meeting shall be held upon the giving of not more than sixty days' nor less than thirty days' notice in accordance with R.S. 9:1141.38. (2) The association shall hold a special meeting ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text covers annual and special association meetings (timing, calling, notice) but is truncated and shows no provision on virtual, remote, or hybrid meetings, so it cannot be confirmed that the section addresses that topic."
+                        "topic_match_reason": "The fetched text covers annual and special association meetings (timing, calling, notice) but is truncated and shows no provision on virtual, remote, or hybrid meetings, so it cannot be confirmed that the section addresses that topic.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1203,17 +1221,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:45:33-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "2cf0a8cfe9da4f7ec0c18c8eb9c2ed11ab32e0ae614cf11f7e56f27786a3d84f",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=1387301": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:45:33-07:00"
+                    "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1234,13 +1250,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.20 (Louisiana Homeowners Association Planned Community Act \u2013 powers and duties of the lot owners association)",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387291",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "1653b1eb7d6b9f884197e7908eae4b05412c05d6ccce9d16a6a53e79fd6bb986",
             "notes": "The retrieved page for R.S. 9:1141.20 showed only the end of the section. Subsection (q) lets an association suspend a lot owner's rights or privileges for nonpayment or violations of the community documents. It bars denying access to the lot and withholding services that would endanger health, safety, or property. The bill version (SB 23, 2024) lists the power to impose reasonable fines in (l). The codified text of (l) was cut off, so I could not confirm that it requires notice and a hearing. I found no retrieved text with a ten-day hearing notice, a statement of the violation, a written decision, or a right to present a defense. A non-official site (hoamanagement.com) says the Condominium Act, R.S. 9:1123.102, allows fines after notice and an opportunity to be heard. I did not retrieve that section from an official source, so I could not verify it. The Condominium Act section may be the more direct authority for condominium associations. R.S. 9:1145 gives the association a privilege for fines but sets no hearing procedure.",
@@ -1365,13 +1383,15 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 12:226 (Louisiana Nonprofit Corporation Law) \u2013 Relation of directors and officers to corporation and members; liability of officers and directors",
             "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76415",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Subsection A makes directors and officers fiduciaries. It requires them to act in good faith and with the diligence, care, judgment and skill that ordinarily prudent men would use in like positions. This is Louisiana's director standard of conduct for nonprofit corporations, which HOAs are generally required to be (La. R.S. 9:1141.19, per a secondary source). The section does not use the phrase 'business judgment rule'. The search snippets also suggest it contains good-faith reliance protections and a dissent defense for directors, but I did not retrieve the full text of those subsections. Louisiana's business corporation law has a separate statutory standard in R.S. 12:1-831, but that applies to business corporations, not HOAs. A 2026 enrolled act (ENROLLED ACT No. 552, HB 427) refers to Act 236 of 2025 taking effect Jan. 1, 2027. It appears to concern nonprofit corporation law, but I did not read it and cannot say whether it changes R.S. 12:226. I treated R.S. 12:226 as current law as of today.",
@@ -1454,13 +1474,15 @@
                     "fiduciary/business_judgment": "2026-09-30T18:43:39-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 12:226 (Louisiana Nonprofit Corporation Law) \u2013 Relation of directors and officers to corporation and members; liability of officers and directors",
-            "url": "https://law.loyno.edu/sites/law.loyno.edu/files/Wolfe-Proof.pdf",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76415|https://law.loyno.edu/sites/law.loyno.edu/files/Wolfe-Proof.pdf",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "4da406295a053a3d4f3fc7a94b5b8912fb46e34703753ec02c66b790ec2bfb76",
             "notes": "I retrieved this section only from Justia's 2025 code page. I did not retrieve the official legis.la.gov page for it. Subsection A makes officers and directors fiduciaries and requires good faith and the diligence, care, judgment and skill of ordinarily prudent persons in like positions. Subsections B\u2013D impose liability on directors who act 'without the exercise of reasonable care and inquiry' in specific situations: share issuance, overvalued property or services taken for shares, and unlawful distributions. Subsection E protects a director who relies in good faith on reports from corporate officials or appraisers, on financial records represented as accurate by the officer in charge of them, or on written reports by independent or certified public accountants. The section does not expressly require a general investigation or informed decision-making, so I marked it partial. It applies to homeowners associations only if they are incorporated as Louisiana nonprofit corporations. I did not retrieve the Louisiana Homeowners Association Act (La. R.S. 9:1141.1 et seq.) and cannot say whether it has its own provision. The business-corporation standards in R.S. 12:1-830 and 12:1-842, which include informed-decision and reliance language, govern business corporations, not nonprofits.",
@@ -1484,9 +1506,9 @@
                     "governs_topic": "partial",
                     "regime": "",
                     "verification": {
-                        "verified_at": "2026-09-30T18:39:31-07:00",
+                        "verified_at": "2026-10-02T20:14:20-07:00",
                         "verified_url": "https://law.loyno.edu/sites/law.loyno.edu/files/Wolfe-Proof.pdf",
-                        "content_hash": "4da406295a053a3d4f3fc7a94b5b8912fb46e34703753ec02c66b790ec2bfb76",
+                        "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "La. R.S. 12:226 (Louisiana Nonprofit Corporation Law) \u2013 Relation of directors and officers to corporation and members; liability of officers and directors",
@@ -1496,9 +1518,11 @@
                         "sections_not_on_page": [],
                         "page_age": "4304 days ago",
                         "excerpt_chars": 3974,
-                        "excerpt_opening": "226. Louisiana Business Corporation Law, L A. REV. STAT. ANN. \u00a7 12:83(B) (2010); Delaware General Corporation Law, D EL. CODE ANN. tit. 8, \u00a7 145(c) (2011). WOLFE-PROOF (DO NOT DELETE) 12/19/2014 11:36 AM 582 Loyola Law Review [Vol. 60 corporation\u2019s right of permissible indemnification with respect to the expenses of a partially successful defense of any claim, issue, 227 or matter. c. No Indemnifi",
+                        "excerpt_opening": "\u00a7226. Relation of directors and officers to corporation and members; liability of officers and directors A. Officers and directors shall be deemed to stand in a fiduciary relation to the corporation and its members and shall discharge the duties of their respective positions in good faith and with that diligence, care, judgment, and skill which ordinarily prudent men would exercise under similar c",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is a law review excerpt about indemnification and advancement of expenses under the Louisiana Business Corporation Law and the Model Business Corporation Act. It is not La. R.S. 12:226 or any provision on directors' duty to investigate and make informed decisions."
+                        "topic_match_reason": "The fetched text is a law review excerpt about indemnification and advancement of expenses under the Louisiana Business Corporation Law and the Model Business Corporation Act. It is not La. R.S. 12:226 or any provision on directors' duty to investigate and make informed decisions.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00",
+                        "baseline_accepted_from": "4da406295a053a3d4f3fc7a94b5b8912fb46e34703753ec02c66b790ec2bfb76"
                     },
                     "candidates": [
                         {
@@ -1527,24 +1551,27 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:39:31-07:00",
-            "link_content_hash": "4da406295a053a3d4f3fc7a94b5b8912fb46e34703753ec02c66b790ec2bfb76",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
+            "link_content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "link_url_status": {
+                "https://legis.la.gov/Legis/LawPrint.aspx?d=76415": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:14:36-07:00"
+                },
                 "https://law.loyno.edu/sites/law.loyno.edu/files/Wolfe-Proof.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:39:31-07:00"
+                    "checked_at": "2026-10-02T20:14:20-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
+            "baseline_rebased_at": "2026-10-02T20:14:20-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
@@ -1560,13 +1587,19 @@
                     "La. R.S. 12:226 (Nonprofit Corporation Law) \u2014 Relation of directors and officers to corporation and members; liability of officers and directors"
                 ]
             },
-            "authority_tier": "secondary"
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T20:14:19-07:00",
+                "probe_result": "upgraded"
+            }
         },
         {
             "citation": "La. R.S. 12:228 (Louisiana Nonprofit Corporation Law, Interested directors; quorum)",
             "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76417",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "3975ccc1c68a730ab50676325af57c332af2cadedd2def918e4890486f0553ce",
             "notes": "R.S. 12:228 applies to nonprofit corporations, which includes HOAs incorporated as nonprofits. It is a safe-harbor rule, not an outright ban on self-dealing. A contract between the corporation and a director or officer, or an entity in which one has a financial interest, is not void or voidable solely for that reason. This holds if one of three conditions is met: (1) the material facts were disclosed to the board and it approved in good faith without counting the interested director's vote; (2) the facts were disclosed to the members and they approved in good faith; or (3) the transaction was fair to the corporation when authorized. Interested directors may be counted toward a quorum. The general fiduciary duty is in R.S. 12:226(A), which makes officers and directors fiduciaries who must act in good faith and with ordinary prudence. I retrieved 12:226 only on Justia, and the snippet I saw was truncated. The Business Corporation Act conflicting-interest provisions (R.S. 12:1-860 to 1-863) apply to business corporations, not nonprofits. I did not retrieve any provision of the Louisiana Homeowners Association Act (R.S. 9:1141.1 et seq.) that addresses this topic.",
@@ -1648,13 +1681,15 @@
                     "fiduciary/duty_of_loyalty": "2026-09-30T18:44:19-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:2792.7 (Limitation of liability of director, officer, or trustee of certain homeowners associations)",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=107225",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "6529059ff03d8f9bc85d182d83aeb215bbdd54dae1251de425bfe52c80d876b7",
             "notes": "Subsection A says an unsalaried director, officer or trustee of a homeowners association is not individually liable for acts or omissions arising from policy judgment or management of association affairs. The person must have acted in good faith and within the scope of official duties. The protection is lost for willful or wanton misconduct. Subsection B defines 'homeowners association' to include condominium associations, timeshare associations, lot owners associations under the Louisiana Planned Community Act (R.S. 9:1141.1 et seq.), and IRC \u00a7528(c) associations. The section covers only the personal-liability side of the topic. It says nothing about D&O insurance or indemnification. Indemnification and insurance are in R.S. 12:227 (Nonprofit Corporation Law), which I saw only in a Justia title index and did not retrieve. R.S. 12:226 sets the fiduciary standard for nonprofit directors. The Planned Community Act (R.S. 9:1141.1 et seq.) cross-references both R.S. 12:201 et seq. and 9:2792.7. I saw that only in bill text, not as codified law. The legis.la.gov page shows the section as amended by Acts 2024, No. 158, effective Jan. 1, 2025. I did not retrieve the Justia 2024 page's full text, only its snippet.",
@@ -1691,7 +1726,8 @@
                         "excerpt_chars": 1304,
                         "excerpt_opening": "\u00a72792.7. Limitation of liability of director, officer, or trustee of certain homeowners associations A. A person who serves as a director, officer, or trustee of a homeowners association and who is not compensated for such services on a salary basis shall not be individually liable for any act or omission resulting in damage or injury, arising out of the exercise of his judgment in the formation a",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section limits personal liability of unpaid HOA directors, officers, and trustees, except for willful or wanton misconduct. This directly addresses personal liability exposure, although D&O insurance is not mentioned."
+                        "topic_match_reason": "The fetched section limits personal liability of unpaid HOA directors, officers, and trustees, except for willful or wanton misconduct. This directly addresses personal liability exposure, although D&O insurance is not mentioned.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1706,17 +1742,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:40:03-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "6529059ff03d8f9bc85d182d83aeb215bbdd54dae1251de425bfe52c80d876b7",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=107225": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:40:03-07:00"
+                    "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1739,13 +1773,15 @@
                     "La. R.S. 9:2792.7 (Limitation of liability of director, officer, or trustee of certain homeowners associations)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 12:226(A) (Louisiana Nonprofit Corporation Law)",
             "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76415",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Subsection A makes officers and directors fiduciaries of the corporation and its members. It requires them to act in good faith, with the diligence, care, judgment and skill that ordinarily prudent persons would use under similar circumstances in like positions. Subsection C (lettered E on Justia) protects a director who relies in good faith on reports or financial statements. This applies to HOAs organized as Louisiana nonprofit corporations under Title 12, Chapter 2. It would not reach an unincorporated HOA, and I did not check whether the Homeowners Association Act (R.S. 9:1141.1 et seq.) sets a separate standard. The Justia text omits subsection A in the retrieved snippet but shows the same section.",
@@ -1781,7 +1817,8 @@
                         "excerpt_chars": 2995,
                         "excerpt_opening": "\u00a7226. Relation of directors and officers to corporation and members; liability of officers and directors A. Officers and directors shall be deemed to stand in a fiduciary relation to the corporation and its members and shall discharge the duties of their respective positions in good faith and with that diligence, care, judgment, and skill which ordinarily prudent men would exercise under similar c",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 226(A) states that directors and officers are fiduciaries of the corporation and its members and must act in good faith with the diligence, care, judgment, and skill of ordinarily prudent persons in like positions. This is the duty-of-care standard for directors."
+                        "topic_match_reason": "Section 226(A) states that directors and officers are fiduciaries of the corporation and its members and must act in good faith with the diligence, care, judgment, and skill of ordinarily prudent persons in like positions. This is the duty-of-care standard for directors.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1796,17 +1833,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:40:14-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "link_url_status": {
                 "https://legis.la.gov/Legis/LawPrint.aspx?d=76415": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:40:14-07:00"
+                    "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1829,13 +1864,15 @@
                     "La. R.S. 12:226(A) (Louisiana Nonprofit Corporation Law)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.26(B)(1) (Louisiana Homeowners Association Planned Community Act, Meetings)",
             "url": "https://legis.la.gov/legis/Law.aspx?d=1387301",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "2cf0a8cfe9da4f7ec0c18c8eb9c2ed11ab32e0ae614cf11f7e56f27786a3d84f",
             "notes": "The retrieved page shows that board and committee meetings are open to lot owners except during executive sessions. An executive session may be held only during a regular or special meeting, and no final vote or action may be taken in it. It may be held only to (a) consult an attorney on legal matters, (b) discuss existing or potential litigation, mediation, arbitration or administrative proceedings, and (c) discuss labor or personnel matters. The search excerpt cut off after item (c), so I could not confirm whether more permitted topics follow. The statute also says unapproved minutes and materials to be considered in executive session need not be made available to owners. The Act applies only to planned communities, and it does not require existing associations to amend their documents. Condominium associations are under the separate Condominium Act (R.S. 9:1121.101 et seq.). I did not retrieve a condominium provision on executive sessions.",
@@ -1871,7 +1908,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.26. Meetings A. The following requirements apply to association meetings: (1) The association shall hold an annual meeting in accordance with the bylaws. In the absence of a provision in the bylaws, an annual meeting shall be held upon the giving of not more than sixty days' nor less than thirty days' notice in accordance with R.S. 9:1141.38. (2) The association shall hold a special meeting ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is truncated and covers only annual and special meetings and notice in 9:1141.26(A). It never reaches subsection (B)(1), so it cannot confirm whether that provision addresses closed executive sessions."
+                        "topic_match_reason": "The fetched text is truncated and covers only annual and special meetings and notice in 9:1141.26(A). It never reaches subsection (B)(1), so it cannot confirm whether that provision addresses closed executive sessions.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1886,17 +1924,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:40:25-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "2cf0a8cfe9da4f7ec0c18c8eb9c2ed11ab32e0ae614cf11f7e56f27786a3d84f",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=1387301": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:40:25-07:00"
+                    "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1913,13 +1949,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.26 (Meetings), Louisiana Homeowners Association Planned Community Act",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387301",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "2cf0a8cfe9da4f7ec0c18c8eb9c2ed11ab32e0ae614cf11f7e56f27786a3d84f",
             "notes": "The retrieved legis.la.gov page for R.S. 9:1141.26 says lot owners must be given a reasonable opportunity to comment on any matter affecting the planned community or the association at the meeting (A)(5). It also says meetings are open to lot owners except during executive sessions. That statement appears in a search snippet of the same page, but I did not see which subsection it falls under. The page also covers annual and special meeting notice, electronic meetings, and Robert's Rules of Order. I saw the Robert's Rules text only in the engrossed bill, not the codified page. Scope: this section applies to planned communities (HOAs) under the Part II-B Act, not to condominiums. I did not retrieve a Condominium Act section on this topic. I could not retrieve the full codified text, so the exact subsection for the open-meeting rule is unconfirmed.",
@@ -1955,7 +1993,8 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a71141.26. Meetings A. The following requirements apply to association meetings: (1) The association shall hold an annual meeting in accordance with the bylaws. In the absence of a provision in the bylaws, an annual meeting shall be held upon the giving of not more than sixty days' nor less than thirty days' notice in accordance with R.S. 9:1141.38. (2) The association shall hold a special meeting ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text covers annual and special meetings and notice, which relate to meetings. The visible portion is truncated and does not state members' rights to attend and speak at open meetings, so the section may or may not address that topic."
+                        "topic_match_reason": "The fetched text covers annual and special meetings and notice, which relate to meetings. The visible portion is truncated and does not state members' rights to attend and speak at open meetings, so the section may or may not address that topic.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -1970,17 +2009,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:40:38-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "2cf0a8cfe9da4f7ec0c18c8eb9c2ed11ab32e0ae614cf11f7e56f27786a3d84f",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=1387301": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:40:38-07:00"
+                    "checked_at": "2026-10-02T20:14:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1997,13 +2034,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 12:1-709 (Remote participation in annual and special meetings)",
             "url": "https://www.legis.la.gov/legis/Law.aspx?d=1016258",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "d504362d2eb5e111e87972f90088cbbdef485a456989a9bec74c37e799c06d28",
             "notes": "This is the Business Corporation Act provision on remote participation. Under it, a board may authorize remote participation and may hold a meeting solely by remote communication unless the bylaws require a place. Remote participants count as present and may vote if the corporation has reasonable measures to verify they are shareholders and to give them a reasonable opportunity to participate and vote. It governs 'shareholders' of business corporations. It reaches HOAs, condominium associations and co-ops only indirectly, and only if they are organized under that Act. I did not retrieve the HOA Act's own meetings section (R.S. 9:1141.26). The retrieved Justia copy of R.S. 9:1141.2(15) says a meeting by electronic means includes teleconference, videoconference, internet exchange or other electronic methods. A quorum provision (R.S. 9:1141.27(D)) mentions electronic means for emergency meetings. I found no dedicated virtual or hybrid meeting section in the Condominium Act. I also found no Louisiana rule that deems a meeting with no physical location to be held in person.",
@@ -2086,13 +2125,15 @@
                     "meetings/virtual_meetings": "2026-09-30T18:45:34-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1124.107(A)(3) (Louisiana Condominium Act, resales of units)",
             "url": "https://legis.la.gov/legis/Law.aspx?d=106586",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
             "notes": "On resale, a unit owner must give the purchaser, before contract or conveyance, a certificate. Under (A)(3) the certificate must state the amount of any reserves for capital expenditures and any part of those reserves the association has designated for specific projects. It must also include the current operating budget and the latest balance sheet and income and expense statement. The association must supply the certificate within 10 days of an owner's request (subsection B). The purchaser may void the contract until the certificate is delivered and for 5 days after (subsection C). This covers condominiums only and covers disclosure to buyers only. The pages I retrieved show no equivalent resale reserve-disclosure duty for homeowners' associations, and no general reserve disclosure to members. The only other reserve mention I saw was R.S. 9:1123.106(3), which lists reserves among the topics bylaws may address. A secondary, non-official source says the developer's public offering statement must disclose reserves under R.S. 9:1124.102. I did not retrieve that section's reserve text from an official source.",
@@ -2129,7 +2170,8 @@
                         "excerpt_chars": 2007,
                         "excerpt_opening": "\u00a71124.107. Resales of units A. In the event of a resale of a unit by a unit owner other than a declarant, the unit owner shall furnish to a purchaser before execution of any contract to purchase a unit, or otherwise before conveyance, a copy of the declaration other than plats and plans, the articles of incorporation or documents creating the association, the bylaws, and a certificate containing: ",
                         "topic_match": "yes",
-                        "topic_match_reason": "La. R.S. 9:1124.107(A)(3) requires a resale certificate to the purchaser stating the amount of reserves for capital expenditures and any portions designated for specific projects, which is reserve disclosure to prospective buyers."
+                        "topic_match_reason": "La. R.S. 9:1124.107(A)(3) requires a resale certificate to the purchaser stating the amount of reserves for capital expenditures and any portions designated for specific projects, which is reserve disclosure to prospective buyers.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -2144,17 +2186,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:41:32-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
             "link_url_status": {
                 "https://legis.la.gov/legis/Law.aspx?d=106586": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:41:32-07:00"
+                    "checked_at": "2026-10-02T20:14:37-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:46:26-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2175,13 +2215,15 @@
                     "reserves/disclosures": "2026-09-30T18:46:25-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 12:226 (Nonprofit Corporation Law) \u2014 Relation of directors and officers to corporation and members; liability of officers and directors",
             "url": "https://www.legis.la.gov/legis/Law.aspx?d=76415",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Subsection A makes directors and officers fiduciaries. It requires them to act in good faith and with the diligence, care, judgment and skill of ordinarily prudent persons in like positions. Subsections B\u2013D impose liability on directors who act 'without the exercise of reasonable care and inquiry' in certain situations. The Justia text of Subsection E protects a director who relies in good faith on reports from officials or appraisers, on financial statements represented as accurate by officers, or on CPA reports. The legis.la.gov page excerpt I retrieved showed only Subsections A\u2013D, so Subsection E is confirmed only through Justia. The section applies to HOAs organized as Louisiana nonprofit corporations. It does not state an explicit 'informed decision' duty. The closest explicit informed-decision language, 'becoming informed', is in the Business Corporation Law, R.S. 12:1-830(B). That section is for business corporations, so I did not cite it as the governing section. I did not check whether the Louisiana Homeowners Association Act (R.S. 9:1141.1 et seq.) has a separate provision. HOAs that are unincorporated associations may not be covered by R.S. 12:226.",
@@ -2217,7 +2259,8 @@
                         "excerpt_chars": 2995,
                         "excerpt_opening": "\u00a7226. Relation of directors and officers to corporation and members; liability of officers and directors A. Officers and directors shall be deemed to stand in a fiduciary relation to the corporation and its members and shall discharge the duties of their respective positions in good faith and with that diligence, care, judgment, and skill which ordinarily prudent men would exercise under similar c",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 226(A) makes directors and officers fiduciaries who must act in good faith with the diligence, care, judgment, and skill of ordinarily prudent persons, and 226(B)-(C) impose liability for acting without reasonable care and inquiry. This covers the duty to investigate and make informed decisi"
+                        "topic_match_reason": "Section 226(A) makes directors and officers fiduciaries who must act in good faith with the diligence, care, judgment, and skill of ordinarily prudent persons, and 226(B)-(C) impose liability for acting without reasonable care and inquiry. This covers the duty to investigate and make informed decisi",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -2232,17 +2275,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:43:55-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "link_url_status": {
                 "https://www.legis.la.gov/legis/Law.aspx?d=76415": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:43:55-07:00"
+                    "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2265,13 +2306,15 @@
                     "La. R.S. 12:226 (Nonprofit Corporation Law) \u2014 Relation of directors and officers to corporation and members; liability of officers and directors"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.21(B) (Louisiana Homeowners Association Planned Community Act), which incorporates the conflict-of-interest rules of the Nonprofit Corporation Law, La. R.S. 12:201 et seq.",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387294",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "4493ae779922eead3be64ed042c53c0c3c2ed4e7c7c8c56cb2151891396e2c07",
             "notes": "Subsection B says HOA directors and officers must exercise the degree of care and loyalty required of a director or officer. It also says they are subject to the conflict-of-interest rules and limitations of liability in the Nonprofit Corporation Law, R.S. 12:201 et seq. The substantive conflict-of-interest rule is in La. R.S. 12:228, 'Interested directors; quorum' (https://www.legis.la.gov/legis/Law.aspx?d=76417). It is a safe harbor: an interested-director transaction is not void or voidable solely for that reason if the interest was disclosed and disinterested directors or members approved it in good faith, or if the transaction was fair to the corporation. It does not flatly prohibit self-dealing. I did not retrieve the R.S. 12:226(A) text. A secondary source describes it as the directors' and officers' fiduciary duty provision.",
@@ -2357,13 +2400,15 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9: \u00a7 1141.21",
             "url": "https://legis.la.gov/Legis/Law.aspx?d=1387294",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "4493ae779922eead3be64ed042c53c0c3c2ed4e7c7c8c56cb2151891396e2c07",
             "notes": "Split on 2026-09-30 from: La. R.S. 9:1141.21(B) (Louisiana Homeowners Association Planned Community Act), which incorporates the conflict-of-interest rules of the Nonprofit Corporation Law, La. R.S. 12:201 et seq. \u2014 Subsection B says HOA directors and officers must exercise the degree of care and loyalty required of a director or officer. It also says they are subject to the conflict-of-interest rules and limitations of liability in the Nonprofit Corporation Law, R.S. 12:201 et seq. The substantive conflict-of-interest rule is in La. R.S. 12:228, 'Interested directors; quorum' (https://www.legis.la.gov/legis/Law.aspx?d=76417). It is a safe harbor: an interested-director transaction is not void or voidable solely for that reason if the interest was disclosed and disinterested directors or members approved it in good faith, or if the transaction was fair to the corporation. It does not flatly prohibit self-dealing. I did not retrieve the R.S. 12:226(A) text. A secondary source describes it as the directors' and officers' fiduciary duty provision.",
@@ -2399,24 +2444,23 @@
                         "excerpt_chars": 2772,
                         "excerpt_opening": "\u00a71141.21. Board of directors and officers of the association A. The board of directors shall consist of at least three natural persons, each of whom shall be a lot owner or a representative of a lot owner if the lot is owned by a juridical person. If the planned community consists of fewer than three lots, the board of directors shall consist of the same number of persons as there are lots. Except",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection B states that directors and officers must exercise the degree of care and loyalty required and are subject to the conflict of interest rules under the Nonprofit Corporation Law. This directly addresses duty of loyalty and conflict-of-interest avoidance, though it does so by cross-referenc"
+                        "topic_match_reason": "Subsection B states that directors and officers must exercise the degree of care and loyalty required and are subject to the conflict of interest rules under the Nonprofit Corporation Law. This directly addresses duty of loyalty and conflict-of-interest avoidance, though it does so by cross-referenc",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:44:19-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "4493ae779922eead3be64ed042c53c0c3c2ed4e7c7c8c56cb2151891396e2c07",
             "link_url_status": {
                 "https://legis.la.gov/Legis/Law.aspx?d=1387294": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:44:19-07:00"
+                    "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2437,13 +2481,15 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:2792.7 (Limitation of liability of director, officer, or trustee of certain homeowners associations)",
             "url": "https://legis.la.gov/legis/law.aspx?d=107225",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "6529059ff03d8f9bc85d182d83aeb215bbdd54dae1251de425bfe52c80d876b7",
             "notes": "Subsection A says an HOA director, officer or trustee who isn't paid on a salary basis is not individually liable for acts or omissions arising from policy judgment or management of association affairs. The person must have acted in good faith and within the scope of official duties. The protection does not apply to willful or wanton misconduct. Subsection B defines 'homeowners association' to include condominium, timeshare and lot owners (planned community/Homeowners Association Act) associations. The section covers only the personal-liability limitation. It does not address D&O insurance or indemnification. Those appear in the Louisiana Homeowners Association Act (R.S. 9:1141.1 et seq.), where the 2024 enrolled bill text includes a provision for indemnifying officers and directors and maintaining D&O insurance. I saw that only in enrolled-bill text and did not retrieve the codified section, so I did not cite it as law of record. Retrieved pages for the official legis.la.gov section were search-result excerpts, which showed Subsection A and the start of Subsection B. The Justia and FindLaw pages show the rest of the definition list. Related general provisions are R.S. 9:2792.1 and R.S. 12:226, but they are less specific to HOAs.",
@@ -2480,7 +2526,8 @@
                         "excerpt_chars": 1304,
                         "excerpt_opening": "\u00a72792.7. Limitation of liability of director, officer, or trustee of certain homeowners associations A. A person who serves as a director, officer, or trustee of a homeowners association and who is not compensated for such services on a salary basis shall not be individually liable for any act or omission resulting in damage or injury, arising out of the exercise of his judgment in the formation a",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section limits personal liability of uncompensated HOA directors, officers, and trustees for good-faith acts, except for willful or wanton misconduct. This directly addresses personal liability exposure, though it does not mention D&O insurance."
+                        "topic_match_reason": "The section limits personal liability of uncompensated HOA directors, officers, and trustees for good-faith acts, except for willful or wanton misconduct. This directly addresses personal liability exposure, though it does not mention D&O insurance.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -2495,17 +2542,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:44:33-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "6529059ff03d8f9bc85d182d83aeb215bbdd54dae1251de425bfe52c80d876b7",
             "link_url_status": {
                 "https://legis.la.gov/legis/law.aspx?d=107225": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:44:33-07:00"
+                    "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2528,13 +2573,15 @@
                     "La. R.S. 9:2792.7 (Limitation of liability of director, officer, or trustee of certain homeowners associations)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 12:226(A) (Louisiana Nonprofit Corporation Law)",
             "url": "https://www.legis.la.gov/legis/Law.aspx?d=76415",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Subsection A says officers and directors stand in a fiduciary relation to the corporation and its members. They must act in good faith and with the diligence, care, judgment, and skill that ordinarily prudent men would exercise under similar circumstances in like positions. This is the standard for nonprofit corporations, which is how most Louisiana HOAs are organized. I did not retrieve any HOA-specific fiduciary standard, such as one in the Louisiana Homeowners Association Act, R.S. 9:1141.1 et seq. The statute does not use the 'reasonably believes' / 'best interests of the corporation' wording from the suggested query. The business-corporation counterpart, R.S. 12:1-830, applies to business corporations rather than nonprofits.",
@@ -2570,7 +2617,8 @@
                         "excerpt_chars": 2995,
                         "excerpt_opening": "\u00a7226. Relation of directors and officers to corporation and members; liability of officers and directors A. Officers and directors shall be deemed to stand in a fiduciary relation to the corporation and its members and shall discharge the duties of their respective positions in good faith and with that diligence, care, judgment, and skill which ordinarily prudent men would exercise under similar c",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 226(A) states that directors and officers stand in a fiduciary relation to the corporation and its members and must act in good faith with the diligence, care, judgment, and skill of ordinarily prudent persons in like positions. This is the standard of care for director duties."
+                        "topic_match_reason": "Section 226(A) states that directors and officers stand in a fiduciary relation to the corporation and its members and must act in good faith with the diligence, care, judgment, and skill of ordinarily prudent persons in like positions. This is the standard of care for director duties.",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -2585,17 +2633,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:45:20-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "link_url_status": {
                 "https://www.legis.la.gov/legis/Law.aspx?d=76415": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:45:20-07:00"
+                    "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2618,13 +2664,15 @@
                     "La. R.S. 12:226(A) (Louisiana Nonprofit Corporation Law)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1124.107 (Resales of units), Louisiana Condominium Act",
             "url": "https://legis.la.gov/legis/LawPrint.aspx?d=106586",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
             "notes": "On a resale by a non-declarant unit owner, the owner must give the purchaser these documents before any purchase contract is signed, or otherwise before conveyance: the declaration (without plats and plans), the articles or other documents creating the association, the bylaws, and a certificate. The certificate must cover current assessments, approved capital expenditures, reserves, the latest balance sheet and income and expense statement, the operating budget, unsatisfied judgments and pending suits, insurance coverage, and any ground lease term. The association must furnish the certificate within ten days after a unit owner requests it. The owner is not liable for erroneous information the association supplied. The purchase contract is voidable by the purchaser until the certificate is provided, and for a period after that. The page text I retrieved cut off at 'five days', so I did not see the rest of Subsection C. This applies to condominiums only. I did not retrieve a comparable resale-certificate section in the Planned Community Act (R.S. 9:1141.1 et seq.), so homeowners association lot resales may not be covered. R.S. 9:1123.102 (seen only in a FindLaw snippet, not verified on the official site) lets the association charge for resale certificates.",
@@ -2660,7 +2708,8 @@
                         "excerpt_chars": 2007,
                         "excerpt_opening": "\u00a71124.107. Resales of units A. In the event of a resale of a unit by a unit owner other than a declarant, the unit owner shall furnish to a purchaser before execution of any contract to purchase a unit, or otherwise before conveyance, a copy of the declaration other than plats and plans, the articles of incorporation or documents creating the association, the bylaws, and a certificate containing: ",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, La. R.S. 9:1124.107, governs resales of units and lists the documents a selling owner must furnish to a purchaser: declaration, bylaws, articles, and a certificate with assessments, reserves, budget, financial statements, judgments, and insurance. This is the resale disclosure t"
+                        "topic_match_reason": "The fetched section, La. R.S. 9:1124.107, governs resales of units and lists the documents a selling owner must furnish to a purchaser: declaration, bylaws, articles, and a certificate with assessments, reserves, budget, financial statements, judgments, and insurance. This is the resale disclosure t",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -2682,17 +2731,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T19:13:47-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
             "link_url_status": {
                 "https://legis.la.gov/legis/LawPrint.aspx?d=106586": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T19:13:47-07:00"
+                    "checked_at": "2026-10-02T20:14:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T19:15:18-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2713,13 +2760,15 @@
                     "disclosures/resale_disclosure": "2026-09-30T19:15:17-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.21(B) (Louisiana Planned Community Act), which incorporates the director standard of conduct in La. R.S. 12:226(A) of the Nonprofit Corporation Law",
             "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76415",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:14:47-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Louisiana has no statute that names a 'business judgment rule' for HOAs. R.S. 9:1141.21(B) requires HOA directors and officers to exercise the degree of care and loyalty required under the Nonprofit Corporation Law, R.S. 12:201 et seq. It also makes them subject to that law's conflict-of-interest rules and liability limits. It then says no director or officer is liable to the association or its members for money damages for acts or omissions as a director or officer, except as provided in R.S. 9:2792.7 or as otherwise provided by law. Subsection C lets the community documents modify that liability protection. The underlying standard is R.S. 12:226(A). It makes directors and officers fiduciaries who must act in good faith with the diligence, care, judgment and skill of ordinarily prudent persons in like positions. The legis.la.gov page for 12:226 (https://legis.la.gov/Legis/LawPrint.aspx?d=76415) also shows the good-faith reliance protection in subsection E. I retrieved only search-result excerpts of these pages, not the full text. The Planned Community Act applies to planned-community HOAs. Condominium associations are covered by a separate act that I did not review.",
@@ -2812,13 +2861,15 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9: \u00a7 226",
             "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=76415",
-            "last_verified": "2026-09-30T19:14:47-07:00",
-            "last_change_check": "2026-09-30T19:15:32-07:00",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
             "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Split on 2026-09-30 from: La. R.S. 9:1141.21(B) (Louisiana Planned Community Act), which incorporates the director standard of conduct in La. R.S. 12:226(A) of the Nonprofit Corporation Law \u2014 Louisiana has no statute that names a 'business judgment rule' for HOAs. R.S. 9:1141.21(B) requires HOA directors and officers to exercise the degree of care and loyalty required under the Nonprofit Corporation Law, R.S. 12:201 et seq. It also makes them subject to that law's conflict-of-interest rules and liability limits. It then says no director or officer is liable to the association or its members for money damages for acts or omissions as a director or officer, except as provided in R.S. 9:2792.7 or as otherwise provided by law. Subsection C lets the community documents modify that liability protection. The underlying standard is R.S. 12:226(A). It makes directors and officers fiduciaries who must act in good faith with the diligence, care, judgment and skill of ordinarily prudent persons in like positions. The legis.la.gov page for 12:226 (https://legis.la.gov/Legis/LawPrint.aspx?d=76415) also shows the good-faith reliance protection in subsection E. I retrieved only search-result excerpts of these pages, not the full text. The Planned Community Act applies to planned-community HOAs. Condominium associations are covered by a separate act that I did not review.",
@@ -2905,14 +2956,16 @@
                     "fiduciary/business_judgment": "2026-09-30T19:15:32-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "La. R.S. 9:1141.21(B)-(C) (Louisiana Homeowners Association Planned Community Act), incorporating the director and officer standards of La. R.S. 12:226 (Nonprofit Corporation Law)",
             "url": "https://legis.la.gov/legis/LawPrint.aspx?d=76415",
-            "last_verified": "2026-09-30T19:17:27-07:00",
-            "last_change_check": "2026-09-30T19:17:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:24:40-07:00",
+            "last_change_check": "2026-10-02T20:24:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "notes": "Subsection B requires HOA directors and officers to exercise the degree of care and loyalty, conflict-of-interest rules and liability limits of the Nonprofit Corporation Law, R.S. 12:201 et seq. It also says no director or officer is liable to the association or its members for money damages for any action or failure to act, except as provided in R.S. 9:2792.7 or otherwise by law. Subsection C allows the community documents to modify this protection (the page text was truncated after C). Louisiana has no statute that expressly names a 'business judgment rule' for HOA boards. The substantive standard is in R.S. 12:226(A) (legis.la.gov LawPrint d=76415): fiduciary relation, good faith, and the diligence, care, judgment and skill of ordinarily prudent persons in like positions. R.S. 12:226(E) gives good-faith reliance protection. I did not retrieve the full text of 9:2792.7 or the rest of 12:226, so the full limits of the protection are not confirmed.",
             "topic_keys": [
@@ -2950,7 +3003,8 @@
                         "excerpt_chars": 2995,
                         "excerpt_opening": "\u00a7226. Relation of directors and officers to corporation and members; liability of officers and directors A. Officers and directors shall be deemed to stand in a fiduciary relation to the corporation and its members and shall discharge the duties of their respective positions in good faith and with that diligence, care, judgment, and skill which ordinarily prudent men would exercise under similar c",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is La. R.S. 12:226, which sets a fiduciary duty and a standard of care (good faith, diligence, care, judgment, skill) for directors and officers, and that is related to the topic. It contains no business judgment rule language or limits on that protection. The claimed primary citati"
+                        "topic_match_reason": "The fetched text is La. R.S. 12:226, which sets a fiduciary duty and a standard of care (good faith, diligence, care, judgment, skill) for directors and officers, and that is related to the topic. It contains no business judgment rule language or limits on that protection. The claimed primary citati",
+                        "last_change_check": "2026-10-02T20:14:30-07:00"
                     },
                     "candidates": [
                         {
@@ -2972,17 +3026,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T19:17:27-07:00",
+            "link_checked_at": "2026-10-02T20:14:30-07:00",
             "link_content_hash": "735e5974ee4994d2140a1ec2ded1687da1f6bc8e3c1a5b05061e7e60005a707e",
             "link_url_status": {
                 "https://legis.la.gov/legis/LawPrint.aspx?d=76415": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T19:17:27-07:00"
+                    "checked_at": "2026-10-02T20:14:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3004,6 +3056,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -3500,7 +3554,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T19:17:31-07:00",
+        "checked_at": "2026-10-02T20:14:01-07:00",
         "healthy": true
     },
     "source_discovery": {

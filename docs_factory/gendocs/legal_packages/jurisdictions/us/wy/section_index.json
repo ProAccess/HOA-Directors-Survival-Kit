@@ -1,0 +1,11 @@
+{
+    "version": 1,
+    "documents": {
+        "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf": {
+            "read_at": "2026-10-02T21:37:57-07:00",
+            "designation": "",
+            "sections": [],
+            "too_few": 0
+        }
+    }
+}

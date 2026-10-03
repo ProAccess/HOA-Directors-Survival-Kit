@@ -1,0 +1,655 @@
+{
+    "run_id": "run_b4b7600d6d761054",
+    "checked_at": "2026-10-02T23:14:45-07:00",
+    "jurisdiction": "us/sd",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": null,
+    "context_key": "",
+    "record_count": 8,
+    "completed_count": 8,
+    "total_count": 35,
+    "status": "completed",
+    "run_mode": "synthesis_only",
+    "records": [
+        {
+            "record_id": "chk_6b2db86b256105f1f334",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:15:00-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/governing_hierarchy",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/governing_hierarchy.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-22-63 (corporate bylaws may not be inconsistent with the articles of incorporation or the laws of this state)",
+                    "consulted_at": "2026-10-02T23:14:45-07:00",
+                    "source_index": 0,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-22-63.html",
+                    "snapshot_hash": "c5ad14f49d59ecda538110d3c039a9fc7ec7b078b8d361b0ad7e8fe9049c830a",
+                    "notes": "I found no South Dakota statute that sets a full priority order of statutes, CC&Rs/declaration, bylaws and rules. The condominium chapter (SDCL 43-15A) has no such provision. The sections I retrieved from it cover definitions, the master deed, common areas, developer notices and management contracts. Secondary sources say South Dakota has no general HOA act. Section 47-22-63 lets a corporation adopt bylaws that are not inconsistent with its articles or state law. That gives a partial ranking of state law over articles over bylaws, and only for an incorporated association. The retrieved page for 47-22-63 does not say whether the chapter covers nonprofit corporations. I take that from a secondary source (grihak.com), which describes SDCL Title 47, chapters 47-22 to 47-28, as the Nonprofit Corporation Act. SDCL 47-22-34 is a related section: where articles and bylaws conflict, the articles control. Neither section ranks the declaration or CC&Rs against the bylaws or rules. Rule-making authority is not addressed in either section.",
+                    "topic_keys": [
+                        "corp_structure/governing_hierarchy"
+                    ]
+                }
+            ],
+            "previous_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "canonical_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "superseded_record_id": "",
+            "recommended_text": "Our governing documents follow an order of precedence: South Dakota law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(incorporated, \" S.D. Codified Laws \u00a7 47-22-63 bars bylaws inconsistent with our articles or state law.\")}\n\nIn practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.",
+            "accepted_text": "Our governing documents follow an order of precedence: South Dakota law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(incorporated, \" S.D. Codified Laws \u00a7 47-22-63 bars bylaws inconsistent with our articles or state law.\")}\n\nIn practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 100,
+                "search_terms_reference": [
+                    "order of priority",
+                    "void to the extent inconsistent with this chapter",
+                    "provisions of this chapter prevail",
+                    "declaration, bylaws, and rules",
+                    "articles of incorporation control over the bylaws",
+                    "amendment inconsistent with this chapter",
+                    "rule that conflicts with the declaration is void",
+                    "bylaws may not conflict"
+                ],
+                "topic_description_reference": "Priority order: Statutes, CC&Rs, Bylaws, Rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.6,
+            "ai_self_confidence_reason": "The excerpt supports only the bylaws-versus-articles-and-state-law limit, and the rest of the ordering reflects general practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:15:00-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_69712b8ffa7509de01de",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:15:18-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "disclosures/resale_disclosure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/disclosures/resale_disclosure.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "SDCL 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+                    "consulted_at": "2026-10-02T23:15:00-07:00",
+                    "source_index": 2,
+                    "url": "https://sdlegislature.gov/api/Statutes/43-4-44.1.html",
+                    "snapshot_hash": "5409e0dfd0285c620e3788bf6eba1ae41f0fd8da676fc10c7a7330c6830f9f95",
+                    "notes": "In a sale of residential property governed by a homeowners' association, the seller must give the buyer four things before the buyer makes a written offer. These are: a disclosure that an HOA governs the property; a copy of the HOA governing documents; a statement of whether there is an assessment and its amount, frequency and purpose; and a list of special one-time assessments from the last three years. If a material fact changes before closing or possession, the seller must give a written amendment. The section applies to transfers after July 1, 2024. The duty falls on the seller. South Dakota's condominium chapter (SDCL 43-15A) has no association-issued resale certificate or unpaid-assessment statement. Its disclosure sections, such as 43-15A-19, cover only the developer's initial sales. The search results did not show the full text of the 43-4-44.1 statutory page, so the details above are pieced together from the snippets and the Justia copy.",
+                    "topic_keys": [
+                        "disclosures/resale_disclosure"
+                    ]
+                },
+                {
+                    "citation": "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+                    "consulted_at": "2026-10-02T23:15:00-07:00",
+                    "source_index": 10,
+                    "url": "https://sdlegislature.gov/api/Statutes/43.html?all=true",
+                    "snapshot_hash": "1e3344b73fde6f4cf3f75501a50c27a7fe0b500ddeb90421c3299afcec69ec5e",
+                    "notes": "The retrieved page says a seller of residential real property governed by a homeowners' association must give the buyer four items before the buyer makes a written offer: (1) a disclosure that an HOA governs the property, (2) a copy of the HOA governing documents, (3) a statement of any assessment, with its amount, frequency and purpose, and (4) a list of special one-time assessments from the most recent three years. The seller must also give a written amendment if a material fact changes before closing or possession. The duty falls on the seller. The pages I retrieved show no association-issued resale certificate, no certificate of unpaid assessments, no fee rules and no purchaser cancellation right on resale. The condominium chapter, SDCL 43-15A, only covers developer first-sale reports (e.g. \u00a7 43-15A-19) and shows no resale-document provision in what I retrieved. That is why governs_topic is partial.",
+                    "topic_keys": [
+                        "disclosures/resale_disclosure"
+                    ]
+                }
+            ],
+            "previous_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
+            "canonical_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
+            "superseded_record_id": "",
+            "recommended_text": "In South Dakota, the legal duty to disclose association information falls on the *seller*, not on us. Under SDCL 43-4-44.1, a seller of residential property governed by a homeowners' association must give the buyer the following *before the buyer makes a written offer*:\n\n1. A disclosure that the property is governed by a homeowners' association.\n2. A copy of the association's governing documents.\n3. A statement of whether there is an assessment, and if so, its amount, frequency, and purpose.\n4. A list of any special one-time assessments from the most recent three years.\n\nThe statute applies to all transfers of residential property occurring after July 1, 2024. It defines \"governing documents\" broadly as any written instrument through which the association manages, maintains, or otherwise affects property under its jurisdiction. That definition covers our {docs_name}, bylaws, and rules.\n\nThe seller's duty continues after delivery. If the seller learns of a change in material fact before closing or possession, whichever comes first, the seller must give the buyer a written amendment. A newly approved special assessment or a change in the regular assessment are examples.\n\nSellers depend on us for nearly all of this information, and they need it early, often when they list the property rather than at closing. Our job is to make accurate information easy to get:\n\n- Keep a standing seller packet ready. It should contain our current governing documents, a statement of the regular assessment (amount, frequency, and purpose), and a list of special assessments from the past three years.\n- Refresh the packet whenever the budget, assessments, or governing documents change. Maintain a running record of special assessments so the three-year list is always accurate.\n- When the board approves an assessment change, notify any owners we know are selling. This helps them meet their amendment duty.\n- Designate one person to receive requests, and keep a dated log of what was delivered, to whom, and when.\n\nBuyers' agents, lenders, and title companies often ask for more than the statute requires. Common requests include an owner's unpaid balance, open violations, insurance information, or pending litigation. These requests go beyond the four statutory items. As a matter of best practice, verify any balance or violation information against current records before releasing it. Also consult counsel before describing pending litigation or an unresolved dispute.\n\nThe statute does not set a fee or a response deadline for the association. Any fee we charge should be reasonable, consistent with our governing documents, and disclosed up front. We should also respond promptly, because a slow reply can hold up a seller's listing or a buyer's offer.",
+            "accepted_text": "In South Dakota, the legal duty to disclose association information falls on the *seller*, not on us. Under SDCL 43-4-44.1, a seller of residential property governed by a homeowners' association must give the buyer the following *before the buyer makes a written offer*:\n\n1. A disclosure that the property is governed by a homeowners' association.\n2. A copy of the association's governing documents.\n3. A statement of whether there is an assessment, and if so, its amount, frequency, and purpose.\n4. A list of any special one-time assessments from the most recent three years.\n\nThe statute applies to all transfers of residential property occurring after July 1, 2024. It defines \"governing documents\" broadly as any written instrument through which the association manages, maintains, or otherwise affects property under its jurisdiction. That definition covers our {docs_name}, bylaws, and rules.\n\nThe seller's duty continues after delivery. If the seller learns of a change in material fact before closing or possession, whichever comes first, the seller must give the buyer a written amendment. A newly approved special assessment or a change in the regular assessment are examples.\n\nSellers depend on us for nearly all of this information, and they need it early, often when they list the property rather than at closing. Our job is to make accurate information easy to get:\n\n- Keep a standing seller packet ready. It should contain our current governing documents, a statement of the regular assessment (amount, frequency, and purpose), and a list of special assessments from the past three years.\n- Refresh the packet whenever the budget, assessments, or governing documents change. Maintain a running record of special assessments so the three-year list is always accurate.\n- When the board approves an assessment change, notify any owners we know are selling. This helps them meet their amendment duty.\n- Designate one person to receive requests, and keep a dated log of what was delivered, to whom, and when.\n\nBuyers' agents, lenders, and title companies often ask for more than the statute requires. Common requests include an owner's unpaid balance, open violations, insurance information, or pending litigation. These requests go beyond the four statutory items. As a matter of best practice, verify any balance or violation information against current records before releasing it. Also consult counsel before describing pending litigation or an unresolved dispute.\n\nThe statute does not set a fee or a response deadline for the association. Any fee we charge should be reasonable, consistent with our governing documents, and disclosed up front. We should also respond promptly, because a slow reply can hold up a seller's listing or a buyer's offer.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 500,
+                "search_terms_reference": [
+                    "resale certificate furnished by association",
+                    "documents delivered before closing of sale",
+                    "certificate of unpaid assessments for the unit",
+                    "purchaser right to cancel contract after receipt",
+                    "fee for preparation of resale documents",
+                    "association shall furnish within ten days of written request",
+                    "statement of pending litigation and violations",
+                    "transfer of title to prospective purchaser",
+                    "resale certificate",
+                    "resale disclosure package",
+                    "information required before sale",
+                    "seller disclosure"
+                ],
+                "topic_description_reference": "Documents required at time of unit resale"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "The supplied SDCL 43-4-44.1 excerpt directly supports every statutory claim, and all other guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:15:18-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_79172912709dd2d33211",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:15:48-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/ballot_requirements",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/ballot_requirements.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "SDCL 47-23-9 (Voting procedure--Proxy votes--Ballots), part of the general nonprofit corporation law. Neither SDCL ch. 43-15A (condominiums) nor any other South Dakota HOA statute I found sets secret-ballot, double-envelope or mail-ballot rules.",
+                    "consulted_at": "2026-10-02T23:15:18-07:00",
+                    "source_index": 3,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "snapshot_hash": "167139e881c360f8770af66812f37c0a157081c6d5867be74f770685f532018e",
+                    "notes": "The condominium chapter 43-15A that I retrieved covers definitions, master deeds, common areas and ownership. It has no voting or ballot provisions. Section 47-23-9 applies only if the association is incorporated as a nonprofit and has voting members. I saw only its catchline in the chapter index, not its full text, so I can't confirm it covers secret ballots, double envelopes or mail ballots. The URL is the chapter-level page, not a page for the single section. I found no South Dakota statute requiring secret ballots or double envelopes for HOA elections. Any such rules would come from the association's bylaws or declaration.",
+                    "topic_keys": [
+                        "election/ballot_requirements"
+                    ]
+                }
+            ],
+            "previous_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\nMany states have adopted specific mechanics for association elections, and states that have adopted the Uniform Common Interest Ownership Act or similar legislation commonly address secret balloting, envelope procedures that separate the voter's identity from the ballot, counting in the presence of members, and minimum retention of election materials. Where those requirements apply they are not optional, and we cannot substitute a simpler method because it is more convenient or less expensive.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. {ifThen(incorporated, \"Because we are incorporated, the nonprofit corporation statutes of our state also supply default rules on quorum, written ballots, and proxy authority that fill gaps our documents leave open. \")}Read the statute and our documents together before printing a single ballot.\n\nSound practice, consistent with Community Associations Institute guidance, is to adopt the ballot procedure by board resolution well before the notice goes out; appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested; publish the deadline and delivery methods to members in the meeting notice; count in open session so any member may observe; and record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones: ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide the treatment of those cases in advance and apply it uniformly to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election requirements are amended frequently, confirm the current rules for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
+            "canonical_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\nMany states have adopted specific mechanics for association elections, and states that have adopted the Uniform Common Interest Ownership Act or similar legislation commonly address secret balloting, envelope procedures that separate the voter's identity from the ballot, counting in the presence of members, and minimum retention of election materials. Where those requirements apply they are not optional, and we cannot substitute a simpler method because it is more convenient or less expensive.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. {ifThen(incorporated, \"Because we are incorporated, the nonprofit corporation statutes of our state also supply default rules on quorum, written ballots, and proxy authority that fill gaps our documents leave open. \")}Read the statute and our documents together before printing a single ballot.\n\nSound practice, consistent with Community Associations Institute guidance, is to adopt the ballot procedure by board resolution well before the notice goes out; appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested; publish the deadline and delivery methods to members in the meeting notice; count in open session so any member may observe; and record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones: ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide the treatment of those cases in advance and apply it uniformly to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election requirements are amended frequently, confirm the current rules for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
+            "superseded_record_id": "",
+            "recommended_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, SDCL 47-23-9 of South Dakota's nonprofit corporation law sets baseline voting rules for our members, and our articles of incorporation or bylaws may change many of them.\", \"Because we are not incorporated, South Dakota's nonprofit corporation law does not directly govern our elections, but SDCL 47-23-9 is a sensible model wherever our governing documents are silent.\")} Its key points:\n\n- *Proxies.* A member may vote in person or by written proxy, unless the articles or bylaws provide otherwise. A proxy is a signed authorization for someone else to vote on the member's behalf. The member or the member's authorized attorney-in-fact must sign it. A proxy expires eleven months after it is signed unless the proxy states a different term.\n- *Voting without a meeting.* Unless the articles or bylaws provide otherwise, any action members could take at a meeting may instead be taken by ballot, but only if a ballot goes to every member entitled to vote. Each ballot must:\n  - list each proposed action;\n  - allow a vote for, against, or to withhold on each;\n  - state how many responses are needed to meet quorum;\n  - state the percentage of approvals needed for each matter other than director elections; and\n  - give the deadline for the ballot to be received.\n- *Delivery.* Ballots go out by the method set in the bylaws or articles. If none is specified, any reasonable means works, including mail, hand delivery, or email.\n- *Validity.* For matters other than director elections, a ballot vote passes only if two conditions are met. The ballots cast must at least equal the quorum required at a meeting. The approvals must at least equal the number that would be needed at a meeting with the same turnout.\n- *No take-backs.* A returned ballot cannot be revoked unless the articles or bylaws allow it.\n- *Cumulative voting.* Under SDCL 47-23-10, cumulative voting applies only if the articles or bylaws provide for it. It lets a member cast all of their votes for one director candidate or split them among several.\n\nSouth Dakota's statutes do not prescribe secret ballots, double envelopes, or mail-ballot mechanics for associations. Those protections come from our {docs_abbrev}, our bylaws, and good practice, and they are worth adopting.\n\nA double-envelope system works this way: the voter seals an unmarked ballot in a plain inner envelope, then places it in a signed outer envelope. Inspectors can verify eligibility from the outer envelope without seeing how anyone voted.\n\nSound practice for every election:\n\n- Adopt the ballot procedure by board resolution before the notice goes out.\n- Check our documents for voter eligibility rules, votes per {dwelling_type}, and quorum.\n- Appoint neutral inspectors of election who are not candidates or members of a candidate's household.\n- Count in open session so any member may observe.\n- Record the tally and outcome in the minutes.\n\nDecide in advance how late, unsigned, or disputed returns will be handled, and apply that rule to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents require, and longer if a challenge is pending. Confirm current rules with counsel or our manager before each annual meeting notice is mailed.",
+            "accepted_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, SDCL 47-23-9 of South Dakota's nonprofit corporation law sets baseline voting rules for our members, and our articles of incorporation or bylaws may change many of them.\", \"Because we are not incorporated, South Dakota's nonprofit corporation law does not directly govern our elections, but SDCL 47-23-9 is a sensible model wherever our governing documents are silent.\")} Its key points:\n\n- *Proxies.* A member may vote in person or by written proxy, unless the articles or bylaws provide otherwise. A proxy is a signed authorization for someone else to vote on the member's behalf. The member or the member's authorized attorney-in-fact must sign it. A proxy expires eleven months after it is signed unless the proxy states a different term.\n- *Voting without a meeting.* Unless the articles or bylaws provide otherwise, any action members could take at a meeting may instead be taken by ballot, but only if a ballot goes to every member entitled to vote. Each ballot must:\n  - list each proposed action;\n  - allow a vote for, against, or to withhold on each;\n  - state how many responses are needed to meet quorum;\n  - state the percentage of approvals needed for each matter other than director elections; and\n  - give the deadline for the ballot to be received.\n- *Delivery.* Ballots go out by the method set in the bylaws or articles. If none is specified, any reasonable means works, including mail, hand delivery, or email.\n- *Validity.* For matters other than director elections, a ballot vote passes only if two conditions are met. The ballots cast must at least equal the quorum required at a meeting. The approvals must at least equal the number that would be needed at a meeting with the same turnout.\n- *No take-backs.* A returned ballot cannot be revoked unless the articles or bylaws allow it.\n- *Cumulative voting.* Under SDCL 47-23-10, cumulative voting applies only if the articles or bylaws provide for it. It lets a member cast all of their votes for one director candidate or split them among several.\n\nSouth Dakota's statutes do not prescribe secret ballots, double envelopes, or mail-ballot mechanics for associations. Those protections come from our {docs_abbrev}, our bylaws, and good practice, and they are worth adopting.\n\nA double-envelope system works this way: the voter seals an unmarked ballot in a plain inner envelope, then places it in a signed outer envelope. Inspectors can verify eligibility from the outer envelope without seeing how anyone voted.\n\nSound practice for every election:\n\n- Adopt the ballot procedure by board resolution before the notice goes out.\n- Check our documents for voter eligibility rules, votes per {dwelling_type}, and quorum.\n- Appoint neutral inspectors of election who are not candidates or members of a candidate's household.\n- Count in open session so any member may observe.\n- Record the tally and outcome in the minutes.\n\nDecide in advance how late, unsigned, or disputed returns will be handled, and apply that rule to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents require, and longer if a challenge is pending. Confirm current rules with counsel or our manager before each annual meeting notice is mailed.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "secret ballot",
+                    "double envelope",
+                    "written ballot",
+                    "voting by absentee ballot",
+                    "ballot shall be mailed to each member",
+                    "identity of the voter",
+                    "ballots shall not be identifiable to the voter",
+                    "sealed ballot deposited",
+                    "ballot without a meeting",
+                    "voting by electronic ballot"
+                ],
+                "topic_description_reference": "Secret ballot, double-envelope, and mail ballot rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "Proxy, ballot-without-meeting, and cumulative-voting claims track the supplied SDCL 47-23-9 and 47-23-10 text directly, but the absence of South Dakota secret-ballot rules rests on the researcher's note rather than statutory text.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 43-15A \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:15:48-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_bd5a5f4b23051b7a8fe1",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:16:14-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/quorum",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/quorum.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
+                    "consulted_at": "2026-10-02T23:15:18-07:00",
+                    "source_index": 11,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "snapshot_hash": "7aa8f0c46b697bd23f56d7b159009537ac276ab3afd6f0f89b3b82fa627ece2d",
+                    "notes": "The bylaws may set the quorum for member meetings, either as a number or percentage of members or of votes represented in person or by proxy. If the bylaws are silent, members holding one-tenth of the votes entitled to be cast on the matter, in person or by proxy, are a quorum. Once a quorum is present, a majority of the votes entitled to be cast by members present or represented by proxy adopts a matter, unless the nonprofit corporation chapters (47-22 to 47-28), the articles or the bylaws require more. The section does not single out director elections, but it applies to any members' meeting. It applies only to associations incorporated as nonprofit corporations. The condominium chapter (43-15A) sets no member quorum, and South Dakota has no general HOA or planned-community act. For unincorporated associations the declaration and bylaws control. I read the section text on the official sdlegislature.gov page. The default one-tenth quorum comes from that retrieved text. The director-quorum rule in \u00a7 47-23-20 is separate and is not the topic here.",
+                    "topic_keys": [
+                        "election/quorum"
+                    ]
+                }
+            ],
+            "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
+            "superseded_record_id": "",
+            "recommended_text": "Quorum is the minimum participation required before members can act at a meeting, whether we are electing directors or voting on a budget, an amendment, or another owner matter. Without a quorum, any vote taken is open to challenge.\n\nOur {docs_abbrev} and bylaws set our quorum threshold. {ifThenElse(incorporated, \"Because we are incorporated, South Dakota's Nonprofit Corporations Act also applies. Under S.D. Codified Laws \u00a7 47-23-12, our bylaws may define quorum as a number or percentage of the members entitled to vote, or of the votes, represented in person or by proxy. If our bylaws are silent, members holding one-tenth of the votes entitled to be cast on the matter, present in person or by proxy, constitute a quorum.\", \"Because we are not incorporated, South Dakota's Nonprofit Corporations Act does not govern us directly. Its approach in S.D. Codified Laws \u00a7 47-23-12 is still a sound model: the bylaws set quorum as a number or percentage of members or votes represented in person or by proxy, and a default of one-tenth of the votes applies when the bylaws are silent.\")}\n\nReaching quorum only opens the door. {ifThenElse(incorporated, \"Once a quorum is present, the statute requires a majority of the votes entitled to be cast by the members present or represented by proxy to adopt a matter, unless the Act, our articles of incorporation, or our bylaws require a greater proportion.\", \"Once a quorum is present, our {docs_abbrev} and bylaws determine the vote needed to adopt a matter, and some matters may require more than a simple majority.\")} Amendments and special assessments often carry higher thresholds. We confirm the required vote for each agenda item in advance.\n\nBefore each members' meeting, the board should:\n\n- Confirm the quorum threshold and the vote required for each election and agenda item.\n- Prepare a sign-in roster and a proxy log so that we can count members present and members represented by proxy accurately.\n- Announce that quorum has been established before conducting any business. If we fall short, we do not hold the vote. Instead, we follow our bylaws on adjourning and giving notice of the reconvened meeting.\n\nWe record in the minutes the attendance count, the proxies received, and the basis for determining quorum. If an election result or member vote is later questioned, that record is often what resolves it.",
+            "accepted_text": "Quorum is the minimum participation required before members can act at a meeting, whether we are electing directors or voting on a budget, an amendment, or another owner matter. Without a quorum, any vote taken is open to challenge.\n\nOur {docs_abbrev} and bylaws set our quorum threshold. {ifThenElse(incorporated, \"Because we are incorporated, South Dakota's Nonprofit Corporations Act also applies. Under S.D. Codified Laws \u00a7 47-23-12, our bylaws may define quorum as a number or percentage of the members entitled to vote, or of the votes, represented in person or by proxy. If our bylaws are silent, members holding one-tenth of the votes entitled to be cast on the matter, present in person or by proxy, constitute a quorum.\", \"Because we are not incorporated, South Dakota's Nonprofit Corporations Act does not govern us directly. Its approach in S.D. Codified Laws \u00a7 47-23-12 is still a sound model: the bylaws set quorum as a number or percentage of members or votes represented in person or by proxy, and a default of one-tenth of the votes applies when the bylaws are silent.\")}\n\nReaching quorum only opens the door. {ifThenElse(incorporated, \"Once a quorum is present, the statute requires a majority of the votes entitled to be cast by the members present or represented by proxy to adopt a matter, unless the Act, our articles of incorporation, or our bylaws require a greater proportion.\", \"Once a quorum is present, our {docs_abbrev} and bylaws determine the vote needed to adopt a matter, and some matters may require more than a simple majority.\")} Amendments and special assessments often carry higher thresholds. We confirm the required vote for each agenda item in advance.\n\nBefore each members' meeting, the board should:\n\n- Confirm the quorum threshold and the vote required for each election and agenda item.\n- Prepare a sign-in roster and a proxy log so that we can count members present and members represented by proxy accurately.\n- Announce that quorum has been established before conducting any business. If we fall short, we do not hold the vote. Instead, we follow our bylaws on adjourning and giving notice of the reconvened meeting.\n\nWe record in the minutes the attendance count, the proxies received, and the basis for determining quorum. If an election result or member vote is later questioned, that record is often what resolves it.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
+                "must_include": [
+                    "Discussion of quorum for elections of directors and member votes"
+                ],
+                "must_avoid": [
+                    "discussion of directors' quorum",
+                    "referencing conditional quorum if law or documents require it; you have access to laws and governing documents so consult them",
+                    "legal advice phrasing",
+                    "fabricated citations",
+                    "dangling conditional clauses",
+                    "analysis narration or drafting-process commentary",
+                    "tutorial-style HOA type explainers unless legally necessary for the topic",
+                    "branchy narrative prose where expression-safe conditional wording is more accurate"
+                ],
+                "search_terms_reference": [
+                    "quorum",
+                    "quorum requirement",
+                    "present in person or by proxy",
+                    "members entitled to vote",
+                    "percentage of the voting power",
+                    "quorum shall consist of",
+                    "no quorum is required to elect directors",
+                    "one-third of the voting interests",
+                    "adjourned meeting quorum"
+                ],
+                "topic_description_reference": "Quorum thresholds for director elections and owner votes"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The quorum default and majority-vote rules come directly from the supplied \u00a7 47-23-12 excerpt, but the statute's application to unincorporated associations and the currency of the section are not confirmed by the excerpt.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:16:14-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_b21a90d25af4712f867e",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:16:34-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/business_judgment",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/business_judgment.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+                    "consulted_at": "2026-10-02T23:16:14-07:00",
+                    "source_index": 5,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "snapshot_hash": "dd7ce3acb85872aa1c25bbf5c2da4d3c2ca463d33ddbe2bd71cb52d0e1813afe",
+                    "notes": "South Dakota's nonprofit corporation act (chapters 47-22 to 47-28) has no general business judgment rule or director standard of conduct. The retrieved chapter listing and a 2016 charitable-law summary found no such provision. The closest provision is \u00a7 47-23-2.1. It bars liability and any cause of action against uncompensated directors, officers and committee members for damages from exercising judgment or discretion in their official capacity. The retrieved text of the exception is cut off at 'unless the act or omission involved willful', and the 2006 session law reads 'willful or wanton misconduct'. The URL is the full-chapter page on the official legislature site, not a page for this single section. I did not retrieve a page showing only \u00a7 47-23-2.1. The statute is limited to uncompensated directors and does not codify the good-faith or prudent-person standard associated with the business judgment rule. A separate rule exists for business corporations, \u00a7 47-1A-830, which I did not retrieve. Whether an HOA is covered depends on its being organized under chapter 47-22 et seq.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/liability_exposure"
+                    ]
+                }
+            ],
+            "previous_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
+            "canonical_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
+            "superseded_record_id": "",
+            "recommended_text": "The business judgment rule protects directors who decide carefully, not casually. South Dakota adds a statutory shield. Under S.D. Codified Laws \u00a7 47-23-2.1, a director, officer, committee member, or advisory board member of a nonprofit corporation who serves without compensation is not liable, and cannot be sued, for damages resulting from the exercise of judgment or discretion while acting in an official capacity. Reimbursement of actual expenses does not count as compensation.\n\n{ifThenElse(incorporated, \"Because we are incorporated, our unpaid volunteers should qualify, provided we were organized under South Dakota's nonprofit corporation laws or a similar law of another state.\", \"Because the statute covers nonprofit corporations and we are not incorporated, we should not count on it. Careful process is our main protection.\")}\n\nThe shield has firm limits:\n\n- It does not apply to *willful or wanton misconduct*, meaning deliberate wrongdoing or reckless disregard of a known risk.\n- It covers only uncompensated service and only acts taken in an official capacity.\n- It bars damage claims. It does not prevent owners from asking a court to stop or undo a board action that violates our {docs_abbrev}.\n\nProcess still matters. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning can show it exercised genuine judgment, even if the roof fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nOur working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record in the minutes what we relied on.",
+            "accepted_text": "The business judgment rule protects directors who decide carefully, not casually. South Dakota adds a statutory shield. Under S.D. Codified Laws \u00a7 47-23-2.1, a director, officer, committee member, or advisory board member of a nonprofit corporation who serves without compensation is not liable, and cannot be sued, for damages resulting from the exercise of judgment or discretion while acting in an official capacity. Reimbursement of actual expenses does not count as compensation.\n\n{ifThenElse(incorporated, \"Because we are incorporated, our unpaid volunteers should qualify, provided we were organized under South Dakota's nonprofit corporation laws or a similar law of another state.\", \"Because the statute covers nonprofit corporations and we are not incorporated, we should not count on it. Careful process is our main protection.\")}\n\nThe shield has firm limits:\n\n- It does not apply to *willful or wanton misconduct*, meaning deliberate wrongdoing or reckless disregard of a known risk.\n- It covers only uncompensated service and only acts taken in an official capacity.\n- It bars damage claims. It does not prevent owners from asking a court to stop or undo a board action that violates our {docs_abbrev}.\n\nProcess still matters. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning can show it exercised genuine judgment, even if the roof fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nOur working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record in the minutes what we relied on.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 250,
+                "search_terms_reference": [
+                    "business judgment rule",
+                    "director liability",
+                    "good faith",
+                    "ordinarily prudent person",
+                    "board of directors",
+                    "discharging the duties of a director",
+                    "reasonably believes to be in the best interests"
+                ],
+                "topic_description_reference": "Business judgment rule protection and its limits"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "The immunity scope, compensation condition, and willful/wanton exception come directly from \u00a7 47-23-2.1, but the process guidance is best practice and the damages-only reading is an inference from the statutory text.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:16:34-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_d0f2ca66f764788530f1",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:17:04-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/due_diligence",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/due_diligence.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-24-3.1 (Directors not liable for distribution in good faith reliance on financial statements or accountant's report)",
+                    "consulted_at": "2026-10-02T23:16:14-07:00",
+                    "source_index": 6,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-24.html",
+                    "snapshot_hash": "3a58d6008eed76b4bfeb8ffcada8e141134400038f0ac26a7f13db42c78503fb",
+                    "notes": "The search results showed only the title of \u00a7 47-24-3.1, not its full text. The URL is the official chapter 47-24 page, not a page for the section alone. I found no general director standard of care or duty of inquiry in the South Dakota nonprofit chapters I saw. Chapter 47-23 as listed covers only exoneration from personal liability (\u00a7 47-23-2), the uncompensated-director liability shield (\u00a7 47-23-2.1) and indemnification (\u00a7 47-23-27). So \u00a7 47-24-3.1 appears to be the only provision on good-faith reliance on financial statements or accountant's reports, and it is limited to distributions. It does not impose a general duty of investigation and informed decisions. Confirm the full text on sdlegislature.gov before relying on this.",
+                    "topic_keys": [
+                        "fiduciary/due_diligence"
+                    ]
+                }
+            ],
+            "previous_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
+            "canonical_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
+            "superseded_record_id": "",
+            "recommended_text": "Due diligence is the work before the vote: identifying what we do not know, getting it from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A landscaping contract needs less than a roof replacement or a construction-defect claim. Significant decisions call for a written scope, competitive proposals, and, for technical or legal questions, a qualified opinion.\n\nRelying on professionals is part of diligence, not a substitute for it. Reliance is unreasonable if we ignore contrary information, go beyond the adviser's competence, or frame the question poorly. {ifThenElse(incorporated, \"Under S.D. Codified Laws \u00a7 47-24-3.1, directors are not liable for a distribution made in good-faith reliance on financial statements or an accountant's report.\", \"S.D. Codified Laws \u00a7 47-24-3.1, which protects corporate directors who approve a distribution in good-faith reliance on financial statements or an accountant's report, offers a sound model for us.\")}\n\nOur minutes should record the information considered, the alternatives weighed, and the reasons for the choice. That record turns diligence into protection. We should also confirm any inquiry or bidding requirements in our governing documents.",
+            "accepted_text": "Due diligence is the work before the vote: identifying what we do not know, getting it from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A landscaping contract needs less than a roof replacement or a construction-defect claim. Significant decisions call for a written scope, competitive proposals, and, for technical or legal questions, a qualified opinion.\n\nRelying on professionals is part of diligence, not a substitute for it. Reliance is unreasonable if we ignore contrary information, go beyond the adviser's competence, or frame the question poorly. {ifThenElse(incorporated, \"Under S.D. Codified Laws \u00a7 47-24-3.1, directors are not liable for a distribution made in good-faith reliance on financial statements or an accountant's report.\", \"S.D. Codified Laws \u00a7 47-24-3.1, which protects corporate directors who approve a distribution in good-faith reliance on financial statements or an accountant's report, offers a sound model for us.\")}\n\nOur minutes should record the information considered, the alternatives weighed, and the reasons for the choice. That record turns diligence into protection. We should also confirm any inquiry or bidding requirements in our governing documents.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 150,
+                "search_terms_reference": [
+                    "reasonable inquiry",
+                    "informed decision",
+                    "reliance on reports",
+                    "reliance on experts",
+                    "officers and directors",
+                    "entitled to rely on information",
+                    "opinions reports or statements",
+                    "professional or expert competence"
+                ],
+                "must_avoid": [
+                    "material common to other fiduciary duties because those are covered elsewhere"
+                ],
+                "topic_description_reference": "Requirement of investigation and informed-decisions"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.45,
+            "ai_self_confidence": 0.45,
+            "ai_self_confidence_reason": "The supplied excerpt gives only the section title of \u00a7 47-24-3.1, so its scope and applicability to our association are inferred rather than confirmed.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:17:04-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_3b17d54e26768b002c8f",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:17:22-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/liability_exposure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/liability_exposure.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+                    "consulted_at": "2026-10-02T23:16:14-07:00",
+                    "source_index": 5,
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "snapshot_hash": "dd7ce3acb85872aa1c25bbf5c2da4d3c2ca463d33ddbe2bd71cb52d0e1813afe",
+                    "notes": "South Dakota's nonprofit corporation act (chapters 47-22 to 47-28) has no general business judgment rule or director standard of conduct. The retrieved chapter listing and a 2016 charitable-law summary found no such provision. The closest provision is \u00a7 47-23-2.1. It bars liability and any cause of action against uncompensated directors, officers and committee members for damages from exercising judgment or discretion in their official capacity. The retrieved text of the exception is cut off at 'unless the act or omission involved willful', and the 2006 session law reads 'willful or wanton misconduct'. The URL is the full-chapter page on the official legislature site, not a page for this single section. I did not retrieve a page showing only \u00a7 47-23-2.1. The statute is limited to uncompensated directors and does not codify the good-faith or prudent-person standard associated with the business judgment rule. A separate rule exists for business corporations, \u00a7 47-1A-830, which I did not retrieve. Whether an HOA is covered depends on its being organized under chapter 47-22 et seq.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/liability_exposure"
+                    ]
+                }
+            ],
+            "previous_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
+            "canonical_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
+            "superseded_record_id": "",
+            "recommended_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because ours is a nonprofit corporation, S.D. Codified Laws \u00a7 47-23-2.1 protects our directors, officers, committee members, and advisory board members who serve without compensation, other than reimbursement of actual expenses. They are not personally liable for damages resulting from judgment or discretion exercised in their official capacity, unless the act or omission involved willful or wanton misconduct. Paying a volunteer anything beyond actual expenses would forfeit that protection.\", \"S.D. Codified Laws \u00a7 47-23-2.1 shields uncompensated directors, officers, and committee members of nonprofit corporations from damages for judgment calls made in their official capacity, absent willful or wanton misconduct. Because we are not incorporated, that statute does not appear to cover our board, which makes insurance and indemnification all the more important.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, letting insurance lapse, or enforcing rules selectively. Fair-housing claims and mishandled member records are also recurring sources.\n\nAs best practice, we should:\n\n- Confirm each year that our directors-and-officers (D&O) policy is in force, and understand its exclusions. Construction-defect, discrimination, and post-coverage claims are commonly excluded.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. These are the provisions under which the association covers a director's defense costs.\n- Disclose conflicts and recuse.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions involving litigation, employment, or major construction.",
+            "accepted_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because ours is a nonprofit corporation, S.D. Codified Laws \u00a7 47-23-2.1 protects our directors, officers, committee members, and advisory board members who serve without compensation, other than reimbursement of actual expenses. They are not personally liable for damages resulting from judgment or discretion exercised in their official capacity, unless the act or omission involved willful or wanton misconduct. Paying a volunteer anything beyond actual expenses would forfeit that protection.\", \"S.D. Codified Laws \u00a7 47-23-2.1 shields uncompensated directors, officers, and committee members of nonprofit corporations from damages for judgment calls made in their official capacity, absent willful or wanton misconduct. Because we are not incorporated, that statute does not appear to cover our board, which makes insurance and indemnification all the more important.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, letting insurance lapse, or enforcing rules selectively. Fair-housing claims and mishandled member records are also recurring sources.\n\nAs best practice, we should:\n\n- Confirm each year that our directors-and-officers (D&O) policy is in force, and understand its exclusions. Construction-defect, discrimination, and post-coverage claims are commonly excluded.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. These are the provisions under which the association covers a director's defense costs.\n- Disclose conflicts and recuse.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions involving litigation, employment, or major construction.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 250,
+                "search_terms_reference": [
+                    "personal liability of directors",
+                    "indemnification",
+                    "volunteer immunity",
+                    "limitation of liability",
+                    "directors and officers insurance",
+                    "not personally liable",
+                    "immunity from civil liability",
+                    "indemnify and hold harmless"
+                ],
+                "topic_description_reference": "Personal liability risks and D&O insurance context"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "SD immunity claims track \u00a7 47-23-2.1 directly; removed unsupported insurance-threshold claims, and remaining risk items are framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:17:22-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_4eee681a590af494f6c9",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T23:17:37-07:00",
+            "jurisdiction": "us/sd",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "reserves/disclosures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/reserves/disclosures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 43-15A-19 (Copy of reports issued to prospective purchaser before binding contract for sale--Time to read copy--Receipt)",
+                    "consulted_at": "2026-10-02T23:17:22-07:00",
+                    "source_index": 9,
+                    "url": "https://dlr.sd.gov/realestate/publications/license_law_book.pdf",
+                    "snapshot_hash": "0803e1b1e4f836cb607f99f4a6798072996224d23562b5d8a8640e29322de03d",
+                    "notes": "I found no South Dakota statute that requires reserve disclosure to members or prospective buyers. The retrieved text of \u00a7 43-15A-19 says a developer may not enter a binding sale contract until the buyer has received the Real Estate Commission's final or substitute public report and all supplementary reports. The buyer must have at least ten days to read them and the developer must take a receipt. That covers developer-to-buyer delivery of the public report only. It does not mention reserves, reserve balances, reserve studies or resale packages. I could not retrieve the text of \u00a7 43-15A-11 (questionnaire form and content) or ARSD 20:69:07:07 (public offering statement content), so I cannot confirm whether either mentions reserves. Secondary sources say South Dakota has no statutory reserve-study or reserve-funding mandate and that Chapter 43-15A is developer-disclosure focused. I did not verify those claims against the statute itself.",
+                    "topic_keys": [
+                        "reserves/disclosures"
+                    ]
+                }
+            ],
+            "previous_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "canonical_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "superseded_record_id": "",
+            "recommended_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts when we share them early. They rarely accept them when they discover them late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree. Members and buyers compare them, and inconsistencies invite challenge.\n\n{ifThen(hasText(lowerCase(assn_type), \"condo\"), \"While a developer is still selling units, South Dakota law (S.D. Codified Laws \u00a7 43-15A-19) bars the developer from entering a binding sales contract until the buyer has received the Real Estate Commission's public report and has had at least ten days to read it. Under \u00a7 43-15A-25, knowingly circulating a false statement about the project is a misdemeanor. Make sure the reserve figures we publish do not conflict with what buyers received in that report.\")}\n\nDisclosure is not funding. Accurately reporting an underfunded reserve keeps members and buyers informed. It does not meet our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it.\n\nConfirm any reserve disclosure contents and timing required by current South Dakota law and by our governing documents.",
+            "accepted_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts when we share them early. They rarely accept them when they discover them late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree. Members and buyers compare them, and inconsistencies invite challenge.\n\n{ifThen(hasText(lowerCase(assn_type), \"condo\"), \"While a developer is still selling units, South Dakota law (S.D. Codified Laws \u00a7 43-15A-19) bars the developer from entering a binding sales contract until the buyer has received the Real Estate Commission's public report and has had at least ten days to read it. Under \u00a7 43-15A-25, knowingly circulating a false statement about the project is a misdemeanor. Make sure the reserve figures we publish do not conflict with what buyers received in that report.\")}\n\nDisclosure is not funding. Accurately reporting an underfunded reserve keeps members and buyers informed. It does not meet our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it.\n\nConfirm any reserve disclosure contents and timing required by current South Dakota law and by our governing documents.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "public offering statement reserve information",
+                    "resale package statement of reserves",
+                    "statement of the balance of reserve accounts",
+                    "estimated current replacement cost of components",
+                    "budget summary delivered to unit owners",
+                    "disclosure of deferred maintenance",
+                    "notice that reserves are not funded",
+                    "certificate of assessments and reserve balances",
+                    "reserve disclosure",
+                    "summary of the reserve study"
+                ],
+                "topic_description_reference": "Reserve disclosure to members and prospective buyers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.55,
+            "ai_self_confidence": 0.55,
+            "ai_self_confidence_reason": "The supplied excerpt covers only developer public-report delivery and false-statement penalties for condominiums, so most of the reserve disclosure guidance is framed as best practice rather than statutory requirement.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T23:17:37-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ],
+    "updated_at": "2026-10-02T23:17:37-07:00",
+    "sources_fingerprint": "9526bfb10528d2908fcdb054b4319afbd8b9dcca3422f51da90f9f7749fd4a04",
+    "evidence_fingerprint": "857f29f2a0bd4d77b8a08bdc140c975233d77770c11d642cf8101d08fcae742c"
+}

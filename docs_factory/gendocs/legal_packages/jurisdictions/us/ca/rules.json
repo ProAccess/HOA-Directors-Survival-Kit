@@ -4,7 +4,7 @@
     "jurisdiction_label": "California",
     "version": "1.29",
     "effective_date": "2025-01-01",
-    "last_verified": "2026-09-13T19:46:48-07:00",
+    "last_verified": "2026-10-02T13:55:44-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -141,6 +141,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -216,6 +218,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -290,6 +294,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -364,6 +370,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -438,6 +446,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -512,6 +522,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -619,6 +631,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -735,6 +749,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -816,6 +832,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -890,6 +908,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -964,6 +984,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1038,6 +1060,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1119,6 +1143,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1193,6 +1219,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1267,6 +1295,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1348,6 +1378,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1454,6 +1486,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1535,6 +1569,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1609,6 +1645,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1690,6 +1728,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1766,6 +1806,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1847,6 +1889,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1921,6 +1965,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1995,6 +2041,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2069,6 +2117,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2143,6 +2193,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2217,6 +2269,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2292,6 +2346,164 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Cal. Civ. Code \u00a7 5115",
+            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+            "last_verified": "2026-10-02T13:55:44-07:00",
+            "last_change_check": "2026-10-02T13:55:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "bb23eaed9a1662f44da6dc21ccbba45d93b3afed04eae597d70b2f45ca8e3930",
+            "notes": "Found by reading the whole document at mobilehomes.senate.ca.gov.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:55:44-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subdivision (b) of the fetched section addresses quorum for association elections: a quorum is required only if the governing documents or other law say so, and each ballot received counts as a member present for quorum. This directly covers quorum for director elections and owner votes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:55:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:55:44-07:00",
+                        "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                        "content_hash": "bb23eaed9a1662f44da6dc21ccbba45d93b3afed04eae597d70b2f45ca8e3930",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5115",
+                        "sections_observed": [
+                            "5115"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3993,
+                        "excerpt_opening": "5115. (a) Ballots and two preaddressed envelopes with instructions on how to return ballots shall be mailed by first-class mail or delivered by the association to every member not less than 30 days prior to the deadline for voting. In order to preserve confidentiality, a voter may not be identified by name, address, or lot, parcel, or unit number on the ballot. The association shall use as a model",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subdivision (b) of the fetched section addresses quorum for association elections: a quorum is required only if the governing documents or other law say so, and each ballot received counts as a member present for quorum. This directly covers quorum for director elections and owner votes."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:55:44-07:00",
+            "link_content_hash": "bb23eaed9a1662f44da6dc21ccbba45d93b3afed04eae597d70b2f45ca8e3930",
+            "link_url_status": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:55:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Cal. Civ. Code \u00a7 5550",
+            "url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+            "last_verified": "2026-10-02T13:55:44-07:00",
+            "last_change_check": "2026-10-02T13:55:44-07:00",
+            "last_verified_method": "",
+            "content_hash": "69d949f5e518321a70dee94a909484f744d376a0bbf84355ea3f36476c539a77",
+            "notes": "Found by reading the whole document at mobilehomes.senate.ca.gov.",
+            "topic_keys": [
+                "reserves/funding_standard"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T13:55:44-07:00",
+            "topic_discovery": {
+                "reserves/funding_standard": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 5550 requires a reserve study that estimates the total annual contribution needed to fund repair and replacement of major components and a reserve funding plan to meet that obligation. This addresses the required reserve funding level, though it sets no fixed percentage."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T13:55:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T13:55:44-07:00",
+                        "verified_url": "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf",
+                        "content_hash": "69d949f5e518321a70dee94a909484f744d376a0bbf84355ea3f36476c539a77",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Cal. Civ. Code \u00a7 5550",
+                        "sections_observed": [
+                            "5550"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3992,
+                        "excerpt_opening": "5550. (a) At least once every three years, the board shall cause to be conducted a reasonably competent and diligent visual inspection of the accessible areas of the major components that the association is obligated to repair, replace, restore, or maintain as part of a study of the reserve account requirements of the common interest development, if the current replacement value of the major compo",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5550 requires a reserve study that estimates the total annual contribution needed to fund repair and replacement of major components and a reserve funding plan to meet that obligation. This addresses the required reserve funding level, though it sets no fixed percentage."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T13:55:44-07:00",
+            "link_content_hash": "69d949f5e518321a70dee94a909484f744d376a0bbf84355ea3f36476c539a77",
+            "link_url_status": {
+                "https://mobilehomes.senate.ca.gov/sites/mobilehomes.senate.ca.gov/files/DAVIS-STIRLING%20Act.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T13:55:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -2466,16 +2678,18 @@
             "attempts": 1
         },
         "election/quorum": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Cal. Civ. Code \u00a7 5115(d)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at mobilehomes.senate.ca.gov.",
+            "citation_proposed": "Cal. Civ. Code \u00a7 5115",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 5,
-            "checked_at": "2026-09-13T19:42:35-07:00",
-            "recheck_after": "2026-10-13T19:42:35-07:00",
-            "attempts": 1
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T13:55:44-07:00",
+            "recheck_after": "2026-11-01T12:55:44-08:00",
+            "attempts": 2
         },
         "election/timeline": {
             "status": "admitted",
@@ -2670,16 +2884,18 @@
             "attempts": 1
         },
         "reserves/funding_standard": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "California's Davis-Stirling Act (Civil Code \u00a7\u00a75550, 5560, 5565, 5570) requires associations to conduct a reserve study at least every three years, adopt a funding plan, and annually disclose a 'percent funded' figure to members, but it does not set any minimum required funding level or percentage. Multiple sources confirm this: one source states plainly that California 'has established reserve study performance and disclosure requirements, but has not established any minimum funding requirements,' another notes 'Currently, there is no statutory minimum requirement for any Reserve account to be funded,' and a third states 'The law does not mandate a specific funding percentage (e.g., 70% or 100% funded).' A pending bill (AB 2050) would add a new Section 5552 creating a minimum contribution trigger, but as of now this is only proposed legislation, not codified law. Section 5550 is reported here as the closest applicable provision (governing reserve studies and the funding plan review process) since no section imposes an actual minimum funding standard.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at mobilehomes.senate.ca.gov.",
             "citation_proposed": "Cal. Civ. Code \u00a7 5550",
-            "authority_tier": "",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "checked_at": "2026-09-13T19:46:06-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T13:55:44-07:00",
+            "recheck_after": "2026-11-01T12:55:44-08:00",
+            "attempts": 2
         },
         "reserves/study_requirement": {
             "status": "admitted",

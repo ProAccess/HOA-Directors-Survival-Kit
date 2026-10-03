@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Utah",
     "version": "0.3",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-09-29T14:09:50-07:00",
+    "last_verified": "2026-10-02T11:24:22-07:00",
     "next_review_due": "2027-01-01",
     "sources": [
         {
@@ -140,6 +140,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -251,6 +253,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -327,6 +331,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -434,6 +440,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -510,6 +518,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -617,6 +627,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -692,6 +704,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -766,6 +780,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -841,6 +857,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -917,6 +935,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -992,6 +1012,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1126,6 +1148,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1201,6 +1225,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1308,6 +1334,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1382,6 +1410,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1490,6 +1520,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1564,6 +1596,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1691,6 +1725,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1776,6 +1812,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
@@ -1862,6 +1900,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
@@ -1946,6 +1986,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
@@ -2074,6 +2116,8 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
@@ -2158,6 +2202,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
@@ -2243,6 +2289,8 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
@@ -2328,7 +2376,87 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
+        },
+        {
+            "citation": "Utah Code \u00a7 16-6a-825",
+            "url": "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-P8_1800010118000101.pdf",
+            "last_verified": "2026-10-02T11:24:22-07:00",
+            "last_change_check": "2026-10-02T11:24:22-07:00",
+            "last_verified_method": "",
+            "content_hash": "ccbd3a18c2028de29641fe909ef397d1b701663522986774d9af705c7bc7f4ec",
+            "notes": "Found by reading the whole document at le.utah.gov.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T11:24:22-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Utah Code \u00a7 16-6a-825 governs conflicting interest transactions between a nonprofit corporation and its directors or related parties. It covers voidability, the ban on loans to directors and officers, and the disclosure and approval safe harbors, which directly address conflict-of-interest avoidance and self-dealing."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T11:24:22-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T11:24:22-07:00",
+                        "verified_url": "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-P8_1800010118000101.pdf",
+                        "content_hash": "ccbd3a18c2028de29641fe909ef397d1b701663522986774d9af705c7bc7f4ec",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Utah Code \u00a7 16-6a-825",
+                        "sections_observed": [
+                            "16-6a-825"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "16-6a-825 Conflicting interest transaction. (1) As used in this section, \"conflicting interest transaction\" means a contract, transaction, or other financial relationship between a nonprofit corporation and: (a) a director of the nonprofit corporation; (b) a party related to a director; or (c) an entity in which a director of the nonprofit corporation: (i) is a director or officer; or (ii) has a f",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Utah Code \u00a7 16-6a-825 governs conflicting interest transactions between a nonprofit corporation and its directors or related parties. It covers voidability, the ban on loans to directors and officers, and the disclosure and approval safe harbors, which directly address conflict-of-interest avoidance"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T11:24:22-07:00",
+            "link_content_hash": "ccbd3a18c2028de29641fe909ef397d1b701663522986774d9af705c7bc7f4ec",
+            "link_url_status": {
+                "https://le.utah.gov/xcode/Title16/Chapter6A/C16-6a-P8_1800010118000101.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T11:24:22-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -2638,21 +2766,21 @@
             "attempts": 1
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "My searches of counselourhoa.com did not turn up any provision in the Utah Condominium Ownership Act (Title 57, Ch. 8) that sets a conflict-of-interest or self-dealing rule for management committee members. The closest sections I retrieved do not cover the topic. Section 57-8-59 (https://counselourhoa.com/condo-act/488-57-8-59-management-committee) covers only member qualifications, such as being a natural person aged 18 or older, and says the committee acts on the association's behalf. Section 57-8-8.1(4)(c) lets a rule provide for indemnification 'consistent with' the Utah Revised Nonprofit Corporation Act. Section 57-8-40 says the Nonprofit Act, Title 16, Ch. 6a, controls over conflicting provisions in the sources ranked below it when the association is organized as a nonprofit corporation. Any director conflict-of-interest duty therefore appears to come from the Nonprofit Act or the governing documents, not from Chapter 57-8, and the task says to report only the 57-8 provision. I did not retrieve the full text of 57-8-58 or 57-8-16.5, and the site's conflict-of-interest index page returned only navigation text. A provision I missed is therefore possible.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at le.utah.gov.",
+            "citation_proposed": "Utah Code \u00a7 16-6a-825",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "condominium",
+            "regime": "",
             "acts_searched": [
                 "community_association",
                 "condominium"
             ],
-            "checked_at": "2026-09-29T14:08:46-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 3
+            "checked_at": "2026-10-02T11:24:22-07:00",
+            "recheck_after": "2026-11-01T10:24:22-08:00",
+            "attempts": 4
         },
         "fiduciary/liability_exposure": {
             "status": "admitted",

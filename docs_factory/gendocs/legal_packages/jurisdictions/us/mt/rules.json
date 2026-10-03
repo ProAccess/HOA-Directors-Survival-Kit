@@ -3,15 +3,15 @@
     "jurisdiction_label": "United States \u2014 Montana",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "2026-09-30T22:47:25-07:00",
-    "next_review_due": "",
+    "last_verified": "2026-10-02T11:21:12-07:00",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-501 (Unit Ownership Act -- Condominiums), Common profits and expenses",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-09-30T22:41:15-07:00",
-            "last_change_check": "2026-09-30T22:41:15-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
             "content_hash": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
             "notes": "The page I retrieved says common expenses are charged to condominium unit owners in proportion to each owner's percentage of undivided interest in the common elements. That covers how assessments are allocated. It says nothing about notice of assessments. I found no Montana statute with an assessment notice requirement. Other Unit Ownership Act sections are only tangential: 70-23-102(5) defines common expenses, 70-23-607 gives the lien for unpaid common expenses, and the bylaws provision lists how common expenses are collected. The Unit Ownership Act covers condominiums only. Montana has no general HOA statute, so non-condominium associations rely on their declarations and the Nonprofit Corporation Act (Title 35, ch. 2). The topic's suggested reference to Title 35, chapter 15 does not match what I found, and I did not verify it.",
             "topic_keys": [
@@ -35,7 +35,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T22:41:15-07:00",
                         "verified_url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-                        "content_hash": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
+                        "content_hash": "cc903d0990f40a762348a922e9ef07f1a970f307a491042fd1cb8f9e46234e76",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Mont. Code Ann. \u00a7 70-23-501 (Unit Ownership Act -- Condominiums), Common profits and expenses",
@@ -47,7 +47,14 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "70-23-501. Common profits and expenses. The common profits of the property shall be distributed among and the common expenses shall be charged to the unit owners according to the percentage of undivided interest of each in the common elements. 70-23-502. Certain work on unit by owner prohibited. A unit owner may not make a repair or alteration or perform any other work on the owner's unit that wou",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "Section 70-23-501 says common expenses are charged to unit owners by percentage of undivided interest, which concerns how assessments are allocated. It says nothing about the purpose of assessments or notice requirements, so it only partly covers the topic."
+                        "topic_match_reason": "Section 70-23-501 says common expenses are charged to unit owners by percentage of undivided interest, which concerns how assessments are allocated. It says nothing about the purpose of assessments or notice requirements, so it only partly covers the topic.",
+                        "last_change_check": "2026-10-02T23:12:00-07:00",
+                        "baseline_accepted_from": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:12:00-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The wording is the same in both readings. The only differences are a line-break hyphenation of the cross-reference (\"70-\\n1-522\" vs \"701-522\") and the later reading stopping one word further on (\"contractor\" vs \"contract\"), which are capture artifacts."
+                        }
                     },
                     "candidates": [
                         {
@@ -118,13 +125,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:41:15-07:00",
-            "link_content_hash": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
+            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_content_hash": "cc903d0990f40a762348a922e9ef07f1a970f307a491042fd1cb8f9e46234e76",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:41:15-07:00"
+                    "checked_at": "2026-10-02T20:33:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -145,14 +152,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-504 (Unit Ownership Act, Title 70, ch. 23), maintenance and improvement of common elements",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-09-30T22:41:58-07:00",
-            "last_change_check": "2026-09-30T22:41:58-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
             "content_hash": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
             "notes": "The only esign.com page I retrieved is a PDF of the whole Unit Ownership Act (condominiums), not a page for this one section. The retrieved text of \u00a7 70-23-504(1) says maintenance, repair and replacement of common elements, and additions or improvements to them, are done only as provided in the bylaws. It sets no special-assessment procedure, cap, notice rule or member-vote trigger. The retrieved excerpts also show a lien for unpaid common expenses (section number not visible in the excerpt) and \u00a7 70-23-308 on bylaw contents. Neither excerpt covers special assessments, and the excerpts were truncated. I found no Montana provision in the retrieved text that governs special assessments directly. Those rules appear to be left to each association's bylaws and declaration. I did not retrieve anything on non-condominium HOAs or on Title 35 nonprofit corporations.",
             "topic_keys": [
@@ -177,7 +186,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T22:41:58-07:00",
                         "verified_url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-                        "content_hash": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
+                        "content_hash": "727386fa9822202718c98e02673000d6871ca232a105002a49915804ba2ccfa5",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Mont. Code Ann. \u00a7 70-23-504 (Unit Ownership Act, Title 70, ch. 23), maintenance and improvement of common elements",
@@ -189,7 +198,14 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "70-23-504. Maintenance and improvement of common elements. (1) The necessary work of maintenance, repair, and replacement of the common elements and additions or improvements to the common elements shall be carried out only as provided in the bylaws. (2) The association of unit owners shall have the right, to be exercised by the manager, to have access to each unit as may be necessary for the main",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text (\u00a7 70-23-504) only says maintenance, repair, replacement and improvements of common elements follow the bylaws, and covers unit access. It says nothing about special assessment authority, procedures, limits, or member-vote triggers."
+                        "topic_match_reason": "The fetched text (\u00a7 70-23-504) only says maintenance, repair, replacement and improvements of common elements follow the bylaws, and covers unit access. It says nothing about special assessment authority, procedures, limits, or member-vote triggers.",
+                        "last_change_check": "2026-10-02T23:12:00-07:00",
+                        "baseline_accepted_from": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T23:12:00-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings have the same wording throughout. The only differences are a line-break hyphenation artifact in 70-23-506 ('70-\\n1-522' vs '701-522') and the point where each capture cuts off ('applic' vs 'applicat'), which are capture differences."
+                        }
                     },
                     "candidates": [
                         {
@@ -204,13 +220,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:41:58-07:00",
-            "link_content_hash": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
+            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_content_hash": "727386fa9822202718c98e02673000d6871ca232a105002a49915804ba2ccfa5",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:41:58-07:00"
+                    "checked_at": "2026-10-02T20:33:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -231,14 +247,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-606 (Unit Ownership Act): Records of receipts and expenditures affecting common elements -- inspection",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-09-30T22:42:43-07:00",
-            "last_change_check": "2026-09-30T22:42:43-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
             "content_hash": "ddbc02ab2c4dc697b1eac906a724ca4b03db0db566d00107c52e3508c223a627",
             "notes": "The retrieved page is a PDF of all of Title 70, ch. 23 (Unit Ownership Act, condominiums) hosted on esign.com. It is not a page for the single section, and esign.com is a forms publisher, so I could not confirm it is an official code publisher. Section 70-23-606 requires the manager to keep detailed, chronological records of receipts and expenditures affecting the common elements. Under it, unit owners can examine those records and the supporting vouchers and receipts at the manager's place of business at convenient hours on weekdays. It covers only the member-inspection part of the topic. It has no annual budget, financial statement, assessment-increase notice, reserve study, or insurance disclosure requirement. I found no general Montana HOA statute with those duties. I did not retrieve anything under Title 35, ch. 15, so I cannot say whether it contains a relevant provision. Section 70-23-613, which I saw cited only on an esign.com summary page, covers disclosures to buyers on resale, which is excluded from this topic.",
             "topic_keys": [
@@ -274,7 +292,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "70-23-606. Records of receipts and expenditures affecting common elements -- inspection. (1) The manager shall keep detailed accurate records in chronological order of the receipts and expenditures affecting the common elements, itemizing the maintenance and repair expenses of the common elements and any other expenses incurred. (2) Such records and the vouchers authorizing the payments and receip",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 70-23-606 requires the manager to keep detailed records of receipts and expenditures affecting common elements and make them available for unit owner examination. This is a member-requested records disclosure, which fits the general disclosures topic, though it sets no annual disclosure or d"
+                        "topic_match_reason": "Section 70-23-606 requires the manager to keep detailed records of receipts and expenditures affecting common elements and make them available for unit owner examination. This is a member-requested records disclosure, which fits the general disclosures topic, though it sets no annual disclosure or d",
+                        "last_change_check": "2026-10-02T20:33:11-07:00"
                     },
                     "candidates": [
                         {
@@ -289,13 +308,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:42:43-07:00",
+            "link_checked_at": "2026-10-02T20:33:11-07:00",
             "link_content_hash": "ddbc02ab2c4dc697b1eac906a724ca4b03db0db566d00107c52e3508c223a627",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:42:43-07:00"
+                    "checked_at": "2026-10-02T20:33:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -316,14 +335,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-611 (Unit Ownership Act, Title 70, ch. 23) \u2014 Joint liability of grantor and grantee for unpaid common expenses",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-09-30T22:43:00-07:00",
-            "last_change_check": "2026-09-30T22:43:00-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4a5a6ae98069142df000147aba36359d5e600155d39733f96197490ef0b4f08d",
             "notes": "The retrieved text of \u00a7 70-23-611 says that on a prospective purchaser's request, the manager must make and deliver a statement of unpaid charges against the prospective grantor. The grantee is not liable, and the unit is not subject to a lien, for unpaid charges above the amount in that statement. This covers only the unpaid-assessment statement. It does not cover a full resale package, a fee, a deadline, litigation or violation disclosures, or a right to cancel. The esign.com page is a PDF of the whole Unit Ownership Act (condominiums only), not a page for the single section. The search snippet also showed a separate provision, in a section whose number I could not read, requiring the seller or the seller's agent to give a prospective buyer certain documents before a buy-sell agreement is signed. I could not confirm its text or section number. I found no Montana provision requiring resale disclosure for non-condominium HOAs, and the Title 35, ch. 15 reference in the query was not verified.",
             "topic_keys": [
@@ -359,7 +380,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "70-23-611. Joint liability of grantor and grantee for unpaid common expenses. In a voluntary conveyance of a unit, the grantee is jointly and severally liable with the grantor for all unpaid charges against the grantor for the grantor's proportionate share of the common expenses up to the time of the grant or conveyance, without prejudice to the grantee's right to recover from the grantor the amou",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 70-23-611 requires the manager, on a prospective purchaser's request, to deliver a statement of unpaid charges against the seller. That is a document supplied at resale, and it limits the grantee's liability to the amount stated, so it addresses resale disclosure. It is narrow, covering only"
+                        "topic_match_reason": "Section 70-23-611 requires the manager, on a prospective purchaser's request, to deliver a statement of unpaid charges against the seller. That is a document supplied at resale, and it limits the grantee's liability to the amount stated, so it addresses resale disclosure. It is narrow, covering only",
+                        "last_change_check": "2026-10-02T20:33:11-07:00"
                     },
                     "candidates": [
                         {
@@ -374,13 +396,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:43:00-07:00",
+            "link_checked_at": "2026-10-02T20:33:11-07:00",
             "link_content_hash": "4a5a6ae98069142df000147aba36359d5e600155d39733f96197490ef0b4f08d",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:43:00-07:00"
+                    "checked_at": "2026-10-02T20:33:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -401,14 +423,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-307 (Unit Ownership Act, Title 70, ch. 23, part 3). The bylaw-contents text on directors appears to follow this heading in the retrieved PDF.",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-09-30T22:43:25-07:00",
-            "last_change_check": "2026-09-30T22:46:54-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
             "content_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
             "notes": "The only retrieved page is a chapter-wide PDF of the Unit Ownership Act on esign.com, not a page for one section. It prints the heading 70-23-307 (Bylaws -- adoption, recording, and amendment). Right after it, the text says the bylaws must provide for election of the board 'from among the unit owners', with at least one-third of director terms expiring annually. The extracted text does not show a separate section number for that contents list, so it may be a different section, such as the next one. I did not verify that. The Act's only eligibility rule is that directors are chosen from among unit owners, which is a partial answer to the topic. I found no felony disqualification, self-nomination rule, co-owner rule or term-limit rule in the retrieved text. Montana has no general HOA statute for planned communities, and the Act covers condominiums only. Title 35, ch. 15 (cooperative associations) was not retrieved or checked.",
             "topic_keys": [
@@ -531,14 +555,16 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Mont. Code Ann \u00a7 70-23-307",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-09-30T22:47:25-07:00",
-            "last_change_check": "2026-09-30T22:47:25-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
             "content_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
             "notes": "Narrowed on 2026-09-30 from: Mont. Code Ann. \u00a7 70-23-307 (Unit Ownership Act, Title 70, ch. 23, part 3). The bylaw-contents text on directors appears to follow this heading in the retrieved PDF. \u2014 The only retrieved page is a chapter-wide PDF of the Unit Ownership Act on esign.com, not a page for one section. It prints the heading 70-23-307 (Bylaws -- adoption, recording, and amendment). Right after it, the text says the bylaws must provide for election of the board 'from among the unit owners', with at least one-third of director terms expiring annually. The extracted text does not show a separate section number for that contents list, so it may be a different section, such as the next one. I did not verify that. The Act's only eligibility rule is that directors are chosen from among unit owners, which is a partial answer to the topic. I found no felony disqualification, self-nomination rule, co-owner rule or term-limit rule in the retrieved text. Montana has no general HOA statute for planned communities, and the Act covers condominiums only. Title 35, ch. 15 (cooperative associations) was not retrieved or checked.",
             "topic_keys": [
@@ -573,20 +599,21 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "70-23-307. Bylaws -- adoption, recording, and amendment. (1) The unit owners of each property shall adopt bylaws to govern the administration of the property. (2) A copy of the bylaws, certified by the presiding officer and secretary of the association, shall be recorded simultaneously with the declaration of the property to which the bylaws relate. (3) An amendment of the bylaws shall not be effe",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 70-23-307 sets requirements for adopting and amending bylaws (75% owner approval, certified copy recorded), and the adjacent 70-23-308(7) requires bylaws to provide a method for adopting and amending administrative rules. This addresses procedural requirements for adopting or amending operat"
+                        "topic_match_reason": "Section 70-23-307 sets requirements for adopting and amending bylaws (75% owner approval, certified copy recorded), and the adjacent 70-23-308(7) requires bylaws to provide a method for adopting and amending administrative rules. This addresses procedural requirements for adopting or amending operat",
+                        "last_change_check": "2026-10-02T20:33:11-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:47:25-07:00",
+            "link_checked_at": "2026-10-02T20:33:11-07:00",
             "link_content_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:47:25-07:00"
+                    "checked_at": "2026-10-02T20:33:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -611,6 +638,87 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann \u00a7 70-23-308",
+            "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+            "last_verified": "2026-10-02T20:35:14-07:00",
+            "last_change_check": "2026-10-02T20:35:14-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "9a9a9528ca243fb57cf02af90cfa2423e55469aa405a134f4304663723ad9f62",
+            "notes": "Found by reading the whole document at esign.com.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T11:21:12-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section covers required bylaw contents for condominium associations, including election of the board of directors and the method of calling owner meetings and the percentage that constitutes a quorum (subsection 2, default is a majority). This directly addresses quorum for owner votes and meetings, and director elections."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T11:21:12-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T11:21:12-07:00",
+                        "verified_url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
+                        "content_hash": "9a9a9528ca243fb57cf02af90cfa2423e55469aa405a134f4304663723ad9f62",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann \u00a7 70-23-308",
+                        "sections_observed": [
+                            "70-23-308"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "70-23-308. Contents of bylaws. Subject to 70-1-522, the bylaws must provide for: (1) the election from among the unit owners of a board of directors, the number of persons constituting the board, and that the terms of at least one-third of the directors expire annually, the powers and duties of the board, the compensation, if any, of the directors, the method of removal from office of the director",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers required bylaw contents for condominium associations, including election of the board of directors and the method of calling owner meetings and the percentage that constitutes a quorum (subsection 2, default is a majority). This directly addresses quorum for owner votes and meetin",
+                        "last_change_check": "2026-10-02T20:33:11-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_content_hash": "9a9a9528ca243fb57cf02af90cfa2423e55469aa405a134f4304663723ad9f62",
+            "link_url_status": {
+                "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:33:12-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         }
     ],
@@ -812,18 +920,18 @@
             "attempts": 1
         },
         "election/quorum": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "The only permitted domain, esign.com, is a forms-template site and not a code publisher. Searches returned only its Montana templates: bylaws, LLC operating agreement, power of attorney and others. None of them reproduces statute text on quorum for HOA director elections or owner votes. The bylaws page mentions \u00a7 35-14-206(1) for bylaws, which is not a quorum provision. I could not retrieve any codified Montana section on this topic, so I am not citing one.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at esign.com.",
+            "citation_proposed": "Mont. Code Ann \u00a7 70-23-308",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:44:02-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T11:21:12-07:00",
+            "recheck_after": "2026-11-01T10:21:12-08:00",
+            "attempts": 2
         },
         "election/timeline": {
             "status": "no_authority_found",
@@ -1122,7 +1230,7 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T23:27:15-07:00",
+        "checked_at": "2026-10-02T23:12:05-07:00",
         "healthy": true
     }
 }

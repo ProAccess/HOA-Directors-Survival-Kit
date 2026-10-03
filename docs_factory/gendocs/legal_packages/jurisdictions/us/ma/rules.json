@@ -4,14 +4,14 @@
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-09-30T20:55:18-07:00",
-    "next_review_due": "",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A",
-            "last_verified": "2026-09-30T20:52:24-07:00",
-            "last_change_check": "2026-09-30T20:52:24-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T19:21:44-07:00",
+            "last_change_check": "2026-10-02T19:21:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
             "notes": "Massachusetts has no single section that sets out the full priority order of statute, declaration, bylaws and rules. Section 12(d) lets condominium by-laws contain other management and regulation provisions only if they are \"not inconsistent with this chapter and the master deed\". That puts the statute and the master deed above the by-laws, but it does not address rules and regulations. Other sections of c. 183A say the statute controls over the master deed, trust or by-laws in specific areas. Section 5(c) and \u00a7 6(a) do this, and so does \u00a7 23, which I saw only through the 2014 session law, not the codified text. I did not retrieve the Justia page for \u00a7 12 in full. Only a fragment appeared in the search result, so the alternate URL is lower-confidence. c. 183A covers condominiums only. Other association types, such as planned communities, have no comparable statute.",
             "topic_keys": [
@@ -48,7 +48,8 @@
                         "excerpt_chars": 788,
                         "excerpt_opening": "Section 183A. No inn holder, common victualler, keeper of a tavern, or person owning, managing, or controlling any club, restaurant or other establishment required to be licensed under section twelve of chapter one hundred and thirty-eight or under section two, twenty-one A or twenty-one E of chapter one hundred and forty, and no person owning, managing, or controlling any concert, dance, exhibiti",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is a licensing provision for inn holders, victuallers, and entertainment venues (a different statute's Section 183A), not M.G.L. c. 183A \u00a7 12(d) on condominium by-laws. It says nothing about the priority order of statutes, CC&Rs, bylaws, and rules."
+                        "topic_match_reason": "The fetched text is a licensing provision for inn holders, victuallers, and entertainment venues (a different statute's Section 183A), not M.G.L. c. 183A \u00a7 12(d) on condominium by-laws. It says nothing about the priority order of statutes, CC&Rs, bylaws, and rules.",
+                        "last_change_check": "2026-10-02T19:21:30-07:00"
                     },
                     "candidates": [
                         {
@@ -126,17 +127,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:52:24-07:00",
+            "link_checked_at": "2026-10-02T19:21:30-07:00",
             "link_content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
             "link_url_status": {
                 "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:52:24-07:00"
+                    "checked_at": "2026-10-02T19:21:31-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:58:59-07:00",
             "admission_rejected_by": "auto_repair",
@@ -157,14 +156,16 @@
                     "corp_structure/governing_hierarchy": "2026-09-30T20:58:59-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180",
-            "last_verified": "2026-09-30T20:55:06-07:00",
-            "last_change_check": "2026-09-30T20:55:18-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T19:21:44-07:00",
+            "last_change_check": "2026-10-02T19:21:44-07:00",
+            "last_verified_method": "ai",
             "content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
             "notes": "The retrieved page for \u00a7 6C sets the standard for directors, officers and incorporators of Chapter 180 nonprofit corporations. They must act in good faith, in a manner they reasonably believe is in the corporation's best interests, and with the care of an ordinarily prudent person in a like position. They may rely on information from officers, employees, counsel, accountants and board committees, subject to a limit on that reliance. The section also says a person who acts in compliance with it is not liable for performing those duties. The page text I retrieved was truncated in the reliance paragraph, so I did not see the full limit. The statute does not use the phrase 'business judgment rule.' It applies to an HOA only if the HOA is organized as a c. 180 corporation. Condominium associations are governed by c. 183A, which I did not retrieve. Associations organized under other laws, such as c. 156D business corporations or trusts, are not covered by this section.",
             "topic_keys": [
@@ -329,6 +330,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
@@ -833,7 +836,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T20:58:59-07:00",
+        "checked_at": "2026-10-02T19:21:27-07:00",
         "healthy": true
     }
 }

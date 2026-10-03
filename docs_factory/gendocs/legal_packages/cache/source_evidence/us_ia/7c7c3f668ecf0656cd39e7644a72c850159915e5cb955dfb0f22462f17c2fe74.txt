@@ -1,0 +1,62 @@
+504.708 Action by written ballot.
+1. Unless prohibited or limited by the articles or bylaws, any action which may be taken
+at any annual, regular, or special meeting of members may be taken without a meeting if the
+corporation delivers a written ballot to every member entitled to vote on the matter.
+2. A written ballot shall do both of the following:
+a. Set forth each proposed action.
+b. Provide an opportunity to vote for or against each proposed action.
+3. Approval by written ballot pursuant to this section shall be valid only when the number
+of votes cast by ballot equals or exceeds the quorum required to be present at a meeting
+authorizing the action, and the number of approvals equals or exceeds the number of votes
+that would be required to approve the matter at a meeting at which the total number of votes
+cast was the same as the number of votes cast by ballot.
+4. All solicitations for votes by written ballot shall do all of the following:
+a. Indicate the number of responses needed to meet the quorum requirements.
+b. State the percentage of approvals necessary to approve each matter other than election
+of directors.
+c. Specify the time by which a ballot must be received by the corporation in order to be
+counted.
+5. Except as otherwise provided in the articles or bylaws, a written ballot shall not be
+revoked.
+6. Unless prohibited by the articles or bylaws, a written ballot may be delivered and a vote
+may be cast on that ballot by electronic transmission. An electronic transmission of a written
+ballot shall contain or be accompanied by information indicating that a member, a member’s
+agent, or a member’s attorney authorized the electronic transmission of the ballot.
+2004 Acts, ch 1049, §62, 192
+504.709 Conduct of meetings.
+1. At each meeting of members, an individual shall preside as chair. The chair shall be
+appointed as follows:
+a. As provided in the articles of incorporation or bylaws.
+b. In the absence of a provision in the articles of incorporation or bylaws, by the board of
+directors.
+c. In the absence of both a provision in the articles of incorporation or bylaws and an
+appointment of the chair by the board, by the members at the meeting.
+2. Except as provided in the articles of incorporation or bylaws, the chair shall determine
+Tue Dec 09 22:06:39 2025
+Iowa Code 2026, Chapter 504 (45, 0)
+§504.709, REVISED IOWA NONPROFIT CORPORATION ACT
+30
+the order of business and shall have the authority to establish rules for the conduct of the
+meeting.
+3. Any rules adopted for, and the conduct of, the meeting shall be fair to the members.
+4. The chair of the meeting shall announce at the meeting when the polls close for each
+matter voted upon. If no announcement is made, the polls shall be deemed to have closed
+upon the final adjournment of the meeting. After the polls are closed, no ballots, proxies, or
+votes, or any otherwise permissible revocations or changes thereto may be accepted.
+2012 Acts, ch 1049, §7
+504.710 Reserved.
+PART 2
+VOTING
+504.711 Members’ list for meeting.
+1. After fixing a record date for a notice of a meeting, a corporation shall prepare an
+alphabetical list of the names of all its members who are entitled to notice of the meeting.
+The list must show the address of each member and number of votes each member is entitled
+to cast at the meeting. The corporation shall prepare on a current basis through the time of
+the membership meeting a list of members, if any, who are entitled to vote at the meeting,
+but not entitled to notice of the meeting. This list shall be prepared on the same basis as and
+be part of the list of members.
+2. Except as set forth in section 504.1602, subsection 6, the list of members must be
+available for inspection by any member for the purpose of communication with other
+members concerning the meeting, beginning two business days after notice is given of
+the meeting for which the list was prepared and continuing through the meeting, at the
+corporation’s principal office or at a

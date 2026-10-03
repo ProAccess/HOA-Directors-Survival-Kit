@@ -1,0 +1,135 @@
+47-23-3. Members' meetings--Time and place. Meetings of members of a corporation may be held via electronic communication or at such place, either within or without this state, as may be provided in the articles or bylaws. In the absence of any such provision, all meetings shall be held at the registered office of the corporation in this state, unless a special meeting is called and held electronically pursuant to § 47-23-5. Source: SDC 1939, §§ 11.1301, 11.1408; SL 1965, ch 24, § 15; SL 2021, ch 195, § 2, eff. Mar. 3, 2021.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2069303Normal {
+margin-top: 0;
+margin-bottom: 0;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069303SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069303CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2069303Normal-000000 {
+margin-top: 0;
+margin-bottom: 0;
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069303DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069303000001 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069303SCL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069303SCL-000002 {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+47-23-4. Annual members' meeting--Time and place--Failure to hold meeting.An annual meeting of the members of a corporation shall be held at such time as may be provided in the bylaws. Failure to hold the annual meeting at the designated time shall not work a forfeiture or dissolution of the corporation. The articles of incorporation or bylaws may provide that an annual or regular meeting of members does not need to be held at a geographic location and may instead be held by any means of electronic communication which allows the members to read or hear the proceedings substantially concurrently with their occurrence, vote on matters submitted to the members, pose questions, and make comments. Source: SL 1965, ch 24, § 15; SL 2016, ch 221, § 6.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2083464Normal {
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-top: 0;
+margin-left: 0;
+margin-right: 0;
+margin-bottom: .001pt;
+}
+span.s2083464SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2083464CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2083464Statute {
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-top: 0;
+margin-left: 0;
+margin-right: 0;
+margin-bottom: .001pt;
+}
+span.s2083464DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2083464DefaultParagraphFont-000000 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+p.s2083464StatuteNumber1 {
+margin-left: 0.75in;
+text-indent: -0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-top: 0;
+margin-right: 0;
+margin-bottom: .001pt;
+}
+span.s20

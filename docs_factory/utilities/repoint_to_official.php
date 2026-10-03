@@ -27,6 +27,7 @@
  */
 
 require_once __DIR__ . '/legal_maint.php';
+require_once __DIR__ . '/official_upgrade.php';
 
 $apply = false;
 $only = [];
@@ -115,22 +116,7 @@ foreach ($jurisdictions as $jKey) {
 
         if (!$apply) continue;
 
-        array_unshift($urls, $official);
-        $sources[$i]['url'] = implode('|', array_values(array_unique($urls)));
-        // The tier describes the primary URL, which just changed.
-        $sources[$i]['authority_tier'] = sourceAuthorityTierForUrl($sources[$i]['url']);
-        // Per-URL verdicts describe the old ordering, so carrying them over would let the
-        // new primary inherit a status from a page it has nothing to do with.
-        unset($sources[$i]['link_url_status']);
-
-        $verdict = screenSourceLink($sources[$i], $timeout);
-        applySourceLinkVerdict($sources[$i], $verdict, date('c'), $jKey, $layer);
-
-        if (acceptSourceTextChanges($sources[$i], $jKey, $layer, date('c')) > 0) {
-            $sources[$i]['baseline_rebased_at'] = date('c');
-            $sources[$i]['baseline_rebased_reason'] =
-                'The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.';
-        }
+        $sources[$i] = officialUpgradeRepointed($sources[$i], $official, $jKey, $layer, $timeout);
     }
 
     if ($moved === 0) {

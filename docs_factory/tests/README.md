@@ -29,6 +29,60 @@ So the assertions are worded as claims about behaviour rather than about code �
 `an UNREACHABLE site is never settled`, not `test_settle_returns_false`. If one
 starts failing, read the sentence: it says what the system is supposed to promise.
 
+## Running them: examples
+
+Run these from the repository root. Where `php` is not on your path (MAMP), use the full binary, for example
+`/Applications/MAMP/bin/php/php8.4.17/bin/php`.
+
+**Everything, once, before committing.** One line per file, then a total; the exit code is 0 only if all passed.
+
+```bash
+php docs_factory/tests/run_tests.php
+```
+
+**Only the files whose names contain a word.** After changing how official links are built, run the three tests that
+mention "official":
+
+```bash
+php docs_factory/tests/run_tests.php official
+```
+
+```
+official_upgrade_test         ok   (17 passed, 0 failed)
+official_url_builder_test     ok   (25 passed, 0 failed)
+official_url_inference_test   ok   (14 passed, 0 failed)
+
+3 file(s): 56 assertion(s) passed, 0 failed
+```
+
+A word that matches no file prints `No test matches "..."` instead of running anything.
+
+**One file directly, to see every claim it checks.** The runner shows only counts; running the file shows each
+assertion in words:
+
+```bash
+php docs_factory/tests/official_upgrade_test.php
+```
+
+```
+A: only admitted sources on a secondary site with a section are candidates
+  PASS  secondary sources are candidates
+  PASS  one already on an official page is not
+  PASS  a rejected source is not
+```
+
+**Reading a failure.** A failing line states the claim, then what was actually found after the arrow. Read the claim
+first, because it says what the system is supposed to promise. This one is shortened from a real failure on
+2026-10-02, when a run of adjacent sections swallowed a section it should have stopped before:
+
+```
+  FAIL  a run of nine is one unit  -> ["14-3-851","14-3-852", ... ,"14-3-859","14-3-861"]
+```
+
+**After touching one area.** Run the file for that area directly or by word, then the whole suite once before you
+commit. Useful words: `document_ingest` (reading a whole act), `citation` (how citations are read), `section`
+(anchoring and section checks), `settle` and `recheck` (automatic rejection and not paying twice).
+
 ## What each file protects
 **`settle_test.php`** — automatic rejection and restoration.
 Only a page that was *read* and lacks its section may condemn a source; an
@@ -122,6 +176,98 @@ screenings in a row are also needed. A page that answers and shows the section g
 still reported at once (akleg.gov stalled on most requests on 2026-09-27 and every
 verified Alaska source was reported unusable).
 
+**`document_ingest_test.php`** — reading a whole act without paying twice or filing it wrongly.
+A section judged once is not judged again: not on a second read, not when only a subject is added, and not when a
+mirror carries the same section. A section whose text changed starts over. Only a confirmed pairing counts. A
+document's designation comes from the act it names or the sections it carries, never from what other sources say
+about it (Illinois's condominium page was filed under the wrong act; Maine's Title 33 under 13-B). Anchors, letter
+case, archives and older editions of one page are one candidate. Adjacent confirmed sections are one range source,
+never one that names a section the document lacks.
+
+**`citation_profile_test.php`** — a state's citation habits are data.
+Heading prefixes (`IC`, `NRS`) come from the state's profile and reproduce what the hardcoded list did; Illinois's
+`765 ILCS 160/` is read as an act and a section, not as sections; an act can match by identity; a profile whose
+pattern does not compile is dropped, not fatal.
+
+**`official_upgrade_test.php`** — when to look for an official page again.
+Only admitted sources on a secondary site are candidates; a free check repeats only when the state's pattern
+changes; a paid search is owed once, then yearly; searches are spread across chapters so their proofs can teach the
+pattern.
+
+**`rules_storage_test.php`** and **`ai_json_test.php`** — the two shared writers.
+A state's rules are written only under their lock and atomically, and fields the reader does not know survive; an AI
+reply is read by joining its text blocks first (a web-search citation block can split a JSON string), with one
+tool-free rewrite as the only retry.
+
+**`act_match_rules_test.php`** — a state's act rules match its own citations.
+Indiana's two acts each match the sections that belong to them and not each other's (`32-25-` against `32-25.5-`),
+and the states corrected on 2026-10-01 match their real citations (Illinois's `765 ILCS 160/1-35` is one section, not
+three). Reads the live registry for the states it names; the estate-wide audit is `audit_act_matching.php`, which
+reports other states' mismatches without failing the suite.
+
+**`act_rule_repair_test.php`** — a wrong rule repairs itself, but only when it can prove the repair.
+A rule is derived from both ends of the act's own span, replaced only if the new one matches everything the old one
+missed and takes no stored citation from another act, and an act recorded twice becomes one. Replays the faults fixed
+by hand on 2026-10-01 against copies of the entries.
+
+**`regime_range_test.php`** — citation ranges and act identity.
+`47-200 to 47-295` is a range inside one chapter, not the number 47; a flat range such as `317A.001 to 317A.909` is
+not 1 to 317; differently decorated names of one act are one act.
+
+**`regime_evidence_search_test.php`** — an act with no evidence gets a next step.
+The targeted search may propose anything; what is kept is decided by rules, with page checks injected so nothing is
+fetched.
+
+**`source_split_test.php`** — a citation bundling several acts becomes one source per act.
+Each piece is judged on its own text, no subject is forced onto a section that does not address it, and a
+single-section citation is never split. Page reads and AI verdicts are stubbed.
+
+**`section_anchor_test.php`** — where a section starts and where the next one begins.
+Anchoring a section's start is deliberately looser than deciding the next one has begun: loosening both truncated
+three Alaska sources to nothing (241 of 260 sources ok), loosening only the start fixed South Carolina's capitalised
+`SECTION 27-30-110.` and kept the baseline (244).
+
+**`toc_section_links_test.php`** — a link to a section is taken from a contents list only when it is that section's.
+Entries on the same host that name the section are found; an external link or one with an unrelated label is not.
+
+**`contents_listing_test.php`** — a table of contents is not law.
+A chapter's contents list names every section, so the cited one is "on the page" without its text. The measured
+thresholds come from a real listing and from the 128 sound passages on file, where no passage carries more than five
+headings.
+
+**`repealed_section_test.php`** — a section its own heading calls repealed is not the law.
+Virginia's resale provisions were still being cited from repealed sections on 2026-09-26.
+
+**`nonexistent_section_test.php`** — a citation naming a section the code does not contain.
+Removing a section from a citation is editing law, so it needs two signals and never touches the section the
+citation rests on. Existence is injected; no requests are made.
+
+**`url_pattern_proof_test.php`** — a link pattern is trusted for existence checks only after a strict free proof.
+Each case is a way a pattern fooled the old single test: Oregon's `ors0{chapter}` (right for chapter 94, wrong for
+100) and Connecticut's hard-coded chapter 828.
+
+**`session_token_url_test.php`** — a session token rides on a stable address and expires.
+Michigan's cookieless `/(S(...))/` segment is stripped (the same PDF and text); what must be left alone is pinned.
+
+**`topic_basis_test.php`** — topic text is only as current as its sources.
+Rejected sources never reach generation, and a change in a topic's sources marks it out of date.
+
+**`readiness_authority_test.php`** — the Authority gauge counts every subject a state has a source for.
+It once read only the last check's evidence, so a state sourced by reading a whole act and not yet re-checked showed
+0 of 35 beside a source list covering a third of them. A rejected source, one recorded as not governing the subject,
+and a subject no longer in the manifest are not counted.
+
+**`act_add_test.php`** — a person can add an act, but only one that can be recognised.
+The act is built from the range it governs, or from the section prefixes the person gives where the range cannot be
+worked out (New Jersey's `46:8B-8`); with neither, there is no act. A name already recorded, in any letter case, and a
+range matching the same citations as an existing act are refused, and a key is never reused.
+
+**`statutes_nj_test.php`** — New Jersey's code is read from the Legislature's own file, not from pages that refuse software.
+A citation is read as title, colon and section; the plain-text file is cut at its heading lines so each section carries
+its own text and history and stops where the next begins; a bare section number two titles share is not guessed. Any
+publisher's New Jersey page is read this way, another state's is not, and a bill is recognised from its address.
+Nothing is downloaded.
+
 **`docs_factory/utilities/test_governs_topic_gate.php`** — the admission gate.
 Older than this folder and left where it is, because the Technical Guide links to
 it by path in several places. The runner picks it up there. It stubs the AI
@@ -133,8 +279,9 @@ client, and snapshots and restores `rules.json` itself.
   it, and deletes it. Never assert against live jurisdiction data — an earlier
   version of `integrity_report_test` pinned itself to Alaska's pending findings
   and reported failure the moment those were legitimately cleared.
-- **Clean up, and prove it.** All three tests that build a scratch jurisdiction
-  end with an assertion that it is gone. The other two touch no files at all.
+- **Clean up, and prove it.** A test that builds a scratch jurisdiction or index
+  ends with an assertion that it is gone. Many touch no files at all: their page
+  reads, AI verdicts and existence checks are injected.
 - **Portable.** Resolve the repo root with `chdir(dirname(__DIR__, 2))`, never an
   absolute path. Scratch files go beside the test and are gitignored.
 - **Assert something.** The runner fails any file that finishes without
@@ -149,6 +296,12 @@ Copy the shape of an existing file: a `$check(label, condition, actual)` helper,
 scratch jurisdiction under `systemBase() . '/jurisdictions/test/...'`, cleanup at
 the end, and a final `N passed, M failed` line with a matching exit code. Name it
 `*_test.php` and the runner will find it.
+
+## Naming a jurisdiction-specific file
+
+Put what the file is first and the state last, `statutes_nj.php`, `statutes_nj_test.php`, so that every reader or test
+for one kind of thing sorts together in the folder (`statutes_ak`, `statutes_nj`, `statutes_tx`) instead of being scattered
+by state code. The cache folder a reader keeps follows the same name (`cache/statutes_nj/`).
 
 ## `needs-fixture/`
 

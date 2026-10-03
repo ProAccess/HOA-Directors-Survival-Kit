@@ -55,6 +55,7 @@ $source = [
     'baseline_rebased_reason' => 'scratch rebaseline note',
     'consolidated_citations' => ['Test Code § 1-2-3', 'Test Code § 1-2-4'],
     'consolidated_at' => '2026-09-21T00:00:00-07:00',
+    'official_upgrade' => ['pattern_on' => 'builder', 'free_checked_at' => '2026-10-01T00:00:00-07:00'],
 ];
 file_put_contents($dir . '/rules.json', json_encode([
     'jurisdiction' => $jKey,

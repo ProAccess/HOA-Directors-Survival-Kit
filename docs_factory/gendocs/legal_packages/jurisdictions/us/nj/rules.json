@@ -1,0 +1,2674 @@
+{
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-02",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New Jersey statute or regulation giving members a right to appeal a denied architectural or design review application. The Condominium Act (N.J.S.A. 46:8B-1 et seq.) and the Planned Real Estate Development Full Disclosure Act (N.J.S.A. 45:22A-21 et seq.) don't set architectural review procedures. One secondary source (grihak.com) says the same: no general NJ statute prescribes architectural-review procedures, and that authority comes from the master deed, bylaws and rules. The closest provisions are the general dispute-resolution duties in N.J.S.A. 45:22A-44(c) (PREDFDA) and N.J.S.A. 46:8B-14(k) (Condominium Act). Each requires a fair and efficient procedure, available as an alternative to litigation, for disputes between owners and the association. I saw the text of 45:22A-44 only on FindLaw (codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-44/) and the text of 46:8B-14 only on Justia (law.justia.com/codes/new-jersey/title-46/section-46-8b-14/). I did not retrieve either section from an official NJ legislative site. Neither section mentions architectural denials or appeals, so I did not report either as the governing source. Any appeal right would come from the association's governing documents.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T15:58:59-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New Jersey statute or regulation that sets up or governs architectural approval authority, such as an architectural review committee, design guidelines, or approval of exterior changes. This covers the Condominium Act (N.J.S.A. 46:8B-1 et seq.), the Planned Real Estate Development Full Disclosure Act (45:22A-21 et seq.) and the Cooperative Recording Act (46:8D-1 et seq.). The retrieved pages for 46:8B-13 (bylaws) and 46:8B-14 (association duties) only set general frameworks. They require bylaws to specify the association's administration, powers and duties, and they authorize the association to adopt and enforce rules. They say nothing specific about architectural approval, so any such authority appears to come from each association's master deed, declaration and bylaws. I did not retrieve the text of 46:8B-15 (association powers) or the statutes on solar panels, flags or other specific use limits. I also did not search for case law. The negative finding rests on search results only and is not a full statutory review.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T15:59:10-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no New Jersey statute or regulation that sets a decision deadline for architectural or modification requests to an HOA or condominium association. That covers the Condominium Act (N.J.S.A. 46:8B-1 et seq.), the Planned Real Estate Development Full Disclosure Act (N.J.S.A. 45:22A-21 et seq.), and its regulations (N.J.A.C. 5:26 and 5:20). I also found no deemed-approval rule. The searches returned only general commentary, a New Jersey appellate case in which the association's own application process applied, and the PREDFDA statute text. None of these imposed a review timeframe. In New Jersey, these timelines appear to come from each association's governing documents, such as the declaration, covenants and architectural guidelines. I could not retrieve and read every section of those acts, so a provision I missed is possible but unlikely.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T15:59:22-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14 (New Jersey Condominium Act, Responsibilities of association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:45:22-07:00",
+            "recheck_after": "2026-11-01T15:45:22-08:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14 (New Jersey Condominium Act) \u2013 Responsibilities of association",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:45:38-07:00",
+            "recheck_after": "2026-11-01T15:45:38-08:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14(b) (New Jersey Condominium Act, responsibilities of association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:45:52-07:00",
+            "recheck_after": "2026-11-01T15:45:52-08:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-43(a) (Planned Real Estate Development Full Disclosure Act, organization of association)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:46:06-07:00",
+            "recheck_after": "2026-11-01T15:46:06-08:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 46:8B-7 (New Jersey Condominium Act, Invalidity of contrary agreements)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:46:23-07:00",
+            "recheck_after": "2026-11-01T15:46:23-08:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 46:8B-15 (New Jersey Condominium Act, Powers of association), especially subsection (f)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:46:42-07:00",
+            "recheck_after": "2026-11-01T15:46:42-08:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14(g) (New Jersey Condominium Act, Responsibilities of association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:47:07-07:00",
+            "recheck_after": "2026-11-01T15:47:07-08:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 46:8B-21(d) (New Jersey Condominium Act, liens in favor of association; priority)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:47:21-07:00",
+            "recheck_after": "2026-11-01T15:47:21-08:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "\u00a7 22A-45.2",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:47:44-07:00",
+            "recheck_after": "2026-11-01T15:47:44-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-45.2 (Planned Real Estate Development Full Disclosure Act, executive board elections)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:48:04-07:00",
+            "recheck_after": "2026-11-01T15:48:04-08:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "My searches found no New Jersey statute or regulation that creates an inspector of elections for condominium, HOA or cooperative associations, or sets that role's qualifications or duties. The closest provision is N.J.A.C. 5:26-8.9. It requires ballot tallying to be public. It requires ballots to be open to member inspection for 90 days after the election. It allows electronic ballots only if a neutral third party administers them and anonymity is maintained. That covers only part of what an inspector would do, so I set governs_topic to no. I retrieved the section only as a search-result excerpt on Cornell LII, a code publisher, and did not open the official NJ DCA or Secretary of State page. The excerpt also did not show the subsection letter for the neutral third party language, which may be (h)(4). I did not retrieve the text of N.J.S.A. 45:22A-45.1 itself.",
+            "citation_proposed": "N.J.A.C. 5:26-8.9 (Executive board elections), implementing N.J.S.A. 45:22A-45.1 et seq.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:02:48-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 15A:5-9 (New Jersey Nonprofit Corporation Act, Quorum of members)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:48:17-07:00",
+            "recheck_after": "2026-11-01T15:48:17-08:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-45.2 (Executive board elections), Planned Real Estate Development Full Disclosure Act",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:48:30-07:00",
+            "recheck_after": "2026-11-01T15:48:30-08:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14(k) (New Jersey Condominium Act, Responsibilities of association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:48:50-07:00",
+            "recheck_after": "2026-11-01T15:48:50-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 46:8B-15(f) (New Jersey Condominium Act, Powers of association)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:49:08-07:00",
+            "recheck_after": "2026-11-01T15:49:08-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 46:8B-15(f) (Condominium Act, Powers of association)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:49:23-07:00",
+            "recheck_after": "2026-11-01T15:49:23-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text says no section matches N.J.S.A. 45:22A-44 and shows only N.J.S.A. 17:22A-44, an insurance producer licensing fee provision, which has nothing to do with HOA internal dispute resolution.",
+            "citation_proposed": "N.J.S.A. 45:22A-44(c) (Planned Real Estate Development Full Disclosure Act, powers and functions of association)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:49:40-07:00",
+            "recheck_after": "2026-11-01T15:49:40-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 15A:6-14 (New Jersey Nonprofit Corporation Act) - Standard of care; liability of trustees; reliance on corporate records",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:49:54-07:00",
+            "recheck_after": "2026-11-01T15:49:54-08:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 15A:6-14 (New Jersey Nonprofit Corporation Act) \u2014 Standard of care; liability of trustees; reliance on corporate records",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:50:07-07:00",
+            "recheck_after": "2026-11-01T15:50:07-08:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 15A:6-8 (New Jersey Nonprofit Corporation Act) - Effect of common trusteeships and trustees' personal interest",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:56:50-07:00",
+            "recheck_after": "2026-11-01T15:56:50-08:00",
+            "attempts": 2
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 15A:3-4 (Indemnification of trustees, officers and employees), New Jersey Nonprofit Corporation Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:50:36-07:00",
+            "recheck_after": "2026-11-01T15:50:36-08:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 15A:6-14 (New Jersey Nonprofit Corporation Act) - Standard of care; liability of trustees; reliance on corporate records",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:50:46-07:00",
+            "recheck_after": "2026-11-01T15:50:46-08:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:51:03-07:00",
+            "recheck_after": "2026-11-01T15:51:03-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:51:18-07:00",
+            "recheck_after": "2026-11-01T15:51:18-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched section, 45:22A-46(a), covers open executive board meetings, notice, and permitted closed-session exceptions. The visible text says nothing about recording, keeping, or making available meeting minutes.",
+            "citation_proposed": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:51:33-07:00",
+            "recheck_after": "2026-11-01T15:51:33-08:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text says no section matches 46:8B-13 and shows 43:8B-13, a pension index adjustment provision, which has nothing to do with board meeting notice requirements.",
+            "citation_proposed": "N.J.S.A. 46:8B-13(a) (New Jersey Condominium Act). The notice period and delivery method are set by regulation, not by this statute.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:52:00-07:00",
+            "recheck_after": "2026-11-01T15:52:00-08:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 15A:5-1 (New Jersey Nonprofit Corporation Act, place of members' meetings and remote communication), with notice rule at N.J.S.A. 15A:5-4",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:52:20-07:00",
+            "recheck_after": "2026-11-01T15:52:20-08:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-44.3 (Planned Real Estate Development Full Disclosure Act: reserve study and 30-year funding plan; 85% funding option with notice to unit owners)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:52:43-07:00",
+            "recheck_after": "2026-11-01T15:52:43-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-44.3 (Planned Real Estate Development Full Disclosure Act, reserve funding requirement)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:53:00-07:00",
+            "recheck_after": "2026-11-01T15:53:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "N.J.S.A. 45:22A-44.2 (Planned real estate development, association, capital reserve study)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:53:16-07:00",
+            "recheck_after": "2026-11-01T15:53:16-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14(c) (Condominium Act, Responsibilities of association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:53:31-07:00",
+            "recheck_after": "2026-11-01T15:53:31-08:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "N.J.S.A. 46:8B-14 (Condominium Act, responsibilities of association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T16:53:46-07:00",
+            "recheck_after": "2026-11-01T15:53:46-08:00",
+            "attempts": 1
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-02T20:47:58-07:00",
+        "healthy": true
+    },
+    "sources": [
+        {
+            "citation": "N.J.S.A. 45:22A-43(a) (Planned Real Estate Development Full Disclosure Act, organization of association)",
+            "url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-43/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "cc64238b884fe59e091a2424ab6a5b50cb1869fa126bfcf196d4d03190f0ad09",
+            "notes": "The retrieved text says the developer must organize an association to manage the common elements and facilities. The association may be formed as a for-profit or nonprofit corporation, an unincorporated association, or any other form permitted by law. New Jersey therefore does not require a specific entity type, such as a mutual benefit corporation, for planned-development HOAs. The statute only permits several forms. For condominiums, N.J.S.A. 46:8B-12 is the closest equivalent. Per the FindLaw page, it says the association may be any entity recognized by New Jersey law, including a business or nonprofit corporation. I did not retrieve an official njleg.gov or nj.gov page showing the codified section. The codified text comes from code publishers (FindLaw, Justia). The Justia snippet I retrieved was truncated and did not display the entity-form sentence, so that sentence is confirmed from FindLaw.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-02T16:46:06-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (codes.findlaw.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:46:06-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:46:06-07:00",
+                        "verified_url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-43/",
+                        "content_hash": "cc64238b884fe59e091a2424ab6a5b50cb1869fa126bfcf196d4d03190f0ad09",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-43(a) (Planned Real Estate Development Full Disclosure Act, organization of association)",
+                        "sections_observed": [
+                            "22A-43"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2024,
+                        "excerpt_opening": "45:22A-43 Organization of association. 1. a. A developer subject to the registration requirements of section 6 of P.L.1977, c.419 (C.45:22A-26) shall organize or cause to be organized an association whose obligation it shall be to manage the common elements and facilities. The association shall be formed on or before the filing of the master deed or declaration of covenants and restrictions, and m",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section (N.J.S.A. 45:22A-43(a)) requires the developer to organize an association and specifies the permitted legal forms (for-profit or nonprofit corporation, unincorporated association, or other lawful form), which directly addresses entity type classification.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "cc64238b884fe59e091a2424ab6a5b50cb1869fa126bfcf196d4d03190f0ad09",
+            "link_url_status": {
+                "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-43/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:53:57-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 46:8B-7 (New Jersey Condominium Act, Invalidity of contrary agreements)",
+            "url": "https://law.justia.com/codes/new-jersey/2013/title-46/section-46-8b-13/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "db03711e6d789cd6625b5f06c80c7c0def6d1a56c02c027e427070a90883fe1f",
+            "notes": "The retrieved text of 46:8B-7 says any agreement contrary to the Condominium Act is void. That puts the statute above the master deed, bylaws and rules. It does not set a full order among the master deed (CC&Rs), bylaws and rules. The NJ DCA URL is a chapter-wide PDF, not a single-section page. The same text appears on the Onecle title index page. 46:8B-13 (bylaws) and 46:8B-15 (association powers are subject to the master deed, bylaws, rules and the Act) point the same way. I did not retrieve a statute that expressly ranks the master deed over the bylaws and the bylaws over the rules. I looked only at the Condominium Act. I did not check the Planned Real Estate Development Full Disclosure Act or the cooperative statutes.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-10-02T16:46:23-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:46:23-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:46:23-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/2013/title-46/section-46-8b-13/",
+                        "content_hash": "db03711e6d789cd6625b5f06c80c7c0def6d1a56c02c027e427070a90883fe1f",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-7 (New Jersey Condominium Act, Invalidity of contrary agreements)",
+                        "sections_observed": [
+                            "8B-7"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 151,
+                        "excerpt_opening": "46:8B-7. Invalidity of contrary agreements Any agreement contrary to the provisions of this act shall be void. L.1969, c. 257, s. 7, eff. Jan. 7, 1970.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.J.S.A. 46:8B-7 voids any agreement contrary to the Condominium Act, which establishes the statute's primacy over governing documents such as the master deed, bylaws, and rules. That is the top tier of the governing hierarchy. It does not spell out the order among the lower tiers.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.onecle.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "nj.cooperatornews.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "db03711e6d789cd6625b5f06c80c7c0def6d1a56c02c027e427070a90883fe1f",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/2013/title-46/section-46-8b-13/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:08-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 46:8B-15 (New Jersey Condominium Act, Powers of association), especially subsection (f)",
+            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+            "notes": "I could not retrieve the official njleg page for this section. The Justia code-publisher page is the primary URL. Subsection (f) lets an association impose reasonable fines only if the master deed or bylaws authorize them. It bars a fine unless the owner gets written notice of the action and its alleged basis, plus notice of the right to use dispute resolution under 46:8B-14(k). Fines are capped by reference to section 19 of the Hotel and Multiple Dwelling Law. The same section also covers the association's entity status and its power to levy assessments. This provision applies to condominiums only. The Planned Real Estate Development Full Disclosure Act (N.J.S.A. 45:22A-43 et seq.) is the separate act for non-condominium communities. The retrieved DCA material says the Act gives non-condominium associations no statutory right to fine. No single New Jersey section covers the whole 'business that also operates like a mini-government' topic. Related provisions are 46:8B-14 (association duties, including rules adoption and enforcement, records, and dispute resolution) and 46:8B-13 (open meetings). I did not retrieve those as pages.",
+            "topic_keys": [
+                "corp_structure/quasi_government"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-10-02T16:46:42-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:46:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:46:42-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/",
+                        "content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-15 (New Jersey Condominium Act, Powers of association), especially subsection (f)",
+                        "sections_observed": [
+                            "8B-15"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "46:8B-15 Powers of association. 15. Subject to the provisions of the master deed, the bylaws, rules and regulations and the provisions of this act or other applicable law, the association shall have the following powers: (a) Whether or not incorporated, the association shall be an entity which shall act through its officers and may enter into contracts, bring suit and be sued. If the association i",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text of N.J.S.A. 46:8B-15 covers association powers (entity status, contracts, suits, access to units), which relate to the association's corporate/governance role. It is truncated before subsection (f), the subsection the claim stresses, and it never mentions quasi-governmental function",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "lis.njleg.state.nj.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 46:8B-21(d) (New Jersey Condominium Act, liens in favor of association; priority)",
+            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-21/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0caafac252b098a6d78af7b1a43978ac4401f426caded994c6b5e8905c7687d9",
+            "notes": "Subsection (d) lets a unit owner or a purchaser, before a voluntary sale closes, require a certificate of unpaid assessments from the association. The association must provide it within 10 days of the request. Mortgage or lien holders may request a similar certificate. Another page I retrieved (savethehill.org copy of Title 46:8B) says a person who relies on the certificate is entitled to rely on it, and their liability is limited to the amounts it shows. This is the only resale-document duty I found in the Condominium Act. I found no comprehensive resale-certificate or disclosure package requirement, no purchaser cancellation right tied to resale documents, and no statutory fee cap for resale documents. I did not search the Planned Real Estate Development Full Disclosure Act or the cooperative statutes. The official nj.gov and njleg.gov pages I retrieved did not display the section on its own, so the link is a code publisher (Justia). Justia is the page I confirmed shows subsection (d). The Findlaw snippet showed only subsection (a).",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.72,
+            "discovered_at": "2026-10-02T16:47:21-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:47:21-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:47:21-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-21/",
+                        "content_hash": "0caafac252b098a6d78af7b1a43978ac4401f426caded994c6b5e8905c7687d9",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-21(d) (New Jersey Condominium Act, liens in favor of association; priority)",
+                        "sections_observed": [
+                            "8B-21"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "46:8B-21 Liens in favor of association; priority. 21. a. The association shall have a lien on each unit for any unpaid assessment duly made by the association for a share of common expenses or otherwise, including any other moneys duly owed the association, upon proper notice to the appropriate unit owner, together with interest thereon and any late fees, fines, expenses, and reasonable attorney's",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "0caafac252b098a6d78af7b1a43978ac4401f426caded994c6b5e8905c7687d9",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-21/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.A.C. 5:26-8.9(h) (Executive board elections), implementing the Planned Real Estate Development Full Disclosure Act, N.J.S.A. 45:22A-45.2",
+            "url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+            "notes": "The Cornell LII page (a code publisher) shows the rule's text. Subsection (h) requires that ballots be cast anonymously. It also allows electronic ballots if a neutral third party runs the vote and anonymity is kept. The notice must include a proxy ballot and an absentee ballot unless the bylaws prohibit them, and the ballot must list candidates alphabetically. Another search result, a Day Pitney article, says the Appellate Division upheld the anonymity and public-tally rules. It also says a double-envelope system could address privacy concerns. The rule text I retrieved does not itself mention a double envelope. The rule covers only planned real estate development (HOA) associations. The Condominium Act, N.J.S.A. 46:8B-12.1, does not set the same ballot-secrecy or mail-ballot rules, so coverage is partial. The related statute, N.J.S.A. 45:22A-45.2, covers notice, proxy and absentee ballots, and ballot content. I saw it only as a search snippet on FindLaw (https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/) and did not open the full page. I found no official nj.gov or njleg page displaying the codified rule or statute text, and no statutory secret-ballot or double-envelope provision.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T16:47:42-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (codes.findlaw.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:47:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:47:42-07:00",
+                        "verified_url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/",
+                        "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.A.C. 5:26-8.9(h) (Executive board elections), implementing the Planned Real Estate Development Full Disclosure Act, N.J.S.A. 45:22A-45.2",
+                        "sections_observed": [
+                            "22A-45.2"
+                        ],
+                        "sections_not_on_page": [
+                            "26-8.9"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-45.2 Executive board elections. 6. a. An association shall hold executive board elections in accordance with the provisions of its governing documents, including validly-adopted executive board rules, that do not conflict with the provisions of this section. If such documents do not set a specific time or interval, the elections shall be held at two-year intervals. If an association has not",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.law.cornell.edu",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T16:47:42-07:00",
+            "link_content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+            "link_url_status": {
+                "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T16:47:42-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 22A-45.2. Not carried over: \u00a7 26-8.9 (no page could be found that displays it).",
+            "admission_rejected_at": "2026-10-02T16:47:44-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T16:47:44-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "\u00a7 22A-45.2",
+            "url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+            "notes": "Split on 2026-10-02 from: N.J.A.C. 5:26-8.9(h) (Executive board elections), implementing the Planned Real Estate Development Full Disclosure Act, N.J.S.A. 45:22A-45.2 \u2014 The Cornell LII page (a code publisher) shows the rule's text. Subsection (h) requires that ballots be cast anonymously. It also allows electronic ballots if a neutral third party runs the vote and anonymity is kept. The notice must include a proxy ballot and an absentee ballot unless the bylaws prohibit them, and the ballot must list candidates alphabetically. Another search result, a Day Pitney article, says the Appellate Division upheld the anonymity and public-tally rules. It also says a double-envelope system could address privacy concerns. The rule text I retrieved does not itself mention a double envelope. The rule covers only planned real estate development (HOA) associations. The Condominium Act, N.J.S.A. 46:8B-12.1, does not set the same ballot-secrecy or mail-ballot rules, so coverage is partial. The related statute, N.J.S.A. 45:22A-45.2, covers notice, proxy and absentee ballots, and ballot content. I saw it only as a search snippet on FindLaw (https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/) and did not open the full page. I found no official nj.gov or njleg page displaying the codified rule or statute text, and no statutory secret-ballot or double-envelope provision.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T16:47:44-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Split from a citation that bundled several acts; this section was confirmed on its own page and addresses this subject."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:47:44-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:47:44-07:00",
+                        "verified_url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/",
+                        "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "\u00a7 22A-45.2",
+                        "sections_observed": [
+                            "22A-45.2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-45.2 Executive board elections. 6. a. An association shall hold executive board elections in accordance with the provisions of its governing documents, including validly-adopted executive board rules, that do not conflict with the provisions of this section. If such documents do not set a specific time or interval, the elections shall be held at two-year intervals. If an association has not",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section (N.J.S.A. 45:22A-45.2) governs executive board elections, including proxies, absentee ballots, nominations, and ballot mailing and counting. Those provisions fall within the topic of election ballot requirements, although the visible text does not mention secret ballots or double",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+            "link_url_status": {
+                "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T16:47:44-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 45:22A-45.2 (Planned Real Estate Development Full Disclosure Act, executive board elections)",
+            "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-45-2/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+            "notes": "I could not retrieve the official NJ Legislature page for the codified section. The URLs above are code publishers (Justia, FindLaw). The Justia and FindLaw snippets show that the section lets any association member in good standing nominate themselves or another member in good standing (subsec. c(4)). They also show a 4-year cap on board terms (c(1)) and an opportunity to review candidacy qualifications. Another source says it limits service to one trustee per unit (subsec. f(1)(e)), but I did not retrieve that text directly. The definition of 'good standing' is in N.J.S.A. 45:22A-44, which I did not retrieve. The implementing rule N.J.A.C. 5:26-8.9 (Cornell LII) says good standing is the sole criterion for a nominee's eligibility. NJ does not appear to set felony-conviction disqualification or director term limits (beyond the 4-year term cap) in this section. The Planned Real Estate Development Full Disclosure Act reaches condominiums, HOAs and co-ops, but other sections of the Condominium Act (e.g. 46:8B-12.1) deal only with turnover elections.",
+            "topic_keys": [
+                "election/candidate_eligibility",
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-10-02T16:48:30-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:48:04-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:48:04-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-45-2/",
+                        "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-45.2 (Planned Real Estate Development Full Disclosure Act, executive board elections)",
+                        "sections_observed": [
+                            "22A-45.2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-45.2 Executive board elections. 6. a. An association shall hold executive board elections in accordance with the provisions of its governing documents, including validly-adopted executive board rules, that do not conflict with the provisions of this section. If such documents do not set a specific time or interval, the elections shall be held at two-year intervals. If an association has not",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "election/timeline": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:48:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:48:30-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-45-2/",
+                        "content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-45.2 (Executive board elections), Planned Real Estate Development Full Disclosure Act",
+                        "sections_observed": [
+                            "22A-45.2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-45.2 Executive board elections. 6. a. An association shall hold executive board elections in accordance with the provisions of its governing documents, including validly-adopted executive board rules, that do not conflict with the provisions of this section. If such documents do not set a specific time or interval, the elections shall be held at two-year intervals. If an association has not",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section covers executive board elections, including election intervals and a 90-day deadline after a petition. The fetched text is truncated and does not show the notice requirements or preparation timeline (e.g., nomination and candidate notice periods), which may appear later in the section. I",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "210f85e353fd0fae0255aa1578b764e686a6d2337d416e2c4dee6ce0dd9d33c2",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-45-2/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T16:54:24-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 15A:5-9 (New Jersey Nonprofit Corporation Act, Quorum of members)",
+            "url": "https://law.justia.com/codes/new-jersey/title-15a/section-15a-5-9/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a4a69b2676752e79e579c1915d581b4b046fd3479a998319d733de2f80469402",
+            "notes": "Retrieved from Justia, a code publisher. I did not retrieve an official NJ legislature page for this section. Under subsection a, unless the certificate of incorporation, bylaws, or the Act provide otherwise, members entitled to cast a majority of the votes at a meeting are a quorum. Members present in person or by proxy at a duly organized meeting may keep doing business until adjournment even if enough members withdraw to leave less than a quorum. Less than a quorum may adjourn. Subsection b applies the same test to a class of members voting separately. It covers member meetings generally, so it applies to both director elections and owner votes. It applies only where the association is a nonprofit corporation, as most NJ condominium and HOA associations are. The Condominium Act (N.J.S.A. 46:8B-12 and 12.1) and the Planned Real Estate Development Full Disclosure Act set no general quorum number in the pages I retrieved. They leave quorum to the governing documents. The related regulation N.J.A.C. 5:26-8.9 mentions a governing-document quorum for elections only in the context of petitions to compel an election. Director (board) quorum is a separate provision, 15A:6-7.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T16:48:17-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:48:17-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:48:17-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-15a/section-15a-5-9/",
+                        "content_hash": "a4a69b2676752e79e579c1915d581b4b046fd3479a998319d733de2f80469402",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 15A:5-9 (New Jersey Nonprofit Corporation Act, Quorum of members)",
+                        "sections_observed": [
+                            "5-9"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 724,
+                        "excerpt_opening": "15A:5-9. Quorum of members a. Unless otherwise provided in the certificate of incorporation, the bylaws, or this act, the members entitled to cast a majority of the votes at a meeting shall constitute a quorum at the meeting. The members present in person or by proxy at a duly organized meeting may continue to do business until adjournment, notwithstanding the withdrawal of enough members to leave",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.J.S.A. 15A:5-9 sets the default quorum for member meetings (majority of votes entitled to be cast, unless the certificate or bylaws provide otherwise), which governs quorum for director elections and owner votes in a nonprofit corporation such as an HOA."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T16:48:17-07:00",
+            "link_content_hash": "a4a69b2676752e79e579c1915d581b4b046fd3479a998319d733de2f80469402",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-15a/section-15a-5-9/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T16:48:17-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: N.J.S.A. 46:8B-13(b) (New Jersey Condominium Act, Bylaws).",
+            "admission_rejected_at": "2026-10-02T16:54:48-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "election/quorum": "2026-10-02T16:54:47-07:00"
+                }
+            },
+            "admission_replaced": true,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            },
+            "admission_rejected_code": "citation_unmatched"
+        },
+        {
+            "citation": "N.J.S.A. 46:8B-15(f) (New Jersey Condominium Act, Powers of association)",
+            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+            "notes": "I did not retrieve the official njleg.gov page for this section. Only a search-result excerpt of it appeared, so I am citing the Justia 2025 copy. Subsection (f) lets a condominium association impose reasonable fines if the master deed or bylaws authorize them. A fine cannot be imposed unless the unit owner gets written notice of the action taken and its alleged basis, and is advised of the right to use the dispute resolution procedure in 46:8B-14(k). The wording of that notice requirement comes from a legislative-history excerpt and a statute PDF that I retrieved. I did not see it on the Justia page itself. The statute requires written notice and an offer of alternative dispute resolution. It does not require a formal hearing, a 10-day notice period, or a written decision. That is why governs_topic is 'partial'. A state DCA document says the Planned Real Estate Development Full Disclosure Act has no comparable requirement, because non-condominium associations have no statutory right to fine. The Act's own sections on fines are also relevant: 46:8B-14(k) covers dispute resolution and 46:8B-16(b) covers fines for violations.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.85,
+            "discovered_at": "2026-10-02T16:49:23-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:49:08-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:49:08-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/",
+                        "content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-15(f) (New Jersey Condominium Act, Powers of association)",
+                        "sections_observed": [
+                            "8B-15"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "46:8B-15 Powers of association. 15. Subject to the provisions of the master deed, the bylaws, rules and regulations and the provisions of this act or other applicable law, the association shall have the following powers: (a) Whether or not incorporated, the association shall be an entity which shall act through its officers and may enter into contracts, bring suit and be sued. If the association i",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "pub.njleg.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "lis.njleg.state.nj.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.85,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:49:23-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:49:23-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/",
+                        "content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-15(f) (Condominium Act, Powers of association)",
+                        "sections_observed": [
+                            "8B-15"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "46:8B-15 Powers of association. 15. Subject to the provisions of the master deed, the bylaws, rules and regulations and the provisions of this act or other applicable law, the association shall have the following powers: (a) Whether or not incorporated, the association shall be an entity which shall act through its officers and may enter into contracts, bring suit and be sued. If the association i",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "73515fdae1a8d4411d9b92651d213b04cd3f11deb8ed71c5a079689cd204aee0",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-15/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:01-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T16:54:24-07:00",
+                "outcome": "nothing_verified",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 45:22A-44(c) (Planned Real Estate Development Full Disclosure Act, powers and functions of association)",
+            "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "bce4ef85d71e0a32a068700a2d36dd331748c75ced2989c8b4e1fee54825b0bf",
+            "notes": "Subsection (c), as shown on the FindLaw page, requires the association to provide a fair and efficient procedure for resolving disputes between unit owners and the association, and between unit owners, readily available as an alternative to litigation. I did not retrieve an official njleg.state.nj.us page for this section, so the URL is a code publisher (Justia). The Justia snippet I retrieved was truncated and did not show subsection (c). I confirmed (c) only on FindLaw, which is current as of January 2024. Secondary sources describe extra requirements: the person resolving the dispute cannot be an officer, board member or involved owner, and owners may notify the DCA Commissioner. I did not verify those on the pages I retrieved. Neither retrieved page shows the detailed elements in the topic description: no fee, a binding written agreement, a designated director or committee, either party may refuse, and disclosure in the annual disclosure. Condominiums have a parallel duty in the Condominium Act, N.J.S.A. 46:8B-14(k), but I did not retrieve that section's page. The implementing regulation N.J.A.C. 5:26-8.2 was also not retrieved as a section page.",
+            "topic_keys": [
+                "enforcement/idrs"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T16:49:40-07:00",
+            "topic_discovery": {
+                "enforcement/idrs": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text says no section matches N.J.S.A. 45:22A-44 and shows only N.J.S.A. 17:22A-44, an insurance producer licensing fee provision, which has nothing to do with HOA internal dispute resolution."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:49:40-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:49:40-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44/",
+                        "content_hash": "bce4ef85d71e0a32a068700a2d36dd331748c75ced2989c8b4e1fee54825b0bf",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-44(c) (Planned Real Estate Development Full Disclosure Act, powers and functions of association)",
+                        "sections_observed": [
+                            "22A-44"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1822,
+                        "excerpt_opening": "The New Jersey Legislature's current statutes file has no section matching this citation. 17:22A-44 Fees. 19. a. The commissioner shall, by regulation, set reasonable, necessary and appropriate fees to be charged for licensing insurance producers, filing agency appointments, filing limited insurance producer registrations, filing fictitious, trade or firm names, issuing certification of license st",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text says no section matches N.J.S.A. 45:22A-44 and shows only N.J.S.A. 17:22A-44, an insurance producer licensing fee provision, which has nothing to do with HOA internal dispute resolution.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "lis.njleg.state.nj.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "bce4ef85d71e0a32a068700a2d36dd331748c75ced2989c8b4e1fee54825b0bf",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 15A:6-8 (New Jersey Nonprofit Corporation Act) \u2013 Effect of common trusteeships and trustees' personal interest",
+            "url": "https://law.justia.com/codes/new-jersey/title-15a/section-15a-6-8/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c6b7cf0af8c0ba8aa4f2304ac517f10cec7b85714eb743d5575b995f9a32278d",
+            "notes": "The Justia page is a code publisher, not an official government site. I did not retrieve an official legislature page for this section. The text says a contract or transaction between a nonprofit corporation and its trustee, or an entity in which a trustee is interested, is not void or voidable solely because of the common interest. This holds only if the transaction is fair and reasonable to the corporation when approved, and the interest is disclosed or known. It must then be approved either by the disinterested trustees (a majority vote, or unanimous written consent with at least one disinterested trustee) or by the members. This is a disclosure, approval and fairness safe harbor, not an outright ban on self-dealing, so I marked the topic as partial. It applies to nonprofit corporations generally, which includes HOAs incorporated under Title 15A. It does not cover HOAs organized in other forms. The section is not an HOA-specific provision, and no general fiduciary duty of loyalty provision was retrieved.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T16:55:00-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:55:00-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:55:00-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-15a/section-15a-6-8/",
+                        "content_hash": "c6b7cf0af8c0ba8aa4f2304ac517f10cec7b85714eb743d5575b995f9a32278d",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 15A:6-8 (New Jersey Nonprofit Corporation Act) - Effect of common trusteeships and trustees' personal interest",
+                        "sections_observed": [
+                            "6-8"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2068,
+                        "excerpt_opening": "15A:6-8. Effect of common trusteeships and trustees' personal interest a. No contract or other transaction between a corporation and one or more of its trustees, or between a corporation and any domestic or foreign corporation, firm, corporate business entity or association of any type or kind in which one or more of its trustees are trustees or directors or are otherwise interested, shall be void",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.J.S.A. 15A:6-8 sets the conditions under which contracts or transactions between a nonprofit corporation and its trustees, or entities in which they have an interest, are not void or voidable. These include disclosure, approval by disinterested trustees, and fairness to the corporation. That is th"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T16:55:00-07:00",
+            "link_content_hash": "c6b7cf0af8c0ba8aa4f2304ac517f10cec7b85714eb743d5575b995f9a32278d",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-15a/section-15a-6-8/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T16:55:00-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: N.J.S.A. 15A:6-8 (New Jersey Nonprofit Corporation Act) - Effect of common trusteeships and trustees' personal interest.",
+            "admission_rejected_at": "2026-10-02T16:55:00-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "fiduciary/duty_of_loyalty": "2026-10-02T16:55:00-07:00"
+                }
+            },
+            "admission_replaced": true,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            },
+            "admission_rejected_code": "citation_unmatched"
+        },
+        {
+            "citation": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+            "url": "https://law.justia.com/codes/new-jersey/2017/title-45/section-45-22a-46/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "320d4f33db1828ea3ebd69ec82ee9511e211570acfafcf68a41f32e208a72f8a",
+            "notes": "Retrieved from Justia's 2017 edition, not an official legislative page, and I did not retrieve a current official copy. The section requires association bylaws to open executive board meetings to members, except conference or working sessions with no binding votes. The board may exclude or restrict attendance at meetings, or parts of them, on four topics: (1) matters whose disclosure would unwarrantedly invade individual privacy; (2) pending or anticipated litigation or contract negotiations; (3) attorney-client privileged matters; (4) employment, promotion, discipline or dismissal of a specific officer or employee. The snippet I retrieved does not show the fourth item's full text. It also requires minutes to be taken and made available before the next open meeting. The retrieved text does not cover procedures such as reconvening in open session or noting the general subject in the minutes. It does not list alleged declaration violations or collection of unpaid assessments as separate grounds. The Condominium Act equivalent for condominiums is N.J.S.A. 46:8B-13(a), at https://law.justia.com/codes/new-jersey/title-46/section-46-8b-13/ (2025 edition). I did not list it as an alternate because it is a different section.",
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T16:51:33-07:00",
+            "topic_discovery": {
+                "meetings/executive_session": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:51:03-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:51:03-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/2017/title-45/section-45-22a-46/",
+                        "content_hash": "320d4f33db1828ea3ebd69ec82ee9511e211570acfafcf68a41f32e208a72f8a",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+                        "sections_observed": [
+                            "22A-46"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-46 Bylaws; requirements; amendments. 4. The bylaws of the association, which shall initially be recorded with the master deed shall include, in addition to any other lawful provisions, the following: a. A requirement that all meetings of the executive board, except conference or working sessions at which no binding votes are to be taken, shall be open to attendance by all association member",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, N.J.S.A. 45:22A-46(a), requires open executive board meetings but lets the board exclude or restrict attendance for privacy, litigation or contract negotiations, attorney-client privilege, and personnel matters. That covers the permitted topics for closed executive sessions.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "lis.njleg.state.nj.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:51:18-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:51:18-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/2017/title-45/section-45-22a-46/",
+                        "content_hash": "320d4f33db1828ea3ebd69ec82ee9511e211570acfafcf68a41f32e208a72f8a",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+                        "sections_observed": [
+                            "22A-46"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-46 Bylaws; requirements; amendments. 4. The bylaws of the association, which shall initially be recorded with the master deed shall include, in addition to any other lawful provisions, the following: a. A requirement that all meetings of the executive board, except conference or working sessions at which no binding votes are to be taken, shall be open to attendance by all association member",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, N.J.S.A. 45:22A-46(a), requires association bylaws to make executive board meetings open to attendance by all association members, with adequate notice and limited exceptions. This addresses member rights to attend open meetings. The visible text does not mention a right to spea",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched section, 45:22A-46(a), covers open executive board meetings, notice, and permitted closed-session exceptions. The visible text says nothing about recording, keeping, or making available meeting minutes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:51:33-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:51:33-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/2017/title-45/section-45-22a-46/",
+                        "content_hash": "320d4f33db1828ea3ebd69ec82ee9511e211570acfafcf68a41f32e208a72f8a",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
+                        "sections_observed": [
+                            "22A-46"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "45:22A-46 Bylaws; requirements; amendments. 4. The bylaws of the association, which shall initially be recorded with the master deed shall include, in addition to any other lawful provisions, the following: a. A requirement that all meetings of the executive board, except conference or working sessions at which no binding votes are to be taken, shall be open to attendance by all association member",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched section, 45:22A-46(a), covers open executive board meetings, notice, and permitted closed-session exceptions. The visible text says nothing about recording, keeping, or making available meeting minutes.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "320d4f33db1828ea3ebd69ec82ee9511e211570acfafcf68a41f32e208a72f8a",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/2017/title-45/section-45-22a-46/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T16:54:24-07:00",
+                "outcome": "nothing_verified",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 46:8B-13(a) (New Jersey Condominium Act). The notice period and delivery method are set by regulation, not by this statute.",
+            "url": "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-13/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2760ced3dfba127220c00cbb3032476973d812ce77358b11e2a9e148d17f5e78",
+            "notes": "The retrieved text of 46:8B-13 requires that open board meetings get \"adequate notice\" given to unit owners \"in such manner as the bylaws shall prescribe.\" It sets no notice period or delivery method. The companion provision for planned real estate developments, N.J.S.A. 45:22A-46(a), has similar wording. I only saw it in a non-official PDF, so I did not use it as the source. The period and method come from regulations. Law-firm summaries say N.J.A.C. 5:20-1.1/5:20-1.2 (condominiums) is repealed and replaced by N.J.A.C. 5:26-8.12. They say the new rule requires at least 7 days' notice of any meeting with a binding vote, with shorter notice allowed for emergencies. Delivery would be by one of three methods: posting on the property; posting on the association website and in any newsletter; or mail, hand delivery or electronic delivery to each member. The notice must state the time, date, location and agenda if known. I could not retrieve N.J.A.C. 5:26-8.12 from an official or code-publisher page, so I did not cite it. A DCA-hosted PDF of the older N.J.A.C. 5:20 text says 48 hours' written notice. That text may be superseded. The statute citation above is the only section whose text I retrieved from a code publisher (FindLaw), and I did not find an official legislative page for it.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-10-02T16:52:00-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (codes.findlaw.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text says no section matches 46:8B-13 and shows 43:8B-13, a pension index adjustment provision, which has nothing to do with board meeting notice requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:52:00-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:52:00-07:00",
+                        "verified_url": "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-13/",
+                        "content_hash": "2760ced3dfba127220c00cbb3032476973d812ce77358b11e2a9e148d17f5e78",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-13(a) (New Jersey Condominium Act). The notice period and delivery method are set by regulation, not by this statute.",
+                        "sections_observed": [
+                            "8B-13"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1092,
+                        "excerpt_opening": "The New Jersey Legislature's current statutes file has no section matching this citation. 43:8B-13. Annual review of and determination of percentum of change in index On or before October 1, 1970 and by the same date in each subsequent year, the Director of the Division of Pensions of the State Department of the Treasury shall review the index and determine the percentum of change in the index fro",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text says no section matches 46:8B-13 and shows 43:8B-13, a pension index adjustment provision, which has nothing to do with board meeting notice requirements.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "2760ced3dfba127220c00cbb3032476973d812ce77358b11e2a9e148d17f5e78",
+            "link_url_status": {
+                "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-13/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 15A:5-1 (New Jersey Nonprofit Corporation Act, place of members' meetings and remote communication), with notice rule at N.J.S.A. 15A:5-4",
+            "url": "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-13/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "162491cfa71bf463c9e02fa5db234549c853f6760cdfc57014be402e45ccf3bb",
+            "notes": "I could not retrieve the current codified text of N.J.S.A. 15A:5-1 from the legislature's statute database or a code publisher, so I give no URL. The only pages I retrieved that show the text were session laws and bills (P.L.2020, c.20 and A5549, approved as P.L.2021, c.362). The instructions bar those as the source of record. From those pages, the section lets members of a nonprofit corporation participate in meetings by remote communication to the extent the board authorizes it and adopts guidelines. The corporation must take reasonable steps to verify that remote participants are members or proxies. It must give them a reasonable opportunity to participate and vote and to read or hear the proceedings substantially concurrently. It must also record any remote votes. The retrieved session law (c.20) limits solely-remote meetings to Governor-declared emergencies. A5549 / P.L.2021, c.362 appears to have broadened this, but I did not confirm its final text. The accompanying notice rule in 15A:5-4 requires the notice to describe the remote means if the board has authorized remote participation. This applies only to associations incorporated as nonprofits under Title 15A. A secondary source (buildingboard.com) says neither the Condominium Act (46:8B-13) nor the Planned Real Estate Development Full Disclosure Act (45:22A-45) addresses or prohibits virtual meetings. I did not confirm that on the official statute text. No condominium- or PREDFDA-specific virtual-meeting provision was found. Verify the current text of 15A:5-1 on the NJ Legislature's statute site before relying on it.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-10-02T16:52:20-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (codes.findlaw.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:52:20-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:52:20-07:00",
+                        "verified_url": "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-13/",
+                        "content_hash": "162491cfa71bf463c9e02fa5db234549c853f6760cdfc57014be402e45ccf3bb",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 15A:5-1 (New Jersey Nonprofit Corporation Act, place of members' meetings and remote communication), with notice rule at N.J.S.A. 15A:5-4",
+                        "sections_observed": [
+                            "5-1",
+                            "5-4"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1198,
+                        "excerpt_opening": "15A:5-4 Notice of members' meetings. 15A:5-4. a. Except as otherwise provided in this act, written notice of the time, place and purposes of every meeting of members shall be given not less than 10 nor more than 60 days before the date of the meeting, either personally or by mail, to each member of record entitled to vote at the meeting. If the board has authorized participation by members by mean",
+                        "topic_match": "yes",
+                        "topic_match_reason": "N.J.S.A. 15A:5-4 requires meeting notices to describe the means of remote communication if the board has authorized member participation under 15A:5-1. That directly addresses virtual and hybrid meeting considerations, though the section on authority itself (15A:5-1) was not the text fetched.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "162491cfa71bf463c9e02fa5db234549c853f6760cdfc57014be402e45ccf3bb",
+            "link_url_status": {
+                "https://codes.findlaw.com/nj/title-46-property/nj-st-sect-46-8b-13/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T16:55:16-07:00",
+                "outcome": "no_replacement_found"
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 45:22A-44.3 (Planned Real Estate Development Full Disclosure Act: reserve study and 30-year funding plan; 85% funding option with notice to unit owners)",
+            "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-3/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3bdf3b3182fa19be2cf4105a64250c5b90f80ca4bfc436d23d9141d594ed8380",
+            "notes": "I retrieved only a search snippet of the Justia page, from a code publisher. I did not retrieve the official njleg.gov page. The snippet shows the reserve study and 30-year funding plan requirement. A DCA FAQ quoting this section says that before adopting a budget funded at 85% of the study plan, the board must give all unit owners a 20-point bold notice. A law-firm article says a selling owner must give a prospective buyer that notice before the purchase contract is signed. I could not confirm that this buyer-notice rule is in 45:22A-44.3 itself. It may be in another section, such as the Condominium Act (N.J.S.A. 46:8B-14) or a related section. NJ has no general statutory duty to give buyers a reserve-balance certificate or a reserve-study summary. The related sections are 45:22A-44.2 (duty to undertake a capital reserve study) and N.J.S.A. 46:8B-14 (Condominium Act). Disclosure to buyers and members is therefore covered only in part.",
+            "topic_keys": [
+                "reserves/disclosures",
+                "reserves/funding_standard"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T16:53:00-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:52:43-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:52:43-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-3/",
+                        "content_hash": "3bdf3b3182fa19be2cf4105a64250c5b90f80ca4bfc436d23d9141d594ed8380",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-44.3 (Planned Real Estate Development Full Disclosure Act: reserve study and 30-year funding plan; 85% funding option with notice to unit owners)",
+                        "sections_observed": [
+                            "22A-44.3"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3263,
+                        "excerpt_opening": "45:22A-44.3 Planned real estate development, association, reserve study, 30-year funding plan, adequate reserve funds. 7. a. An association of a planned real estate development shall obtain a reserve study including a 30-year funding plan in order to ensure that the association has adequate reserve funds available to repair or replace the capital assets located on the common elements and facilitie",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.dre.ca.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "legislature.maine.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "mgaleg.maryland.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "bulletins.ncrec.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "reserves/funding_standard": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:53:00-07:00",
+                    "coverage": "full",
+                    "governs_topic": "",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:53:00-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-3/",
+                        "content_hash": "3bdf3b3182fa19be2cf4105a64250c5b90f80ca4bfc436d23d9141d594ed8380",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-44.3 (Planned Real Estate Development Full Disclosure Act, reserve funding requirement)",
+                        "sections_observed": [
+                            "22A-44.3"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3263,
+                        "excerpt_opening": "45:22A-44.3 Planned real estate development, association, reserve study, 30-year funding plan, adequate reserve funds. 7. a. An association of a planned real estate development shall obtain a reserve study including a 30-year funding plan in order to ensure that the association has adequate reserve funds available to repair or replace the capital assets located on the common elements and facilitie",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires a reserve study with a 30-year funding plan so the association has adequate reserve funds, and it sets funding methods for existing associations. This addresses the required reserve funding level.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "3bdf3b3182fa19be2cf4105a64250c5b90f80ca4bfc436d23d9141d594ed8380",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-3/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T16:54:28-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 45:22A-44.2 (Planned real estate development, association, capital reserve study)",
+            "url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-2/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "1a5410af8a05b8bc9c4b1a13b106df3e777c57227e689101aa44b1d816727a10",
+            "notes": "I retrieved this section only from a code publisher (Justia, 2025 version). I did not retrieve the official NJ Legislature statutes page. Subsection a requires an association of a planned real estate development to undertake and fund a capital reserve study. The study must follow the Community Associations Institute National Reserve Study Standards or similar national standards. It must be performed or overseen by a CAI-credentialed reserve specialist or a State-licensed engineer or architect. The required contents include reserve fund balances, anticipated income and expenses, and an analysis of the physical status of common area components. They also include anticipated repair and replacement costs, the cost of future studies and updates, and a proposed 30-year funding plan. Under the amended text (P.L.2025, c.132), the association must ensure the study is reviewed by a licensed architect, engineer or credentialed reserve specialist, and that a study is conducted and reviewed at least once every five years. Subsection d exempts associations with less than $25,000 in total common area capital assets. A companion section, N.J.S.A. 45:22A-44.3, covers the 30-year funding plan and reserve adequacy. The FindLaw copy I saw was current only as of Jan. 1, 2024, so I did not list it as an alternate. The statute text I retrieved does not mention a three-year study cycle or a separate on-site inspection requirement. One FAQ I saw in search results says a site-inspection study is presumed, but I treat that as secondary commentary, not statutory text.",
+            "topic_keys": [
+                "reserves/study_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.88,
+            "discovered_at": "2026-10-02T16:53:16-07:00",
+            "topic_discovery": {
+                "reserves/study_requirement": {
+                    "confidence": 0.88,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:53:16-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:53:16-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-2/",
+                        "content_hash": "1a5410af8a05b8bc9c4b1a13b106df3e777c57227e689101aa44b1d816727a10",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 45:22A-44.2 (Planned real estate development, association, capital reserve study)",
+                        "sections_observed": [
+                            "22A-44.2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3999,
+                        "excerpt_opening": "45:22A-44.2 Planned real estate development, association, capital reserve study. 6. a. Any association of a planned real estate development shall undertake and fund a capital reserve study which shall determine or assess the adequacy of the association's capital reserve funds to meet the anticipated costs of replacement or repair of the capital assets of a common interest community that the associ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section requires planned real estate development associations to undertake and fund a capital reserve study, specifying its scope (reserve balances, income and expenses, physical analysis) and standards, which addresses the reserve study requirement topic. The excerpt is truncated and do",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "1a5410af8a05b8bc9c4b1a13b106df3e777c57227e689101aa44b1d816727a10",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-45/section-45-22a-44-2/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-02T16:54:19-07:00",
+                "probe_result": "none_found"
+            }
+        },
+        {
+            "citation": "N.J.S.A. 46:8B-13(b) (New Jersey Condominium Act, Bylaws)",
+            "url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-13/",
+            "last_verified": "2026-10-02T20:54:31-07:00",
+            "last_change_check": "2026-10-02T20:54:31-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2760ced3dfba127220c00cbb3032476973d812ce77358b11e2a9e148d17f5e78",
+            "notes": "Applies to condominiums only. Subsection (b) requires condominium bylaws to state the method of calling unit-owner meetings and the percentage of unit owners or voting rights needed to make decisions and to constitute a quorum. It sets no numeric quorum itself, and it does not specifically address director-election quorum. The 2013 Justia and LawServer pages show the text of (b). The 2025 Justia page I retrieved was truncated before (b), so I did not see (b) there. I could not retrieve an official njleg.gov page showing the section, so the url is a code publisher. A related provision, N.J.S.A. 46:8B-15(a), sets a majority-of-the-board-or-association quorum for an unincorporated association. For leasehold-community homeowners' associations, N.J.S.A. 46:8C-18 provides that decisions are made by a majority of members represented at a meeting with a quorum present. The Planned Real Estate Development Full Disclosure Act and the Nonprofit Corporation Act (N.J.S.A. 15A:5-9) were not retrieved or verified.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T16:54:47-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (law.justia.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text says no section matches the citation and shows N.J.S.A. 43:8B-13, a pension index adjustment provision, which has nothing to do with condominium bylaws or quorum for elections and owner votes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T16:54:47-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T16:54:47-07:00",
+                        "verified_url": "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-13/",
+                        "content_hash": "2760ced3dfba127220c00cbb3032476973d812ce77358b11e2a9e148d17f5e78",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "N.J.S.A. 46:8B-13(b) (New Jersey Condominium Act, Bylaws)",
+                        "sections_observed": [
+                            "8B-13"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1092,
+                        "excerpt_opening": "The New Jersey Legislature's current statutes file has no section matching this citation. 43:8B-13. Annual review of and determination of percentum of change in index On or before October 1, 1970 and by the same date in each subsequent year, the Director of the Division of Pensions of the State Department of the Treasury shall review the index and determine the percentum of change in the index fro",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text says no section matches the citation and shows N.J.S.A. 43:8B-13, a pension index adjustment provision, which has nothing to do with condominium bylaws or quorum for elections and owner votes.",
+                        "last_change_check": "2026-10-02T20:48:01-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "lis.njleg.state.nj.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.nj.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T20:48:01-07:00",
+            "link_content_hash": "2760ced3dfba127220c00cbb3032476973d812ce77358b11e2a9e148d17f5e78",
+            "link_url_status": {
+                "https://law.justia.com/codes/new-jersey/title-46/section-46-8b-13/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T20:48:02-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        }
+    ],
+    "last_verified": "2026-10-02T16:55:00-07:00",
+    "next_review_due": "2028-01-01"
+}

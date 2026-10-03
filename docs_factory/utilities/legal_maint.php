@@ -69,6 +69,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/ai_json.php';
+require_once __DIR__ . '/citation_regimes.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\Jurisdictions;
@@ -796,6 +797,8 @@ function sourceCitationSignature(string $citation): string
         // Subsections are different provisions: us/fl § 720.306(9) (director elections) and
         // 720.306(8) (remote voting) were offered as duplicates when only the section was compared.
         $primary = preg_split('/;\s*see also/i', normalizeSourceCitation($citation))[0] ?? '';
+        // "§§ 14-3-851 to 14-3-859" is a different source from "§ 14-3-851", or folding a run would merge it back into its first member.
+        if (preg_match('/' . preg_quote($token, '/') . '\s+(?:to|through|thru)\s+(?:§+\s*)?(\d[0-9A-Za-z.\-]*)/iu', $primary, $r)) return strtolower($token . '..' . rtrim($r[1], '.'));
         $sub = preg_match('/' . preg_quote($token, '/') . '((?:\s*\([0-9a-zA-Z]{1,4}\))*)/', $primary, $m) ? preg_replace('/\s+/', '', $m[1]) : '';
         return strtolower($token . $sub);
     }
@@ -2188,13 +2191,13 @@ function verifyFetchedContentMatchesTopic($client, array $topic, string $citatio
     $text = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
     $decoded = aiExtractJsonObject($text, ['matches']);
     if (!is_array($decoded)) {
-        return ['matches' => 'uncertain', 'reason' => ''];
+        return ['matches' => 'uncertain', 'reason' => '', 'usage' => aiResultUsage($result)];
     }
 
     $matches = strtolower(trim((string)($decoded['matches'] ?? 'uncertain')));
     if (!in_array($matches, ['yes', 'no', 'uncertain'], true)) $matches = 'uncertain';
 
-    return ['matches' => $matches, 'reason' => trim((string)($decoded['reason'] ?? ''))];
+    return ['matches' => $matches, 'reason' => trim((string)($decoded['reason'] ?? '')), 'usage' => aiResultUsage($result)];
 }
 
 // ============================================================================
@@ -2699,13 +2702,13 @@ function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, ar
     }
 
     // With no allowlist in play, official hosts still go first so a law-firm summary
-    // is never fetched ahead of the statute itself.
+    // is never fetched ahead of the statute itself. A bill or session law goes last wherever it is hosted: it can
+    // never be admitted, and eight of them used up New Jersey's whole attempt budget before the publisher page the
+    // model had actually chosen was tried (2026-10-02).
     $ordered = array_values($candidates);
-    usort($ordered, static function (array $a, array $b): int {
-        $aOfficial = sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($a['url'], PHP_URL_HOST) ?: '')) ? 0 : 1;
-        $bOfficial = sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($b['url'], PHP_URL_HOST) ?: '')) ? 0 : 1;
-        return $aOfficial <=> $bOfficial;
-    });
+    $rank = static fn(array $c): int => urlPathLooksLikeBill((string)$c['url']) ? 2
+        : (sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($c['url'], PHP_URL_HOST) ?: '')) ? 0 : 1);
+    usort($ordered, static fn(array $a, array $b): int => $rank($a) <=> $rank($b));
 
     return [
         'error' => $searchError !== '' ? ('Web search error: ' . $searchError) : '',
@@ -2725,6 +2728,16 @@ function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, ar
     ];
 }
 
+/** Whether an address itself says it is a bill or session law, before anything is fetched. */
+function urlPathLooksLikeBill(string $url): bool
+{
+    $path = strtolower((string)(parse_url($url, PHP_URL_PATH) ?: ''));
+    foreach (['/bills/', '/bill/', '/sessionlaws/', '/session-laws/', '_enr.', '_signed.', '_act.'] as $marker) {
+        if (str_contains($path, $marker)) return true;
+    }
+    return false;
+}
+
 /**
  * True when a page is a bill or session law rather than codified law.
  *
@@ -2740,10 +2753,7 @@ function runRetrievalSourceSearch($client, array $jurisdiction, array $topic, ar
  */
 function looksLikeBillOrSessionLaw(string $url, string $text): bool
 {
-    $path = strtolower((string)(parse_url($url, PHP_URL_PATH) ?: ''));
-    foreach (['/bills/', '/bill/', '/sessionlaws/', '/session-laws/', '_enr.', '_signed.', '_act.'] as $marker) {
-        if (str_contains($path, $marker)) return true;
-    }
+    if (urlPathLooksLikeBill($url)) return true;
 
     $head = strtoupper(mb_substr(ltrim($text), 0, 2000));
     foreach (
@@ -3926,6 +3936,26 @@ function estimateAiSpendUsd(int $inputTokens, int $outputTokens, int $webSearche
     return ($inputTokens / 1_000_000) * (float)($rates['per_million_input_usd'] ?? 0)
         + ($outputTokens / 1_000_000) * (float)($rates['per_million_output_usd'] ?? 0)
         + $webSearches * (float)($config['per_web_search_usd'] ?? 0);
+}
+
+/**
+ * Tokens a call used, from either shape of client result (tool calls report totals; plain calls carry the provider's usage).
+ *
+ * input_tokens is what the input COST, in ordinary input tokens: prompt-cache writes count 1.25x and reads 0.1x, because
+ * the provider's own input_tokens leaves cached tokens out and a cost taken from it alone would undercount every call
+ * that used the cache. The raw cache counts are kept beside it.
+ */
+function aiResultUsage(array $result): array
+{
+    $usage = (array)($result['response']['usage'] ?? []);
+    $read = (int)($usage['cache_read_input_tokens'] ?? 0);
+    $write = (int)($usage['cache_creation_input_tokens'] ?? 0);
+    return [
+        'input_tokens' => (int)($result['input_tokens'] ?? $usage['input_tokens'] ?? 0) + (int)round($write * 1.25 + $read * 0.1),
+        'output_tokens' => (int)($result['output_tokens'] ?? $usage['output_tokens'] ?? 0),
+        'cache_read_tokens' => $read,
+        'cache_write_tokens' => $write,
+    ];
 }
 
 function formatApproxSpend(float $usd): string
@@ -5944,6 +5974,16 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         }
     }
 
+    // A subject an admitted source is on file for has authority even if no check has run since: a whole-act reading
+    // admits sources without one, and Indiana (12 sourced subjects) and Tennessee (16) read 0 until it was counted here.
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($source['topic_keys'] ?? []) as $key) {
+            if (($source['topic_discovery'][$key]['governs_topic'] ?? '') === 'no') continue;
+            $authorityTopics[(string)$key] = true;
+        }
+    }
+
     $green = 0;
     $amber = 0;
     $blue = 0;
@@ -5998,7 +6038,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
     }
 
     return [
-        'authority_count' => count($authorityTopics),
+        'authority_count' => count(array_intersect_key($authorityTopics, array_flip($topicKeys))),
         // Overlaps the buckets above: ready_pending only holds topics with no written file.
         'review_pending' => count(array_intersect_key($pendingAnyDraft, array_flip($topicKeys))),
         'ready_green' => $green,
@@ -8038,6 +8078,19 @@ function sourceContentFetchers(): array
                 return $section !== '' ? fetchAlaskaStatutesSectionText($section) : '';
             },
         ],
+        // New Jersey — the Legislature's own daily plain-text file of the whole code. Added 2026-10-02: every public page
+        // showing N.J.S.A. text refuses software (Justia answers 403), so a link a person can open is verified against the
+        // official text instead. See statutes_nj.php.
+        // Matched by address, not host: any publisher's New Jersey page a search returns is read the same way.
+        [
+            'jurisdiction' => 'us/nj',
+            'url_pattern' => '~^https?://(?:law\.justia\.com/codes/new-jersey|codes\.findlaw\.com/nj/|(?:www\.)?casetext\.com/statute/new-jersey|(?:www\.)?public\.law/new_jersey|pub\.njleg\.gov/statutes)~i',
+            'per_section' => true,
+            'fetch' => static function (string $citation, string $url = ''): string {
+                require_once __DIR__ . '/statutes_nj.php';
+                return statutesNjFetchSectionText($citation);
+            },
+        ],
         // Texas — statutes.capitol.texas.gov. Added 2026-09-17: the site was rebuilt as a
         // client-side Angular app; every /Docs/... citation URL now returns the same empty
         // app shell to a plain fetch regardless of chapter, confirmed false "unreachable"
@@ -8074,8 +8127,12 @@ function sourceUrlUsesSpecializedContentFetcher(string $url, bool $perSectionOnl
     $path = rtrim((string)($parsed['path'] ?? ''), '/');
 
     foreach (sourceContentFetchers() as $fetcher) {
-        if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
         if ($perSectionOnly && empty($fetcher['per_section'])) continue;
+        if (isset($fetcher['url_pattern'])) {
+            if (preg_match((string)$fetcher['url_pattern'], trim($url)) === 1) return true;
+            continue;
+        }
+        if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
         // Prefix, not exact match: Alabama/Alaska each have one fixed page (so a prefix
         // reduces to the same exact match), but Texas has one distinct path per chapter
         // under /Docs/, and a single entry needs to cover all of them.
@@ -8096,8 +8153,12 @@ function fetchSpecializedSourceContent(string $url, string $citation): string
     $path = rtrim((string)($parsed['path'] ?? ''), '/');
 
     foreach (sourceContentFetchers() as $fetcher) {
-        if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
-        if (!str_starts_with($path . '/', rtrim((string)($fetcher['path'] ?? ''), '/') . '/')) continue;
+        if (isset($fetcher['url_pattern'])) {
+            if (preg_match((string)$fetcher['url_pattern'], trim($url)) !== 1) continue;
+        } else {
+            if ($host !== strtolower((string)($fetcher['host'] ?? ''))) continue;
+            if (!str_starts_with($path . '/', rtrim((string)($fetcher['path'] ?? ''), '/') . '/')) continue;
+        }
         $fn = $fetcher['fetch'] ?? null;
         if (!is_callable($fn)) continue;
         $text = trim((string)$fn($citation, $url));
@@ -8459,14 +8520,14 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
  * insensitivity is scoped to that one alternative: the trailing [A-Z] must still be a real
  * capital, which is what keeps a mid-sentence cross-reference from anchoring.
  */
-function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
+function citedSectionHeadingRegex(string $token, bool $lineAnchored, string $jKey = ''): string
 {
     $escaped = preg_quote($token, '/');
     $prefix = $lineAnchored ? '(?:^|\n)' : '^';
     // Pure ASCII, no /u modifier: callers rely on byte offsets, and a /u pattern fails
     // to match anywhere in a subject containing any invalid UTF-8 byte.
-    // IC: Indiana prints "IC 32-25.5-3-3" as each heading, so without it only the contents list anchored (2026-10-01).
-    return '/' . $prefix . '(?:(?:NRS|RCW|ORS|IC|HTMLPDF|F\.S\.|G\.S\.|(?i:Sec(?:tion)?)\.?|§)\s*)?'
+    // The code prefixes a state's pages print (IC, NRS, ...) come from its citation profile.
+    return '/' . $prefix . '(?:(?:' . citationHeadingPrefixAlternation($jKey) . '(?i:Sec(?:tion)?)\.?|§)\s*)?'
         . $escaped . '[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
 }
 
@@ -8478,18 +8539,18 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored): string
  * 2026-09-22 (measured: estate ok went 244 -> 241). Anchoring the start of the right section
  * and deciding the next one has begun are different jobs with different failure costs.
  */
-function looksLikeDifferentSectionHeading(string $text, string $token): bool
+function looksLikeDifferentSectionHeading(string $text, string $token, string $jKey = ''): bool
 {
-    $opened = sectionHeadingTokenAt($text);
+    $opened = sectionHeadingTokenAt($text, $jKey);
     return $opened !== '' && $opened !== $token;
 }
 
 /** The section number a heading at the start of $text opens, or '' when it opens none. */
-function sectionHeadingTokenAt(string $text): string
+function sectionHeadingTokenAt(string $text, string $jKey = ''): string
 {
     $probe = ltrim($text);
     if ($probe === '') return '';
-    if (!preg_match('/^(?:(?:NRS|RCW|ORS|IC|HTMLPDF|F\.S\.|G\.S\.|Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
+    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
         return '';
     }
     // A page footer like "Generated 10.20.2025" is a date, not the next section. poppler reads it
@@ -14048,8 +14109,22 @@ switch ($action) {
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $decision = (string)($params['decision'] ?? '');
-            if (!$jKey || !in_array($decision, ['accept', 'remove_act', 'withdraw'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
+            if (!$jKey || !in_array($decision, ['accept', 'remove_act', 'withdraw', 'add_act'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
             require_once __DIR__ . '/regime_registry.php';
+
+            if ($decision === 'add_act') {
+                $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
+                $added = regimeAddAct($jKey, [
+                    'label' => (string)($params['label'] ?? ''),
+                    'citation' => (string)($params['citation'] ?? ''),
+                    'applies_when' => (string)($params['applies_when'] ?? ''),
+                    'overlay' => !empty($params['overlay']),
+                    'prefixes' => (string)($params['prefixes'] ?? ''),
+                ], $who);
+                if (empty($added['ok'])) jsonExit(['error' => $added['message']], 422);
+                appendAuditLog('regimeActAddedByPerson', ['jurisdiction' => $jKey, 'by' => $who, 'label' => trim((string)($params['label'] ?? '')), 'citation' => trim((string)($params['citation'] ?? ''))]);
+                jsonExit($added);
+            }
 
             if ($decision === 'withdraw') {
                 $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
@@ -14389,6 +14464,23 @@ switch ($action) {
             });
             appendAuditLog('sourceReadDocument', ['jurisdiction' => $jKey, 'layer' => $layer, 'url' => $url, 'admitted' => count($report['admitted']), 'sections_read' => $report['sections_read']]);
             jsonExit(['ok' => !empty($report['ok']), 'jurisdiction' => $jKey] + $report);
+        }
+
+        // Free unless $params['search'] is set: moves sources on a secondary site to the state's own page where one proves out.
+    case 'upgradeToOfficial': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($layer === 'system') requireSystemLegalMaint();
+            if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            require_once __DIR__ . '/official_upgrade.php';
+            requireJurisdictionRunLock($jKey, $layer);
+            if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+
+            $search = !empty($params['search']);
+            $client = $search ? makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15)) : null;
+            $report = officialUpgradeJurisdiction($client, $jKey, $layer, true, $search ? OFFICIAL_UPGRADE_PROBES_PER_RUN : 0);
+            jsonExit(['ok' => true, 'jurisdiction' => $jKey] + $report);
         }
 
         // One small AI comparison per open law change, each pair of readings judged once.
@@ -15077,6 +15169,7 @@ switch ($action) {
             }
             $jurisdictionTotal = count($jurisdictionKeys);
             $jurisdictionPosition = 0;
+            $ingestSpentUsd = 0.0;
             $topicIndex = 0;
             if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
@@ -15100,7 +15193,8 @@ switch ($action) {
                 &$spentOutputTokens,
                 &$spentSearches,
                 &$savedSources,
-                &$lastResult
+                &$lastResult,
+                $layer
             ): void {
                 if ($activity !== null) {
                     $lastActivity = $activity;
@@ -15119,6 +15213,8 @@ switch ($action) {
                     'activity' => $lastActivity,
                     'last_result' => (array)($lastResult ?? []),
                     'saved_so_far' => $savedSources,
+                    // So a caller can say "found N new (M on file)" without a second request.
+                    'sources_on_file' => count(array_filter((array)(loadRulesJson((string)$jKey, $layer)['sources'] ?? []), static fn($s): bool => is_array($s) && (string)($s['admission_status'] ?? '') !== 'rejected')),
                     // Shown continuously so a slow run reads as deliberate courtesy rather
                     // than as the system having stalled.
                     'pacing_note' => 'Requests to each government website are deliberately spaced out so this search does not slow the site down for anyone else. This makes the run take longer on purpose.',
@@ -15136,13 +15232,19 @@ switch ($action) {
                 // Known material before paid searching: a whole act already on file covers many subjects in one
                 // reading, and a subject it covers is then skipped below as already covered.
                 require_once __DIR__ . '/document_ingest.php';
-                foreach (
-                    documentIngestReadPending($client, $jKey, $layer, static function (string $activity) use ($reportDiscoveryProgress): void {
-                        $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity);
-                    }) as $docReport
-                ) {
-                    $savedSources += count((array)($docReport['admitted'] ?? []));
-                    if (!empty($docReport['admitted'])) $reportDiscoveryProgress((string)$docReport['message']);
+                // Reading stops for the rest of the run once its own spend reaches the ceiling; what is left stays owed for the next run.
+                if ($ingestSpentUsd < DOCUMENT_INGEST_RUN_BUDGET_USD) {
+                    foreach (
+                        documentIngestReadPending($client, $jKey, $layer, static function (string $activity) use ($reportDiscoveryProgress): void {
+                            $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity);
+                        }) as $docReport
+                    ) {
+                        $savedSources += count((array)($docReport['admitted'] ?? []));
+                        $spentInputTokens += (int)($docReport['usage']['input_tokens'] ?? 0);
+                        $spentOutputTokens += (int)($docReport['usage']['output_tokens'] ?? 0);
+                        $ingestSpentUsd += estimateAiSpendUsd((int)($docReport['usage']['input_tokens'] ?? 0), (int)($docReport['usage']['output_tokens'] ?? 0), 0, (string)$client->resolveEffectiveModel());
+                        if (!empty($docReport['admitted'])) $reportDiscoveryProgress((string)$docReport['message']);
+                    }
                 }
 
                 foreach ($topics as $topicIndex => $topic) {
@@ -15309,6 +15411,17 @@ switch ($action) {
                     $spentOutputTokens += (int)($pattern['usage']['output_tokens'] ?? 0);
                     $spentSearches += (int)($pattern['usage']['search_requests'] ?? 0);
                     $urlPatterns[(string)$patternKey] = ['status' => $pattern['status'], 'detail' => $pattern['detail']];
+
+                    // A secondary source is a fallback until an official page is proven: free where the pattern allows,
+                    // otherwise a few bounded searches per source per year.
+                    require_once __DIR__ . '/official_upgrade.php';
+                    $upgrade = officialUpgradeJurisdiction($client, (string)$patternKey, $layer, true, OFFICIAL_UPGRADE_PROBES_PER_RUN, static function (string $activity) use ($reportDiscoveryProgress): void {
+                        $reportDiscoveryProgress($activity);
+                    });
+                    $spentInputTokens += (int)$upgrade['usage']['input_tokens'];
+                    $spentOutputTokens += (int)$upgrade['usage']['output_tokens'];
+                    $spentSearches += (int)$upgrade['usage']['search_requests'];
+                    if ($upgrade['upgraded']) $reportDiscoveryProgress((string)$upgrade['message']);
                 }
             }
 

@@ -1,19 +1,430 @@
 {
-    "run_id": "run_174768213d70aaae",
-    "checked_at": "2026-09-30T23:54:36-07:00",
+    "run_id": "run_4e435b5b43f36cdc",
+    "checked_at": "2026-10-02T20:45:15-07:00",
     "jurisdiction": "us/nh",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 0,
-    "completed_count": 0,
+    "record_count": 5,
+    "completed_count": 5,
     "total_count": 35,
     "status": "completed",
-    "run_mode": "evidence_only",
-    "records": [],
-    "updated_at": "2026-09-30T23:54:36-07:00",
-    "sources_fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "evidence_fingerprint": "98c482fa03b546fec50ade6a314857ec34a9fa7212d4cfe164b029cdf1fb1248"
+    "run_mode": "synthesis_only",
+    "records": [
+        {
+            "record_id": "chk_4eabb6488f829e0217de",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:45:41-07:00",
+            "jurisdiction": "us/nh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/timeline.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.H. Rev. Stat. Ann \u00a7 356",
+                    "consulted_at": "2026-10-02T20:45:15-07:00",
+                    "source_index": 2,
+                    "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                    "snapshot_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                    "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "canonical_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "superseded_record_id": "",
+            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from our annual meeting in {month_annual_meeting} and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the meeting itself, announcement of results, and record retention.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"For our condominium, RSA 356-B:37 sets the anchor date. The officer designated in our bylaws must give each unit owner notice of the time, place, and purpose of the annual meeting at least 21 days in advance, or at least 7 days in advance for other meetings, in the manner required by RSA 356-B:37-a. If the meeting will take up budget changes or a proposal to remove an officer or director, the notice must list those purposes. The statute is strictly construed to protect owners' rights, so treat the 21-day deadline as immovable.\", \"RSA 356-B:37 governs condominiums rather than associations like ours, but its 21-day rule is a sound benchmark. Give every owner written notice of the time, place, and purpose of the annual meeting at least 21 days in advance, and earlier if our \" + docs_abbrev + \" or bylaws require it.\")}\n\nOur {docs_abbrev} and bylaws may fix other dates as well, such as the nomination deadline, a pre-ballot call for candidates, or a minimum ballot return window. Identify every mandatory date and mark it on the timeline. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds notice requirements. \")}Where requirements differ, follow the most demanding one.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have. A defective notice can expose the election results to challenge. Set internal working deadlines several days ahead of each legal deadline, and confirm the owner list and mailing addresses before notices and ballots go out.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Once notice is sent, the secretary or another authorized officer who also serves on the board must sign an affidavit attesting that notice reached every unit owner on the attached list of owner addresses on file. Bring a copy of the affidavit and list to the meeting for owners to inspect. Then keep it with the meeting minutes and available for inspection for at least 3 years.\", \"As a best practice, have the secretary sign a statement confirming that notice was sent to every owner on the attached address list. Bring it to the meeting and keep it with the minutes for at least 3 years.\")}\n\nAssign each step to a named person, whether a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as you go.\n\nConfirm the current requirements applicable in {state_abbr} each cycle, since statutes and our own amendments change. Keep the completed timeline, notices, and mailing records with our election records as evidence that each step occurred on time.",
+            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from our annual meeting in {month_annual_meeting} and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the meeting itself, announcement of results, and record retention.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"For our condominium, RSA 356-B:37 sets the anchor date. The officer designated in our bylaws must give each unit owner notice of the time, place, and purpose of the annual meeting at least 21 days in advance, or at least 7 days in advance for other meetings, in the manner required by RSA 356-B:37-a. If the meeting will take up budget changes or a proposal to remove an officer or director, the notice must list those purposes. The statute is strictly construed to protect owners' rights, so treat the 21-day deadline as immovable.\", \"RSA 356-B:37 governs condominiums rather than associations like ours, but its 21-day rule is a sound benchmark. Give every owner written notice of the time, place, and purpose of the annual meeting at least 21 days in advance, and earlier if our \" + docs_abbrev + \" or bylaws require it.\")}\n\nOur {docs_abbrev} and bylaws may fix other dates as well, such as the nomination deadline, a pre-ballot call for candidates, or a minimum ballot return window. Identify every mandatory date and mark it on the timeline. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds notice requirements. \")}Where requirements differ, follow the most demanding one.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have. A defective notice can expose the election results to challenge. Set internal working deadlines several days ahead of each legal deadline, and confirm the owner list and mailing addresses before notices and ballots go out.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Once notice is sent, the secretary or another authorized officer who also serves on the board must sign an affidavit attesting that notice reached every unit owner on the attached list of owner addresses on file. Bring a copy of the affidavit and list to the meeting for owners to inspect. Then keep it with the meeting minutes and available for inspection for at least 3 years.\", \"As a best practice, have the secretary sign a statement confirming that notice was sent to every owner on the attached address list. Bring it to the meeting and keep it with the minutes for at least 3 years.\")}\n\nAssign each step to a named person, whether a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as you go.\n\nConfirm the current requirements applicable in {state_abbr} each cycle, since statutes and our own amendments change. Keep the completed timeline, notices, and mailing records with our election records as evidence that each step occurred on time.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "first notice of election",
+                    "second notice of election",
+                    "not less than thirty days prior",
+                    "candidate nomination period",
+                    "date time and place of the election",
+                    "deadline for receipt of ballots",
+                    "list of candidates delivered to members",
+                    "notice of election",
+                    "days before the election"
+                ],
+                "topic_description_reference": "Required election notice and preparation timeline"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.72,
+            "ai_self_confidence": 0.72,
+            "ai_self_confidence_reason": "Notice, affidavit, and retention claims track the RSA 356-B:37 excerpt, but RSA 356-B:37-a delivery rules and nonprofit-act provisions were not supplied.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:45:41-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_f73b3be639941626ca6a",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:46:21-07:00",
+            "jurisdiction": "us/nh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/member_participation",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/member_participation.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.H. Rev. Stat. Ann \u00a7 356",
+                    "consulted_at": "2026-10-02T20:45:43-07:00",
+                    "source_index": 2,
+                    "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                    "snapshot_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                    "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Members are generally entitled to attend open board meetings and, in many states, to address the board during a designated period. Treat that as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.\n\nSet the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.\n\nUnderstand the limit on what follows. In many states the board may listen to a matter raised from the floor but may not act on an item that was not on the agenda, except in narrow circumstances such as a genuine emergency or a brief response to a member's question. The right answer to an unexpected proposal is usually to place it on the next agenda.\n\nMembers generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our documents or the statute say so. Confirm the notice, agenda, comment, and remote-access requirements in {state}, and check whether our {docs_abbrev} grants members more.",
+            "canonical_text": "Members are generally entitled to attend open board meetings and, in many states, to address the board during a designated period. Treat that as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.\n\nSet the ground rules in advance and apply them evenly. A stated time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them does not look personal.\n\nUnderstand the limit on what follows. In many states the board may listen to a matter raised from the floor but may not act on an item that was not on the agenda, except in narrow circumstances such as a genuine emergency or a brief response to a member's question. The right answer to an unexpected proposal is usually to place it on the next agenda.\n\nMembers generally have no right to participate in executive session, and the attendance right does not extend to committee meetings unless our documents or the statute say so. Confirm the notice, agenda, comment, and remote-access requirements in {state}, and check whether our {docs_abbrev} grants members more.",
+            "superseded_record_id": "",
+            "recommended_text": "Owners' right to be heard is one of the clearest protections in New Hampshire condominium law. {ifThenElse(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, IV requires that unit owners be given a reasonable opportunity at any meeting to comment on any matter affecting the association.\", \"RSA 356-B:37, IV governs New Hampshire condominiums, but its standard is sound practice for us too: give members a reasonable opportunity at any meeting to comment on any matter affecting the association.\")} Treat comment time as a feature, not an obstacle. A board that hears objections early usually avoids litigating them later.\n\n\"Reasonable opportunity\" leaves room for reasonable rules. Set them in advance and apply them evenly:\n\n- A time limit per speaker and a total time for member comment\n- A sign-up procedure\n- A rule that comments are addressed to the chair rather than to other members\n\nAnnounce the rules at the start so that enforcing them does not look personal. Keep the limits generous enough that members can actually make their point. A rule that leaves no meaningful time to speak undercuts the right it is meant to organize.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Unless our bylaws provide otherwise, RSA 356-B:37, III requires association meetings to follow the most recent edition of Robert's Rules of Order Newly Revised, which gives the chair authority to keep discussion orderly and on point.\", \"Adopting a parliamentary authority such as Robert's Rules of Order Newly Revised gives the chair clear authority to keep discussion orderly and on point.\")}\n\nThe right to comment is a right to be heard, not a right to put new business to a vote. {ifThenElse(hasText(assn_type, \"ondo\"), \"At a special meeting, RSA 356-B:37, II allows only matters described in the meeting notice to be considered.\", \"At a special meeting, best practice is to consider only matters described in the meeting notice.\")} When an unexpected proposal arises at any meeting, place it on a future agenda.\n\nCheck our governing documents for any additional member participation rights, including attendance at committee meetings.",
+            "accepted_text": "Owners' right to be heard is one of the clearest protections in New Hampshire condominium law. {ifThenElse(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, IV requires that unit owners be given a reasonable opportunity at any meeting to comment on any matter affecting the association.\", \"RSA 356-B:37, IV governs New Hampshire condominiums, but its standard is sound practice for us too: give members a reasonable opportunity at any meeting to comment on any matter affecting the association.\")} Treat comment time as a feature, not an obstacle. A board that hears objections early usually avoids litigating them later.\n\n\"Reasonable opportunity\" leaves room for reasonable rules. Set them in advance and apply them evenly:\n\n- A time limit per speaker and a total time for member comment\n- A sign-up procedure\n- A rule that comments are addressed to the chair rather than to other members\n\nAnnounce the rules at the start so that enforcing them does not look personal. Keep the limits generous enough that members can actually make their point. A rule that leaves no meaningful time to speak undercuts the right it is meant to organize.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"Unless our bylaws provide otherwise, RSA 356-B:37, III requires association meetings to follow the most recent edition of Robert's Rules of Order Newly Revised, which gives the chair authority to keep discussion orderly and on point.\", \"Adopting a parliamentary authority such as Robert's Rules of Order Newly Revised gives the chair clear authority to keep discussion orderly and on point.\")}\n\nThe right to comment is a right to be heard, not a right to put new business to a vote. {ifThenElse(hasText(assn_type, \"ondo\"), \"At a special meeting, RSA 356-B:37, II allows only matters described in the meeting notice to be considered.\", \"At a special meeting, best practice is to consider only matters described in the meeting notice.\")} When an unexpected proposal arises at any meeting, place it on a future agenda.\n\nCheck our governing documents for any additional member participation rights, including attendance at committee meetings.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "must_include": [
+                    "Succinct description of members rights and opportunity to be heard, limits on participation."
+                ],
+                "must_avoid": [
+                    "Meeting topics covered elsewhere."
+                ],
+                "search_terms_reference": [
+                    "right to attend",
+                    "right to speak",
+                    "meetings shall be open to all members",
+                    "reasonable opportunity to be heard",
+                    "designated period for owner comment",
+                    "prior to a vote on an agenda item",
+                    "rules governing member comments",
+                    "subject to reasonable rules of order",
+                    "before board action is taken"
+                ],
+                "topic_description_reference": "Member rights to attend and speak at open meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "Statutory claims track RSA 356-B:37, II, III, and IV in the supplied excerpt, but the excerpt covers owners' meetings only and is partial.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:46:21-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_c79a8c69e2774ab0b4e4",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:46:45-07:00",
+            "jurisdiction": "us/nh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/minutes_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.H. Rev. Stat. Ann \u00a7 356",
+                    "consulted_at": "2026-10-02T20:45:43-07:00",
+                    "source_index": 2,
+                    "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                    "snapshot_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                    "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "canonical_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "superseded_record_id": "",
+            "recommended_text": "Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so we draft them with that audience in mind.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"As a New Hampshire condominium, we must follow RSA 356-B:37, VI, which requires the following:\", \"RSA 356-B:37, VI sets minutes rules for New Hampshire condominiums. It does not bind us directly, but it is a sound benchmark, and we follow it as best practice:\")}\n\n- The secretary, or another designee the board authorizes, takes minutes of every meeting.\n- Copies go to owners within 60 days of the meeting or within 15 days after the board approves them, whichever comes first. If approval slips, the minutes still go out by day 60 even though they have not yet been approved.\n- We may provide minutes electronically or post them on our website, as long as owners are told the web address.\n- An electronic or paper copy of all minutes stays available to owners for at least three years.\n- The board responds to an owner's written request for minutes within 15 days of receiving it.\n\nAdopt a consistent format, calendar the 60-day deadline after every meeting, and approve minutes promptly so the record does not fall behind.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" For owners' meetings, the secretary or other authorized officer, who must also be a director, signs an affidavit attesting that notice went to every owner on the attached address list. That affidavit and list must be available for inspection at the meeting, kept with its minutes, and remain open to owner inspection for at least three years.\")}",
+            "accepted_text": "Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so we draft them with that audience in mind.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"As a New Hampshire condominium, we must follow RSA 356-B:37, VI, which requires the following:\", \"RSA 356-B:37, VI sets minutes rules for New Hampshire condominiums. It does not bind us directly, but it is a sound benchmark, and we follow it as best practice:\")}\n\n- The secretary, or another designee the board authorizes, takes minutes of every meeting.\n- Copies go to owners within 60 days of the meeting or within 15 days after the board approves them, whichever comes first. If approval slips, the minutes still go out by day 60 even though they have not yet been approved.\n- We may provide minutes electronically or post them on our website, as long as owners are told the web address.\n- An electronic or paper copy of all minutes stays available to owners for at least three years.\n- The board responds to an owner's written request for minutes within 15 days of receiving it.\n\nAdopt a consistent format, calendar the 60-day deadline after every meeting, and approve minutes promptly so the record does not fall behind.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" For owners' meetings, the secretary or other authorized officer, who must also be a director, signs an affidavit attesting that notice went to every owner on the attached address list. That affidavit and list must be available for inspection at the meeting, kept with its minutes, and remain open to owner inspection for at least three years.\")}",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "minutes of the meeting",
+                    "keep minutes",
+                    "minutes shall be maintained",
+                    "record of the votes cast",
+                    "action taken by the board",
+                    "made available within a reasonable time",
+                    "written record of the proceedings",
+                    "minute book",
+                    "retained for a period of",
+                    "request for a copy of the minutes"
+                ],
+                "topic_description_reference": "Minutes recording and availability obligations"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Minutes and affidavit obligations come directly from the supplied RSA 356-B:37 excerpt, though content and drafting guidance rests on best practice rather than the statute.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:46:45-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_7ba4948ee11becd04790",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:47:27-07:00",
+            "jurisdiction": "us/nh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.H. Rev. Stat. Ann \u00a7 356",
+                    "consulted_at": "2026-10-02T20:45:43-07:00",
+                    "source_index": 2,
+                    "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                    "snapshot_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                    "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "superseded_record_id": "",
+            "recommended_text": "Notice is what makes a meeting valid, and the rules differ for owner meetings and board meetings.\n\nFor owner meetings, {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"the New Hampshire Condominium Act (RSA 356-B:37) sets firm minimums and is strictly construed to protect owners' rights\", \"the New Hampshire Condominium Act (RSA 356-B:37) does not govern us, but its rules are a sound benchmark\")}:\n\n- Give at least 21 days' notice for an annual or regularly scheduled meeting and at least 7 days' notice for any other meeting.\n- Send every owner notice of the time, place, and purpose or purposes, delivered in the manner set by RSA 356-B:37-a.\n- List any proposed budget change, or any proposal to remove an officer or director, as a purpose.\n- At a special meeting, consider only the matters described in the notice.\n\n{ifThen(hasText(lowerCase(assn_type), \"condo\"), \"RSA 356-B:37, VII sets separate procedures for small condominiums, so confirm which rules apply to us. \")}\n\nThe minimum notice period may be shortened or waived for a meeting called to deal with an emergency. As best practice, use this only when something truly cannot wait, and record the nature of the emergency in the minutes.\n\nKeep proof. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Act requires an affidavit\", \"As best practice, prepare an affidavit\")} signed by our secretary or another authorized officer who also serves on the board. The affidavit attests that notice went to every owner on our current address list, and the list should be attached. Make both available at the meeting, keep them with the minutes, and keep them open to owner inspection for at least 3 years.\n\nBoard meetings follow a separate track. RSA 356-B:37 addresses owner meetings, so board-meeting notice comes from our bylaws. Before scheduling, confirm the bylaws' notice period and delivery method. Keep a dated copy of each notice and agenda, with a record of how and when it was sent.",
+            "accepted_text": "Notice is what makes a meeting valid, and the rules differ for owner meetings and board meetings.\n\nFor owner meetings, {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"the New Hampshire Condominium Act (RSA 356-B:37) sets firm minimums and is strictly construed to protect owners' rights\", \"the New Hampshire Condominium Act (RSA 356-B:37) does not govern us, but its rules are a sound benchmark\")}:\n\n- Give at least 21 days' notice for an annual or regularly scheduled meeting and at least 7 days' notice for any other meeting.\n- Send every owner notice of the time, place, and purpose or purposes, delivered in the manner set by RSA 356-B:37-a.\n- List any proposed budget change, or any proposal to remove an officer or director, as a purpose.\n- At a special meeting, consider only the matters described in the notice.\n\n{ifThen(hasText(lowerCase(assn_type), \"condo\"), \"RSA 356-B:37, VII sets separate procedures for small condominiums, so confirm which rules apply to us. \")}\n\nThe minimum notice period may be shortened or waived for a meeting called to deal with an emergency. As best practice, use this only when something truly cannot wait, and record the nature of the emergency in the minutes.\n\nKeep proof. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Act requires an affidavit\", \"As best practice, prepare an affidavit\")} signed by our secretary or another authorized officer who also serves on the board. The affidavit attests that notice went to every owner on our current address list, and the list should be attached. Make both available at the meeting, keep them with the minutes, and keep them open to owner inspection for at least 3 years.\n\nBoard meetings follow a separate track. RSA 356-B:37 addresses owner meetings, so board-meeting notice comes from our bylaws. Before scheduling, confirm the bylaws' notice period and delivery method. Keep a dated copy of each notice and agenda, with a record of how and when it was sent.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "Owner-meeting rules are directly supported by the RSA 356-B:37 excerpt, but delivery methods under 356-B:37-a and the small-condominium procedures were not fully excerpted.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:47:27-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_841b6b244d57e3c80b23",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-02T20:47:57-07:00",
+            "jurisdiction": "us/nh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/virtual_meetings",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/virtual_meetings.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.H. Rev. Stat. Ann \u00a7 356",
+                    "consulted_at": "2026-10-02T20:45:43-07:00",
+                    "source_index": 2,
+                    "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
+                    "snapshot_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
+                    "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
+            "canonical_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
+            "superseded_record_id": "",
+            "recommended_text": "{ifThenElse(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, V allows our declaration or bylaws to provide for owners' meetings by telephonic, video, or other conferencing process, as provided in RSA 356-B:37-b. Before scheduling a virtual or hybrid owners' meeting, confirm that our declaration or bylaws include that authority. Also review RSA 356-B:37-b for its specific procedural requirements. If our documents are silent, consult counsel before proceeding.\", \"The New Hampshire Condominium Act's provision for remote owners' meetings (RSA 356-B:37, V) does not govern our association. Our authority for virtual or hybrid meetings must come from our declaration, our bylaws, and any other law that applies to us. Confirm that authority before scheduling one.\")}\n\nNotice carries extra weight in this format. {ifThen(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, I still requires notice of the time, place, and purpose of the meeting at least 21 days before an annual or regularly scheduled meeting and at least 7 days before any other meeting. \")}Include the access method, link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide:\n\n- how participants will be identified\n- how quorum will be confirmed\n- how votes will be taken and recorded\n- what happens if the connection fails mid-meeting\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, IV guarantees owners a reasonable opportunity to comment at any meeting, so remote participants need a workable way to be heard.\", \"Give remote participants a workable way to comment.\")} Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nTwo cautions apply. First, executive session needs a separate, secure channel that members cannot access. Second, recording creates retention and privacy obligations, so decide deliberately whether to record rather than doing so by default.",
+            "accepted_text": "{ifThenElse(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, V allows our declaration or bylaws to provide for owners' meetings by telephonic, video, or other conferencing process, as provided in RSA 356-B:37-b. Before scheduling a virtual or hybrid owners' meeting, confirm that our declaration or bylaws include that authority. Also review RSA 356-B:37-b for its specific procedural requirements. If our documents are silent, consult counsel before proceeding.\", \"The New Hampshire Condominium Act's provision for remote owners' meetings (RSA 356-B:37, V) does not govern our association. Our authority for virtual or hybrid meetings must come from our declaration, our bylaws, and any other law that applies to us. Confirm that authority before scheduling one.\")}\n\nNotice carries extra weight in this format. {ifThen(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, I still requires notice of the time, place, and purpose of the meeting at least 21 days before an annual or regularly scheduled meeting and at least 7 days before any other meeting. \")}Include the access method, link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide:\n\n- how participants will be identified\n- how quorum will be confirmed\n- how votes will be taken and recorded\n- what happens if the connection fails mid-meeting\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"RSA 356-B:37, IV guarantees owners a reasonable opportunity to comment at any meeting, so remote participants need a workable way to be heard.\", \"Give remote participants a workable way to comment.\")} Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nTwo cautions apply. First, executive session needs a separate, secure channel that members cannot access. Second, recording creates retention and privacy obligations, so decide deliberately whether to record rather than doing so by default.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "without a physical location",
+                    "deemed present in person",
+                    "electronic means",
+                    "telephonically",
+                    "video conference",
+                    "remote participation",
+                    "concurrently hear one another",
+                    "hybrid meeting",
+                    "designated electronic platform",
+                    "reasonable measures to verify identification",
+                    "opportunity to participate and to vote"
+                ],
+                "topic_description_reference": "Authority and considerations for virtual and hybrid meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.6,
+            "ai_self_confidence": 0.6,
+            "ai_self_confidence_reason": "The excerpt directly supports the RSA 356-B:37 authorization, notice, and comment provisions, but RSA 356-B:37-b's detailed requirements were not supplied.",
+            "grounding_overridden": false,
+            "decision": "deferred",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-02T20:47:57-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ]
+        }
+    ],
+    "updated_at": "2026-10-02T20:47:57-07:00",
+    "sources_fingerprint": "cf4ec5f0c4540c8b0509c02efe6eeaae34d530e66e7c0bd80e519728c69daa70",
+    "evidence_fingerprint": "50e693c7b320200fc8415ebc8d48575c75c5d6d4ae8156aad39a1d466ce4593b"
 }

@@ -1,0 +1,44 @@
+5115. (a) Ballots and two preaddressed envelopes with instructions on how to return ballots shall be
+mailed by first-class mail or delivered by the association to every member not less than 30 days prior to
+the deadline for voting. In order to preserve confidentiality, a voter may not be identified by name,
+address, or lot, parcel, or unit number on the ballot. The association shall use as a model those
+procedures used by California counties for ensuring confidentiality of vote by mail ballots, including all
+of the following:
+(1) The ballot itself is not signed by the voter, but is inserted into an envelope that is sealed. This
+envelope is inserted into a second envelope that is sealed. In the upper left hand corner of the second
+envelope, the voter shall sign the voter’s name, indicate the voter’s name, and indicate the address or
+separate interest identifier that entitles the voter to vote.
+(2) The second envelope is addressed to the inspector or inspectors of elections, who will be
+tallying the votes. The envelope may be mailed or delivered by hand to a location specified by the
+inspector or inspectors of elections. The member may request a receipt for delivery.
+(b) A quorum shall be required only if so stated in the governing documents or other provisions of law.
+If a quorum is required by the governing documents, each ballot received by the inspector of elections
+shall be treated as a member present at a meeting for purposes of establishing a quorum.
+(c) An association shall allow for cumulative voting using the secret ballot procedures provided in this
+section, if cumulative voting is provided for in the governing documents.
+(d) Except for the meeting to count the votes required in subdivision (a) of Section 5120, an election
+may be conducted entirely by mail unless otherwise specified in the governing documents.
+(e) In an election to approve an amendment of the governing documents, the text of the proposed
+amendment shall be delivered to the members with the ballot.
+104
+(Added by Stats. 2012, Ch. 180, Sec. 2. Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.)
+5120. (a) All votes shall be counted and tabulated by the inspector or inspectors of elections, or the
+designee of the inspector of elections, in public at a properly noticed open meeting of the board or
+members. Any candidate or other member of the association may witness the counting and tabulation
+of the votes. No person, including a member of the association or an employee of the management
+company, shall open or otherwise review any ballot prior to the time and place at which the ballots are
+counted and tabulated. The inspector of elections, or the designee of the inspector of elections, may
+verify the member’s information and signature on the outer envelope prior to the meeting at which
+ballots are tabulated. Once a secret ballot is received by the inspector of elections, it shall be
+irrevocable.
+(b) The tabulated results of the election shall be promptly reported to the board and shall be recorded
+in the minutes of the next meeting of the board and shall be available for review by members of the
+association. Within 15 days of the election, the board shall give general notice pursuant to Section
+4045 of the tabulated results of the election.
+(Added by Stats. 2012, Ch. 180, Sec. 2. Effective January 1, 2013. Operative January 1, 2014, by Sec. 3 of Ch. 180.)
+5125. The sealed ballots at all times shall be in the custody of the inspector or inspectors of elections
+or at a location designated by the inspector or inspectors until after the tabulation of the vote, and
+until the time allowed by Section 5145 for challenging the election has expired, at which time custody
+shall be transferred to the association. If there is a recount or other challenge to the election process,
+the inspector or inspectors of elections shall, upon written request, make the ballots available for
+inspection and review by an association member or the member�

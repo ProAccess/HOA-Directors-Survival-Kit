@@ -1,0 +1,1770 @@
+{
+    "jurisdiction": "us/sd",
+    "jurisdiction_label": "United States \u2014 South Dakota",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-10-02T23:14:39-07:00",
+    "next_review_due": "2028-01-01",
+    "sources": [
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-22-63 (corporate bylaws may not be inconsistent with the articles of incorporation or the laws of this state)",
+            "url": "https://sdlegislature.gov/api/Statutes/47-22-63.html",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c5ad14f49d59ecda538110d3c039a9fc7ec7b078b8d361b0ad7e8fe9049c830a",
+            "notes": "I found no South Dakota statute that sets a full priority order of statutes, CC&Rs/declaration, bylaws and rules. The condominium chapter (SDCL 43-15A) has no such provision. The sections I retrieved from it cover definitions, the master deed, common areas, developer notices and management contracts. Secondary sources say South Dakota has no general HOA act. Section 47-22-63 lets a corporation adopt bylaws that are not inconsistent with its articles or state law. That gives a partial ranking of state law over articles over bylaws, and only for an incorporated association. The retrieved page for 47-22-63 does not say whether the chapter covers nonprofit corporations. I take that from a secondary source (grihak.com), which describes SDCL Title 47, chapters 47-22 to 47-28, as the Nonprofit Corporation Act. SDCL 47-22-34 is a related section: where articles and bylaws conflict, the articles control. Neither section ranks the declaration or CC&Rs against the bylaws or rules. Rule-making authority is not addressed in either section.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-10-02T21:06:13-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:06:13-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:06:13-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-22-63.html",
+                        "content_hash": "c5ad14f49d59ecda538110d3c039a9fc7ec7b078b8d361b0ad7e8fe9049c830a",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-22-63 (corporate bylaws may not be inconsistent with the articles of incorporation or the laws of this state)",
+                        "sections_observed": [
+                            "47-22-63"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 342,
+                        "excerpt_opening": "47-22-63. Powers of corporation--Adoption of bylaws.Each corporation shall have power to make and alter bylaws, not inconsistent with its articles of incorporation or with the laws of this state, for the administration and regulation of the affairs of the corporation. Source: SDC 1939, \u00a7\u00a7 11.1407, 11.1501, 11.1502; SL 1965, ch 24, \u00a7 5 (12).",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section says a corporation's bylaws may not be inconsistent with its articles of incorporation or state law. That establishes part of the hierarchy: statutes and articles rank above bylaws. It does not mention CC&Rs or rules, so it covers only part of the full priority order.",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "c5ad14f49d59ecda538110d3c039a9fc7ec7b078b8d361b0ad7e8fe9049c830a",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-22-63.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:40-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T21:12:27-07:00",
+                "outcome": "no_replacement_found"
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-24-2 (Inspection of books or records), Nonprofit Corporations--Records, Fiscal Affairs and Reports",
+            "url": "https://sdlegislature.gov/api/Statutes/47-24-2.html",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "11b84ccd845c622d0a86235b1566c89bab5928c1672c0a5e45931ce52057f0b5",
+            "notes": "South Dakota's condominium chapter (SDCL 43-15A) contains no annual, assessment, or member-requested disclosure duty for associations. It mainly covers developer filings and public reports, and I found no budget, reserve, or annual-report requirement there. The closest provision I retrieved is SDCL 47-24-2. It lets a member (or the member's agent or attorney) inspect all of a nonprofit corporation's books and records for any proper purpose at any reasonable time. It applies only to associations incorporated as nonprofit corporations, not to condominium or HOA associations as such. Related: SDCL 47-24-1 requires such corporations to keep books, minutes and member lists. I did not retrieve that section page, only a search snippet of it. Resale disclosures such as SDCL 43-4-44.1 are excluded from this topic.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-10-02T21:12:42-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:12:42-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:12:42-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-24-2.html",
+                        "content_hash": "11b84ccd845c622d0a86235b1566c89bab5928c1672c0a5e45931ce52057f0b5",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "SDCL \u00a7 47-24-2 (Inspection of books or records), South Dakota Nonprofit Corporations Act",
+                        "sections_observed": [
+                            "47-24-2"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 234,
+                        "excerpt_opening": "47-24-2. Inspection of books or records.All books and records of a corporation may be inspected by any member, or his agent or attorney, for any proper purpose at any reasonable time. Source: SDC 1939, \u00a7 11.0801; SL 1965, ch 24, \u00a7 27.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "SDCL 47-24-2 gives members the right to inspect a nonprofit corporation's books and records for any proper purpose at a reasonable time. This is a member-requested disclosure, which falls within the general disclosures topic. It does not cover resale disclosures."
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T21:12:42-07:00",
+            "link_content_hash": "11b84ccd845c622d0a86235b1566c89bab5928c1672c0a5e45931ce52057f0b5",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-24-2.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T21:12:42-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: SDCL \u00a7 47-24-2 (Inspection of books or records), South Dakota Nonprofit Corporations Act.",
+            "admission_rejected_at": "2026-10-02T21:12:43-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "disclosures/general_disclosures": "2026-10-02T21:12:42-07:00"
+                }
+            },
+            "admission_replaced": true,
+            "folded_into": null,
+            "authority_tier": "official",
+            "admission_rejected_code": "citation_unmatched"
+        },
+        {
+            "citation": "SDCL 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+            "url": "https://sdlegislature.gov/api/Statutes/43-4-44.1.html",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "5409e0dfd0285c620e3788bf6eba1ae41f0fd8da676fc10c7a7330c6830f9f95",
+            "notes": "In a sale of residential property governed by a homeowners' association, the seller must give the buyer four things before the buyer makes a written offer. These are: a disclosure that an HOA governs the property; a copy of the HOA governing documents; a statement of whether there is an assessment and its amount, frequency and purpose; and a list of special one-time assessments from the last three years. If a material fact changes before closing or possession, the seller must give a written amendment. The section applies to transfers after July 1, 2024. The duty falls on the seller. South Dakota's condominium chapter (SDCL 43-15A) has no association-issued resale certificate or unpaid-assessment statement. Its disclosure sections, such as 43-15A-19, cover only the developer's initial sales. The search results did not show the full text of the 43-4-44.1 statutory page, so the details above are pieced together from the snippets and the Justia copy.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T21:06:46-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Cited section located on the retrieved official page."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:06:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:06:46-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/43-4-44.1.html",
+                        "content_hash": "5409e0dfd0285c620e3788bf6eba1ae41f0fd8da676fc10c7a7330c6830f9f95",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "SDCL 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+                        "sections_observed": [
+                            "43-4-44.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1738,
+                        "excerpt_opening": "43-4-44.1. Additional disclosure--Residential real property under a homeowners' association.In attempting to sell a residential real property governed by a homeowners' association, the seller must furnish to a buyer before the buyer makes a written offer:(1) A disclosure that the property is governed by a homeowners' association;(2) A copy of the governing documents of the homeowners' association;",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires sellers of HOA-governed residential property to give buyers HOA disclosure, governing documents, assessment information, and a list of special assessments before an offer, which is a resale disclosure document requirement.",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_alternate",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "5409e0dfd0285c620e3788bf6eba1ae41f0fd8da676fc10c7a7330c6830f9f95",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/43-4-44.1.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:41-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T21:13:02-07:00",
+                "outcome": "replacements_share_defect",
+                "found": [
+                    "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)"
+                ]
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "SDCL 47-23-9 (Voting procedure--Proxy votes--Ballots), part of the general nonprofit corporation law. Neither SDCL ch. 43-15A (condominiums) nor any other South Dakota HOA statute I found sets secret-ballot, double-envelope or mail-ballot rules.",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "167139e881c360f8770af66812f37c0a157081c6d5867be74f770685f532018e",
+            "notes": "The condominium chapter 43-15A that I retrieved covers definitions, master deeds, common areas and ownership. It has no voting or ballot provisions. Section 47-23-9 applies only if the association is incorporated as a nonprofit and has voting members. I saw only its catchline in the chapter index, not its full text, so I can't confirm it covers secret ballots, double envelopes or mail ballots. The URL is the chapter-level page, not a page for the single section. I found no South Dakota statute requiring secret ballots or double envelopes for HOA elections. Any such rules would come from the association's bylaws or declaration.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-10-02T21:07:00-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:07:00-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:07:00-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "167139e881c360f8770af66812f37c0a157081c6d5867be74f770685f532018e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "SDCL 47-23-9 (Voting procedure--Proxy votes--Ballots), part of the general nonprofit corporation law. Neither SDCL ch. 43-15A (condominiums) nor any other South Dakota HOA statute I found sets secret-ballot, double-envelope or mail-ballot rules.",
+                        "sections_observed": [
+                            "47-23-9"
+                        ],
+                        "sections_not_on_page": [
+                            "43-15A"
+                        ],
+                        "page_age": "1168 days ago",
+                        "excerpt_chars": 3997,
+                        "excerpt_opening": "47-23-9. Voting procedure--Proxy votes--Ballots.A member entitled to vote may vote in person or, unless the articles of incorporation or the bylaws otherwise provide, may vote by proxy executed in writing by the member or by his duly authorized attorney in fact. No proxy shall be valid after eleven months from the date of its execution, unless otherwise provided in the proxy. Except as otherwise p",
+                        "topic_match": "yes",
+                        "topic_match_reason": "SDCL 47-23-9 addresses voting by written ballot without a meeting, including ballot contents and delivery by mail or other means, which is relevant to mail ballot rules. It does not establish secret-ballot or double-envelope requirements, but the claimed citation acknowledges this.",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "167139e881c360f8770af66812f37c0a157081c6d5867be74f770685f532018e",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:41-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T21:13:14-07:00",
+                "outcome": "no_replacement_found"
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations \u2014 Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23-12.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "91157dd1d31ea176be92ecdb992c2e31b064533157c9eefe4c9f59cf50c30e3c",
+            "notes": "Bylaws may set the quorum for member meetings. If they do not, members holding one-tenth of the votes entitled to be cast on the matter, in person or by proxy, are a quorum. A majority of the votes present or represented at a meeting with a quorum is needed to adopt a matter, unless a higher proportion is required. This applies only to associations incorporated as nonprofit corporations. The Condominiums chapter (SDCL 43-15A) is the chapter named in the topic. I did not find a quorum rule in it, and one secondary source says it does not require member meetings. Unincorporated condominium or HOA quorums are therefore set by the declaration and bylaws. The section does not set a separate quorum for director elections. Director quorum is a separate rule in \u00a7 47-23-20.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T21:13:26-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:13:26-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:13:26-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23-12.html?all=true",
+                        "content_hash": "91157dd1d31ea176be92ecdb992c2e31b064533157c9eefe4c9f59cf50c30e3c",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations\u2014Members, Directors, Officers and Agents): Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required",
+                        "sections_observed": [
+                            "47-23-12"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 902,
+                        "excerpt_opening": "47-23-12. Bylaw provisions governing vote or quorum--Quorum in absence of bylaw provision--Majority vote required.The bylaws may provide the number or percentage of members entitled to vote represented in person or by proxy, or the number or percentage of votes represented in person or by proxy, which shall constitute a quorum at a meeting of members. In the absence of any such provision, members ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets quorum for member meetings (bylaw-defined, default one-tenth of votes) and the majority vote needed for adoption, which covers quorum thresholds for owner votes and member elections under nonprofit corporation law."
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T21:13:26-07:00",
+            "link_content_hash": "91157dd1d31ea176be92ecdb992c2e31b064533157c9eefe4c9f59cf50c30e3c",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23-12.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T21:13:26-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations\u2014Members, Directors, Officers and Agents): Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required.",
+            "admission_rejected_at": "2026-10-02T21:13:26-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "searched": {
+                    "election/quorum": "2026-10-02T21:13:26-07:00"
+                }
+            },
+            "admission_replaced": true,
+            "folded_into": null,
+            "authority_tier": "official",
+            "admission_rejected_code": "citation_unmatched"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "dd7ce3acb85872aa1c25bbf5c2da4d3c2ca463d33ddbe2bd71cb52d0e1813afe",
+            "notes": "South Dakota's nonprofit corporation act (chapters 47-22 to 47-28) has no general business judgment rule or director standard of conduct. The retrieved chapter listing and a 2016 charitable-law summary found no such provision. The closest provision is \u00a7 47-23-2.1. It bars liability and any cause of action against uncompensated directors, officers and committee members for damages from exercising judgment or discretion in their official capacity. The retrieved text of the exception is cut off at 'unless the act or omission involved willful', and the 2006 session law reads 'willful or wanton misconduct'. The URL is the full-chapter page on the official legislature site, not a page for this single section. I did not retrieve a page showing only \u00a7 47-23-2.1. The statute is limited to uncompensated directors and does not codify the good-faith or prudent-person standard associated with the business judgment rule. A separate rule exists for business corporations, \u00a7 47-1A-830, which I did not retrieve. Whether an HOA is covered depends on its being organized under chapter 47-22 et seq.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-02T21:13:55-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:13:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:13:39-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "dd7ce3acb85872aa1c25bbf5c2da4d3c2ca463d33ddbe2bd71cb52d0e1813afe",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+                        "sections_observed": [
+                            "47-23-2.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "1168 days ago",
+                        "excerpt_chars": 3992,
+                        "excerpt_opening": "47-23-2.1. Liability of director, trustee, committee member, or officer serving without compensation.No director, trustee, committee member, or officer serving without compensation, other than reimbursement for actual expenses, of any corporation organized under this chapter or under similar laws of another state, or any hospital organized pursuant to chapter 34-8, 34-9, or 34-10 is liable, and no",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section grants uncompensated directors, trustees, committee members, and officers of nonprofit corporations immunity for damages from the exercise of judgment or discretion, unless the conduct was willful or wanton misconduct. This is a statutory business-judgment-style protection with its limit",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:13:55-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:13:55-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "dd7ce3acb85872aa1c25bbf5c2da4d3c2ca463d33ddbe2bd71cb52d0e1813afe",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+                        "sections_observed": [
+                            "47-23-2.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "1168 days ago",
+                        "excerpt_chars": 3992,
+                        "excerpt_opening": "47-23-2.1. Liability of director, trustee, committee member, or officer serving without compensation.No director, trustee, committee member, or officer serving without compensation, other than reimbursement for actual expenses, of any corporation organized under this chapter or under similar laws of another state, or any hospital organized pursuant to chapter 34-8, 34-9, or 34-10 is liable, and no",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section grants immunity from personal liability to uncompensated directors, officers, and committee members of nonprofit corporations, absent willful or wanton misconduct. This addresses personal liability exposure for HOA board members, which are typically nonprofit corporations. It does not me",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "dd7ce3acb85872aa1c25bbf5c2da4d3c2ca463d33ddbe2bd71cb52d0e1813afe",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:41-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T21:12:12-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": {
+                "at": "2026-10-02T21:13:40-07:00",
+                "outcome": "replacements_share_defect",
+                "found": [
+                    "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)"
+                ]
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-24-3.1 (Directors not liable for distribution in good faith reliance on financial statements or accountant's report)",
+            "url": "https://sdlegislature.gov/api/Statutes/47-24.html",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3a58d6008eed76b4bfeb8ffcada8e141134400038f0ac26a7f13db42c78503fb",
+            "notes": "The search results showed only the title of \u00a7 47-24-3.1, not its full text. The URL is the official chapter 47-24 page, not a page for the section alone. I found no general director standard of care or duty of inquiry in the South Dakota nonprofit chapters I saw. Chapter 47-23 as listed covers only exoneration from personal liability (\u00a7 47-23-2), the uncompensated-director liability shield (\u00a7 47-23-2.1) and indemnification (\u00a7 47-23-27). So \u00a7 47-24-3.1 appears to be the only provision on good-faith reliance on financial statements or accountant's reports, and it is limited to distributions. It does not impose a general duty of investigation and informed decisions. Confirm the full text on sdlegislature.gov before relying on this.",
+            "topic_keys": [
+                "fiduciary/due_diligence"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.4,
+            "discovered_at": "2026-10-02T21:09:02-07:00",
+            "topic_discovery": {
+                "fiduciary/due_diligence": {
+                    "confidence": 0.4,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:09:02-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:09:02-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-24.html",
+                        "content_hash": "3a58d6008eed76b4bfeb8ffcada8e141134400038f0ac26a7f13db42c78503fb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-24-3.1 (Directors not liable for distribution in good faith reliance on financial statements or accountant's report)",
+                        "sections_observed": [
+                            "47-24-3.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 118,
+                        "excerpt_opening": "47-24-3.1 Directors not liable for distribution in good faith reliance on financial statements or accountant's report.",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text is only the section heading. It suggests directors are protected when they rely in good faith on financial statements or an accountant's report, which relates loosely to informed decision-making. The text does not state any duty to investigate or make informed decisions, and it appe",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "3a58d6008eed76b4bfeb8ffcada8e141134400038f0ac26a7f13db42c78503fb",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-24.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:42-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T21:14:10-07:00",
+                "outcome": "no_replacement_found"
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-3 (Nonprofit corporations: members' meetings, time and place, including electronic communication). This is the general nonprofit-corporation rule. I did not retrieve any provision in the condominium chapter (43-15A) on virtual meetings.",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
+            "notes": "The retrieved official chapter page says members' meetings may be held by electronic communication or at a place set in the articles or bylaws. It also says the articles or bylaws may allow annual or regular meetings with no geographic location, held by electronic means. Under that provision, members must be able to read or hear the proceedings substantially concurrently, vote, pose questions and comment. Related sections in the same chapter are \u00a7 47-23-5 (special meetings by electronic communication) and \u00a7 47-23-21 (director and board meetings by teleconference). The statute does not set identity-verification, hybrid-meeting or deemed-present rules, and it does not mention HOAs or condominiums. It reaches an HOA or condominium association only if the association is organized as a nonprofit corporation. I did not retrieve the text of chapter 43-15A. I also did not confirm that the chapter has no virtual-meeting provision. The URL is the full-chapter page, not a page for the single section.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T21:10:53-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:10:53-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:10:53-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-3 (Nonprofit corporations: members' meetings, time and place, including electronic communication). This is the general nonprofit-corporation rule. I did not retrieve any provision in the condominium chapter (43-15A) on virtual meetings.",
+                        "sections_observed": [
+                            "47-23-3"
+                        ],
+                        "sections_not_on_page": [
+                            "43-15A"
+                        ],
+                        "page_age": "1168 days ago",
+                        "excerpt_chars": 3993,
+                        "excerpt_opening": "47-23-3. Members' meetings--Time and place. Meetings of members of a corporation may be held via electronic communication or at such place, either within or without this state, as may be provided in the articles or bylaws. In the absence of any such provision, all meetings shall be held at the registered office of the corporation in this state, unless a special meeting is called and held electroni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "SDCL 47-23-3 expressly permits members' meetings of a nonprofit corporation to be held via electronic communication and addresses meeting place, so it directly covers virtual meetings. It is the general nonprofit rule, not a condominium-specific provision, and it applies to an HOA only if the HOA is"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T21:10:53-07:00",
+            "link_content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T21:10:53-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: S.D. Codified Laws \u00a7 47-23-3. Not carried over: S.D. Codified Laws \u00a7 43-15A (no page could be found that displays it).",
+            "admission_rejected_at": "2026-10-02T21:10:55-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T21:10:55-07:00",
+                "outcome": "split",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-3",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
+            "notes": "Split on 2026-10-02 from: S.D. Codified Laws \u00a7 47-23-3 (Nonprofit corporations: members' meetings, time and place, including electronic communication). This is the general nonprofit-corporation rule. I did not retrieve any provision in the condominium chapter (43-15A) on virtual meetings. \u2014 The retrieved official chapter page says members' meetings may be held by electronic communication or at a place set in the articles or bylaws. It also says the articles or bylaws may allow annual or regular meetings with no geographic location, held by electronic means. Under that provision, members must be able to read or hear the proceedings substantially concurrently, vote, pose questions and comment. Related sections in the same chapter are \u00a7 47-23-5 (special meetings by electronic communication) and \u00a7 47-23-21 (director and board meetings by teleconference). The statute does not set identity-verification, hybrid-meeting or deemed-present rules, and it does not mention HOAs or condominiums. It reaches an HOA or condominium association only if the association is organized as a nonprofit corporation. I did not retrieve the text of chapter 43-15A. I also did not confirm that the chapter has no virtual-meeting provision. The URL is the full-chapter page, not a page for the single section.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T21:14:24-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:14:24-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:14:24-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-3 (Nonprofit Corporations\u2014Members' meetings\u2014Time and place), SDCL ch. 47-23. This applies to HOAs and condominium associations only if they are incorporated as nonprofit corporations. SDCL ch. 43-15A has no virtual-meeting provision.",
+                        "sections_observed": [
+                            "47-23-3"
+                        ],
+                        "sections_not_on_page": [
+                            "47-23",
+                            "43-15A"
+                        ],
+                        "page_age": "1168 days ago",
+                        "excerpt_chars": 3993,
+                        "excerpt_opening": "47-23-3. Members' meetings--Time and place. Meetings of members of a corporation may be held via electronic communication or at such place, either within or without this state, as may be provided in the articles or bylaws. In the absence of any such provision, all meetings shall be held at the registered office of the corporation in this state, unless a special meeting is called and held electroni",
+                        "topic_match": "yes",
+                        "topic_match_reason": "SDCL 47-23-3 expressly permits nonprofit corporation member meetings to be held via electronic communication, and refers to electronically held special meetings, so it addresses virtual meeting authority. The claimed citation correctly notes it applies to HOAs only if they are incorporated as nonpro"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T21:14:24-07:00",
+            "link_content_hash": "7e8ce4199138c07b79675ee542099b2238c707e05883f670944f9c01bba689da",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T21:14:24-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: S.D. Codified Laws \u00a7 47-23-3 (Nonprofit Corporations\u2014Members' meetings\u2014Time and place), SDCL ch. 47-23. This applies to HOAs and condominium associations only if they are incorporated as nonprofit corporations. SDCL ch. 43-15A has no virtual-meeting provision..",
+            "admission_rejected_at": "2026-10-02T21:14:25-07:00",
+            "admission_rejected_by": "auto_repair",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T21:10:55-07:00",
+                "outcome": "created_by_split"
+            },
+            "repair_checked": {
+                "searched": {
+                    "meetings/virtual_meetings": "2026-10-02T21:14:24-07:00"
+                }
+            },
+            "admission_replaced": true,
+            "folded_into": null,
+            "authority_tier": "official",
+            "admission_rejected_code": "citation_unmatched"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 43-15A-19 (Copy of reports issued to prospective purchaser before binding contract for sale--Time to read copy--Receipt)",
+            "url": "https://dlr.sd.gov/realestate/publications/license_law_book.pdf",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0803e1b1e4f836cb607f99f4a6798072996224d23562b5d8a8640e29322de03d",
+            "notes": "I found no South Dakota statute that requires reserve disclosure to members or prospective buyers. The retrieved text of \u00a7 43-15A-19 says a developer may not enter a binding sale contract until the buyer has received the Real Estate Commission's final or substitute public report and all supplementary reports. The buyer must have at least ten days to read them and the developer must take a receipt. That covers developer-to-buyer delivery of the public report only. It does not mention reserves, reserve balances, reserve studies or resale packages. I could not retrieve the text of \u00a7 43-15A-11 (questionnaire form and content) or ARSD 20:69:07:07 (public offering statement content), so I cannot confirm whether either mentions reserves. Secondary sources say South Dakota has no statutory reserve-study or reserve-funding mandate and that Chapter 43-15A is developer-disclosure focused. I did not verify those claims against the statute itself.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.25,
+            "discovered_at": "2026-10-02T21:11:14-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.25,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched section requires a condominium developer to give prospective purchasers the Real Estate Commission's public report and ten days to read it before a binding sale contract. It does not address reserve disclosure to members or buyers, and the text shown never mentions reserves."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:11:14-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:11:14-07:00",
+                        "verified_url": "https://dlr.sd.gov/realestate/publications/license_law_book.pdf",
+                        "content_hash": "0803e1b1e4f836cb607f99f4a6798072996224d23562b5d8a8640e29322de03d",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 43-15A-19 (Copy of reports issued to prospective purchaser before binding contract for sale--Time to read copy--Receipt)",
+                        "sections_observed": [
+                            "43-15A-19"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3993,
+                        "excerpt_opening": "43-15A-19. Copy of reports issued to prospective purchaser before binding contract for sale -- Time to read copy -- Receipt. No developer may enter into a binding contract or agreement for the sale of any unit in a condominium project until a true copy of the Real Estate Commission's final or substitute public report thereon with all supplementary public reports, if any, has been issued and given ",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched section requires a condominium developer to give prospective purchasers the Real Estate Commission's public report and ten days to read it before a binding sale contract. It does not address reserve disclosure to members or buyers, and the text shown never mentions reserves.",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "dlr.sd.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "dlr.sd.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "0803e1b1e4f836cb607f99f4a6798072996224d23562b5d8a8640e29322de03d",
+            "link_url_status": {
+                "https://dlr.sd.gov/realestate/publications/license_law_book.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:44-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+            "url": "https://sdlegislature.gov/api/Statutes/43.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "1e3344b73fde6f4cf3f75501a50c27a7fe0b500ddeb90421c3299afcec69ec5e",
+            "notes": "The retrieved page says a seller of residential real property governed by a homeowners' association must give the buyer four items before the buyer makes a written offer: (1) a disclosure that an HOA governs the property, (2) a copy of the HOA governing documents, (3) a statement of any assessment, with its amount, frequency and purpose, and (4) a list of special one-time assessments from the most recent three years. The seller must also give a written amendment if a material fact changes before closing or possession. The duty falls on the seller. The pages I retrieved show no association-issued resale certificate, no certificate of unpaid assessments, no fee rules and no purchaser cancellation right on resale. The condominium chapter, SDCL 43-15A, only covers developer first-sale reports (e.g. \u00a7 43-15A-19) and shows no resale-document provision in what I retrieved. That is why governs_topic is partial.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-02T21:13:02-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T21:13:02-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T21:13:02-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/43.html?all=true",
+                        "content_hash": "1e3344b73fde6f4cf3f75501a50c27a7fe0b500ddeb90421c3299afcec69ec5e",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+                        "sections_observed": [
+                            "43-4-44.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3995,
+                        "excerpt_opening": "43-4-44.1. Additional disclosure--Residential real property under a homeowners' association.In attempting to sell a residential real property governed by a homeowners' association, the seller must furnish to a buyer before the buyer makes a written offer:(1) A disclosure that the property is governed by a homeowners' association;(2) A copy of the governing documents of the homeowners' association;",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section requires a seller of HOA-governed residential property to give the buyer HOA disclosure, governing documents, assessment information, and a list of special assessments before an offer. This directly addresses documents required at resale.",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "dlr.sd.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "mylrc.sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "1e3344b73fde6f4cf3f75501a50c27a7fe0b500ddeb90421c3299afcec69ec5e",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/43.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:45-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T21:13:02-07:00",
+                "outcome": "replacements_share_defect",
+                "found": [
+                    "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)"
+                ]
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
+            "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+            "last_verified": "2026-10-02T23:17:37-07:00",
+            "last_change_check": "2026-10-02T23:17:37-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "7aa8f0c46b697bd23f56d7b159009537ac276ab3afd6f0f89b3b82fa627ece2d",
+            "notes": "The bylaws may set the quorum for member meetings, either as a number or percentage of members or of votes represented in person or by proxy. If the bylaws are silent, members holding one-tenth of the votes entitled to be cast on the matter, in person or by proxy, are a quorum. Once a quorum is present, a majority of the votes entitled to be cast by members present or represented by proxy adopts a matter, unless the nonprofit corporation chapters (47-22 to 47-28), the articles or the bylaws require more. The section does not single out director elections, but it applies to any members' meeting. It applies only to associations incorporated as nonprofit corporations. The condominium chapter (43-15A) sets no member quorum, and South Dakota has no general HOA or planned-community act. For unincorporated associations the declaration and bylaws control. I read the section text on the official sdlegislature.gov page. The default one-tenth quorum comes from that retrieved text. The director-quorum rule in \u00a7 47-23-20 is separate and is not the topic here.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-02T23:14:39-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T23:14:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T23:14:39-07:00",
+                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                        "content_hash": "7aa8f0c46b697bd23f56d7b159009537ac276ab3afd6f0f89b3b82fa627ece2d",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
+                        "sections_observed": [
+                            "47-23-12"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "1168 days ago",
+                        "excerpt_chars": 3995,
+                        "excerpt_opening": "47-23-12. Bylaw provisions governing vote or quorum--Quorum in absence of bylaw provision--Majority vote required.The bylaws may provide the number or percentage of members entitled to vote represented in person or by proxy, or the number or percentage of votes represented in person or by proxy, which shall constitute a quorum at a meeting of members. In the absence of any such provision, members ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section addresses quorum for member meetings (bylaws may set it; default one-tenth of votes) and the majority vote needed to adopt matters, which covers quorum thresholds for owner votes and director elections in a nonprofit corporation such as an HOA.",
+                        "last_change_check": "2026-10-02T23:14:40-07:00"
+                    },
+                    "candidates": [
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "dlr.sd.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "mylrc.sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "sdlegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T23:14:40-07:00",
+            "link_content_hash": "7aa8f0c46b697bd23f56d7b159009537ac276ab3afd6f0f89b3b82fa627ece2d",
+            "link_url_status": {
+                "https://sdlegislature.gov/api/Statutes/47-23.html?all=true": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T23:14:45-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": {
+                "at": "2026-10-02T23:14:39-07:00",
+                "outcome": "replacements_share_defect",
+                "found": [
+                    "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)"
+                ]
+            },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation that gives members a right to appeal a denied architectural application. I retrieved the SDCL ch. 43-15A (Condominiums) page on sdlegislature.gov, and its section list covers developer registration, master deeds, and liens, with nothing on architectural review or appeals. A secondary source (grihak.com, not an official source) also says South Dakota has no architectural-review statute and that appeal rights come from the recorded declaration and bylaws. I did not retrieve the text of SDCL ch. 43-15B (Planned Community Act) or ch. 47 (nonprofit corporations) to rule out a provision there. A secondary site that cites ch. 43-15B is unverified.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:04:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation on architectural approval authority. The official chapter on condominiums, SDCL 43-15A (sdlegislature.gov), is a registration and disclosure framework. It deals with developer filings with the Real Estate Commission, public reports, liens and rulemaking. The excerpts I retrieved from it did not mention architectural review. I did not read every section of the chapter, so a provision could have been missed. Secondary sources say South Dakota has no general HOA or planned-community act and no statute on architectural review. They say a community's declaration, bylaws and covenants supply that authority. I treated these sources as background only and cited none of them. Some websites cite a 'Planned Community Act', SDCL 43-30, SDCL 43-32B or '421J'. Those citations are unreliable, and one source says no chapter 421J exists in the South Dakota codified laws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:05:06-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation that sets a deadline for an association to decide an architectural review application. The retrieved sdlegislature.gov pages for SDCL ch. 43-15A (Condominiums) cover the Real Estate Commission's registration and public-report process (e.g., 43-15A-17, 43-15A-19). They do not cover architectural review or deemed-approval timelines. I could not retrieve the full chapter text, so a provision may exist that I did not see. Secondary sources (not official) say South Dakota has no general planned-community act and that approval timelines come only from each association's recorded declaration and bylaws. Some websites cite an SDCL 43-15B planned community act. One source says 43-15B is the Time-Share Estates chapter, and a statute 421J does not exist.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:05:13-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute that sets rules for HOA or condominium assessments or assessment notices. The condominium chapter, SDCL 43-15A, is on the official sdlegislature.gov chapter page. Its sections cover definitions, master deeds, common areas, recording, and developer notice and inspection by the Real Estate Commission. None of them deal with levying assessments or notifying owners of them. Secondary sources, which I did not verify against the statutes, say the state has no general HOA or planned-community act. They also say assessment authority comes from recorded declarations and bylaws, plus the nonprofit corporation chapters if the association is incorporated. The closest related provision I retrieved is SDCL 43-4-44.1 (https://sdlegislature.gov/Statutes/43-4-44.1). It requires a seller of HOA-governed residential property to give the buyer a statement of any assessment's amount, frequency and purpose, and a list of special one-time assessments from the last three years. It is a seller-to-buyer disclosure duty, not a rule on assessment purpose or on notice to owners, so I did not report it as the governing source. I did not retrieve or check the nonprofit corporation chapters (SDCL 47-22 to 47-28).",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:05:25-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute on annual regular assessments for condominium or other associations. That covers the assessment process, a budget-ratification meeting, limits on percentage increases, and member-vote triggers. The retrieved text of SDCL ch. 43-15A (sdlegislature.gov/api/Statutes/43-15A.html?all=true) is mostly about developer registration and disclosure. It covers the master deed and the Real Estate Commission's notice, inspection and fee provisions. Its only budget-related items are developer disclosures, such as estimated annual taxes, insurance and maintenance-contract charges. I did not retrieve the full text of every section, so a provision I missed is possible. Non-condominium associations run on their recorded declarations and bylaws, and incorporated ones also on the nonprofit corporation statutes. I did not retrieve those statutes, and the secondary sources I saw said they do not address assessments.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:05:33-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute on special assessment authority, procedure, limits or member-vote triggers for condominium or other homeowners associations. The official chapter page (sdlegislature.gov/api/Statutes/43-15A.html, Condominiums) returned only partial text in my search. That text covers definitions, master deeds, Real Estate Commission inspection and reporting, and \u00a7 43-15A-29, which is a construction-lien apportionment rule. It did not show any assessment-procedure section. The only sources saying the chapter has no assessment provisions were secondary: a guide at grihak.com says 43-15A is a developer-disclosure statute with no operational rules on assessments, and an affordablehoa.com guide says non-condominium HOAs are governed by their CC&Rs and the nonprofit corporation law. I did not read the full chapter, so a short assessment-related section could exist that I missed. SDCL ch. 9-43 on special assessments applies to municipalities, not associations. Special assessments therefore appear to be controlled by each association's declaration and bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:05:44-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute that requires a condominium or homeowners association to take a particular entity form. The condominium chapter (SDCL 43-15A) defines the \"council of co-owners\" only as all the co-owners of the condominium (\u00a7 43-15A-1, https://sdlegislature.gov/api/Statutes/43-15A.html?all=true). It sets no mutual benefit, nonprofit, trust or LLC requirement. Secondary sources say an association that chooses to incorporate as a nonprofit is governed by the Nonprofit Corporation Act (SDCL Title 47, chs. 47-22 to 47-28). I did not retrieve any official Title 47 page, so I am not citing one. Entity choice appears to be left to the declaration and the association's own organizing choices.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:05:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-22-63 (corporate bylaws may not be inconsistent with the articles of incorporation or the laws of this state)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:06:13-07:00",
+            "recheck_after": "2026-11-01T20:06:13-08:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute that sets the \"business plus mini-government\" duties in the topic. These duties include notice and a hearing before fines, uniformly enforced rules, open meetings, and rules on sign display. The condominium chapter (SDCL ch. 43-15A, sdlegislature.gov/api/Statutes/43-15A.html) is a developer-registration and disclosure chapter. It covers Real Estate Commission reports, notice of intent to sell, inspections, escrow of deposits, limits on management contract periods, and mechanic's-lien apportionment. In the sections retrieved, I saw no provisions on association fines, rulemaking, member meetings, or records. Non-condominium associations rely on their recorded declaration and bylaws, plus the nonprofit corporation statutes in SDCL Title 47 if incorporated. I did not retrieve or confirm any Title 47 section for this answer. Only secondary sources, not official ones, describe this general framework. I retrieved only search excerpts of the chapter, not every section's full text, so a section I did not see could address part of the topic.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:06:22-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-24-2 (Inspection of books or records), South Dakota Nonprofit Corporations Act, ch. 47-24",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T23:13:52-07:00",
+            "recheck_after": "2026-11-01T22:13:52-08:00",
+            "attempts": 2
+        },
+        "disclosures/resale_disclosure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "SDCL 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:06:46-07:00",
+            "recheck_after": "2026-11-01T20:06:46-08:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "SDCL 47-23-9 (Voting procedure--Proxy votes--Ballots), part of the general nonprofit corporation law. Neither SDCL ch. 43-15A (condominiums) nor any other South Dakota HOA statute I found sets secret-ballot, double-envelope or mail-ballot rules.",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:07:00-07:00",
+            "recheck_after": "2026-11-01T20:07:00-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-13 (Nonprofit Corporations\u2014Board of directors; qualifications of directors)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:07:28-07:00",
+            "recheck_after": "2026-11-01T20:07:28-08:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation on an inspector of elections for condominium or homeowners associations. The chapter index for SDCL ch. 43-15A (Condominiums) has no section on election inspectors, voting or ballots. Its only 'inspector' references are \u00a7\u00a7 43-15A-12 and 43-15A-14, which concern inspection of the condominium project, not elections. The nonprofit corporation chapter 47-23 has \u00a7 47-23-9 (Voting procedure--Proxy votes--Ballots), but I did not retrieve its text and the index lists nothing on election inspectors. A State Bar of South Dakota cross-reference document describes a proposed Revised Model Nonprofit Corporations Act with election-inspector provisions. That is a proposal, not current South Dakota law. I did not retrieve the full text of ch. 43-15A or ch. 47-23, so a provision I didn't see is possible. Election procedures appear to be left to each association's bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:07:38-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T23:14:08-07:00",
+            "recheck_after": "2026-11-01T22:14:08-08:00",
+            "attempts": 2
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation that sets an election notice and preparation timeline for HOAs or condominium associations. That means no first or second election notice, no candidate nomination period, and no ballot-receipt deadline. SDCL ch. 43-15A (Condominiums) is a developer-disclosure and registration chapter. Secondary sources say it has no member-meeting or election procedures, but I did not retrieve the chapter text to confirm that myself. For incorporated associations, the closest provisions are in the Nonprofit Corporations chapter, SDCL ch. 47-23. Section 47-23-16 says directors are elected in the manner and for the terms set by the articles or bylaws. I retrieved that section at https://sdlegislature.gov/api/Statutes/47-23-16.html. Section 47-23-4 leaves the annual meeting time to the bylaws. Section 47-23-7 covers notice to members of meetings and the manner of giving it. I only saw its title in the chapter index at https://sdlegislature.gov/api/Statutes/47-23.html?all=true, not its text. Secondary sources describe a default of 10 to 50 days' written notice, but I did not verify that against the statute. Election timing is therefore left to the bylaws and governing documents.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:08:01-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or rule that requires alternative dispute resolution before litigation in a condominium or other association dispute. The official condominium chapter, SDCL 43-15A (sdlegislature.gov), appears to cover developer registration, public reports, sales disclosures, and related matters. The chapter list I retrieved shows no ADR, prefiling-certificate, tolling or refusal-to-participate provision. I could not retrieve the full text of every section, so this rests on the section list and the secondary sources. The secondary sources say mediation or arbitration before suit exists in South Dakota only if the governing documents require it. General court-referral and arbitration law applies instead (SDCL 15-6-16 and ch. 21-25A), and neither is an HOA prefiling requirement.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:08:09-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation that requires notice and a hearing before an association imposes fines. I retrieved the official chapter index for SDCL ch. 43-15A (Condominiums) at sdlegislature.gov/api/Statutes/43-15A.html?all=true. The section list I could read, which was truncated, covers definitions, establishing a condominium project, master deed contents, developer disclosure and inspection, escrow, the management contract period, misdemeanor penalties, and rulemaking. None of those sections deals with fines, member discipline, or hearings. The Justia list of the same chapter shows the same sections. I did not retrieve the full text of every section, and the Nonprofit Corporation Act (SDCL 47-22 to 47-28) was not checked directly. Secondary sources say that fining authority and any hearing procedure come only from the declaration and bylaws. Those sources are not official, and one of them wrongly cites a 'Planned Community Act' at 43-15B, which is actually the Time-Share Estates chapter.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:08:19-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute on fine amounts, fine schedules or caps for associations. I retrieved the official chapter listing for SDCL ch. 43-15A (Condominiums) at sdlegislature.gov/api/Statutes/43-15A.html?all=true, plus several individual sections (43-15A-4, -6, -10, -15, -17, -19, -29). The chapter deals with the master deed or lease, developer filings with the Real Estate Commission, public reports, escrow and misdemeanor penalties. None of what I retrieved addresses association fines. The section catchlines I saw include nothing about fine schedules, per-violation limits, daily fines or fines as liens. I did not read every section's full text, so a small chance remains that a fine provision exists that I did not see. Secondary sources (not official) say South Dakota has no statutory fine cap or fine procedure, and that fining authority comes only from recorded declarations, bylaws and rules. I did not retrieve any official page confirming that. Chapter 43-15B covers time-share estates, not planned communities.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:08:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The full text of SDCL chapter 43-15A (Condominiums) on sdlegislature.gov lists sections 43-15A-1 to 43-15A-29. None of the section titles I retrieved deals with internal dispute resolution, a meet-and-confer procedure, or an annual disclosure of such a procedure. I did not retrieve the full text of every section, so the finding rests on the section catchlines. Secondary sources I found say South Dakota has no statute requiring HOA internal dispute resolution. They say any such procedure exists only if the declaration or bylaws impose it. South Dakota has no general planned-community or HOA act.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:08:33-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:08:45-07:00",
+            "recheck_after": "2026-11-01T20:08:45-08:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-24-3.1 (Directors not liable for distribution in good faith reliance on financial statements or accountant's report)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:09:02-07:00",
+            "recheck_after": "2026-11-01T20:09:02-08:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute in the Nonprofit Corporation Act (SDCL ch. 47-22 to 47-28) that sets a duty of loyalty, conflict-of-interest avoidance, or interested-director transaction rules for nonprofit or HOA boards. A 2016 Independent Sector survey of South Dakota law reported that no relevant statute was found for director duties or interested transactions. That survey is not an official source and may be out of date. A State Bar of South Dakota cross-reference to a proposed revised nonprofit act describes a conflict-of-interest section as a new proposal. I did not confirm whether it was ever enacted. SDCL 47-1A-861 and 47-1A-861.1 cover director conflicting-interest transactions, but they sit in the Business Corporation Act (ch. 47-1A). I did not confirm that they apply to nonprofit or HOA corporations. The Independent Sector survey says loans from the corporation to directors or officers are barred, but I did not retrieve the statute text, so I am not reporting it as the governing section. Absence of a statute is hard to prove, so I did not retrieve every section of ch. 47-22 to 47-28 and confidence is moderate.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:09:13-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 1,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:09:27-07:00",
+            "recheck_after": "2026-11-01T20:09:27-08:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no director duty-of-care provision in South Dakota's Nonprofit Corporation Act (SDCL chs. 47-22 to 47-28). The chapter 47-23 index on sdlegislature.gov lists only provisions on liability, indemnification, quorum, committees, officers and notice. The closest related provisions are \u00a7 47-23-2.1, which shields uncompensated directors from liability for judgment or discretion unless there is willful misconduct, and \u00a7 47-22-65.1, which sets a good-faith, best-interests test for indemnification. Neither sets a standard of conduct. An Independent Sector survey of South Dakota law also says no statute specifically for nonprofit corporations covers director duties. SDCL \u00a7 47-1A-830, standards of conduct for directors, appears in the index of the South Dakota Business Corporation Act (ch. 47-1A). I could not retrieve its text, and I did not confirm that it applies to nonprofit or HOA corporations. Any HOA duty of care would therefore come from the governing documents or common law. I did not review the condominium or planned-community chapters.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:09:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute on closed executive sessions of a condominium or homeowners association board. I retrieved the official SD Legislature index for SDCL ch. 43-15A (Condominiums) at sdlegislature.gov/api/Statutes/43-15A.html?all=true. It lists sections 43-15A-1 to 43-15A-30. The titles cover definitions, master deeds, developer notice and inspection, Real Estate Commission reports, management contract limits, and rulemaking. None of them concern association meetings or executive sessions. A secondary source (grihak.com) also says the chapter has no open-meeting or executive-session provisions, but I did not read the full text of every section myself. SDCL 1-25-2, the executive session statute, applies only to public bodies such as state and local government, not private associations. Closed-session rules for associations therefore come from their declaration and bylaws and, if incorporated, the nonprofit corporation law (SDCL Title 47). I did not retrieve or review the nonprofit corporation chapters.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:09:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute giving members or condominium owners a right to attend and speak at association meetings. I retrieved only a handful of sections of SDCL ch. 43-15A from sdlegislature.gov (43-15A-4, -6, -9, -24, -29), plus the Real Estate Commission's compilation of the chapter. None of them covers meeting attendance or owner comment. I did not read every section of the chapter directly. A secondary guide (grihak.com, not an official source) says the chapter has no open-meeting or member-meeting rules and that meeting rules come from the declaration, the bylaws and, for incorporated associations, the Nonprofit Corporation Act (SDCL Title 47). I did not retrieve any Title 47 section on member meetings, so I cannot confirm what it says on attendance or speaking rights. Non-condominium HOAs have no state act at all.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:09:56-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "SDCL 47-24-1 (Nonprofit Corporations\u2014Books, records, minutes, and member lists), not verified on an official page",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:10:25-07:00",
+            "recheck_after": "2026-11-01T20:10:25-08:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute that sets an advance-notice period or delivery method for HOA or condominium board meetings. The condominium chapter (SDCL ch. 43-15A, retrieved from sdlegislature.gov) covers definitions, master deeds, and developer filings and Real Estate Commission reports, and I saw no board-meeting provisions in it. Where an association is incorporated, the nonprofit corporation act (SDCL ch. 47-22 and 47-23) may apply. I only saw titles for 47-23-26 (notice to members or directors, written waiver) and 47-22-33.1 (method of providing notice to members or directors), not their text. I did not retrieve the codified text of 47-23-7, the member-meeting notice rule. A 2016 session-law page showed it as a 10-to-50-day written notice for members' meetings, delivered personally or by mail unless the articles or bylaws provide otherwise. That rule covers members' meetings, not board meetings, and I could not confirm it as currently codified. The only board-meeting notice period I retrieved was a 3-day mail notice for the first organization meeting of a nonprofit's board (SDCL 47-22-31, seen via sdlegislature.gov/Statutes/Codified_Laws/2069298). That applies only to the first meeting. Any other board-meeting notice rule would come from the association's declaration or bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:10:40-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "S.D. Codified Laws \u00a7 47-23-3 (Nonprofit Corporations\u2014Members' meetings\u2014Time and place)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T23:14:22-07:00",
+            "recheck_after": "2026-11-01T22:14:22-08:00",
+            "attempts": 2
+        },
+        "reserves/disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched section requires a condominium developer to give prospective purchasers the Real Estate Commission's public report and ten days to read it before a binding sale contract. It does not address reserve disclosure to members or buyers, and the text shown never mentions reserves.",
+            "citation_proposed": "S.D. Codified Laws \u00a7 43-15A-19 (Copy of reports issued to prospective purchaser before binding contract for sale--Time to read copy--Receipt)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:11:14-07:00",
+            "recheck_after": "2026-11-01T20:11:14-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute or regulation that sets a required reserve funding level or percentage. The chapter index and sections I retrieved from sdlegislature.gov (SDCL ch. 43-15A, Condominiums) cover developer filings, public reports, master deed contents, and contracts. Section 43-15A-4 requires the master deed to include insurance provisions but says nothing on reserves. I did not retrieve every section of the chapter, so the conclusion rests partly on the chapter index and on secondary sources. Several secondary sources (propfusion.com, grihak.com, affordablehoa.com) say South Dakota has no statutory reserve-study or reserve-funding mandate. Any reserve duty would come from the recorded declaration or bylaws. Non-condominium HOAs fall under the Nonprofit Corporation Act (SDCL Title 47), which I did not retrieve.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:11:22-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no South Dakota statute that requires a reserve study. I retrieved the official SDLRC pages for Title 43 and Chapter 43-15A (Condominiums). The sections visible there (43-15A-1 to -7 and -17) cover definitions, the master deed, common areas and the Real Estate Commission report. None of them mentions reserves, a reserve study, or a study frequency. A secondary source, PropFusion, says South Dakota has no statutory reserve study or reserve funding mandate. That is not an official source, so it is only supporting. I did not retrieve every section of the chapter, so a small chance remains that an unseen section addresses reserves.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:11:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "SDCL 47-22-33 (Adoption of initial bylaws--Amendment of bylaws--Permissible contents of bylaws), South Dakota Nonprofit Corporations",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:11:46-07:00",
+            "recheck_after": "2026-11-01T20:11:46-08:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I retrieved the South Dakota Legislature's page for SDCL ch. 43-15A (Condominiums). It covers formation by master deed, developer filings and disclosures, Real Estate Commission inspection and investigation, misdemeanor penalties, and rulemaking. I found nothing in it that requires uniform, non-arbitrary or non-capricious enforcement of association rules. The excerpt I saw was partial, and I did not read the full text of every section. Secondary guides say the chapter does not address association operations such as fines or rule enforcement. These guides are not official sources, so I did not rely on them for the citation. The only enforcement-related authority I found was a South Dakota Supreme Court opinion, Keystone Plaza Condominiums Ass'n v. Eastep, which enforced a bylaw fine provision. That is case law, not a statute or regulation, and I did not find it to impose a uniform-enforcement duty. No official source I retrieved sets such a statutory duty for South Dakota condominium associations or other homeowners associations.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T21:11:54-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-02",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-02T23:14:39-07:00",
+        "healthy": true
+    }
+}

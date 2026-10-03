@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Mississippi",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "2026-09-30T22:14:11-07:00",
-    "next_review_due": "2027-01-01",
+    "last_verified": "2026-10-02T12:07:11-07:00",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17(5)(i) (Mississippi Condominium Law, Title 89, Ch. 9)",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-09-30T23:36:47-07:00",
-            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "Applies to condominiums only. I found no general HOA or planned-community statute in Mississippi. Section 89-9-17(5)(i) lets the recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of any management body. It also lets the declaration provide a reasonable method for notice and levy of those assessments, with each condominium assessed separately in proportion to its owner's fractional interest in the common area. The statute does not set specific notice periods or procedures, so those come from the declaration. Section 89-9-21 is related. It makes a reasonable assessment a debt of the owner and creates a lien when a notice of assessment is recorded with the chancery clerk. I retrieved only search-result excerpts, not the full pages. I did not retrieve the official Mississippi legislative or Secretary of State site, so the URLs are Justia and FindLaw reproductions of the code.",
@@ -138,13 +138,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17 (Mississippi Condominium Law, assessment provision in subsection (5))",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-09-30T23:36:47-07:00",
-            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "The retrieved pages are Justia (2020 edition) and FindLaw reproductions. I did not retrieve an official Mississippi legislative or Secretary of State page, so the text should be checked against the current official code. Section 89-9-17 lets a condominium's recorded declaration of restrictions provide for reasonable assessments to meet authorized expenditures of the management body. It also lets the declaration provide a reasonable method for notice and levy, with each unit assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The assessment procedure is left to the declaration. The sections I retrieved set no statutory annual budget adoption or ratification process, no cap on percentage increases, and no owner-vote trigger for regular assessments. Section 89-9-21 separately covers owner liability for assessments and the assessment lien. It was the next-closest section and is not the one that governs the assessment process. Search results indicate Mississippi has no comprehensive HOA statute for planned communities. Those associations rely on their recorded covenants and bylaws and, if incorporated, the Nonprofit Corporation Act (Title 79, Ch. 11). Those sources are secondary and I did not verify them against the code.",
@@ -258,13 +260,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Miss. Code Ann. \u00a7 89-9-17(5) (Mississippi Condominium Law: declaration of restrictions may provide for reasonable assessments and a reasonable method for notice and levy)",
             "url": "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9",
-            "last_verified": "2026-09-30T23:36:47-07:00",
-            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "3c84b65bff13a2a9b722370ee2aca18c49d59caccb7d71ad3b08e7c30ec2cb06",
             "notes": "Mississippi has no general HOA act, so this applies only to condominiums. Section 89-9-17 lets the recorded declaration provide for reasonable assessments to meet authorized expenditures of the management body, plus a reasonable method for notice and levy. Each unit is assessed in proportion to its fractional interest in the common area unless the declaration says otherwise. The statute sets no special-assessment cap, no separate special-assessment procedure and no member-vote trigger. Those matters are left to the declaration and bylaws. Section 89-9-21 separately makes a reasonable assessment made under the declaration a debt of the owner and sets out lien recording and enforcement. Section 89-9-29 limits an owner's liability for common expenses to amounts assessed under the chapter and the declaration. I could not retrieve the Mississippi legislature's or Secretary of State's official code page, so the URLs are code publishers (Justia, FindLaw). I relied on search-result excerpts, not full-page text. The 89-9-17 excerpts did not show the section's full text.",
@@ -385,13 +389,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-217 (Mississippi Nonprofit Corporation Act) \u2013 Quorum requirements",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-09-30T23:36:47-07:00",
-            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "fe012c13a7b68824b55b2bc828c283b2b225b2cedb01e13c23aba62469cec2de",
             "notes": "Retrieved from Justia's 2025 Mississippi Code, a code publisher. I did not retrieve the official legislative page. Subsection (1) sets a default member-meeting quorum of 10% of the votes entitled to be cast on a matter, unless the articles or bylaws set a higher or lower quorum. Subsections (2) and (3) cover bylaw amendments that lower or raise the quorum. Subsection (4) says that unless one-third or more of the voting power is present in person or by proxy, an annual meeting may vote only on matters described in the meeting notice. Mississippi has no general HOA act. The section reaches HOAs only if they are incorporated as nonprofit corporations, and secondary sources say most are. Condominiums fall under the Condominium Law, Miss. Code \u00a7 89-9-17, which leaves quorums to the declaration. The 2013 Justia page is an older version with the same text. Director board quorum is a separate section, \u00a7 79-11-263.",
@@ -518,22 +524,27 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act), director to act in best interests of corporation; reliance upon others for information; liability of directors",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-09-30T23:36:47-07:00",
-            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
             "notes": "I could not retrieve a page that displays the full text of \u00a7 79-11-267. The URL above is Justia's 2025 chapter index, which lists the section by its title. Only subsection (1) of the section text came through, and only in an introduced bill that re-prints the section (HB 1554, 2025), which is not the law of record. Subsection (1) requires a director to discharge duties, including committee duties, in accordance with his good faith belief that he is acting in the best interests of the corporation. Other Justia pages (\u00a7 79-11-270 and \u00a7 79-11-281) cross-reference \u00a7 79-11-267 as the director standard of conduct. The section title indicates it also covers reliance on others and director liability, which are the usual limits on business-judgment protection. I did not read that text. Mississippi has no section labeled 'business judgment rule' for nonprofits that I could find. For-profit corporations have a separate standard at \u00a7 79-4-8.31, which may not apply to an HOA. I did not confirm whether the HOA is a nonprofit corporation or whether any other HOA-specific statute applies. No official legislature or code-publisher page showing the section text was retrieved.",
             "topic_keys": [
-                "fiduciary/business_judgment"
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-09-30T22:13:40-07:00",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
             "topic_discovery": {
                 "fiduciary/business_judgment": {
                     "confidence": 0.55,
@@ -586,17 +597,104 @@
                             "reason": ""
                         }
                     ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 79-11-267 sets the general standard of conduct for nonprofit corporation directors (good faith belief in the corporation's best interests), reliance on others, limits on liability, and burden of proof. This is the applicable standard of care for directors, including those of HOAs organized as nonprofits."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-267",
+                        "sections_observed": [
+                            "79-11-267"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1864,
+                        "excerpt_opening": "79-11-267. (1) A director shall discharge his duties as a director, including his duties as a member of a committee, in accordance with his good faith belief that he is acting in the best interests of the corporation. (2) Unless he has knowledge or information concerning the matter in question that makes reliance unwarranted, a director is entitled to rely on information, opinions, reports or stat",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 79-11-267 sets the general standard of conduct for nonprofit corporation directors (good faith belief in the corporation's best interests), reliance on others, limits on liability, and burden of proof. This is the applicable standard of care for directors, including those of HOAs organized a"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 79-11-267 sets the director standard of conduct, including good faith and permitted reliance on information, reports, and opinions from officers, counsel, accountants, or committees unless reliance is unwarranted. This addresses informed decision-making and, by implication, the duty to investigate, though it does not use the term 'due diligence'."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-267",
+                        "sections_observed": [
+                            "79-11-267"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1864,
+                        "excerpt_opening": "79-11-267. (1) A director shall discharge his duties as a director, including his duties as a member of a committee, in accordance with his good faith belief that he is acting in the best interests of the corporation. (2) Unless he has knowledge or information concerning the matter in question that makes reliance unwarranted, a director is entitled to rely on information, opinions, reports or stat",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 79-11-267 sets the director standard of conduct, including good faith and permitted reliance on information, reports, and opinions from officers, counsel, accountants, or committees unless reliance is unwarranted. This addresses informed decision-making and, by implication, the duty to inves"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 79-11-267 sets the director standard of conduct for Mississippi nonprofit corporations, which covers HOAs. It states when a director is not liable (subsection 3), puts the burden of proof on the person alleging a violation, and limits liability for charitable organizations. These provisions bear directly on directors' personal liability exposure, though the section does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-267",
+                        "sections_observed": [
+                            "79-11-267"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1864,
+                        "excerpt_opening": "79-11-267. (1) A director shall discharge his duties as a director, including his duties as a member of a committee, in accordance with his good faith belief that he is acting in the best interests of the corporation. (2) Unless he has knowledge or information concerning the matter in question that makes reliance unwarranted, a director is entitled to rely on information, opinions, reports or stat",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 79-11-267 sets the director standard of conduct for Mississippi nonprofit corporations, which covers HOAs. It states when a director is not liable (subsection 3), puts the burden of proof on the person alleging a violation, and limits liability for charitable organizations. These provisions "
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:13:40-07:00",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
             "link_content_hash": "a4b5af3f6bdaf4b0ea88d389c4b935d21f261d855e693bdfc808aa52f99d4504",
             "link_url_status": {
                 "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:13:40-07:00"
+                    "checked_at": "2026-10-02T12:07:11-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -615,15 +713,21 @@
             "url_rewritten_reason": "",
             "citation_corrections": [],
             "nonexistent_sections": [],
-            "split_checked": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T12:17:50-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Miss. Code Ann. \u00a7 79-11-269 (Mississippi Nonprofit Corporation Act \u2013 Conflict of interest transaction)",
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
-            "last_verified": "2026-09-30T23:36:47-07:00",
-            "last_change_check": "2026-09-30T23:36:47-07:00",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "be062af4ffd447622548739a0fda75dda589744c9c03fd6ee1dbcf0767f3b81e",
             "notes": "The section defines a director's direct or indirect interest in a transaction with the corporation. It says such a transaction is not voidable solely because of that interest if one of three conditions is met: (a) disinterested board or committee approval after disclosure, (b) member approval after disclosure, or (c) the transaction was fair to the corporation. Approval by the board or committee requires a majority of the disinterested directors, and a single director cannot approve. It works as a safe harbor and does not flatly prohibit self-dealing. A separate section, \u00a7 79-11-267, covers directors' good-faith duty to act in the corporation's best interests. I found no Mississippi HOA-specific statute on this topic. The section applies to HOAs only when they are incorporated as Mississippi nonprofit corporations. I retrieved only the Justia and FindLaw code-publisher pages, not the Mississippi Legislature's own site. Justia and FindLaw are the sources for this, and the Justia 2024 page is the current version.",
@@ -751,6 +855,1022 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-137",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "17d6a176e2a7046ca92feb0424ef7cf08f8f7ec2d3a576fe30f6ce4570a7d1e0",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section covers articles of incorporation for Mississippi nonprofit corporations, including optional provisions on director indemnification (2)(d) and elimination or limitation of director liability for money damages (4). This directly addresses personal liability exposure, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "17d6a176e2a7046ca92feb0424ef7cf08f8f7ec2d3a576fe30f6ce4570a7d1e0",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-137",
+                        "sections_observed": [
+                            "79-11-137"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2522,
+                        "excerpt_opening": "79-11-137. (1) The articles of incorporation must set forth: (a) A corporate name for the corporation that satisfies the requirements of Section 79-11-157; (b) The period of duration, which may be perpetual; (c) The information required by Section 79-35-5(a); (d) The name and address of each incorporator; (e) If the corporation is incorporated on or after January 1, 2012, the corporation's initial",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers articles of incorporation for Mississippi nonprofit corporations, including optional provisions on director indemnification (2)(d) and elimination or limitation of director liability for money damages (4). This directly addresses personal liability exposure, though it does not men"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "17d6a176e2a7046ca92feb0424ef7cf08f8f7ec2d3a576fe30f6ce4570a7d1e0",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-197",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c0ae48ead46510bb4a25f2fcc8ded683d050708971ea4fdae511f5249ee09ec3",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection (5) expressly allows articles or bylaws to provide that annual or regular member meetings be held solely by internet or other electronic communications technology, with members able to hear or read proceedings, vote, ask questions, and comment. This directly addresses virtual meeting authority for a nonprofit corporation."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "c0ae48ead46510bb4a25f2fcc8ded683d050708971ea4fdae511f5249ee09ec3",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-197",
+                        "sections_observed": [
+                            "79-11-197"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1431,
+                        "excerpt_opening": "79-11-197. (1) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (2) Annual membership meetings may be held in or out of this state at the place stated in or fixed in accordance with the bylaws. If no place is stated in or fixed in accordance with the bylaws, annual meetings shall be held at the corporation's principal o",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (5) expressly allows articles or bylaws to provide that annual or regular member meetings be held solely by internet or other electronic communications technology, with members able to hear or read proceedings, vote, ask questions, and comment. This directly addresses virtual meeting auth"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "c0ae48ead46510bb4a25f2fcc8ded683d050708971ea4fdae511f5249ee09ec3",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-199",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c8c5b9fd65cf0ba93a58961ee820fff1229ae70d53b642d5826811db81e49bb5",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection (6) of \u00a7 79-11-199 expressly allows articles or bylaws to provide that a special meeting of members be held by Internet or other electronic communications technology, with members able to hear the proceedings, vote, pose questions, and comment. This directly addresses authority for virtual meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "c8c5b9fd65cf0ba93a58961ee820fff1229ae70d53b642d5826811db81e49bb5",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-199",
+                        "sections_observed": [
+                            "79-11-199"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2084,
+                        "excerpt_opening": "79-11-199. (1) A corporation with members shall hold a special meeting of members: (a) On call of its board or the person or persons authorized to do so by the articles or bylaws; or (b) If the holders of at least five percent (5%) of the voting power sign, date and deliver to any corporate officer one or more written demands for the meeting describing the purpose or purposes for which it is to be",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (6) of \u00a7 79-11-199 expressly allows articles or bylaws to provide that a special meeting of members be held by Internet or other electronic communications technology, with members able to hear the proceedings, vote, pose questions, and comment. This directly addresses authority for virtua"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "c8c5b9fd65cf0ba93a58961ee820fff1229ae70d53b642d5826811db81e49bb5",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-211",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "27d301fa2aa071e125f47f5df14cbef9f20a2acc8dd6d78d41a6e3683eb86037",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 79-11-211 sets out written ballot rules for member votes without a meeting, covering ballot form, validity thresholds, required solicitation content, and a deadline for return. This falls within mail ballot requirements. It does not address secret ballots or double envelopes, so it only partly covers the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "27d301fa2aa071e125f47f5df14cbef9f20a2acc8dd6d78d41a6e3683eb86037",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-211",
+                        "sections_observed": [
+                            "79-11-211"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1437,
+                        "excerpt_opening": "79-11-211. (1) Except as provided in subsection (5) of this section and unless prohibited or limited by the articles or bylaws, any action which may be taken at any annual or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. (2) A ballot shall: (a) Be in the form of a record; (b) Set forth each pro",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 79-11-211 sets out written ballot rules for member votes without a meeting, covering ballot form, validity thresholds, required solicitation content, and a deadline for return. This falls within mail ballot requirements. It does not address secret ballots or double envelopes, so it only part"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "27d301fa2aa071e125f47f5df14cbef9f20a2acc8dd6d78d41a6e3683eb86037",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-233",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "1aa1b6d54963cec7e542b33df27fd0de3ea880ddca484a0ac459c442eecc0e23",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched section states that directors must be individuals and that the articles or bylaws may prescribe other director qualifications. That addresses candidate qualification rules, though only briefly and without covering disqualification in detail."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "1aa1b6d54963cec7e542b33df27fd0de3ea880ddca484a0ac459c442eecc0e23",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-233",
+                        "sections_observed": [
+                            "79-11-233"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 206,
+                        "excerpt_opening": "79-11-233. All directors must be individuals. The articles or bylaws may prescribe other qualifications for directors. SECTION 63. Section 79-11-235, Mississippi Code of 1972, is brought forward as follows:",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section states that directors must be individuals and that the articles or bylaws may prescribe other director qualifications. That addresses candidate qualification rules, though only briefly and without covering disqualification in detail."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "1aa1b6d54963cec7e542b33df27fd0de3ea880ddca484a0ac459c442eecc0e23",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-255",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "d648d388e41739a52115f7362af515192ee4344335de3118f8f8e04c05f52c4d",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 79-11-255(2) lets a nonprofit corporation's board hold meetings in which directors participate by any communication means allowing simultaneous hearing, and treats them as present in person. That addresses virtual/hybrid board meetings, though it covers board meetings only and not member meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "d648d388e41739a52115f7362af515192ee4344335de3118f8f8e04c05f52c4d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-255",
+                        "sections_observed": [
+                            "79-11-255"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 627,
+                        "excerpt_opening": "79-11-255. (1) The board of directors may hold regular or special meetings in or out of this state. (2) Unless the articles of incorporation or bylaws provide otherwise, the board of directors may permit any or all directors to participate in a regular or special meeting by, or conduct the meeting through the use of, any means of communication by which all directors participating may simultaneousl",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 79-11-255(2) lets a nonprofit corporation's board hold meetings in which directors participate by any communication means allowing simultaneous hearing, and treats them as present in person. That addresses virtual/hybrid board meetings, though it covers board meetings only and not member mee"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "d648d388e41739a52115f7362af515192ee4344335de3118f8f8e04c05f52c4d",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-259",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "78fa50a22ac944f2bd052eaacb69180ac077103f9524c846d1e9d3c34e597759",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section addresses board meeting notice: regular meetings may be held without notice unless the articles or bylaws provide otherwise, and special meetings require at least two days' notice of date, time and place. It does not specify a delivery method, but it squarely covers the notice period requirement."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "78fa50a22ac944f2bd052eaacb69180ac077103f9524c846d1e9d3c34e597759",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-259",
+                        "sections_observed": [
+                            "79-11-259"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 642,
+                        "excerpt_opening": "79-11-259. (1) Unless the articles of incorporation or bylaws provide otherwise, regular meetings of the board of directors may be held without notice of the date, time, place or purpose of the meeting. (2) Unless the articles of incorporation or bylaws provide for a longer or shorter period, special meetings of the board of directors must be preceded by at least two (2) days' notice of the date, ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section addresses board meeting notice: regular meetings may be held without notice unless the articles or bylaws provide otherwise, and special meetings require at least two days' notice of date, time and place. It does not specify a delivery method, but it squarely covers the notice period req"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "78fa50a22ac944f2bd052eaacb69180ac077103f9524c846d1e9d3c34e597759",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-270",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "93bcc5d330bbc4f3cf1f2096ca31d7f53266a2d96c8c70e8033b930d86c51f25",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section sets out personal liability of directors of a nonprofit corporation (the statutory vehicle for most HOAs) for unlawful distributions, including defenses and contribution rights. That is a recognized personal liability exposure for directors, though it does not address D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "93bcc5d330bbc4f3cf1f2096ca31d7f53266a2d96c8c70e8033b930d86c51f25",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-270",
+                        "sections_observed": [
+                            "79-11-270"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 494,
+                        "excerpt_opening": "79-11-270. (1) A director who votes for or assents to a distribution made in violation of Section 79-11-101 et seq. is personally liable to the corporation for the amount of the distribution that exceeds what could have been distributed without violating Section 79-11-101 et seq., if it is established that he did not perform his duties in compliance with Section 79-11-267. In any proceeding commen",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets out personal liability of directors of a nonprofit corporation (the statutory vehicle for most HOAs) for unlawful distributions, including defenses and contribution rights. That is a recognized personal liability exposure for directors, though it does not address D&O insurance."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "93bcc5d330bbc4f3cf1f2096ca31d7f53266a2d96c8c70e8033b930d86c51f25",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-271",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "f878156afdb8e5995229f8ed5cd2ff66be2b38936e85b05e4d5e5488fb26aab7",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Subsection (3) requires the bylaws or board to delegate to an officer responsibility for preparing minutes of directors' and members' meetings and authenticating corporate records, which addresses minutes recording. It does not address availability or inspection of minutes, so coverage is partial."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "f878156afdb8e5995229f8ed5cd2ff66be2b38936e85b05e4d5e5488fb26aab7",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-271",
+                        "sections_observed": [
+                            "79-11-271"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 668,
+                        "excerpt_opening": "79-11-271. (1) A corporation has the officers described in its bylaws or appointed by the board of directors in accordance with the bylaws. (2) A duly appointed officer may appoint one or more officers or assistant officers if authorized by the bylaws or the board of directors. (3) The bylaws or the board of directors shall delegate to one (1) of the officers responsibility for preparing minutes o",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (3) requires the bylaws or board to delegate to an officer responsibility for preparing minutes of directors' and members' meetings and authenticating corporate records, which addresses minutes recording. It does not address availability or inspection of minutes, so coverage is partial."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "f878156afdb8e5995229f8ed5cd2ff66be2b38936e85b05e4d5e5488fb26aab7",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-275",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "52d1cd4d870fee6f8bed51e288622cb534beea98b4aff81e412043806bfdb30c",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section sets the standard of conduct for corporate officers and states that an officer who complies is not liable for actions or omissions, and it puts the burden of proof on the person alleging a violation. This directly addresses personal liability exposure, although it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "52d1cd4d870fee6f8bed51e288622cb534beea98b4aff81e412043806bfdb30c",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-275",
+                        "sections_observed": [
+                            "79-11-275"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1155,
+                        "excerpt_opening": "79-11-275. (1) An officer with discretionary authority shall discharge his duties under that authority, in accordance with his good faith belief that he is acting in the best interests of the corporation. (2) Unless he has knowledge or information concerning the matter in question that makes reliance unwarranted, an officer is entitled to rely on information, opinions, reports or statements, inclu",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets the standard of conduct for corporate officers and states that an officer who complies is not liable for actions or omissions, and it puts the burden of proof on the person alleging a violation. This directly addresses personal liability exposure, although it does not mention D&O in"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "52d1cd4d870fee6f8bed51e288622cb534beea98b4aff81e412043806bfdb30c",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-281",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "db16daaca907cbb42c014eee8490da173cfdbfff8a4d2c1c2cc79bd414e5c2da",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section covers corporate indemnification of directors against liability, including when indemnification is permitted or prohibited and expense advancement. This directly addresses directors' personal liability exposure and its mitigation, though D&O insurance may be in a later subsection not shown."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "db16daaca907cbb42c014eee8490da173cfdbfff8a4d2c1c2cc79bd414e5c2da",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-281",
+                        "sections_observed": [
+                            "79-11-281"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "79-11-281. (1) In this section: (a) \"Director\" means an individual who is or was a director of a corporation or an individual who, while a director of a corporation, is or was serving at the corporation's request as a director, officer, partner, trustee, employee or agent of another foreign or domestic corporation, partnership, joint venture, trust, employee benefit plan or other enterprise. A dir",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers corporate indemnification of directors against liability, including when indemnification is permitted or prohibited and expense advancement. This directly addresses directors' personal liability exposure and its mitigation, though D&O insurance may be in a later subsection not sho"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "db16daaca907cbb42c014eee8490da173cfdbfff8a4d2c1c2cc79bd414e5c2da",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-283",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ec71546da20bb40b331dc2316097f650909158e47b18b05927188b19a693d5c3",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: Section 79-11-283 requires a nonprofit corporation to keep permanent minutes of all member and board meetings and to keep member meeting minutes for the past three years at its principal office. That covers minutes recording and retention, the core of the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "ec71546da20bb40b331dc2316097f650909158e47b18b05927188b19a693d5c3",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-283",
+                        "sections_observed": [
+                            "79-11-283"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1640,
+                        "excerpt_opening": "79-11-283. (1) A corporation shall keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting, and a record of all actions taken by committees of the board of directors as authorized by Section 79-11-265. (2) A corporation shall maintain appropriate accounting records. (3) A corporation or its",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 79-11-283 requires a nonprofit corporation to keep permanent minutes of all member and board meetings and to keep member meeting minutes for the past three years at its principal office. That covers minutes recording and retention, the core of the topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "ec71546da20bb40b331dc2316097f650909158e47b18b05927188b19a693d5c3",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Miss. Code Ann. \u00a7 79-11-287",
+            "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+            "last_verified": "2026-10-02T12:16:58-07:00",
+            "last_change_check": "2026-10-02T12:16:58-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "6951ca123f1abda47e58f08eb240e6d231058e1ddad567b181a7ef7092b17dbe",
+            "notes": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:07:11-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched text covers \u00a7 79-11-287 (inspection and copying rights, including agents, electronic copies, and copy charges) and the adjacent \u00a7 79-11-285 member inspection provisions with notice deadlines. This is a member-requested records disclosure topic, which fits the general disclosures topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:07:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:07:11-07:00",
+                        "verified_url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm",
+                        "content_hash": "6951ca123f1abda47e58f08eb240e6d231058e1ddad567b181a7ef7092b17dbe",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Miss. Code Ann. \u00a7 79-11-287",
+                        "sections_observed": [
+                            "79-11-287"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 905,
+                        "excerpt_opening": "79-11-287. (1) A member's agent or attorney has the same inspection and copying rights as the member the agent or attorney represents. (2) The right to copy records under Section 79-11-285 includes, if reasonable, the right to receive copies. Copies may be provided through an electronic transmission if available and so requested by the member. (3) The corporation may impose a reasonable charge, co",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched text covers \u00a7 79-11-287 (inspection and copying rights, including agents, electronic copies, and copy charges) and the adjacent \u00a7 79-11-285 member inspection provisions with notice deadlines. This is a member-requested records disclosure topic, which fits the general disclosures topic."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T12:07:11-07:00",
+            "link_content_hash": "6951ca123f1abda47e58f08eb240e6d231058e1ddad567b181a7ef7092b17dbe",
+            "link_url_status": {
+                "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1554IN.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T12:07:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         }
     ],
@@ -882,18 +2002,18 @@
             "attempts": 1
         },
         "disclosures/general_disclosures": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-285 (Mississippi Nonprofit Corporation Act) \u2013 Members' right to inspect and copy corporation records; requirements",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-287",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:11:09-07:00",
-            "recheck_after": "2026-10-30T22:11:09-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 2
         },
         "disclosures/resale_disclosure": {
             "status": "no_authority_found",
@@ -910,32 +2030,32 @@
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-211 (Mississippi Nonprofit Corporation Act \u2013 Corporate action taken by ballot without meeting)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-211",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:11:38-07:00",
-            "recheck_after": "2026-10-30T22:11:38-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 2
         },
         "election/candidate_eligibility": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-233 (Qualifications for directors), Mississippi Nonprofit Corporation Act",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-233",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:11:59-07:00",
-            "recheck_after": "2026-10-30T22:11:59-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -1050,18 +2170,18 @@
             "attempts": 1
         },
         "fiduciary/due_diligence": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act): director to act in best interests of corporation; director's reliance upon others for information; liability of directors",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:13:58-07:00",
-            "recheck_after": "2026-10-30T22:13:58-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 2
         },
         "fiduciary/duty_of_loyalty": {
             "status": "admitted",
@@ -1078,32 +2198,32 @@
             "attempts": 1
         },
         "fiduciary/liability_exposure": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-270 (Mississippi Nonprofit Corporation Act \u2013 Liability of director for unlawful distribution)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-281",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:14:28-07:00",
-            "recheck_after": "2026-10-30T22:14:28-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 6
         },
         "fiduciary/standard_of_care": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267 (Mississippi Nonprofit Corporation Act) \u2013 Director to act in best interests of corporation; director's reliance upon others for information; liability of directors",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-267",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:14:43-07:00",
-            "recheck_after": "2026-10-30T22:14:43-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 2
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
@@ -1134,46 +2254,46 @@
             "attempts": 1
         },
         "meetings/minutes_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-283 (Mississippi Nonprofit Corporation Act, recordkeeping requirements)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-283",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:15:14-07:00",
-            "recheck_after": "2026-10-30T22:15:14-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 3
         },
         "meetings/notice_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-259 (Mississippi Nonprofit Corporation Act) \u2013 Notice of regular and special meetings of board of directors",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-259",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:15:29-07:00",
-            "recheck_after": "2026-10-30T22:15:29-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 2
         },
         "meetings/virtual_meetings": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-197(5) (Mississippi Nonprofit Corporation Act, annual membership meeting)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at billstatus.ls.state.ms.us.",
+            "citation_proposed": "Miss. Code Ann. \u00a7 79-11-255",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:15:43-07:00",
-            "recheck_after": "2026-10-30T22:15:43-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:07:11-07:00",
+            "recheck_after": "2026-11-01T11:07:11-08:00",
+            "attempts": 4
         },
         "reserves/disclosures": {
             "status": "no_authority_found",
@@ -1255,7 +2375,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T23:41:02-07:00",
+        "checked_at": "2026-10-02T12:18:48-07:00",
         "healthy": true
     }
 }

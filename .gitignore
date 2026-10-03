@@ -117,3 +117,6 @@ html_dependencies_*
 
 # Cover builder generated assets (per-author/per-project output)
 docs_factory/authorfiles/*/templates/*/cover/
+
+# Large downloaded copy of the New Jersey Legislature statutes file (fetched on demand)
+docs_factory/gendocs/legal_packages/cache/statutes_nj/

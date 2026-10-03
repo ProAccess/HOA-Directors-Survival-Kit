@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Hawaii",
     "version": "0.1",
     "effective_date": "",
-    "last_verified": "2026-09-30T14:30:01-07:00",
-    "next_review_due": "2027-01-01",
+    "last_verified": "2026-10-02T12:29:02-07:00",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-140 (Additions to and alterations of condominium)",
             "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-            "last_verified": "2026-09-30T14:26:35-07:00",
-            "last_change_check": "2026-09-30T14:26:35-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "3ba0d463565b266b05decd875b43c5efa326f506115d1365f450cdab5aae4d1f",
             "notes": "This section covers condominiums only. The board must approve additions or alterations to a unit or common elements, and it may not unreasonably withhold approval. Subsection (b) requires more approvals for material alterations. Approval of nonmaterial alterations is subject to the declaration. The search result snippets also say the declaration may limit the board's ability to approve or condition a proposed alteration. They say the board can always disapprove an alteration it reasonably finds could jeopardize soundness or safety, impair an easement, or interfere with a nonconsenting owner's use or enjoyment. I saw only excerpts of the official page, not the full section text. The planned community chapter (HRS 421J) has no provision creating architectural review authority. It only defines 'declaration' and 'association documents' to include architectural control, so that authority comes from the recorded declaration. I found no provision on architectural approval in the cooperative chapter (HRS 421I), but I did not retrieve that chapter.",
@@ -47,7 +47,22 @@
                         "excerpt_chars": 3986,
                         "excerpt_opening": "514B-140 Additions to and alterations of condominium 514B-141 Tort and contract liability; tolling of limitation period 514B-142 Aging in place or disabled; limitation on liability 514B-143 Insurance 514B-144 Association fiscal matters; assessments for common expenses 514B-145 Association fiscal matters; collection of unpaid assessments from tenants or rental agents 514B-146 Association fiscal mat",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text is only a table of contents that lists the title of \u00a7 514B-140 (Additions to and alterations of condominium) and does not include the section's substantive text. The title suggests the section is relevant to architectural alterations, but the text cannot confirm it grants approval a"
+                        "topic_match_reason": "The fetched text is only a table of contents that lists the title of \u00a7 514B-140 (Additions to and alterations of condominium) and does not include the section's substantive text. The title suggests the section is relevant to architectural alterations, but the text cannot confirm it grants approval a",
+                        "last_change_check": "2026-10-02T18:36:00-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T18:36:00-07:00",
+                            "baseline_content_hash": "3ba0d463565b266b05decd875b43c5efa326f506115d1365f450cdab5aae4d1f",
+                            "current_content_hash": "e36394b92ba2b605b038437fdd0e4b8c97e58c68434c152b0cb6b2ef7d8ccf86",
+                            "words_added": 395,
+                            "words_removed": 347,
+                            "current_excerpt_opening": "\u00a7514B-140 Additions to and alterations of condominium. (a) No unit owner shall do any work that may jeopardize the soundness or safety of the property, reduce the value thereof, or impair any easement, as reasonably determined by the board. (b) Subject to the provisions of the declaration, no unit owner may make or allow any material addition or alteration, or excavate an additional basement or ce",
+                            "ai_review": {
+                                "pair": "3ba0d463565b266b05decd875b43c5efa326f506115d1365f450cdab5aae4d1f|e36394b92ba2b605b038437fdd0e4b8c97e58c68434c152b0cb6b2ef7d8ccf86",
+                                "verdict": "uncertain",
+                                "summary": "The earlier reading holds only the chapter's table of contents and the start of the definitions, with no operative text of \u00a7 514B-140. The later reading holds the section's text, so the two cannot be compared and no change in the law's wording can be identified.",
+                                "at": "2026-10-02T22:36:18-07:00"
+                            }
+                        }
                     },
                     "candidates": [
                         {
@@ -76,13 +91,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:09:48-07:00",
-            "link_content_hash": "3ba0d463565b266b05decd875b43c5efa326f506115d1365f450cdab5aae4d1f",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "e36394b92ba2b605b038437fdd0e4b8c97e58c68434c152b0cb6b2ef7d8ccf86",
             "link_url_status": {
                 "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:09:48-07:00"
+                    "checked_at": "2026-10-02T18:36:01-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -103,13 +118,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-144 (Association fiscal matters; assessments for common expenses)",
             "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-            "last_verified": "2026-09-30T14:26:35-07:00",
-            "last_change_check": "2026-09-30T14:26:35-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "2eaa397b6e83ecce46ad1804f9589ccaeebcc8369fe17d0d7773b20942886e31",
             "notes": "This is the condominium provision. Subsection (a) requires assessments to be based on a budget that the board adopts and distributes or makes available to unit owners at least annually. Subsection (b) says common expenses are assessed against all units under the \u00a7 514B-41 allocations, and caps interest on past-due assessments at 18% per year. The search snippets did not show a specific notice-of-assessment timing rule in this section. For planned communities, HRS \u00a7 421J-9 requires the board to notify members in writing of any increase in regular assessments at least 30 days before the increase. I saw that text only in a 2017 chapter PDF and in other publishers' pages, not on a retrieved section page at capitol.hawaii.gov. Cooperatives (chapter 421I) were not researched. \u00a7 514B-41(b) separately covers when a unit owner's common expense obligation begins. I chose \u00a7 514B-144 as the single best match, but the topic spans several chapters, so this is only a partial match.",
@@ -147,7 +164,22 @@
                         "excerpt_chars": 3986,
                         "excerpt_opening": "514B-144 Association fiscal matters; assessments for common expenses 514B-145 Association fiscal matters; collection of unpaid assessments from tenants or rental agents 514B-146 Association fiscal matters; lien for assessments 514B-147 Association fiscal matters; other liens affecting the condominium 514B-148 Association fiscal matters; budgets and reserves 514B-149 Association fiscal matters; han",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is only a table of contents listing section titles (including the title of 514B-144) and does not contain the substantive text of \u00a7 514B-144 on assessments or their notice requirements."
+                        "topic_match_reason": "The fetched text is only a table of contents listing section titles (including the title of 514B-144) and does not contain the substantive text of \u00a7 514B-144 on assessments or their notice requirements.",
+                        "last_change_check": "2026-10-02T18:36:00-07:00",
+                        "change": {
+                            "detected_at": "2026-10-02T18:36:00-07:00",
+                            "baseline_content_hash": "2eaa397b6e83ecce46ad1804f9589ccaeebcc8369fe17d0d7773b20942886e31",
+                            "current_content_hash": "8d6ddbd89afae8cfd7708e34e16be0cee7bfac0e91d8a3566bf5530431333e9e",
+                            "words_added": 409,
+                            "words_removed": 323,
+                            "current_excerpt_opening": "\u00a7514B-144 Association fiscal matters; assessments for common expenses. (a) Assessments shall be made based on a budget adopted and distributed or made available to unit owners at least annually by the board. (b) Except for assessments under subsections (c), (d), and (e), all common expenses shall be assessed against all the units in accordance with the allocations under section 514B-41. Any past d",
+                            "ai_review": {
+                                "pair": "2eaa397b6e83ecce46ad1804f9589ccaeebcc8369fe17d0d7773b20942886e31|8d6ddbd89afae8cfd7708e34e16be0cee7bfac0e91d8a3566bf5530431333e9e",
+                                "verdict": "uncertain",
+                                "summary": "The earlier reading holds only a table of contents and the opening definitions of chapter 514B, with no text of \u00a7 514B-144 beyond its title. The later reading holds the full operative text of \u00a7 514B-144, so there is nothing in the earlier reading to compare it against and no change can be identified.",
+                                "at": "2026-10-02T22:36:18-07:00"
+                            }
+                        }
                     },
                     "candidates": [
                         {
@@ -169,13 +201,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:10:13-07:00",
-            "link_content_hash": "2eaa397b6e83ecce46ad1804f9589ccaeebcc8369fe17d0d7773b20942886e31",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "8d6ddbd89afae8cfd7708e34e16be0cee7bfac0e91d8a3566bf5530431333e9e",
             "link_url_status": {
                 "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:10:13-07:00"
+                    "checked_at": "2026-10-02T18:36:01-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -196,13 +228,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and replacement reserves), read with \u00a7 514B-144(a)",
             "url": "https://cca.hawaii.gov/reb/files/2019/12/CB1912.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "b486203d5c0e82ee2879b293be5a92cd39540de6ab25e1858eaeb89aa4fd59c6",
             "notes": "This covers condominiums only. \u00a7 514B-148 sets the content of the annual budget that drives assessments (the summary of revenues and expenses, and the replacement reserve requirements). Under subsection (e), a board may not exceed its adopted annual operating budget by more than 20% during the fiscal year unless there is an emergency or a majority of unit owners approve. The 20% cap applies to overspending the budget, not to the size of the annual dues increase. I did not find an owner ratification vote on the budget or a percentage cap on dues increases. I did not retrieve the text of \u00a7 514B-144(a) itself. A Hawaii Real Estate Branch condominium bulletin says that section requires assessments to be based on a budget the board adopts and distributes at least annually. For planned communities, the only assessment-increase provision I found is \u00a7 421J-9, which requires 30 days' written notice of any increase in regular assessments. I saw it only in secondary listings (Onecle) and did not retrieve the official page. I searched nothing for cooperatives (Chapter 421I).",
@@ -227,7 +261,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:10:33-07:00",
                         "verified_url": "https://cca.hawaii.gov/reb/files/2019/12/CB1912.pdf",
-                        "content_hash": "b486203d5c0e82ee2879b293be5a92cd39540de6ab25e1858eaeb89aa4fd59c6",
+                        "content_hash": "022f39f590323a967a581530251d5f7f64f748ca62bcc707fd37fae0d62d0273",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and replacement reserves), read with \u00a7 514B-144(a)",
@@ -241,7 +275,14 @@
                         "excerpt_chars": 3985,
                         "excerpt_opening": "\u00a7514B-148 Association fiscal matters; budgets and reserves. (e) Except in emergency situations or with the approval of a majority of the unit owners, a board may not exceed its total adopted annual operating budget by more than twenty per cent during the fiscal year to which the budget relates. Before imposing or collecting an assessment under this subsection that has not been approved by a majori",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched text covers HRS \u00a7514B-148 on association budgets, including the board's adoption of the annual operating budget and the 20% cap on exceeding it without owner majority approval. This is about the annual assessment process and its owner-vote trigger, so it addresses the topic, though it do"
+                        "topic_match_reason": "The fetched text covers HRS \u00a7514B-148 on association budgets, including the board's adoption of the annual operating budget and the 20% cap on exceeding it without owner majority approval. This is about the annual assessment process and its owner-vote trigger, so it addresses the topic, though it do",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "b486203d5c0e82ee2879b293be5a92cd39540de6ab25e1858eaeb89aa4fd59c6",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings have the same wording. The only differences are a line-break hyphenation in 'association's' and where the capture cuts off: the earlier reading ends with 'The' and the later with 'The Ac'."
+                        }
                     },
                     "candidates": [
                         {
@@ -270,13 +311,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:10:33-07:00",
-            "link_content_hash": "b486203d5c0e82ee2879b293be5a92cd39540de6ab25e1858eaeb89aa4fd59c6",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "022f39f590323a967a581530251d5f7f64f748ca62bcc707fd37fae0d62d0273",
             "link_url_status": {
                 "https://cca.hawaii.gov/reb/files/2019/12/CB1912.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:10:33-07:00"
+                    "checked_at": "2026-10-02T18:36:03-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -297,13 +338,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-148(e) (Association fiscal matters; budgets and replacement reserves)",
             "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "b713083c517aa324af454f85d14c7997534e9717af8320f9cf88a1b83b75b967",
             "notes": "The search excerpt of the official section shows subsection (e). Unless there is an emergency or a majority of unit owners approves, a condominium board may not exceed its adopted annual operating budget by more than 20% during the budget year. Before imposing or collecting an assessment for an extraordinary expense that owners have not approved by majority, the board must adopt a resolution with written findings. The findings must explain why the expense is necessary and why it was not or could not have been reasonably foreseen. The excerpt was truncated, so I did not see the rest of the subsection. This applies to condominium associations under chapter 514B only. For planned community (HOA) associations, HRS 421J has no comparable special-assessment cap or vote requirement. I found only \u00a7 421J-3.5, which requires meeting notice to list any special assessment proposal unless the governing documents already authorize it. That is why I marked governs_topic as partial. Cooperative housing (chapter 421I) was not searched.",
@@ -329,7 +372,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:16:24-07:00",
                         "verified_url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-                        "content_hash": "b713083c517aa324af454f85d14c7997534e9717af8320f9cf88a1b83b75b967",
+                        "content_hash": "0ee0c732e30dfe0629af3fe64de4ec7f885ae57c7de895b8f223d9d5c8768f27",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-148(e) (Association fiscal matters; budgets and replacement reserves)",
@@ -341,7 +384,8 @@
                         "excerpt_chars": 3986,
                         "excerpt_opening": "514B-148 Association fiscal matters; budgets and reserves 514B-149 Association fiscal matters; handling and disbursement of funds 514B-150 Association fiscal matters; audits, audited financial statement 514B-151 Association fiscal matters; lease rent renegotiation 514B-152 Association records; generally 514B-153 Association records; records to be maintained 514B-154 Association records; availabili",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is only a table of contents/index listing section titles (including 514B-148 by title) and notes; it contains no substantive text of subsection (e) or any special assessment authority, process, limits, or vote triggers."
+                        "topic_match_reason": "The fetched text is only a table of contents/index listing section titles (including 514B-148 by title) and notes; it contains no substantive text of subsection (e) or any special assessment authority, process, limits, or vote triggers.",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
                     },
                     "candidates": [
                         {
@@ -391,13 +435,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:16:24-07:00",
-            "link_content_hash": "b713083c517aa324af454f85d14c7997534e9717af8320f9cf88a1b83b75b967",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "0ee0c732e30dfe0629af3fe64de4ec7f885ae57c7de895b8f223d9d5c8768f27",
             "link_url_status": {
                 "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:16:24-07:00"
+                    "checked_at": "2026-10-02T18:36:03-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -418,13 +462,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-104 (Association; powers), Condominium Property Act, Chapter 514B",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
             "notes": "The only code-publisher pages found on hawaiicondolaw.com are whole-chapter PDFs, not pages for a single section. The search results showed the table of contents listing \u00a7514B-104 'Association; powers' and \u00a7514B-105 'Association; limitations on powers'. They did not show the text of \u00a7514B-104, so I could not confirm what it says about fines, rule-making or notice and hearing. The PDF is labeled 2014, so it may not reflect the current text, and later amendments are not confirmed. Hawaii has no single section on the topic of an association being both a business and a mini-government. The closest provisions are the powers and limitations sections, \u00a7514B-104 and \u00a7514B-105, for condominiums. Planned communities are covered by Chapter 421J, which has a similar PDF at https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf. That PDF's content for this topic was not retrieved. Cooperatives (Chapter 421I) were not located on this site.",
@@ -449,7 +495,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:18:02-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "content_hash": "a5b6c9e859a103955203c3cc904168d363e61d38c439f761191eec940d383077",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-104 (Association; powers), Condominium Property Act, Chapter 514B",
@@ -463,7 +509,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-104 Association; powers. (a) Except as provided in section 514B-105, and subject to the provisions of the declaration and bylaws, the association, even if unincorporated, may: (1) Adopt and amend the declaration, bylaws, and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and rrevses ane d collect assessments for common expenses from unit owners, subject to sec",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 514B-104 lists the association's powers: adopting and amending rules and bylaws, levying assessments, hiring agents, litigating, contracting and holding property. These are the corporate and quasi-governmental powers the topic concerns, so the section squarely addresses the business-plus-min"
+                        "topic_match_reason": "Section 514B-104 lists the association's powers: adopting and amending rules and bylaws, levying assessments, hiring agents, litigating, contracting and holding property. These are the corporate and quasi-governmental powers the topic concerns, so the section squarely addresses the business-plus-min",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The differences are capture artifacts: the earlier reading has garbled OCR text in (2) (\"rrevses ane d\") and spacing glitches in (12) and (19), while the later reading has the clean wording (\"reserves and collect\"). Line breaks after paragraph numbers and hyphenation differ, and the two readings are cut off at different points. The operative wording is the same."
+                        }
                     },
                     "candidates": [
                         {
@@ -478,13 +531,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:18:02-07:00",
-            "link_content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "a5b6c9e859a103955203c3cc904168d363e61d38c439f761191eec940d383077",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:18:02-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -505,13 +558,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
             "notes": "The search snippets from the hawaiicondolaw.com chapter 514B PDFs did not show the text of \u00a7514B-148, \u00a7514B-150, \u00a7514B-152 or any other disclosure section, so I cannot confirm what they say. The PDF at the url is labeled 2014, so it may not reflect the current statute, and it is a compilation, not a page for the single section. A law-firm commentary page on the same site says \u00a7514B-148 requires the board's annual budget to include a reserve estimate based on a reserve study. The same site says \u00a7514B-150 requires annual audits for associations with 20 or more units, with copies available to owners. I treated both as pointers only, not as the codified text. I saw nothing on this domain for HRS Chapter 421J (planned communities) or 421I (cooperatives). The other likely candidates are \u00a7514B-152 (records and owner inspection) and \u00a7514B-150 (audit and financial statements). I did not verify their text, so there is no single section I can confirm as the one that governs general disclosures. The topic is therefore marked partial.",
@@ -539,7 +594,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:18:17-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "content_hash": "9a30ac334ac499e1906f584d668681bb236200cddd96d83620576c96375d5a8b",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
@@ -553,7 +608,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-148 Association fiscal matters; budgets and reserves (. a) The budget required under section 514B-144(a) shall include at least the following: (1) The estimated revenues and operating expenses of the association; (2) Information as to whether the budget has been prepared on a cash or accrual basis; (3) The total replacement reserves of the association as of the date of the budget; (4) The es",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched text of HRS \u00a7514B-148 sets out mandatory budget content (revenues, expenses, reserve information, funding method) that the association must provide. This is a required annual financial disclosure, so it fits the general disclosures topic, although the text is truncated."
+                        "topic_match_reason": "The fetched text of HRS \u00a7514B-148 sets out mandatory budget content (revenues, expenses, reserve information, funding method) that the association must provide. This is a required annual financial disclosure, so it fits the general disclosures topic, although the text is truncated.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The operative wording of subsections (a) through (g) is the same in both readings. The differences are PDF extraction artifacts (line breaks after list numbers, a stray space in \"esti mated\", garbled \"oserf rves,e\" versus \"of reserves, and\", and a misplaced period in the heading), plus a slightly different cutoff point in subsection (g)."
+                        }
                     },
                     "candidates": [
                         {
@@ -579,7 +641,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:25:03-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "content_hash": "9a30ac334ac499e1906f584d668681bb236200cddd96d83620576c96375d5a8b",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and reserves)",
@@ -591,7 +653,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-148 Association fiscal matters; budgets and reserves (. a) The budget required under section 514B-144(a) shall include at least the following: (1) The estimated revenues and operating expenses of the association; (2) Information as to whether the budget has been prepared on a cash or accrual basis; (3) The total replacement reserves of the association as of the date of the budget; (4) The es",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7514B-148 requires the association budget to disclose total replacement reserves, estimated required reserves from a reserve study, how they are computed, the amount to be collected, and the funding method (percent funded or cash flow). These are reserve disclosures to members, so the section ad"
+                        "topic_match_reason": "HRS \u00a7514B-148 requires the association budget to disclose total replacement reserves, estimated required reserves from a reserve study, how they are computed, the amount to be collected, and the funding method (percent funded or cash flow). These are reserve disclosures to members, so the section ad",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The operative wording of subsections (a) through (g) is the same in both readings. The differences are PDF extraction artifacts (line breaks after list numbers, a stray space in \"esti mated\", garbled \"oserf rves,e\" versus \"of reserves, and\", and a misplaced period in the heading), plus a slightly different cutoff point in subsection (g)."
+                        }
                     },
                     "candidates": [
                         {
@@ -616,7 +685,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:25:19-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "content_hash": "9a30ac334ac499e1906f584d668681bb236200cddd96d83620576c96375d5a8b",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and reserves)",
@@ -628,7 +697,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-148 Association fiscal matters; budgets and reserves (. a) The budget required under section 514B-144(a) shall include at least the following: (1) The estimated revenues and operating expenses of the association; (2) Information as to whether the budget has been prepared on a cash or accrual basis; (3) The total replacement reserves of the association as of the date of the budget; (4) The es",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7 514B-148 addresses reserve funding levels: subsection (b) requires assessing owners to fund a minimum of fifty percent of estimated replacement reserves (or use a cash flow plan), and subsection (a) covers percent funded calculation methods."
+                        "topic_match_reason": "HRS \u00a7 514B-148 addresses reserve funding levels: subsection (b) requires assessing owners to fund a minimum of fifty percent of estimated replacement reserves (or use a cash flow plan), and subsection (a) covers percent funded calculation methods.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The operative wording of subsections (a) through (g) is the same in both readings. The differences are PDF extraction artifacts (line breaks after list numbers, a stray space in \"esti mated\", garbled \"oserf rves,e\" versus \"of reserves, and\", and a misplaced period in the heading), plus a slightly different cutoff point in subsection (g)."
+                        }
                     },
                     "candidates": [
                         {
@@ -653,7 +729,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:25:33-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "content_hash": "9a30ac334ac499e1906f584d668681bb236200cddd96d83620576c96375d5a8b",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and reserves)",
@@ -665,7 +741,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-148 Association fiscal matters; budgets and reserves (. a) The budget required under section 514B-144(a) shall include at least the following: (1) The estimated revenues and operating expenses of the association; (2) Information as to whether the budget has been prepared on a cash or accrual basis; (3) The total replacement reserves of the association as of the date of the budget; (4) The es",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7 514B-148 governs association budgets and replacement reserves and requires the budget to include estimated replacement reserves based on a reserve study performed by the association, so it addresses reserve study requirements. The fetched text is truncated and does not show the explicit freque"
+                        "topic_match_reason": "HRS \u00a7 514B-148 governs association budgets and replacement reserves and requires the budget to include estimated replacement reserves based on a reserve study performed by the association, so it addresses reserve study requirements. The fetched text is truncated and does not show the explicit freque",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The operative wording of subsections (a) through (g) is the same in both readings. The differences are PDF extraction artifacts (line breaks after list numbers, a stray space in \"esti mated\", garbled \"oserf rves,e\" versus \"of reserves, and\", and a misplaced period in the heading), plus a slightly different cutoff point in subsection (g)."
+                        }
                     },
                     "candidates": [
                         {
@@ -680,13 +763,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:25:33-07:00",
-            "link_content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "9a30ac334ac499e1906f584d668681bb236200cddd96d83620576c96375d5a8b",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:25:33-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -711,13 +794,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-123 (Association meetings; voting; proxies), as reproduced in the hawaiicondolaw.com PDF compilation of HRS Chapter 514B",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "1d4d7df6df02dd4efe4bbb5e5d64955dceb73f5d7c6225c928cb6a84bbd97794",
             "notes": "I found no Hawaii provision for condominiums that requires a secret ballot or a double-envelope mail ballot. The retrieved text of 514B-123 covers only voting by proxy, including that an owner may vote by mail or electronic transmission through a duly executed proxy. It also covers proxy validity requirements. Mail and electronic voting appear to be authorized in 514B-121, which I could not retrieve as section text. A hawaiicondolaw.com update page quotes the 2022 amendment to that section. It says electronic, machine or mail voting may be authorized by the board in its sole discretion, and that the association must verify that each voter is a member or a member's proxy. That page is commentary, not the statute. The URL is a chapter-level PDF, not a page for the single section, and it appears to be a 2014 compilation. It may not show the current text of the section. I did not retrieve the text of HRS 421J or 421I on ballot procedures. I also did not retrieve 414D voting provisions on written ballots.",
@@ -742,7 +827,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:19:13-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "1d4d7df6df02dd4efe4bbb5e5d64955dceb73f5d7c6225c928cb6a84bbd97794",
+                        "content_hash": "1c4be5afa7d484738cbbb3cdf7413297a4d2f54ed110df945dcd5a02321a78e8",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-123 (Association meetings; voting; proxies), as reproduced in the hawaiicondolaw.com PDF compilation of HRS Chapter 514B",
@@ -756,7 +841,14 @@
                         "excerpt_chars": 3998,
                         "excerpt_opening": "\u00a7514B-123 Association meetings; voting; proxies. (a) If only one of several owners of a unit is present at a meeting of the association, that owner is entitled to cast all the votes allocated to that unit. If more than one of the owners is present, the votes allocated to that unit may be cast only in accordance with the agreement of a majority in interest of the owners, unless the declaration or b",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "1d4d7df6df02dd4efe4bbb5e5d64955dceb73f5d7c6225c928cb6a84bbd97794",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings carry the same statutory wording. The differences are line-break and whitespace changes after subsection labels, plus garbled text in the earlier reading (\"meet ofin tghe\", \"thev ote\") that the later reading shows correctly as \"meeting of the\" and \"the vote\". These are capture or extraction artifacts, not changes to the law."
+                        }
                     },
                     "candidates": [
                         {
@@ -771,13 +863,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:19:13-07:00",
-            "link_content_hash": "1d4d7df6df02dd4efe4bbb5e5d64955dceb73f5d7c6225c928cb6a84bbd97794",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "1c4be5afa7d484738cbbb3cdf7413297a4d2f54ed110df945dcd5a02321a78e8",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:19:13-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -798,13 +890,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "HRS \u00a7421J-3 (Planned Community Associations), limit of one board representative per unit. The text was retrieved from a 2014 chapter PDF on hawaiicondolaw.com.",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "ed92a3863cde8f8ae450e6b17d294e52972391dfbb1ada7363b3d7d223390a39",
             "notes": "The retrieved text says there may not be more than one board representative from any one unit owned by anyone other than the master developer or declarant. That is one narrow eligibility limit for planned community associations. I inferred the section number 421J-3 because the sentence sits just before the heading for \u00a7421J-3.5, and the snippet did not show the section heading itself. The URL is a whole-chapter PDF dated 2014, not a page for a single section, so it may be out of date. I did not retrieve the current text of HRS 514B (condominiums) on director qualifications or disqualification, such as felony convictions, co-owners, term limits or self-nomination. I also did not retrieve Chapter 421I (cooperatives). The condominium chapter index on hawaiicondolaw.com lists \u00a7514B-106 'Board; powers and duties' and \u00a7514B-110 'representation on board', but I did not retrieve their text. I found no statute text establishing general candidate qualification or disqualification rules.",
@@ -829,7 +923,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:19:43-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-                        "content_hash": "ed92a3863cde8f8ae450e6b17d294e52972391dfbb1ada7363b3d7d223390a39",
+                        "content_hash": "94e2cb54bfa7fbe1108881afde833a52a3c0c653950b3305cf3c70e54e76189a",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "HRS \u00a7421J-3 (Planned Community Associations), limit of one board representative per unit. The text was retrieved from a 2014 chapter PDF on hawaiicondolaw.com.",
@@ -841,7 +935,14 @@
                         "excerpt_chars": 3993,
                         "excerpt_opening": "\u00a7421J-3 Board of directors. (a) Every member of the board of directors shall be a member of the association. However, a developer may appoint or elect directors pursuant to any special voting rights or power of appointment reserved to the master developer. (b) The board of directors shall be composed of the number and group of persons specified in the association documents. There shall not be more",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7421J-3 requires that every director be an association member (subject to the developer exception) and limits the board to one representative per unit not owned by the master developer or declarant. Both are candidate eligibility qualifications, so the section addresses the topic."
+                        "topic_match_reason": "HRS \u00a7421J-3 requires that every director be an association member (subject to the developer exception) and limits the board to one representative per unit not owned by the master developer or declarant. Both are candidate eligibility qualifications, so the section addresses the topic.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "ed92a3863cde8f8ae450e6b17d294e52972391dfbb1ada7363b3d7d223390a39",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The statutory wording is identical in both readings. The differences are only whitespace and line breaks, a split word ('regu larannual' vs 'regular annual'), and the later reading running slightly longer before cutting off."
+                        }
                     },
                     "candidates": [
                         {
@@ -856,13 +957,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:19:43-07:00",
-            "link_content_hash": "ed92a3863cde8f8ae450e6b17d294e52972391dfbb1ada7363b3d7d223390a39",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "94e2cb54bfa7fbe1108881afde833a52a3c0c653950b3305cf3c70e54e76189a",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:19:43-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -883,13 +984,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-111 (Quorum requirements), Hawaii Nonprofit Corporations Act, as reproduced on hawaiicondolaw.com (2014 PDF)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "6e0da44fb466621b3418c7594ff74401b2ef00ca3eebe230c59a0c5db5dfd41f",
             "notes": "I did not retrieve the text of HRS 514B-123 (Association meetings; voting; proxies). That is the condominium section most likely to govern owner-meeting quorum. I also did not retrieve the planned-community equivalent in chapter 421J. The condo chapter PDFs on hawaiicondolaw.com only showed the table of contents for those sections in the search excerpts. The only quorum text I retrieved is HRS 414D-111(a), which the hawaiicondolaw.com PDF reproduces as a default rule. Unless the chapter, articles, or bylaws set a higher or lower quorum, ten per cent of the votes entitled to be cast on a matter must be represented at a members' meeting. This default applies to incorporated associations. The Old Condo Law 514A PDF notes that chapter 414D may apply where the condominium law has no specific provision. It also says the condominium law prevails in a direct conflict. The 421J PDF excerpts mention written consent of a voting interest equal to a quorum, but I did not retrieve the section that sets the quorum itself. The 414D URL is a whole-chapter PDF, not a single-section page, and it is a 2014 compilation, so it may not reflect the current text. Other retrieved pages on the site are commentary and were not used as sources. The real answer for condominiums and planned communities should be confirmed in 514B-123 and chapter 421J before relying on it.",
@@ -972,13 +1075,15 @@
                     "election/quorum": "2026-09-30T14:27:55-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Condominium Property Act, as reproduced in a 2014 PDF compilation of chapter 514B on hawaiicondolaw.com",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:27:54-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
             "notes": "The pages I retrieved are whole-chapter PDFs, not single-section pages. The 514B-121 text I saw is fragmentary. It requires an annual association meeting and says the meeting notice must state the date, time, place and agenda. I did not retrieve the election-specific timeline provisions for condominiums, which I believe are in 514B-123 (proxies and election notice). The PDFs appear to be a 2014 version, so they may not show the current text. I found no 'first notice / second notice' election scheme in what I retrieved. For planned communities, HRS 421J-4 (per a 2022 legislative update on the same site) requires a board to post notice at least 21 days before distributing proxies that include director elections. The 2014 421J PDF showed 30 days, so that figure is superseded. I did not retrieve 421J-4 as a section page. I did not check Chapter 421I (cooperatives).",
@@ -1005,7 +1110,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:20:50-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+                        "content_hash": "1c76fc26f546f853ff2c7cc6731b3f2ac6b2d2c0c6a33f0fd53415fe147605ff",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Condominium Property Act, as reproduced in a 2014 PDF compilation of chapter 514B on hawaiicondolaw.com",
@@ -1019,7 +1124,14 @@
                         "excerpt_chars": 3989,
                         "excerpt_opening": "\u00a7514B-121 Association meetings. (a) A meeting of the association shall be held at least once each year. (b) Special meetings of the association may be called by the president, a majority of the board, or by a petition to the secretary or managing agent signed by not less than twenty-five per cent of the unit owners as shown in the association\u2019s record of ownership; provided that if the secretary o",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7514B-121 covers association meetings, including the annual meeting and a requirement that notice be given at least fourteen days before any meeting, with delivery methods. This addresses the notice and timeline requirements for holding an election meeting, though the text is truncated and does "
+                        "topic_match_reason": "HRS \u00a7514B-121 covers association meetings, including the annual meeting and a requirement that notice be given at least fourteen days before any meeting, with delivery methods. This addresses the notice and timeline requirements for holding an election meeting, though the text is truncated and does ",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings differ only in capture artifacts: the earlier one has OCR typos ('sepcial', 'expen seacco inrdance') that the later one has as 'special' and 'expense in accordance', and the later one has line breaks after subsection labels. The operative wording, numbers and deadlines are identical."
+                        }
                     },
                     "candidates": [
                         {
@@ -1046,7 +1158,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:24:43-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+                        "content_hash": "1c76fc26f546f853ff2c7cc6731b3f2ac6b2d2c0c6a33f0fd53415fe147605ff",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Hawaii Condominium Property Act. The hawaiicondolaw.com copy is a 2014 version. Current electronic-meeting language added by 2022 Act 62 was not retrieved from a code publisher.",
@@ -1058,7 +1170,14 @@
                         "excerpt_chars": 3989,
                         "excerpt_opening": "\u00a7514B-121 Association meetings. (a) A meeting of the association shall be held at least once each year. (b) Special meetings of the association may be called by the president, a majority of the board, or by a petition to the secretary or managing agent signed by not less than twenty-five per cent of the unit owners as shown in the association\u2019s record of ownership; provided that if the secretary o",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text is the 2014 version of HRS \u00a7514B-121, which covers annual and special meetings and notice requirements but contains no language on virtual, electronic, or hybrid meetings. The 2022 Act 62 electronic-meeting provisions were not retrieved, so the section as fetched does not address th"
+                        "topic_match_reason": "The fetched text is the 2014 version of HRS \u00a7514B-121, which covers annual and special meetings and notice requirements but contains no language on virtual, electronic, or hybrid meetings. The 2022 Act 62 electronic-meeting provisions were not retrieved, so the section as fetched does not address th",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings differ only in capture artifacts: the earlier one has OCR typos ('sepcial', 'expen seacco inrdance') that the later one has as 'special' and 'expense in accordance', and the later one has line breaks after subsection labels. The operative wording, numbers and deadlines are identical."
+                        }
                     },
                     "candidates": [
                         {
@@ -1085,7 +1204,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:27:54-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+                        "content_hash": "1c76fc26f546f853ff2c7cc6731b3f2ac6b2d2c0c6a33f0fd53415fe147605ff",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "HRS \u00a7514B-121 (Association meetings), Hawaii Condominium Property Act, Chapter 514B. The pages I retrieved did not show the operative quorum text, so this is the closest section and not a confirmed match.",
@@ -1099,7 +1218,14 @@
                         "excerpt_chars": 3989,
                         "excerpt_opening": "\u00a7514B-121 Association meetings. (a) A meeting of the association shall be held at least once each year. (b) Special meetings of the association may be called by the president, a majority of the board, or by a petition to the secretary or managing agent signed by not less than twenty-five per cent of the unit owners as shown in the association\u2019s record of ownership; provided that if the secretary o",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text of \u00a7514B-121 covers annual and special meetings and notice requirements. It contains no quorum thresholds for director elections or owner votes. Quorum is addressed in a different section, \u00a7514B-123, so this section does not match the topic."
+                        "topic_match_reason": "The fetched text of \u00a7514B-121 covers annual and special meetings and notice requirements. It contains no quorum thresholds for director elections or owner votes. Quorum is addressed in a different section, \u00a7514B-123, so this section does not match the topic.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings differ only in capture artifacts: the earlier one has OCR typos ('sepcial', 'expen seacco inrdance') that the later one has as 'special' and 'expense in accordance', and the later one has line breaks after subsection labels. The operative wording, numbers and deadlines are identical."
+                        }
                     },
                     "candidates": [
                         {
@@ -1114,13 +1240,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:27:54-07:00",
-            "link_content_hash": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "1c76fc26f546f853ff2c7cc6731b3f2ac6b2d2c0c6a33f0fd53415fe147605ff",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:27:54-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1145,13 +1271,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 421J-13 (Mediation of disputes), Planned Community Associations",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "de983e3f8387d7e5557173842da8be25fe128a34de19c36dd7a68bef0a419757",
             "notes": "Both URLs are whole-chapter PDFs from hawaiicondolaw.com, not single-section pages. The 2014 file is the more recent of the two. I did not confirm that either matches the current codified text. Subsection (a) says that, at the request of any party, a dispute between members and the association, board, manager or other members over the chapter or association documents must first go to mediation. Subsection (b) excludes equitable relief for threatened property damage or safety, assessment collection, personal injury claims, and certain claims over $2,500 where insurance would be unavailable. Subsection (c) says that if mediation is not completed within two months of commencement, no further mediation is required unless the parties agree. Section 421J-10 (as printed in that PDF) also withholds the association's attorneys' fees where an owner mediated first. The pages I retrieved show no certificate of compliance, tolling of limitations, service requirements, or court consideration of refusal to participate, so the topic is only partly covered. For condominiums, HRS 514B-161 (Mediation) and 514B-162 (Arbitration) appear in the 514B PDF table of contents, but I did not retrieve their operative text and cannot confirm what they require. Chapter 421I (cooperatives) was not checked.",
@@ -1176,7 +1304,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:21:07-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-                        "content_hash": "de983e3f8387d7e5557173842da8be25fe128a34de19c36dd7a68bef0a419757",
+                        "content_hash": "c5abecbf951f75e544aeaedb058863926b9ac701f8c65583407cff16b55eb54b",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 421J-13 (Mediation of disputes), Planned Community Associations",
@@ -1188,7 +1316,14 @@
                         "excerpt_chars": 1643,
                         "excerpt_opening": "\u00a7421J-13 Mediation of disputes. (a) At the request of any party, any dispute concerning or involving one or more members and an associa tion, its board of directors, managing agent, manager, or one or more other members relating to the interpretation, application, or enforcement of this chapter or the association documents, shall first be submitted to mediation. (b) Nothing in subsection (a) shall",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, HRS \u00a7421J-13, requires disputes between members and a planned community association to be submitted to mediation at a party's request, with stated exceptions. This is an alternative dispute resolution requirement that applies before litigation."
+                        "topic_match_reason": "The fetched section, HRS \u00a7421J-13, requires disputes between members and a planned community association to be submitted to mediation at a party's request, with stated exceptions. This is an alternative dispute resolution requirement that applies before litigation.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "de983e3f8387d7e5557173842da8be25fe128a34de19c36dd7a68bef0a419757",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The wording of the statute is the same in both readings. The differences are only line-break and whitespace artifacts, such as the \"(b)\" lead-in being split from its text, list numbers on separate lines, and \"associa tion\" or \"ag reed\" being split by stray spaces."
+                        }
                     },
                     "candidates": [
                         {
@@ -1203,13 +1338,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:21:07-07:00",
-            "link_content_hash": "de983e3f8387d7e5557173842da8be25fe128a34de19c36dd7a68bef0a419757",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "c5abecbf951f75e544aeaedb058863926b9ac701f8c65583407cff16b55eb54b",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:21:07-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1230,13 +1365,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers), condominiums",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
             "notes": "The retrieved page is a 2014 PDF of all of chapter 514B, not a page for this one section. Section 514B-104 appears in it. Subsection (a)(11) lets the association levy reasonable fines for violations of the declaration, bylaws or rules. The fines must follow the bylaws. If the bylaws are silent, they must follow a board resolution that sets a fining procedure. That procedure must state the basis for the fine and allow an appeal to the board with notice and an opportunity to be heard. After the fine is paid, the owner may start dispute resolution under sections 514B-161 and 514B-162 or request an administrative hearing. A separate provision in the same text lets the association fine a tenant only after notice to the tenant and the unit owner and an opportunity to be heard. The text I retrieved does not set the specific procedures named in the topic, such as a ten-day advance notice, a written decision, or a stated hearing time and place. Those details are left to the bylaws or a board resolution. The 2014 date means later amendments may not be reflected. I did not retrieve a section-level page for the planned community counterpart in chapter 421J, or any chapter 421I provision on fine procedures. The 421J text I retrieved (\u00a7421J-10) covers attorneys' fees, not fine hearings.",
@@ -1263,7 +1400,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:21:28-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "content_hash": "a5b6c9e859a103955203c3cc904168d363e61d38c439f761191eec940d383077",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers), condominiums",
@@ -1275,7 +1412,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-104 Association; powers. (a) Except as provided in section 514B-105, and subject to the provisions of the declaration and bylaws, the association, even if unincorporated, may: (1) Adopt and amend the declaration, bylaws, and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and rrevses ane d collect assessments for common expenses from unit owners, subject to sec",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The differences are capture artifacts: the earlier reading has garbled OCR text in (2) (\"rrevses ane d\") and spacing glitches in (12) and (19), while the later reading has the clean wording (\"reserves and collect\"). Line breaks after paragraph numbers and hyphenation differ, and the two readings are cut off at different points. The operative wording is the same."
+                        }
                     },
                     "candidates": [
                         {
@@ -1301,7 +1445,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:21:41-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "content_hash": "a5b6c9e859a103955203c3cc904168d363e61d38c439f761191eec940d383077",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers)",
@@ -1313,7 +1457,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-104 Association; powers. (a) Except as provided in section 514B-105, and subject to the provisions of the declaration and bylaws, the association, even if unincorporated, may: (1) Adopt and amend the declaration, bylaws, and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and rrevses ane d collect assessments for common expenses from unit owners, subject to sec",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The differences are capture artifacts: the earlier reading has garbled OCR text in (2) (\"rrevses ane d\") and spacing glitches in (12) and (19), while the later reading has the clean wording (\"reserves and collect\"). Line breaks after paragraph numbers and hyphenation differ, and the two readings are cut off at different points. The operative wording is the same."
+                        }
                     },
                     "candidates": [
                         {
@@ -1339,7 +1490,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:26:10-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "content_hash": "a5b6c9e859a103955203c3cc904168d363e61d38c439f761191eec940d383077",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers): fining power limited to \"reasonable fines\" under bylaws or a board-adopted fining procedure",
@@ -1351,7 +1502,14 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a7514B-104 Association; powers. (a) Except as provided in section 514B-105, and subject to the provisions of the declaration and bylaws, the association, even if unincorporated, may: (1) Adopt and amend the declaration, bylaws, and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and rrevses ane d collect assessments for common expenses from unit owners, subject to sec",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The differences are capture artifacts: the earlier reading has garbled OCR text in (2) (\"rrevses ane d\") and spacing glitches in (12) and (19), while the later reading has the clean wording (\"reserves and collect\"). Line breaks after paragraph numbers and hyphenation differ, and the two readings are cut off at different points. The operative wording is the same."
+                        }
                     },
                     "candidates": [
                         {
@@ -1366,13 +1524,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:26:10-07:00",
-            "link_content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "a5b6c9e859a103955203c3cc904168d363e61d38c439f761191eec940d383077",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:26:10-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1397,13 +1555,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), Hawaii Nonprofit Corporations Act",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:28:13-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "4ebab1988dd3cc456aba47add89601ef147cb84d61daa835f5e6dc96b8a1f6e6",
             "notes": "Hawaii has no section labelled 'business judgment rule'. \u00a7 414D-149 is the codified standard. Subsection (a) requires a director to act in good faith, with the care an ordinarily prudent person in a like position would use, and in a manner the director reasonably believes is in the corporation's best interests. Subsection (b) lets a director rely on reports from officers or employees, counsel or accountants, or board committees. Subsection (c) says a director is not acting in good faith if the director knows something that makes that reliance unwarranted. Subsection (d) says a director is not liable for action taken or not taken if the director complied with the section. Subsection (e) says a director is not a trustee. Subsection (f) protects unpaid directors unless they were grossly negligent. Limits on the protection appear elsewhere in the chapter. Articles may limit director liability, but not for breach of the duty of loyalty, bad faith or intentional misconduct, improper personal benefit, or unlawful distributions (\u00a7\u00a7 414D-150 to 152). Acting through a committee does not by itself show compliance with \u00a7 414D-149. The hawaiicondolaw.com pages are chapter-level PDF compilations, not single-section pages. They appear to be 2014-era reproductions, so I could not confirm that the text matches the current codified version. For condominium associations, \u00a7 514B-106 (not retrieved in full) applies the fiduciary duty and the degree of care and loyalty of a chapter 414D director. The condominium law prevails if it conflicts with chapter 414D.",
@@ -1572,13 +1732,15 @@
                     "fiduciary/business_judgment": "2026-09-30T14:28:21-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-106(a) (Board; powers and duties), which incorporates the chapter 414D standard of loyalty. See also HRS \u00a7 414D-150 (Director conflict of interest).",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
             "notes": "Section 514B-106(a), as shown in the retrieved 514B PDF, says condominium board members and officers owe the association a fiduciary duty. It also says they must exercise the degree of care and loyalty required of a chapter 414D corporate officer or director. The self-dealing rules themselves are in HRS 414D-150, in the separate 414D PDF (alternate URL). That section defines a conflict-of-interest transaction and says it is not voidable if it was fair when entered into or was approved under subsection (b). Approval requires the affirmative vote of a majority of disinterested directors, and the attorney general must approve for a public benefit corporation. 514B-106 does not itself set out detailed conflict procedures. Both URLs are whole-chapter PDFs, not single-section pages. They are dated 2014 editions hosted on hawaiicondolaw.com, a law-firm site that republishes the statute text. They are not an official or current codification, so amendments after 2014 may not be reflected. Planned communities (chapter 421J) were not checked.",
@@ -1665,13 +1827,15 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat \u00a7 514B-106",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
             "notes": "Split on 2026-09-30 from: Haw. Rev. Stat. \u00a7 514B-106(a) (Board; powers and duties), which incorporates the chapter 414D standard of loyalty. See also HRS \u00a7 414D-150 (Director conflict of interest). \u2014 Section 514B-106(a), as shown in the retrieved 514B PDF, says condominium board members and officers owe the association a fiduciary duty. It also says they must exercise the degree of care and loyalty required of a chapter 414D corporate officer or director. The self-dealing rules themselves are in HRS 414D-150, in the separate 414D PDF (alternate URL). That section defines a conflict-of-interest transaction and says it is not voidable if it was fair when entered into or was approved under subsection (b). Approval requires the affirmative vote of a majority of disinterested directors, and the attorney general must approve for a public benefit corporation. 514B-106 does not itself set out detailed conflict procedures. Both URLs are whole-chapter PDFs, not single-section pages. They are dated 2014 editions hosted on hawaiicondolaw.com, a law-firm site that republishes the statute text. They are not an official or current codification, so amendments after 2014 may not be reflected. Planned communities (chapter 421J) were not checked.",
@@ -1695,7 +1859,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:22:41-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
+                        "content_hash": "a109ae654d9d2dfc5b84a55c643c880b75d5e4d2ea05bf9b906b27bf61b8b62c",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat \u00a7 514B-106",
@@ -1707,20 +1871,27 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a7514B-106 Board; powers and dutie. s(a) Except as provided in the declaration, the bylaws, subsection (b), or other provisions of this chapter, the board m acaty in all instances on behalf of the association. In the performance of their duties, officers and members of the board shall owe the association a fiduciary duty and exerci se the degree of care and loyalty required of an officer or directo",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (a) of HRS 514B-106 makes board members and officers owe the association a fiduciary duty and the degree of care and loyalty required of corporate directors under chapter 414D. This is the statutory duty of loyalty. It does not spell out conflict-of-interest or self-dealing rules, but it "
+                        "topic_match_reason": "Subsection (a) of HRS 514B-106 makes board members and officers owe the association a fiduciary duty and the degree of care and loyalty required of corporate directors under chapter 414D. This is the statutory duty of loyalty. It does not spell out conflict-of-interest or self-dealing rules, but it ",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings have the same statutory wording. The earlier one has OCR-style garbling (\"dutie. s(a)\", \"m acaty\", \"exerci se\", \"noti csepdecial\") and a hyphenation break in \"owner-occupied\", and the later one has cleaner text with different line breaks. Both cut off at slightly different points in subsection (f)."
+                        }
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:22:41-07:00",
-            "link_content_hash": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "a109ae654d9d2dfc5b84a55c643c880b75d5e4d2ea05bf9b906b27bf61b8b62c",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:22:41-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1745,13 +1916,15 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-125(a)-(b) (Board meetings; condominiums)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
             "notes": "The page is a hawaiicondolaw.com PDF of the whole of Chapter 514B, not a page for this one section. It is labeled 2014, so it may not include later amendments. A 2022 update on the same site says Act 62 changed \u00a7 514B-125(b) on owner-participation rules, and I did not retrieve the current text of that subsection. The retrieved text of \u00a7 514B-125(a) says all board meetings other than executive sessions are open to all association members. Under (b), a majority of a quorum of the board may adjourn and reconvene in executive session to discuss and vote on four kinds of matters: personnel; litigation in which the association is or may become involved; matters needed to protect the association's attorney-client privilege; and matters needed to protect the association's interests while negotiating contracts, leases and other commercial transactions. The general nature of the business must first be announced in open session. Section 514B-125 also has a provision (in \u00a7 514B-106 per the retrieved text) excluding a board member who is a managing-agent employee from executive sessions about the management contract. The retrieved text does not list executive-session grounds for alleged declaration violations, collection of assessments or member disciplinary hearings, apart from litigation and attorney-client privilege. Planned community associations are covered separately by HRS \u00a7 421J-5(c) at https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf. That section allows executive session only for personnel, litigation and attorney-client privilege. I did not retrieve any provision for cooperative housing (Chapter 421I).",
@@ -1775,7 +1948,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:23:42-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+                        "content_hash": "47eed0434ad91578be9e0007421d9979051a430cd2ea094127c05d940db73a8e",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-125(a)-(b) (Board meetings; condominiums)",
@@ -1787,7 +1960,14 @@
                         "excerpt_chars": 3987,
                         "excerpt_opening": "\u00a7514B-125 Board meetings. (a) All meetings of the board, other than executive sessions, shall be open to all members of the association, and association members who are not on the board may participate in any deliberation or discussion, other than executive sessions, unless a majority of a quorum of the board votes otherwise. (b) The board, with the approval of a majority of a quorum of its member",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7 514B-125(a)-(b) provides that board meetings are open except executive sessions, and lists permitted executive session topics (personnel, litigation, attorney-client privilege, contract negotiations) and the procedure (majority of a quorum approval, announcing the general nature in open sessio"
+                        "topic_match_reason": "HRS \u00a7 514B-125(a)-(b) provides that board meetings are open except executive sessions, and lists permitted executive session topics (personnel, litigation, attorney-client privilege, contract negotiations) and the procedure (majority of a quorum approval, announcing the general nature in open sessio",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings have the same statutory wording. They differ only in whitespace and line breaks around subsection numbers, and the later reading corrects typos from the earlier capture (\"wth tihe\", \"caendlar\", \"commissio nWi. th\")."
+                        }
                     },
                     "candidates": [
                         {
@@ -1802,13 +1982,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:23:42-07:00",
-            "link_content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "47eed0434ad91578be9e0007421d9979051a430cd2ea094127c05d940db73a8e",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:23:42-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1829,13 +2009,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-125 (Board meetings), Condominium Property Act, as reproduced in the 2014 compilation PDF on hawaiicondolaw.com",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
             "notes": "The retrieved page is a 2014 compilation PDF, not a current codification. Section 514B-125(a) in that PDF says board meetings, other than executive sessions, are open to all association members. Non-board members may take part in any deliberation or discussion outside executive sessions, unless a majority of a quorum of the board votes otherwise. A 2022 legislative update on the same site says Act 62 (effective 1/1/2023) later amended 514B-125(b). As amended, the board may establish rules for owner participation, must notify owners only if those rules are amended, and may post them on the association website. I did not retrieve the current text of 514B-125, so the wording above may be out of date. For planned communities, the Chapter 421J compilation PDF on the same site (https://hawaiicondolaw.com/wp-content/uploads/2012/03/Planned-Community-Association-Act-421J.pdf) has a parallel board-meeting provision. I did not retrieve its section number, and it is also an older compilation. I did not retrieve anything on the cooperative law, Chapter 421I.",
@@ -1860,7 +2042,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:23:53-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+                        "content_hash": "47eed0434ad91578be9e0007421d9979051a430cd2ea094127c05d940db73a8e",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-125 (Board meetings), Condominium Property Act, as reproduced in the 2014 compilation PDF on hawaiicondolaw.com",
@@ -1872,7 +2054,14 @@
                         "excerpt_chars": 3987,
                         "excerpt_opening": "\u00a7514B-125 Board meetings. (a) All meetings of the board, other than executive sessions, shall be open to all members of the association, and association members who are not on the board may participate in any deliberation or discussion, other than executive sessions, unless a majority of a quorum of the board votes otherwise. (b) The board, with the approval of a majority of a quorum of its member",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 514B-125(a) provides that board meetings, other than executive sessions, are open to all association members, who may participate in deliberation or discussion unless a majority of a quorum votes otherwise. This directly addresses member rights to attend and speak at open meetings."
+                        "topic_match_reason": "Section 514B-125(a) provides that board meetings, other than executive sessions, are open to all association members, who may participate in deliberation or discussion unless a majority of a quorum votes otherwise. This directly addresses member rights to attend and speak at open meetings.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings have the same statutory wording. They differ only in whitespace and line breaks around subsection numbers, and the later reading corrects typos from the earlier capture (\"wth tihe\", \"caendlar\", \"commissio nWi. th\")."
+                        }
                     },
                     "candidates": [
                         {
@@ -1898,7 +2087,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:24:27-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+                        "content_hash": "47eed0434ad91578be9e0007421d9979051a430cd2ea094127c05d940db73a8e",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-125 (Board meetings)",
@@ -1910,7 +2099,14 @@
                         "excerpt_chars": 3987,
                         "excerpt_opening": "\u00a7514B-125 Board meetings. (a) All meetings of the board, other than executive sessions, shall be open to all members of the association, and association members who are not on the board may participate in any deliberation or discussion, other than executive sessions, unless a majority of a quorum of the board votes otherwise. (b) The board, with the approval of a majority of a quorum of its member",
                         "topic_match": "uncertain",
-                        "topic_match_reason": "The fetched text of HRS 514B-125 covers open board meetings, executive sessions, and Robert's Rules, but the visible portion is cut off and contains no advance notice period or delivery method. The notice requirement may appear in the truncated remainder (the statute has a notice provision, typicall"
+                        "topic_match_reason": "The fetched text of HRS 514B-125 covers open board meetings, executive sessions, and Robert's Rules, but the visible portion is cut off and contains no advance notice period or delivery method. The notice requirement may appear in the truncated remainder (the statute has a notice provision, typicall",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The two readings have the same statutory wording. They differ only in whitespace and line breaks around subsection numbers, and the later reading corrects typos from the earlier capture (\"wth tihe\", \"caendlar\", \"commissio nWi. th\")."
+                        }
                     },
                     "candidates": [
                         {
@@ -1925,13 +2121,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:24:27-07:00",
-            "link_content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "47eed0434ad91578be9e0007421d9979051a430cd2ea094127c05d940db73a8e",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:24:27-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1956,13 +2152,15 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-122 (Association meetings; minutes)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "0d3ab636d98151f7ad3235624f936a077f72105b5fbce3d4d00c2dc307d482c4",
             "notes": "The only codified text I retrieved on hawaiicondolaw.com is a 2014 PDF of the whole of Chapter 514B. It is not a page for the single section. In that PDF, \u00a7514B-122 requires association minutes to be approved at the next regular meeting, or by the board within 60 days if the owners authorize it. Owners must get a copy, or notice that the minutes are available, within 30 days after board approval. Approved minutes must be available within 7 calendar days after approval. Unapproved final drafts must be available within 60 days after the meeting. Owners may offer corrections at an association meeting. The PDF is out of date. The same site's 2022 legislative update says Act 62 (effective 1/1/2023) removed the 60-day deadline for board approval in \u00a7514B-122(a). I did not retrieve the current text of \u00a7514B-122. The provision covers only association (owner) meetings. Board-meeting minutes fall under \u00a7514B-126, and records under \u00a7\u00a7514B-153 and 514B-154. I did not retrieve the text of any of those. For planned communities, \u00a7421J-5 and \u00a7421J-7 cover minutes, including recorded votes, and member access to them. Hawaii has no cooperative-specific minutes provision that I retrieved.",
@@ -1987,7 +2185,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:24:10-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-                        "content_hash": "0d3ab636d98151f7ad3235624f936a077f72105b5fbce3d4d00c2dc307d482c4",
+                        "content_hash": "4234ba966be5f2f25f9b18cfbccfd171cd38dc6ea95f69e2ae3646f341efa122",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-122 (Association meetings; minutes)",
@@ -1999,7 +2197,14 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a7514B-122 Association meetings; minutes. (a) Minutes of meetings of the association shall be approved at the next succeeding regular meeting or by the board, within sixty days after the meeting, if authorized by the owners at an annual meeting. If approved by the board, owners shall be given a copy of the approved minutes or notified of the availability of the minutes within thirty days after appr",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, \u00a7514B-122, deals with association meeting minutes: when they must be approved, when they must be made available to owners, and owners' right to offer corrections. That fits the topic of minutes recording and availability obligations."
+                        "topic_match_reason": "The fetched section, \u00a7514B-122, deals with association meeting minutes: when they must be approved, when they must be made available to owners, and owners' right to offer corrections. That fits the topic of minutes recording and availability obligations.",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "0d3ab636d98151f7ad3235624f936a077f72105b5fbce3d4d00c2dc307d482c4",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The wording is the same in both readings. The differences are line breaks after subsection labels and garbled spacing in the earlier reading (\"meet ofin tghe\", \"thev ote\"), which the later reading shows as \"meeting of the\" and \"the vote\". These are capture and extraction artifacts, not changes to the law."
+                        }
                     },
                     "candidates": [
                         {
@@ -2014,13 +2219,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:24:10-07:00",
-            "link_content_hash": "0d3ab636d98151f7ad3235624f936a077f72105b5fbce3d4d00c2dc307d482c4",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "4234ba966be5f2f25f9b18cfbccfd171cd38dc6ea95f69e2ae3646f341efa122",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:24:10-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2041,13 +2246,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "HRS \u00a7421J-12 (Amendment of association documents when no procedure provided), Chapter 421J, Planned Community Associations, as reproduced on hawaiicondolaw.com",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-            "last_verified": "2026-09-30T14:26:36-07:00",
-            "last_change_check": "2026-09-30T14:26:36-07:00",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
             "last_verified_method": "ai",
             "content_hash": "af10bb8f8cf48f1f15ab809db217277a088a5a322a854b4e203ff853ea2f4863",
             "notes": "The retrieved hawaiicondolaw.com pages are whole-chapter PDFs, not single-section pages, and they appear to be 2014-era compilations, so they may not reflect the current text. I did not retrieve the section that directly covers how a board adopts or amends house or operating rules. That is probably the condominium rules provision in Chapter 514B or HRS 421J-4 for planned communities, but I could not confirm either. The 421J definition of 'association documents' includes rules on use of common areas, architectural control, maintenance of units, use restrictions and assessments. Section 421J-12 therefore says that, where neither the document nor other law sets an amendment procedure, rules can be amended by two-thirds member vote or written consent. It does not apply to documents the board may adopt or amend under their own terms or by law. It also says nothing about board-adopted rule notice periods or member petitions to reverse a rule. Section 421J-3.5 requires meeting notice to state the nature of proposed declaration or bylaw amendments, not rule changes. Condominium amendment and notice provisions in the 514B PDF likewise cover the declaration and bylaws, not rules. No cooperative (421I) text was retrieved.",
@@ -2072,7 +2279,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:25:55-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-                        "content_hash": "af10bb8f8cf48f1f15ab809db217277a088a5a322a854b4e203ff853ea2f4863",
+                        "content_hash": "f81f51d4cd673ad1cbbbcfa88cbb07b5d3601c70889f530a5f9be759e24416b5",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "HRS \u00a7421J-12 (Amendment of association documents when no procedure provided), Chapter 421J, Planned Community Associations, as reproduced on hawaiicondolaw.com",
@@ -2086,7 +2293,14 @@
                         "excerpt_chars": 3023,
                         "excerpt_opening": "\u00a7421J-12 Amendment of association documents when no procedure provided. (a) Whenever an association document provides that it may be amended by the vote of association members at a meeting, the association document may also be amended by the written consent of the same percentage of association members without a meeting. (b) Whenever neither an association document nor any applicable law provide p",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section sets procedural requirements for amending association documents (which include bylaws and rules) when none are provided, covering written consent without a meeting and the vote thresholds (three-fourths for a declaration, two-thirds for other documents). This addresses procedures for ame"
+                        "topic_match_reason": "The section sets procedural requirements for amending association documents (which include bylaws and rules) when none are provided, covering written consent without a meeting and the vote thresholds (three-fourths for a declaration, two-thirds for other documents). This addresses procedures for ame",
+                        "last_change_check": "2026-10-02T22:36:18-07:00",
+                        "baseline_accepted_from": "af10bb8f8cf48f1f15ab809db217277a088a5a322a854b4e203ff853ea2f4863",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-02T22:36:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The statutory wording is the same in both readings. The differences are only capture artifacts: whitespace and line breaks, a split hyphenation ('two -thirds' vs 'two-thirds'), a stray space in 'associa tion' and 'ag reed', and the '(b) ... involving:' line being reordered."
+                        }
                     },
                     "candidates": [
                         {
@@ -2108,13 +2322,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:25:55-07:00",
-            "link_content_hash": "af10bb8f8cf48f1f15ab809db217277a088a5a322a854b4e203ff853ea2f4863",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "f81f51d4cd673ad1cbbbcfa88cbb07b5d3601c70889f530a5f9be759e24416b5",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:25:55-07:00"
+                    "checked_at": "2026-10-02T18:36:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2135,14 +2349,16 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), applied to condominium boards by HRS \u00a7 514B-106(a)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-09-30T14:28:42-07:00",
-            "last_change_check": "2026-09-30T14:28:42-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
+            "last_verified_method": "ai",
             "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
             "notes": "Section 414D-149(a) requires a director to act in good faith. It also requires the care an ordinarily prudent person in a like position would use, and a reasonable belief that the action is in the corporation's best interests. Subsection (b) lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel, accountants or other experts, or a board committee. The director must reasonably believe each is reliable, competent or merits confidence. Subsection (c) says reliance is unwarranted, and so not good faith, if the director knows something that makes it unwarranted. Subsection (d) says a director who complies with the section is not liable. The retrieved text has no explicit duty of 'reasonable inquiry', so the informed-decision requirement comes only indirectly from the prudent-person standard and the limits on reliance. Section 414D-155 sets parallel standards for officers. For condominiums, the retrieved text of HRS 514B-106(a) says board members and officers owe the association a fiduciary duty. It also says they must use the degree of care and loyalty required of a chapter 414D officer or director. Planned community associations would fall under chapter 414D as well, since chapter 421J was not checked here. The pages are hawaiicondolaw.com PDF reproductions of the chapter, labelled 2014 or older, not a single-section page. I could not confirm they reflect the current code. The alternate URL is an older copy of the same chapter.",
             "topic_keys": [
@@ -2234,23 +2450,26 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat \u00a7 414D-149",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-09-30T14:28:44-07:00",
-            "last_change_check": "2026-09-30T14:30:01-07:00",
-            "last_verified_method": "",
-            "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
             "notes": "Split on 2026-09-30 from: Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), applied to condominium boards by HRS \u00a7 514B-106(a) \u2014 Section 414D-149(a) requires a director to act in good faith. It also requires the care an ordinarily prudent person in a like position would use, and a reasonable belief that the action is in the corporation's best interests. Subsection (b) lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel, accountants or other experts, or a board committee. The director must reasonably believe each is reliable, competent or merits confidence. Subsection (c) says reliance is unwarranted, and so not good faith, if the director knows something that makes it unwarranted. Subsection (d) says a director who complies with the section is not liable. The retrieved text has no explicit duty of 'reasonable inquiry', so the informed-decision requirement comes only indirectly from the prudent-person standard and the limits on reliance. Section 414D-155 sets parallel standards for officers. For condominiums, the retrieved text of HRS 514B-106(a) says board members and officers owe the association a fiduciary duty. It also says they must use the degree of care and loyalty required of a chapter 414D officer or director. Planned community associations would fall under chapter 414D as well, since chapter 421J was not checked here. The pages are hawaiicondolaw.com PDF reproductions of the chapter, labelled 2014 or older, not a single-section page. I could not confirm they reflect the current code. The alternate URL is an older copy of the same chapter.",
             "topic_keys": [
                 "fiduciary/business_judgment",
-                "fiduciary/due_diligence"
+                "fiduciary/due_diligence",
+                "fiduciary/standard_of_care"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.75,
-            "discovered_at": "2026-09-30T14:30:01-07:00",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:29:02-07:00",
             "topic_discovery": {
                 "fiduciary/due_diligence": {
                     "confidence": 0.7,
@@ -2265,7 +2484,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:28:44-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                        "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
+                        "content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat \u00a7 414D-149",
@@ -2277,7 +2496,8 @@
                         "excerpt_chars": 3983,
                         "excerpt_opening": "\u00a7414D-149 General standards for directors. (a) A director shall discharge the director\u2019s duties as a director, including the director\u2019s duties as a member of a committee: (1) In good faith; (2) With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) In a manner the director reasonably believes to be in the best interests of the corporation.",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7 414D-149 sets the general director standard of care (ordinarily prudent person, good faith) and addresses reliance on information, reports and experts, including that reliance is unwarranted when the director has contrary knowledge. This bears on the duty to be informed and make informed decis"
+                        "topic_match_reason": "HRS \u00a7 414D-149 sets the general director standard of care (ordinarily prudent person, good faith) and addresses reliance on information, reports and experts, including that reliance is unwarranted when the director has contrary knowledge. This bears on the duty to be informed and make informed decis",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
                     },
                     "candidates": []
                 },
@@ -2294,7 +2514,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:30:01-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                        "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
+                        "content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), Hawaii Nonprofit Corporations Act. Condominium boards are tied to it by HRS \u00a7 514B-106(a).",
@@ -2308,7 +2528,8 @@
                         "excerpt_chars": 3983,
                         "excerpt_opening": "\u00a7414D-149 General standards for directors. (a) A director shall discharge the director\u2019s duties as a director, including the director\u2019s duties as a member of a committee: (1) In good faith; (2) With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) In a manner the director reasonably believes to be in the best interests of the corporation.",
                         "topic_match": "yes",
-                        "topic_match_reason": "HRS \u00a7 414D-149 sets the general standards for directors (good faith, ordinary prudence, reasonable belief in the corporation's best interests, and reliance on reports and experts). These are the standards underlying business judgment protection, and subsection (c) on lack of good faith speaks to its"
+                        "topic_match_reason": "HRS \u00a7 414D-149 sets the general standards for directors (good faith, ordinary prudence, reasonable belief in the corporation's best interests, and reliance on reports and experts). These are the standards underlying business judgment protection, and subsection (c) on lack of good faith speaks to its",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
                     },
                     "candidates": [
                         {
@@ -2326,17 +2547,47 @@
                             "reason": ""
                         }
                     ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: HRS \u00a7 414D-149(a) sets the director standard of care: good faith, the care an ordinarily prudent person in a like position would exercise, and a reasonable belief that the action serves the corporation's best interests. This is the duty-of-care standard the topic describes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:29:02-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:29:02-07:00",
+                        "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
+                        "content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Haw. Rev. Stat. \u00a7 414D-149",
+                        "sections_observed": [
+                            "414D-149"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3983,
+                        "excerpt_opening": "\u00a7414D-149 General standards for directors. (a) A director shall discharge the director\u2019s duties as a director, including the director\u2019s duties as a member of a committee: (1) In good faith; (2) With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) In a manner the director reasonably believes to be in the best interests of the corporation.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "HRS \u00a7 414D-149(a) sets the director standard of care: good faith, the care an ordinarily prudent person in a like position would exercise, and a reasonable belief that the action serves the corporation's best interests. This is the duty-of-care standard the topic describes.",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:30:01-07:00",
-            "link_content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:30:01-07:00"
+                    "checked_at": "2026-10-02T18:36:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2367,14 +2618,16 @@
                     "Haw. Rev. Stat \u00a7 414D-149"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         },
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-149(f) (Hawaii Nonprofit Corporations Act, director standards of conduct; unpaid-director limitation of liability)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-09-30T14:29:12-07:00",
-            "last_change_check": "2026-09-30T14:29:12-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
+            "last_verified_method": "ai",
             "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
             "notes": "hawaiicondolaw.com only offered whole-chapter PDFs labeled 2014. I found no single-section page, and the PDFs may not show the current text. The retrieved excerpt has the operative language but not the section heading or number. The text says a director is not liable for actions taken in compliance with the section. It also says a director serving without remuneration is not liable for damage, injury, or loss unless grossly negligent. I took the number 149 from my own knowledge, not from the page, so please verify it. The excerpt is also how I identified the related provisions below. The same site's 514B PDF has a condominium association power to provide for indemnification of officers, board, committee members and agents, and to maintain directors' and officers' liability insurance. I could not confirm that section's number from the excerpt. It also has \u00a7 514B-106, which sets out the board's and officers' duties to the association. The 414D immunity applies to nonprofit-corporation associations. Condominium associations are covered by chapter 514B, and planned communities by chapter 421J. No single section covers both personal liability and D&O insurance, so the topic is only partly governed.",
             "topic_keys": [
@@ -2398,7 +2651,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T14:29:12-07:00",
                         "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-                        "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
+                        "content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "Haw. Rev. Stat. \u00a7 414D-149(f) (Hawaii Nonprofit Corporations Act, director standards of conduct; unpaid-director limitation of liability)",
@@ -2410,7 +2663,8 @@
                         "excerpt_chars": 3983,
                         "excerpt_opening": "\u00a7414D-149 General standards for directors. (a) A director shall discharge the director\u2019s duties as a director, including the director\u2019s duties as a member of a committee: (1) In good faith; (2) With the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) In a manner the director reasonably believes to be in the best interests of the corporation.",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
                     },
                     "candidates": [
                         {
@@ -2425,13 +2679,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T14:29:12-07:00",
-            "link_content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
             "link_url_status": {
                 "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T14:29:12-07:00"
+                    "checked_at": "2026-10-02T18:36:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2458,6 +2712,166 @@
                     "Haw. Rev. Stat. \u00a7 414D-149(f) (Hawaii Nonprofit Corporations Act, director standards of conduct; unpaid-director limitation of liability)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Haw. Rev. Stat. \u00a7 514B-154.5",
+            "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "d7785d3daed512287793de92f53a4a6815025adf5a59197e2d6a30d3d1b8971b",
+            "notes": "Found by reading the whole document at hawaiicondolaw.com.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:23:52-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: HRS \u00a7 514B-154.5 requires associations to make documents available to unit owners and their agents, expressly including financial and other records detailed enough to comply with requests for information and disclosures related to the resale of units, plus the declaration, bylaws, house rules, and public reports. This addresses documents needed at resale."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:23:52-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:23:52-07:00",
+                        "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
+                        "content_hash": "d7785d3daed512287793de92f53a4a6815025adf5a59197e2d6a30d3d1b8971b",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Haw. Rev. Stat. \u00a7 514B-154.5",
+                        "sections_observed": [
+                            "514B-154.5"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3971,
+                        "excerpt_opening": "\u00a7514B-154.5 Association documents to be provided. (a) Notwithstanding any other provision in the declaration, bylaws, or house rules, if any, the following documents, records, and information, whether maintained, kept, or required to be provided pursuant to this section or section 514B-152, 514B153, or 514B-154, shall be made available to any unit owner and the owner\u2019s authorized agents by the man",
+                        "topic_match": "yes",
+                        "topic_match_reason": "HRS \u00a7 514B-154.5 requires associations to make documents available to unit owners and their agents, expressly including financial and other records detailed enough to comply with requests for information and disclosures related to the resale of units, plus the declaration, bylaws, house rules, and p",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "d7785d3daed512287793de92f53a4a6815025adf5a59197e2d6a30d3d1b8971b",
+            "link_url_status": {
+                "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T18:36:05-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Haw. Rev. Stat. \u00a7 414D-311",
+            "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
+            "last_verified": "2026-10-02T22:36:08-07:00",
+            "last_change_check": "2026-10-02T22:36:08-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "16dca0ec219812a4e073f300ce14e7f7d8c385bc80316aa3cce2c8de07a9d6cb",
+            "notes": "Found by reading the whole document at hawaiicondolaw.com.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-02T12:29:02-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: HRS \u00a7 414D-311 sets a priority rule: if the nonprofit corporation chapter conflicts with chapters 421J (planned community associations), 514A, 514B, or 514E, those chapters control. This is a statutory hierarchy provision relevant to HOA governance, though it covers only part of the full order (statutes, CC&Rs, bylaws, rules)."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T12:29:02-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T12:29:02-07:00",
+                        "verified_url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
+                        "content_hash": "16dca0ec219812a4e073f300ce14e7f7d8c385bc80316aa3cce2c8de07a9d6cb",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Haw. Rev. Stat. \u00a7 414D-311",
+                        "sections_observed": [
+                            "414D-311"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2597,
+                        "excerpt_opening": "\u00a7414D-311 Superseding chapters. In the event of any conflict between the provisions of this chapter and the provisions of chapter 421J, 514A, 514B, or 514E, the provisions of chapter 421J, 514A, 514B, or 514E shall supersede and control the provisions of this chapter. PART XVII. TRANSITION PROVISIONS \u00a7414D-321 Application to existing domestic corporations. This chapter applies to all domestic corp",
+                        "topic_match": "yes",
+                        "topic_match_reason": "HRS \u00a7 414D-311 sets a priority rule: if the nonprofit corporation chapter conflicts with chapters 421J (planned community associations), 514A, 514B, or 514E, those chapters control. This is a statutory hierarchy provision relevant to HOA governance, though it covers only part of the full order (stat",
+                        "last_change_check": "2026-10-02T18:36:00-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-02T18:36:00-07:00",
+            "link_content_hash": "16dca0ec219812a4e073f300ce14e7f7d8c385bc80316aa3cce2c8de07a9d6cb",
+            "link_url_status": {
+                "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-02T18:36:05-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "secondary"
         }
     ],
@@ -2561,18 +2975,18 @@
             "attempts": 1
         },
         "corp_structure/governing_hierarchy": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Hawaii Revised Statutes Chapter 514B (Condominium Property Act), as reproduced on hawaiicondolaw.com. I could not confirm which section sets the priority order.",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at hawaiicondolaw.com.",
+            "citation_proposed": "Haw. Rev. Stat. \u00a7 414D-311",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T14:17:50-07:00",
-            "recheck_after": "2026-10-30T14:17:50-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:29:02-07:00",
+            "recheck_after": "2026-11-01T11:29:02-08:00",
+            "attempts": 2
         },
         "corp_structure/quasi_government": {
             "status": "admitted",
@@ -2603,18 +3017,18 @@
             "attempts": 1
         },
         "disclosures/resale_disclosure": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Hawaii Revised Statutes Chapter 514B (Condominium Property Act). The specific resale-disclosure section could not be confirmed from the retrieved excerpts.",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at hawaiicondolaw.com.",
+            "citation_proposed": "Haw. Rev. Stat. \u00a7 514B-154.5",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T14:18:54-07:00",
-            "recheck_after": "2026-10-30T14:18:54-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:23:52-07:00",
+            "recheck_after": "2026-11-01T11:23:52-08:00",
+            "attempts": 2
         },
         "election/ballot_requirements": {
             "status": "admitted",
@@ -2799,18 +3213,18 @@
             "attempts": 1
         },
         "fiduciary/standard_of_care": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Haw. Rev. Stat. \u00a7 514B-106(a) (Board; powers and duties), which requires officers and board members to owe the association a fiduciary duty and to exercise the degree of care and loyalty required of a chapter 414D corporate officer or director",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at hawaiicondolaw.com.",
+            "citation_proposed": "Haw. Rev. Stat. \u00a7 414D-149",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T14:23:29-07:00",
-            "recheck_after": "2026-10-30T14:23:29-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-02T12:29:02-07:00",
+            "recheck_after": "2026-11-01T11:29:02-08:00",
+            "attempts": 2
         },
         "meetings/executive_session": {
             "status": "admitted",
@@ -2954,7 +3368,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-30T14:30:03-07:00",
+        "checked_at": "2026-10-02T23:09:21-07:00",
         "healthy": true
     },
     "source_discovery": {

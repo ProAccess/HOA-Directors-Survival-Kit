@@ -1,0 +1,119 @@
+47-23-2.1. Liability of director, trustee, committee member, or officer serving without compensation.No director, trustee, committee member, or officer serving without compensation, other than reimbursement for actual expenses, of any corporation organized under this chapter or under similar laws of another state, or any hospital organized pursuant to chapter 34-8, 34-9, or 34-10 is liable, and no cause of action may be brought, for damages resulting from the exercise of judgment or discretion in connection with the duties or responsibilities of such director, trustee, committee member, or officer while acting in an official capacity as such director, trustee, committee member, or officer, unless the act or omission involved willful or wanton misconduct. The immunity provided by this section applies to any member of an advisory board, serving without compensation, other than reimbursement for actual expenses, of any corporation described by this section. Source: SL 1987, ch 343, § 1; SL 2006, ch 230, § 1; SL 2016, ch 221, § 5.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2083463Normal {
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-top: 0;
+margin-left: 0;
+margin-right: 0;
+margin-bottom: .001pt;
+}
+span.s2083463SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2083463CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2083463Statute {
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-top: 0;
+margin-left: 0;
+margin-right: 0;
+margin-bottom: .001pt;
+}
+span.s2083463DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2083463000000 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2083463DefaultParagraphFont-000001 {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2083463SCL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+47-23-3. Members' meetings--Time and place. Meetings of members of a corporation may be held via electronic communication or at such place, either within or without this state, as may be provided in the articles or bylaws. In the absence of any such provision, all meetings shall be held at the registered office of the corporation in this state, unless a special meeting is called and held electronically pursuant to § 47-23-5. Source: SDC 1939, §§ 11.1301, 11.1408; SL 1965, ch 24, § 15; SL 2021, ch 195, § 2, eff. Mar. 3, 2021.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2069303Normal {
+margin-top: 0;
+margin-bottom: 0;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069303SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069303CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2069303Normal-000000 {
+margin-top: 0;
+margin-bottom: 0;
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069303DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069303000001 {
+font-size: 12pt;
+font-style: n
