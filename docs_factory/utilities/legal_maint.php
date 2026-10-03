@@ -2755,13 +2755,16 @@ function looksLikeBillOrSessionLaw(string $url, string $text): bool
 {
     if (urlPathLooksLikeBill($url)) return true;
 
-    $head = strtoupper(mb_substr(ltrim($text), 0, 2000));
+    // Ohio's section pages name the enacting bill in a "Latest Legislation:" line under the heading.
+    $head = (string)preg_replace('/Latest Legislation:?\s*[^\n]*/i', ' ', mb_substr(ltrim($text), 0, 2000), 1);
+    $head = strtoupper($head);
     foreach (
         [
             'HOUSE BILL',
             'SENATE BILL',
             'ASSEMBLY BILL',
             'A BILL FOR AN ACT',
+            'A BILL TO BE ENTITLED',
             'BE IT ENACTED',
             'AN ACT CONCERNING',
             'AN ACT RELATING TO',
@@ -8541,7 +8544,7 @@ function citedSectionHeadingRegex(string $token, bool $lineAnchored, string $jKe
     // to match anywhere in a subject containing any invalid UTF-8 byte.
     // The code prefixes a state's pages print (IC, NRS, ...) come from its citation profile.
     return '/' . $prefix . '(?:(?:' . citationHeadingPrefixAlternation($jKey) . '(?i:Sec(?:tion)?)\.?|§)\s*)?'
-        . $escaped . '[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
+        . $escaped . '[.:]?(?:\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/';
 }
 
 /**
@@ -8563,7 +8566,7 @@ function sectionHeadingTokenAt(string $text, string $jKey = ''): string
 {
     $probe = ltrim($text);
     if ($probe === '') return '';
-    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
+    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)[.:]?(?:\s+[A-Z]|\s*\|\s*[A-Z]|\s*\([a-z0-9]{1,3}\)|\s*(?:\r?\n|$))/', $probe, $m)) {
         return '';
     }
     // A page footer like "Generated 10.20.2025" is a date, not the next section. poppler reads it
@@ -14098,6 +14101,8 @@ switch ($action) {
                         ], array_filter((array)($node['evidence'] ?? []), 'is_array'))),
                         'sources' => (int)($citing[$key]['any'] ?? 0),
                         'sources_only' => (int)($citing[$key]['only'] ?? 0),
+                        'text_pages' => array_values(array_filter((array)($node['text_pages'] ?? []), 'is_string')),
+                        'text_pages_by' => (string)($node['text_pages_by'] ?? ''),
                         'status' => (string)($claims[$key]['status'] ?? ''),
                         'status_plain' => array_values((array)($claims[$key]['plain'] ?? [])),
                     ];
@@ -14122,9 +14127,23 @@ switch ($action) {
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $decision = (string)($params['decision'] ?? '');
-            if (!$jKey || !in_array($decision, ['accept', 'remove_act', 'withdraw', 'add_act'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
+            if (!$jKey || !in_array($decision, ['accept', 'remove_act', 'withdraw', 'add_act', 'set_text_pages'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
             require_once __DIR__ . '/regime_registry.php';
 
+            if ($decision === 'set_text_pages') {
+                require_once __DIR__ . '/document_ingest.php';
+                $actKey = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['act_key'] ?? ''));
+                $parsed = regimeParseTextPages((string)($params['text_pages'] ?? ''));
+                if ($actKey === '' || empty($parsed['ok'])) jsonExit(['error' => $actKey === '' ? 'Missing act.' : $parsed['message']], 422);
+                foreach ($parsed['urls'] as $pageUrl) {
+                    if (!documentIngestUrlAllowed($pageUrl)) jsonExit(['error' => '"' . mb_substr($pageUrl, 0, 80) . '" is not a public web page this site can read.'], 422);
+                }
+                $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
+                $saved = regimeSetTextPages($jKey, $actKey, $parsed['urls'], $who);
+                if (empty($saved['ok'])) jsonExit(['error' => $saved['message']], 422);
+                appendAuditLog('regimeTextPagesSetByPerson', ['jurisdiction' => $jKey, 'act' => $actKey, 'by' => $who, 'pages' => $parsed['urls']]);
+                jsonExit($saved);
+            }
             if ($decision === 'add_act') {
                 $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
                 $added = regimeAddAct($jKey, [
@@ -15255,7 +15274,8 @@ switch ($action) {
                         $savedSources += count((array)($docReport['admitted'] ?? []));
                         $spentInputTokens += (int)($docReport['usage']['input_tokens'] ?? 0);
                         $spentOutputTokens += (int)($docReport['usage']['output_tokens'] ?? 0);
-                        $ingestSpentUsd += estimateAiSpendUsd((int)($docReport['usage']['input_tokens'] ?? 0), (int)($docReport['usage']['output_tokens'] ?? 0), 0, (string)$client->resolveEffectiveModel());
+                        $spentSearches += (int)($docReport['usage']['search_requests'] ?? 0);
+                        $ingestSpentUsd += estimateAiSpendUsd((int)($docReport['usage']['input_tokens'] ?? 0), (int)($docReport['usage']['output_tokens'] ?? 0), (int)($docReport['usage']['search_requests'] ?? 0), (string)$client->resolveEffectiveModel());
                         if (!empty($docReport['admitted'])) $reportDiscoveryProgress((string)$docReport['message']);
                     }
                 }

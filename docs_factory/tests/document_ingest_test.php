@@ -73,8 +73,14 @@ $check('an unreachable AI stops at the first section', $down['unavailable'] === 
 
 echo "\nD: judgments are kept, so nothing is paid for twice\n";
 $calls = ['classify' => 0, 'confirm' => 0];
-$countingClassify = static function (string $c, string $t, array $topics) use (&$calls, $classify): array { $calls['classify']++; return $classify($c, $t, $topics); };
-$countingConfirm = static function (array $topic, string $c, string $t) use (&$calls, $confirm): array { $calls['confirm']++; return $confirm($topic, $c, $t); };
+$countingClassify = static function (string $c, string $t, array $topics) use (&$calls, $classify): array {
+    $calls['classify']++;
+    return $classify($c, $t, $topics);
+};
+$countingConfirm = static function (array $topic, string $c, string $t) use (&$calls, $confirm): array {
+    $calls['confirm']++;
+    return $confirm($topic, $c, $t);
+};
 $first = documentIngestJudge($fresh, $sections, $definitions, $wanted, 'Ind. Code', $countingClassify, $countingConfirm, $contains);
 $check('first read: one reading per section, one confirmation per proposal', $calls === ['classify' => 2, 'confirm' => 4], json_encode($calls));
 $calls = ['classify' => 0, 'confirm' => 0];
@@ -116,9 +122,10 @@ $failedOld = $first['doc'];
 $failedOld['sections']['32-25.5-3-2']['topics']['meetings/notice_requirement']['admission'] = ['ok' => false, 'at' => date('c', time() - 40 * 86400), 'reason' => 'x'];
 $check('and is tried again after the wait', count(sectionIndexAdmissionOwed($failedOld, $wanted)) === 1);
 
-$small = ['read_at' => date('c'), 'designation' => 'RCW', 'sections' => [], 'too_few' => 1];
+$small = ['read_at' => date('c'), 'designation' => 'RCW', 'sections' => [], 'too_few' => 1, 'contents_checked' => true];
 $check('a contents page with too few sections owes nothing at first', sectionIndexOwesWork($small, ['a/b'], ['a/b']) === false);
 $check('and is looked at again after a year', sectionIndexOwesWork(['read_at' => date('c', time() - 400 * 86400)] + $small, ['a/b'], ['a/b']) === true);
+$check('one recorded before contents lists could be read is looked at once more', sectionIndexOwesWork(['contents_checked' => null] + $small, ['a/b'], ['a/b']) === true);
 
 echo "\nF2: a section already judged in another document is not judged again\n";
 $mirror = sectionIndexMergeDocument([], $sections, 'Ind. Code', '2026-10-01T00:00:00-07:00');
@@ -194,6 +201,8 @@ file_put_contents($dir . '/rules.json', json_encode(['jurisdiction' => $jKey, 's
     ['citation' => 'CRS 7-121-101', 'url' => 'https://y.gov/olls/crs2015-title-07.pdf'],
     ['citation' => 'CRS 7-121-102', 'url' => 'https://y.gov/olls/crs2024-title-07.pdf'],
     ['citation' => 'NRS 116.5', 'url' => 'https://X.gov/NRS-116.html'],
+    ['citation' => 'ORS 94.700', 'url' => 'https://x.gov/rejected-act.pdf', 'admission_status' => 'rejected'],
+    ['citation' => 'ORS 94.710', 'url' => 'https://x.gov/bills/2023/hb267.pdf'],
 ]]));
 $found = documentIngestCandidates($jKey, 'system');
 $byUrl = array_column($found, 'sources', 'url');
@@ -201,9 +210,135 @@ $check('anchors on one page are one document, and a different letter case is the
 $check('it is counted once per citing source, not once per link', ($byUrl['https://x.gov/NRS-116.html'] ?? 0) === 4, json_encode($found));
 $check('of one page under several years, only the newest is read', isset($byUrl['https://y.gov/olls/crs2024-title-07.pdf']) && !isset($byUrl['https://y.gov/olls/crs2015-title-07.pdf']), json_encode($found));
 $check('an archived PDF is not a candidate', !in_array('https://x.gov/archive/2003ors094.pdf', array_column($found, 'url'), true));
+$check('a rejected source is not a candidate', !in_array('https://x.gov/rejected-act.pdf', array_column($found, 'url'), true));
+$check('a bill is not a candidate', !in_array('https://x.gov/bills/2023/hb267.pdf', array_column($found, 'url'), true));
 array_map('unlink', glob($dir . '/*') ?: []);
 @rmdir($dir);
 @rmdir(dirname($dir));
+
+echo "\nH: a contents list is read through the pages it links to\n";
+$base = 'https://codes.example.gov/code/chapter-5311';
+$check('a relative link resolves beside the page', documentIngestResolveUrl($base, 'section-5311.081') === 'https://codes.example.gov/code/section-5311.081', documentIngestResolveUrl($base, 'section-5311.081'));
+$check('a root-relative link resolves on the host', documentIngestResolveUrl($base, '/ohio/section-5311.01#top') === 'https://codes.example.gov/ohio/section-5311.01');
+$check('a parent link resolves', documentIngestResolveUrl($base, '../other/s-1') === 'https://codes.example.gov/other/s-1', documentIngestResolveUrl($base, '../other/s-1'));
+$check('a query link keeps its query', documentIngestResolveUrl('https://x.gov/a/b.php?c=1', 'show?id=9') === 'https://x.gov/a/show?id=9');
+$check('a mailto or script link is not an address', documentIngestResolveUrl($base, 'mailto:a@b.c') === '' && documentIngestResolveUrl($base, 'javascript:void(0)') === '');
+
+$check('a label gives its number and title', documentIngestEntryParts('us/oh', 'Section 5311.081 | Powers and duties of board of directors.') === ['5311.081', 'Powers and duties of board of directors'], json_encode(documentIngestEntryParts('us/oh', 'Section 5311.081 | Powers and duties of board of directors.')));
+$check('a bare number has no title', documentIngestEntryParts('us/oh', '5311.01') === ['5311.01', '']);
+$check('a date is not a section', documentIngestEntryParts('us/oh', '10.20.2025') === ['', '']);
+$check('words are not a section', documentIngestEntryParts('us/oh', 'Download Authenticated PDF') === ['', '']);
+
+$html = '<html><body><nav><ul>' .
+    '<li><a href="section-5311.01">Section 5311.01 <span>|</span> Condominium property definitions</a></li>' .
+    '<li><a href="section-5311.081">Section 5311.081 | Powers and duties of board of directors.</a></li>' .
+    '<li><a href="https://elsewhere.example.org/section-5311.09">Section 5311.09 | Records elsewhere</a></li>' .
+    '<li><a href="section-5313.01">Section 5313.01 | Not an act of this state</a></li>' .
+    '<li><a href="mailto:x@y.z">Section 5311.10 | Mail</a></li>' .
+    '</ul></nav><table><tr><td><a href="/code/section-5311.22">5311.22</a></td><td>Voting</td></tr></table>' .
+    '<p>as provided in section <a href="/code/section-5311.14">5311.14</a> of the Revised Code, and nothing else.</p>' .
+    '</body></html>';
+$entries = documentIngestContentsEntries('us/oh', $base, $html, 'Ohio Rev. Code');
+$check('entries are the section links with a title', array_keys($entries) === ['5311.01', '5311.081', '5311.22'], json_encode(array_keys($entries)));
+$check('a title is taken from the link text', ($entries['5311.081']['title'] ?? '') === 'Powers and duties of board of directors', json_encode($entries));
+$check('or from the table row around a bare number', ($entries['5311.22']['title'] ?? '') === 'Voting' && ($entries['5311.22']['url'] ?? '') === 'https://codes.example.gov/code/section-5311.22', json_encode($entries['5311.22'] ?? null));
+$check('a number cited in running text is not an entry', !isset($entries['5311.14']));
+$check('a link to another host is not an entry', !isset($entries['5311.09']));
+$check('a section outside the state\'s acts is not an entry', !isset($entries['5313.01']));
+
+$arizona = '<ul><li class="colleft"><a href="/viewdocument/?docName=https://codes.example.gov/ars/33/01241.htm">33-1241</a></li><li class="colright"> Organization of unit owners\' association</li></ul>';
+$az = documentIngestContentsEntries('us/az', 'https://codes.example.gov/arsDetail/?title=33', $arizona, 'A.R.S.');
+$check('a title in the neighbouring item is found', ($az['33-1241']['title'] ?? '') === 'Organization of unit owners\' association', json_encode($az));
+$check('a viewer link is the page it wraps', ($az['33-1241']['url'] ?? '') === 'https://codes.example.gov/ars/33/01241.htm', json_encode($az));
+
+$run = '<div><span>718.111</span> <span>The association.</span></div><div><span>718.112</span> <span>Bylaws.</span><p>(1) The bylaws shall provide for the following in the manner stated here.</p></div>';
+$check('block text puts each section on its own line', str_contains(documentIngestBlockText($run), "\n718.112 Bylaws.") || str_starts_with(documentIngestBlockText($run), '718.111'), documentIngestBlockText($run));
+
+$jKey = 'test/contents-' . getmypid();
+$url = 'https://codes.example.gov/code/chapter-5311';
+$topicDefs = ['governance/records' => ['topic_key' => 'governance/records', 'description' => 'Records'], 'governance/voting' => ['topic_key' => 'governance/voting', 'description' => 'Voting']];
+$titles = ['5311.01' => ['title' => 'Definitions', 'url' => 'https://codes.example.gov/code/section-5311.01'], '5311.09' => ['title' => 'Records', 'url' => 'https://codes.example.gov/code/section-5311.09'], '5311.22' => ['title' => 'Voting', 'url' => 'https://codes.example.gov/code/section-5311.22']];
+$screenCalls = [];
+$screen = static function (array $t, array $topics) use (&$screenCalls): array {
+    $screenCalls[] = array_column($topics, 'topic_key');
+    return ['candidates' => array_intersect_key(['5311.01' => [], '5311.09' => ['governance/records'], '5311.22' => ['governance/voting']], $t), 'screened' => array_keys($t), 'failed' => false, 'unavailable' => false, 'usage' => []];
+};
+$fetched = [];
+$pageCheck = static function (string $pageUrl, string $citation) use (&$fetched): array {
+    $fetched[] = $citation;
+    return str_contains($pageUrl, '5311.09') ? ['contains' => true, 'excerpt' => 'Records of the association shall be available for examination.'] : ['contains' => false, 'reason' => 'repealed'];
+};
+$prep = documentIngestPrepareContents(null, $jKey, 'system', $url, $titles, 'Ohio Rev. Code', $topicDefs, array_keys($topicDefs), [], 50, null, $screen, $pageCheck);
+$check('only sections whose title suggested a wanted subject are fetched', $fetched === ['Ohio Rev. Code § 5311.09', 'Ohio Rev. Code § 5311.22'], json_encode($fetched));
+$check('a fetched page supplies the text to judge', str_contains($prep['sections']['5311.09'] ?? '', 'examination'), json_encode($prep['sections']));
+$check('a refused page is kept with its title so the refusal is recorded', ($prep['sections']['5311.22'] ?? '') === 'Voting' && ($prep['checks']['Ohio Rev. Code § 5311.22']['contains'] ?? null) === false);
+$check('every entry has its own page address for admission', array_keys($prep['urls']) === ['5311.01', '5311.09', '5311.22'] && $prep['urls']['5311.09'] === 'https://codes.example.gov/code/section-5311.09');
+$check('the titles were screened once, for every subject', count($screenCalls) === 1 && $screenCalls[0] === ['governance/records', 'governance/voting'], json_encode($screenCalls));
+$stored = sectionIndexLoad($jKey, 'system')['documents'][$url] ?? [];
+$check('the screening is kept in the index', ($stored['kind'] ?? '') === 'contents' && ($stored['contents']['5311.09']['candidates'] ?? []) === ['governance/records'], json_encode($stored['contents'] ?? null));
+
+$screenCalls = [];
+$again = documentIngestPrepareContents(null, $jKey, 'system', $url, $titles, 'Ohio Rev. Code', $topicDefs, array_keys($topicDefs), [], 50, null, $screen, $pageCheck);
+$check('screening the same titles again costs nothing', $screenCalls === [], json_encode($screenCalls));
+$moreDefs = $topicDefs + ['governance/audit' => ['topic_key' => 'governance/audit', 'description' => 'Audit']];
+$screenCalls = [];
+documentIngestPrepareContents(null, $jKey, 'system', $url, $titles, 'Ohio Rev. Code', $moreDefs, array_keys($moreDefs), [], 50, null, $screen, $pageCheck);
+$check('a new subject screens the titles for that subject only', $screenCalls === [['governance/audit']], json_encode($screenCalls));
+$titles['5311.09']['title'] = 'Records, books and minutes';
+$screenCalls = [];
+documentIngestPrepareContents(null, $jKey, 'system', $url, $titles, 'Ohio Rev. Code', $moreDefs, array_keys($moreDefs), [], 50, null, $screen, $pageCheck);
+$check('a title that changed is screened again, and only that one', count($screenCalls) === 1, json_encode($screenCalls));
+$fetched = [];
+documentIngestPrepareContents(null, $jKey, 'system', $url, $titles, 'Ohio Rev. Code', $moreDefs, array_keys($moreDefs), ['5311.22'], 1, null, $screen, $pageCheck);
+$check('a section a person rejected is not fetched, and a fetch limit defers the rest', $fetched === ['Ohio Rev. Code § 5311.09'], json_encode($fetched));
+$down = documentIngestPrepareContents(null, $jKey . '-b', 'system', $url, $titles, 'Ohio Rev. Code', $topicDefs, array_keys($topicDefs), [], 50, null, static fn(): array => ['unavailable' => true, 'screened' => [], 'candidates' => []], $pageCheck);
+$check('an unreachable AI stops before any page is fetched', $down['unavailable'] === true && $down['sections'] === []);
+
+$contentsDoc = ['kind' => 'contents', 'sections' => [], 'contents' => ['5311.09' => ['screened' => array_keys($topicDefs), 'candidates' => ['governance/records']]]];
+$check('a candidate not yet fetched makes the list owe work', sectionIndexOwesWork($contentsDoc, array_keys($topicDefs), array_keys($topicDefs)) === true);
+$check('a title not yet screened for a subject makes it owe work', sectionIndexOwesWork($contentsDoc, array_keys($moreDefs), array_keys($moreDefs)) === true);
+$check('one nothing is wanted from owes nothing', sectionIndexOwesWork($contentsDoc, array_keys($topicDefs), []) === false);
+$cov = sectionIndexCoverage(['documents' => ['u' => $contentsDoc]], ['governance/records']);
+$check('a contents list alone never says a subject is not addressed', $cov['governance/records'] === 'unexamined', json_encode($cov));
+$kept = sectionIndexMergeDocument(['sections' => ['5311.01' => ['text_hash' => 'x', 'examined' => ['a'], 'topics' => []]]], ['5311.09' => 'Records text for the test.'], 'Ohio Rev. Code', '2026-10-03T00:00:00-07:00', true);
+$check('fetching more sections does not drop the ones fetched before', isset($kept['sections']['5311.01']) && empty($kept['sections']['5311.01']['missing_since']));
+
+array_map('unlink', glob(dirname(sectionIndexPath($jKey, 'system')) . '/*') ?: []);
+@rmdir(dirname(sectionIndexPath($jKey, 'system')));
+array_map('unlink', glob(dirname(sectionIndexPath($jKey . '-b', 'system')) . '/*') ?: []);
+@rmdir(dirname(sectionIndexPath($jKey . '-b', 'system')));
+@rmdir(dirname(dirname(sectionIndexPath($jKey, 'system'))));
+
+echo "\nI: an act's own text page is recorded, found automatically, and read\n";
+$check('pages are taken one per line', regimeParseTextPages("https://a.gov/x\nhttps://a.gov/y#top\n") === ['ok' => true, 'urls' => ['https://a.gov/x', 'https://a.gov/y'], 'message' => ''], json_encode(regimeParseTextPages("https://a.gov/x\nhttps://a.gov/y#top\n")));
+$check('an address that is not https is refused', regimeParseTextPages('http://a.gov/x')['ok'] === false && regimeParseTextPages('not a url')['ok'] === false);
+$check('more than five pages are refused', regimeParseTextPages(implode(' ', array_map(static fn($n) => "https://a.gov/$n", range(1, 6))))['ok'] === false);
+$check('nothing typed clears the pages', regimeParseTextPages('  ') === ['ok' => true, 'urls' => [], 'message' => '']);
+
+$pagesJ = 'test/textpages-' . getmypid();
+$cand = documentIngestCandidates($pagesJ, 'system', ['https://codes.example.gov/code/chapter-5311#x', 'https://codes.example.gov/archive/old.html']);
+$check('a recorded text page is a candidate though no source cites it', array_column($cand, 'url') === ['https://codes.example.gov/code/chapter-5311'] && $cand[0]['sources'] === 0, json_encode($cand));
+
+$sectionPage = '<html><body><a href="/code/chapter-5311">Chapter 5311 | Condominium Property</a><a href="/code/section-5311.03">Section 5311.03 | Next</a><a href="/about">About this site</a><a href="https://other.example.org/chapter-1">Chapter 1</a></body></html>';
+$links = documentIngestIndexLinks('us/oh', 'https://codes.example.gov/code/section-5311.02', $sectionPage);
+$check('a chapter link is a way up, a section link and another site are not', $links === ['https://codes.example.gov/code/chapter-5311'], json_encode($links));
+
+$chapterHtml = '<ul>' . implode('', array_map(static fn($n) => '<li><a href="section-5311.0' . $n . '">Section 5311.0' . $n . ' | Title number ' . $n . '</a></li>', range(1, 6))) . '</ul>';
+$pages = [
+    'https://codes.example.gov/code/section-5311.02' => ['ok' => true, 'text' => 'Section 5311.02 body', 'html' => $sectionPage],
+    'https://codes.example.gov/code/chapter-5311' => ['ok' => true, 'text' => 'Chapter 5311', 'html' => $chapterHtml],
+];
+$stub = static fn(string $u): array => $pages[$u] ?? ['ok' => false, 'text' => '', 'html' => ''];
+$check('the chapter page is found from a section page', documentIngestFindTextPage('us/oh', 'system', 'condominium', ['https://codes.example.gov/code/section-5311.02'], $stub) === 'https://codes.example.gov/code/chapter-5311');
+$check('a page whose sections belong to another act is not recorded for this one', documentIngestFindTextPage('us/oh', 'system', 'planned_community', ['https://codes.example.gov/code/section-5311.02'], $stub) === '');
+$check('a seed that cannot be fetched finds nothing', documentIngestFindTextPage('us/oh', 'system', 'condominium', ['https://codes.example.gov/gone'], $stub) === '');
+
+$ordered = documentIngestOrderProbeUrls(['https://www.justia.com/a', 'http://insecure.example.gov/x', 'https://codes.ohio.gov/ohio-revised-code/chapter-5311', 'https://codes.ohio.gov/ohio-revised-code/chapter-5311#top', 'not a url']);
+$check('a search\'s pages are read official sites first, secure only, once each', $ordered === ['https://codes.ohio.gov/ohio-revised-code/chapter-5311', 'https://www.justia.com/a'], json_encode($ordered));
+$wrong = ['https://codes.example.gov/code/section-5311.02', 'https://codes.example.gov/code/chapter-5311'];
+$check('of the pages a search returned, the first that carries the act is kept, not the first listed', documentIngestVerifiedTextPage('us/oh', 'system', 'condominium', $wrong, $stub) === 'https://codes.example.gov/code/chapter-5311');
+$check('a search that returned nothing that carries the act records nothing', documentIngestVerifiedTextPage('us/oh', 'system', 'condominium', ['https://codes.example.gov/gone'], $stub) === '');
+$check('an act that a paid search has found nothing for is not searched again for a year', sectionIndexRecently(date('c', time() - 200 * 86400), 365) === true && sectionIndexRecently(date('c', time() - 400 * 86400), 365) === false);
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

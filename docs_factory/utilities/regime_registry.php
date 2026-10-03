@@ -696,6 +696,85 @@ function regimeAddAct(string $jKey, array $input, string $who): array
     }
 }
 
+/**
+ * Web addresses typed or pasted for an act's text pages: one per line, comma or space. Pure.
+ *
+ * @return array{ok:bool,urls:string[],message:string}
+ */
+function regimeParseTextPages(string $input): array
+{
+    $urls = [];
+    foreach (preg_split('/[\s,]+/', trim($input)) ?: [] as $url) {
+        if ($url === '') continue;
+        $url = (string)preg_replace('/#.*$/', '', $url);
+        if (!preg_match('~^https://[^/\s]+\.[^/\s]+(?:/\S*)?$~i', $url) || strlen($url) > 500) {
+            return ['ok' => false, 'urls' => [], 'message' => '"' . mb_substr($url, 0, 80) . '" is not a secure web address. Addresses must start with https://.'];
+        }
+        $urls[$url] = true;
+    }
+    if (count($urls) > 5) return ['ok' => false, 'urls' => [], 'message' => 'Give at most five pages for one act.'];
+    return ['ok' => true, 'urls' => array_keys($urls), 'message' => ''];
+}
+
+/** Pages recorded as carrying each act's sections. @return array<string,string[]> act key => addresses */
+function regimeTextPages(string $jKey): array
+{
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    $out = [];
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $node) {
+            if (!is_array($node) || trim((string)($node['key'] ?? '')) === '') continue;
+            $pages = array_values(array_filter((array)($node['text_pages'] ?? []), 'is_string'));
+            if ($pages) $out[(string)$node['key']] = $pages;
+        }
+    }
+    return $out;
+}
+
+/**
+ * Records the pages that carry an act's sections (a chapter's contents list, or the whole act on one page), or that a
+ * search for them was made and found none ($urls empty), so the same search is not repeated for a while. $by is
+ * 'person:<id>' or 'auto'; an automatic result never replaces a person's. $probed marks that a paid search was made.
+ *
+ * @param string[] $urls
+ * @return array{ok:bool,message:string}
+ */
+function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $by, bool $probed = false): array
+{
+    $path = regimeRegistryPath();
+    $lock = @fopen(legalDataLockPath($path), 'c');
+    if ($lock) flock($lock, LOCK_EX);
+    try {
+        $document = json_decode((string)@file_get_contents($path), true);
+        if (!is_array($document['jurisdictions'][$jKey] ?? null)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state yet.'];
+        foreach (['regimes', 'overlays'] as $bucket) {
+            foreach ((array)($document['jurisdictions'][$jKey][$bucket] ?? []) as $i => $node) {
+                if (!is_array($node) || (string)($node['key'] ?? '') !== $actKey) continue;
+                $ref = &$document['jurisdictions'][$jKey][$bucket][$i];
+                if ($by === 'auto' && str_starts_with((string)($ref['text_pages_by'] ?? ''), 'person:')) return ['ok' => true, 'message' => 'A person\'s pages are kept.'];
+                if ($urls) {
+                    $ref['text_pages'] = array_values($urls);
+                    $ref['text_pages_by'] = $by;
+                    $ref['text_pages_on'] = date('c');
+                } elseif ($by !== 'auto') {
+                    unset($ref['text_pages'], $ref['text_pages_by'], $ref['text_pages_on']);
+                }
+                if ($by === 'auto') $ref['text_pages_searched_on'] = date('c');
+                if ($by === 'auto' && $probed) $ref['text_pages_probed_on'] = date('c');
+                unset($ref);
+                if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) return ['ok' => false, 'message' => 'The pages could not be saved.'];
+                return ['ok' => true, 'message' => $urls ? 'Saved. Searches will read ' . (count($urls) === 1 ? 'this page' : 'these pages') . ' to find sources for many subjects at once.' : 'Cleared.'];
+            }
+        }
+        return ['ok' => false, 'message' => 'That act is no longer recorded for this state.'];
+    } finally {
+        if ($lock) {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+}
+
 /** Single regime for a citation, or '' when it matches none or several. */
 function matchDeclaredRegime(string $jKey, string $citation): string
 {
@@ -1379,6 +1458,9 @@ function regimeRegistryProblems(): array
             // regime, which silently reduces it to whatever the unqualified search drifts to.
             if (trim((string)($regime['qualifier'] ?? '')) === '') {
                 $warnings[] = "$where/$key has no qualifier text — cannot be used for qualified discovery";
+            }
+            foreach ((array)($regime['text_pages'] ?? []) as $page) {
+                if (!is_string($page) || !preg_match('~^https://\S+$~i', $page)) $errors[] = "$where/$key text_pages entry is not an https address";
             }
 
             $prefixes = (array)($regime['match']['section_prefixes'] ?? []);

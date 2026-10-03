@@ -1,0 +1,1544 @@
+{
+    "jurisdiction": "us/oh",
+    "jurisdiction_label": "United States \u2014 Ohio",
+    "version": "0.1",
+    "effective_date": "",
+    "last_verified": "2026-10-03T14:40:30-07:00",
+    "next_review_due": "2028-01-01",
+    "sources": [
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.06(A)(1) (Ohio Planned Community Law)",
+            "url": "https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+            "last_verified": "2026-10-03T10:36:48-07:00",
+            "last_change_check": "2026-10-03T10:36:48-07:00",
+            "last_verified_method": "",
+            "content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
+            "notes": "Section 5312.06(A) requires the board to annually adopt and amend an estimated budget for revenues and expenditures. The budget must include reserves adequate to repair and replace major capital items without special assessments. A majority of the owners' voting power can waive the reserve requirement in writing each year. Section 5312.06(A)(2) requires the board to collect common-expense assessments under section 5312.10. The pages I retrieved show no cap on annual dues increases and no owner vote or ratification of the budget. Assessment authority sits in \u00a7 5312.10, which I only saw described in a secondary summary and did not retrieve. That summary says a board may not charge assessments unless the declaration provides for or contemplates them. Any increase limit or owner-vote trigger would therefore come from the declaration or bylaws, not the statute. For condominiums, the parallel provision is \u00a7 5311.081(A)(1) (https://codes.ohio.gov/ohio-revised-code/section-5311.081). It adds that reserves are not required if the declaration or bylaws limit the board's ability to raise assessments without an owner vote.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-03T10:36:48-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is only a table of contents/navigation list from a third-party site (HOPB) that lists \u00a7 5312.06 as 'Examination of books and records'; it contains no text on regular assessment authority, procedures, or increase limits, and the claimed \u00a7 5312.06(A)(1) is not shown to address them."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T10:36:48-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T10:36:48-07:00",
+                        "verified_url": "https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+                        "content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.06(A)(1) (Ohio Planned Community Law)",
+                        "sections_observed": [
+                            "5312.06"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1655,
+                        "excerpt_opening": "\u00a7 5312.06 Examination of books and records.\u00a7 5312.07 Common elements; maintenance, repair and replacement.\u00a7 5312.08 Assignment or conveyance of rights or interest in common elements.\u00a7 5312.09 Common expense liability.\u00a7 5312.10 Individual lot assessments.\u00a7 5312.11 Liens.\u00a7 5312.12 Compliance with covenants, conditions and restrictions; action for damages.\u00a7 5312.13 Service of process.\u00a7 5312.14 Constr",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is only a table of contents/navigation list from a third-party site (HOPB) that lists \u00a7 5312.06 as 'Examination of books and records'; it contains no text on regular assessment authority, procedures, or increase limits, and the claimed \u00a7 5312.06(A)(1) is not shown to address them."
+                    },
+                    "candidates": [
+                        {
+                            "host": "codes.ohio.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.ohio.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.ohio.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.onecle.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.propfusion.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T10:36:48-07:00",
+            "link_content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
+            "link_url_status": {
+                "https://www.hopb.co/ohio-planned-community-law-chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T10:36:48-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association",
+            "url": "https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+            "last_verified": "2026-10-03T10:37:08-07:00",
+            "last_change_check": "2026-10-03T10:37:08-07:00",
+            "last_verified_method": "",
+            "content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
+            "notes": "Retrieved page (effective Sept. 13, 2022) requires the board to adopt an annual budget with reserves adequate to repair and replace major capital items without special assessments. Owners holding a majority of the voting power may waive the reserve requirement in writing each year. The snippets I retrieved showed no Ohio provision that sets a special assessment procedure, a cap, or a member-vote trigger for planned communities. Any such rules would come from the declaration or bylaws. I did not retrieve 5312.10 (common expense liability), which may also bear on assessments. For condominiums, the closest provision is \u00a7 5311.081 (https://codes.ohio.gov/ohio-revised-code/section-5311.081). It has a similar reserve rule, but reserves are not required when the declaration or bylaws limit the board's power to raise assessments without a unit-owner vote. A secondary source (Columbus Bar Lawyers Quarterly) reports that the Tenth District Court of Appeals held \u00a7 5311.081(A)(1) does not bar a special assessment without majority owner approval.",
+            "topic_keys": [
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-10-03T10:37:08-07:00",
+            "topic_discovery": {
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is mostly a table of contents for Ohio Chapter 5312 plus site boilerplate. It lists \u00a7 5312.06 as 'Examination of books and records', which is not powers and duties or special assessment procedures. No section text on special assessment authority, limits, or member votes appears."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T10:37:08-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T10:37:08-07:00",
+                        "verified_url": "https://www.hopb.co/ohio-planned-community-law-chapter-5312",
+                        "content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association",
+                        "sections_observed": [
+                            "5312.06"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1655,
+                        "excerpt_opening": "\u00a7 5312.06 Examination of books and records.\u00a7 5312.07 Common elements; maintenance, repair and replacement.\u00a7 5312.08 Assignment or conveyance of rights or interest in common elements.\u00a7 5312.09 Common expense liability.\u00a7 5312.10 Individual lot assessments.\u00a7 5312.11 Liens.\u00a7 5312.12 Compliance with covenants, conditions and restrictions; action for damages.\u00a7 5312.13 Service of process.\u00a7 5312.14 Constr",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is mostly a table of contents for Ohio Chapter 5312 plus site boilerplate. It lists \u00a7 5312.06 as 'Examination of books and records', which is not powers and duties or special assessment procedures. No section text on special assessment authority, limits, or member votes appears."
+                    },
+                    "candidates": [
+                        {
+                            "host": "codes.ohio.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.ohio.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "codes.ohio.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.hopb.co",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T10:37:08-07:00",
+            "link_content_hash": "281eaaf6ccf9a5b668a0b44ebbbd1b164c3000f7f02beee16ba18ef8cd12026c",
+            "link_url_status": {
+                "https://www.hopb.co/ohio-planned-community-law-chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T10:37:08-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Chapter 5311 \u2014 Condominium Property",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+            "last_verified": "",
+            "last_change_check": "2026-10-03T11:27:52-07:00",
+            "last_verified_method": "",
+            "content_hash": "",
+            "notes": "",
+            "topic_keys": [],
+            "admission_status": "",
+            "discovery_confidence": null,
+            "discovered_at": "",
+            "topic_discovery": [],
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-10-03T11:27:56-07:00",
+            "link_content_hash": "",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-10-03T11:29:03-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5311.081",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+            "last_verified": "2026-10-03T14:39:18-07:00",
+            "last_change_check": "2026-10-03T14:39:18-07:00",
+            "last_verified_method": "",
+            "content_hash": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "enforcement/fine_schedule",
+                "reserves/funding_standard"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:39:18-07:00",
+            "topic_discovery": {
+                "reserves/funding_standard": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5311.081(A)(1) requires the annual budget to include reserves adequate to repair and replace major capital items without special assessments, which sets a reserve funding standard (qualitative, not a percentage), with exceptions for limiting declaration language or an owner waiver."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:39:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:39:18-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                        "content_hash": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5311.081",
+                        "sections_observed": [
+                            "5311.081"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "Section 5311.081 | Powers and duties of board of directors. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The unit owners association, through the board of directors, shall do both of the following: (1) Annually, adopt and amend an estimated budget for revenues and expenditures. The budget shall include reserves in an ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5311.081(A)(1) requires the annual budget to include reserves adequate to repair and replace major capital items without special assessments, which sets a reserve funding standard (qualitative, not a percentage), with exceptions for limiting declaration language or an owner waiver."
+                    },
+                    "candidates": []
+                },
+                "enforcement/fine_schedule": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5311.081(B)(12) authorizes the board to impose reasonable enforcement assessments for violations of the declaration, bylaws, and rules, pursuant to division (C). This addresses the limits and guidance on fine amounts, namely that they must be reasonable."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:39:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:39:18-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                        "content_hash": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5311.081",
+                        "sections_observed": [
+                            "5311.081"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "Section 5311.081 | Powers and duties of board of directors. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The unit owners association, through the board of directors, shall do both of the following: (1) Annually, adopt and amend an estimated budget for revenues and expenditures. The budget shall include reserves in an ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5311.081(B)(12) authorizes the board to impose reasonable enforcement assessments for violations of the declaration, bylaws, and rules, pursuant to division (C). This addresses the limits and guidance on fine amounts, namely that they must be reasonable."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:39:18-07:00",
+            "link_content_hash": "d1bcf751ecad0dfe65584dfa490c0423740238ddfc0d06dd454b49d76f563a15",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:39:18-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5311.09",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+            "last_verified": "2026-10-03T14:39:18-07:00",
+            "last_change_check": "2026-10-03T14:39:18-07:00",
+            "last_verified_method": "",
+            "content_hash": "8d27ff836531b4638b0828bd6e751fabd69dc928b4ca8cd8a65416d9ff6f41e0",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:39:18-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5311.09(A)(1)(c) requires the unit owners association to keep minutes of association and board meetings, and (B)(1)(a) requires the declarant to deliver those minutes to the board. This addresses the minutes recording obligation. The excerpt does not cover owner access to the minutes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:39:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:39:18-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                        "content_hash": "8d27ff836531b4638b0828bd6e751fabd69dc928b4ca8cd8a65416d9ff6f41e0",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5311.09",
+                        "sections_observed": [
+                            "5311.09"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2955,
+                        "excerpt_opening": "Section 5311.09 | Unit owners association records. Effective: July 20, 2004 Latest Legislation: House Bill 135 - 125th General Assembly PDF: Download Authenticated PDF (A)(1) The unit owners association shall keep all of the following:(a) Correct and complete books and records of account that specify the receipts and expenditures relating to the common elements and other common receipts and expens",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5311.09(A)(1)(c) requires the unit owners association to keep minutes of association and board meetings, and (B)(1)(a) requires the declarant to deliver those minutes to the board. This addresses the minutes recording obligation. The excerpt does not cover owner access to the minutes."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:39:18-07:00",
+            "link_content_hash": "8d27ff836531b4638b0828bd6e751fabd69dc928b4ca8cd8a65416d9ff6f41e0",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:39:18-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5311.091",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+            "last_verified": "2026-10-03T14:39:18-07:00",
+            "last_change_check": "2026-10-03T14:39:18-07:00",
+            "last_verified_method": "",
+            "content_hash": "e3b23c50e013967750eddd9d80101cd0de4c8784b2802cf7425a24372e267782",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:39:18-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5311.091 governs member access to examine and copy association books, records, and minutes on request, with limits on what can be inspected. This falls under disclosures requested by members, and it is not about resale disclosures."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:39:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:39:18-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                        "content_hash": "e3b23c50e013967750eddd9d80101cd0de4c8784b2802cf7425a24372e267782",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5311.091",
+                        "sections_observed": [
+                            "5311.091"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1747,
+                        "excerpt_opening": "Section 5311.091 | Examination of books, records, minutes. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) Except as otherwise prohibited by this section, any member of a unit owners association may examine and copy the books, records, and minutes described in division (A) of section 5311.09 of the Revised Code pursuant ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5311.091 governs member access to examine and copy association books, records, and minutes on request, with limits on what can be inspected. This falls under disclosures requested by members, and it is not about resale disclosures."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:39:18-07:00",
+            "link_content_hash": "e3b23c50e013967750eddd9d80101cd0de4c8784b2802cf7425a24372e267782",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5311": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:39:18-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.03",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+            "last_verified": "2026-10-03T14:40:30-07:00",
+            "last_change_check": "2026-10-03T14:40:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:40:30-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.03(B) requires the owners association to be organized as a nonprofit corporation under Chapter 1702, which directly addresses the legal entity classification of the HOA."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.03",
+                        "sections_observed": [
+                            "5312.03"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1934,
+                        "excerpt_opening": "Section 5312.03 | Administration; owners association; board of directors. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A)(1) An owners association shall administer a planned community, and a board of directors the owners elect from among the owners and their spouses shall exercise all power and authority of the owners as",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.03(B) requires the owners association to be organized as a nonprofit corporation under Chapter 1702, which directly addresses the legal entity classification of the HOA."
+                    },
+                    "candidates": []
+                },
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.03(A)(1) sets who may serve on the board: directors are elected from among owners and their spouses, non-individual owners may be represented by a principal, member, partner, director, officer, trustee, or employee, and a board majority may not come from the same lot unless authorized by board resolution. These are candidate qualification rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.03",
+                        "sections_observed": [
+                            "5312.03"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1934,
+                        "excerpt_opening": "Section 5312.03 | Administration; owners association; board of directors. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A)(1) An owners association shall administer a planned community, and a board of directors the owners elect from among the owners and their spouses shall exercise all power and authority of the owners as",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.03(A)(1) sets who may serve on the board: directors are elected from among owners and their spouses, non-individual owners may be represented by a principal, member, partner, director, officer, trustee, or employee, and a board majority may not come from the same lot unless authorized b"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:40:30-07:00",
+            "link_content_hash": "34dbd7f3a3a606702c98e69b81c41939fdb4b8e9548f0c4ba4b88a29e95a049f",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:40:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.04",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+            "last_verified": "2026-10-03T14:40:30-07:00",
+            "last_change_check": "2026-10-03T14:40:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "meetings/member_participation",
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:40:30-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (D) expressly authorizes the board to hold a meeting by any method of communication, including electronic or telephonic, so long as each director can hear or read and participate in real time. This addresses virtual meeting authority, though it covers board meetings only, not owner meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.04",
+                        "sections_observed": [
+                            "5312.04"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2156,
+                        "excerpt_opening": "Section 5312.04 | Election of officers; powers; meetings. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF (A) A board of directors of an owners association shall elect officers from the members of the board, to include a president, secretary, treasurer, and other officers as the board designates. (B) A board may act in all ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (D) expressly authorizes the board to hold a meeting by any method of communication, including electronic or telephonic, so long as each director can hear or read and participate in real time. This addresses virtual meeting authority, though it covers board meetings only, not owner meetin"
+                    },
+                    "candidates": []
+                },
+                "meetings/member_participation": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.04(F) directly addresses owner attendance and participation at board meetings (owners other than directors may attend or participate only if the board expressly authorizes it), and (C) covers annual and special owner meetings. Although it restricts rather than grants open-meeting rights, it genuinely governs the topic of member attendance and speaking at meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.04",
+                        "sections_observed": [
+                            "5312.04"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2156,
+                        "excerpt_opening": "Section 5312.04 | Election of officers; powers; meetings. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF (A) A board of directors of an owners association shall elect officers from the members of the board, to include a president, secretary, treasurer, and other officers as the board designates. (B) A board may act in all ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.04(F) directly addresses owner attendance and participation at board meetings (owners other than directors may attend or participate only if the board expressly authorizes it), and (C) covers annual and special owner meetings. Although it restricts rather than grants open-meeting rights"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:40:30-07:00",
+            "link_content_hash": "0499869138353aaafdc98e563849e69ea60bbc9810c85e39a7df1572b71d6b3f",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:40:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.06",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+            "last_verified": "2026-10-03T14:40:30-07:00",
+            "last_change_check": "2026-10-03T14:40:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:40:30-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.06(B)(3) requires the owners association to maintain directors and officers liability insurance, and (B)(4) requires fidelity/crime coverage for people who control association funds. This directly addresses the D&O insurance context of the topic, though the section does not address personal liability exposure itself."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.06",
+                        "sections_observed": [
+                            "5312.06"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "Section 5312.06 | Powers and duties of owner's association. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) The owners association, through its board of directors, shall do both of the following: (1) Annually adopt and amend an estimated budget for revenues and expenditures. Any budget shall include reserves in an amount",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.06(B)(3) requires the owners association to maintain directors and officers liability insurance, and (B)(4) requires fidelity/crime coverage for people who control association funds. This directly addresses the D&O insurance context of the topic, though the section does not address pers"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:40:30-07:00",
+            "link_content_hash": "9fbe6d0628e8b339957c0f7e3191395156e22a56920448c6fcfd9d71ca14a4a4",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:40:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.10",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+            "last_verified": "2026-10-03T14:40:30-07:00",
+            "last_change_check": "2026-10-03T14:40:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "16d9638a4921a2d10d61cd3bcb8252d480056bdfcd8509793473c9101a8559a8",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "assessments/general_and_notices"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:40:30-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.10 addresses common expense liability and assessments: what costs are common expenses, how liability is allocated, annual assessment based on a budget, interest on past-due amounts, and limits on charging or increasing assessments. This covers the purpose of assessments, though it contains no explicit notice requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "16d9638a4921a2d10d61cd3bcb8252d480056bdfcd8509793473c9101a8559a8",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.10",
+                        "sections_observed": [
+                            "5312.10"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1499,
+                        "excerpt_opening": "Section 5312.10 | Common expense liability. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF (A)(1) In accordance with its declaration, all costs the owners association incurs in the administration, governance, and maintenance of a planned community are common expenses. Unless otherwise provided in the declaration, all costs",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.10 addresses common expense liability and assessments: what costs are common expenses, how liability is allocated, annual assessment based on a budget, interest on past-due amounts, and limits on charging or increasing assessments. This covers the purpose of assessments, though it conta"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:40:30-07:00",
+            "link_content_hash": "16d9638a4921a2d10d61cd3bcb8252d480056bdfcd8509793473c9101a8559a8",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:40:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.11",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+            "last_verified": "2026-10-03T14:40:30-07:00",
+            "last_change_check": "2026-10-03T14:40:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "enforcement/due_process"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:40:30-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.11 covers individual lot assessments, including the purposes for which an association may assess and detailed written notice, hearing, and delivery requirements before imposing charges or enforcement assessments. This fits the topic of assessment purpose and notice requirements."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.11",
+                        "sections_observed": [
+                            "5312.11"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3451,
+                        "excerpt_opening": "Section 5312.11 | Individual lot assessments. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) An owners association may assess an individual lot for any of the following: (1) Enforcement assessments and individual assessments for utility service that are imposed or levied in accordance with the declaration, as well as ex",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.11 covers individual lot assessments, including the purposes for which an association may assess and detailed written notice, hearing, and delivery requirements before imposing charges or enforcement assessments. This fits the topic of assessment purpose and notice requirements."
+                    },
+                    "candidates": []
+                },
+                "enforcement/due_process": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.11 requires written notice (violation description, amount, right to hearing, hearing request procedures, cure date) and a board hearing before imposing enforcement assessments or damage charges, which directly covers notice and hearing procedures before fines."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.11",
+                        "sections_observed": [
+                            "5312.11"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3451,
+                        "excerpt_opening": "Section 5312.11 | Individual lot assessments. Effective: September 13, 2022 Latest Legislation: Senate Bill 61 - 134th General Assembly PDF: Download Authenticated PDF (A) An owners association may assess an individual lot for any of the following: (1) Enforcement assessments and individual assessments for utility service that are imposed or levied in accordance with the declaration, as well as ex",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.11 requires written notice (violation description, amount, right to hearing, hearing request procedures, cure date) and a board hearing before imposing enforcement assessments or damage charges, which directly covers notice and hearing procedures before fines."
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:40:30-07:00",
+            "link_content_hash": "e398ce64bf8e9027fe3785003d3978b4425a3c2802d92e4c6ed5b2212c83aa3f",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:40:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Ohio Rev. Code \u00a7 5312.15",
+            "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+            "last_verified": "2026-10-03T14:40:30-07:00",
+            "last_change_check": "2026-10-03T14:40:30-07:00",
+            "last_verified_method": "",
+            "content_hash": "a2ef79e7f7123f4a23782f53fb10448253d2e901738ddfdc147208e3d1335bf9",
+            "notes": "Found by reading the whole document at codes.ohio.gov.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T14:40:30-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 5312.15 sets the priority between the statute and governing documents. The chapter supplements governing documents, a specific conflict is resolved in favor of the governing document, and the chapter controls where the document is silent. This directly addresses the governing hierarchy, though it does not cover bylaws versus rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T14:40:30-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T14:40:30-07:00",
+                        "verified_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5312",
+                        "content_hash": "a2ef79e7f7123f4a23782f53fb10448253d2e901738ddfdc147208e3d1335bf9",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Ohio Rev. Code \u00a7 5312.15",
+                        "sections_observed": [
+                            "5312.15"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 695,
+                        "excerpt_opening": "Section 5312.15 | Construction of chapter. Effective: September 10, 2010 Latest Legislation: Senate Bill 187 - 128th General Assembly PDF: Download Authenticated PDF This chapter shall be construed to establish a uniform framework for the operation and management of planned communities in this state and to supplement any planned community governing document that is in existence on the effective da",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 5312.15 sets the priority between the statute and governing documents. The chapter supplements governing documents, a specific conflict is resolved in favor of the governing document, and the chapter controls where the document is silent. This directly addresses the governing hierarchy, thou"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T14:40:30-07:00",
+            "link_content_hash": "a2ef79e7f7123f4a23782f53fb10448253d2e901738ddfdc147208e3d1335bf9",
+            "link_url_status": {
+                "https://codes.ohio.gov/ohio-revised-code/chapter-5312": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T14:40:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Ohio statute found that gives members a right to appeal a denied architectural or design review application. I checked the Chapter 5312 (Planned Community Law) pages on codes.ohio.gov. They cover the board, the declaration and bylaws, budgets and assessments, liens, and maintenance. None addresses architectural review or appeals of denials. Section 5312.15 says that where the chapter conflicts with an express requirement in a governing document, the governing document controls. Appeal rights therefore depend on each community's declaration, bylaws or architectural guidelines. I did not retrieve Chapter 5311 (Condominium Property) text, and I did not read every section of Chapter 5312 in full, so a provision I missed is possible.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:34:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.06 (Powers and duties of owner's association), division (A)(5)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:35:48-07:00",
+            "recheck_after": "2026-11-02T09:35:48-08:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Ohio statute in Chapter 5311 (condominiums) or Chapter 5312 (planned communities) sets a deadline for an association to decide an architectural application, and none contains a deemed-approved rule. The closest provisions are R.C. 5312.06 and R.C. 5311.081(A)(4)-(5). Both only authorize the association to regulate and adopt rules on modification and appearance, and I saw no timeline in the excerpts retrieved. R.C. 5312.06 appears at codes.ohio.gov/ohio-revised-code/section-5312.06 and R.C. 5311.081 at codes.ohio.gov/ohio-revised-code/section-5311.081. I did not read either section in full, so a timing provision could be hidden in text I did not see. A secondary, non-official source (grihak.com) also says Chapter 5312 sets no approval timeline, and that timing is left to the declaration and rules. The R.C. 5312.11 decision deadline is 30 days, but it applies only after a hearing on an enforcement charge, not to architectural applications.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:36:00-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.11",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 3
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is only a table of contents/navigation list from a third-party site (HOPB) that lists \u00a7 5312.06 as 'Examination of books and records'; it contains no text on regular assessment authority, procedures, or increase limits, and the claimed \u00a7 5312.06(A)(1) is not shown to address them.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.06(A)(1) (Ohio Planned Community Law)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:36:48-07:00",
+            "recheck_after": "2026-11-02T09:36:48-08:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is mostly a table of contents for Ohio Chapter 5312 plus site boilerplate. It lists \u00a7 5312.06 as 'Examination of books and records', which is not powers and duties or special assessment procedures. No section text on special assessment authority, limits, or member votes appears.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law) \u2013 Powers and duties of owner's association",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:37:08-07:00",
+            "recheck_after": "2026-11-02T09:37:08-08:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.03",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 2
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.15",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 2
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.06 (Ohio Planned Community Law), Powers and duties of owner's association",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:38:07-07:00",
+            "recheck_after": "2026-11-02T09:38:07-08:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5311.091",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:39:18-07:00",
+            "recheck_after": "2026-11-02T13:39:18-08:00",
+            "attempts": 2
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no Ohio provision that requires an association to deliver resale documents when a unit is resold. Neither Chapter 5311 (condominiums) nor Chapter 5312 (planned communities) appeared to impose such a duty in the pages and search results I retrieved. I did not read either chapter in full. The closest provision is \u00a7 5311.081, which lets a condominium association impose reasonable charges for preparing resale certificates and statements of unpaid assessments. The retrieved page shows this as item (15). I did not retrieve the divisional lead-in, so the lettering of the power is inferred. The planned-community counterpart is \u00a7 5312.06 (https://codes.ohio.gov/ohio-revised-code/section-5312.06), division (D)(12), which grants the same fee power. That page also did not display the full division. These sections only allow a fee. They set no duty to produce a certificate, no required contents, no deadline and no fee cap. A secondary, non-official source agrees that Ohio has no resale-packet mandate, but I did not verify the statutory text beyond the pages above.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5311.081 (Powers and duties of board of directors), division (B)(15)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:38:45-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 1702.20 (Nonprofit Corporation Law, Voting)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:39:49-07:00",
+            "recheck_after": "2026-11-02T09:39:49-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.03",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 2
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Ohio statute on inspectors of elections for HOAs turned up in the sections I retrieved. Ohio Revised Code 5311.08 (condominiums) only requires the bylaws to provide for the election of the board, and 5312.02(B) (planned communities) requires the same of the declaration and bylaws. Neither mentions an inspector, qualifications, ballot custody or duties. A secondary source (vote.direct) says neither the condominium nor the planned community act addresses electronic voting. I did not retrieve the full text of 5311.22 (voting), 5312.04 or 1702.20 (nonprofit corporations), so a narrow mention elsewhere is not fully ruled out. In practice an inspector's role would come from the association's own bylaws or declaration.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:40:30-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ohio Revised Code \u00a7 5311.08(A)(3) (Condominium Property \u2013 Unit owners association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:41:00-07:00",
+            "recheck_after": "2026-11-02T09:41:00-08:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no Ohio statute that sets an election notice or preparation timeline, such as first and second notices, a nomination period, a ballot deadline or a candidate list. Section 5312.02(B) only requires the declaration and bylaws to provide for board elections, director terms, and the time, place and manner of calling meetings and giving notice (email notice allowed with prior written owner authorization). The search snippet of the page did not show the full text of (B). The timeline is therefore left to each association's bylaws. The condominium counterpart, R.C. 5311.08(B), works the same way. It requires the bylaws to cover board elections and meeting notice, with no fixed days. I did not retrieve any other Chapter 5312 section that sets a timeline.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.02(B) (Ohio Planned Community Law) \u2013 declaration and bylaws must provide for election of the board and for the manner of giving notice of meetings",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T10:41:20-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Ohio statute requiring alternative dispute resolution before litigation for condominium associations (Ch. 5311) or planned communities (Ch. 5312). The Chapter 5312 section list I retrieved has no ADR section. The sections I did see are 5312.11 (individual lot assessments, with a board hearing before a charge is imposed), 5312.13 (compliance with covenants; action for damages), and 5312.14 (service of process; the association may sue or be sued). Chapter 5311 has no ADR provision in the pages I retrieved. I only retrieved the section lists, not each section's full text, so I could not rule out an ADR provision inside one of them. The Ohio condominium dispute resolution board appeared only in a House Bill 574 draft from the 129th General Assembly, and I found nothing showing it was enacted. Any ADR duty is therefore likely to come only from an association's own declaration or bylaws, which is not statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T11:02:22-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.11",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 2
+        },
+        "enforcement/fine_schedule": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5311.081",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:39:18-07:00",
+            "recheck_after": "2026-11-02T13:39:18-08:00",
+            "attempts": 2
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "The Ohio sources I retrieved show no statutory internal dispute resolution requirement for condominium associations (Chapter 5311) or planned communities (Chapter 5312). No section I found sets up an informal internal procedure that binds the parties through a written agreement, charges no fee, or requires an annual disclosure explaining it. The closest provisions are narrower. Sections 5311.081(C) and 5312.11 require written notice and give the owner a right to a board hearing, on request, before the board imposes an enforcement assessment or a charge for damages. Section 5312.13 only says residents must comply with the covenants and rules, and that a violation is grounds for a civil action. A bill (H.B. 574, 129th General Assembly) proposed an Ohio Condominium Dispute Resolution Board, but I did not confirm that it was enacted, and I treated it as not part of current law. I could not retrieve every section of both chapters, so a provision I did not see may exist. One secondary source said Ohio disputes are resolved by civil action in the county court of common pleas, with no state HOA regulator.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T11:04:12-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ohio Revised Code \u00a7 1702.30 (Authority of directors) \u2014 Nonprofit Corporation Law",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T11:07:02-07:00",
+            "recheck_after": "2026-11-02T10:07:02-08:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 1702.30(B)-(D) (Authority of directors; standard of care and reliance on information, reports and experts)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T11:08:41-07:00",
+            "recheck_after": "2026-11-02T10:08:41-08:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 1702.301 (Interest of director or officer in contract), Nonprofit Corporation Law",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T11:16:00-07:00",
+            "recheck_after": "2026-11-02T10:16:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.06",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.04",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5311.09",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:39:18-07:00",
+            "recheck_after": "2026-11-02T13:39:18-08:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5312.04",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:40:30-07:00",
+            "recheck_after": "2026-11-02T13:40:30-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at codes.ohio.gov.",
+            "citation_proposed": "Ohio Rev. Code \u00a7 5311.081",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T14:39:18-07:00",
+            "recheck_after": "2026-11-02T13:39:18-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-03",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-03T11:29:03-07:00",
+        "healthy": false
+    }
+}

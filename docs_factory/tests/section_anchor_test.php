@@ -88,5 +88,13 @@ $check('a short section with no body still anchors on its last heading', (functi
 $check('a US date footer is not another section heading', !looksLikeDifferentSectionHeading("10.20.2025\nPage 2", '1603-103'));
 $check('a real neighbouring section still ends the excerpt', looksLikeDifferentSectionHeading("1603-104. Meetings\nText", '1603-103'));
 
+// Ohio (codes.ohio.gov) prints "Section 5311.05 | Title" and names the enacting bill under it.
+$ohio = "Section 5311.05 - Ohio Revised Code | Ohio Laws\nHome\nSection 5311.05 | Condominium declaration.\nEffective:\nSeptember 13, 2022\nLatest Legislation:\nSenate Bill 61 - 134th General Assembly\n(A) A declaration submitting property shall be signed.";
+$f = [];
+$e = extractCitedSectionExcerpts('', $ohio, ['5311.05'], 3000, $f);
+$check('a "Section N | Title" heading anchors', !empty($e) && str_contains((string)$e[0], 'Condominium declaration'));
+$check('the Latest Legislation line does not make a codified page a bill', !looksLikeBillOrSessionLaw('https://codes.ohio.gov/ohio-revised-code/section-5311.05', (string)($e[0] ?? '')));
+$check('a real bill is still recognised', looksLikeBillOrSessionLaw('https://example.gov/x', "SENATE BILL 61\nAn act to amend section 5311.05"));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

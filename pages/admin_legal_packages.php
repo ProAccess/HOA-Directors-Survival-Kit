@@ -3957,6 +3957,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<div class="mt-1 text-muted" style="font-size:0.9em">No passage is on file showing which associations this act governs.</div>') +
                     '<div class="text-muted" style="font-size:0.9em">' + (a.confidence !== null ? 'Proposed by the automatic search with ' + Math.round(a.confidence * 100) + '% confidence. ' : '') +
                     a.sources + ' saved source(s) cite this act' + (a.sources ? ' (' + a.sources_only + ' cite only this act)' : '') + '.</div>' +
+                    '<div class="mt-1" style="font-size:0.9em"><label class="mb-0"><strong>Where this act\'s text is online</strong> <span class="text-muted">(optional)</span></label>' +
+                    ((a.text_pages || []).length && a.text_pages_by === 'auto' ? '<div class="text-success"><i class="fa fa-check-circle"></i> Found automatically.</div>' : '') +
+                    '<textarea class="form-control form-control-sm" rows="2" data-role="text-pages-input" placeholder="https://…">' + escapeHtml((a.text_pages || []).join('\n')) + '</textarea>' +
+                    '<small class="text-muted">A page that lists or contains this act\'s sections, such as a chapter or title page, one address per line. Searches read it once to find sources for many subjects at once. The site looks for this page on its own, so fill it in only if none has been found.</small> ' +
+                    '<button type="button" class="btn btn-sm btn-outline-secondary" data-role="text-pages-save" data-index="' + i + '">Save page</button> <span data-role="text-pages-status"></span></div>' +
                     // Otherwise "0 sources" reads as "does not apply", when it only means nobody has looked yet.
                     (a.status !== 'confirmed' && !a.sources ? '<div class="mt-1 text-muted" style="font-size:0.9em"><i class="fa fa-info-circle"></i> Having no sources is expected here: sources are searched one act at a time, and that waits until the acts are confirmed. Remove this act only if it does not govern associations in this state, not because nothing cites it yet.</div>' : '') +
                     (a.status === 'confirmed' ?
@@ -4081,6 +4086,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             modalEl.querySelectorAll('[data-role="remove"]').forEach(btn => btn.addEventListener('click', () => {
                 const box = btn.closest('[data-act]').querySelector('[data-role="remove-confirm"]');
                 if (box) box.style.display = box.style.display === 'none' ? '' : 'none';
+            }));
+            modalEl.querySelectorAll('[data-role="text-pages-save"]').forEach(btn => btn.addEventListener('click', async () => {
+                const act = (data.acts || [])[Number(btn.dataset.index)];
+                const card = btn.closest('[data-act]');
+                const input = card.querySelector('[data-role="text-pages-input"]');
+                const note = card.querySelector('[data-role="text-pages-status"]');
+                btn.disabled = true;
+                note.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i>';
+                try {
+                    const r = await call('reviewActsDecision', {
+                        jurisdiction: jKey,
+                        decision: 'set_text_pages',
+                        act_key: act.key,
+                        text_pages: input.value
+                    });
+                    note.innerHTML = '<span class="text-success">' + escapeHtml(String((r && r.message) || 'Saved.')) + '</span>';
+                } catch (e) {
+                    note.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
+                } finally {
+                    btn.disabled = false;
+                }
             }));
             modalEl.querySelectorAll('[data-role="remove-go"]').forEach(btn => btn.addEventListener('click', () => {
                 const act = (data.acts || [])[Number(btn.dataset.index)];
@@ -4877,8 +4903,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Carries each ticked state through every Next step the app can do alone, one state at a time.
         async function _runNextStepsForSelected() {
             if (_estateHealthRun && _estateHealthRun.running) return;
-            const jurisdictions = _discoverySelection.jurisdictions.slice();
-            if (!jurisdictions.length) return;
+            const jurisdictions = await _resolveActionScope('Run Next Steps for Selected');
+            if (!jurisdictions) return;
             const choice = await _nextStepsOptionsDialog(jurisdictions);
             if (!choice) return;
             _toggleSourcesSetupSection(true);
@@ -12956,8 +12982,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const summary = data && data.summary ? data.summary : {};
             const outcomes = Array.isArray(data && data.outcomes ? data.outcomes : []) ? data.outcomes : [];
 
+            const searchedKeys = Array.from(new Set(outcomes.map(o => String((o && o.jurisdiction) || '')).filter(Boolean)));
             let html = '<div class="border rounded p-2" style="background:#fff">' +
                 '<strong>Source Search Results</strong>' +
+                (searchedKeys.length ? '<div id="sourceDiscoveryScopeNote" class="text-muted" style="font-size:0.84em" data-searched="' + escapeHtml(searchedKeys.join(',')) + '"></div>' : '') +
                 '<div class="mt-1">Added automatically: <strong class="text-success" title="The cited section was found displayed on the retrieved page, so the source was saved or matched to an existing source.">' + Number(summary.admitted || 0) + '</strong>' +
                 ' | Needs review: <strong style="color:#725b00" title="A possible source was found, but a person should inspect it before adding it.">' + Number(summary.needs_review || 0) + '</strong>' +
                 ' | Cannot use: <strong class="text-danger" title="The result failed source requirements, such as a missing citation, invalid link, or unusable response.">' + Number(summary.blocked || 0) + '</strong>' +
@@ -13077,6 +13105,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             html += '</div>';
             wrap.innerHTML = html;
             wrap.style.display = 'block';
+            _sourceDiscoveryScopeNoteSync();
         }
 
         async function _saveSourceDiscoveryResult(data, jurisdictions, topicKeys) {
@@ -13453,6 +13482,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             _estateHealthRenderEstimate();
             _reviewSyncSelectionUi();
+            _sourceDiscoveryScopeNoteSync();
         }
 
         function _discoveryApplySelection(jurisdictions, topics, options = {}) {
@@ -13462,6 +13492,82 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _discoveryRenderSummary();
             if (options.save !== false) _discoverySaveSelection();
             _discoveryRefreshPreview();
+        }
+
+        // Resolves with the clicked button's value, or null if the dialog is dismissed.
+        function _scopeChoiceDialog(title, bodyHtml, buttons) {
+            return new Promise(resolve => {
+                const modalId = 'lpScopeChoice-' + Date.now();
+                const shell = document.createElement('div');
+                shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog" role="document"><div class="modal-content">' +
+                    '<div class="modal-header"><h5 class="modal-title">' + escapeHtml(title) + '</h5>' +
+                    '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
+                    '<div class="modal-body" style="font-size:0.92em">' + bodyHtml + '</div>' +
+                    '<div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>' +
+                    buttons.map((b, i) => '<button type="button" class="btn ' + (b.cls || 'btn-primary') + '" data-choice="' + i + '">' + escapeHtml(b.label) + '</button>').join('') +
+                    '</div></div></div></div>';
+                const modalEl = shell.firstChild;
+                document.body.appendChild(modalEl);
+                let chosen = null;
+                modalEl.querySelectorAll('[data-choice]').forEach(el => el.addEventListener('click', () => {
+                    chosen = buttons[Number(el.dataset.choice)].value;
+                    $('#' + modalId).modal('hide');
+                }));
+                $('#' + modalId).on('hidden.bs.modal', function() {
+                    $(this).remove();
+                    resolve(chosen);
+                }).modal('show');
+            });
+        }
+
+        // The states an action may use, or null when the admin backs out. Group actions follow the picker
+        // and stop on an empty or contradictory selection; a one-off names its own states (`oneOff`).
+        async function _resolveActionScope(actionLabel, oneOff = null) {
+            const same = (a, b) => a.length === b.length && a.every(k => b.includes(k));
+            const list = keys => keys.length ? escapeHtml(keys.join(', ')) : 'none';
+            const picked = _discoverySelection.jurisdictions.slice();
+
+            if (oneOff) {
+                if (!picked.length || same(picked, oneOff)) return oneOff;
+                const go = await _scopeChoiceDialog('This runs for a different state than your selection',
+                    '<p>\'' + escapeHtml(actionLabel) + '\' will run for <strong>' + list(oneOff) + '</strong> only.</p>' +
+                    '<p class="mb-0">Your Jurisdictions selection is <strong>' + list(picked) + '</strong>. Those states are not touched and stay selected.</p>',
+                    [{ label: 'Run for ' + oneOff.join(', ') + ' only', value: true }]);
+                return go ? oneOff : null;
+            }
+
+            // Typed-in keys that have not yet become the selection.
+            const typed = _splitDiscoveryInput('sourceDiscoveryJurisdictions');
+            if (!same(typed, picked)) {
+                const use = await _scopeChoiceDialog('Two different selections',
+                    '<p>The Advanced field lists <strong>' + list(typed) + '</strong>, but the Jurisdictions selection is <strong>' + list(picked) + '</strong>.</p>' +
+                    '<p class="mb-0">\'' + escapeHtml(actionLabel) + '\' needs one of them. Which should it use?</p>',
+                    [{ label: 'Use the Advanced field', value: 'typed', cls: 'btn-outline-primary' }, { label: 'Use the Jurisdictions selection', value: 'picked' }]);
+                if (!use) return null;
+                if (use === 'typed') _discoveryApplySelection(typed, _discoverySelection.topics);
+                else _discoveryApplySelection(picked, _discoverySelection.topics);
+            }
+
+            if (!_discoverySelection.jurisdictions.length) {
+                const open = await _scopeChoiceDialog('Choose jurisdictions first',
+                    '<p class="mb-0">No jurisdictions are selected, so \'' + escapeHtml(actionLabel) + '\' has nothing to run on. Choose at least one, then try again.</p>',
+                    [{ label: 'Select Jurisdictions\u2026', value: true }]);
+                if (open) await _discoveryOpenPicker('jurisdictions');
+                return null;
+            }
+            return _discoverySelection.jurisdictions.slice();
+        }
+
+        // Results stay on screen after the selection changes, so the note is re-evaluated whenever either moves.
+        function _sourceDiscoveryScopeNoteSync() {
+            const el = document.getElementById('sourceDiscoveryScopeNote');
+            if (!el) return;
+            const searched = String(el.dataset.searched || '').split(',').filter(Boolean);
+            const picked = _discoverySelection.jurisdictions;
+            const matches = searched.length === picked.length && searched.every(k => picked.includes(k));
+            el.innerHTML = 'Results of a search of <strong>' + escapeHtml(searched.join(', ')) + '</strong>.' +
+                (matches ? '' : ' <span style="color:#725b00">They are not for your current Jurisdictions selection (' +
+                    (picked.length ? escapeHtml(picked.join(', ')) : 'none selected') + ').</span>');
         }
 
         // Says what the next search will do before anything is paid for. Free: it counts what is on
@@ -13905,11 +14011,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_estateHealthRun && _estateHealthRun.running) return;
 
             const resume = options.resumeFrom || null;
-            const jurisdictions = resume ? resume.jurisdictions.slice() : _discoverySelection.jurisdictions.slice();
-            if (!jurisdictions.length) {
-                alert('Select at least one jurisdiction above first.');
-                return;
-            }
+            const jurisdictions = resume ? resume.jurisdictions.slice() : await _resolveActionScope(options.origin || 'Check Health of Selected Sources');
+            if (!jurisdictions) return;
+            if (_estateHealthRun && _estateHealthRun.running) return;
             const layer = resume ? resume.layer : (document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system');
             const checks = resume ? resume.checks : (options.checks || {
                 integrity: !!document.getElementById('estateCheckIntegrity')?.checked,
@@ -14651,7 +14755,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // A one-off scope (a row's own Next step) searches just those states and ignores the panel's
             // group, topics and options, so the group stays exactly as the admin chose it.
             const scoped = Array.isArray(opts.jurisdictions);
-            const jurisdictions = scoped ? opts.jurisdictions.slice() : _discoverySelection.jurisdictions.slice();
+            const resolved = await _resolveActionScope('Search for Official Sources', scoped ? opts.jurisdictions : null);
+            if (!resolved) return false;
+            const jurisdictions = resolved.slice();
             const topicKeys = scoped ? [] : _discoverySelection.topics.slice();
             const groupSize = _discoverySelection.jurisdictions.filter(j => !jurisdictions.includes(j)).length;
             const scopeNote = scoped ?
@@ -14664,13 +14770,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const forceResearch = scoped ? false : !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
             const fillMissingActs = scoped ? !!opts.fillActs : !!document.getElementById('sourceDiscoveryFillActs')?.checked;
             let progressTimer = null;
-            if (!jurisdictions.length) {
-                if (status) {
-                    status.className = 'text-danger';
-                    status.textContent = 'Choose at least one jurisdiction before searching.';
-                }
-                return;
-            }
 
             let planned = null;
             try {

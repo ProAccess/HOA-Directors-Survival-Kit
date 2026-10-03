@@ -1,0 +1,139 @@
+{
+    "run_id": "run_7dbc7f6303eb6ecd",
+    "checked_at": "2026-10-03T11:27:49-07:00",
+    "jurisdiction": "us/oh",
+    "level": "system",
+    "category": "all",
+    "topic_key": "",
+    "source_index": null,
+    "context_key": "",
+    "record_count": 2,
+    "completed_count": 2,
+    "total_count": 2,
+    "status": "completed",
+    "run_mode": "evidence_only",
+    "records": [
+        {
+            "record_id": "chk_168f0148bb2dd2345ef3",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-10-03T11:27:49-07:00",
+            "jurisdiction": "us/oh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/governing_hierarchy",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/governing_hierarchy.md"
+            },
+            "source_evidence": {
+                "citation": "Chapter 5311 \u2014 Condominium Property",
+                "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": false
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Chapter 5311 \u2014 Condominium Property",
+                    "consulted_at": "2026-10-03T11:27:49-07:00",
+                    "source_index": 2,
+                    "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311"
+                }
+            ],
+            "previous_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "recommended_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "accepted_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
+            "adaptive_topic_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.3,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance uncertain; source did not clearly map to this topic.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-03T11:27:49-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        },
+        {
+            "record_id": "chk_f8b8fbe5696a65d2cc15",
+            "record_stage": "evidence",
+            "source_index": 2,
+            "context_key": "",
+            "checked_at": "2026-10-03T11:27:49-07:00",
+            "jurisdiction": "us/oh",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/quasi_government.md"
+            },
+            "source_evidence": {
+                "citation": "Chapter 5311 \u2014 Condominium Property",
+                "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                "topic_keys": [],
+                "relevance_score": 1,
+                "is_relevant": false
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Chapter 5311 \u2014 Condominium Property",
+                    "consulted_at": "2026-10-03T11:27:49-07:00",
+                    "source_index": 2,
+                    "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311"
+                }
+            ],
+            "previous_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "recommended_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "accepted_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "adaptive_topic_parameters": [],
+            "risk_classification": "low_risk",
+            "confidence": 0.3,
+            "decision": "deferred",
+            "decision_notes": "Evidence relevance uncertain; source did not clearly map to this topic.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "system"
+            },
+            "reviewed_at": "2026-10-03T11:27:49-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": false,
+            "evidence": [
+                {
+                    "type": "source",
+                    "path_or_url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                    "notes": "Evidence relevance scoring record generated during source verification."
+                }
+            ]
+        }
+    ],
+    "last_source_index": 2,
+    "updated_at": "2026-10-03T11:27:49-07:00",
+    "sources_fingerprint": "f5279dd4155bc4d70bf98eed347093215ccf0e0f0834b8dd9a790bbd5c4ac03f",
+    "evidence_fingerprint": "e850bebad774d8412f694e00e0c868fc798263078b46439f89f4953a11eeff96"
+}

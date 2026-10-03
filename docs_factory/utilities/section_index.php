@@ -91,9 +91,12 @@ function sectionIndexTextHash(string $text): string
  * unchanged keeps its judgments; one whose text changed starts over; one no longer carried is marked
  * missing. Pure.
  *
+ * $keepOthers is for a contents-list document, where only some sections are ever fetched: one not in $sections this time
+ * was not dropped by the page, so it is left as it was.
+ *
  * @param array<string,string> $sections section number => text
  */
-function sectionIndexMergeDocument(array $doc, array $sections, string $designation, string $now): array
+function sectionIndexMergeDocument(array $doc, array $sections, string $designation, string $now, bool $keepOthers = false): array
 {
     $existing = is_array($doc['sections'] ?? null) ? $doc['sections'] : [];
     $merged = [];
@@ -122,7 +125,7 @@ function sectionIndexMergeDocument(array $doc, array $sections, string $designat
     }
     foreach ($existing as $token => $prior) {
         if (isset($merged[$token]) || !is_array($prior)) continue;
-        $prior['missing_since'] ??= $now;
+        if (!$keepOthers) $prior['missing_since'] ??= $now;
         $merged[(string)$token] = $prior;
     }
 
@@ -221,12 +224,32 @@ function sectionIndexUnconfirmed(array $doc, array $wantedKeys): array
  */
 function sectionIndexOwesWork(array $doc, array $topicKeys, array $wantedKeys): bool
 {
-    // A page with too few sections to read whole is looked at again only after a while.
-    if (!empty($doc['too_few'])) return !sectionIndexRecently((string)($doc['read_at'] ?? ''), 365);
+    // A page with too few sections to read whole is looked at again only after a while. One recorded before contents
+    // lists could be read (no contents_checked) is looked at once more, since it may be one.
+    if (!empty($doc['too_few'])) return empty($doc['contents_checked']) || !sectionIndexRecently((string)($doc['read_at'] ?? ''), 365);
+    if (($doc['kind'] ?? '') === 'contents' && sectionIndexContentsOwes($doc, $topicKeys, $wantedKeys)) return true;
     return $doc === []
         || sectionIndexUnexamined($doc, $topicKeys) !== []
         || sectionIndexUnconfirmed($doc, $wantedKeys) !== []
         || sectionIndexAdmissionOwed($doc, $wantedKeys) !== [];
+}
+
+/**
+ * Contents-list work still owed: a title not yet screened against some subject, or a section whose title made it a
+ * candidate for a wanted subject that has not been fetched and judged.
+ */
+function sectionIndexContentsOwes(array $doc, array $topicKeys, array $wantedKeys): bool
+{
+    $sections = (array)($doc['sections'] ?? []);
+    foreach ((array)($doc['contents'] ?? []) as $token => $entry) {
+        if (array_diff($topicKeys, (array)($entry['screened'] ?? []))) return true;
+        if (!array_intersect((array)($entry['candidates'] ?? []), $wantedKeys)) continue;
+        $record = $sections[$token] ?? null;
+        if (!is_array($record)) return true;
+        // Refused by the page check recently: waits, as in sectionIndexUnexamined().
+        if (($record['page']['contains'] ?? null) === false && sectionIndexRecently((string)($record['page']['checked_at'] ?? ''))) continue;
+    }
+    return false;
 }
 
 /** A section number as (stem, number, letter) so "14-3-859" sorts after "14-3-851" and "81-308A" after "81-308". */
@@ -284,9 +307,11 @@ function sectionIndexCoverage(array $index, array $topicKeys): array
     foreach ($topicKeys as $topicKey) {
         $states = ['covered' => false, 'pending' => false, 'unexamined' => false, 'any' => false];
         foreach ((array)($index['documents'] ?? []) as $doc) {
+            // A contents list reads only the sections its titles pointed to, so it can show a subject covered but never that no section addresses it.
+            $partial = (($doc['kind'] ?? '') === 'contents');
             foreach (sectionIndexLiveSections((array)$doc) as $section) {
-                $states['any'] = true;
-                if (!in_array($topicKey, (array)($section['examined'] ?? []), true)) $states['unexamined'] = true;
+                if (!$partial) $states['any'] = true;
+                if (!$partial && !in_array($topicKey, (array)($section['examined'] ?? []), true)) $states['unexamined'] = true;
                 $verdict = (string)($section['topics'][$topicKey]['verdict'] ?? '');
                 if ($verdict === 'yes') $states['covered'] = true;
                 if ($verdict === 'proposed') $states['pending'] = true;

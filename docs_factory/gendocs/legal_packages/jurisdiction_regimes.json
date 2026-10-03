@@ -1273,7 +1273,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.azleg.gov/arsDetail/?title=33"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:32:51-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:32:51-07:00"
                 },
                 {
                     "key": "condominium",
@@ -1305,7 +1311,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.azleg.gov/arsDetail/?title=33"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:32:58-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:32:58-07:00"
                 }
             ],
             "overlays": [
@@ -1340,7 +1352,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.azleg.gov/arsDetail/?title=10"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:33:13-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:33:13-07:00",
+                    "text_pages_probed_on": "2026-10-03T14:33:13-07:00"
                 }
             ],
             "notes": "CORRECTED 2026-09-13. An earlier chapter-level reading reported Arizona as having ZERO condominium sources; that was an artefact of collapsing 33-12xx and 33-18xx to the single chapter key '33'. Arizona in fact holds sources for BOTH acts (33-1242, 33-1255 are Condominium Act; 33-1803, 33-1817 are Planned Communities), and many citations span both. Arizona is regime-spanning like the rest, not a unified-act control case.",
@@ -1967,7 +1986,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.onecle.com/alabama/title-35/chapter-20/index.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:33:29-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:33:29-07:00",
+                    "text_pages_probed_on": "2026-10-03T14:33:29-07:00"
                 },
                 {
                     "key": "condominium",
@@ -1994,7 +2020,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.onecle.com/alabama/title-35/chapter-8a/index.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:33:37-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:33:37-07:00",
+                    "text_pages_probed_on": "2026-10-03T14:33:37-07:00"
                 },
                 {
                     "key": "community_development_district",
@@ -2016,7 +2049,9 @@
                             "checked_on": "2026-09-13"
                         }
                     ],
-                    "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery."
+                    "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery.",
+                    "text_pages_searched_on": "2026-10-03T14:33:53-07:00",
+                    "text_pages_probed_on": "2026-10-03T14:33:53-07:00"
                 }
             ],
             "overlays": [
@@ -2048,7 +2083,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-03T14:46:30-07:00",
+                    "text_pages_probed_on": "2026-10-03T14:46:30-07:00"
                 }
             ],
             "notes": "Only 15 of 35 topics covered. Note 35-8 and 35-8A are distinct acts whose keys differ by one character; the matcher separates them by longest-prefix-first. SOURCE DEFECT FOUND 2026-09-13: the stored source for meetings/minutes_requirement cites 'Ala. Code 35-8B-2 (Alabama Homeowners' Association Act, records)', but 35-8B-2 is 'Establishment of District' in the Community Development District chapter and the Homeowners' Association Act is 35-20. Real section, verified page, wrong act and wrong topic. Needs review.",
@@ -8042,7 +8079,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://codes.ohio.gov/ohio-revised-code/chapter-5311"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:35:05-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:35:05-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -8076,7 +8119,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://codes.ohio.gov/ohio-revised-code/chapter-5312"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T14:35:06-07:00",
+                    "text_pages_searched_on": "2026-10-03T14:35:06-07:00"
                 }
             ],
             "bootstrap": {

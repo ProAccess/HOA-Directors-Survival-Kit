@@ -29,6 +29,12 @@ const DOCUMENT_INGEST_PENDING_BUDGET = 500;
 const DOCUMENT_INGEST_RUN_BUDGET_USD = 100.0;
 // Adjacent sections confirmed for one subject are admitted as a single range citation from this many up.
 const DOCUMENT_INGEST_MIN_RUN = 3;
+// A whole chapter on one page can take over half a minute to arrive (Florida's chapter 718: 38 s measured 2026-10-03); the ordinary page timeout returned nothing.
+const DOCUMENT_INGEST_FETCH_TIMEOUT_SECS = 90;
+// An act with no text page found is searched for again only after this long.
+const DOCUMENT_INGEST_TEXT_PAGE_RECHECK_DAYS = 90;
+// Paid searches for an act's text page in one state in one call; each act is searched at most once a year.
+const DOCUMENT_INGEST_TEXT_PAGE_PROBES_PER_STATE = 4;
 
 /**
  * The code designation this state's own sources cite with ("Ind. Code"), preferring sources on
@@ -129,6 +135,269 @@ function documentIngestSegment(string $jKey, string $text, string $designation):
 }
 
 /**
+ * Page text with a line break at every block element, for pages whose ordinary text runs sections together
+ * ("718.112 Bylaws.718.1124 Failure to fill..."): fetchUrlDocument() drops tags without leaving a break, and a
+ * heading is only recognized at the start of a line. Used only to segment a page that segments no other way,
+ * since the ordinary text is what hashes and change checks are made against.
+ */
+function documentIngestBlockText(string $html): string
+{
+    $html = (string)preg_replace('~<\s*/?\s*(?:p|div|li|tr|td|th|h[1-6]|br|section|article|table|ul|ol|dd|dt)\b[^>]*>~i', "\n", $html);
+    $text = html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $text = normalizeLegalTextWhitespace($text);
+    $text = (string)preg_replace('/[ \t]+/', ' ', $text);
+    return trim((string)preg_replace('/\s*\n\s*/', "\n", $text));
+}
+
+/** An absolute address for $href as found on the page at $base, or '' when it is not a web address. */
+function documentIngestResolveUrl(string $base, string $href): string
+{
+    $href = (string)preg_replace('/#.*$/', '', trim($href));
+    if ($href === '') return '';
+    if (preg_match('~^https?://~i', $href)) return $href;
+    $p = parse_url($base);
+    if (!isset($p['scheme'], $p['host'])) return '';
+    $origin = $p['scheme'] . '://' . $p['host'] . (isset($p['port']) ? ':' . $p['port'] : '');
+    if (str_starts_with($href, '//')) return $p['scheme'] . ':' . $href;
+    if ($href[0] === '/') return $origin . $href;
+    if ($href[0] === '?') return $origin . ($p['path'] ?? '/') . $href;
+    if (preg_match('~^[a-z][a-z0-9+.\-]*:~i', $href)) return '';
+
+    [$path, $query] = array_pad(explode('?', (string)preg_replace('~[^/]*$~', '', $p['path'] ?? '/') . $href, 2), 2, null);
+    $parts = [];
+    foreach (explode('/', $path) as $segment) {
+        if ($segment === '.') continue;
+        if ($segment === '..') {
+            if (count($parts) > 1) array_pop($parts);
+            continue;
+        }
+        $parts[] = $segment;
+    }
+    return $origin . implode('/', $parts) . ($query !== null ? '?' . $query : '');
+}
+
+/** The section number and title in a contents entry's label ("Section 5311.081 | Powers and duties"), or ['', ''] when it opens no section. */
+function documentIngestEntryParts(string $jKey, string $label): array
+{
+    $label = trim(normalizeLegalTextWhitespace($label));
+    if (!preg_match('/^(?:(?:' . citationHeadingPrefixAlternation($jKey) . 'Sec(?:tion)?\.?|§)\s*)?(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)(?!\d)[.:]?\s*(?:[|\-:]\s*)?(.*)$/su', $label, $m)) return ['', ''];
+    if (preg_match('/^(?:0?[1-9]|1[0-2])[.\-](?:0?[1-9]|[12]\d|3[01])[.\-](?:19|20)\d\d$/', (string)$m[1])) return ['', ''];
+    return [(string)$m[1], trim((string)$m[2], " \t.|-:;")];
+}
+
+/**
+ * The sections a contents list names, each with the title it is listed under and the page that holds its text.
+ *
+ * Many state sites publish a chapter as a list of section links and put each section's text on its own page
+ * (Ohio's codes.ohio.gov, and the contents pages of Washington, Florida, Arizona and others); a page of that kind has no
+ * section bodies to read, so documentIngestSegment() finds nothing in it. A link counts when it stays on the page's own
+ * host, its label opens a section under one of the state's recorded acts, and it carries a title, either in the link or
+ * in the table row or list item around it. A section number cited in running text has neither, so it is not an entry.
+ *
+ * @return array<string,array{title:string,url:string}> section number => entry
+ */
+function documentIngestContentsEntries(string $jKey, string $url, string $html, string $designation): array
+{
+    if (trim($html) === '' || !class_exists('DOMDocument')) return [];
+    $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+    if ($host === '') return [];
+
+    $previous = libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $loaded = $dom->loadHTML('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    if (!$loaded) return [];
+
+    $self = (string)preg_replace('/#.*$/', '', $url);
+    $xpath = new DOMXPath($dom);
+    $out = [];
+    foreach ($dom->getElementsByTagName('a') as $a) {
+        $href = trim($a->getAttribute('href'));
+        if ($href === '' || $href[0] === '#' || preg_match('~^(?:mailto|javascript|tel|data):~i', $href)) continue;
+        $target = documentIngestResolveUrl($url, $href);
+        // A viewer link (/viewdocument/?docName=https://same.host/ars/33/01241.htm) is the page it wraps.
+        parse_str((string)parse_url($target, PHP_URL_QUERY), $query);
+        foreach ($query as $value) {
+            if (is_string($value) && preg_match('~^https?://~i', $value) && strtolower((string)parse_url($value, PHP_URL_HOST)) === $host) {
+                $target = (string)preg_replace('/#.*$/', '', $value);
+                break;
+            }
+        }
+        if ($target === '' || $target === $self || strtolower((string)parse_url($target, PHP_URL_HOST)) !== $host) continue;
+
+        [$token, $title] = documentIngestEntryParts($jKey, domNodePlainText($a));
+        if ($token === '' || isset($out[$token])) continue;
+        if (!matchDeclaredRegimes($jKey, documentIngestCitation($designation, $token))) continue;
+        // The title may sit in a neighbouring cell or item: Arizona lists the number and the title in two <li> of one <ul>.
+        // Each ancestor is tried in turn, nearest first, and one holding much more than an entry is where it stops.
+        for ($row = $a->parentNode, $depth = 0; $title === '' && $row instanceof DOMElement && $depth < 4; $row = $row->parentNode, $depth++) {
+            // Cells are joined with a space; their own text runs together ("5311.22Voting").
+            $cells = [];
+            foreach ($xpath->query('.//text()', $row) ?: [] as $node) $cells[] = (string)$node->nodeValue;
+            $rowText = (string)preg_replace('/\s+/', ' ', html_entity_decode(implode(' ', $cells), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            if (strlen($rowText) > 300) break;
+            [$rowToken, $rowTitle] = documentIngestEntryParts($jKey, $rowText);
+            if ($rowToken === $token) $title = $rowTitle;
+        }
+        if ($title === '' || strlen($title) > 200 || str_word_count($title) < 1) continue;
+        $out[$token] = ['title' => $title, 'url' => $target];
+    }
+    return $out;
+}
+
+/**
+ * Which subjects each section's TITLE suggests it may address, from the contents list alone. Titles are weak evidence, so
+ * this only chooses which sections are worth fetching; a section is admitted only after its own text is read and confirmed.
+ * Sections go in batches; one the service did not answer for is left out of `screened`, so it is asked again next time.
+ *
+ * @param array<string,string> $titles section number => title
+ * @param array<int,array{topic_key:string,description:string}> $topics
+ * @return array{candidates:array<string,string[]>,screened:string[],failed:bool,unavailable:bool,usage:array}
+ */
+function documentIngestScreenTitles($client, array $titles, array $topics): array
+{
+    $out = ['candidates' => [], 'screened' => [], 'failed' => false, 'unavailable' => false, 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'cache_read_tokens' => 0, 'cache_write_tokens' => 0]];
+    $system = implode("\n", [
+        'You see section numbers and titles from the contents list of a statute chapter, and a list of homeowners association governance subjects.',
+        'For each section, decide which subjects its TITLE suggests it may state a rule on. Titles are weak evidence and each chosen section\'s text will be read afterwards,',
+        'so include a section when its title plausibly covers a subject, and leave it out when the title plainly concerns something else. Never invent.',
+        'Return one compact JSON object only, with no markdown fences: {"sections":[{"section":"...","topics":["topic_key", ...]}]}.',
+        'List only sections with at least one subject. Use only section numbers and topic_key values from the lists given.',
+    ]);
+    $subjects = (string)json_encode(array_map(static fn(array $t): array => ['topic_key' => $t['topic_key'], 'description' => $t['description']], $topics), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    $known = array_flip(array_map(static fn(array $t): string => (string)$t['topic_key'], $topics));
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_discovery', $client->resolveEffectiveModel());
+
+    foreach (array_chunk($titles, 40, true) as $n => $chunk) {
+        $list = (string)json_encode(array_map(static fn($token, $title): array => ['section' => (string)$token, 'title' => (string)$title], array_keys($chunk), $chunk), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $messages = [['role' => 'user', 'content' => [
+            ['type' => 'text', 'text' => "Subjects:\n" . $subjects, 'cache_control' => ['type' => 'ephemeral']],
+            ['type' => 'text', 'text' => "Sections:\n" . $list],
+        ]]];
+        $baseChars = mb_strlen($subjects) + mb_strlen($list);
+        $startedAt = microtime(true);
+        try {
+            $result = $client->createMessage($messages, $system, $calibrator->maxTokens($baseChars, 1.0, 800, 4000));
+        } catch (Throwable $e) {
+            $result = ['ok' => false];
+        }
+        if (empty($result['ok'])) {
+            // A refusal on the first batch means the service is down; every later one would fail too.
+            $out['failed'] = true;
+            if ($n === 0) $out['unavailable'] = true;
+            break;
+        }
+        $calibrator->record($baseChars, $result, $startedAt, 1);
+        $usage = aiResultUsage($result);
+        foreach (['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'] as $k) $out['usage'][$k] += (int)($usage[$k] ?? 0);
+
+        $decoded = aiExtractJsonObject(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null), ['sections']);
+        if (!is_array($decoded)) {
+            $out['failed'] = true;
+            continue;
+        }
+        $chosen = [];
+        foreach ((array)$decoded['sections'] as $row) {
+            $token = (string)($row['section'] ?? '');
+            if (!isset($chunk[$token])) continue;
+            foreach ((array)($row['topics'] ?? []) as $key) {
+                $key = normalizeSourceTopicKey((string)$key);
+                if (isset($known[$key])) $chosen[$token][$key] = true;
+            }
+        }
+        foreach (array_keys($chunk) as $token) {
+            $out['candidates'][(string)$token] = array_keys($chosen[(string)$token] ?? []);
+            $out['screened'][] = (string)$token;
+        }
+    }
+    return $out;
+}
+
+/**
+ * Turns a contents list into section text the ordinary judging can read: screens the titles (once per title and
+ * subject, remembered in the index), then fetches the page of each section a title made a candidate for a wanted subject.
+ * A page the check refuses (repealed, heading only) is kept with its title so the refusal is recorded and not retried
+ * for a while. At most $maxFetch pages are fetched in a run; the rest wait for the next.
+ *
+ * @param array<string,array{title:string,url:string}> $entries
+ * @param array<string,array> $definitions topic key => definition
+ * @param string[] $wanted subjects still wanting a source
+ * @param string[] $skip sections not to fetch (a person rejected them)
+ * @return array{sections:array<string,string>,urls:array<string,string>,checks:array<string,array>,usage:array,unavailable:bool,deferred:int,candidates:int,screened:int}
+ */
+function documentIngestPrepareContents($client, string $jKey, string $layer, string $url, array $entries, string $designation, array $definitions, array $wanted, array $skip, int $maxFetch, ?callable $progress = null, ?callable $screen = null, ?callable $check = null): array
+{
+    $screen ??= static fn(array $titles, array $topics): array => documentIngestScreenTitles($client, $titles, $topics);
+    $check ??= static fn(string $pageUrl, string $citation): array => verifyCandidateContainsSection($pageUrl, $citation);
+    $out = ['sections' => [], 'urls' => [], 'checks' => [], 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'cache_read_tokens' => 0, 'cache_write_tokens' => 0], 'unavailable' => false, 'deferred' => 0, 'candidates' => 0, 'screened' => 0];
+
+    $prior = (array)(sectionIndexLoad($jKey, $layer)['documents'][$url] ?? []);
+    $priorContents = (array)($prior['contents'] ?? []);
+    $topicKeys = array_keys($definitions);
+
+    // A title that changed starts over; one that did not keeps what was judged of it.
+    $record = [];
+    $missing = [];
+    foreach ($entries as $token => $entry) {
+        $hash = sha1($entry['title']);
+        $kept = (is_array($priorContents[$token] ?? null) && ($priorContents[$token]['title_hash'] ?? '') === $hash) ? $priorContents[$token] : [];
+        $record[$token] = ['title' => $entry['title'], 'title_hash' => $hash, 'url' => $entry['url'], 'screened' => (array)($kept['screened'] ?? []), 'candidates' => (array)($kept['candidates'] ?? [])];
+        foreach (array_diff($topicKeys, $record[$token]['screened']) as $key) $missing[$key] = true;
+    }
+
+    $toScreen = array_filter($entries, static fn(string $token): bool => (bool)array_diff($topicKeys, $record[$token]['screened']), ARRAY_FILTER_USE_KEY);
+    if ($toScreen) {
+        if ($progress) $progress('Reading the section titles (' . count($toScreen) . ')…', 0, 1);
+        $asked = array_values(array_intersect_key($definitions, $missing));
+        $askedKeys = array_keys($missing);
+        $result = $screen(array_map(static fn(array $e): string => $e['title'], $toScreen), $asked);
+        foreach (['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'] as $k) $out['usage'][$k] += (int)($result['usage'][$k] ?? 0);
+        if (!empty($result['unavailable'])) {
+            $out['unavailable'] = true;
+            return $out;
+        }
+        foreach ((array)($result['screened'] ?? []) as $token) {
+            $record[$token]['screened'] = array_values(array_unique(array_merge($record[$token]['screened'], $askedKeys)));
+            $record[$token]['candidates'] = array_values(array_unique(array_merge($record[$token]['candidates'], (array)($result['candidates'][$token] ?? []))));
+        }
+    }
+
+    $now = date('c');
+    sectionIndexUpdate($jKey, $layer, static function (array &$index) use ($url, $record, $designation, $now): bool {
+        $doc = (array)($index['documents'][$url] ?? []);
+        unset($doc['too_few']);
+        $index['documents'][$url] = ['kind' => 'contents', 'designation' => $designation, 'read_at' => $now, 'contents' => $record] + $doc;
+        return true;
+    });
+    $out['screened'] = count(array_filter($record, static fn(array $r): bool => !array_diff($topicKeys, $r['screened'])));
+
+    $docNow = ['sections' => (array)($prior['sections'] ?? [])];
+    $needText = array_fill_keys(array_keys(sectionIndexUnexamined($docNow, $topicKeys)), true);
+    foreach (sectionIndexUnconfirmed($docNow, $wanted) as $pair) $needText[$pair['section']] = true;
+
+    $fetched = 0;
+    foreach ($record as $token => $entry) {
+        $out['urls'][(string)$token] = $entry['url'];
+        if (in_array((string)$token, $skip, true) || !array_intersect($entry['candidates'], $wanted)) continue;
+        $out['candidates']++;
+        if (isset($docNow['sections'][$token]) && empty($needText[$token])) continue;
+        if ($fetched >= $maxFetch) {
+            $out['deferred']++;
+            continue;
+        }
+        $fetched++;
+        $citation = documentIngestCitation($designation, (string)$token);
+        if ($progress) $progress('Reading ' . $citation . '\'s own page (' . $fetched . ')…', $fetched, max($fetched, $out['candidates']));
+        $verdict = $check($entry['url'], $citation);
+        $out['checks'][$citation] = $verdict;
+        $excerpt = trim((string)($verdict['excerpt'] ?? ''));
+        $out['sections'][(string)$token] = (!empty($verdict['contains']) && $excerpt !== '') ? $excerpt : $entry['title'];
+    }
+    return $out;
+}
+
+/**
  * Subjects a section's own text addresses, as topic key => reason. One call reads the section
  * against every candidate subject; documentIngestRead() confirms each answer separately.
  *
@@ -211,33 +480,54 @@ function documentIngestUrlAllowed(string $url): bool
  *
  * A link to a spot within a page (#NRS116Sec3103) is the page itself: counted once, and read once, not once per
  * section anchor (Nevada's chapter 116 was on file under ten of them). An archived edition is not current law and
- * is never read as if it were: an address under /archive/ is skipped, and of the same page under several years
+ * is never read as if it were: an address under /archive/ (or one that is plainly a bill) is skipped, as is a rejected source, and of the same page under several years
  * (crs2015-title-07.pdf, crs2024-title-07.pdf) only the newest is read.
  *
+ * The pages recorded as carrying an act's sections (the registry's `text_pages`, found automatically or entered by a
+ * person) are candidates too, whether or not any source cites them. $textPages replaces that list, for testing.
+ *
+ * @param string[]|null $textPages
  * @return array<int,array{url:string,sources:int}>
  */
-function documentIngestCandidates(string $jKey, string $layer): array
+function documentIngestCandidates(string $jKey, string $layer, ?array $textPages = null): array
 {
     // Grouped by address ignoring case and the year of an edition; the newest edition of a page stands for the group.
     $groups = [];
     foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $i => $source) {
-        if (!is_array($source)) continue;
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        // A source that cites a whole chapter or act, not a section, points at a page worth reading for its sections.
+        $citation = (string)($source['citation'] ?? '');
+        $wholeAct = !preg_match('/§|\bsections?\b/i', $citation) && preg_match('/\b(?:chapter|ch\.|title|article|act|part)\b/i', $citation);
         foreach (array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))) as $url) {
             $url = (string)preg_replace('/#.*$/', '', $url);
-            if ($url === '' || preg_match('~/archive/~i', $url)) continue;
+            if ($url === '' || preg_match('~/archive/~i', $url) || urlPathLooksLikeBill($url)) continue;
             $key = (string)preg_replace('/(?:19|20)\d\d/', 'YYYY', strtolower($url));
             $year = preg_match_all('/(?:19|20)\d\d/', $url, $m) ? (int)max($m[0]) : 0;
             $groups[$key]['citing'][$i] = true;
+            if ($wholeAct) $groups[$key]['whole_act'] = true;
             if (!isset($groups[$key]['url']) || $year > $groups[$key]['year']) {
                 $groups[$key]['url'] = $url;
                 $groups[$key]['year'] = $year;
             }
         }
     }
+    $textPages ??= array_merge([], ...array_values(regimeTextPages($jKey)));
+    foreach ($textPages as $url) {
+        $url = (string)preg_replace('/#.*$/', '', trim((string)$url));
+        if ($url === '' || preg_match('~/archive/~i', $url) || urlPathLooksLikeBill($url)) continue;
+        $key = (string)preg_replace('/(?:19|20)\d\d/', 'YYYY', strtolower($url));
+        $year = preg_match_all('/(?:19|20)\d\d/', $url, $m) ? (int)max($m[0]) : 0;
+        $groups[$key]['citing'] ??= [];
+        $groups[$key]['whole_act'] = true;
+        if (!isset($groups[$key]['url']) || $year > $groups[$key]['year']) {
+            $groups[$key]['url'] = $url;
+            $groups[$key]['year'] = $year;
+        }
+    }
     $out = [];
     foreach ($groups as $group) {
         $isPdf = (bool)preg_match('/\.pdf(?:$|[?#])/i', $group['url']);
-        if ($isPdf || count($group['citing']) >= 2) $out[] = ['url' => $group['url'], 'sources' => count($group['citing'])];
+        if ($isPdf || count($group['citing']) >= 2 || !empty($group['whole_act'])) $out[] = ['url' => $group['url'], 'sources' => count($group['citing'])];
     }
     usort($out, static fn(array $a, array $b): int => $b['sources'] <=> $a['sources']);
     return $out;
@@ -346,7 +636,7 @@ function documentIngestSaveIndex(string $jKey, string $layer, string $url, array
  * answers admit for free later. $allTopics also confirms and admits subjects that already have a
  * reliable source. $classify and $confirm are injectable for testing.
  */
-function documentIngestRead($client, string $jKey, string $layer, string $url, bool $apply, bool $allTopics = false, ?callable $onProgress = null, ?callable $classify = null, ?callable $confirm = null, ?int $maxSections = null): array
+function documentIngestRead($client, string $jKey, string $layer, string $url, bool $apply, bool $allTopics = false, ?callable $onProgress = null, ?callable $classify = null, ?callable $confirm = null, ?int $maxSections = null, ?callable $screen = null): array
 {
     $classify ??= static fn(string $citation, string $text, array $topics): array => documentIngestClassify($client, $citation, $text, $topics);
     $confirm ??= static fn(array $topic, string $citation, string $text): array => verifyFetchedContentMatchesTopic($client, $topic, $citation, $text, 4000);
@@ -357,16 +647,27 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     $report = ['ok' => false, 'url' => $url, 'sections_found' => 0, 'sections_read' => 0, 'deferred' => 0, 'admitted' => [], 'not_on_page' => [], 'ai_failures' => 0, 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'cache_read_tokens' => 0, 'cache_write_tokens' => 0], 'message' => ''];
 
     $progress('Reading the document…', 0, 1);
-    $document = fetchUrlDocument($url);
+    $document = fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
     if (empty($document['ok'])) return ['message' => 'The document could not be retrieved.'] + $report;
 
     $designation = documentIngestDesignation($jKey, $layer, $url, (string)$document['text']);
     $sections = documentIngestSegment($jKey, (string)$document['text'], $designation);
+    // Some pages run every section together in one line of text; their markup still separates them.
+    if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS && trim((string)($document['html'] ?? '')) !== '') {
+        $byBlock = documentIngestSegment($jKey, documentIngestBlockText((string)$document['html']), $designation);
+        if (count($byBlock) >= DOCUMENT_INGEST_MIN_SECTIONS) $sections = $byBlock;
+    }
     $report['sections_found'] = count($sections);
+    // A page of section links with no section text (a chapter's contents list) is read through the pages it links to.
+    $entries = [];
     if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
-        // Recorded so a discovery run does not fetch the same contents page again; sectionIndexOwesWork() lets it expire.
-        documentIngestSaveIndex($jKey, $layer, $url, ['read_at' => date('c'), 'designation' => $designation, 'sections' => [], 'too_few' => count($sections)]);
-        return ['message' => count($sections) . ' section(s) of this state\'s recorded acts were found in the document, too few to be a whole act. Single sections are found by the ordinary search.'] + $report;
+        $entries = documentIngestContentsEntries($jKey, $url, (string)($document['html'] ?? ''), $designation);
+        if (count($entries) < DOCUMENT_INGEST_MIN_SECTIONS) {
+            // Recorded so a discovery run does not fetch the same page again; sectionIndexOwesWork() lets it expire.
+            documentIngestSaveIndex($jKey, $layer, $url, ['read_at' => date('c'), 'designation' => $designation, 'sections' => [], 'too_few' => count($sections), 'contents_checked' => true]);
+            return ['message' => count($sections) . ' section(s) of this state\'s recorded acts were found in the document, too few to be a whole act, and it is not a contents list of section pages. Single sections are found by the ordinary search.'] + $report;
+        }
+        $report['sections_found'] = count($entries);
     }
 
     $definitions = [];
@@ -390,9 +691,22 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     $readable = array_diff_key($readable, $elsewhere);
     $report['covered_elsewhere'] = count($sections) - count($readable) - count($personRejected);
 
+    // Each section of a contents list is judged from its own official page, so a copy another document judged does not stand in for it.
+    $sectionUrls = [];
+    $contentsChecks = [];
+    if ($entries) {
+        $prepared = documentIngestPrepareContents($client, $jKey, $layer, $url, $entries, $designation, $definitions, $wanted, array_map('strval', array_keys($personRejected)), $maxSections ?? DOCUMENT_INGEST_MAX_SECTIONS, $progress, $screen);
+        foreach (['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'] as $k) $report['usage'][$k] += (int)$prepared['usage'][$k];
+        if ($prepared['unavailable']) return ['message' => 'The AI service could not be reached, so nothing was read.'] + $report;
+        $readable = $prepared['sections'];
+        $sectionUrls = $prepared['urls'];
+        $contentsChecks = $prepared['checks'];
+        $report['contents'] = ['entries' => count($entries), 'titles_screened' => $prepared['screened'], 'candidates' => $prepared['candidates'], 'pages_read' => count($prepared['checks']), 'deferred' => $prepared['deferred']];
+    }
+
     $now = date('c');
-    $doc = sectionIndexUpdate($jKey, $layer, static function (array &$index) use ($url, $readable, $designation, $now): array {
-        $index['documents'][$url] = sectionIndexMergeDocument((array)($index['documents'][$url] ?? []), $readable, $designation, $now);
+    $doc = sectionIndexUpdate($jKey, $layer, static function (array &$index) use ($url, $readable, $designation, $now, $entries): array {
+        $index['documents'][$url] = sectionIndexMergeDocument((array)($index['documents'][$url] ?? []), $readable, $designation, $now, (bool)$entries);
         return $index['documents'][$url];
     });
     if (!is_array($doc)) return ['message' => 'The section index could not be saved.'] + $report;
@@ -407,7 +721,9 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
         $designation,
         $classify,
         $confirm,
-        static fn(string $citation): array => verifyCandidateContainsSection($url, $citation),
+        $entries
+            ? static fn(string $citation): array => $contentsChecks[$citation] ?? ['contains' => false, 'reason' => 'This section\'s page was not read in this run.']
+            : static fn(string $citation): array => verifyCandidateContainsSection($url, $citation),
         $progress,
         static function (array $updated) use ($jKey, $layer, $url): void {
             documentIngestSaveIndex($jKey, $layer, $url, $updated);
@@ -415,7 +731,9 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
         $maxSections ?? DOCUMENT_INGEST_MAX_SECTIONS
     );
     $doc = $judged['doc'];
-    $report = array_merge($report, array_intersect_key($judged, array_flip(['sections_read', 'deferred', 'not_on_page', 'ai_failures', 'usage'])));
+    $report = array_merge($report, array_intersect_key($judged, array_flip(['sections_read', 'deferred', 'not_on_page', 'ai_failures'])));
+    foreach (['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'] as $k) $report['usage'][$k] += (int)$judged['usage'][$k];
+    if (!empty($report['contents'])) $report['deferred'] += $report['contents']['deferred'];
     if ($judged['unavailable']) return ['message' => 'The AI service could not be reached, so nothing was read.'] + $report;
 
     // Sections next to each other that all address one subject are admitted as one source ("§§ 14-3-851 to 14-3-859").
@@ -423,7 +741,8 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     foreach (sectionIndexAdmissionOwed($doc, $wanted) as $pair) $owedByTopic[$pair['topic_key']][$pair['section']] = true;
     $units = [];
     foreach ($owedByTopic as $topicKey => $set) {
-        foreach (sectionIndexRuns(array_keys(sectionIndexLiveSections($doc)), $set, DOCUMENT_INGEST_MIN_RUN) as $tokens) $units[] = ['topic_key' => (string)$topicKey, 'tokens' => $tokens];
+        // A contents list's sections each live on a page of their own, so a run across pages cannot be one source.
+        foreach (sectionIndexRuns(array_keys(sectionIndexLiveSections($doc)), $set, $entries ? PHP_INT_MAX : DOCUMENT_INGEST_MIN_RUN) as $tokens) $units[] = ['topic_key' => (string)$topicKey, 'tokens' => $tokens];
     }
 
     foreach ($units as $unit) {
@@ -439,23 +758,26 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
             continue;
         }
 
-        $check = verifyCandidateContainsSection($url, $citation);
+        $unitUrl = (string)($sectionUrls[(string)$tokens[0]] ?? $url);
+        $unitTier = $unitUrl === $url ? $tier : sourceAuthorityTierForUrl($unitUrl);
+        $how = $sectionUrls ? 'from the contents list at ' . $host . ', then the section\'s own page' : 'by reading the whole document at ' . $host;
+        $check = verifyCandidateContainsSection($unitUrl, $citation);
         $ok = false;
         if (!empty($check['contains'])) {
             $write = addAdmittedDiscoveredSource($jKey, $layer, [
                 'confidence' => 0.8,
                 'governs_topic' => 'yes',
-                'notes' => 'Found by reading the whole document at ' . $host . '.',
+                'notes' => 'Found ' . $how . '.',
             ], [
                 'citation' => $citation,
-                'url' => $url,
+                'url' => $unitUrl,
                 'confidence' => 0.8,
                 'coverage' => 'full',
-                'reasons' => ['Read section by section from the whole document; the section\'s own text addresses the subject: ' . $why],
+                'reasons' => ['Read section by section ' . ($sectionUrls ? 'from its own page' : 'from the whole document') . '; the section\'s own text addresses the subject: ' . $why],
             ], $topicKey, $check + [
-                'url' => $url,
+                'url' => $unitUrl,
                 'citation_claimed' => $citation,
-                'authority_tier' => $tier,
+                'authority_tier' => $unitTier,
                 'topic_match' => 'yes',
                 'topic_match_reason' => $why,
                 'method' => 'document_read',
@@ -466,8 +788,8 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
                     'status' => 'admitted',
                     'reason_code' => 'admitted',
                     'citation' => $citation,
-                    'authority_tier' => $tier,
-                    'reasons' => ['Found by reading the whole document at ' . $host . '.'],
+                    'authority_tier' => $unitTier,
+                    'reasons' => ['Found ' . $how . '.'],
                 ]);
                 $report['admitted'][] = ['citation' => $citation, 'topic_key' => $topicKey, 'reason' => $why];
             }
@@ -496,6 +818,223 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
 }
 
 /**
+ * Links on a section's page that lead to a wider page of the same site (its chapter, title, part or whole act), best
+ * first. Free: reads only the page it is given. A link whose label opens a section is not one.
+ *
+ * @return string[] addresses
+ */
+function documentIngestIndexLinks(string $jKey, string $pageUrl, string $html, int $limit = 4): array
+{
+    if (trim($html) === '' || !class_exists('DOMDocument')) return [];
+    $host = strtolower((string)(parse_url($pageUrl, PHP_URL_HOST) ?: ''));
+    $previous = libxml_use_internal_errors(true);
+    $dom = new DOMDocument();
+    $loaded = $dom->loadHTML('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    if (!$loaded || $host === '') return [];
+
+    $self = (string)preg_replace('/#.*$/', '', $pageUrl);
+    $scored = [];
+    foreach ($dom->getElementsByTagName('a') as $a) {
+        $href = trim($a->getAttribute('href'));
+        if ($href === '' || $href[0] === '#' || preg_match('~^(?:mailto|javascript|tel|data):~i', $href)) continue;
+        $target = documentIngestResolveUrl($pageUrl, $href);
+        if ($target === '' || $target === $self || strtolower((string)parse_url($target, PHP_URL_HOST)) !== $host || !str_starts_with(strtolower($target), 'https://')) continue;
+        $label = domNodePlainText($a);
+        if ($label === '' || sectionHeadingTokenAt($label, $jKey) !== '') continue;
+        $path = (string)parse_url($target, PHP_URL_PATH) . '?' . (string)parse_url($target, PHP_URL_QUERY);
+        $score = 0;
+        if (preg_match('/^\s*(?:chapter|title|part|article)\b/i', $label)) $score += 3;
+        if (preg_match('/\b(?:chapter|title|part|article|act|contents|index)\b/i', $label . ' ' . $path)) $score += 1;
+        if (preg_match('~/all(?:[/?]|$)~i', $path)) $score += 2;
+        if ($score > 0) $scored[$target] = max($scored[$target] ?? 0, $score);
+    }
+    arsort($scored);
+    return array_slice(array_keys($scored), 0, $limit);
+}
+
+/**
+ * Whether the page lists or contains at least DOCUMENT_INGEST_MIN_SECTIONS sections under this act. Read from the page
+ * itself, so a wrong guess is never recorded. Free: fetching only.
+ */
+function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKey, string $url, callable $fetch): bool
+{
+    $document = $fetch($url);
+    if (empty($document['ok'])) return false;
+    // A bill reproduces the sections it amends, so it would otherwise pass for the act's own text.
+    if (looksLikeBillOrSessionLaw($url, (string)$document['text'])) return false;
+    $designation = documentIngestDesignation($jKey, $layer, $url, (string)$document['text']);
+    $tokens = array_keys(documentIngestSegment($jKey, (string)$document['text'], $designation));
+    if (count($tokens) < DOCUMENT_INGEST_MIN_SECTIONS && trim((string)($document['html'] ?? '')) !== '') {
+        $tokens = array_keys(documentIngestSegment($jKey, documentIngestBlockText((string)$document['html']), $designation));
+    }
+    if (count($tokens) < DOCUMENT_INGEST_MIN_SECTIONS) $tokens = array_keys(documentIngestContentsEntries($jKey, $url, (string)($document['html'] ?? ''), $designation));
+    $ofThisAct = array_filter($tokens, static fn($token): bool => in_array($actKey, matchDeclaredRegimes($jKey, documentIngestCitation($designation, (string)$token)), true));
+    return count($ofThisAct) >= DOCUMENT_INGEST_MIN_SECTIONS;
+}
+
+/** The first of $urls, in order, that carries this act's sections, or ''. @param string[] $urls */
+function documentIngestVerifiedTextPage(string $jKey, string $layer, string $actKey, array $urls, callable $fetch): string
+{
+    foreach ($urls as $url) {
+        if (documentIngestPageCarriesAct($jKey, $layer, $actKey, (string)$url, $fetch)) return (string)$url;
+    }
+    return '';
+}
+
+/**
+ * The page, among those a section's page links to, that carries this act's sections: one that lists or contains at least
+ * DOCUMENT_INGEST_MIN_SECTIONS sections under the act. Checked by reading the page, so a wrong guess is never recorded.
+ * Free: fetching only. $fetch is injectable for testing.
+ *
+ * @param string[] $seedUrls pages known to hold one of the act's sections
+ */
+function documentIngestFindTextPage(string $jKey, string $layer, string $actKey, array $seedUrls, ?callable $fetch = null): string
+{
+    $fetch ??= static fn(string $url): array => fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
+    $tried = [];
+    foreach (array_slice($seedUrls, 0, 2) as $seed) {
+        $page = $fetch($seed);
+        if (empty($page['ok'])) continue;
+        foreach (documentIngestIndexLinks($jKey, $seed, (string)($page['html'] ?? '')) as $candidate) {
+            if (isset($tried[$candidate])) continue;
+            $tried[$candidate] = true;
+            if (documentIngestPageCarriesAct($jKey, $layer, $actKey, $candidate, $fetch)) return $candidate;
+        }
+    }
+    return '';
+}
+
+/** Pages a search returned, the state's own official sites first and any other publisher after them. @param string[] $urls @return string[] */
+function documentIngestOrderProbeUrls(array $urls): array
+{
+    $official = [];
+    $other = [];
+    foreach (array_unique(array_map('trim', $urls)) as $url) {
+        if (!preg_match('~^https://[^/\s]+~i', $url)) continue;
+        $url = (string)preg_replace('/#.*$/', '', $url);
+        if (sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($url, PHP_URL_HOST) ?: ''))) $official[$url] = true;
+        else $other[$url] = true;
+    }
+    return array_slice(array_merge(array_keys($official), array_keys($other)), 0, 6);
+}
+
+/**
+ * One bounded web search for the page that lists, or contains, every section of one act (a chapter's or title's contents
+ * list, or the act's whole text), for acts whose pages link nowhere useful. Whether a page really carries the act is
+ * decided by reading it, not by the model.
+ *
+ * @return array{urls:string[],usage:array{input_tokens:int,output_tokens:int,search_requests:int},error:string}
+ */
+function documentIngestTextPageProbe($client, string $jurisdictionLabel, string $actLabel, string $citationRange, string $knownUrl): array
+{
+    $usage = ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0];
+    $system = implode("\n", [
+        'You find the web page that lists or contains all the sections of one named act of a state\'s statutes.',
+        'Use the web search tool. Prefer the state legislature\'s or state government\'s own website; use a code publisher only when no official page can be retrieved.',
+        'Wanted: a page for the whole chapter, title, article or act, either a contents list of links to its sections or the full text of all of them.',
+        'Not wanted: one section on its own, a bill or session law, or a site\'s home or search page.',
+        'Report only pages you actually retrieved. Never supply a URL from memory.',
+        'Return one compact JSON object only, with no markdown fences: {"pages":["..."],"notes":"..."}.',
+        'Use an empty list when no such page could be retrieved.',
+    ]);
+    $user = (string)json_encode(['jurisdiction' => $jurisdictionLabel, 'act' => $actLabel, 'citation_range' => $citationRange, 'one_known_section_page' => $knownUrl], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+
+    $policy = sourceDiscoveryPolicy();
+    $tool = ['type' => (string)$policy['web_search_tool_version'], 'name' => 'web_search', 'max_uses' => 2, 'allowed_callers' => ['direct']];
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_search', $client->resolveEffectiveModel());
+    $baseChars = mb_strlen($user);
+    $startedAt = microtime(true);
+    try {
+        $result = $client->createMessageWithTools([['role' => 'user', 'content' => $user]], $system, $calibrator->maxTokens($baseChars, 2.0, 1500, 4000), [$tool]);
+    } catch (Throwable $e) {
+        return ['urls' => [], 'usage' => $usage, 'error' => 'The AI request failed: ' . $e->getMessage()];
+    }
+    $calibrator->record($baseChars, $result, $startedAt, 1);
+    $usage = [
+        'input_tokens' => (int)($result['input_tokens'] ?? 0),
+        'output_tokens' => (int)($result['output_tokens'] ?? 0),
+        'search_requests' => (int)($result['web_search_requests'] ?? 0),
+    ];
+    if (empty($result['ok'])) return ['urls' => [], 'usage' => $usage, 'error' => (string)($result['error'] ?? 'Search request failed.')];
+
+    $urls = [];
+    $decoded = aiExtractJsonObject(aiResponseTextForJson($result['response'] ?? null), ['pages']);
+    foreach ((array)($decoded['pages'] ?? []) as $url) $urls[] = (string)$url;
+    foreach (\HOAKit\AI\AbstractAiClient::extractWebSearchCitations($result['response'] ?? null) as $cited) $urls[] = (string)($cited['url'] ?? '');
+    foreach (\HOAKit\AI\AbstractAiClient::extractWebSearchResults($result['response'] ?? null) as $page) $urls[] = (string)($page['url'] ?? '');
+    return ['urls' => documentIngestOrderProbeUrls($urls), 'usage' => $usage, 'error' => ''];
+}
+
+/**
+ * Finds and records the text page of each of a state's acts that has none, so a chapter's sections need not be searched
+ * for one subject at a time. Two steps, cheapest first:
+ *
+ *   free   follows links from a section page already on file (documentIngestFindTextPage); repeated only after
+ *          DOCUMENT_INGEST_TEXT_PAGE_RECHECK_DAYS.
+ *   probe  when that finds nothing and $client is given, one bounded web search per act, at most once a year and at most
+ *          DOCUMENT_INGEST_TEXT_PAGE_PROBES_PER_STATE per call. Pages it returns are read, official sites first, and one
+ *          is recorded only if it carries at least DOCUMENT_INGEST_MIN_SECTIONS sections of the act.
+ *
+ * A person's entry is never replaced. A search that could not reach the AI service is not recorded, so it is retried.
+ *
+ * @return array{recorded:array<string,string>,probed:int,usage:array{input_tokens:int,output_tokens:int,search_requests:int}}
+ */
+function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable $onProgress = null, $client = null): array
+{
+    $report = ['recorded' => [], 'probed' => 0, 'usage' => ['input_tokens' => 0, 'output_tokens' => 0, 'search_requests' => 0]];
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    $stateLabel = (string)($entry['label'] ?? $jKey);
+    $sources = null;
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $node) {
+            $actKey = is_array($node) ? (string)($node['key'] ?? '') : '';
+            if ($actKey === '' || !empty($node['text_pages'])) continue;
+            $actLabel = (string)($node['label'] ?? $actKey);
+            $freeDue = !sectionIndexRecently((string)($node['text_pages_searched_on'] ?? ''), DOCUMENT_INGEST_TEXT_PAGE_RECHECK_DAYS);
+            $probeDue = $client !== null && $report['probed'] < DOCUMENT_INGEST_TEXT_PAGE_PROBES_PER_STATE
+                && !sectionIndexRecently((string)($node['text_pages_probed_on'] ?? ''), 365);
+            if (!$freeDue && !$probeDue) continue;
+
+            $seeds = [];
+            foreach ((array)($node['evidence'] ?? []) as $evidence) {
+                if (is_array($evidence) && preg_match('~^https://~i', (string)($evidence['url'] ?? ''))) $seeds[(string)preg_replace('/#.*$/', '', (string)$evidence['url'])] = true;
+            }
+            $sources ??= (array)(loadRulesJson($jKey, $layer)['sources'] ?? []);
+            foreach ($sources as $source) {
+                if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+                if (!in_array($actKey, matchDeclaredRegimes($jKey, (string)($source['citation'] ?? '')), true)) continue;
+                $first = trim((string)strtok((string)($source['url'] ?? ''), '|'));
+                if (preg_match('~^https://~i', $first)) $seeds[(string)preg_replace('/#.*$/', '', $first)] = true;
+            }
+
+            $page = '';
+            if ($freeDue && $seeds) {
+                if ($onProgress) $onProgress('Looking for the page that lists ' . $actLabel . '\'s sections…');
+                $page = documentIngestFindTextPage($jKey, $layer, $actKey, array_keys($seeds));
+            }
+
+            $probed = false;
+            if ($page === '' && $probeDue) {
+                if ($onProgress) $onProgress('Searching for the page that lists ' . $actLabel . '\'s sections…');
+                $probe = documentIngestTextPageProbe($client, $stateLabel, $actLabel, (string)($node['citation_prefix'] ?? ''), (string)array_key_first($seeds));
+                foreach ($probe['usage'] as $k => $v) $report['usage'][$k] += $v;
+                if ($probe['error'] !== '') break 2;
+                $probed = true;
+                $report['probed']++;
+                $page = documentIngestVerifiedTextPage($jKey, $layer, $actKey, $probe['urls'], static fn(string $url): array => fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS));
+            }
+
+            if (!$freeDue && !$probed) continue;
+            $saved = regimeSetTextPages($jKey, $actKey, $page !== '' ? [$page] : [], 'auto', $probed);
+            if ($page !== '' && !empty($saved['ok'])) $report['recorded'][$actKey] = $page;
+        }
+    }
+    return $report;
+}
+
+/**
  * Reads every document on file that still owes work, before a search pays to look for the same law
  * subject by subject. A document that is fully indexed owes nothing, so this costs nothing until a
  * subject is added, a section's text changes, or an admission is outstanding.
@@ -504,6 +1043,24 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
  */
 function documentIngestReadPending($client, string $jKey, string $layer, ?callable $onProgress = null, int $budget = DOCUMENT_INGEST_PENDING_BUDGET): array
 {
+    // An act's own text page makes its chapter readable at once; finding it is free except for one bounded search per act per year.
+    $textPages = documentIngestDiscoverTextPages($jKey, $layer, $onProgress, $client);
+    $reports = [];
+    if ($textPages['probed'] > 0) {
+        // Carries the search's cost to the caller's running total.
+        $reports[] = [
+            'ok' => true,
+            'url' => '',
+            'sections_found' => 0,
+            'sections_read' => 0,
+            'deferred' => 0,
+            'admitted' => [],
+            'not_on_page' => [],
+            'ai_failures' => 0,
+            'usage' => $textPages['usage'] + ['cache_read_tokens' => 0, 'cache_write_tokens' => 0],
+            'message' => 'Searched for the page that lists ' . $textPages['probed'] . ' act(s) sections; found ' . count($textPages['recorded']) . '.'
+        ];
+    }
     $index = sectionIndexLoad($jKey, $layer);
     $topicKeys = [];
     $wanted = [];
@@ -512,7 +1069,6 @@ function documentIngestReadPending($client, string $jKey, string $layer, ?callab
         if (empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topic['topic_key'])['registered_reliable'])) $wanted[] = $topic['topic_key'];
     }
 
-    $reports = [];
     foreach (documentIngestCandidates($jKey, $layer) as $candidate) {
         $doc = (array)($index['documents'][$candidate['url']] ?? []);
         if (!sectionIndexOwesWork($doc, $topicKeys, $wanted)) continue;
@@ -539,15 +1095,27 @@ function documentIngestPlan(string $jKey, string $layer): array
     $out = [];
     foreach (documentIngestCandidates($jKey, $layer) as $candidate) {
         $row = ['url' => $candidate['url'], 'sources' => $candidate['sources'], 'sections' => 0, 'unjudged' => 0, 'note' => ''];
-        $document = fetchUrlDocument($candidate['url']);
+        $document = fetchUrlDocument($candidate['url'], DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
         if (empty($document['ok'])) {
             $out[] = ['note' => 'could not be retrieved'] + $row;
             continue;
         }
         $designation = documentIngestDesignation($jKey, $layer, $candidate['url'], (string)$document['text']);
         $sections = documentIngestSegment($jKey, (string)$document['text'], $designation);
+        if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS && trim((string)($document['html'] ?? '')) !== '') {
+            $byBlock = documentIngestSegment($jKey, documentIngestBlockText((string)$document['html']), $designation);
+            if (count($byBlock) >= DOCUMENT_INGEST_MIN_SECTIONS) $sections = $byBlock;
+        }
         $row['sections'] = count($sections);
         if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
+            $entries = documentIngestContentsEntries($jKey, $candidate['url'], (string)($document['html'] ?? ''), $designation);
+            if (count($entries) >= DOCUMENT_INGEST_MIN_SECTIONS) {
+                $record = (array)($index['documents'][$candidate['url']]['contents'] ?? []);
+                $row['sections'] = count($entries);
+                $row['unjudged'] = count(array_filter($entries, static fn(array $e, $token): bool => (bool)array_diff($topicKeys, (array)($record[$token]['screened'] ?? [])), ARRAY_FILTER_USE_BOTH));
+                $out[] = ['note' => 'contents list: titles are screened by one small AI call, then only likely sections are read (the count is entries with titles not yet screened)'] + $row;
+                continue;
+            }
             $out[] = ['note' => 'too few sections to read whole'] + $row;
             continue;
         }
@@ -561,7 +1129,7 @@ function documentIngestPlan(string $jKey, string $layer): array
 }
 
 if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
-    $options = ['jurisdiction' => '', 'url' => '', 'apply' => false, 'all' => false, 'coverage' => false, 'plan' => false, 'layer' => 'system'];
+    $options = ['jurisdiction' => '', 'url' => '', 'apply' => false, 'all' => false, 'coverage' => false, 'plan' => false, 'text_pages' => false, 'probe' => false, 'layer' => 'system'];
     foreach (array_slice($argv, 1) as $arg) {
         if (str_starts_with($arg, '--jurisdiction=')) $options['jurisdiction'] = trim(substr($arg, 15));
         if (str_starts_with($arg, '--url=')) $options['url'] = trim(substr($arg, 6));
@@ -569,10 +1137,23 @@ if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
         if ($arg === '--all-topics') $options['all'] = true;
         if ($arg === '--coverage') $options['coverage'] = true;
         if ($arg === '--plan') $options['plan'] = true;
+        if ($arg === '--text-pages') $options['text_pages'] = true;
+        if ($arg === '--probe') $options['probe'] = true;
     }
     if ($options['jurisdiction'] === '') {
         fwrite(STDERR, "Usage: --jurisdiction=us/xx [--coverage] [--plan] [--url=URL [--apply] [--all-topics]]\nWithout --url, lists documents on file (free); --coverage reports what the section index knows (free); --plan fetches each document and counts the sections still to judge (free). With --url, COSTS MONEY for anything not yet judged.\n");
         exit(1);
+    }
+    if ($options['text_pages']) {
+        // Free unless --probe, which adds one bounded web search per act still without a page (at most once a year each).
+        $client = $options['probe'] ? makeConfiguredAiClient('', (int)(sourceDiscoveryPolicy()['request_timeout_secs'] ?? 15)) : null;
+        $found = documentIngestDiscoverTextPages($options['jurisdiction'], $options['layer'], static function (string $activity): void {
+            fwrite(STDERR, $activity . "\n");
+        }, $client);
+        foreach ($found['recorded'] as $act => $page) printf("  %-28s %s\n", $act, $page);
+        foreach (regimeTextPages($options['jurisdiction']) as $act => $pages) if (!isset($found['recorded'][$act])) printf("  %-28s %s (already recorded)\n", $act, implode(' ', $pages));
+        printf("%d act page(s) found this run; %d paid search(es), %d search request(s).\n", count($found['recorded']), $found['probed'], $found['usage']['search_requests']);
+        exit(0);
     }
     if ($options['plan']) {
         $total = 0;
