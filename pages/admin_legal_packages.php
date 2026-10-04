@@ -9946,6 +9946,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '<span id="integrity-fixlinks-status-' + safeId + '-' + gi + '" class="text-muted ml-2" style="font-size:0.95em"></span>' +
                         '</div>';
                 }
+                // A citation outside every recorded act is often a law that applies here but is not on the list yet;
+                // the list is edited in the acts review, which was otherwise reachable only while acts are unconfirmed.
+                if ((g.code === 'citation_unmatched' || g.code === 'citation_outside_recorded_acts') && jKey) {
+                    out += '<div class="mt-1">' +
+                        '<button type="button" class="btn btn-sm btn-outline-dark" ' +
+                        'title="Opens this state\'s list of governing acts. If the law this source cites applies here, use \'Add an act\u2026\' (tick \'applies in addition\' for a law such as a nonprofit corporation act); its citations are recognised from then on." ' +
+                        'onclick="_openActsReview(\'' + jKey + '\')">' +
+                        '<i class="fa fa-user"></i> Review this state\'s acts</button>' +
+                        '</div>';
+                }
                 if (g.repairable && groupTopics.length && jKey) {
                     out += '<div class="mt-1">' +
                         '<button class="btn btn-sm btn-outline-primary" id="integrity-repair-' + safeId + '-' + gi + '" ' +

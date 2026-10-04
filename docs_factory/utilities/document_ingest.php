@@ -497,7 +497,7 @@ function documentIngestCandidates(string $jKey, string $layer, ?array $textPages
         if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
         // A source that cites a whole chapter or act, not a section, points at a page worth reading for its sections.
         $citation = (string)($source['citation'] ?? '');
-        $wholeAct = !preg_match('/§|\bsections?\b/i', $citation) && preg_match('/\b(?:chapter|ch\.|title|article|act|part)\b/i', $citation);
+        $wholeAct = citationNamesWholeAct($citation);
         foreach (array_filter(array_map('trim', explode('|', (string)($source['url'] ?? '')))) as $url) {
             $url = (string)preg_replace('/#.*$/', '', $url);
             if ($url === '' || preg_match('~/archive/~i', $url) || urlPathLooksLikeBill($url)) continue;

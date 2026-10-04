@@ -7908,7 +7908,7 @@
         "us/ok": {
             "label": "us/ok",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [],
             "bootstrap": {
                 "generated_on": "2026-10-01T13:42:44-07:00",
@@ -8038,9 +8038,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-03T15:26:28-07:00",
+                    "text_pages_probed_on": "2026-10-03T15:26:28-07:00"
                 }
-            ]
+            ],
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-03T15:25:30-07:00"
         },
         "us/oh": {
             "label": "us/oh",
@@ -8123,8 +8127,8 @@
                     "text_pages": [
                         "https://codes.ohio.gov/ohio-revised-code/chapter-5312"
                     ],
-                    "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-03T14:35:06-07:00",
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-03T18:21:39-07:00",
                     "text_pages_searched_on": "2026-10-03T14:35:06-07:00"
                 }
             ],
@@ -8238,7 +8242,36 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T01:51:06-07:00"
+            "verified_on": "2026-09-30T01:51:06-07:00",
+            "overlays": [
+                {
+                    "key": "nonprofit_corporation_law",
+                    "label": "Nonprofit Corporation Law",
+                    "citation_prefix": "Ohio Rev. Code 1702.01 to 1702.99",
+                    "match": {
+                        "section_prefixes": [
+                            "1702"
+                        ]
+                    },
+                    "applies_when": "Incorporated associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit Corporation Law (Ohio Revised Code Chapter 1702)",
+                            "authority": "R.C. 1702.58 - Applicability of chapter",
+                            "url": "https://codes.ohio.gov/ohio-revised-code/section-1702.58",
+                            "quote": "Except as provided in sections 1702.01 to 1702.58 of the Revised Code, the provisions of those sections shall apply only to domestic corporations",
+                            "checked_on": "2026-10-03",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official"
+                        }
+                    ],
+                    "added_by": "person:1",
+                    "added_on": "2026-10-03T18:20:47-07:00"
+                }
+            ]
         },
         "us/nd": {
             "label": "us/nd",

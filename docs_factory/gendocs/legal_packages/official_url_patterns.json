@@ -799,5 +799,42 @@
             "evidence": 20,
             "ai_used": true
         }
+    },
+    "us/oh": {
+        "template": "https://codes.ohio.gov/ohio-revised-code/chapter-{chapter}",
+        "support": 12,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://codes.ohio.gov/ohio-revised-code/chapter-{chapter}",
+        "ai_notes": "The proven template is unchanged. The chapter 5312 page on codes.ohio.gov shows the chapter's sections in sequence, including 5312.02, 5312.03 and 5312.04 and the later ones. The search result was only an excerpt, so I could not confirm that every section appears on that page. The same URL pattern is used for chapter 5311.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [
+                "The chapter index did not list 1702.30, so it is not used."
+            ],
+            "tests": [
+                {
+                    "citation": "Ohio Revised Code \u00a7 1702.30(B) (Authority of directors)",
+                    "section": "1702.30",
+                    "url": "https://codes.ohio.gov/ohio-revised-code/chapter-1702",
+                    "passed": true
+                },
+                {
+                    "citation": "Ohio Rev. Code \u00a7 5311.08(B)(6) (Unit owners association; bylaws must state by whom and the procedure by which administrative rules governing operation and use of the condominium property may be adopted and amended)",
+                    "section": "5311.08",
+                    "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-03T15:09:11-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-03T15:09:12-07:00",
+            "evidence": 16,
+            "ai_used": true
+        }
     }
 }

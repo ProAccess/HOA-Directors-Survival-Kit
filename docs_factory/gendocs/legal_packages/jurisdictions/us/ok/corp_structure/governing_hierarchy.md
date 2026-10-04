@@ -1,0 +1,3 @@
+Our governing documents operate within a hierarchy of authority, in this order of precedence: applicable federal and {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.
+
+In practice, we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.

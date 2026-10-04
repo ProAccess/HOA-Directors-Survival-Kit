@@ -41,6 +41,7 @@ function estateCheckRun(bool $apply): array
         $restored = sourceIntegrityRestoreActMatched($jKey, 'system', $apply);
         foreach ($restored['restored'] as $r) $changes[] = ['jurisdiction' => $jKey, 'kind' => 'restored', 'text' => 'Restored ' . $r['citation'] . ': a recorded act now covers it and nothing had replaced it.'];
         foreach ($restored['folded'] as $r) $changes[] = ['jurisdiction' => $jKey, 'kind' => 'folded', 'text' => 'Moved the subjects of ' . $r['citation'] . ' to ' . $r['into'] . ', which cites the same section.'];
+        foreach (sourceIntegrityPurgeSupersededRepairs($jKey, 'system', $apply) as $r) $changes[] = ['jurisdiction' => $jKey, 'kind' => 'purged', 'text' => 'Deleted the set-aside copy of ' . $r['citation'] . ': a recorded act now covers it and another source already carries its subjects.'];
     }
 
     foreach (regimeRegistryProblems()['errors'] as $error) {

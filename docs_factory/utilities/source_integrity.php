@@ -240,6 +240,60 @@ function sourceIntegrityRestoreActMatched(string $jKey, string $layer = 'system'
 }
 
 /**
+ * Deletes sources the repair rejected only because their citation fell under no recorded act, once a recorded act
+ * covers them and an active source of that same act already carries every subject they had. Such a record is a plain duplicate: the
+ * reason it was set aside is gone, restoring it would double the section, and no citation outside the acts remains
+ * for its rejection to keep from coming back. Other rejected records are left, because they do block re-proposal.
+ *
+ * Deleting shifts later sources' positions, so check-run records are renumbered in the same step.
+ *
+ * @return array<int,array{index:int,citation:string}> the records deleted (or that would be)
+ */
+function sourceIntegrityPurgeSupersededRepairs(string $jKey, string $layer = 'system', bool $apply = true): array
+{
+    require_once __DIR__ . '/regime_registry.php';
+    $rules = loadRulesJson($jKey, $layer);
+    $sources = is_array($rules['sources'] ?? null) ? $rules['sources'] : [];
+
+    $covered = [];
+    foreach ($sources as $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        foreach (matchDeclaredRegimes($jKey, (string)($source['citation'] ?? '')) as $act) {
+            foreach ((array)($source['topic_keys'] ?? []) as $t) $covered[normalizeSourceTopicKey((string)$t)][$act] = true;
+        }
+    }
+
+    $purge = [];
+    foreach ($sources as $i => $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') !== 'rejected') continue;
+        if ((string)($source['admission_rejected_by'] ?? '') !== 'auto_repair') continue;
+        $reason = (string)($source['admission_rejected_reason'] ?? '');
+        $code = (string)($source['admission_rejected_code'] ?? '');
+        if ($code !== '' ? $code !== 'citation_unmatched' : !str_contains($reason, 'does not fall under any act')) continue;
+        $replacedFlag = $source['admission_replaced'] ?? null;
+        if (!($replacedFlag !== null ? (bool)$replacedFlag : !str_contains($reason, 'confirmed nothing'))) continue;
+        $citation = (string)($source['citation'] ?? '');
+        if (!matchDeclaredRegimes($jKey, $citation)) continue;
+        $acts = matchDeclaredRegimes($jKey, $citation);
+        $topics = array_values(array_filter(array_map(static fn($t): string => normalizeSourceTopicKey((string)$t), (array)($source['topic_keys'] ?? []))));
+        if (!$topics || array_filter($topics, static fn(string $t): bool => !array_intersect($acts, array_keys($covered[$t] ?? [])))) continue;
+        $purge[(int)$i] = $citation;
+    }
+
+    $report = array_map(static fn($i, $c) => ['index' => $i, 'citation' => $c], array_keys($purge), $purge);
+    if (!$purge || !$apply) return $report;
+
+    $map = [];
+    $next = 0;
+    foreach (array_keys($sources) as $old) $map[(int)$old] = isset($purge[(int)$old]) ? null : $next++;
+    renumberCheckRunSourcePositions($jKey, $layer, $map);
+
+    $rules['sources'] = array_values(array_diff_key($sources, $purge));
+    if (!saveRulesJson($jKey, $layer, $rules)) return [];
+    return $report;
+}
+
+/**
  * Every defect found in one jurisdiction's stored sources.
  *
  * @return array<int,array{severity:string,code:string,topic_key:string,citation:string,url:string,detail:string,repair:string,source_index:int}>

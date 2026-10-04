@@ -1,0 +1,804 @@
+{
+    "jurisdiction": "us/ok",
+    "jurisdiction_label": "United States \u2014 Oklahoma",
+    "version": "0.2",
+    "effective_date": "",
+    "last_verified": "2026-10-03T18:00:30-07:00",
+    "next_review_due": "2028-01-01",
+    "sources": [
+        {
+            "citation": "Okla. Stat. tit. 60, \u00a7 508 (Unit Ownership Estate Act) \u2013 Strict Compliance With Rules and Bylaws by Unit Owners",
+            "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
+            "last_verified": "2026-10-03T17:57:32-07:00",
+            "last_change_check": "2026-10-03T17:57:32-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+            "notes": "Oklahoma has no codified provision setting a full priority order of statutes, declaration, bylaws and rules. Section 508 applies to condominiums only. It requires each unit owner to comply strictly with the bylaws, the administrative rules adopted under them, and the covenants, conditions and restrictions in the declaration or deed. It does not say which document controls in a conflict. The search snippet shows that \u00a760-520(g) requires bylaw amendments to be set out in a recorded amended declaration. Searches also turned up bills from 2002 and 2004 (HB2407, HB1668) with a 'declaration prevails over bylaws' rule. Those are only bills, and I did not find them in the codified Real Estate Development Act (60 O.S. \u00a7\u00a7851-858). I did not retrieve the text of the REDA sections. This is based on search snippets, not a full read of the OSCN page.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.3,
+            "discovered_at": "2026-10-03T15:28:43-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.3,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text concerns trust amendments and articles of incorporation (Okla. Stat. tit. 60, \u00a7\u00a7 174.1-174.2, referencing federal Code section 508(e)). It says nothing about the Unit Ownership Estate Act or a priority order among statutes, CC&Rs, bylaws and rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T15:28:43-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T15:28:43-07:00",
+                        "verified_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
+                        "content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Okla. Stat. tit. 60, \u00a7 508 (Unit Ownership Estate Act) \u2013 Strict Compliance With Rules and Bylaws by Unit Owners",
+                        "sections_observed": [
+                            "508"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "8372 days ago",
+                        "excerpt_chars": 3996,
+                        "excerpt_opening": "508(e) of the Code by executing a written amendment to the trust and Oklahoma Statutes - Title 60. Property Page 47 filing a duplicate original of such amendment with the Secretary of State of the State of Oklahoma. C. The trustee of any trust described in subsection A hereof, with the consent of the trustor, if then living and competent to give consent, may, without judicial proceedings, amend su",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text concerns trust amendments and articles of incorporation (Okla. Stat. tit. 60, \u00a7\u00a7 174.1-174.2, referencing federal Code section 508(e)). It says nothing about the Unit Ownership Estate Act or a priority order among statutes, CC&Rs, bylaws and rules."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.revisor.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "delcode.delaware.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.revisor.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.revisor.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.house.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.revisor.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.revisor.mn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T15:28:43-07:00",
+            "link_content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+            "link_url_status": {
+                "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T15:28:43-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
+            "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
+            "last_verified": "2026-10-03T17:57:32-07:00",
+            "last_change_check": "2026-10-03T17:57:32-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
+            "notes": "I found no Oklahoma statute requiring an association resale certificate, statement of unpaid assessments, or purchaser cancellation right on resale. The closest provision is \u00a7 60-857 in the Real Estate Development Act. It makes the title company closing a sale give the buyer a copy of the development's recorded covenants and restrictions. The retrieved search result for the official Title 60 PDF only showed the \u00a7 857 index entry and heading, not the full text. Secondary sources, which I did not cite as the source, describe the requirement as at or before closing. An Oklahoma Bar Association page says a 2018 amendment capped the fee at $25. Oklahoma Condominium (Unit Ownership Estate Act) \u00a7 60-524 only covers assessment liens being paid from sale proceeds. HB2800 (2025) would add a good-standing letter and document timing rules, but I did not confirm it was enacted, and it is not law of record.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-10-03T15:29:30-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T15:29:30-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T15:29:30-07:00",
+                        "verified_url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
+                        "content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
+                        "sections_observed": [
+                            "857"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 765,
+                        "excerpt_opening": "Section 857. A copy Copies or a certified copy copies of all 2 the recorded covenants and restrictions of a real estate development 3 along with any addendums to these documents shall be provided by the 4 title company closing the sale to the buyer of property in the real 5 estate development as a part of the closing of the real estate sale. 6 The buyer may be charged no more than Twenty-five Doll",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section requires the closing title company to give the buyer copies of the recorded covenants and restrictions, with any addendums, as part of the closing of a sale in a real estate development. That is a document required at resale, so it fits the topic."
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "model_choice",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Source address is not secure (HTTPS required)."
+                        },
+                        {
+                            "host": "webserver.rilegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "oklahoma.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "oksenate.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.oklegislature.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T15:29:30-07:00",
+            "link_content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
+            "link_url_status": {
+                "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T15:29:30-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute or regulation giving members a right to appeal a denied architectural application. Oklahoma's general HOA law is the Real Estate Development Act, 60 O.S. \u00a7\u00a7 851-858. A secondary summary describes it as a short act (eight sections) that leaves day-to-day governance to the recorded declaration and bylaws. Another summary says it covers assessments, liens and enforcement. Condominiums fall under the Unit Ownership Estate Act, 60 O.S. \u00a7\u00a7 501-530. Secondary sources say Oklahoma has no association-specific administrative code. My searches returned no official legislative or code-publisher page for these sections, so I could not read their text directly. The appeal procedures I did see were from other states, such as California Civil Code \u00a7 4765, and are not Oklahoma law. In Oklahoma, any appeal right would come only from the association's own governing documents.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:26:36-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that gives an association architectural approval authority, or that sets rules for it. Oklahoma's Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) governs HOAs. Secondary summaries describe it as covering association formation, assessments and liens, covenant enforcement, and flag display, and they say it does not cover landscaping or similar design matters. Section 856 only lets an owner sue another owner to enforce covenants or restrictions the development's own documents specify. Architectural review therefore appears to rest on each community's recorded declaration and covenants. The condominium statute, the Unit Ownership Estate Act (60 O.S. \u00a7 501 et seq.), has \u00a7 509 on additions and improvements to common elements, but I did not retrieve its text and cannot say it covers architectural approval. I did not retrieve the official text of \u00a7\u00a7 851-858 or \u00a7 509. I rely on secondary summaries and on the legislature's Title 60 index, so the conclusion that no governing statute exists is not fully confirmed.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:26:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Oklahoma statute or regulation was found that sets a deadline for an association to decide an architectural review application, and none that deems a late application approved. Oklahoma's homeowners association statute is the Real Estate Development Act, 60 O.S. \u00a7\u00a7 851-858. A secondary summary describes it as short and light-touch, covering formation, powers, assessments, liens, and covenant enforcement. The Unit Ownership Estate Act, 60 O.S. \u00a7\u00a7 501-530, covers condominiums. Neither act appeared in my search results as containing an architectural decision timeframe. Any such deadline would come from the community's own recorded declaration or bylaws. I did not retrieve and read the full text of either act, so the absence of such a provision rests on search results and secondary summaries, not a section-by-section check of the official text.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:26:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 852 (Owners association) \u2013 Real Estate Development Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:27:28-07:00",
+            "recheck_after": "2026-11-02T14:27:28-08:00",
+            "attempts": 1
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 852(C) (Real Estate Development Act, owners association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:27:43-07:00",
+            "recheck_after": "2026-11-02T14:27:43-08:00",
+            "attempts": 1
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 527 (Unit Ownership Estate Act) \u2013 damage or destruction of building; repair or restoration; deficiency assessments",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:28:01-07:00",
+            "recheck_after": "2026-11-02T14:28:01-08:00",
+            "attempts": 1
+        },
+        "corp_structure/entity_type": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that requires an owners or condominium association to be a particular entity type (nonprofit, mutual benefit, or other). The Real Estate Development Act, 60 O.S. 851-858, says an owners association 'may be formed' by the owner or owners (\u00a760-852). Current \u00a760-854 only says that membership consists of the recorded lot owners, that membership transfers with title, and that the association may enforce the covenants if they say so. It says nothing about corporate form. A 2003 bill (HB1668) would have required a 'valid business entity' or a 'nonprofit corporation, trust or other business entity'. The current \u00a760-854 text on Justia does not include that language, so it appears not to have been enacted. I did not retrieve the Unit Ownership Estate Act (60 O.S. 501-530) text beyond \u00a760-503, which defines 'council of unit owners' as all the unit owners. Secondary sources say associations are usually organized as nonprofit corporations under the Oklahoma General Corporation Act (Title 18) by choice, not by a requirement in Title 60. I did not retrieve any Title 18 section. Closest related provision is 60 O.S. \u00a760-854 (https://law.justia.com/codes/oklahoma/title-60/section-60-854/), which is a Justia reproduction, not the official legislature site.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:28:12-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text concerns trust amendments and articles of incorporation (Okla. Stat. tit. 60, \u00a7\u00a7 174.1-174.2, referencing federal Code section 508(e)). It says nothing about the Unit Ownership Estate Act or a priority order among statutes, CC&Rs, bylaws and rules.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 508 (Unit Ownership Estate Act) \u2013 Strict Compliance With Rules and Bylaws by Unit Owners",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:28:43-07:00",
+            "recheck_after": "2026-11-02T14:28:43-08:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 852 (Real Estate Development Act, Owners association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:28:56-07:00",
+            "recheck_after": "2026-11-02T14:28:56-08:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that requires HOA-type associations to make general disclosures to members, such as annual budgets, financial statements, assessment notices, reserve or insurance summaries, or member-requested records. The Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) is the main HOA statute. The sources I retrieved describe it only as covering formation, powers, assessments and liens, and covenant enforcement, so I found no disclosure duty in it. I could not retrieve the official text of the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) for condominiums, so I did not check it. The closest related provision is the records-inspection statute, 18 O.S. \u00a7 1065 (Oklahoma General Corporation Act). The oscn.net page for it showed only the shareholder demand-under-oath procedure. The 2025 Justia text I retrieved defines 'shareholder' only for stock corporations, so it likely does not reach nonstock HOA members. I therefore did not report it as the governing source.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:29:12-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "disclosures/resale_disclosure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:29:30-07:00",
+            "recheck_after": "2026-11-02T14:29:30-08:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute or regulation on secret ballots, double envelopes or mail ballots for HOA, condominium or cooperative elections. The sources I retrieved say Oklahoma's Real Estate Development Act (60 O.S. 851-858) is short and leaves governance to the recorded declaration and bylaws. They also say condominiums fall under the Unit Ownership Estate Act (60 O.S. 501 et seq.), and incorporated associations under the General Corporation Act in Title 18. One source says Oklahoma law is silent on electronic HOA voting, so bylaws control. I did not retrieve the text of any Oklahoma section on this topic from an official legislative site or code publisher. The absence of a rule is therefore inferred from secondary sources and a limited search, not confirmed against the full statutory text. Title 18 corporate voting and written-consent provisions might apply to incorporated associations, but I did not retrieve or verify them.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:29:41-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute or regulation on candidate qualification or disqualification for HOA or condominium board elections. The Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) and the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) did not turn up any such rule. Secondary sources describe both acts as short and light-touch, with election matters left to the declaration and bylaws. The 2003 bills that would have set board qualifications (HB 1668) are bills, not codified law. For incorporated associations, 18 O.S. \u00a7 1027 (Oklahoma General Corporation Act) says directors need not be shareholders unless the certificate or bylaws require it, and that those documents may set other qualifications. It is a general corporate default that I saw only as a Justia search snippet, not as a retrieved page on an official site. It is not an HOA-specific candidate-eligibility rule, so I did not report it as the source. I could not retrieve the full text of the HOA and condominium acts from official sites, so the absence of a provision rests on search results and secondary summaries.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:29:54-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Oklahoma statute or regulation on inspectors of elections for homeowners, condominium or cooperative associations. The associations are covered by the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) and the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501 et seq.). I did not retrieve the text of either act, and I did not retrieve the corporate acts in Title 18. Secondary sources (not official) say election procedures are left to the governing documents and bylaws. The only 'inspector' provisions I retrieved were in Title 26 (e.g. \u00a7 26-2-124), which cover public precinct election officials and do not apply to private associations. I could not rule out an inspector provision in the Title 18 corporate acts, so this negative finding is not conclusive.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:30:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 520 (Unit Ownership Estate Act: necessary contents of condominium bylaws)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:30:18-07:00",
+            "recheck_after": "2026-11-02T14:30:18-08:00",
+            "attempts": 1
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches did not find an Oklahoma statute or regulation on this topic. The topic is a two-notice election timeline with candidate nomination, ballot deadline and candidate list requirements. I found no provision of that kind in the Unit Ownership Estate Act (60 O.S. 501 et seq.) or the Real Estate Development Act (60 O.S. 851-858). The results I retrieved were mostly secondary sources, which say election notice and procedure are left to an association's bylaws and governing documents. They also say Oklahoma has no comprehensive planned community act. The official oklegislature.gov results were bills and Title 26 public-election statutes, which do not apply to private associations. I did not retrieve the text of any Oklahoma corporate act. Notice of meetings in an incorporated association may be covered by general corporate law, but that would not be a specific election-notice timeline. I did not check that.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:30:28-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Oklahoma statute that requires HOA, condominium or cooperative disputes to go through ADR before litigation. I found no prefiling certificate of compliance, no tolling of limitations for a pending request, no rule on service of a resolution request, and no rule that a refusal to participate is weighed by the court. The Oklahoma provisions that did turn up are general and voluntary: the Dispute Resolution Act (12 O.S. 1801 et seq.), the District Court Mediation Act (12 O.S. 1821-1825) and the Choice in Mediation Act (12 O.S. 1831 et seq.). They do not apply specifically to associations or require ADR before suit. I did not retrieve the Oklahoma Condominium Act (60 O.S. 501 et seq. and 851 et seq.) or the Property Owners Association Act (60 O.S. 850 et seq.) directly, so I could not rule out a provision in them. I did not find an official-site page showing any such section.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:30:37-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Oklahoma statute that requires notice and a hearing before a community association imposes fines. Oklahoma's two statutes are the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) for HOAs and the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) for condominiums. A secondary source (hoaweekly.com) says neither one prescribes a notice-and-hearing procedure before fining an owner, and that the procedure comes from the declaration and bylaws. I did not retrieve the full text of every section on an official site. 60 O.S. \u00a7 852 concerns assessments, liens and attorney fees, not fine hearings. The only 'notice and an opportunity to be heard' language I found was in a 2002 bill, HB2407 (a committee substitute). A bill is not codified law, and I did not confirm that it was enacted.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:30:47-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute or regulation that sets limits on fine amounts or a fine schedule for HOAs or condominiums. The closest provision is 60 O.S. \u00a7 852(C) in the Real Estate Development Act. It lets an owners association enforce membership obligations by a levy or assessment that may become a lien. It does not mention fines, caps, schedules or notice. I only saw this section as a Justia excerpt and did not retrieve the official oscn.net or oklegislature.gov page. Secondary sources describe the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) and the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) as light-touch and say fine amounts are left to the governing documents. I did not retrieve the Unit Ownership Estate Act text, so I could not confirm that it is silent on fines. A 2003 bill (HB1668) that would have added fine and lien provisions appeared in the results. It is a bill, not codified law, so I did not treat it as the law of record.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:30:58-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute or regulation that requires an association to offer internal dispute resolution. The searches covered the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858, for HOAs) and the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530, for condominiums). The results I retrieved came from secondary sources, not official pages. They describe both acts as light-touch, with no notice-and-hearing procedure before a fine. They also report no state agency or arbitration program for HOA disputes, and say disputes go to private negotiation or the courts. I did not retrieve the codified text of either act from an official legislative or code-publisher site, so I did not read the sections themselves. The only official-site results were old bill texts, such as a 2004 Oklahoma House bill, HB 1668, that mentioned alternate dispute resolution. That bill is not codified law and I am not citing it.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:31:05-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no codified Oklahoma statute or regulation that sets out the business judgment rule or its limits for HOA directors. Oklahoma appears to leave this to common law. The Oklahoma Legislature's search-result pages (Title 18 PDF, Title 60 PDF) were not retrieved as section text, so I could not confirm the current wording of any section. Related provisions turned up only as secondary or non-codified material. First, 18 O.S. \u00a7 1031 (corporate indemnification, good-faith standard) appeared only on Justia, which is not an official source. Second, the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) appears to say that non-declarant board members must meet the care and loyalty standard of an Oklahoma General Corporation Act director. I saw that language only in 2003 bill text (HB1668), which is not law of record, so I am not citing it as the current statute. Third, 18 O.S. \u00a7 1006 (limits on director liability) was mentioned only in a secondary article, and I did not retrieve it. A follow-up check of the official oklegislature.gov or OSCN text of 60 O.S. \u00a7 855 or \u00a7 856 and 18 O.S. \u00a7\u00a7 1006 and 1027 is advisable.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:31:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 18, \u00a7 1027(E) (Oklahoma General Corporation Act, which governs nonstock and not-for-profit corporations, including most HOAs organized as such)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:31:37-07:00",
+            "recheck_after": "2026-11-02T14:31:37-08:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 18, \u00a7 1030 (Oklahoma General Corporation Act) - Interested Directors and Officers; Controlling Shareholder Transactions - Quorum",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:31:55-07:00",
+            "recheck_after": "2026-11-02T14:31:55-08:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 18, \u00a7 1031 (Indemnification of officers, directors, employees and agents \u2013 Insurance)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:32:10-07:00",
+            "recheck_after": "2026-11-02T14:32:10-08:00",
+            "attempts": 1
+        },
+        "fiduciary/standard_of_care": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 18, \u00a7 867 (Director - Breach of fiduciary duty - Liability)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:32:31-07:00",
+            "recheck_after": "2026-11-02T14:32:31-08:00",
+            "attempts": 1
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Oklahoma statute on closed or executive sessions for private homeowners, condominium or cooperative association boards. The Real Estate Development Act (60 O.S. \u00a7851 et seq.) and the Unit Ownership Estate Act (60 O.S. \u00a7501 et seq.) appeared in the results only through secondary sources, and I did not retrieve or read the text of those acts. The only executive-session statute I found is the Oklahoma Open Meeting Act, 25 O.S. \u00a7307. It applies to public bodies, not private associations. One secondary source (legalclarity.org, not an official source) says Oklahoma has no statute requiring private HOAs to hold open board meetings, so closed-session rules depend on each association's bylaws. Because I did not read the full text of the HOA and condominium acts, a small chance remains that they contain a relevant provision.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:32:39-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that gives members a right to attend and speak at open association or board meetings. The Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) covers HOA formation, powers and enforcement. The Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) covers condominiums. Its \u00a7 60-520, as retrieved from Justia (2024 text), only requires the bylaws to say how owners are called to assemble, who presides, and who keeps the minutes. It says nothing about open meetings or a right to speak. One secondary source, LegalClarity, says Oklahoma has no statute requiring private HOAs to hold open board meetings and that this depends on the bylaws. I did not retrieve the full text of \u00a7\u00a7 851-858 from an official site, so confidence is not higher. Member attendance and comment rights therefore come from each association's governing documents and general corporate law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:32:50-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The search results did not show any Oklahoma condominium or HOA statute that requires minutes to be recorded or made available. Section 521 is the closest provision I found. It applies only to condominiums. It requires a book of receipts and expenditures and the supporting vouchers, which unit owners may examine at set hours. It does not mention meeting minutes. The Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858), which covers HOAs, was not shown to contain a minutes requirement. Any minutes duty for an incorporated association probably comes from corporate law (Title 18) or the association's own bylaws. I did not retrieve or verify those Title 18 provisions. The oscn.net and Justia pages appeared in search results, but only partial text was visible.",
+            "citation_proposed": "60 O.S. \u00a7 521 (Unit Ownership Estate Act) - Maintenance and Examination of Books and Receipts of Expenditures",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:33:04-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/notice_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that sets a notice period or delivery method for association board meetings. The Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858), which covers HOAs, and the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530), which covers condominiums, appear to leave this to the recorded declaration and bylaws. The closest provision is 60 O.S. \u00a7 520. It requires condominium bylaws to set out a method of calling unit owners to assemble, but it covers owner meetings, not board meetings, and sets no notice period. Justia showed this section in search results, but I did not open the page, so it is not cited as a source. Corporate-law notice rules for shareholder or member meetings (18 O.S. \u00a7 1067: 10 to 60 days) may apply to incorporated associations, but these also concern member meetings, not board meetings. I saw that rule only in a secondary source, not an official page. The Open Meeting Act (25 O.S. \u00a7\u00a7 301-314) applies only to public bodies, not private associations. I did not retrieve an official legislative or code-publisher page that displays a governing section, so none is cited. My confidence that no controlling statute exists is moderate, because my searches were limited.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:33:18-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 18, \u00a7 1056(A) (Oklahoma General Corporation Act, meetings of shareholders; remote communication)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:33:36-07:00",
+            "recheck_after": "2026-11-02T14:33:36-08:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that requires disclosing reserve information to members or prospective buyers. Oklahoma's two community-association statutes are the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530, condominiums) and the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858, owners associations). A secondary summary (propfusion.com) says neither requires reserve studies or sets reserve funding levels. I did not retrieve the statute text itself, so the 'none exists' conclusion rests on that summary and on the absence of any such provision in my results. The closest provisions I found do not address reserve disclosure. 60 O.S. \u00a7 524 covers assessment liens and is not a reserve disclosure rule. The Residential Property Condition Disclosure Act (60 O.S. \u00a7 833) covers the seller's disclosure of property condition and does not mention association reserves. Comprehensive disclosure rules, including public offering statements and budget and reserve provisions, appeared only in a 2002 bill (HB 2407), a Uniform Common Interest Ownership Act-style proposal. The bill text I retrieved is not codified law, and I found nothing showing it was enacted. A 2025-26 bill, HB 2800, would regulate association fees and property-report charges. It is also not codified law and does not address reserves. I did not verify the current statutory text of Title 60 \u00a7\u00a7 851-858 on an official site, so a narrow resale or budget-summary provision could exist that I did not see.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:33:49-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Oklahoma statute found that sets a required reserve funding level or percentage for condominium or homeowners associations. The two relevant statutes are the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) for condominiums and the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858) for owners associations. Secondary summaries say neither one requires reserve studies or sets a funded percentage, and they say funding levels are left to the board and the governing documents. I did not open the official statute text for those sections. The conclusion rests on those summaries and on the absence of any reserve-funding provision in my search results. The only reserve-related sections in the Title 60 index (\u00a7\u00a7 60-670 to 60-672) concern the state unclaimed property fund, not associations.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:33:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Oklahoma statute that requires a reserve study, sets how often one must be done, or sets its scope. This covers both the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) and the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858). Secondary sources say the same: an industry summary of state reserve laws and two guides on Oklahoma reserve study requirements. I did not retrieve the statute text itself from the Oklahoma legislature or a code publisher to confirm the gap. The only reserve provisions I saw in Title 60 (\u00a7\u00a7 60-177.5 and 60-670 to 60-672) concern unrelated matters: a rebate of reserve funds from advance funding programs and a state reserve fund. They do not concern community association reserve studies. Any reserve duty would come from an association's own recorded declaration or bylaws.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:34:04-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Okla. Stat. tit. 60, \u00a7 520(g) (Unit Ownership Estate Act, necessary contents of bylaws)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:34:23-07:00",
+            "recheck_after": "2026-11-02T14:34:23-08:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "My searches found no Oklahoma statute requiring an association to enforce its rules uniformly or to avoid arbitrary or capricious enforcement. The two main statutes are the Unit Ownership Estate Act (60 O.S. \u00a7\u00a7 501-530) and the Real Estate Development Act (60 O.S. \u00a7\u00a7 851-858). The closest provision is 60 O.S. \u00a7 508, which requires each condominium unit owner to comply strictly with the bylaws, rules and declaration. That duty falls on owners, not on the association, so it does not govern this topic. I did not retrieve the text of the Real Estate Development Act sections. Secondary summaries describe that Act as light-touch, covering formation, assessments, liens and covenant enforcement, with no enforcement-consistency standard. Any such standard in Oklahoma probably comes from case law or from the association's own recorded documents, not from a statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-03T15:34:32-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-03",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-03T15:34:32-07:00",
+        "healthy": true
+    },
+    "topic_basis": {
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "79a140397b73234bcb950ab80b857f506a0f675fd9dfa6bb808497415c14791c",
+            "recorded_at": "2026-10-03T18:00:30-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "741afab987d02d2c78b6016340ec36adf93c5a8a1bd631c57c58730b6d573ec7",
+            "recorded_at": "2026-10-03T18:00:30-07:00"
+        }
+    }
+}

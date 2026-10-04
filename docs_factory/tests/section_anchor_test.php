@@ -95,6 +95,12 @@ $e = extractCitedSectionExcerpts('', $ohio, ['5311.05'], 3000, $f);
 $check('a "Section N | Title" heading anchors', !empty($e) && str_contains((string)$e[0], 'Condominium declaration'));
 $check('the Latest Legislation line does not make a codified page a bill', !looksLikeBillOrSessionLaw('https://codes.ohio.gov/ohio-revised-code/section-5311.05', (string)($e[0] ?? '')));
 $check('a real bill is still recognised', looksLikeBillOrSessionLaw('https://example.gov/x', "SENATE BILL 61\nAn act to amend section 5311.05"));
+$check('a short section\'s "Available versions" footer is not a bill', !looksLikeBillOrSessionLaw('https://codes.ohio.gov/x', "Section 5312.10 | Common expense liability.\n(A) Costs are shared.\nAvailable versions of this section September 10, 2010 - Senate Bill 187 - 128th General Assembly [ View ]\nDisclaimer"));
+
+// "Chapter 5311" names a chapter; it must not be screened as a section of that number.
+$check('a chapter number is not a section token', extractCitedSectionTokens('Chapter 5311 — Condominium Property') === []);
+$check('a section number after a chapter name is still a token', extractCitedSectionTokens('Ohio Rev. Code § 5311.05') === ['5311.05'] && extractCitedSectionTokens('Cal. Civ. Code § 4000') === ['4000']);
+$check('a chapter-level citation is recognised as whole-act', citationNamesWholeAct('Chapter 5311 — Condominium Property') && !citationNamesWholeAct('Ohio Rev. Code § 5311.05'));
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

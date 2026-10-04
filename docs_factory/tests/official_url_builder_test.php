@@ -13,6 +13,7 @@
 chdir(dirname(__DIR__, 2));
 require_once 'docs_factory/config.php';
 require_once 'docs_factory/utilities/legal_maint.php';
+require_once 'docs_factory/utilities/official_upgrade.php';
 
 $pass = 0;
 $fail = 0;
@@ -117,13 +118,23 @@ echo "\nD: a built URL is a proposal, not proof\n";
 // verifyCandidateContainsSection() still has to find the section on the page.
 $check(
     'builders are consulted per jurisdiction, not globally',
-    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/tx', 'us/va'],
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/oh', 'us/tx', 'us/va'],
     implode(',', array_keys(sourceOfficialUrlBuilders()))
 );
 $check(
     'Virginia builds the section\'s own page, not its chapter',
     sourceOfficialUrlForCitation('us/va', 'Va. Code § 55.1-1815') === 'https://law.lis.virginia.gov/vacode/55.1-1815/',
     sourceOfficialUrlForCitation('us/va', 'Va. Code § 55.1-1815')
+);
+$check(
+    'Ohio builds the section\'s own page, not its chapter',
+    sourceOfficialUrlForCitation('us/oh', 'Ohio Revised Code § 1702.30(B)') === 'https://codes.ohio.gov/ohio-revised-code/section-1702.30',
+    sourceOfficialUrlForCitation('us/oh', 'Ohio Revised Code § 1702.30(B)')
+);
+$check(
+    'a link ending at a chapter is chapter-level; a section link is not',
+    officialUpgradeIsChapterLevel('https://codes.ohio.gov/ohio-revised-code/chapter-1702', 'Ohio Revised Code § 1702.30(B)')
+        && !officialUpgradeIsChapterLevel('https://codes.ohio.gov/ohio-revised-code/section-1702.30', 'Ohio Revised Code § 1702.30(B)')
 );
 
 echo "\nE: every section a citation names gets its own page\n";

@@ -978,6 +978,13 @@ function sourceOfficialUrlBuilders(): array
             return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'
                 . $m[1] . '/GS_' . $section . '.html';
         },
+        // Ohio — per-section page. The chapter page holds the whole chapter (210 KB for ch. 1702) and opens at its
+        // contents, so a reader is left to scroll for the section. Read 2026-10-03: §§ 5311.05 and 1702.30 shown with
+        // their text.
+        'us/oh' => static function (string $citation, string $section): string {
+            if (!preg_match('/^\d{3,4}\.\d+$/', $section)) return '';
+            return 'https://codes.ohio.gov/ohio-revised-code/section-' . $section;
+        },
         // Texas — chapter page, which carries every section's text. The two-letter code in the
         // path differs per code, so only codes read from a real page are built. Property Code
         // added 2026-09-22 (3 of 3 sections verified); Business Organizations Code 2026-09-25
@@ -2755,8 +2762,8 @@ function looksLikeBillOrSessionLaw(string $url, string $text): bool
 {
     if (urlPathLooksLikeBill($url)) return true;
 
-    // Ohio's section pages name the enacting bill in a "Latest Legislation:" line under the heading.
-    $head = (string)preg_replace('/Latest Legislation:?\s*[^\n]*/i', ' ', mb_substr(ltrim($text), 0, 2000), 1);
+    // Ohio's section pages name the enacting bill under the heading ("Latest Legislation:") and, on short sections, in a footer.
+    $head = (string)preg_replace('/(?:Latest Legislation|Available versions of this section):?\s*[^\n]*/i', ' ', mb_substr(ltrim($text), 0, 2000));
     $head = strtoupper($head);
     foreach (
         [
@@ -3199,8 +3206,14 @@ function screenSourceLink(array $source, int $timeout): array
             $verdict = 'contents_listing';
             $detail = (string)$check['reason'];
         } elseif (str_contains((string)$check['reason'], 'no section number')) {
-            $verdict = 'no_section_token';
-            $detail = 'This citation carries no section number, so the page cannot be screened automatically.';
+            if (citationNamesWholeAct($citation)) {
+                // The page was fetched and read; a whole chapter has no one section to look for.
+                $verdict = 'ok';
+                $detail = 'This cites a whole chapter or act, so the page is checked only for loading.';
+            } else {
+                $verdict = 'no_section_token';
+                $detail = 'This citation carries no section number, so the page cannot be screened automatically.';
+            }
         } else {
             $verdict = 'section_missing';
             $detail = 'The page loads but no longer displays the cited section.';
@@ -3215,7 +3228,7 @@ function screenSourceLink(array $source, int $timeout): array
                 // The page had to be fetched to reach this verdict, so the passage that
                 // proves it is already in hand. Discarding it here is what left sources
                 // with no proof on file and an operator being asked to supply it by hand.
-                'proof' => $verdict === 'ok' ? [
+                'proof' => ($verdict === 'ok' && !empty($check['excerpt'])) ? [
                     'url' => $url,
                     'content_hash' => (string)($check['content_hash'] ?? ''),
                     'excerpt' => (string)($check['excerpt'] ?? ''),
@@ -7509,6 +7522,8 @@ function extractCitedSectionTokens(string $citation): array
         // only treated as a year when nothing marks it as a section, so genuinely four-digit
         // sections (Cal. Civ. Code § 4000, § 1812) still qualify.
         $bare = !preg_match('/[.\-]/', $token);
+        // "Chapter 5311" names a chapter; its number is not a section of it.
+        if ($bare && preg_match('/\b(?:chapter|ch\.|title|part)\s*$/i', substr($citation, max(0, $offset - 10), min(10, $offset)))) continue;
         $yearLike = $bare && preg_match('/^(?:1[7-9]\d\d|20\d\d|21\d\d)$/', $token);
         if ($yearLike) {
             $before = substr($citation, max(0, $offset - 14), min(14, $offset));
@@ -7520,6 +7535,12 @@ function extractCitedSectionTokens(string $citation): array
     }
 
     return array_values(array_unique($tokens));
+}
+
+/** True when a citation names a whole chapter, title, article, part or act rather than a section. */
+function citationNamesWholeAct(string $citation): bool
+{
+    return !preg_match('/§|\bsections?\b/i', $citation) && preg_match('/\b(?:chapter|ch\.|title|article|act|part)\b/i', $citation) === 1;
 }
 
 function normalizeSourceSignalText(array $source): string
@@ -14016,6 +14037,11 @@ switch ($action) {
                 ]);
             }
             $purged = sourceSplitPurgeReplacedOriginals($jKey, $layer, true);
+            $superseded = sourceIntegrityPurgeSupersededRepairs($jKey, $layer, true);
+            if ($superseded) {
+                appendAuditLog('sourceSupersededRepairsPurged', ['jurisdiction' => $jKey, 'layer' => $layer, 'deleted' => array_column($superseded, 'citation')]);
+                $purged = array_merge($purged, $superseded);
+            }
             $retiredTopics = retireUnsupportedTopicFiles($jKey, $layer, true);
             // The same section on the same page, recorded more than once (us/va § 55.1-1819 three times
             // from a bulk import). Subsections and rejected sources are already kept apart.

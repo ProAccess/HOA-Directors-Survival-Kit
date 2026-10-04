@@ -36,14 +36,26 @@ function officialUpgradePatternStamp(string $jKey): string
     return trim((string)($entry['template'] ?? '')) === '' ? '' : (string)($entry['attempt']['on'] ?? 'learned');
 }
 
-/** Admitted sources whose primary link is not an official site. */
-function officialUpgradeCandidates(array $sources): array
+/** True when the link ends at a whole chapter, title, article or part and does not name the cited section. */
+function officialUpgradeIsChapterLevel(string $url, string $citation): bool
+{
+    $section = sourceExtractPrimarySectionToken($citation);
+    $path = (string)(parse_url($url, PHP_URL_PATH) ?: '');
+    $squash = static fn(string $s): string => strtolower((string)preg_replace('/[^a-z0-9]/i', '', $s));
+    if ($section === '' || str_contains($squash($path . (string)(parse_url($url, PHP_URL_FRAGMENT) ?: '')), $squash($section))) return false;
+    return (bool)preg_match('~/(?:chapter|title|article|part)[-_]?[\dA-Za-z.]+/?$~i', $path);
+}
+
+/** Admitted sources whose primary link is not an official site, or is only a chapter's contents page (when $withContentsPages). */
+function officialUpgradeCandidates(array $sources, bool $withContentsPages = false): array
 {
     $out = [];
     foreach ($sources as $index => $source) {
         if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
         if (sourceExtractPrimarySectionToken((string)($source['citation'] ?? '')) === '') continue;
-        if (sourceAuthorityTierForUrl((string)($source['url'] ?? '')) !== 'secondary') continue;
+        $primary = trim(explode('|', (string)($source['url'] ?? ''))[0]);
+        $chapterLevel = $withContentsPages && officialUpgradeIsChapterLevel($primary, (string)($source['citation'] ?? ''));
+        if (sourceAuthorityTierForUrl((string)($source['url'] ?? '')) !== 'secondary' && !$chapterLevel) continue;
         $out[(int)$index] = $source;
     }
     return $out;
@@ -197,7 +209,7 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
         $stamp = officialUpgradePatternStamp($jKey);
         $report['pattern'] = $stamp;
         $now = time();
-        foreach (officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? [])) as $source) {
+        foreach (officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? []), true) as $source) {
             if (!officialUpgradeFreeDue($source, $stamp, $now)) continue;
             $citation = (string)$source['citation'];
             $key = $citation . "\n" . (string)$source['url'];
