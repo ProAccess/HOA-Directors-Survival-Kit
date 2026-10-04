@@ -1,20 +1,22 @@
-Volunteer service carries real protection, and understanding the conditions of that protection is part of the job.
+Volunteer service carries real protection, but it has limits, and knowing them is part of the job.
 
-Alabama's Volunteer Service Act (Ala. Code § 6-5-336) makes an unpaid director or officer immune from personal civil liability for an act or omission only if both of these are true:
+{ifThenElse(hasText(assn_type, "ondo"), "Under Ala. Code § 35-8A-311, an action alleging a wrong by our association must be brought against the association, not individual unit owners, so those claims fall on our budget and insurance. The statute does not address claims against a director for his or her own conduct. If a wrong occurred during declarant control and we give the declarant reasonable notice and an opportunity to defend, the declarant is liable for uninsured tort losses, costs caused by its wrongful acts, and reasonable attorneys' fees. Limitation periods for those claims are tolled (paused) until declarant control ends.", "Ala. Code § 35-20-5 requires a homeowners' association created under a declaration to be organized and governed as a nonprofit corporation under Chapter 3 of Title 10A. Our directors carry that chapter's duties, rights, and benefits. Our organizational documents may provide indemnification and insurance for the association, its officers, and directors. Indemnification means the association covers a director's legal costs and losses. The documents may also provide fidelity bonds for anyone handling association funds.")}
 
-- The volunteer acted in good faith and within the scope of official functions and duties.
-- The harm was not caused by willful or wanton misconduct, meaning deliberate or reckless disregard of others' rights or safety.
+We should ask counsel whether Alabama's Volunteer Service Act (Ala. Code § 6-5-336) protects our unpaid directors and on what conditions. That includes whether our tax status or any director compensation affects the protection.
 
-Two conditions deserve attention. First, the Act covers volunteers for nonprofit organizations and corporations that are tax-exempt under Internal Revenue Code § 501(c) or § 501(a). We should confirm our federal tax status with our accountant rather than assume the Act applies to us. Second, a "volunteer" serves without compensation other than reimbursement of actual expenses. Accepting pay can forfeit that status.
+Exposure rarely comes from an honest judgment call. It usually comes from:
 
-The immunity protects individuals, not the association. Under subsection (e), proof of a volunteer's negligence establishes the association's own responsibility. Claims can still reach our budget and our insurance.
-
-Exposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing selectively.
+- Acting outside our authority
+- Ignoring our {docs_abbrev} or a statute
+- Deciding under an undisclosed conflict
+- Ignoring a known safety hazard
+- Letting insurance lapse
+- Enforcing rules selectively
 
 Practical steps:
 
 - Confirm each year that our D&O and general liability policies are in force, and review their exclusions.
-- Review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws.
+- Review the indemnification and insurance provisions in our {ifThen(incorporated, "articles and ")}bylaws.
 - Disclose conflicts and recuse.
 - Document the basis for consequential decisions.
 - Involve counsel before decisions involving litigation, employment, or major construction.

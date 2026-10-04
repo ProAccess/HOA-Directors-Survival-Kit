@@ -1,15 +1,15 @@
 {
-    "run_id": "run_f853ee6481a5bcb1",
-    "checked_at": "2026-09-29T15:51:15-07:00",
+    "run_id": "run_9467a0ea4596351a",
+    "checked_at": "2026-10-03T20:15:51-07:00",
     "jurisdiction": "us/al",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "fiduciary",
+    "topic_key": "fiduciary/standard_of_care",
     "source_index": null,
     "context_key": "",
     "record_count": 969,
-    "completed_count": 24,
-    "total_count": 35,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
     "run_mode": "synthesis_only",
     "records": [
@@ -63150,14 +63150,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8785235cadcaba59f02c",
@@ -63236,14 +63241,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_fd15f8e4b11a68e1465c",
@@ -63322,14 +63332,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_cc78f3d91d7bbf616a0c",
@@ -63419,14 +63434,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_36227c58c42b2580008f",
@@ -63597,14 +63617,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_46a015b7cc55bdfbd458",
@@ -63858,14 +63883,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c45c16ac538ab59e6bf6",
@@ -63933,14 +63963,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_dcc977d6d45cebc76aae",
@@ -64033,14 +64068,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c2ce54615a813980cc5d",
@@ -64092,14 +64132,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The turnover-notice content tracks \u00a7 35-20-9 directly, but \u00a7 10A-3-2.03's specific notice terms and the Act's scope were not supplied in the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:03:00-07:00",
+            "reviewed_at": "2026-10-03T20:11:37-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64108,14 +64148,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e686031d584503fafe2e",
@@ -64179,96 +64224,6 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Legal claims track the supplied excerpts of \u00a7\u00a7 35-8A-302(a)(11) and 35-20-11, though the excerpts do not define which associations \u00a7 35-20-11 covers.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "system"
-            },
-            "reviewed_at": "2026-09-29T16:03:47-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_910c92477f775e4ce9fd",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-09-29T16:04:30-07:00",
-            "jurisdiction": "us/al",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "enforcement/fine_schedule",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/enforcement/fine_schedule.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
-                    "consulted_at": "2026-09-29T16:03:00-07:00",
-                    "source_index": 6,
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11",
-                    "snapshot_hash": "27c8f77225bd74c3c473d072c38401bcc43a0cf566857104357ae2be2c8ac5dc",
-                    "notes": "Alabama's HOA Act (Ala. Code Title 35, Chapter 20, Article 1) governs associations formed on or after Jan. 1, 2016 and addresses amendment of governing documents; board-adopted operating rules are otherwise controlled by the declaration/bylaws and nonprofit corporation law, as Alabama has no comprehensive statutory rulemaking procedure for HOA operating rules.",
-                    "topic_keys": [
-                        "enforcement/fine_schedule",
-                        "rules/amendment_procedures"
-                    ]
-                },
-                {
-                    "citation": "Ala. Code \u00a7 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
-                    "consulted_at": "2026-09-29T16:03:00-07:00",
-                    "source_index": 12,
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
-                    "snapshot_hash": "2835d3052761e641b0bef1d810a32d9132d8f456a3e570a608dc48448248dce8",
-                    "notes": "Alabama's principal statutory due-process requirement for community association fines appears in the Uniform Condominium Act, which conditions fines on prior notice and an opportunity to be heard; it governs condominiums created after Jan. 1, 1991. Alabama's Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) does not impose a comparable general fine/hearing procedure, so non-condominium HOA enforcement procedures are governed by the recorded declaration and bylaws.",
-                    "topic_keys": [
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule"
-                    ]
-                }
-            ],
-            "previous_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Alabama Uniform Condominium Act allows our association, subject to our declaration, to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"The Alabama Homeowners' Association Act allows our board to assess reasonable penalties for violations of the declaration or board-adopted rules, but only to the extent our declaration and governing documents authorize it. The member must also first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)).\")} Before adopting or enforcing a schedule, confirm that {docs_abbrev} and our bylaws authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by board vote recorded in the minutes. Distribute it to members before enforcing it, and keep it current. As a best practice, do not impose a penalty under a schedule that members never received, because that fine is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce, and keep every amount *reasonable*, which is the standard the law applies. State the amount or range for each violation. Say plainly whether penalties escalate for continuing or repeated violations. Vague categories invite arguments about whether a particular fine was authorized, while specific ones prevent them.\n\nBefore any fine is levied, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\nCollection deserves separate attention. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Condominium Act makes assessments, fees, and other charges a personal obligation of the unit owner (Ala. Code \u00a7 35-8A-315(g)). However, a fine is not automatically a common expense assessment. Do not assume a fine can be liened or foreclosed. Verify the source of that right in our declaration and applicable law, and make sure our collection policy matches what we can actually enforce.\", \"A penalty properly assessed under \u00a7 35-20-11 is treated as an assessment for lien purposes (Ala. Code \u00a7 35-20-11(c)), unless our governing documents provide otherwise. To secure it with a lien, we must follow Ala. Code \u00a7 35-20-12. That means giving the owner written notice of the assessment and lien and giving at least 30 days' certified-mail notice before recording. We must also record a verified statement of lien with the probate judge within 12 months of the due date. Make sure our collection policy tracks these steps.\")}\n\nDirectors must act in good faith, in a manner we reasonably believe serves the association's best interests. We must also use the care a person in a like position would reasonably believe appropriate (Ala. Code \u00a7 10A-3A-8.30){ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \". Condominium board members elected by owners must exercise ordinary and reasonable care, and declarant-appointed members must exercise the care of fiduciaries (Ala. Code \u00a7 35-8A-303(a)).\", \". The Homeowners' Association Act also requires good faith in performing or enforcing every duty it governs (Ala. Code \u00a7 35-20-4(b)).\")} Applying the schedule consistently, documenting the basis for each fine, and, as a best practice, stepping aside on matters involving our own lots or units all help show we meet that standard.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
-            "canonical_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Alabama Uniform Condominium Act allows our association, subject to our declaration, to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"The Alabama Homeowners' Association Act allows our board to assess reasonable penalties for violations of the declaration or board-adopted rules, but only to the extent our declaration and governing documents authorize it. The member must also first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)).\")} Before adopting or enforcing a schedule, confirm that {docs_abbrev} and our bylaws authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by board vote recorded in the minutes. Distribute it to members before enforcing it, and keep it current. As a best practice, do not impose a penalty under a schedule that members never received, because that fine is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce, and keep every amount *reasonable*, which is the standard the law applies. State the amount or range for each violation. Say plainly whether penalties escalate for continuing or repeated violations. Vague categories invite arguments about whether a particular fine was authorized, while specific ones prevent them.\n\nBefore any fine is levied, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\nCollection deserves separate attention. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Condominium Act makes assessments, fees, and other charges a personal obligation of the unit owner (Ala. Code \u00a7 35-8A-315(g)). However, a fine is not automatically a common expense assessment. Do not assume a fine can be liened or foreclosed. Verify the source of that right in our declaration and applicable law, and make sure our collection policy matches what we can actually enforce.\", \"A penalty properly assessed under \u00a7 35-20-11 is treated as an assessment for lien purposes (Ala. Code \u00a7 35-20-11(c)), unless our governing documents provide otherwise. To secure it with a lien, we must follow Ala. Code \u00a7 35-20-12. That means giving the owner written notice of the assessment and lien and giving at least 30 days' certified-mail notice before recording. We must also record a verified statement of lien with the probate judge within 12 months of the due date. Make sure our collection policy tracks these steps.\")}\n\nDirectors must act in good faith, in a manner we reasonably believe serves the association's best interests. We must also use the care a person in a like position would reasonably believe appropriate (Ala. Code \u00a7 10A-3A-8.30){ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \". Condominium board members elected by owners must exercise ordinary and reasonable care, and declarant-appointed members must exercise the care of fiduciaries (Ala. Code \u00a7 35-8A-303(a)).\", \". The Homeowners' Association Act also requires good faith in performing or enforcing every duty it governs (Ala. Code \u00a7 35-20-4(b)).\")} Applying the schedule consistently, documenting the basis for each fine, and, as a best practice, stepping aside on matters involving our own lots or units all help show we meet that standard.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
-            "superseded_record_id": "",
-            "recommended_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"To the extent our declaration and governing documents authorize it, the Alabama Homeowners' Association Act lets our board assess reasonable penalties for violations of the declaration or board-adopted rules. The member must first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)(2)).\")} Before enforcing a schedule, confirm that {docs_abbrev} and our bylaws authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by a board vote recorded in the minutes, and distribute it to members before enforcing it. As a best practice, never fine anyone under a schedule members never received.\n\nKeep every amount *reasonable*, which is the standard the law applies. List the violations we actually enforce and state the amount or range for each. Say plainly whether penalties escalate for continuing or repeated violations. Specific categories prevent arguments about whether a particular fine was authorized.\n\nBefore levying any fine, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Collection deserves separate attention. The Act's fine provision does not itself make a fine a lien. Before our collection policy treats a fine as lienable, verify that right in our declaration and with counsel.\", \"Collection deserves separate attention. A properly assessed penalty is treated as an assessment for purposes of the Act's lien statute, Ala. Code \u00a7 35-20-12 (Ala. Code \u00a7 35-20-11(c)). Make sure our collection policy follows that section's notice and recording steps exactly.\")}\n\nAs a best practice, apply the schedule consistently, document the basis for each fine, and have directors step aside on matters involving their own property. Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
-            "accepted_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"To the extent our declaration and governing documents authorize it, the Alabama Homeowners' Association Act lets our board assess reasonable penalties for violations of the declaration or board-adopted rules. The member must first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)(2)).\")} Before enforcing a schedule, confirm that {docs_abbrev} and our bylaws authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by a board vote recorded in the minutes, and distribute it to members before enforcing it. As a best practice, never fine anyone under a schedule members never received.\n\nKeep every amount *reasonable*, which is the standard the law applies. List the violations we actually enforce and state the amount or range for each. Say plainly whether penalties escalate for continuing or repeated violations. Specific categories prevent arguments about whether a particular fine was authorized.\n\nBefore levying any fine, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Collection deserves separate attention. The Act's fine provision does not itself make a fine a lien. Before our collection policy treats a fine as lienable, verify that right in our declaration and with counsel.\", \"Collection deserves separate attention. A properly assessed penalty is treated as an assessment for purposes of the Act's lien statute, Ala. Code \u00a7 35-20-12 (Ala. Code \u00a7 35-20-11(c)). Make sure our collection policy follows that section's notice and recording steps exactly.\")}\n\nAs a best practice, apply the schedule consistently, document the basis for each fine, and have directors step aside on matters involving their own property. Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 325,
-                "search_terms_reference": [
-                    "may not exceed per violation",
-                    "levy reasonable fines for violations",
-                    "fine for each day the violation continues",
-                    "aggregate amount of the fines",
-                    "adopted and distributed schedule of fines",
-                    "fine may not constitute a lien",
-                    "increase in the amount of the fine",
-                    "schedule of fines",
-                    "monetary penalty",
-                    "continuing violation"
-                ],
-                "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.5,
-            "ai_self_confidence": 0.78,
-            "ai_self_confidence_reason": "Fine powers track the supplied excerpts, but \u00a7 35-20-12's lien steps are referenced without an excerpt, and the unsupported director-duty citations were removed.",
-            "grounding_overridden": false,
             "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
@@ -64276,7 +64231,7 @@
                 "email": "georgemarkle@icloud.com",
                 "role": "author"
             },
-            "reviewed_at": "2026-10-03T18:58:56-07:00",
+            "reviewed_at": "2026-10-03T20:12:13-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64285,14 +64240,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b8de9e57be7f3077c1e4",
@@ -64372,14 +64332,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_71b8ea9c4090b942af02",
@@ -64463,14 +64428,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_191835ad9fa5571428c3",
@@ -64550,94 +64520,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
-        },
-        {
-            "record_id": "chk_5e9dcfee943acd4d837b",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-09-29T16:06:50-07:00",
-            "jurisdiction": "us/al",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "fiduciary/standard_of_care",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/fiduciary/standard_of_care.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Ala. Code \u00a7 35-8A-303",
-                    "consulted_at": "2026-09-29T16:04:31-07:00",
-                    "source_index": 18,
-                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-303",
-                    "snapshot_hash": "7298f9b7eb7245d72acc30886cd77ff286ecaed54d8f976dbec8ad5187b9e5b9",
-                    "notes": "Split on 2026-09-26 from: Ala. Code \u00a7 10A-3-2.42 (standard of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care) and Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act) \u2014 Most Alabama HOAs are nonprofit corporations, so directors are governed by the nonprofit corporation director standard of conduct (good faith, ordinary prudent person in like position, best interests of the corporation); condominium boards are additionally subject to \u00a7 35-8A-303's care standard.",
-                    "topic_keys": [
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/standard_of_care"
-                    ]
                 }
             ],
-            "previous_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"For condominiums, Ala. Code \u00a7 35-8A-303 makes this a legal duty. Board members and officers elected by unit owners must exercise ordinary and reasonable care. Those appointed by the declarant (the developer) are held to the higher care required of fiduciaries for the other unit owners. \")}\n\nIn practice, that means reading the packet before the meeting and asking questions instead of deferring to the loudest voice. It also means knowing our budget and reserve position well enough to spot an unaffordable proposal, and attending consistently.\n\nThe standard is objective, so good intentions alone do not meet it. It does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
-            "canonical_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"For condominiums, Ala. Code \u00a7 35-8A-303 makes this a legal duty. Board members and officers elected by unit owners must exercise ordinary and reasonable care. Those appointed by the declarant (the developer) are held to the higher care required of fiduciaries for the other unit owners. \")}\n\nIn practice, that means reading the packet before the meeting and asking questions instead of deferring to the loudest voice. It also means knowing our budget and reserve position well enough to spot an unaffordable proposal, and attending consistently.\n\nThe standard is objective, so good intentions alone do not meet it. It does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
-            "superseded_record_id": "",
-            "recommended_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"Ala. Code \u00a7 35-8A-303 makes this a legal duty for our condominium. Board members and officers elected by unit owners other than the declarant must exercise ordinary and reasonable care. Those appointed by the declarant (the developer) are held to the care required of fiduciaries for the other unit owners. \")}\n\nIn practice, that means reading the packet before the meeting and asking questions instead of deferring to the loudest voice. It also means knowing our budget and reserve position well enough to spot an unaffordable proposal, and attending consistently.\n\nWe should measure ourselves by what a careful director would do, not by our intentions. Meaning well is not enough. The standard does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
-            "accepted_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"Ala. Code \u00a7 35-8A-303 makes this a legal duty for our condominium. Board members and officers elected by unit owners other than the declarant must exercise ordinary and reasonable care. Those appointed by the declarant (the developer) are held to the care required of fiduciaries for the other unit owners. \")}\n\nIn practice, that means reading the packet before the meeting and asking questions instead of deferring to the loudest voice. It also means knowing our budget and reserve position well enough to spot an unaffordable proposal, and attending consistently.\n\nWe should measure ourselves by what a careful director would do, not by our intentions. Meaning well is not enough. The standard does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 150,
-                "search_terms_reference": [
-                    "standard of care",
-                    "duty of care",
-                    "ordinarily prudent person in a like position",
-                    "good faith",
-                    "best interests of the corporation",
-                    "standards of conduct for directors",
-                    "under similar circumstances",
-                    "reasonably believes"
-                ],
-                "must_avoid": [
-                    "material common to other fiduciary duties because those are covered elsewhere"
-                ],
-                "topic_description_reference": "Applicable legal standard for director duty of care"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.72,
-            "ai_self_confidence": 0.72,
-            "ai_self_confidence_reason": "The condominium duty tiers come directly from \u00a7 35-8A-303(a), but the general \"ordinarily prudent person\" framing and reliance guidance are best practice rather than supplied authority.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
                 "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-03T18:58:56-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": false,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ]
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_328ed2576314b14926a0",
@@ -64712,14 +64607,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e3dbdc80357e3a16f389",
@@ -64790,14 +64690,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_583370c5e1aafb227386",
@@ -64880,14 +64785,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f2b2bd64df1dd4ae0c0b",
@@ -64958,14 +64868,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:58-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_ed7e682fed00ddd319af",
@@ -65039,14 +64954,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:59-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_93554bc36fef0e816a22",
@@ -65111,14 +65031,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "Rule-authority and enforcement claims track the supplied \u00a7\u00a7 35-20-11 and 35-8A-302 excerpts, but procedural steps are framed as best practice because no Alabama rulemaking-procedure excerpt was supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:14:09-07:00",
+            "reviewed_at": "2026-10-03T20:12:32-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65127,17 +65047,203 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-03T20:18:59-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_779e26905d8fd619ad7b",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-03T20:15:49-07:00",
+            "jurisdiction": "us/al",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "enforcement/fine_schedule",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/enforcement/fine_schedule.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Ala. Code \u00a7 35-20-11 (Alabama Homeowners' Association Act, declaration amendment); see also Ala. Code \u00a7 10A-3-2.09 (nonprofit corporation bylaw amendment)",
+                    "consulted_at": "2026-10-03T20:15:04-07:00",
+                    "source_index": 6,
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11",
+                    "snapshot_hash": "27c8f77225bd74c3c473d072c38401bcc43a0cf566857104357ae2be2c8ac5dc",
+                    "notes": "Alabama's HOA Act (Ala. Code Title 35, Chapter 20, Article 1) governs associations formed on or after Jan. 1, 2016 and addresses amendment of governing documents; board-adopted operating rules are otherwise controlled by the declaration/bylaws and nonprofit corporation law, as Alabama has no comprehensive statutory rulemaking procedure for HOA operating rules.",
+                    "topic_keys": [
+                        "enforcement/fine_schedule",
+                        "rules/amendment_procedures"
+                    ]
+                },
+                {
+                    "citation": "Ala. Code \u00a7 35-8A-302(a)(11) (Alabama Uniform Condominium Act of 1991) (association may, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations)",
+                    "consulted_at": "2026-10-03T20:15:04-07:00",
+                    "source_index": 12,
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
+                    "snapshot_hash": "2835d3052761e641b0bef1d810a32d9132d8f456a3e570a608dc48448248dce8",
+                    "notes": "Alabama's principal statutory due-process requirement for community association fines appears in the Uniform Condominium Act, which conditions fines on prior notice and an opportunity to be heard; it governs condominiums created after Jan. 1, 1991. Alabama's Homeowners' Association Act (Ala. Code \u00a7 35-20-1 et seq.) does not impose a comparable general fine/hearing procedure, so non-condominium HOA enforcement procedures are governed by the recorded declaration and bylaws.",
+                    "topic_keys": [
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule"
+                    ]
+                }
+            ],
+            "previous_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"To the extent our declaration and governing documents authorize it, the Alabama Homeowners' Association Act lets our board assess reasonable penalties for violations of the declaration or board-adopted rules. The member must first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)(2)).\")} Before enforcing a schedule, confirm that {docs_abbrev} and our bylaws authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by a board vote recorded in the minutes, and distribute it to members before enforcing it. As a best practice, never fine anyone under a schedule members never received.\n\nKeep every amount *reasonable*, which is the standard the law applies. List the violations we actually enforce and state the amount or range for each. Say plainly whether penalties escalate for continuing or repeated violations. Specific categories prevent arguments about whether a particular fine was authorized.\n\nBefore levying any fine, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Collection deserves separate attention. The Act's fine provision does not itself make a fine a lien. Before our collection policy treats a fine as lienable, verify that right in our declaration and with counsel.\", \"Collection deserves separate attention. A properly assessed penalty is treated as an assessment for purposes of the Act's lien statute, Ala. Code \u00a7 35-20-12 (Ala. Code \u00a7 35-20-11(c)). Make sure our collection policy follows that section's notice and recording steps exactly.\")}\n\nAs a best practice, apply the schedule consistently, document the basis for each fine, and have directors step aside on matters involving their own property. Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
+            "canonical_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Alabama Uniform Condominium Act allows our association, subject to our declaration, to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"The Alabama Homeowners' Association Act allows our board to assess reasonable penalties for violations of the declaration or board-adopted rules, but only to the extent our declaration and governing documents authorize it. The member must also first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)).\")} Before adopting or enforcing a schedule, confirm that {docs_abbrev} and our bylaws authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by board vote recorded in the minutes. Distribute it to members before enforcing it, and keep it current. As a best practice, do not impose a penalty under a schedule that members never received, because that fine is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce, and keep every amount *reasonable*, which is the standard the law applies. State the amount or range for each violation. Say plainly whether penalties escalate for continuing or repeated violations. Vague categories invite arguments about whether a particular fine was authorized, while specific ones prevent them.\n\nBefore any fine is levied, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\nCollection deserves separate attention. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"The Condominium Act makes assessments, fees, and other charges a personal obligation of the unit owner (Ala. Code \u00a7 35-8A-315(g)). However, a fine is not automatically a common expense assessment. Do not assume a fine can be liened or foreclosed. Verify the source of that right in our declaration and applicable law, and make sure our collection policy matches what we can actually enforce.\", \"A penalty properly assessed under \u00a7 35-20-11 is treated as an assessment for lien purposes (Ala. Code \u00a7 35-20-11(c)), unless our governing documents provide otherwise. To secure it with a lien, we must follow Ala. Code \u00a7 35-20-12. That means giving the owner written notice of the assessment and lien and giving at least 30 days' certified-mail notice before recording. We must also record a verified statement of lien with the probate judge within 12 months of the due date. Make sure our collection policy tracks these steps.\")}\n\nDirectors must act in good faith, in a manner we reasonably believe serves the association's best interests. We must also use the care a person in a like position would reasonably believe appropriate (Ala. Code \u00a7 10A-3A-8.30){ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \". Condominium board members elected by owners must exercise ordinary and reasonable care, and declarant-appointed members must exercise the care of fiduciaries (Ala. Code \u00a7 35-8A-303(a)).\", \". The Homeowners' Association Act also requires good faith in performing or enforcing every duty it governs (Ala. Code \u00a7 35-20-4(b)).\")} Applying the schedule consistently, documenting the basis for each fine, and, as a best practice, stepping aside on matters involving our own lots or units all help show we meet that standard.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
+            "superseded_record_id": "chk_910c92477f775e4ce9fd",
+            "recommended_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Subject to our declaration, the Alabama Uniform Condominium Act allows our association to charge late fees on unpaid assessments. After notice and an opportunity to be heard, it may also levy reasonable fines for violations of the declaration, bylaws, and rules (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"To the extent our declaration and governing documents authorize it, the Alabama Homeowners' Association Act allows our board to assess reasonable penalties for violations of the declaration or board-adopted rules. The member must first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after giving notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)(2)).\")} Before enforcing a schedule, confirm that {docs_abbrev} authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by board vote recorded in the minutes, and distribute it to members before enforcing it. As a best practice, do not impose a fine under a schedule that members never received, because that fine is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce. Keep every amount *reasonable*, which is the standard the law applies, and state the amount or range for each violation. Say plainly whether penalties escalate for continuing or repeated violations. Specific categories prevent arguments about whether a particular fine was authorized.\n\nBefore levying any fine, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Collection deserves separate attention. The Act's fining power does not by itself make a fine a lien. Before treating a fine as lienable or foreclosable, verify the source of that right in our declaration and applicable law. Then make sure our collection policy matches what we can actually enforce.\", \"Collection deserves separate attention. A penalty assessed under \u00a7 35-20-11 is considered an assessment for purposes of Ala. Code \u00a7 35-20-12, the lien statute (Ala. Code \u00a7 35-20-11(c)). To secure an unpaid fine with a lien, follow the notice and recording steps \u00a7 35-20-12 requires, and make sure our collection policy tracks them.\")}\n\nAs a best practice, apply the schedule consistently and document the basis for each fine. Directors should also step aside on matters involving their own properties. These habits show good faith and protect the board if a fine is challenged.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
+            "accepted_text": "A fine holds up only if the groundwork exists first. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Subject to our declaration, the Alabama Uniform Condominium Act allows our association to charge late fees on unpaid assessments. After notice and an opportunity to be heard, it may also levy reasonable fines for violations of the declaration, bylaws, and rules (Ala. Code \u00a7 35-8A-302(a)(11)).\", \"To the extent our declaration and governing documents authorize it, the Alabama Homeowners' Association Act allows our board to assess reasonable penalties for violations of the declaration or board-adopted rules. The member must first have the opportunity to be heard, and to be represented by counsel, before the board (Ala. Code \u00a7 35-20-11(a)(2)). If a tenant commits the violation, the board may assess the penalty directly against the tenant after giving notice to both the tenant and the member and an opportunity to be heard (Ala. Code \u00a7 35-20-11(b)(2)).\")} Before enforcing a schedule, confirm that {docs_abbrev} authorize both the penalty and the process we intend to follow.\n\nAdopt the schedule by board vote recorded in the minutes, and distribute it to members before enforcing it. As a best practice, do not impose a fine under a schedule that members never received, because that fine is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce. Keep every amount *reasonable*, which is the standard the law applies, and state the amount or range for each violation. Say plainly whether penalties escalate for continuing or repeated violations. Specific categories prevent arguments about whether a particular fine was authorized.\n\nBefore levying any fine, send the owner written notice of the alleged violation, the proposed penalty, and the hearing opportunity. Then hold a real hearing and record the outcome. That record is what makes our enforcement defensible.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Collection deserves separate attention. The Act's fining power does not by itself make a fine a lien. Before treating a fine as lienable or foreclosable, verify the source of that right in our declaration and applicable law. Then make sure our collection policy matches what we can actually enforce.\", \"Collection deserves separate attention. A penalty assessed under \u00a7 35-20-11 is considered an assessment for purposes of Ala. Code \u00a7 35-20-12, the lien statute (Ala. Code \u00a7 35-20-11(c)). To secure an unpaid fine with a lien, follow the notice and recording steps \u00a7 35-20-12 requires, and make sure our collection policy tracks them.\")}\n\nAs a best practice, apply the schedule consistently and document the basis for each fine. Directors should also step aside on matters involving their own properties. These habits show good faith and protect the board if a fine is challenged.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 325,
+                "search_terms_reference": [
+                    "may not exceed per violation",
+                    "levy reasonable fines for violations",
+                    "fine for each day the violation continues",
+                    "aggregate amount of the fines",
+                    "adopted and distributed schedule of fines",
+                    "fine may not constitute a lien",
+                    "increase in the amount of the fine",
+                    "schedule of fines",
+                    "monetary penalty",
+                    "continuing violation"
+                ],
+                "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.5,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The fining and lien-treatment claims track the supplied excerpts, but \u00a7 35-20-12's lien steps and the condo lien question are not excerpted, so they are framed only generally.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-03T20:18:37-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-03T20:18:59-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_3b5b9a0943f12ebdb2f1",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-03T20:16:08-07:00",
+            "jurisdiction": "us/al",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/standard_of_care",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/al/fiduciary/standard_of_care.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Ala. Code \u00a7 35-8A-303",
+                    "consulted_at": "2026-10-03T20:15:51-07:00",
+                    "source_index": 18,
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-303",
+                    "snapshot_hash": "7298f9b7eb7245d72acc30886cd77ff286ecaed54d8f976dbec8ad5187b9e5b9",
+                    "notes": "Split on 2026-09-26 from: Ala. Code \u00a7 10A-3-2.42 (standard of conduct for directors of nonprofit corporations); see also Ala. Code \u00a7 35-8A-303 (Alabama Uniform Condominium Act, executive board standard of care) and Ala. Code \u00a7 35-20-1 et seq. (Alabama Homeowners' Association Act) \u2014 Most Alabama HOAs are nonprofit corporations, so directors are governed by the nonprofit corporation director standard of conduct (good faith, ordinary prudent person in like position, best interests of the corporation); condominium boards are additionally subject to \u00a7 35-8A-303's care standard.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/standard_of_care"
+                    ]
+                }
+            ],
+            "previous_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"Ala. Code \u00a7 35-8A-303 makes this a legal duty for our condominium. Board members and officers elected by unit owners other than the declarant must exercise ordinary and reasonable care. Those appointed by the declarant (the developer) are held to the care required of fiduciaries for the other unit owners. \")}\n\nIn practice, that means reading the packet before the meeting and asking questions instead of deferring to the loudest voice. It also means knowing our budget and reserve position well enough to spot an unaffordable proposal, and attending consistently.\n\nWe should measure ourselves by what a careful director would do, not by our intentions. Meaning well is not enough. The standard does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
+            "canonical_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"For condominiums, Ala. Code \u00a7 35-8A-303 makes this a legal duty. Board members and officers elected by unit owners must exercise ordinary and reasonable care. Those appointed by the declarant (the developer) are held to the higher care required of fiduciaries for the other unit owners. \")}\n\nIn practice, that means reading the packet before the meeting and asking questions instead of deferring to the loudest voice. It also means knowing our budget and reserve position well enough to spot an unaffordable proposal, and attending consistently.\n\nThe standard is objective, so good intentions alone do not meet it. It does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
+            "superseded_record_id": "chk_5e9dcfee943acd4d837b",
+            "recommended_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"For condominiums, Ala. Code \u00a7 35-8A-303 makes this a legal duty: board members and officers elected by unit owners other than the declarant must exercise ordinary and reasonable care. \")}{ifThen(hasText(assn_type, \"Condominium\"), ifThenElse(yearsSince(yr_assn) > 2, \"\", \"Those appointed by the declarant (the developer) owe the stricter care required of fiduciaries of the other unit owners. \"))}\n\nIn practice, that means reading the packet before meetings and asking questions rather than deferring to the loudest voice. It also means knowing our budget and reserves well enough to spot an unaffordable proposal, and attending consistently.\n\nThe standard is objective, so good intentions alone do not meet it. It does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
+            "accepted_text": "Each director should bring to board work the care an ordinarily prudent person in a like position would use under similar circumstances. {ifThen(hasText(assn_type, \"Condominium\"), \"For condominiums, Ala. Code \u00a7 35-8A-303 makes this a legal duty: board members and officers elected by unit owners other than the declarant must exercise ordinary and reasonable care. \")}{ifThen(hasText(assn_type, \"Condominium\"), ifThenElse(yearsSince(yr_assn) > 2, \"\", \"Those appointed by the declarant (the developer) owe the stricter care required of fiduciaries of the other unit owners. \"))}\n\nIn practice, that means reading the packet before meetings and asking questions rather than deferring to the loudest voice. It also means knowing our budget and reserves well enough to spot an unaffordable proposal, and attending consistently.\n\nThe standard is objective, so good intentions alone do not meet it. It does not demand expertise, though. Relying on financial statements and on advisors we reasonably believe competent is sound practice.\n\nRead this alongside our {docs_abbrev} and bylaws.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 150,
+                "search_terms_reference": [
+                    "standard of care",
+                    "duty of care",
+                    "ordinarily prudent person in a like position",
+                    "good faith",
+                    "best interests of the corporation",
+                    "standards of conduct for directors",
+                    "under similar circumstances",
+                    "reasonably believes"
+                ],
+                "must_avoid": [
+                    "material common to other fiduciary duties because those are covered elsewhere"
+                ],
+                "topic_description_reference": "Applicable legal standard for director duty of care"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The condominium care standards come directly from \u00a7 35-8A-303(a), but the general prudent-person framing and reliance guidance are best practice not covered by the excerpt.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-03T20:17:04-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-03T20:18:59-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-09-29T16:14:09-07:00",
+    "last_source_index": null,
+    "updated_at": "2026-10-03T20:16:08-07:00",
     "sources_fingerprint": "08d3ac90c2cc7964cb91057d2c4ac7c2255860a580dafb2f87138c89959ded8f",
     "evidence_fingerprint": "9f99b969d34da42d10f4f46a2399dd47a0e218ebdc820600bf29e71543df74c2"
 }

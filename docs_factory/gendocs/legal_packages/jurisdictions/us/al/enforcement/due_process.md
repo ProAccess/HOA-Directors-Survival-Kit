@@ -1,17 +1,17 @@
-Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process. That means notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+Before we impose a fine or other penalty, the member is entitled to fair process. That means notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
 
-{ifThenElse(hasText(assn_type, "ondominium"), "As a condominium governed by the Alabama Uniform Condominium Act, our association may levy fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard, and any fine must be reasonable (Ala. Code § 35-8A-302(a)(11)). That power is also subject to our declaration, so our " + docs_abbrev + " and bylaws supply the specific procedure we follow. Late charges on overdue assessments are treated separately under the same provision. The hearing requirement applies to fines for violations.", "Our authority to fine or otherwise penalize a member, and the procedure we follow, come from our " + docs_abbrev + " and bylaws. Alabama's condominium statute allows fines only after notice and an opportunity to be heard, and it requires those fines to be reasonable (Ala. Code § 35-8A-302(a)(11)). That is a sound model for us to follow as best practice.")} Before scheduling any hearing, confirm the specific provision that authorizes the penalty under consideration. A fine with no documented basis in our documents is the easiest kind to lose.
+{ifThenElse(hasText(assn_type, "ondominium"), "Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard (Ala. Code § 35-8A-302(a)(11)). Late charges on overdue assessments fall under the same provision, but the hearing condition attaches to fines for violations.", ifThenElse(hasText(assn_type, "ooperative"), "Our authority to penalize a member, and the procedure we follow, come from our " + docs_abbrev + " and bylaws. Alabama's condominium and homeowners association statutes both require a chance to be heard before fines or penalties (Ala. Code §§ 35-8A-302(a)(11), 35-20-11(a)(2)). That is a sound model for us.", "Alabama law lets our board assess reasonable penalties for violations of the declaration or board-adopted rules, to the extent our governing documents authorize it. The member must first have the opportunity to be heard before the board and to be represented by counsel (Ala. Code § 35-20-11(a)(2)). A penalty is treated as an assessment for collection purposes (§ 35-20-11(c)). If a tenant commits the violation, both the tenant and the member must receive notice and a hearing opportunity before we penalize the tenant (§ 35-20-11(b)(2)).")}
+
+Before scheduling a hearing, confirm the specific provision in our {docs_abbrev} that authorizes the penalty. A penalty with no documented basis is the easiest kind to lose.
 
 Our written notice should state:
-- the conduct alleged,
-- the provision it violates,
-- the action being considered, and
-- the date, time, and place of the hearing.
+- the conduct alleged and the provision it violates,
+- the action being considered,
+- the date, time, and place of the hearing, and
+- the member's right to attend, present a defense, and bring counsel.
 
-Deliver the notice far enough ahead for the member to prepare. Where our documents set a notice period, treat it as a floor rather than a target.
+Deliver the notice far enough ahead for the member to prepare. Treat any period in our documents as a floor, not a target.
 
-At the hearing, let the member speak and present evidence. Decide on what is actually before us rather than on recollection or prior complaints. Deliver the decision in writing, identify any appeal rights our documents provide, and record the outcome while protecting the member's privacy.
+At the hearing, let the member speak and present evidence. Decide on the record before us, not on recollection or prior complaints. Deliver the decision in writing, note any appeal rights, and record the outcome while protecting the member's privacy.
 
-Fair process is also a director-duty issue. Our directors should act in good faith, with reasonable care, and in the association's best interests. Deciding an enforcement matter on a thin record, or without giving the member a chance to be heard, is hard to square with that standard.
-
-Consistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason in the file. Re-read our {docs_abbrev} and bylaws before each enforcement cycle. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection remedies.
+Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection.
