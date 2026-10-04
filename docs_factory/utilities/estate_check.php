@@ -66,6 +66,7 @@ function estateCheckRun(bool $apply): array
 /** The validator's wording, said for an operator rather than a developer. */
 function estateCheckPlainProblem(string $error): string
 {
+    if (str_contains($error, 'declares no regimes (only additional acts)')) return 'Only an additional act (such as the nonprofit corporation act) is recorded. The main act for condominiums or planned communities is not, so use \'Add an act...\' on this state\'s acts dialog if you know it.';
     if (str_contains($error, 'declares no regimes')) return 'No governing acts are recorded for this state yet. Its act lookup found nothing it could confirm.';
     if (str_contains($error, 'NO declared prefix matches any stored section')) return 'None of this state\'s saved sources cite its recorded acts. The acts may be recorded in the wrong form, or the sources cite other law.';
     if (str_contains($error, 'claimed by both')) return 'Two recorded acts claim the same sections, so citations cannot be told apart.';

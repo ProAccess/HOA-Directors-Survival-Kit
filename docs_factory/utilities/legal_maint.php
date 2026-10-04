@@ -13048,7 +13048,13 @@ switch ($action) {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
-            jsonExit(['rules' => loadRulesJson($jKey, $layer), 'jurisdiction' => $jKey, 'layer' => $layer]);
+            $out = ['rules' => loadRulesJson($jKey, $layer), 'jurisdiction' => $jKey, 'layer' => $layer];
+            // Acts are recorded once per state, in the system registry; an author layer has none of its own.
+            if ($layer === 'system' && $jKey !== '') {
+                require_once __DIR__ . '/regime_registry.php';
+                $out['acts_summary'] = regimeActsSummary($jKey);
+            }
+            jsonExit($out);
         }
 
         // ── WRITE ACTIONS (require legal_maint, system writes require system flag) ─
@@ -14228,6 +14234,9 @@ switch ($action) {
             $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
 
             if ($decision === 'accept') {
+                if (!count((array)($document['jurisdictions'][$jKey]['regimes'] ?? [])) && !count((array)($document['jurisdictions'][$jKey]['overlays'] ?? []))) {
+                    jsonExit(['error' => 'No acts are recorded for this state, so there is nothing to accept. Add an act first.'], 409);
+                }
                 $document['jurisdictions'][$jKey] = array_merge($document['jurisdictions'][$jKey], [
                     'verified' => true,
                     'verified_by' => $who,

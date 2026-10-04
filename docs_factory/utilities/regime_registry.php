@@ -102,6 +102,35 @@ function actsReviewSourcesByAct(string $jKey): array
     return $out;
 }
 
+/**
+ * A state's recorded acts for display beside its sources. Reads the registry and the saved sources only:
+ * no page fetches, so it is cheap enough to load with the source list.
+ *
+ * @return array{verified:bool,acts:array<int,array<string,mixed>>}
+ */
+function regimeActsSummary(string $jKey): array
+{
+    $entry = (array)(loadRegimeRegistry()[$jKey] ?? []);
+    $citing = actsReviewSourcesByAct($jKey);
+    $acts = [];
+    foreach (['regimes' => 'act', 'overlays' => 'overlay'] as $bucket => $kind) {
+        foreach ((array)($entry[$bucket] ?? []) as $node) {
+            if (!is_array($node)) continue;
+            $key = (string)($node['key'] ?? '');
+            $acts[] = [
+                'key' => $key,
+                'kind' => $kind,
+                'label' => (string)($node['label'] ?? $key),
+                'citation' => (string)($node['citation_prefix'] ?? ''),
+                'applies_when' => (string)($node['applies_when'] ?? ''),
+                'sources' => (int)($citing[$key]['any'] ?? 0),
+                'has_passage' => (bool)array_filter((array)($node['evidence'] ?? []), static fn($r): bool => is_array($r) && trim((string)($r['quote'] ?? '')) !== ''),
+            ];
+        }
+    }
+    return ['verified' => !empty($entry['verified']), 'acts' => $acts];
+}
+
 /** Raised when the targeted search improves, so acts it could not settle are searched again. */
 // 4: falls back to a code publisher when no official page proves the act (us/co, 2026-09-27).
 const REGIME_EVIDENCE_SEARCH_VERSION = 4;
@@ -603,7 +632,7 @@ function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
         $entry = $document['jurisdictions'][$jKey] ?? null;
         if (!is_array($entry)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state.'];
         if (!str_starts_with((string)($entry['verified_by'] ?? ''), 'person:')) {
-            return ['ok' => false, 'message' => 'These acts were not accepted by a person, so there is no acceptance to withdraw.'];
+            return ['ok' => false, 'message' => 'These acts were not confirmed by a person, so there is no confirmation to withdraw.'];
         }
         $entry['acceptance_withdrawn'][] = [
             'accepted_by' => (string)$entry['verified_by'],
@@ -615,7 +644,7 @@ function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
         $entry['verified'] = false;
         $document['jurisdictions'][$jKey] = $entry;
         file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-        return ['ok' => true, 'message' => 'Your acceptance was withdrawn. This state\'s acts are unconfirmed again, as they were before you accepted them.'];
+        return ['ok' => true, 'message' => 'Your confirmation was withdrawn. This state\'s acts are unconfirmed again, as they were before you confirmed them.'];
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
@@ -1470,7 +1499,7 @@ function regimeRegistryProblems(): array
         $seenPrefixes = [];
         $prefixHits = [];
         $regimes = is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
-        if (!$regimes) $errors[] = "$where declares no regimes";
+        if (!$regimes) $errors[] = "$where declares no regimes" . (!empty($entry['overlays']) ? ' (only additional acts)' : '');
 
         foreach ($regimes as $regime) {
             $key = (string)($regime['key'] ?? '');

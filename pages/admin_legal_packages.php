@@ -3915,7 +3915,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _openActsReview(jKey) {
             const modalId = 'lpActsReview-' + Date.now();
             const shell = document.createElement('div');
-            shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg" role="document"><div class="modal-content">' +
+            shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg" role="document" style="max-width:80%"><div class="modal-content">' +
                 '<div class="modal-header"><h5 class="modal-title">Review governing acts</h5>' +
                 '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
                 '<div class="modal-body"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Re-reading each act\'s official page to see which ones hold up today. This takes a moment and costs nothing.</div>' +
@@ -3976,19 +3976,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>';
             };
             const unconfirmed = actsSorted.length - confirmedCount;
+            const noActs = actsSorted.length === 0;
+            // The state's flag was set automatically earlier; acts added since have no confirmed passage yet.
+            const partial = autoConfirmed && unconfirmed > 0;
             modalEl.querySelector('.modal-content').innerHTML =
                 '<div class="modal-header"><h5 class="modal-title">Review ' + escapeHtml(data.label || jKey) + '\'s governing acts</h5>' +
                 '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
                 '<div class="modal-body" style="font-size:0.95em">' +
-                (autoConfirmed ? '<div class="alert alert-success py-2"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong> ' +
+                (partial ? '<div class="alert alert-warning py-2"><strong>' + escapeHtml(data.label || jKey) + '\'s list was confirmed automatically earlier, but ' + unconfirmed +
+                    ' of its ' + actsSorted.length + ' act' + (actsSorted.length === 1 ? ' is' : 's are') + ' not confirmed.</strong> ' +
+                    'Those are listed first, usually because they were added after the automatic check ran. Look them over, then click \'Confirm these acts\' if the list is right.</div>' : '') +
+                (autoConfirmed && !partial ? '<div class="alert alert-success py-2"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong> ' +
                     (data.promoted ? 'Every recorded passage was found on its official page just now, so they were confirmed automatically. ' : '') +
                     'Nothing for you to decide; this is the list.</div>' : '') +
-                (personAccepted ? '<div class="alert alert-info py-2">You accepted these acts' + (data.verified_on ? ' on ' + escapeHtml(fmtDateText(data.verified_on)) : '') +
-                    '. Searches and repairs treat them as confirmed. If that was not intended, click \'Withdraw my acceptance\' below; the acts stay on file, unconfirmed.</div>' : '') +
-                (autoConfirmed ? '' : '<p>These are the laws recorded as governing associations in this state. ' +
+                (personAccepted ? '<div class="alert alert-info py-2">You confirmed these acts' + (data.verified_on ? ' on ' + escapeHtml(fmtDateText(data.verified_on)) : '') +
+                    '. Searches and repairs treat them as confirmed. If that was not intended, click \'Withdraw my confirmation\' below; the acts stay on file, unconfirmed.</div>' : '') +
+                (noActs ? '<div class="alert alert-warning py-2"><strong>No governing acts are recorded for ' + escapeHtml(data.label || jKey) + ' yet.</strong> ' +
+                    'The automatic search did not find one, so there is nothing to accept. If you know which law governs associations here, use \'Add an act\u2026\' below. Otherwise click \'Close\' and leave this state as it is.</div>' :
+                    (autoConfirmed && !partial) ? '' : '<p>These are the laws recorded as governing associations in this state. ' +
                     (confirmedCount ? '<strong>' + confirmedCount + ' of ' + actsSorted.length + '</strong> check out against their official pages. ' : '') +
                     'The automatic checks cannot confirm the other' + (unconfirmed === 1 ? '' : 's') + ' on their own, so ' + (unconfirmed === 1 ? 'it is' : 'they are') + ' listed first for your decision.</p>' +
-                    '<p>Look over each one, using the passage and the official page where one is on file. Acceptance applies to the state\'s whole list, not to one act: if the list is right, accept it. If an act does not govern associations here, use \'Mark as inapplicable\' to remove it first. Not sure? Click \'Leave for later\'; nothing else is held up except searches and repairs that go one act at a time.</p>') +
+                    '<p>Look over each one, using the passage and the official page where one is on file. Confirming applies to the state\'s whole list, not to one act: if the list is right, confirm it. If an act does not govern associations here, use \'Mark as inapplicable\' to remove it first. Not sure? Click \'Leave for later\'; nothing else is held up except searches and repairs that go one act at a time.</p>') +
                 actsSorted.map(actHtml).join('') +
                 '<div class="mt-2"><button type="button" class="btn btn-sm btn-outline-primary" data-role="add-act-open" title="Record an act this state\'s list is missing. Its citations are recognised from then on; it has no passage on file until one is found."><i class="fa fa-plus"></i> Add an act\u2026</button></div>' +
                 '<div data-role="add-act-form" class="border rounded p-2 mt-2" style="display:none;background:#f8f9fb">' +
@@ -4011,10 +4019,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div><div class="modal-footer">' +
                 (personAccepted ?
                     '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' +
-                    '<button type="button" class="btn btn-outline-danger" data-role="withdraw" title="Returns this state\'s acts to unconfirmed, as they were before you accepted them. Nothing else changes.">Withdraw my acceptance</button>' :
-                    autoConfirmed ? '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' :
+                    '<button type="button" class="btn btn-outline-danger" data-role="withdraw" title="Returns this state\'s acts to unconfirmed, as they were before you confirmed them. Nothing else changes.">Withdraw my confirmation</button>' :
+                    ((autoConfirmed && !partial) || noActs) ? '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' :
                     '<button type="button" class="btn btn-secondary" data-dismiss="modal">Leave for later</button>' +
-                    '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at these acts and they are the ones that govern associations in this state. The automatic checks never override a person\'s confirmation.">Accept these acts</button>') +
+                    '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at these acts and they are the ones that govern associations in this state. The automatic checks never override a person\'s confirmation.">Confirm these acts</button>') +
                 '</div>';
             const status = modalEl.querySelector('[data-role="status"]');
             const decide = async (params) => {
@@ -4065,6 +4073,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     await _loadSourceReadiness([{
                         jurisdiction: jKey
                     }]);
+                    if (document.getElementById('integrity-check-' + _safeId(jKey))) await _loadJurisdictionSources(jKey);
                     _openActsReview(jKey);
                 } catch (e) {
                     modalEl.querySelectorAll('button').forEach(b => b.disabled = false);
@@ -4072,13 +4081,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             });
             modalEl.querySelector('[data-role="accept"]')?.addEventListener('click', () => {
-                if (!confirm('Accept these acts as the ones governing associations in ' + (data.label || jKey) + '?\n\nSearches and repairs will treat them as confirmed. You can withdraw this later from this same dialog.')) return;
+                if (!confirm('Confirm these acts as the ones governing associations in ' + (data.label || jKey) + '?\n\nSearches and repairs will treat them as confirmed. You can withdraw this later from this same dialog.')) return;
                 decide({
                     decision: 'accept'
                 });
             });
             modalEl.querySelector('[data-role="withdraw"]')?.addEventListener('click', () => {
-                if (!confirm('Withdraw your acceptance of ' + (data.label || jKey) + '\'s acts? They stay on file, unconfirmed.')) return;
+                if (!confirm('Withdraw your confirmation of ' + (data.label || jKey) + '\'s acts? They stay on file, unconfirmed.')) return;
                 decide({
                     decision: 'withdraw'
                 });
@@ -4420,22 +4429,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // The daily free checks across every state. Shown only when they changed something or need a person.
         let _estateCheckLoading = false;
-        async function _loadEstateCheck() {
+        async function _loadEstateCheck(force = false) {
             const panel = document.getElementById('estateCheckPanel');
             if (!panel || _estateCheckLoading) return;
             _estateCheckLoading = true;
             try {
-                const r = await call('runEstateCheck', {});
+                if (force) panel.querySelector('[data-role="estate-refresh"] i')?.classList.add('fa-spin');
+                const r = await call('runEstateCheck', force ? {
+                    force: 1
+                } : {});
                 const changes = r.changes || [];
                 const people = r.needs_person || [];
+                const when = r.checked_at ? fmtDateText(r.checked_at) : '';
+                const refreshBtn = '<button type="button" class="btn btn-sm btn-link p-0 float-right" data-role="estate-refresh" onclick="_loadEstateCheck(true)" ' +
+                    'title="Run the daily automatic checks again now. Free; nothing is searched or fetched." aria-label="Run the daily automatic checks again"><i class="fa fa-sync"></i></button>';
                 if (!changes.length && !people.length) {
-                    panel.innerHTML = '';
+                    // Only after a manual refresh: otherwise the button would vanish along with the panel.
+                    panel.innerHTML = force ? '<div class="alert alert-success py-2 px-3 mb-0" style="font-size:0.92em">' + refreshBtn + '<strong>Daily automatic checks</strong>' +
+                        (when ? ' <span class="text-muted">(' + escapeHtml(when) + ')</span>' : '') + ': nothing needs attention.</div>' : '';
                     return;
                 }
-                const when = r.checked_at ? fmtDateText(r.checked_at) : '';
                 const list = items => '<ul class="mb-0 mt-1" style="font-size:0.9em">' + items.map(i =>
                     '<li><strong>' + escapeHtml(String(i.jurisdiction || '').toUpperCase().replace('US/', '')) + ':</strong> ' + escapeHtml(String(i.text || '')) + '</li>').join('') + '</ul>';
-                panel.innerHTML = '<div class="alert ' + (people.length ? 'alert-warning' : 'alert-info') + ' py-2 px-3 mb-0" style="font-size:0.92em">' +
+                panel.innerHTML = '<div class="alert ' + (people.length ? 'alert-warning' : 'alert-info') + ' py-2 px-3 mb-0" style="font-size:0.92em">' + refreshBtn +
                     '<strong>Daily automatic checks</strong>' + (when ? ' <span class="text-muted">(' + escapeHtml(when) + ')</span>' : '') + ': ' +
                     (changes.length ? changes.length + ' correction(s) made automatically. ' : '') +
                     (people.length ? people.length + ' item(s) need a person.' : '') +
@@ -6596,6 +6612,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const rules = data.rules || {};
                 _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
                 _srcAccordionState[jKey].rules = rules;
+                _srcAccordionState[jKey].actsSummary = data.acts_summary || null;
                 _srcAccordionState[jKey].sources = Array.isArray(rules.sources) ?
                     rules.sources.map(s => Object.assign({
                         citation: '',
@@ -6610,6 +6627,34 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {
                 body.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('sources_load', e.message)) + '</div>';
             }
+        }
+
+        // The state's governing acts, listed above its sources. The purple left border sets them apart from source cards.
+        function _srcActsSectionHtml(jKey, summary) {
+            if (!summary) return '';
+            const acts = (summary.acts || []).slice().sort((a, b) => (a.kind === 'overlay') - (b.kind === 'overlay'));
+            const open = '_openActsReview(\'' + jKey + '\')';
+            const border = 'border-left:5px solid #6f42c1;background:#f7f4fc';
+            let h = '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
+                '<h5 class="mb-0">Governing acts (' + acts.length + ')</h5>' +
+                '<button class="btn btn-sm btn-outline-secondary" title="Open this state\'s list of governing acts to review, add or remove one." onclick="' + open + '">' +
+                '<i class="fa fa-balance-scale"></i> Review acts</button>' +
+                (acts.length ? '<span class="text-muted" style="font-size:0.82em">' + (!summary.verified ? 'Not yet confirmed' : (acts.every(a => a.has_passage) ? '<i class="fa fa-check-circle text-success"></i> Confirmed' : 'Confirmed earlier; some acts have no passage on file') ) + '</span>' : '') +
+                '</div>';
+            if (!acts.length) {
+                return h + '<div class="rounded p-2 mb-3 text-muted" style="' + border + ';font-size:0.9em">No governing acts are recorded for this state yet. ' +
+                    'If you know the law that governs associations here, use \'Review acts\' and then \'Add an act\u2026\'.</div>';
+            }
+            acts.forEach(a => {
+                h += '<div class="rounded p-2 mb-2" style="' + border + '">' +
+                    '<strong>' + escapeHtml(a.label) + '</strong>' + (a.citation ? ' <span class="text-muted">(' + escapeHtml(a.citation) + ')</span>' : '') +
+                    (a.kind === 'overlay' ? ' <span class="badge badge-light" title="Applies in addition to the main act, for example to incorporated associations.">applies in addition</span>' : '') +
+                    (a.applies_when ? '<div class="text-muted" style="font-size:0.9em">Governs: ' + escapeHtml(a.applies_when) + '</div>' : '') +
+                    '<div class="text-muted" style="font-size:0.85em">' + a.sources + ' saved source' + (a.sources === 1 ? '' : 's') + ' cite this act' +
+                    (a.has_passage ? '' : ' &middot; no passage on file proving it applies') + '</div>' +
+                    '</div>';
+            });
+            return h + '<div class="mb-3"></div>';
         }
 
         function _renderJurisdictionBody(jKey) {
@@ -6816,6 +6861,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<button type="button" class="btn btn-sm btn-outline-secondary float-right" onclick="_srcDismissLinkAlert(\'' + jKey + '\')">Dismiss</button>' +
                     '</div>';
             }
+
+            h += _srcActsSectionHtml(jKey, state.actsSummary);
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
@@ -9914,7 +9961,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     'onclick="_runConfirmJurisdictionActs(\'' + jKey + '\')">' +
                     '<i class="fa fa-search"></i> Confirm this state\'s governing acts</button>' +
                     (lastSearch ? ' <button type="button" class="btn btn-sm btn-outline-dark" ' +
-                        'title="Look over the acts recorded for this state yourself: accept them, or remove any that do not apply. For when the automatic search could not confirm them." ' +
+                        'title="Look over the acts recorded for this state yourself: confirm them, or remove any that do not apply. For when the automatic search could not confirm them." ' +
                         'onclick="_openActsReview(\'' + jKey + '\')"><i class="fa fa-user"></i> Review this state\'s acts</button>' : '') +
                     '</div>' +
                     '<div id="confirm-acts-status-' + safeId + '" class="mt-1"></div>' +

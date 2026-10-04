@@ -1476,7 +1476,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     } else {
         // First: confirming the acts can clear findings and unblocks the repairs for them.
         if ($actsConfirmed !== true && $actsExhausted && is_array($registry)) {
-            $steps[] = ['key' => 'acts', 'text' => 'Review this state\'s governing acts', 'why' => 'The automatic search could not confirm them, so a person decides: accept them, or remove any that do not apply. Per-act searches and repairs wait until then.', 'needs_person' => true, 'optional' => false];
+            $steps[] = ['key' => 'acts', 'text' => 'Review this state\'s governing acts', 'why' => 'The automatic search could not confirm them, so a person decides: confirm them, or remove any that do not apply. Per-act searches and repairs wait until then.', 'needs_person' => true, 'optional' => false];
         }
         if ($actions) {
             $steps[] = ['key' => 'look', 'text' => 'Look at ' . $actions . ' finding(s) in the check report', 'why' => 'The check found problems it cannot fix on its own.', 'needs_person' => true, 'optional' => false];

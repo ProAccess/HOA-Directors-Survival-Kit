@@ -17,6 +17,7 @@
             "topic_keys": [
                 "architectural/decision_timeline"
             ],
+            "admission_status": "",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-30T19:29:05-07:00",
             "topic_discovery": {
@@ -72,6 +73,9 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
             "admission_restored_at": "2026-10-04T10:37:33-07:00",
             "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
@@ -88,6 +92,7 @@
                 "at": "2026-10-04T10:37:33-07:00",
                 "outcome": "replacements_share_defect"
             },
+            "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
         },
@@ -2850,7 +2855,7 @@
             "last_change_check": "2026-10-02T19:56:41-07:00",
             "last_verified_method": "ai",
             "content_hash": "c7368794d116212a067ff94d4657f5a6ad0068e06793c62ebf98f48610bdbf8a",
-            "notes": "The searches did not find any general Maine statute that sets a decision deadline for architectural or design review requests. I did not retrieve the full text of the Maine Condominium Act. Its \u00a71603-118(10) requires associations to keep records of design and architectural approvals and denials, but it sets no timeline. \u00a7576-A(3) covers only one kind of request, an owner's application to install an EV charging station. It applies to the executive board of an association under the Unit Ownership Act (Chapter 10), and the board must process the application like an addition, alteration or improvement request. The board must acknowledge the application in writing within 30 days of receipt. Approval or denial must be in writing and issued within 60 days of receipt. The application is deemed approved if no written denial arrives within 60 days, unless the board reasonably requests more information within those 60 days. The EV charging provisions appear to have been enacted by PL 2025, c. 280. I did not verify whether the Condominium Act or any other Maine statute extends this timeline to general architectural review.",
+            "notes": "The searches did not find any general Maine statute that sets a decision deadline for architectural or design review requests. I did not retrieve the full text of the Maine Condominium Act. Its \u00a71603-118(10) requires associations to keep records of design and architectural approvals and denials, but it sets no timeline. \u00a7576-A(3) covers only one kind of request, an owner's application to install an EV charging station. It applies to the executive board of an association under the Unit Ownership Act (Chapter 10), and the board must process the application like an addition, alteration or improvement request. The board must acknowledge the application in writing within 30 days of receipt. Approval or denial must be in writing and issued within 60 days of receipt. The application is deemed approved if no written denial arrives within 60 days, unless the board reasonably requests more information within those 60 days. The EV charging provisions appear to have been enacted by PL 2025, c. 280. I did not verify whether the Condominium Act or any other Maine statute extends this timeline to general architectural review. On 2026-10-04 its subjects were moved to source [0], which cites the same section.",
             "topic_keys": [
                 "architectural/decision_timeline"
             ],
@@ -2946,7 +2951,7 @@
                 }
             },
             "admission_replaced": null,
-            "folded_into": null,
+            "folded_into": 0,
             "authority_tier": "official"
         },
         {

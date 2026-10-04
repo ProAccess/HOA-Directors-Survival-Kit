@@ -2855,8 +2855,8 @@
                     "note": "Added 2026-09-17. Two paid bootstrap searches failed to confirm any Civil Code cross-reference importing Section 7231's duty-of-care standard 'regardless of incorporation' - the one candidate found, Civil Code Section 5800, is a volunteer-officer/director tort-liability shield (Chapter 9, \"Insurance and Liability\"), not a duty-of-care import, and its own subsection (f)(2) explicitly disclaims defining or expanding fiduciary duty (\"It is not the intent of the Legislature that these clarifications be construed to expand, or limit, the fiduciary duties owed by the directors or officers.\"), confirmed by directly reading the retrieved section text. Recorded here instead on the more basic ground that an incorporated nonprofit mutual benefit corporation is directly subject to Corporations Code Part 3 (commencing at Section 7110) as its own governing corporate law, independent of Davis-Stirling. This entry has NOT been verified against a source stating that basic proposition explicitly for common interest developments specifically - treat bootstrap_status accordingly and do not upgrade to 'verified' without doing so."
                 }
             ],
-            "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-13T19:19:52-07:00",
+            "verified_by": "person:1",
+            "verified_on": "2026-10-04T15:26:21-07:00",
             "citation_profile": {
                 "code_names": {
                     "Civ": "Civ(il)?\\.?\\s*Code",
@@ -7622,10 +7622,10 @@
         "us/wy": {
             "label": "Wyoming",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [],
             "bootstrap": {
-                "generated_on": "2026-10-04T11:02:12-07:00",
+                "generated_on": "2026-10-04T14:45:19-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -7636,8 +7636,8 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0,
-                        "notes": "My three searches returned only unrelated Wyoming Secretary of State business-entity documents, and no page from an official source showing a Wyoming condominium act. I can't supply the act name, citation range, scope section, URL or verbatim quote without inventing them, so all four are missing.",
+                        "confidence": 0.1,
+                        "notes": "My three searches returned only unrelated Wyoming Secretary of State pages, with no condominium statute text, and I had no search calls left. I can't name the act, citation range, scope section, URL or quote because none appeared in the pages I retrieved.",
                         "official_host": false,
                         "status": "incomplete"
                     },
@@ -7650,24 +7650,24 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.2,
-                        "notes": "I did not retrieve any page from an official source showing a Wyoming planned-community or homeowners-association act, so scope_section, scope_url and scope_quote are all missing. I could not confirm whether such an act exists, and I did not verify whether the condominium act or nonprofit corporation act covers detached-lot associations.",
+                        "confidence": 0.1,
+                        "notes": "My searches returned only Secretary of State business-entity pages (nonprofit corporation act, unincorporated nonprofit association act). They showed no Wyoming statute on planned communities or HOAs of separately owned lots, so I could not retrieve a scope section, URL or quote. I did not name an act from memory, and I could not check whether the condominium act also covers detached-lot communities.",
                         "official_host": false,
                         "status": "incomplete"
                     },
                     {
                         "type": "cooperative",
-                        "act_found": "no",
+                        "act_found": "uncertain",
                         "act_name": "",
                         "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.5,
-                        "notes": "The Wyoming Secretary of State pages I retrieved list only cooperative marketing (W.S. 17-10-101 to 17-10-126), processing cooperative (17-10-201 to 17-10-253) and cooperative utilities (17-20-101 to 17-20-1801) acts, and none of them covers resident-owned housing or stock cooperatives. I found no dedicated housing cooperative act and no official page extending a condominium or planned-community act to cooperatives, but my searches were limited and did not check the condominium act's text.",
+                        "confidence": 0.2,
+                        "notes": "I did not actually retrieve any pages in this exchange, so my earlier statement that sos.wyo.gov pages showed no housing cooperative act is unverified and I withdraw it. The scope_section, scope_url and scope_quote are all missing because no Wyoming statute governing housing or stock cooperatives was found.",
                         "official_host": false,
-                        "status": "reported_absent"
+                        "status": "incomplete"
                     },
                     {
                         "type": "corporate_import",
@@ -7678,24 +7678,41 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.4,
-                        "notes": "I found no Wyoming association statute in the official pages retrieved that applies nonprofit-corporation director duties to associations whether or not they are incorporated. My searches returned only the Nonprofit Corporation Act (W.S. 17-19-101 to 17-19-1807) and the Uniform Unincorporated Nonprofit Association Act (W.S. 17-22-101 to 17-22-115), and I did not retrieve a Wyoming condominium or planned-community act, so this is a negative finding from limited searching rather than a confirmed absence.",
+                        "confidence": 0.6,
+                        "notes": "None of the pages I retrieved (sos.wyo.gov and related official sources) showed a Wyoming community-association statute that applies nonprofit-corporation director duties to associations whether or not they are incorporated. The only director-standards provision I retrieved was W.S. 17-19-830 in the Nonprofit Corporation Act, which covers corporations organized under that act; I did not retrieve or check Wyoming's condominium or planned-community statutes (Title 34), so this 'no' is not fully verified.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "uncertain",
+                        "act_found": "yes",
                         "act_name": "Wyoming Nonprofit Corporation Act",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
+                        "citation_range": "W.S. 17-19-101 through 17-19-1807",
+                        "scope_section": "W.S. 17-19-301 (Purposes)",
+                        "scope_url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
+                        "claimed_quote": "Every corporation incorporated under this act has the purpose of engaging in any lawful activity unless a more limited purpose is set forth in the articles of incorporation.",
                         "effective_date_note": "none known",
-                        "confidence": 0.3,
-                        "notes": "My earlier reply was not backed by a page I actually retrieved, so I am withdrawing its citation range, section, URL and quote as unverified. The scope_section, scope_url and scope_quote are all missing until I can retrieve the act from sos.wyo.gov or the Wyoming Legislature's site.",
-                        "official_host": false,
-                        "status": "incomplete"
+                        "confidence": 0.55,
+                        "notes": "The Secretary of State's page gives the act's name and range, and its short title is in 17-19-101. I did not retrieve a dedicated applicability section, so 17-19-301 is the closest provision I found. The URL is the whole-act PDF, not a page for a single section.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "W.S. 17-19-301 (Purposes)",
+                            "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
+                            "quote": "Every corporation incorporated under this act has the purpose of engaging in any lawful activity unless a more limited purpose is set forth in the articles of incorporation.",
+                            "checked_on": "2026-10-04",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
                     }
                 ]
             },
@@ -7706,7 +7723,42 @@
                     "No governing acts are recorded for this state yet, so there is nothing to confirm."
                 ],
                 "acts": []
-            }
+            },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Wyoming Nonprofit Corporation Act",
+                    "citation_prefix": "W.S. 17-19-101 through 17-19-1807",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": "17-19-101",
+                                "max": "17-19-1807"
+                            }
+                        ]
+                    },
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.55,
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "W.S. 17-19-301 (Purposes)",
+                            "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
+                            "quote": "Every corporation incorporated under this act has the purpose of engaging in any lawful activity unless a more limited purpose is set forth in the articles of incorporation.",
+                            "checked_on": "2026-10-04",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-04T14:45:21-07:00"
         },
         "us/ri": {
             "label": "us/ri",

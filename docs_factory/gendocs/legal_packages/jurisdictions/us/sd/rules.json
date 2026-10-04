@@ -108,6 +108,7 @@
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
+            "admission_status": "",
             "discovery_confidence": 0.4,
             "discovered_at": "2026-10-02T21:12:42-07:00",
             "topic_discovery": {
@@ -163,6 +164,9 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
             "admission_restored_at": "2026-10-04T10:37:33-07:00",
             "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
@@ -179,6 +183,7 @@
                 "at": "2026-10-04T10:37:33-07:00",
                 "outcome": "replacements_share_defect"
             },
+            "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
         },
@@ -374,98 +379,6 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
-        },
-        {
-            "citation": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations \u2014 Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
-            "url": "https://sdlegislature.gov/api/Statutes/47-23-12.html?all=true",
-            "last_verified": "2026-10-02T23:17:37-07:00",
-            "last_change_check": "2026-10-02T23:17:37-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "91157dd1d31ea176be92ecdb992c2e31b064533157c9eefe4c9f59cf50c30e3c",
-            "notes": "Bylaws may set the quorum for member meetings. If they do not, members holding one-tenth of the votes entitled to be cast on the matter, in person or by proxy, are a quorum. A majority of the votes present or represented at a meeting with a quorum is needed to adopt a matter, unless a higher proportion is required. This applies only to associations incorporated as nonprofit corporations. The Condominiums chapter (SDCL 43-15A) is the chapter named in the topic. I did not find a quorum rule in it, and one secondary source says it does not require member meetings. Unincorporated condominium or HOA quorums are therefore set by the declaration and bylaws. The section does not set a separate quorum for director elections. Director quorum is a separate rule in \u00a7 47-23-20.",
-            "topic_keys": [
-                "election/quorum"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-10-02T21:13:26-07:00",
-            "topic_discovery": {
-                "election/quorum": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-02T21:13:26-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-02T21:13:26-07:00",
-                        "verified_url": "https://sdlegislature.gov/api/Statutes/47-23-12.html?all=true",
-                        "content_hash": "91157dd1d31ea176be92ecdb992c2e31b064533157c9eefe4c9f59cf50c30e3c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations\u2014Members, Directors, Officers and Agents): Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required",
-                        "sections_observed": [
-                            "47-23-12"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 902,
-                        "excerpt_opening": "47-23-12. Bylaw provisions governing vote or quorum--Quorum in absence of bylaw provision--Majority vote required.The bylaws may provide the number or percentage of members entitled to vote represented in person or by proxy, or the number or percentage of votes represented in person or by proxy, which shall constitute a quorum at a meeting of members. In the absence of any such provision, members ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section sets quorum for member meetings (bylaw-defined, default one-tenth of votes) and the majority vote needed for adoption, which covers quorum thresholds for owner votes and member elections under nonprofit corporation law."
-                    },
-                    "candidates": [
-                        {
-                            "host": "sdlegislature.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T21:13:26-07:00",
-            "link_content_hash": "91157dd1d31ea176be92ecdb992c2e31b064533157c9eefe4c9f59cf50c30e3c",
-            "link_url_status": {
-                "https://sdlegislature.gov/api/Statutes/47-23-12.html?all=true": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T21:13:26-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations\u2014Members, Directors, Officers and Agents): Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required.",
-            "admission_rejected_at": "2026-10-02T21:13:26-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "election/quorum": "2026-10-02T21:13:26-07:00"
-                }
-            },
-            "admission_replaced": true,
-            "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
         },
         {
             "citation": "S.D. Codified Laws \u00a7 47-23-2.1 (Liability of director, trustee, committee member, or officer serving without compensation)",
@@ -801,6 +714,7 @@
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
+            "admission_status": "",
             "discovery_confidence": 0.6,
             "discovered_at": "2026-10-02T21:14:24-07:00",
             "topic_discovery": {
@@ -859,6 +773,9 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
             "admission_restored_at": "2026-10-04T10:37:33-07:00",
             "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
@@ -879,6 +796,7 @@
                 "at": "2026-10-04T10:37:33-07:00",
                 "outcome": "replacements_share_defect"
             },
+            "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
         },

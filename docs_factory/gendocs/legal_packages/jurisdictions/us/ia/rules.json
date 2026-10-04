@@ -1326,7 +1326,7 @@
             "topic_keys": [
                 "meetings/minutes_requirement"
             ],
-            "admission_status": "rejected",
+            "admission_status": "admitted",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-09-30T18:05:39-07:00",
             "topic_discovery": {
@@ -1385,8 +1385,8 @@
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:11:54-07:00",
             "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T15:02:33-07:00",
+            "admission_restored_reason": "Rejected only because its citation fell under no act recorded for this state. A recorded act now covers it, and nothing replaced it.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
