@@ -7034,7 +7034,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>';
             });
 
-            h += '<div id="check-panel-' + safeId + '" style="display:none;margin-top:8px"></div>';
+            // One shared panel is moved between hosts, so a second one with the same id (which getElementById would then
+            // pick unpredictably) is created only when none exists outside this body.
+            const livePanel = document.getElementById('check-panel-' + safeId);
+            if (!livePanel || body.contains(livePanel)) {
+                h += '<div id="check-panel-' + safeId + '" style="display:none;margin-top:8px"></div>';
+            }
 
             // New-source form (hidden until + Add Source clicked)
             h += '<div id="src-new-' + safeId + '" style="display:none;margin-top:12px" class="lp-source-card">' +
@@ -7992,7 +7997,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div>' +
                     '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
                     '</div>' +
-                    '<button class="btn btn-sm btn-primary" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                    '<button class="btn btn-sm btn-primary" id="auto-apply-btn-' + safeId + '" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                    '<div id="auto-apply-status-' + safeId + '" class="w-100"></div>' +
                     '</div>' +
                     '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px;font-size:0.9em">' +
                     '<strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span>' +
@@ -8297,6 +8303,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const layer = document.getElementById('sourcesLayer').value;
+            const applyBtn = document.getElementById('auto-apply-btn-' + safeId);
+            const applyStatus = document.getElementById('auto-apply-status-' + safeId);
+            if (applyBtn) applyBtn.disabled = true;
+            if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Applying \u201caccepted\u201d to ' + eligible.length + ' record(s)\u2026 please wait.</span>';
             try {
                 await call('bulkUpdateCheckResultDecisions', {
                     jurisdiction: jKey,
@@ -8304,10 +8314,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     decision: 'accepted',
                     record_ids: eligible
                 });
-                alert('Applied "accepted" decision to ' + eligible.length + ' record(s).');
+                if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Reloading the review list\u2026</span>';
                 await _loadCheckResults(jKey, true);
+                alert('Applied "accepted" decision to ' + eligible.length + ' record(s).');
             } catch (e) {
                 alert(_friendlyActionError('check_review', e.message));
+            } finally {
+                // The panel is rebuilt by the reload, so these may be new elements or gone.
+                const btnNow = document.getElementById('auto-apply-btn-' + safeId);
+                const statusNow = document.getElementById('auto-apply-status-' + safeId);
+                if (btnNow) btnNow.disabled = false;
+                if (statusNow) statusNow.innerHTML = '';
             }
         }
 
@@ -17587,9 +17604,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // A run that finished elsewhere (a batch) leaves checkRun set but the panel never moved here.
                 const host = document.getElementById('check-panel-host-' + safeId);
                 if (!state.checkRun || (host && !host.childElementCount)) {
-                    await _ecEnsureLanguageSynthesisScaffolding(jKey);
-                    await _showCheckPanel(jKey, false);
-                    _ecUpdateReviewLevelSummary(jKey);
+                    _ecReviewLoadingStart('Loading review records\u2026');
+                    try {
+                        await _ecEnsureLanguageSynthesisScaffolding(jKey);
+                        await _showCheckPanel(jKey, false);
+                        _ecUpdateReviewLevelSummary(jKey);
+                    } finally {
+                        _ecReviewLoadingEnd();
+                    }
                 }
             }
         }
@@ -17747,24 +17769,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const levels = _ecRenderLanguageSynthesisHost(onlyKeys, source);
             let scrollTarget = null;
             let anyNeedsAttention = false;
-            for (const level of levels) {
-                const state = _srcAccordionState[level.key] || (_srcAccordionState[level.key] = {});
-                state.reviewSummaryMode = source;
-                // A cached ("no new AI request") outcome means nothing changed on THIS call, but
-                // an already-accepted record from a prior run may still be sitting there unread
-                // and not yet activated. Always load/scaffold the panel so that record is visible
-                // and actionable; only the auto-open/summary noise is suppressed for cache hits.
-                await _ecEnsureLanguageSynthesisScaffolding(level.key);
-                await _showCheckPanel(level.key, false);
-                const info = _ecUpdateReviewLevelSummary(level.key, source);
-                const shouldOpen = info.needsAttention;
-                _ecToggleReviewLevel(level.key, shouldOpen);
-                if (shouldOpen) {
-                    anyNeedsAttention = true;
-                    if (!scrollTarget) {
-                        scrollTarget = document.getElementById('ec-review-body-' + _safeId(level.key));
+            _ecReviewLoadingStart('Loading review records\u2026');
+            try {
+                for (const level of levels) {
+                    _ecReviewLoadingText('Loading review records for ' + (level.label || level.key) + '\u2026');
+                    const state = _srcAccordionState[level.key] || (_srcAccordionState[level.key] = {});
+                    state.reviewSummaryMode = source;
+                    // A cached ("no new AI request") outcome means nothing changed on THIS call, but
+                    // an already-accepted record from a prior run may still be sitting there unread
+                    // and not yet activated. Always load/scaffold the panel so that record is visible
+                    // and actionable; only the auto-open/summary noise is suppressed for cache hits.
+                    await _ecEnsureLanguageSynthesisScaffolding(level.key);
+                    await _showCheckPanel(level.key, false);
+                    const info = _ecUpdateReviewLevelSummary(level.key, source);
+                    const shouldOpen = info.needsAttention;
+                    _ecToggleReviewLevel(level.key, shouldOpen);
+                    if (shouldOpen) {
+                        anyNeedsAttention = true;
+                        if (!scrollTarget) {
+                            scrollTarget = document.getElementById('ec-review-body-' + _safeId(level.key));
+                        }
                     }
                 }
+            } finally {
+                _ecReviewLoadingEnd();
             }
             // Nothing outstanding anywhere would otherwise leave every section collapsed,
             // making the button look inert.
@@ -17777,6 +17805,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     block: 'nearest'
                 });
             }
+        }
+
+        // Loading a level's records can take many seconds; without a sign of life the section just looks empty.
+        // Counted, because a level load can start inside the whole-review load and must not end its spinner.
+        let _ecReviewLoadingDepth = 0;
+
+        function _ecReviewLoadingText(text) {
+            const hostWrap = document.getElementById('ecLangCheckPanelHostWrap');
+            if (!hostWrap || !hostWrap.parentNode) return;
+            let el = document.getElementById('ecLangReviewLoading');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'ecLangReviewLoading';
+                el.className = 'my-2';
+                hostWrap.parentNode.insertBefore(el, hostWrap);
+            }
+            el.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + escapeHtml(text) + '</span>';
+        }
+
+        function _ecReviewLoadingStart(text) {
+            _ecReviewLoadingDepth++;
+            _ecReviewLoadingText(text);
+        }
+
+        function _ecReviewLoadingEnd() {
+            _ecReviewLoadingDepth = Math.max(0, _ecReviewLoadingDepth - 1);
+            if (_ecReviewLoadingDepth === 0) document.getElementById('ecLangReviewLoading')?.remove();
         }
 
         function _ecReviewLevelBodies() {
@@ -17792,17 +17847,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // jurisdiction even if the user has never opened it in the Sources tab.
         async function _ecEnsureLanguageSynthesisScaffolding(jKey) {
             const safeId = _safeId(jKey);
-            // The panel element can also be missing after the review host was rebuilt, even
-            // though the accordion body still exists.
-            if (!document.getElementById(safeId + '-body') || !document.getElementById('check-panel-' + safeId)) {
-                const filterInput = document.getElementById('sourcesFilter');
-                const previousFilter = filterInput ? filterInput.value : '';
-                if (filterInput) filterInput.value = jKey;
-                renderSourcesAccordion();
-                if (filterInput) filterInput.value = previousFilter;
-            }
-            if (!_srcAccordionState[jKey] || !Array.isArray(_srcAccordionState[jKey].sources)) {
+            const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            if (!Array.isArray(state.sources)) {
                 await _loadJurisdictionSources(jKey);
+            }
+            // Loading rebuilds this jurisdiction's accordion body, and with it a fresh empty panel, so which
+            // panel survives is settled only afterwards: exactly one, inside the review host.
+            const panelId = 'check-panel-' + safeId;
+            const host = document.getElementById('check-panel-host-' + safeId);
+            const panels = Array.from(document.querySelectorAll('[id="' + panelId + '"]'));
+            const keep = panels.find(p => host && host.contains(p)) || panels[0] || null;
+            panels.forEach(p => {
+                if (p !== keep) p.remove();
+            });
+            if (!keep && host) {
+                const created = document.createElement('div');
+                created.id = panelId;
+                created.style.cssText = 'display:none;margin-top:8px';
+                host.appendChild(created);
             }
         }
 

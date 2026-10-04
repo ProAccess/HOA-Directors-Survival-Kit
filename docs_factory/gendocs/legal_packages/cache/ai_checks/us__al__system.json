@@ -63134,14 +63134,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory claims track the supplied \u00a7 35-8A-211 excerpt, and the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:51:48-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63220,14 +63220,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Condominium claims track \u00a7 35-8A-315 directly, but the excerpt gives only the short title of the Homeowners' Association Act, so the non-condominium guidance rests on best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:52:06-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63306,14 +63306,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Condominium statements track the \u00a7 35-8A-315 excerpt directly, but the excerpt shows only the short title of the Homeowners' Association Act, so its effect on increase limits could not be verified.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:52:32-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63403,14 +63403,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Allocation and lien statements track the supplied excerpts, but the statement that Alabama law sets no special-assessment cap relies on the absence of such a limit in the excerpts rather than an express provision.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:53:36-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63495,14 +63495,14 @@
             "ai_self_confidence": null,
             "ai_self_confidence_reason": "",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow. Fallback reason: Claude comparison unavailable (cURL error: Connection timed out after 90002 milliseconds).",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:55:13-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63581,14 +63581,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpts directly support the declaration's priority, but the full ranking that places state law, articles, and rules rests on general principles.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:56:04-07:00",
+            "reviewed_at": "2026-10-03T18:58:43-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63670,14 +63670,14 @@
             "ai_self_confidence": null,
             "ai_self_confidence_reason": "",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow. Fallback reason: Claude comparison unavailable (cURL error: Connection timed out after 90003 milliseconds).",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:57:40-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63750,14 +63750,14 @@
             "ai_self_confidence": null,
             "ai_self_confidence_reason": "",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Deterministic fallback kept text unchanged; consulted source citations were not explicitly present in the current text and should be reviewed in the Sources workflow. Fallback reason: Claude comparison unavailable (cURL error: Connection timed out after 90002 milliseconds).",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T15:59:14-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63842,14 +63842,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Both statutory legs track the supplied excerpts closely, though violation disclosure and fee limits rest on best practice rather than cited text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:00:07-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -63917,14 +63917,14 @@
             "ai_self_confidence": 0.55,
             "ai_self_confidence_reason": "The \u00a7 35-20-9(b)(2) nomination rule is directly supported by the excerpt, but the other cited sections were not included in the supplied excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:00:35-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64017,14 +64017,14 @@
             "ai_self_confidence": 0.86,
             "ai_self_confidence_reason": "Quorum thresholds and voting rules track the two supplied excerpts directly; the removed \u00a7 35-20-5 cross-reference and the ballot/minutes guidance are framed as best practice rather than law.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:02:33-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64071,8 +64071,8 @@
             "previous_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "canonical_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "superseded_record_id": "",
-            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, the announcement of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, any nomination deadline, and any ballot-return interval our {docs_abbrev} or bylaws specify. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the member-meeting notice rules of the Alabama Nonprofit Corporation Law, including Ala. Code \u00a7 10A-3-2.03, apply alongside our \" + docs_abbrev + \" and bylaws, not instead of them. \")}Where our documents and a statute set different requirements, the safest practice is to meet the more demanding one.\n\nThe first board election after developer control has its own statutory schedule. Under Ala. Code \u00a7 35-20-9, the declarant (the developer) must act within 120 days of the date members gain the right to elect the board under the declaration or governing documents. By then, the declarant must give written notice under \u00a7 10A-3-2.03 of a special membership meeting to elect a board. That notice must:\n\n- state that the meeting's purpose is electing a board under the declaration and governing documents;\n- allow candidates to be nominated at the meeting with the written consent of at least 10 percent of the membership, unless our governing documents provide otherwise; and\n- name all existing directors and identify which of them may continue to serve.\n\nWhen turnover is approaching, calendar the date member control begins and the 120-day deadline, and review the notice's contents before it goes out.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely eat up days a tight schedule doesn't have, and a missed legal deadline generally can't be fixed after the fact. Set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task goes unowned. Record completion dates as you go.\n\nConfirm the current Alabama election notice and timing requirements each cycle, since statutes and our documents can change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step happened when required.\n-",
-            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, the announcement of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, any nomination deadline, and any ballot-return interval our {docs_abbrev} or bylaws specify. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the member-meeting notice rules of the Alabama Nonprofit Corporation Law, including Ala. Code \u00a7 10A-3-2.03, apply alongside our \" + docs_abbrev + \" and bylaws, not instead of them. \")}Where our documents and a statute set different requirements, the safest practice is to meet the more demanding one.\n\nThe first board election after developer control has its own statutory schedule. Under Ala. Code \u00a7 35-20-9, the declarant (the developer) must act within 120 days of the date members gain the right to elect the board under the declaration or governing documents. By then, the declarant must give written notice under \u00a7 10A-3-2.03 of a special membership meeting to elect a board. That notice must:\n\n- state that the meeting's purpose is electing a board under the declaration and governing documents;\n- allow candidates to be nominated at the meeting with the written consent of at least 10 percent of the membership, unless our governing documents provide otherwise; and\n- name all existing directors and identify which of them may continue to serve.\n\nWhen turnover is approaching, calendar the date member control begins and the 120-day deadline, and review the notice's contents before it goes out.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely eat up days a tight schedule doesn't have, and a missed legal deadline generally can't be fixed after the fact. Set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task goes unowned. Record completion dates as you go.\n\nConfirm the current Alabama election notice and timing requirements each cycle, since statutes and our documents can change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step happened when required.\n-",
+            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, the announcement of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, any nomination deadline, and any ballot-return interval our {docs_abbrev} or bylaws specify. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the member-meeting notice rules of the Alabama Nonprofit Corporation Law, including Ala. Code \u00a7 10A-3-2.03, apply alongside our \" + docs_abbrev + \" and bylaws, not instead of them. \")}Where our documents and a statute set different requirements, the safest practice is to meet the more demanding one.\n\nThe first board election after developer control has its own statutory schedule. Under Ala. Code \u00a7 35-20-9, the declarant (the developer) must act within 120 days of the date members gain the right to elect the board under the declaration or governing documents. By then, the declarant must give written notice under \u00a7 10A-3-2.03 of a special membership meeting to elect a board. That notice must:\n\n- state that the meeting's purpose is electing a board under the declaration and governing documents;\n- allow candidates to be nominated at the meeting with the written consent of at least 10 percent of the membership, unless our governing documents provide otherwise; and\n- name all existing directors and identify which of them may continue to serve.\n\nWhen turnover is approaching, calendar the date member control begins and the 120-day deadline, and review the notice's contents before it goes out.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely eat up days a tight schedule doesn't have, and a missed legal deadline generally can't be fixed after the fact. Set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task goes unowned. Record completion dates as you go.\n\nConfirm the current Alabama election notice and timing requirements each cycle, since statutes and our documents can change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step happened when required.",
+            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, the announcement of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, any nomination deadline, and any ballot-return interval our {docs_abbrev} or bylaws specify. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the member-meeting notice rules of the Alabama Nonprofit Corporation Law, including Ala. Code \u00a7 10A-3-2.03, apply alongside our \" + docs_abbrev + \" and bylaws, not instead of them. \")}Where our documents and a statute set different requirements, the safest practice is to meet the more demanding one.\n\nThe first board election after developer control has its own statutory schedule. Under Ala. Code \u00a7 35-20-9, the declarant (the developer) must act within 120 days of the date members gain the right to elect the board under the declaration or governing documents. By then, the declarant must give written notice under \u00a7 10A-3-2.03 of a special membership meeting to elect a board. That notice must:\n\n- state that the meeting's purpose is electing a board under the declaration and governing documents;\n- allow candidates to be nominated at the meeting with the written consent of at least 10 percent of the membership, unless our governing documents provide otherwise; and\n- name all existing directors and identify which of them may continue to serve.\n\nWhen turnover is approaching, calendar the date member control begins and the 120-day deadline, and review the notice's contents before it goes out.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely eat up days a tight schedule doesn't have, and a missed legal deadline generally can't be fixed after the fact. Set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task goes unowned. Record completion dates as you go.\n\nConfirm the current Alabama election notice and timing requirements each cycle, since statutes and our documents can change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step happened when required.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "first notice of election",
@@ -64093,7 +64093,7 @@
             "ai_self_confidence_reason": "The turnover-notice content tracks \u00a7 35-20-9 directly, but \u00a7 10A-3-2.03's specific notice terms and the Act's scope were not supplied in the excerpts.",
             "grounding_overridden": false,
             "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
@@ -64158,8 +64158,8 @@
             "previous_text": "Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process. That means notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\n{ifThenElse(hasText(assn_type, \"ondominium\"), \"As a condominium governed by the Alabama Uniform Condominium Act, our association may levy fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard, and any fine must be reasonable (Ala. Code \u00a7 35-8A-302(a)(11)). That power is also subject to our declaration, so our \" + docs_abbrev + \" and bylaws supply the specific procedure we follow. Late charges on overdue assessments are treated separately under the same provision. The hearing requirement applies to fines for violations.\", \"Our authority to fine or otherwise penalize a member, and the procedure we follow, come from our \" + docs_abbrev + \" and bylaws. Alabama's condominium statute allows fines only after notice and an opportunity to be heard, and it requires those fines to be reasonable (Ala. Code \u00a7 35-8A-302(a)(11)). That is a sound model for us to follow as best practice.\")} Before scheduling any hearing, confirm the specific provision that authorizes the penalty under consideration. A fine with no documented basis in our documents is the easiest kind to lose.\n\nOur written notice should state:\n- the conduct alleged,\n- the provision it violates,\n- the action being considered, and\n- the date, time, and place of the hearing.\n\nDeliver the notice far enough ahead for the member to prepare. Where our documents set a notice period, treat it as a floor rather than a target.\n\nAt the hearing, let the member speak and present evidence. Decide on what is actually before us rather than on recollection or prior complaints. Deliver the decision in writing, identify any appeal rights our documents provide, and record the outcome while protecting the member's privacy.\n\nFair process is also a director-duty issue. Our directors should act in good faith, with reasonable care, and in the association's best interests. Deciding an enforcement matter on a thin record, or without giving the member a chance to be heard, is hard to square with that standard.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason in the file. Re-read our {docs_abbrev} and bylaws before each enforcement cycle. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection remedies.",
             "canonical_text": "Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process. That means notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\n{ifThenElse(hasText(assn_type, \"ondominium\"), \"As a condominium governed by the Alabama Uniform Condominium Act, our association may levy fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard, and any fine must be reasonable (Ala. Code \u00a7 35-8A-302(a)(11)). That power is also subject to our declaration, so our \" + docs_abbrev + \" and bylaws supply the specific procedure we follow. Late charges on overdue assessments are treated separately under the same provision. The hearing requirement applies to fines for violations.\", \"Our authority to fine or otherwise penalize a member, and the procedure we follow, come from our \" + docs_abbrev + \" and bylaws. Alabama's condominium statute allows fines only after notice and an opportunity to be heard, and it requires those fines to be reasonable (Ala. Code \u00a7 35-8A-302(a)(11)). That is a sound model for us to follow as best practice.\")} Before scheduling any hearing, confirm the specific provision that authorizes the penalty under consideration. A fine with no documented basis in our documents is the easiest kind to lose.\n\nOur written notice should state:\n- the conduct alleged,\n- the provision it violates,\n- the action being considered, and\n- the date, time, and place of the hearing.\n\nDeliver the notice far enough ahead for the member to prepare. Where our documents set a notice period, treat it as a floor rather than a target.\n\nAt the hearing, let the member speak and present evidence. Decide on what is actually before us rather than on recollection or prior complaints. Deliver the decision in writing, identify any appeal rights our documents provide, and record the outcome while protecting the member's privacy.\n\nFair process is also a director-duty issue. Our directors should act in good faith, with reasonable care, and in the association's best interests. Deciding an enforcement matter on a thin record, or without giving the member a chance to be heard, is hard to square with that standard.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason in the file. Re-read our {docs_abbrev} and bylaws before each enforcement cycle. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection remedies.",
             "superseded_record_id": "",
-            "recommended_text": "Before we impose a fine or other penalty, the member is entitled to fair process. That means notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\n{ifThenElse(hasText(assn_type, \"ondominium\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)). Late charges on overdue assessments fall under the same provision, but the hearing condition attaches to fines for violations.\", ifThenElse(hasText(assn_type, \"ooperative\"), \"Our authority to penalize a member, and the procedure we follow, come from our \" + docs_abbrev + \" and bylaws. Alabama's condominium and homeowners association statutes both require a chance to be heard before fines or penalties (Ala. Code \u00a7\u00a7 35-8A-302(a)(11), 35-20-11(a)(2)). That is a sound model for us.\", \"Alabama law lets our board assess reasonable penalties for violations of the declaration or board-adopted rules, to the extent our governing documents authorize it. The member must first have the opportunity to be heard before the board and to be represented by counsel (Ala. Code \u00a7 35-20-11(a)(2)). A penalty is treated as an assessment for collection purposes (\u00a7 35-20-11(c)). If a tenant commits the violation, both the tenant and the member must receive notice and a hearing opportunity before we penalize the tenant (\u00a7 35-20-11(b)(2)).\")}\n\nBefore scheduling a hearing, confirm the specific provision in our {docs_abbrev} that authorizes the penalty. A penalty with no documented basis is the easiest kind to lose.\n\nOur written notice should state:\n- the conduct alleged and the provision it violates,\n- the action being considered,\n- the date, time, and place of the hearing, and\n- the member's right to attend, present a defense, and bring counsel.\n\nDeliver the notice far enough ahead for the member to prepare. Treat any period in our documents as a floor, not a target.\n\nAt the hearing, let the member speak and present evidence. Decide on the record before us, not on recollection or prior complaints. Deliver the decision in writing, note any appeal rights, and record the outcome while protecting the member's privacy.\n\nComparable violations should produce comparable outcomes, and any departure should have a documented reason. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection.\n--",
-            "accepted_text": "Before we impose a fine or other penalty, the member is entitled to fair process. That means notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\n{ifThenElse(hasText(assn_type, \"ondominium\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)). Late charges on overdue assessments fall under the same provision, but the hearing condition attaches to fines for violations.\", ifThenElse(hasText(assn_type, \"ooperative\"), \"Our authority to penalize a member, and the procedure we follow, come from our \" + docs_abbrev + \" and bylaws. Alabama's condominium and homeowners association statutes both require a chance to be heard before fines or penalties (Ala. Code \u00a7\u00a7 35-8A-302(a)(11), 35-20-11(a)(2)). That is a sound model for us.\", \"Alabama law lets our board assess reasonable penalties for violations of the declaration or board-adopted rules, to the extent our governing documents authorize it. The member must first have the opportunity to be heard before the board and to be represented by counsel (Ala. Code \u00a7 35-20-11(a)(2)). A penalty is treated as an assessment for collection purposes (\u00a7 35-20-11(c)). If a tenant commits the violation, both the tenant and the member must receive notice and a hearing opportunity before we penalize the tenant (\u00a7 35-20-11(b)(2)).\")}\n\nBefore scheduling a hearing, confirm the specific provision in our {docs_abbrev} that authorizes the penalty. A penalty with no documented basis is the easiest kind to lose.\n\nOur written notice should state:\n- the conduct alleged and the provision it violates,\n- the action being considered,\n- the date, time, and place of the hearing, and\n- the member's right to attend, present a defense, and bring counsel.\n\nDeliver the notice far enough ahead for the member to prepare. Treat any period in our documents as a floor, not a target.\n\nAt the hearing, let the member speak and present evidence. Decide on the record before us, not on recollection or prior complaints. Deliver the decision in writing, note any appeal rights, and record the outcome while protecting the member's privacy.\n\nComparable violations should produce comparable outcomes, and any departure should have a documented reason. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection.\n--",
+            "recommended_text": "Before we impose a fine or other penalty, the member is entitled to fair process. That means notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\n{ifThenElse(hasText(assn_type, \"ondominium\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)). Late charges on overdue assessments fall under the same provision, but the hearing condition attaches to fines for violations.\", ifThenElse(hasText(assn_type, \"ooperative\"), \"Our authority to penalize a member, and the procedure we follow, come from our \" + docs_abbrev + \" and bylaws. Alabama's condominium and homeowners association statutes both require a chance to be heard before fines or penalties (Ala. Code \u00a7\u00a7 35-8A-302(a)(11), 35-20-11(a)(2)). That is a sound model for us.\", \"Alabama law lets our board assess reasonable penalties for violations of the declaration or board-adopted rules, to the extent our governing documents authorize it. The member must first have the opportunity to be heard before the board and to be represented by counsel (Ala. Code \u00a7 35-20-11(a)(2)). A penalty is treated as an assessment for collection purposes (\u00a7 35-20-11(c)). If a tenant commits the violation, both the tenant and the member must receive notice and a hearing opportunity before we penalize the tenant (\u00a7 35-20-11(b)(2)).\")}\n\nBefore scheduling a hearing, confirm the specific provision in our {docs_abbrev} that authorizes the penalty. A penalty with no documented basis is the easiest kind to lose.\n\nOur written notice should state:\n- the conduct alleged and the provision it violates,\n- the action being considered,\n- the date, time, and place of the hearing, and\n- the member's right to attend, present a defense, and bring counsel.\n\nDeliver the notice far enough ahead for the member to prepare. Treat any period in our documents as a floor, not a target.\n\nAt the hearing, let the member speak and present evidence. Decide on the record before us, not on recollection or prior complaints. Deliver the decision in writing, note any appeal rights, and record the outcome while protecting the member's privacy.\n\nComparable violations should produce comparable outcomes, and any departure should have a documented reason. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection.",
+            "accepted_text": "Before we impose a fine or other penalty, the member is entitled to fair process. That means notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\n{ifThenElse(hasText(assn_type, \"ondominium\"), \"Subject to our declaration, the Alabama Uniform Condominium Act lets our association levy reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard (Ala. Code \u00a7 35-8A-302(a)(11)). Late charges on overdue assessments fall under the same provision, but the hearing condition attaches to fines for violations.\", ifThenElse(hasText(assn_type, \"ooperative\"), \"Our authority to penalize a member, and the procedure we follow, come from our \" + docs_abbrev + \" and bylaws. Alabama's condominium and homeowners association statutes both require a chance to be heard before fines or penalties (Ala. Code \u00a7\u00a7 35-8A-302(a)(11), 35-20-11(a)(2)). That is a sound model for us.\", \"Alabama law lets our board assess reasonable penalties for violations of the declaration or board-adopted rules, to the extent our governing documents authorize it. The member must first have the opportunity to be heard before the board and to be represented by counsel (Ala. Code \u00a7 35-20-11(a)(2)). A penalty is treated as an assessment for collection purposes (\u00a7 35-20-11(c)). If a tenant commits the violation, both the tenant and the member must receive notice and a hearing opportunity before we penalize the tenant (\u00a7 35-20-11(b)(2)).\")}\n\nBefore scheduling a hearing, confirm the specific provision in our {docs_abbrev} that authorizes the penalty. A penalty with no documented basis is the easiest kind to lose.\n\nOur written notice should state:\n- the conduct alleged and the provision it violates,\n- the action being considered,\n- the date, time, and place of the hearing, and\n- the member's right to attend, present a defense, and bring counsel.\n\nDeliver the notice far enough ahead for the member to prepare. Treat any period in our documents as a floor, not a target.\n\nAt the hearing, let the member speak and present evidence. Decide on the record before us, not on recollection or prior complaints. Deliver the decision in writing, note any appeal rights, and record the outcome while protecting the member's privacy.\n\nComparable violations should produce comparable outcomes, and any departure should have a documented reason. Consult counsel before suspending privileges, imposing substantial fines, or pursuing collection.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 275,
                 "search_terms_reference": [
@@ -64180,7 +64180,7 @@
             "ai_self_confidence_reason": "Legal claims track the supplied excerpts of \u00a7\u00a7 35-8A-302(a)(11) and 35-20-11, though the excerpts do not define which associations \u00a7 35-20-11 covers.",
             "grounding_overridden": false,
             "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
@@ -64269,14 +64269,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "Fine powers track the supplied excerpts, but \u00a7 35-20-12's lien steps are referenced without an excerpt, and the unsupported director-duty citations were removed.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:04:30-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64356,14 +64356,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Statutory duties, reliance, disclosure, and condominium care standards track the supplied excerpts directly, while the \"business judgment rule\" label and its limits are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:05:16-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64447,14 +64447,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Care-standard claims are directly supported by the excerpts, but reliance and bidding guidance rests on best practice rather than quoted text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:05:46-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64534,14 +64534,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Both statutory branches track the supplied excerpts closely, but the Volunteer Service Act reference was not excerpted and is framed only as a question for counsel.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:06:37-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64614,14 +64614,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The condominium duty tiers come directly from \u00a7 35-8A-303(a), but the general \"ordinarily prudent person\" framing and reliance guidance are best practice rather than supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:06:50-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64696,14 +64696,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The condominium meeting and agenda-notice statements track \u00a7 35-8A-308 directly; the remaining participation guidance is framed as governing-document reading and best practice rather than cited law.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:08:48-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64774,14 +64774,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpt directly supports the claims about regular and special meeting notice, waiver, purpose, and telephone participation, but it is unclear whether other Alabama HOA or condominium statutes add requirements.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:09:10-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64864,14 +64864,14 @@
             "ai_self_confidence": 0.82,
             "ai_self_confidence_reason": "Claims about remote participation and supplemental nonprofit corporation law track the two supplied excerpts directly; the condominium reference is framed as a verification step rather than a stated legal rule.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:11:21-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -64942,14 +64942,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory claims track the supplied \u00a7 35-20-13 excerpt directly, and the additional content is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:11:39-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65023,14 +65023,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The condominium assessment and budget rules are directly supported by \u00a7 35-8A-315, but the HOA Act excerpt shows only the short title, and the reserve study practices are best practice rather than supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-09-29T16:12:02-07:00",
+            "reviewed_at": "2026-10-03T18:58:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65089,8 +65089,8 @@
             "previous_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "canonical_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "superseded_record_id": "",
-            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(1) authorizes the association to adopt and amend bylaws and rules and regulations, but that power is expressly subject to the provisions of the declaration.\", \"Ala. Code \u00a7 35-20-11(a) permits board action only \\\"to the extent authorized by the declaration and governing documents,\\\" so our recorded documents \u2014 not the statute \u2014 set the outer limit of the board's rulemaking power.\")} A rule addressing a subject the {docs_abbrev} reserves to the owners cannot be adopted by board vote however the tally comes out; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, serve a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Build enforcement rights into the rule.* {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(11) allows the association to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard.\", \"Ala. Code \u00a7 35-20-11(a) allows the board to suspend a member's right to use association facilities or services for nonpayment of assessments \u2014 so long as access to the member's lot is not denied \u2014 and to assess reasonable penalties for violating the declaration or board-adopted rules only after the member is afforded an opportunity to be heard and to be represented by counsel before the board. Penalties assessed under that section count as assessments for purposes of \u00a7 35-20-12.\")} Draft any rule we intend to enforce with fines so that hearing right is honored in practice.\n\n*Follow a defensible adoption procedure.* Alabama law does not script a notice-and-comment rulemaking sequence, so sound practice fills the gap: give owners advance written notice of the proposed text, invite comment, vote at a properly noticed board meeting with a quorum present, and deliver the adopted rule to owners before enforcing it. Rules touching signs, flags, speech, or assembly deserve counsel's review before the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should record the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or newsletter is difficult to defend.\n\n*Then make the rule usable.* Apply it prospectively, publish a current consolidated rule set rather than a stack of amendments, and keep the adoption record together: proposed text, notices sent, comments received, and the vote.\n\n-",
-            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(1) authorizes the association to adopt and amend bylaws and rules and regulations, but that power is expressly subject to the provisions of the declaration.\", \"Ala. Code \u00a7 35-20-11(a) permits board action only \\\"to the extent authorized by the declaration and governing documents,\\\" so our recorded documents \u2014 not the statute \u2014 set the outer limit of the board's rulemaking power.\")} A rule addressing a subject the {docs_abbrev} reserves to the owners cannot be adopted by board vote however the tally comes out; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, serve a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Build enforcement rights into the rule.* {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(11) allows the association to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard.\", \"Ala. Code \u00a7 35-20-11(a) allows the board to suspend a member's right to use association facilities or services for nonpayment of assessments \u2014 so long as access to the member's lot is not denied \u2014 and to assess reasonable penalties for violating the declaration or board-adopted rules only after the member is afforded an opportunity to be heard and to be represented by counsel before the board. Penalties assessed under that section count as assessments for purposes of \u00a7 35-20-12.\")} Draft any rule we intend to enforce with fines so that hearing right is honored in practice.\n\n*Follow a defensible adoption procedure.* Alabama law does not script a notice-and-comment rulemaking sequence, so sound practice fills the gap: give owners advance written notice of the proposed text, invite comment, vote at a properly noticed board meeting with a quorum present, and deliver the adopted rule to owners before enforcing it. Rules touching signs, flags, speech, or assembly deserve counsel's review before the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should record the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or newsletter is difficult to defend.\n\n*Then make the rule usable.* Apply it prospectively, publish a current consolidated rule set rather than a stack of amendments, and keep the adoption record together: proposed text, notices sent, comments received, and the vote.\n\n-",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(1) authorizes the association to adopt and amend bylaws and rules and regulations, but that power is expressly subject to the provisions of the declaration.\", \"Ala. Code \u00a7 35-20-11(a) permits board action only \\\"to the extent authorized by the declaration and governing documents,\\\" so our recorded documents \u2014 not the statute \u2014 set the outer limit of the board's rulemaking power.\")} A rule addressing a subject the {docs_abbrev} reserves to the owners cannot be adopted by board vote however the tally comes out; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, serve a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Build enforcement rights into the rule.* {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(11) allows the association to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard.\", \"Ala. Code \u00a7 35-20-11(a) allows the board to suspend a member's right to use association facilities or services for nonpayment of assessments \u2014 so long as access to the member's lot is not denied \u2014 and to assess reasonable penalties for violating the declaration or board-adopted rules only after the member is afforded an opportunity to be heard and to be represented by counsel before the board. Penalties assessed under that section count as assessments for purposes of \u00a7 35-20-12.\")} Draft any rule we intend to enforce with fines so that hearing right is honored in practice.\n\n*Follow a defensible adoption procedure.* Alabama law does not script a notice-and-comment rulemaking sequence, so sound practice fills the gap: give owners advance written notice of the proposed text, invite comment, vote at a properly noticed board meeting with a quorum present, and deliver the adopted rule to owners before enforcing it. Rules touching signs, flags, speech, or assembly deserve counsel's review before the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should record the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or newsletter is difficult to defend.\n\n*Then make the rule usable.* Apply it prospectively, publish a current consolidated rule set rather than a stack of amendments, and keep the adoption record together: proposed text, notices sent, comments received, and the vote.",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(1) authorizes the association to adopt and amend bylaws and rules and regulations, but that power is expressly subject to the provisions of the declaration.\", \"Ala. Code \u00a7 35-20-11(a) permits board action only \\\"to the extent authorized by the declaration and governing documents,\\\" so our recorded documents \u2014 not the statute \u2014 set the outer limit of the board's rulemaking power.\")} A rule addressing a subject the {docs_abbrev} reserves to the owners cannot be adopted by board vote however the tally comes out; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, serve a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Build enforcement rights into the rule.* {ifThenElse(hasText(assn_type, \"Condo\"), \"Ala. Code \u00a7 35-8A-302(a)(11) allows the association to levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard.\", \"Ala. Code \u00a7 35-20-11(a) allows the board to suspend a member's right to use association facilities or services for nonpayment of assessments \u2014 so long as access to the member's lot is not denied \u2014 and to assess reasonable penalties for violating the declaration or board-adopted rules only after the member is afforded an opportunity to be heard and to be represented by counsel before the board. Penalties assessed under that section count as assessments for purposes of \u00a7 35-20-12.\")} Draft any rule we intend to enforce with fines so that hearing right is honored in practice.\n\n*Follow a defensible adoption procedure.* Alabama law does not script a notice-and-comment rulemaking sequence, so sound practice fills the gap: give owners advance written notice of the proposed text, invite comment, vote at a properly noticed board meeting with a quorum present, and deliver the adopted rule to owners before enforcing it. Rules touching signs, flags, speech, or assembly deserve counsel's review before the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should record the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or newsletter is difficult to defend.\n\n*Then make the rule usable.* Apply it prospectively, publish a current consolidated rule set rather than a stack of amendments, and keep the adoption record together: proposed text, notices sent, comments received, and the vote.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "adopt amend or repeal rules",
@@ -65112,7 +65112,7 @@
             "ai_self_confidence_reason": "Rule-authority and enforcement claims track the supplied \u00a7\u00a7 35-20-11 and 35-8A-302 excerpts, but procedural steps are framed as best practice because no Alabama rulemaking-procedure excerpt was supplied.",
             "grounding_overridden": false,
             "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",

@@ -11913,6 +11913,12 @@ switch ($action) {
                 $record['context_key'] = normalizeContextKey((string)($record['context_key'] ?? ''));
                 $recordStage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
                 $record['record_stage'] = ($recordStage === 'evidence') ? 'evidence' : 'synthesis';
+                // The page reads an evidence record's source and relevance only; the topic text and prompt context it
+                // carries are copies of every other record's, and made a 945-record state a 12 MB response.
+                if ($record['record_stage'] === 'evidence') {
+                    unset($record['previous_text'], $record['recommended_text'], $record['accepted_text'], $record['canonical_text'], $record['sources_consulted'], $record['adaptive_topic_parameters'], $record['evidence']);
+                    continue;
+                }
                 $hasParams = is_array($record['adaptive_topic_parameters'] ?? null) && !empty($record['adaptive_topic_parameters']);
                 if ($hasParams) continue;
                 $topicKey = (string)($record['entity']['topic_key'] ?? '');
