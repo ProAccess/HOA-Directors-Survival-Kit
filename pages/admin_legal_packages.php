@@ -3751,7 +3751,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // distinct from 'empty' (no sources on file at all - not yet checkable, not healthy).
         function healthPillHtml(health) {
             if (!health) {
-                return '<span class="lp-health-pill lp-health-pill-unloaded" title="Loading…">…</span>';
+                return '<span class="text-muted" title="Still checking this state\'s saved sources."><i class="fa fa-spinner fa-spin"></i></span>';
             }
             if (health.worst === 'empty') {
                 return '<span class="lp-health-empty" title="No sources are on file for this jurisdiction yet, so health cannot be assessed. This is not the same as OK.">' +
@@ -4125,10 +4125,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         async function _runNextStep(jKey, key) {
             const CHAINABLE = ['check', 'screen', 'search'];
             const runs = {};
+            // Paid searches approved earlier in this chain, so a repeat round is not asked about again.
+            const approval = {
+                searches: 0
+            };
             let current = key;
             for (let n = 0; n < 6 && current; n++) {
                 runs[current] = (runs[current] || 0) + 1;
-                if (await _runNextStepOnce(jKey, current) === false) return;
+                if (await _runNextStepOnce(jKey, current, approval) === false) return;
                 if (!CHAINABLE.includes(current)) return;
                 await _loadSourceReadiness([{
                     jurisdiction: jKey
@@ -4141,7 +4145,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // Takes the admin to the step and, where it costs nothing to decide, does it. Paid searches ask once, with the live count.
-        async function _runNextStepOnce(jKey, key) {
+        async function _runNextStepOnce(jKey, key, approval = null) {
             const onPanel = !!document.getElementById('integrity-check-' + _safeId(jKey)) && document.getElementById('tab-sources')?.classList.contains('active');
             const openState = async () => {
                 if (onPanel) return;
@@ -4201,6 +4205,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 return await _runSourceDiscoverySearch({
                     confirm: true,
+                    approval: approval,
                     jurisdictions: [jKey],
                     fillActs: key === 'search_fill'
                 });
@@ -13549,13 +13554,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // The states an action may use, or null when the admin backs out. Group actions follow the picker
         // and stop on an empty or contradictory selection; a one-off names its own states (`oneOff`).
-        async function _resolveActionScope(actionLabel, oneOff = null) {
+        async function _resolveActionScope(actionLabel, oneOff = null, confirmFollows = false) {
             const same = (a, b) => a.length === b.length && a.every(k => b.includes(k));
             const list = keys => keys.length ? escapeHtml(keys.join(', ')) : 'none';
             const picked = _discoverySelection.jurisdictions.slice();
 
             if (oneOff) {
-                if (!picked.length || same(picked, oneOff)) return oneOff;
+                // A confirmation that names the state and the untouched selection follows, so a dialog saying the same thing first is noise.
+                if (!picked.length || same(picked, oneOff) || confirmFollows) return oneOff;
                 const go = await _scopeChoiceDialog('This runs for a different state than your selection',
                     '<p>\'' + escapeHtml(actionLabel) + '\' will run for <strong>' + list(oneOff) + '</strong> only.</p>' +
                     '<p class="mb-0">Your Jurisdictions selection is <strong>' + list(picked) + '</strong>. Those states are not touched and stay selected.</p>',
@@ -14782,7 +14788,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // A one-off scope (a row's own Next step) searches just those states and ignores the panel's
             // group, topics and options, so the group stays exactly as the admin chose it.
             const scoped = Array.isArray(opts.jurisdictions);
-            const resolved = await _resolveActionScope('Search for Official Sources', scoped ? opts.jurisdictions : null);
+            const resolved = await _resolveActionScope('Search for Official Sources', scoped ? opts.jurisdictions : null, scoped && !!opts.confirm);
             if (!resolved) return false;
             const jurisdictions = resolved.slice();
             const topicKeys = scoped ? [] : _discoverySelection.topics.slice();
@@ -14827,12 +14833,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (opts.confirm) {
+                const approved = opts.approval && planned !== null && planned <= opts.approval.searches;
                 const count = planned === null ? 'some' : ('about ' + planned);
                 const question = scoped ?
                     'Search ' + jurisdictions.join(', ') + ' only for missing sources?' + (groupSize ? '\n\nYour ' + groupSize + ' other selected state(s) are not searched and stay selected.' : '') :
                     'Search ' + jurisdictions.join(', ') + ' for missing sources?';
-                if (!confirm(question + '\n\n' +
+                if (!approved && !confirm(question + '\n\n' +
                         'This makes ' + count + ' paid search(es). Subjects that already have a verified source, or were answered by an earlier search, are skipped.')) return false;
+                if (opts.approval && planned !== null) opts.approval.searches = Math.max(opts.approval.searches, planned);
             }
 
             _sourceDiscoveryActiveProgressId = progressId;

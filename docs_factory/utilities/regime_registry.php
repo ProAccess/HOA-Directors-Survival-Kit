@@ -404,8 +404,29 @@ function regimeSpanPrefixes(string $first, string $last): array
  * Built from both ends of the span: a rule taken from the first section alone matched only the
  * first article of West Virginia's, Rhode Island's, Missouri's and Maine's acts (2026-10-01).
  */
+/**
+ * A pattern for citations whose section numbers carry their title and a colon ("12:226", "15A:6-8"). The section token
+ * drops the title, so "226" and "6-8" alone cannot tell this act's sections from another title's.
+ */
+function regimeTitledPrefixPattern(string $prefix): string
+{
+    return '(?<![0-9A-Za-z.])' . preg_quote(rtrim($prefix), '/') . '\s*\d';
+}
+
+/** "12:201 to 12:269" as a pattern naming each whole section number in the span, or '' when it is not such a span. */
+function regimeTitledSpanPattern(string $citationRange): string
+{
+    if (!preg_match('/\b(\d+[A-Za-z]?):\s*(\d+)\s*(?:to|through|thru|[\x{2013}\x{2014}-])\s*(?:§+\s*)?\1:\s*(\d+)(?![\dA-Za-z-])/iu', $citationRange, $m)) return '';
+    $lo = (int)$m[2];
+    $hi = (int)$m[3];
+    if ($lo > $hi || $hi - $lo > 400) return '';
+    return '(?<![0-9A-Za-z.])' . preg_quote($m[1], '/') . ':\s*(?:' . implode('|', range($lo, $hi)) . ')(?!\d)';
+}
+
 function regimeRuleFromSpan(string $citationPrefix): array
 {
+    $titled = regimeTitledSpanPattern($citationPrefix);
+    if ($titled !== '') return ['citation_patterns' => [$titled]];
     $range = regimeParseCitationRange($citationPrefix);
     if ($range) return ['section_ranges' => [$range]];
     $ends = regimeSpanEnds($citationPrefix);
@@ -622,12 +643,21 @@ function regimeBuildActNode(array $input, array $entry, string $who, string $now
     if ($citation === '' || mb_strlen($citation) > 200) return ['ok' => false, 'message' => 'Give the act\'s citation range, for example "N.J.S.A. 46:8B-1 to 46:8B-38".'];
 
     $prefixes = [];
+    $titledPatterns = [];
     foreach (preg_split('/\s*,\s*/', trim((string)($input['prefixes'] ?? ''))) ?: [] as $prefix) {
         if ($prefix === '') continue;
         if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9.\-:]{0,19}$/', $prefix)) return ['ok' => false, 'message' => '"' . $prefix . '" cannot be used as the start of a section number. Use letters, digits, dots and dashes, such as "8B-".'];
-        $prefixes[$prefix] = true;
+        // A prefix ending in a colon is a title ("15A:"), which section tokens do not carry.
+        if (str_ends_with($prefix, ':')) $titledPatterns[regimeTitledPrefixPattern($prefix)] = true;
+        else $prefixes[$prefix] = true;
     }
-    $match = $prefixes ? ['section_prefixes' => array_map('strval', array_keys($prefixes))] : regimeRuleFromSpan($citation);
+    if ($prefixes || $titledPatterns) {
+        $match = [];
+        if ($prefixes) $match['section_prefixes'] = array_map('strval', array_keys($prefixes));
+        if ($titledPatterns) $match['citation_patterns'] = array_map('strval', array_keys($titledPatterns));
+    } else {
+        $match = regimeRuleFromSpan($citation);
+    }
     if (!$match) {
         return ['ok' => false, 'message' => 'The section numbers could not be worked out from that range. Fill in "Section numbers start with", for example "8B-", so this act\'s citations can be recognised.'];
     }

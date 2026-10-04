@@ -45,7 +45,14 @@
                             "quote": "apply to a planned community created before January 1, 2002",
                             "checked_on": "2026-09-13"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.oregonlegislature.gov/bills_laws//Archive/2013ors094.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:19:47-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:19:47-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:19:47-07:00"
                 },
                 {
                     "key": "condominium",
@@ -66,7 +73,14 @@
                             "quote": "This chapter may be cited as the Oregon Condominium Act",
                             "checked_on": "2026-09-13"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:21:17-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:21:17-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:21:17-07:00"
                 },
                 {
                     "key": "manufactured_dwelling_park_coop",
@@ -91,7 +105,14 @@
                             "checked_on": "2026-09-13"
                         }
                     ],
-                    "note": "ADDED 2026-09-13 at author direction. NOT the same animal as a stock housing cooperative: this covers residents collectively owning a manufactured dwelling park, whereas California stock cooperatives (shares in a corporation owning the building) fall inside Davis-Stirling. Confirm whether Oregon stock cooperatives need separate treatment. ORS 62.765-62.792 (Employee Cooperative Corporations Act) is unrelated to housing."
+                    "note": "ADDED 2026-09-13 at author direction. NOT the same animal as a stock housing cooperative: this covers residents collectively owning a manufactured dwelling park, whereas California stock cooperatives (shares in a corporation owning the building) fall inside Davis-Stirling. Confirm whether Oregon stock cooperatives need separate treatment. ORS 62.765-62.792 (Employee Cooperative Corporations Act) is unrelated to housing.",
+                    "text_pages": [
+                        "https://www.oregonlegislature.gov/bills_laws/ors/ors062.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:21:40-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:21:40-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:21:40-07:00"
                 }
             ],
             "overlays": [
@@ -127,7 +148,14 @@
                             "checked_on": "2026-09-13"
                         }
                     ],
-                    "note": "CONFIRMED FROM STATUTE 2026-09-13. ORS 94.640 and ORS 100.417 both provide that officers and directors are governed by the listed ORS 65 sections 'whether or not the association is incorporated under ORS chapter 65'. This is statutory incorporation by reference, NOT an incorporation-conditional overlay, and an earlier draft of this registry had it wrong. Consequences: a citation pairing ORS 94.640 with ORS 65.357 is mandatory law for every Oregon planned community and must never be scored as contamination; and for director-duty topics the incorporation axis is not a discriminator in Oregon."
+                    "note": "CONFIRMED FROM STATUTE 2026-09-13. ORS 94.640 and ORS 100.417 both provide that officers and directors are governed by the listed ORS 65 sections 'whether or not the association is incorporated under ORS chapter 65'. This is statutory incorporation by reference, NOT an incorporation-conditional overlay, and an earlier draft of this registry had it wrong. Consequences: a citation pairing ORS 94.640 with ORS 65.357 is mandatory law for every Oregon planned community and must never be scored as contamination; and for director-duty topics the incorporation axis is not a discriminator in Oregon.",
+                    "text_pages": [
+                        "https://www.oregonlegislature.gov/bills_laws/ors/ors065.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:22:19-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:22:19-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:22:19-07:00"
                 }
             ],
             "evidence": [
@@ -1534,7 +1562,9 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-03T21:00:31-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:00:31-07:00"
                 },
                 {
                     "key": "legacy_condominium",
@@ -1570,7 +1600,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://colorado.public.law/statutes/crs_title_38_article_33"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:00:34-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:00:34-07:00"
                 }
             ],
             "overlays": [
@@ -1606,7 +1642,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:00:54-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:00:54-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:00:54-07:00"
                 }
             ],
             "notes": "CCIOA reaches pre-1992 communities for some provisions and not others; confirm how that partial retroactivity should be expressed, since it is a vintage axis that does not cleanly partition.",
@@ -2295,7 +2338,9 @@
                         "found": true,
                         "reason": "",
                         "version": 2
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-03T20:55:13-07:00",
+                    "text_pages_probed_on": "2026-10-03T20:55:13-07:00"
                 },
                 {
                     "key": "horizontal_property",
@@ -2327,7 +2372,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-03T20:55:24-07:00",
+                    "text_pages_probed_on": "2026-10-03T20:55:24-07:00"
                 }
             ],
             "overlays": [
@@ -2358,7 +2405,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T20:55:53-07:00",
+                    "text_pages_searched_on": "2026-10-03T20:55:53-07:00",
+                    "text_pages_probed_on": "2026-10-03T20:55:53-07:00"
                 }
             ],
             "notes": "Only 2 sources, both screening section_missing on www.akleg.gov. Needs a secondary-source gate before discovery is worth running.",
@@ -3670,7 +3724,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.cga.ct.gov/current/pub/chap_828.htm"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:01:20-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:01:20-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:01:20-07:00"
                 }
             ],
             "overlays": [
@@ -3686,7 +3747,14 @@
                             }
                         ]
                     },
-                    "applies_when": "PROPOSED — requires review. Added by hand because the bootstrap's nonprofit-corporation probe returned no answer. Association is incorporated as a Connecticut nonstock corporation."
+                    "applies_when": "PROPOSED — requires review. Added by hand because the bootstrap's nonprofit-corporation probe returned no answer. Association is incorporated as a Connecticut nonstock corporation.",
+                    "text_pages": [
+                        "https://www.cga.ct.gov/2025/pub/chap_602.htm"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-03T21:01:30-07:00",
+                    "text_pages_searched_on": "2026-10-03T21:01:30-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:01:30-07:00"
                 }
             ],
             "bootstrap": {
@@ -4800,6 +4868,22 @@
                             }
                         }
                     ]
+                },
+                {
+                    "key": "idaho_limitation_on_liability_of_volunte",
+                    "label": "Idaho Limitation on Liability of Volunteers, Officers and Directors",
+                    "citation_prefix": "Idaho Code § 6-1601 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "6-16"
+                        ]
+                    },
+                    "applies_when": "Liability of volunteers, officers and directors",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:55:47-07:00"
                 }
             ]
         },
@@ -5407,6 +5491,22 @@
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.4,
                     "evidence": []
+                },
+                {
+                    "key": "iowa_unit_owners_associations_access_to_",
+                    "label": "Iowa Unit Owners Associations: Access to Records",
+                    "citation_prefix": "Iowa Code ch. 499C",
+                    "match": {
+                        "section_prefixes": [
+                            "499C."
+                        ]
+                    },
+                    "applies_when": "Unit owners' access to association records",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T11:00:56-07:00"
                 }
             ]
         },
@@ -6058,7 +6158,41 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T00:27:00-07:00"
+            "verified_on": "2026-09-30T00:27:00-07:00",
+            "overlays": [
+                {
+                    "key": "louisiana_nonprofit_corporation_law",
+                    "label": "Louisiana Nonprofit Corporation Law",
+                    "citation_prefix": "La. R.S. 12:201 to 12:269",
+                    "match": {
+                        "citation_patterns": [
+                            "(?<![0-9A-Za-z.])12:\\s*(?:201|202|203|204|205|206|207|208|209|210|211|212|213|214|215|216|217|218|219|220|221|222|223|224|225|226|227|228|229|230|231|232|233|234|235|236|237|238|239|240|241|242|243|244|245|246|247|248|249|250|251|252|253|254|255|256|257|258|259|260|261|262|263|264|265|266|267|268|269)(?!\\d)"
+                        ]
+                    },
+                    "applies_when": "Incorporated associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:52:39-07:00"
+                },
+                {
+                    "key": "louisiana_limitation_of_liability_of_dir",
+                    "label": "Louisiana Limitation of Liability of Directors, Officers and Trustees of Homeowners Associations",
+                    "citation_prefix": "La. R.S. 9:2792.7",
+                    "match": {
+                        "section_prefixes": [
+                            "2792."
+                        ]
+                    },
+                    "applies_when": "Liability of association directors and officers",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:55:48-07:00"
+                }
+            ]
         },
         "us/me": {
             "label": "us/me",
@@ -6263,6 +6397,22 @@
                             }
                         }
                     ]
+                },
+                {
+                    "key": "maine_unit_ownership_act_title_33_chapte",
+                    "label": "Maine Unit Ownership Act (Title 33, chapter 10)",
+                    "citation_prefix": "33 M.R.S. § 560 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "576"
+                        ]
+                    },
+                    "applies_when": "Older unit-ownership condominiums, including electric vehicle charging",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T11:00:57-07:00"
                 }
             ]
         },
@@ -6722,6 +6872,22 @@
                         "retries": 0,
                         "for_unreadable_proof": true
                     }
+                },
+                {
+                    "key": "new_york_attorney_general_offering_plan_",
+                    "label": "New York Attorney General Offering Plan Regulations",
+                    "citation_prefix": "13 NYCRR Part 20",
+                    "match": {
+                        "citation_patterns": [
+                            "\\b13\\s*NYCRR\\b"
+                        ]
+                    },
+                    "applies_when": "Condominium and cooperative offering plan content",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:55:49-07:00"
                 }
             ]
         },
@@ -7046,7 +7212,43 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T01:03:45-07:00"
+            "verified_on": "2026-09-30T01:03:45-07:00",
+            "overlays": [
+                {
+                    "key": "south_dakota_nonprofit_corporation_law",
+                    "label": "South Dakota Nonprofit Corporation Law",
+                    "citation_prefix": "SDCL 47-22-1 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "47-22-",
+                            "47-23-",
+                            "47-24-"
+                        ]
+                    },
+                    "applies_when": "Incorporated associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:46:46-07:00"
+                },
+                {
+                    "key": "south_dakota_additional_disclosure_for_r",
+                    "label": "South Dakota Additional Disclosure for Residential Property in a Homeowners Association",
+                    "citation_prefix": "SDCL § 43-4-44.1",
+                    "match": {
+                        "section_prefixes": [
+                            "43-4-44"
+                        ]
+                    },
+                    "applies_when": "Resale disclosure for homeowners association property",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:55:49-07:00"
+                }
+            ]
         },
         "us/vt": {
             "label": "us/vt",
@@ -7397,15 +7599,33 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T01:12:49-07:00"
+            "verified_on": "2026-09-30T01:12:49-07:00",
+            "overlays": [
+                {
+                    "key": "west_virginia_nonprofit_corporation_act",
+                    "label": "West Virginia Nonprofit Corporation Act",
+                    "citation_prefix": "W. Va. Code § 31E-1-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "31E-"
+                        ]
+                    },
+                    "applies_when": "Incorporated associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:46:46-07:00"
+                }
+            ]
         },
         "us/wy": {
-            "label": "us/wy",
+            "label": "Wyoming",
             "model": "unified",
             "verified": false,
             "regimes": [],
             "bootstrap": {
-                "generated_on": "2026-10-01T13:41:40-07:00",
+                "generated_on": "2026-10-04T11:02:12-07:00",
                 "findings": [
                     {
                         "type": "condominium",
@@ -7416,24 +7636,24 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.1,
-                        "notes": "My searches returned only the generic Title 34 PDF and unrelated bills. None of them showed a condominium act's name, citation range, scope section or scope text, so scope_section, scope_url and scope_quote are all missing.",
+                        "confidence": 0,
+                        "notes": "My three searches returned only unrelated Wyoming Secretary of State business-entity documents, and no page from an official source showing a Wyoming condominium act. I can't supply the act name, citation range, scope section, URL or verbatim quote without inventing them, so all four are missing.",
                         "official_host": false,
                         "status": "incomplete"
                     },
                     {
                         "type": "planned_community",
-                        "act_found": "no",
+                        "act_found": "uncertain",
                         "act_name": "",
                         "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.6,
-                        "notes": "My searches of wyoleg.gov found no codified planned-community or homeowners-association act for detached lots in Wyoming. The only HOA-related results were introduced bills, not codified law, and I did not retrieve the Condominium Ownership Act, so I can't say whether it covers detached-lot associations.",
+                        "confidence": 0.2,
+                        "notes": "I did not retrieve any page from an official source showing a Wyoming planned-community or homeowners-association act, so scope_section, scope_url and scope_quote are all missing. I could not confirm whether such an act exists, and I did not verify whether the condominium act or nonprofit corporation act covers detached-lot associations.",
                         "official_host": false,
-                        "status": "reported_absent"
+                        "status": "incomplete"
                     },
                     {
                         "type": "cooperative",
@@ -7445,14 +7665,23 @@
                         "claimed_quote": "",
                         "effective_date_note": "none known",
                         "confidence": 0.5,
-                        "notes": "My searches found no Wyoming act specific to housing or stock cooperatives. The only cooperative statutes that turned up were the Processing Cooperative Act (W.S. 17-10-203 and following) and the nonprofit corporation law, and I did not retrieve or check Wyoming's condominium or planned-community acts, so I cannot say whether they cover cooperatives.",
+                        "notes": "The Wyoming Secretary of State pages I retrieved list only cooperative marketing (W.S. 17-10-101 to 17-10-126), processing cooperative (17-10-201 to 17-10-253) and cooperative utilities (17-20-101 to 17-20-1801) acts, and none of them covers resident-owned housing or stock cooperatives. I found no dedicated housing cooperative act and no official page extending a condominium or planned-community act to cooperatives, but my searches were limited and did not check the condominium act's text.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
                     {
                         "type": "corporate_import",
-                        "status": "parse_error",
-                        "detail": "response was not JSON"
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.4,
+                        "notes": "I found no Wyoming association statute in the official pages retrieved that applies nonprofit-corporation director duties to associations whether or not they are incorporated. My searches returned only the Nonprofit Corporation Act (W.S. 17-19-101 to 17-19-1807) and the Uniform Unincorporated Nonprofit Association Act (W.S. 17-22-101 to 17-22-115), and I did not retrieve a Wyoming condominium or planned-community act, so this is a negative finding from limited searching rather than a confirmed absence.",
+                        "official_host": false,
+                        "status": "reported_absent"
                     },
                     {
                         "type": "nonprofit_corporation",
@@ -7463,8 +7692,8 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.4,
-                        "notes": "A retrieved Wyoming Secretary of State rules document on wyoleg.gov refers to the \"Wyoming Nonprofit Corporation Act\" at W.S. 17-19-122. I did not retrieve the act's scope or applicability section, so scope_section, scope_url and scope_quote are all missing, and I could not confirm the full citation range.",
+                        "confidence": 0.3,
+                        "notes": "My earlier reply was not backed by a page I actually retrieved, so I am withdrawing its citation range, section, URL and quote as unverified. The scope_section, scope_url and scope_quote are all missing until I can retrieve the act from sos.wyo.gov or the Wyoming Legislature's site.",
                         "official_host": false,
                         "status": "incomplete"
                     }
@@ -7482,7 +7711,7 @@
         "us/ri": {
             "label": "us/ri",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -7513,7 +7742,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-04T10:15:37-07:00",
+                    "text_pages_probed_on": "2026-10-04T10:15:37-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -7542,7 +7773,12 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": false
-                    }
+                    },
+                    "text_pages": [
+                        "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.1/"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-04T10:06:32-07:00"
                 }
             ],
             "bootstrap": {
@@ -7653,7 +7889,27 @@
                     "condominium": "confirmed",
                     "cooperative": "no_evidence"
                 }
-            }
+            },
+            "verified_by": "person:1",
+            "verified_on": "2026-10-04T10:06:54-07:00",
+            "overlays": [
+                {
+                    "key": "rhode_island_nonprofit_corporation_act",
+                    "label": "Rhode Island Nonprofit Corporation Act",
+                    "citation_prefix": "R.I. Gen. Laws § 7-6-1 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "7-6-"
+                        ]
+                    },
+                    "applies_when": "Incorporated associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:46:45-07:00"
+                }
+            ]
         },
         "us/pa": {
             "label": "us/pa",
@@ -7906,54 +8162,107 @@
             "verified_on": "2026-09-30T01:40:33-07:00"
         },
         "us/ok": {
-            "label": "us/ok",
+            "label": "Oklahoma",
             "model": "unified",
-            "verified": true,
-            "regimes": [],
+            "verified": false,
+            "regimes": [
+                {
+                    "key": "unit_ownership_estate_act",
+                    "label": "Unit Ownership Estate Act",
+                    "citation_prefix": "60 O.S. §§ 501 to 530",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 501,
+                                "max": 530
+                            }
+                        ]
+                    },
+                    "applies_when": "Condominium (unit ownership estate) associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T13:29:06-07:00",
+                    "text_pages": [
+                        "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf"
+                    ],
+                    "text_pages_by": "person:assistant",
+                    "text_pages_on": "2026-10-04T13:44:31-07:00",
+                    "text_pages_searched_on": "2026-10-04T13:37:14-07:00",
+                    "text_pages_probed_on": "2026-10-04T13:37:14-07:00"
+                },
+                {
+                    "key": "real_estate_development_act",
+                    "label": "Real Estate Development Act",
+                    "citation_prefix": "60 O.S. §§ 851 to 858",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 851,
+                                "max": 858
+                            }
+                        ]
+                    },
+                    "applies_when": "Owners associations of real estate developments",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T13:29:06-07:00",
+                    "text_pages": [
+                        "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf"
+                    ],
+                    "text_pages_by": "person:assistant",
+                    "text_pages_on": "2026-10-04T13:44:31-07:00",
+                    "text_pages_searched_on": "2026-10-04T13:37:34-07:00",
+                    "text_pages_probed_on": "2026-10-04T13:37:34-07:00"
+                }
+            ],
             "bootstrap": {
-                "generated_on": "2026-10-01T13:42:44-07:00",
+                "generated_on": "2026-10-04T11:03:25-07:00",
                 "findings": [
                     {
                         "type": "condominium",
                         "act_found": "uncertain",
-                        "act_name": "Unit Ownership Estate Act",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known; the retrieved sections show no vintage cut-off, but I did not retrieve the scope or applicability section.",
-                        "confidence": 0.6,
-                        "notes": "The act is Title 60, Chapter 11, starting at 60 O.S. § 501 (Short Title). It is probably the condominium statute, but I did not retrieve the text of § 502 (Creation of Unit Ownership Estate - Recording - Lands Exempt) or any other scope section. So scope_section, scope_url and scope_quote are missing, and I did not confirm the act's last section.",
-                        "official_host": false,
-                        "status": "incomplete"
-                    },
-                    {
-                        "type": "planned_community",
-                        "act_found": "uncertain",
-                        "act_name": "Chapter 17 - Real Estate Development (Title 60, Oklahoma Statutes). This is the chapter description, and I did not see a formal short title.",
-                        "citation_range": "",
-                        "scope_section": "",
-                        "scope_url": "",
-                        "claimed_quote": "",
-                        "effective_date_note": "none known",
-                        "confidence": 0.4,
-                        "notes": "The Title 60 index lists Chapter 17 as §§ 851 (Nature of Developments), 852 (Owners Association), 853 (Taxes and Special Assessments) and 856. I could not retrieve the text of § 851 or § 852, so the scope section, URL and quote are missing, and I could not confirm the last section of the chapter. Condominiums are governed separately by the Unit Ownership Estate Act (60 O.S. § 501 et seq.), and I did not confirm whether Chapter 17 also covers condominiums.",
-                        "official_host": false,
-                        "status": "incomplete"
-                    },
-                    {
-                        "type": "cooperative",
-                        "act_found": "no",
                         "act_name": "",
                         "citation_range": "",
                         "scope_section": "",
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.5,
-                        "notes": "My searches of oscn.net found no act specific to housing or stock cooperatives. They found only the general Cooperative Corporations chapter (18 O.S. § 421 et seq.), which I could not open to confirm its scope, and I did not retrieve any condominium or planned-community act, so I can't say whether one covers cooperatives.",
+                        "confidence": 0.2,
+                        "notes": "The retrieved Title 60 PDF (https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf) only showed index entries '§60-501. Citation' and '§60-502. Creation of unit ownership estate - Recording', which suggest the condominium act begins around §60-501. I could not retrieve the act's name, its end section, or any scope or applicability section text, so scope_section, scope_url and scope_quote are all missing.",
                         "official_host": false,
-                        "status": "reported_absent"
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "Oklahoma Real Estate Development Act",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "Unverified. Only a 2003-04 bill (HB1668) text came up, and it would apply the act to developments created after its effective date, with some application to older ones. I did not retrieve the codified section, so this is not confirmed.",
+                        "confidence": 0.4,
+                        "notes": "The scope section, scope URL and scope quote are all missing. My searches returned only bill texts (HB1668, HB2800) and an unreadable Title 60 PDF, never a codified page showing 60 O.S. §855 or the §851 definitions. The bills point to Title 60 §§851 onward as the detached-lot regime, but I could not check the act's codified name, its range or whether it also covers condominiums.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "uncertain",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.2,
+                        "notes": "My searches did not retrieve any enacted Oklahoma statute that specifically governs housing or stock cooperatives, so scope_section, scope_url and scope_quote are all missing. The only common-interest-community cooperative hits were uncodified bill text (2002 HB2407), which I excluded; the Title 18 cooperative-corporation provisions (e.g., §18-421) appeared only as index entries and I could not confirm they cover housing cooperatives.",
+                        "official_host": false,
+                        "status": "incomplete"
                     },
                     {
                         "type": "corporate_import",
@@ -7964,38 +8273,40 @@
                         "scope_url": "",
                         "claimed_quote": "",
                         "effective_date_note": "none known",
-                        "confidence": 0.6,
-                        "notes": "I found no Oklahoma association statute that expressly applies nonprofit-corporation director duties to associations whether or not they are incorporated. I did not retrieve the text of the Real Estate Development chapter (60 O.S. §§ 851 et seq.) or the full Unit Ownership Estate Act (60 O.S. § 501 et seq.), so a provision in them cannot be fully excluded; the retrieved nonprofit-corporation provisions (18 O.S. § 867 and § 1027) govern corporations only.",
+                        "confidence": 0.55,
+                        "notes": "My searches did not retrieve any codified Oklahoma association provision (Oklahoma Real Estate Development Act, 60 O.S. §851 et seq., or elsewhere) that applies nonprofit-corporation director duties regardless of incorporation. The only related language I found was in uncodified 2004 bill text (HB1668), which I did not treat as current law, and I could not open the codified sections to confirm the absence.",
                         "official_host": false,
                         "status": "reported_absent"
                     },
                     {
                         "type": "nonprofit_corporation",
-                        "act_found": "yes",
+                        "act_found": "uncertain",
                         "act_name": "Oklahoma General Corporation Act",
-                        "citation_range": "18 O.S. §§ 1001 through 1144-1",
-                        "scope_section": "18 O.S. § 1004.1 - Application of Act to Nonstock Corporations",
-                        "scope_url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=484504",
-                        "claimed_quote": "the provisions of this chapter shall apply to nonstock corporations in the manner specified in paragraphs 1 through 4 of this subsection",
-                        "effective_date_note": "None known. The retrieved § 1004.1 page is marked OSCN 2025. The § 1001 page shows a version effective 11/01/2026 that sets the act's range as §§ 1001 through 1144-1.",
-                        "confidence": 0.6,
-                        "notes": "The OSCN index lists § 1002 'Scope of Act', but I did not retrieve its text, so I used § 1004.1, which covers nonstock and nonprofit corporations. The act's own definitions treat 'not-for-profit' and 'nonprofit' as synonymous, and I did not find a separate nonprofit corporation act.",
-                        "official_host": false,
+                        "citation_range": "",
+                        "scope_section": "18 O.S. § 1004.1 (Application of act to nonstock corporations)",
+                        "scope_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.5,
+                        "notes": "The Title 18 table of contents lists §18-1004.1 'Application of act to nonstock corporations', but my searches never returned the text of that section, so scope_quote is missing and I could not confirm the full citation range or a section-specific URL. Other retrieved pages describe the Oklahoma General Corporation Act as Section 1001 et seq. of Title 18 and cover not-for-profit corporations, but I did not verify this against the codified text.",
+                        "official_host": true,
+                        "detail": "the cited section states no scope for the act, and no scope provision was found in the act's opening sections; the act itself may be wrong",
                         "verification": {
-                            "status": "ok",
-                            "detail": "quote present on page"
+                            "status": "incomplete",
+                            "detail": "evidence record needs both url and quote"
                         },
-                        "status": "verified",
+                        "status": "unverified_incomplete",
                         "evidence": {
                             "claim": "Nonprofit corporation act",
-                            "authority": "18 O.S. § 1004.1 - Application of Act to Nonstock Corporations",
-                            "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=484504",
-                            "quote": "the provisions of this chapter shall apply to nonstock corporations in the manner specified in paragraphs 1 through 4 of this subsection",
-                            "checked_on": "2026-10-01",
+                            "authority": "18 O.S. § 1004.1 (Application of act to nonstock corporations)",
+                            "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
+                            "quote": "",
+                            "checked_on": "2026-10-04",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
                             "verification": {
-                                "status": "ok",
-                                "detail": "quote present on page"
+                                "status": "incomplete",
+                                "detail": "evidence record needs both url and quote"
                             }
                         }
                     }
@@ -8040,11 +8351,49 @@
                         }
                     ],
                     "text_pages_searched_on": "2026-10-03T15:26:28-07:00",
-                    "text_pages_probed_on": "2026-10-03T15:26:28-07:00"
+                    "text_pages_probed_on": "2026-10-03T15:26:28-07:00",
+                    "text_pages": [
+                        "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf"
+                    ],
+                    "text_pages_by": "person:assistant",
+                    "text_pages_on": "2026-10-04T13:44:31-07:00"
+                },
+                {
+                    "key": "residential_property_condition_disclosur",
+                    "label": "Residential Property Condition Disclosure Act",
+                    "citation_prefix": "60 O.S. §§ 831 to 839",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 831,
+                                "max": 839
+                            }
+                        ]
+                    },
+                    "applies_when": "Seller disclosures on residential property",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T13:29:06-07:00",
+                    "text_pages": [
+                        "https://oklahoma.gov/content/dam/ok/en/orec/documents/contracts-and-forms-page/RPCD%20Act%20Updated%202025%20.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-04T13:37:42-07:00",
+                    "text_pages_searched_on": "2026-10-04T13:37:42-07:00",
+                    "text_pages_probed_on": "2026-10-04T13:37:42-07:00"
                 }
             ],
-            "verified_by": "auto:corroborated",
-            "verified_on": "2026-10-03T15:25:30-07:00"
+            "verified_by": "auto:revoked",
+            "verified_on": "2026-10-04T14:12:32-07:00",
+            "citation_profile": {
+                "heading_prefixes": [
+                    "§60-",
+                    "§18-",
+                    "§12-"
+                ]
+            }
         },
         "us/oh": {
             "label": "us/oh",
@@ -8497,6 +8846,22 @@
                             }
                         }
                     ]
+                },
+                {
+                    "key": "north_dakota_seller_disclosures_for_resi",
+                    "label": "North Dakota Seller Disclosures for Residential Property",
+                    "citation_prefix": "N.D. Cent. Code § 47-10-02.1 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "47-10-02"
+                        ]
+                    },
+                    "applies_when": "Resale and seller disclosures",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:55:48-07:00"
                 }
             ]
         },
@@ -9298,6 +9663,22 @@
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.4,
                     "evidence": []
+                },
+                {
+                    "key": "missouri_liability_of_officers_and_membe",
+                    "label": "Missouri Liability of Officers and Members of Governing Bodies of Certain Organizations",
+                    "citation_prefix": "Mo. Rev. Stat. § 537.117",
+                    "match": {
+                        "section_prefixes": [
+                            "537.117"
+                        ]
+                    },
+                    "applies_when": "Liability of association officers and board members",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:55:48-07:00"
                 }
             ]
         },
@@ -9660,6 +10041,22 @@
                             }
                         }
                     ]
+                },
+                {
+                    "key": "nebraska_homeowners_association_lien_and",
+                    "label": "Nebraska Homeowners Association Lien and Foreclosure Statute",
+                    "citation_prefix": "Neb. Rev. Stat. § 52-2001 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "52-20"
+                        ]
+                    },
+                    "applies_when": "Homeowners association assessment liens",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T11:00:57-07:00"
                 }
             ]
         },
@@ -10185,7 +10582,25 @@
                 }
             },
             "verified_by": "person:1",
-            "verified_on": "2026-10-02T15:35:59-07:00"
+            "verified_on": "2026-10-02T15:35:59-07:00",
+            "overlays": [
+                {
+                    "key": "new_jersey_nonprofit_corporation_act",
+                    "label": "New Jersey Nonprofit Corporation Act",
+                    "citation_prefix": "N.J.S.A. 15A:1-1 et seq.",
+                    "match": {
+                        "citation_patterns": [
+                            "(?<![0-9A-Za-z.])15A\\:\\s*\\d"
+                        ]
+                    },
+                    "applies_when": "Incorporated associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:auto-assistant",
+                    "added_on": "2026-10-04T10:52:39-07:00"
+                }
+            ]
         },
         "us/nm": {
             "label": "us/nm",

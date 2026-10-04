@@ -4,14 +4,14 @@
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-10-02T18:06:54-07:00",
-    "next_review_due": "",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Wyo. Stat. \u00a7 17-19-202(a)(ii) (Wyoming Nonprofit Corporation Act, articles of incorporation)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:00:01-07:00",
-            "last_change_check": "2026-10-02T18:00:01-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "94419b1abb160be8c8423d9041774e5a37dda66551600853a102c6e5e0ae3007",
             "notes": "Section 17-19-202(a)(ii) says the articles of a Wyoming nonprofit must state that the corporation is a public benefit corporation, a mutual benefit corporation, or a religious corporation. It applies to an HOA or condominium association only if the association incorporates under the Wyoming Nonprofit Corporation Act. I found no Wyoming statute that requires an HOA to incorporate or that assigns it a particular entity type. The Condominium Ownership Act (W.S. 34-20-101 to -104) is a short chapter. A snippet of \u00a7 34-20-103(c) refers only to declarations that require unit owners to belong to 'an association or corporation'. I did not retrieve the full text of the chapter. The Justia page is a code publisher, not the official Wyoming legislature site. The Secretary of State PDF (sos.wyo.gov) is an official source, but the portion I retrieved showed only \u00a7 17-19-202(b), not (a)(ii). The Justia 2022 page's snippet also showed only part of the section, so it supports the section number but not the (a)(ii) text.",
             "topic_keys": [
@@ -97,9 +97,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-1620 (Wyoming Nonprofit Corporation Act, financial statements furnished to members). Related: \u00a7 17-19-1602 (member inspection of records) and \u00a7 17-19-1630 (annual report).",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:01:09-07:00",
-            "last_change_check": "2026-10-02T18:01:09-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "bf6ed63a9f72d9efdbb603882e5c1dd27aa382ed48a6770c64afa2ec1930c0b8",
             "notes": "Wyoming has no HOA or planned-community act. Its condominium chapter (W.S. 34-20-101 to -104) has no disclosure, budget or records duties, according to secondary sources. Only associations incorporated as nonprofits are covered, through the Nonprofit Corporation Act. I did not retrieve the text of \u00a7 17-19-1620 itself. The URL is the Secretary of State's PDF of the whole Act, not a page for that one section. I know \u00a7 17-19-1620 only from cross-references: a Justia copy of the Act (2010 version, not current) refers to 'financial statements furnished for the past three (3) years under W.S. 17-19-1620'. The SOS PDF shows that members may inspect records on written demand (\u00a7 17-19-1602) and that the president and chief financial officer report on activities and financial condition at the annual meeting. Both are part of the Act's member-disclosure framework. I could not confirm the deadlines or requirements in \u00a7 17-19-1620, such as an annual financial statement within a set time after year-end. No annual budget, assessment-notice or reserve-study disclosure requirement was found. Verify the current text of \u00a7 17-19-1620 on the official Wyoming Legislature site (wyoleg.gov).",
             "topic_keys": [
@@ -186,9 +186,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-708 (Wyoming Nonprofit Corporation Act \u2013 Action by written ballot)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:01:36-07:00",
-            "last_change_check": "2026-10-02T18:01:36-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c07d98590c9407f4a947eee070bcf461c86f7bf51f2bd48b21776ed9a3463b0b",
             "notes": "Wyoming has no HOA or planned-community act. Its Condominium Ownership Act (W.S. 34-20-101 to -104) has no voting or ballot provisions, based on secondary summaries only. The closest authority is the Nonprofit Corporation Act, which applies only if the association is incorporated as a nonprofit. The search snippets show that \u00a7 17-19-708 lets members act without a meeting by written ballot delivered by the corporation, unless the articles or bylaws prohibit or limit it. I could not retrieve the full text of the section. I therefore could not confirm any secret-ballot or double-envelope rule, and I found none. The URL is the Secretary of State's compiled Act PDF, not a page showing only \u00a7 17-19-708. The alternate URL is a Justia article index for Article 7 that lists the section but does not display its text.",
             "topic_keys": [
@@ -273,9 +273,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-802 (Wyoming Nonprofit Corporation Act, Qualifications of directors)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:01:50-07:00",
-            "last_change_check": "2026-10-02T18:01:50-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "6c5e0e5eb36e429637b943d325186d48a0747792743900c71756b3ca5b1de9f0",
             "notes": "Wyoming has no HOA or planned-community act, and the four-section Condominium Ownership Act (W.S. 34-20-101 to -104) has no director-eligibility rule. Secondary sources say no Wyoming statute addresses HOA candidate eligibility, so this is a general nonprofit-corporation rule and not an HOA-specific one. Per the retrieved text, \u00a7 17-19-802 requires directors to be individuals and lets the articles or bylaws prescribe additional qualifications. It sets no rules on felony disqualification, term limits, co-owners or self-nomination. The URL is the Secretary of State's PDF of the Act, not a page for the single section, and I could not confirm it is the current version. I did not retrieve the section on the legislature's site (wyoleg.gov); the Justia page I found showed only the section heading.",
             "topic_keys": [
@@ -360,9 +360,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-722 (Wyoming Nonprofit Corporation Act, quorum requirements)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:02:17-07:00",
-            "last_change_check": "2026-10-02T18:02:17-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "425653bdcd4ca4f0f09dd64dd266736df500f17d970a7f0dfce42ce0116693a1",
             "notes": "Wyoming has no HOA or planned-community act. Its Condominium Ownership Act (W.S. 34-20-101 to -104) has no quorum or voting provisions, according to secondary summaries. Quorum for member meetings comes from the Nonprofit Corporation Act, which applies only to associations incorporated as nonprofits. Subsection (a) of \u00a7 17-19-722 says that, unless the Act, the articles or the bylaws set a higher or lower quorum, 10% of the votes entitled to be cast on a matter must be represented at a members' meeting to make a quorum on that matter. The URL is the Secretary of State's PDF of the whole Act. It is an official source but not a page for the single section. Only the opening text of \u00a7 17-19-722(a) was visible in the search excerpts. I did not see the rest of the section, including any adjourned-meeting rule. I also did not retrieve the section on a legislature or Justia page that shows it alone. Justia's 2021 Article 7 index lists \u00a7 17-19-722 and was not opened. Quorum rules for the election of directors specifically were not separately confirmed. Other sections, such as \u00a7 17-19-723 on voting requirements and \u00a7 17-19-724 on proxies, may also be relevant. Unincorporated associations and non-condominium communities are governed only by their recorded documents.",
             "topic_keys": [
@@ -447,9 +447,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-705 (Wyoming Nonprofit Corporation Act, notice of meeting of members)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:02:33-07:00",
-            "last_change_check": "2026-10-02T18:02:33-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "96a2ad60ec432b135e539d0d8acf70f6e4b78be55d91900a903734be93160830",
             "notes": "Wyoming has no HOA or planned-community act. The Condominium Ownership Act (W.S. 34-20-101 to 104) is secondary-source described as silent on meetings and elections, but I did not retrieve its text. Incorporated associations fall under the Nonprofit Corporation Act. Section 17-19-705(c)(i) makes notice fair and reasonable if members get the place, date and time of each annual, regular and special meeting no fewer than 10 and no more than 60 days before the meeting. That is the only statutory timeline I found that reaches an election meeting. Nothing I retrieved sets a first/second election notice, a candidate nomination period, a ballot-return deadline or a candidate-list mailing, so those are left to bylaws. The primary URL is the Secretary of State's PDF of the whole Act, not a page for the single section, and the search snippet showed only the 10-to-60-day language. The Justia page is the section-specific page, but it is the 2018 edition. I did not confirm the current text of the section, and Justia's later-year editions were not retrieved.",
             "topic_keys": [
@@ -534,9 +534,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-621 (Wyoming Nonprofit Corporation Act) \u2013 Termination, expulsion and suspension",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:03:00-07:00",
-            "last_change_check": "2026-10-02T18:03:00-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "04f32afaad819479d065acd70280c760e8d9e20e6f4ff66c21f9d454ee7682e5",
             "notes": "I found no Wyoming statute that sets notice-and-hearing procedures for HOA fines. The Condominium Ownership Act (W.S. 34-20-101 to 104) does not address fines or hearings, and secondary sources say Wyoming has no planned-community act. The closest provision is \u00a7 17-19-621. It applies only to incorporated associations organized as public benefit or mutual benefit nonprofits. It covers expulsion, suspension or termination of members, not fines as such. Under \u00a7 17-19-621, the procedure must be fair and reasonable and carried out in good faith. It is treated as fair and reasonable if the articles or bylaws provide at least 15 days' written notice with reasons, plus a chance to be heard (orally or in writing) at least 5 days before the effective date. Alternatively, it is fair and reasonable if it meets that standard under all the facts and circumstances. Mailed notice must go by first class mail, return receipt requested, to the member's address on record. Challenges must be brought within one year. The statute does not specify a hearing date, time or place, a statement of the provision violated, or a written decision. I read the section text mainly from the Wyoming Secretary of State's PDF of the Act and from the 2016 Justia page. The 2024 Justia page's retrieved text showed only the heading and subsection (e), so I did not check the current wording there. I did not retrieve the wyoleg.gov page for this section.",
             "topic_keys": [
@@ -621,9 +621,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-830(b) (Wyoming Nonprofit Corporation Act, Directors' Standards and Liabilities)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:03:30-07:00",
-            "last_change_check": "2026-10-02T18:03:30-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
             "notes": "The search results did not show a codified business judgment rule for Wyoming nonprofit or HOA directors. Section 17-19-830(b) is the closest provision. It says board members of a nonprofit corporation are not individually liable for the corporation's actions, inactions or omissions. It keeps individual liability for intentional torts and illegal acts. The FindLaw page adds that it does not prevent court-ordered removal under W.S. 17-19-810. This is a liability shield with limits, not a good-faith or prudent-person standard for directors. The only codified prudent-person standard I retrieved is W.S. 17-19-842, and it covers employee-officers with discretionary authority, not directors. Wyoming has no HOA-specific act. Condominiums are covered separately in Title 34, Chapter 20. I found these pages through search snippets only, from Justia and FindLaw, which are code publishers. I did not retrieve the official wyoleg.gov page, and I could not see the full text of subsection (a) of \u00a7 17-19-830.",
             "topic_keys": [
@@ -708,9 +708,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-830 (Wyoming Nonprofit Corporation Act, Directors' standards and liabilities)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:03:52-07:00",
-            "last_change_check": "2026-10-02T18:04:23-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
             "notes": "I could not retrieve the full text of \u00a7 17-19-830 or any official wyoleg.gov page, so this is unconfirmed. The retrieved excerpts of the Justia 2025 page show only a subsection on board members not being individually liable for the corporation's actions. They do not show any language on reasonable inquiry, informed decisions, or reliance on reports or experts. An excerpt of the 2010 Justia page mentions an officer who is an employee being entitled to rely on information, opinions, reports or statements, but I cannot tell which section that sits in. It may be a separate officers' section such as \u00a7 17-19-842. An Independent Sector summary says director standards of conduct are in \u00a7\u00a7 17-19-830 through 832, so \u00a7 17-19-831 or 832 might hold the reliance and inquiry language. I did not retrieve either. Because the text is not verified, this may be the wrong section, and the duty of inquiry may be only partly covered or not covered at all. A Wyoming HOA is usually a nonprofit corporation, so this Act is the likely home for the duty, but I did not confirm that. I did not search the Wyoming condominium or planned-community statutes.",
             "topic_keys": [
@@ -840,9 +840,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-831 (Wyoming Nonprofit Corporation Act, Director conflict of interest)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:04:07-07:00",
-            "last_change_check": "2026-10-02T18:04:07-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "f14b44aa907f4f9c0ef4ec61db5ee135f59e88bdb2846594239b2f27711c3cc8",
             "notes": "The retrieved pages show that \u00a7 17-19-831 defines a conflict of interest transaction as a transaction with the corporation in which a director has a direct or indirect interest. Such a transaction is not voidable if it was fair when entered into or was approved under subsection (b) or (c). Subsection (b) covers public benefit and religious corporations. It allows approval by the board or a board committee when the material facts and the director's interest are disclosed or known. Subsection (c) covers mutual benefit corporations. The page text I retrieved for (b) and (c) was only partial. I did not see the full text of the approval procedures, including the attorney general route. The URL is the Wyoming Secretary of State's PDF of the whole Act, so the section is inside a long document. The FindLaw page shows the section by itself but is a commercial code publisher, not an official site. I did not verify that either copy is the current version. This is a general nonprofit-corporation provision, so it applies to an HOA only if the HOA is incorporated as a Wyoming nonprofit corporation. I did not retrieve the Wyoming Planned Community Act and did not confirm whether it has its own conflict-of-interest provision.",
             "topic_keys": [
@@ -926,9 +926,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-1601 (Wyoming Nonprofit Corporation Act, Corporate Records)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:05:10-07:00",
-            "last_change_check": "2026-10-02T18:05:10-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "007151345a7d86fdbe6867bb3073913a338adaf758703a41580bf5dcbd719ec7",
             "notes": "Subsection (a) requires a nonprofit corporation to keep minutes of all member and board meetings as permanent records. Subsection (e)(iv) requires it to keep member-meeting minutes for the past three years at its principal office. The page I retrieved is Justia's 2022 version, not the official wyoleg.gov page, so I could not confirm the current text. The section covers minute-keeping and retention only. I did not retrieve the member-inspection provisions, so the availability side of the topic is unconfirmed. It applies only to associations incorporated as Wyoming nonprofit corporations. Secondary sources say the Condominium Ownership Act (W.S. 34-20-101 to -104) is a four-section act with no minutes or records rules, and that Wyoming has no general planned-community act. I did not retrieve that act, so this is unverified.",
             "topic_keys": [
@@ -1013,9 +1013,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-822 (Wyoming Nonprofit Corporation Act, Call and Notice of Meetings)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:05:27-07:00",
-            "last_change_check": "2026-10-02T18:05:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "20fc34a2cd2e4a73c897f65a187c40371e4dcf31709fcf569b783aed16d72db3",
             "notes": "Wyoming has no HOA-specific or planned-community act. The four-section Condominium Ownership Act (W.S. 34-20) is reported by secondary sources to say nothing on meetings, and I did not retrieve it. Incorporated associations fall under the Nonprofit Corporation Act. The Justia article page that I retrieved lists Section 17-19-822 as 'Call and Notice of Meetings' but does not show its text. I did not retrieve the text of 17-19-822, so I cannot confirm the notice period or delivery method. The official sos.wyo.gov PDF of the Act came back only as search snippets, and none covered 17-19-822. The retrieved text of \u00a7 17-19-820 covers board meetings held by remote communication, not notice. Retrieved \u00a7 17-19-141 covers general notice methods under the Act. The only board-notice text I saw is the emergency provision in the Act (notice need only go to directors it is practicable to reach). The retrieved text of W.S. 17-16-822 (Business Corporation Act) sets a two-day default for special board meetings, but that is a different statute and may not apply to nonprofits. Because the page is an article index and not a section page, the notice period and delivery method are unverified. Confirm \u00a7 17-19-822 on wyoleg.gov or a section-level page before relying on it.",
             "topic_keys": [
@@ -1101,9 +1101,9 @@
         {
             "citation": "Wyo. Stat. \u00a7 17-19-820 (Wyoming Nonprofit Corporation Act), Regular and special meetings, subsection (c)",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:05:54-07:00",
-            "last_change_check": "2026-10-02T18:05:54-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "b169f2c17ace9d705b3a92fe83c0b11f8de9b70bfe0ae49c38e37c12c606a45e",
             "notes": "Wyoming has no HOA-specific or virtual-meeting statute. The Condominium Ownership Act (W.S. 34-20) is reported by secondary sources to be silent on meetings. For HOAs and condo associations incorporated as nonprofits, \u00a7 17-19-820(c) is the closest provision. Unless the articles or bylaws say otherwise, it lets a board allow directors to take part in a meeting by any means of communication that lets all participating directors communicate simultaneously. A director taking part this way is deemed present in person. That wording comes from the 2018 text as quoted by CAI and reproduced on Justia. The FindLaw page (current as of Jan 2024) appeared in my results only as a snippet showing subsection (a). I did not retrieve the wyoleg.gov official page. The provision covers directors' meetings only, not member or owner meetings. It has no hybrid-meeting, identity-verification or owner-voting requirements. Members' remote participation depends on the bylaws. Secondary sources say the Nonprofit Corporation Act's member-meeting provisions (Art. 7) do not address remote member meetings.",
             "topic_keys": [
@@ -1202,9 +1202,9 @@
         {
             "citation": "Wyo. Stat \u00a7 17-19-830",
             "url": "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf",
-            "last_verified": "2026-10-02T18:06:54-07:00",
-            "last_change_check": "2026-10-02T18:06:54-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-04T14:17:54-07:00",
+            "last_change_check": "2026-10-04T14:17:54-07:00",
+            "last_verified_method": "ai",
             "content_hash": "9783ce1ea34889dc4abd2f3f35a0520bfd015dd0102bb896f57a6c88cb763e6e",
             "notes": "Narrowed on 2026-10-02 from: Wyo. Stat. \u00a7 17-19-830 (Wyoming Nonprofit Corporation Act, Directors' standards and liabilities) \u2014 I could not retrieve the full text of \u00a7 17-19-830 or any official wyoleg.gov page, so this is unconfirmed. The retrieved excerpts of the Justia 2025 page show only a subsection on board members not being individually liable for the corporation's actions. They do not show any language on reasonable inquiry, informed decisions, or reliance on reports or experts. An excerpt of the 2010 Justia page mentions an officer who is an employee being entitled to rely on information, opinions, reports or statements, but I cannot tell which section that sits in. It may be a separate officers' section such as \u00a7 17-19-842. An Independent Sector summary says director standards of conduct are in \u00a7\u00a7 17-19-830 through 832, so \u00a7 17-19-831 or 832 might hold the reliance and inquiry language. I did not retrieve either. Because the text is not verified, this may be the wrong section, and the duty of inquiry may be only partly covered or not covered at all. A Wyoming HOA is usually a nonprofit corporation, so this Act is the likely home for the duty, but I did not confirm that. I did not search the Wyoming condominium or planned-community statutes.",
             "topic_keys": [
@@ -1783,7 +1783,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T23:43:24-07:00",
+        "checked_at": "2026-10-04T14:17:57-07:00",
         "healthy": true
     }
 }

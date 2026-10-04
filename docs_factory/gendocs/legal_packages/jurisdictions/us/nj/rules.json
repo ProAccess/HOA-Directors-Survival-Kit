@@ -577,6 +577,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -688,6 +690,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -799,6 +803,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -903,6 +909,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1113,6 +1121,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1273,6 +1283,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1544,6 +1556,8 @@
                     "checked_at": "2026-10-02T20:48:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1668,6 +1682,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1703,7 +1719,6 @@
             "topic_keys": [
                 "fiduciary/duty_of_loyalty"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T16:55:00-07:00",
             "topic_discovery": {
@@ -1766,11 +1781,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: N.J.S.A. 15A:6-8 (New Jersey Nonprofit Corporation Act) - Effect of common trusteeships and trustees' personal interest.",
-            "admission_rejected_at": "2026-10-02T16:55:00-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -1782,18 +1794,15 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": {
-                "searched": {
-                    "fiduciary/duty_of_loyalty": "2026-10-02T16:55:00-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
             "authority_tier": "secondary",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-02T16:54:19-07:00",
                 "probe_result": "none_found"
-            },
-            "admission_rejected_code": "citation_unmatched"
+            }
         },
         {
             "citation": "N.J.S.A. 45:22A-46(a) (Planned Real Estate Development Full Disclosure Act, bylaws requirements)",
@@ -1998,6 +2007,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2122,6 +2133,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2248,6 +2261,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2443,6 +2458,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2543,6 +2560,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2648,6 +2667,8 @@
                     "checked_at": "2026-10-02T20:48:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

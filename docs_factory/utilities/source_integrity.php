@@ -1120,7 +1120,14 @@ function sourceIntegrityRepairTopic($client, string $jKey, string $layer, string
         if (!in_array($topicKey, array_filter(array_map('trim', explode(',', (string)$f['topic_key']))), true)) continue;
         $stillFlagged[(int)$f['source_index']] = trim((string)$f['citation']);
     }
-    $sound = array_values(array_filter($added, static fn(string $c): bool => !in_array($c, $stillFlagged, true)));
+    // A found citation that names the same section as a flagged source was merged back into it under its old
+    // wording, so it carries the same fault and is no replacement (Rhode Island § 7-6-26.1 rejected itself).
+    $flaggedSections = array_filter(array_map(static fn(string $c): string => sourceExtractPrimarySectionToken($c), $stillFlagged));
+    $sound = array_values(array_filter($added, static function (string $c) use ($stillFlagged, $flaggedSections): bool {
+        if (in_array($c, $stillFlagged, true)) return false;
+        $section = sourceExtractPrimarySectionToken($c);
+        return $section === '' || !in_array($section, $flaggedSections, true);
+    }));
 
     if ($sound) {
         $replaced = sourceIntegrityRejectUnrepairable(
@@ -1414,13 +1421,18 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     // could not dismiss is a person's, since only they can say the guidance still holds.
     $changesToCompare = 0;
     $changesToConfirm = 0;
+    $compareFailed = 0;
     foreach ((array)($rules['sources'] ?? []) as $s) {
         if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected') continue;
         foreach ((array)($s['topic_discovery'] ?? []) as $entry) {
             $change = (array)($entry['verification']['change'] ?? []);
             if (!$change) continue;
-            if (sourceChangeReviewIsCurrent($change)) $changesToConfirm++;
-            else $changesToCompare++;
+            if (sourceChangeReviewIsCurrent($change)) {
+                $changesToConfirm++;
+            } else {
+                $changesToCompare++;
+                if (!empty($change['ai_review_failed_at'])) $compareFailed++;
+            }
         }
     }
 
@@ -1440,7 +1452,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
     if ($toSplit) $checkWhy[] = $toSplit . ' source(s) to split or narrow';
     if ($duplicates) $checkWhy[] = $duplicates . ' duplicate(s) to merge';
     if ($repairTopics) $checkWhy[] = count($repairTopics) . ' flagged subject(s) to repair';
-    if ($changesToCompare) $checkWhy[] = $changesToCompare . ' changed section(s) to compare with the text on file';
+    if ($changesToCompare) $checkWhy[] = $changesToCompare . ' changed section(s) to compare with the text on file' . ($compareFailed ? ' (the last comparison could not run, so the next check tries it again)' : '');
     if ($actsConfirmed !== true && !$actsExhausted) $checkWhy[] = 'the governing acts are not confirmed yet';
     if ($actsConfirmed !== true && $actsExhausted && !empty($lastRatify['transient'])) {
         $checkWhy[] = 'a page holding the proof of this state\'s acts did not respond last time, so the free re-read should be tried again';

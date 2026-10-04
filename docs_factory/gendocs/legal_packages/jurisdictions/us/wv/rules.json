@@ -72,6 +72,8 @@
                     "checked_at": "2026-10-02T23:18:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -229,6 +231,8 @@
                     "checked_at": "2026-10-02T23:18:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -451,6 +455,8 @@
                     "checked_at": "2026-10-02T23:18:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -537,6 +543,8 @@
                     "checked_at": "2026-10-02T23:18:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -623,6 +631,8 @@
                     "checked_at": "2026-10-02T23:18:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -748,6 +758,8 @@
                     "checked_at": "2026-10-02T23:18:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -838,6 +850,8 @@
                     "checked_at": "2026-10-02T23:18:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -869,7 +883,6 @@
             "topic_keys": [
                 "election/inspector"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.5,
             "discovered_at": "2026-10-02T17:55:42-07:00",
             "topic_discovery": {
@@ -925,11 +938,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: W. Va. Code \u00a7 31E-7-728 (West Virginia Nonprofit Corporation Act, Inspectors of election).",
-            "admission_rejected_at": "2026-10-02T17:55:42-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -941,14 +951,11 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": {
-                "searched": {
-                    "election/inspector": "2026-10-02T17:55:42-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
+            "authority_tier": "official"
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-109 (Quorums)",
@@ -1015,6 +1022,8 @@
                     "checked_at": "2026-10-02T23:18:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1312,6 +1321,8 @@
                     "checked_at": "2026-10-02T23:18:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1348,7 +1359,6 @@
                 "fiduciary/business_judgment",
                 "fiduciary/liability_exposure"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T17:55:59-07:00",
             "topic_discovery": {
@@ -1441,11 +1451,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: W. Va. Code \u00a7 31E-8-831 (Standards of liability for directors), West Virginia Nonprofit Corporation Act.",
-            "admission_rejected_at": "2026-10-02T17:56:00-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -1461,14 +1468,11 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": {
-                "searched": {
-                    "fiduciary/business_judgment": "2026-10-02T17:55:59-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
+            "authority_tier": "official"
         },
         {
             "citation": "W. Va. Code \u00a7 31E-8-830 (Standards of conduct for directors), West Virginia Nonprofit Corporation Act",
@@ -1481,7 +1485,6 @@
             "topic_keys": [
                 "fiduciary/due_diligence"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.8,
             "discovered_at": "2026-10-02T17:56:42-07:00",
             "topic_discovery": {
@@ -1536,11 +1539,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: W. Va. Code \u00a7 31E-8-830 (West Virginia Nonprofit Corporation Act, Standards of conduct for directors).",
-            "admission_rejected_at": "2026-10-02T17:56:42-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -1552,14 +1552,11 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": {
-                "searched": {
-                    "fiduciary/due_diligence": "2026-10-02T17:56:42-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
+            "authority_tier": "official"
         },
         {
             "citation": "W. Va. Code \u00a7 31E-8-860 (West Virginia Nonprofit Corporation Act, Directors' conflicting interest transactions)",
@@ -1627,6 +1624,8 @@
                     "checked_at": "2026-10-02T23:18:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1780,6 +1779,8 @@
                     "checked_at": "2026-10-02T23:18:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1870,6 +1871,8 @@
                     "checked_at": "2026-10-02T23:18:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1901,7 +1904,6 @@
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.6,
             "discovered_at": "2026-10-02T17:57:18-07:00",
             "topic_discovery": {
@@ -1957,11 +1959,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: W. Va. Code \u00a7 31E-7-708(e)-(g) (West Virginia Nonprofit Corporation Act, Conduct of the meeting).",
-            "admission_rejected_at": "2026-10-02T17:57:18-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -1973,14 +1972,11 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": {
-                "searched": {
-                    "meetings/virtual_meetings": "2026-10-02T17:57:18-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
+            "authority_tier": "official"
         },
         {
             "citation": "W. Va. Code \u00a7 36B-3-102(a)(1) (Powers of unit owners' association)",
@@ -2048,6 +2044,8 @@
                     "checked_at": "2026-10-02T23:18:21-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2134,6 +2132,8 @@
                     "checked_at": "2026-10-02T23:18:23-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2242,6 +2242,8 @@
                     "checked_at": "2026-10-02T23:18:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2332,6 +2334,8 @@
                     "checked_at": "2026-10-02T23:18:24-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

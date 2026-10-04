@@ -72,6 +72,8 @@
                     "checked_at": "2026-10-02T23:14:40-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -106,7 +108,6 @@
             "topic_keys": [
                 "disclosures/general_disclosures"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.4,
             "discovered_at": "2026-10-02T21:12:42-07:00",
             "topic_discovery": {
@@ -162,11 +163,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: SDCL \u00a7 47-24-2 (Inspection of books or records), South Dakota Nonprofit Corporations Act.",
-            "admission_rejected_at": "2026-10-02T21:12:43-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -178,14 +176,11 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": {
-                "searched": {
-                    "disclosures/general_disclosures": "2026-10-02T21:12:42-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
+            "authority_tier": "official"
         },
         {
             "citation": "SDCL 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
@@ -259,6 +254,8 @@
                     "checked_at": "2026-10-02T23:14:41-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -353,6 +350,8 @@
                     "checked_at": "2026-10-02T23:14:41-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -574,6 +573,8 @@
                     "checked_at": "2026-10-02T23:14:41-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -670,6 +671,8 @@
                     "checked_at": "2026-10-02T23:14:42-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -798,7 +801,6 @@
             "topic_keys": [
                 "meetings/virtual_meetings"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.6,
             "discovered_at": "2026-10-02T21:14:24-07:00",
             "topic_discovery": {
@@ -857,11 +859,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: S.D. Codified Laws \u00a7 47-23-3 (Nonprofit Corporations\u2014Members' meetings\u2014Time and place), SDCL ch. 47-23. This applies to HOAs and condominium associations only if they are incorporated as nonprofit corporations. SDCL ch. 43-15A has no virtual-meeting provision..",
-            "admission_rejected_at": "2026-10-02T21:14:25-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -877,14 +876,11 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": {
-                "searched": {
-                    "meetings/virtual_meetings": "2026-10-02T21:14:24-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": true,
             "folded_into": null,
-            "authority_tier": "official",
-            "admission_rejected_code": "citation_unmatched"
+            "authority_tier": "official"
         },
         {
             "citation": "S.D. Codified Laws \u00a7 43-15A-19 (Copy of reports issued to prospective purchaser before binding contract for sale--Time to read copy--Receipt)",
@@ -967,6 +963,8 @@
                     "checked_at": "2026-10-02T23:14:44-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1102,6 +1100,8 @@
                     "checked_at": "2026-10-02T23:14:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1236,6 +1236,8 @@
                     "checked_at": "2026-10-02T23:14:45-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

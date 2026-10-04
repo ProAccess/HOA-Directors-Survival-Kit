@@ -978,6 +978,15 @@ function sourceOfficialUrlBuilders(): array
             return 'https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_'
                 . $m[1] . '/GS_' . $section . '.html';
         },
+        // Oklahoma — the legislature publishes each TITLE as one PDF (its statutes page is an iframe over a static index of
+        // those links), with sections headed "§60-855.". Read 2026-10-04: os60.pdf, 334 pages, §§ 60-501 and 60-851 found.
+        'us/ok' => static function (string $citation, string $section): string {
+            if (
+                !preg_match('/\b(\d{1,3}[A-Z]?)\s*O\.?\s*S\.?(?![A-Za-z])/i', $citation, $m)
+                && !preg_match('/\btit(?:le|\.)?\s*(\d{1,3}[A-Z]?)\b/i', $citation, $m)
+            ) return '';
+            return 'https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os' . strtoupper($m[1]) . '.pdf';
+        },
         // Ohio — per-section page. The chapter page holds the whole chapter (210 KB for ch. 1702) and opens at its
         // contents, so a reader is left to scroll for the section. Read 2026-10-03: §§ 5311.05 and 1702.30 shown with
         // their text.
@@ -3522,17 +3531,28 @@ function sourceTextChangeAdjudicate($client, string $citation, string $before, s
 
     $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_discovery', $client->resolveEffectiveModel());
     $baseChars = mb_strlen((string)$user);
-    $startedAt = microtime(true);
-    try {
-        $result = $client->createMessage([['role' => 'user', 'content' => (string)$user]], $system, $calibrator->maxTokens($baseChars, 1.0, 300, 800));
-    } catch (Throwable $e) {
-        return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
-    }
-    $calibrator->record($baseChars, $result, $startedAt, 1);
-    if (empty($result['ok'])) return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
+    $decoded = null;
+    // A scrambled reading makes the model explain at length, and a reply cut off mid-JSON answered nothing:
+    // the second attempt has room, and a verdict that did arrive is kept even when its summary was cut.
+    foreach ([[1.0, 600, 1200], [2.5, 1200, 2400]] as [$scale, $floor, $ceiling]) {
+        $startedAt = microtime(true);
+        try {
+            $result = $client->createMessage([['role' => 'user', 'content' => (string)$user]], $system, $calibrator->maxTokens($baseChars, $scale, $floor, $ceiling));
+        } catch (Throwable $e) {
+            return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
+        }
+        $calibrator->record($baseChars, $result, $startedAt, 1);
+        if (empty($result['ok'])) return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
 
-    $text = trim((string)preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null))));
-    $decoded = preg_match('/\{.*\}/s', $text, $m) ? json_decode($m[0], true) : null;
+        $text = trim((string)preg_replace('/^```(?:json)?\s*|\s*```$/i', '', trim(\HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null))));
+        $decoded = preg_match('/\{.*\}/s', $text, $m) ? json_decode($m[0], true) : null;
+        if (is_array($decoded)) break;
+        if (preg_match('/"verdict"\s*:\s*"(law_changed|not_a_law_change|earlier_not_the_section|uncertain)"/', $text, $v)) {
+            $decoded = ['verdict' => $v[1], 'summary' => preg_match('/"summary"\s*:\s*"((?:[^"\\\\]|\\\\.)*)/s', $text, $sm) ? stripcslashes($sm[1]) : ''];
+            break;
+        }
+        if (!\HOAKit\AI\AiCallCalibrator::wasTruncated($result['response'] ?? null)) break;
+    }
     // An unreadable reply answered nothing, so it is retried next time rather than recorded.
     if (!is_array($decoded)) return ['verdict' => 'uncertain', 'summary' => '', 'failed' => true];
     $verdict = (string)($decoded['verdict'] ?? '');
@@ -3577,10 +3597,14 @@ function sourceReviewTextChanges($client, string $jKey, string $layer): array
             $v = $verdicts[$pair];
             if (!empty($v['failed'])) {
                 $out['failed']++;
+                // Remembered so the Next step can say why this is still owed instead of repeating itself.
+                $sources[$i]['topic_discovery'][$topicKey]['verification']['change']['ai_review_failed_at'] = $now;
+                $touched = true;
                 continue;
             }
 
             $verification = &$sources[$i]['topic_discovery'][$topicKey]['verification'];
+            unset($verification['change']['ai_review_failed_at']);
             if ($v['verdict'] === 'not_a_law_change' || $v['verdict'] === 'earlier_not_the_section') {
                 $verification['content_hash'] = $to;
                 $verification['last_change_check'] = $now;

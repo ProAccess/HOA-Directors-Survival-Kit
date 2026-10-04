@@ -17,7 +17,6 @@
             "topic_keys": [
                 "architectural/decision_timeline"
             ],
-            "admission_status": "rejected",
             "discovery_confidence": 0.55,
             "discovered_at": "2026-09-30T19:29:05-07:00",
             "topic_discovery": {
@@ -73,11 +72,8 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: 33 M.R.S. \u00a7 576-A(3) (Electric vehicle charging stations allowed \u2014 Application to install).",
-            "admission_rejected_at": "2026-09-30T19:29:06-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -89,11 +85,9 @@
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": {
-                "searched": {
-                    "architectural/decision_timeline": "2026-09-30T19:29:05-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
-            "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
         },

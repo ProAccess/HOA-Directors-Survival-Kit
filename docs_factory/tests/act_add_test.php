@@ -56,5 +56,18 @@ $twice = ['regimes' => [['key' => 'condo_act', 'label' => 'Condo Act', 'match' =
 $k = $build(['label' => 'Condo-Act', 'citation' => 'X 2-1 to 2-9', 'prefixes' => '2-'], $twice);
 $check('a name that makes an existing key gets a new one', $k['ok'] && $k['node']['key'] === 'condo_act_2', json_encode($k));
 
+echo "\nE: sections whose numbers carry their title\n";
+$nj = $build(['label' => 'New Jersey Nonprofit Corporation Act', 'citation' => 'N.J.S.A. 15A:1-1 et seq.', 'prefixes' => '15A:', 'overlay' => true]);
+$la = $build(['label' => 'Louisiana Nonprofit Corporation Law', 'citation' => 'La. R.S. 12:201 to 12:269', 'overlay' => true], ['regimes' => []]);
+$check('a title with a colon becomes a citation pattern, not a section prefix', $nj['ok'] && isset($nj['node']['match']['citation_patterns']) && !isset($nj['node']['match']['section_prefixes']), json_encode($nj));
+$check('a span of whole numbers under one title is read', $la['ok'] && isset($la['node']['match']['citation_patterns']), json_encode($la));
+$njEntry = ['regimes' => $entry['regimes'], 'overlays' => [$nj['node']]];
+$laEntry = ['regimes' => [], 'overlays' => [$la['node']]];
+$match = static fn(array $e, string $c): array => matchRegimesInEntry($e, $c, '');
+$check('a section under the title matches the act', $match($njEntry, 'N.J.S.A. 15A:6-8') === ['new_jersey_nonprofit_corporation_act'], json_encode($match($njEntry, 'N.J.S.A. 15A:6-8')));
+$check('the same numbers under another title do not', $match($njEntry, 'N.J.S.A. 45:15A-1') === [] && $match($njEntry, 'N.J.S.A. 46:8B-1') === ['condominium']);
+$check('both ends of a span match, and just beyond does not', $match($laEntry, 'La. R.S. 12:201') !== [] && $match($laEntry, 'La. R.S. 12:269') !== [] && $match($laEntry, 'La. R.S. 12:270') === []);
+$check('a bare number or another title is left alone', $match($laEntry, 'La. R.S. 9:2792.7') === [] && $match($laEntry, 'La. R.S. 12:1-701') === [] && $match($laEntry, 'La. R.S. 12:2265') === []);
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

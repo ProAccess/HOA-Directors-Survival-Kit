@@ -118,13 +118,24 @@ echo "\nD: a built URL is a proposal, not proof\n";
 // verifyCandidateContainsSection() still has to find the section on the page.
 $check(
     'builders are consulted per jurisdiction, not globally',
-    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/oh', 'us/tx', 'us/va'],
+    array_keys(sourceOfficialUrlBuilders()) === ['us/ca', 'us/co', 'us/nv', 'us/nc', 'us/ok', 'us/oh', 'us/tx', 'us/va'],
     implode(',', array_keys(sourceOfficialUrlBuilders()))
 );
 $check(
     'Virginia builds the section\'s own page, not its chapter',
     sourceOfficialUrlForCitation('us/va', 'Va. Code § 55.1-1815') === 'https://law.lis.virginia.gov/vacode/55.1-1815/',
     sourceOfficialUrlForCitation('us/va', 'Va. Code § 55.1-1815')
+);
+$check(
+    'Oklahoma builds the whole-title PDF for the title the citation names',
+    sourceOfficialUrlForCitation('us/ok', '60 O.S. § 855') === 'https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf'
+        && sourceOfficialUrlForCitation('us/ok', 'Okla. Stat. tit. 18, § 1004.1') === 'https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf'
+        && sourceOfficialUrlForCitation('us/ok', '85A O.S. § 2') === 'https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os85A.pdf'
+);
+$check(
+    'Oklahoma\'s "§60-855." headings are read as section 855',
+    preg_match(citedSectionHeadingRegex('855', true, 'us/ok'), "text\n§60-855. Application of act.\nbody") === 1
+        && preg_match(citedSectionHeadingRegex('855', true, 'us/ok'), "text\n§61-855. Other\nbody") === 0
 );
 $check(
     'Ohio builds the section\'s own page, not its chapter',

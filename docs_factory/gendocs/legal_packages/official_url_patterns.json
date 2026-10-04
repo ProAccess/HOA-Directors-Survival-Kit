@@ -90,7 +90,7 @@
     },
     "us/or": {
         "template": "https://www.oregonlegislature.gov/bills_laws/ors/ors{chapter_padded3}.html",
-        "support": 30,
+        "support": 31,
         "method": "inferred_from_stored_official_urls",
         "human_confirmed": false,
         "proof": {
@@ -98,8 +98,8 @@
             "reasons": [],
             "tests": [
                 {
-                    "citation": "ORS \u00a7 94.630",
-                    "section": "94.630",
+                    "citation": "ORS \u00a7 94.762",
+                    "section": "94.762",
                     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
                     "passed": true
                 },
@@ -116,11 +116,11 @@
             ],
             "chapter_wide": true,
             "index_passed": false,
-            "checked_at": "2026-09-28T18:20:30-07:00"
+            "checked_at": "2026-10-03T21:30:33-07:00"
         },
         "attempt": {
-            "on": "2026-09-28T18:20:37-07:00",
-            "evidence": 33,
+            "on": "2026-10-03T21:31:16-07:00",
+            "evidence": 34,
             "ai_used": false
         }
     },
@@ -163,31 +163,38 @@
     },
     "us/ak": {
         "template": "https://www.akleg.gov/basis/statutes.asp#{section}",
-        "support": 21,
+        "support": 23,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "Could not confirm a chapter-level table-of-contents or full-text page on www.akleg.gov listing every section of a chapter (e.g., AS 34.08). The statutes.asp page found only shows a list of Titles, not chapter sections, and no distinct chapter-index URL pattern (e.g., using chapter/parent params) was located. Per instructions, index_template is left empty.",
+        "ai_notes": "The section template is unchanged. Every example uses the same pattern, with the dotted section number as a URL fragment on statutes.asp. I set index_template to empty because I did not retrieve a page listing every section of a chapter. The only related page I found was a print-format range URL, statutes.asp?media=print&secStart=36.30.850&secEnd=36.30.990. It needs explicit start and end section",
         "human_confirmed": false,
         "proof": {
-            "passed": false,
-            "reasons": [
-                "The pattern did not build a page displaying 34.08.590 (https://www.akleg.gov/basis/statutes.asp#34.08.590)."
-            ],
+            "passed": true,
+            "reasons": [],
             "tests": [
                 {
-                    "citation": "Alaska Stat \u00a7 34.08.590",
-                    "section": "34.08.590",
-                    "url": "https://www.akleg.gov/basis/statutes.asp#34.08.590",
-                    "passed": false
+                    "citation": "Alaska Stat. \u00a7 34.07.200 (Maintenance, repair, and replacement of common areas and facilities)",
+                    "section": "34.07.200",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.07.200",
+                    "passed": true
+                },
+                {
+                    "citation": "Alaska Stat. \u00a7 10.20.131 (Books and records) \u2014 Alaska Nonprofit Corporation Act",
+                    "section": "10.20.131",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#10.20.131",
+                    "passed": true
                 }
             ],
-            "proven_chapters": [],
+            "proven_chapters": [
+                34,
+                10
+            ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-27T17:52:54-07:00"
+            "checked_at": "2026-10-03T21:00:14-07:00"
         },
         "attempt": {
-            "on": "2026-09-27T17:53:51-07:00",
-            "evidence": 26,
+            "on": "2026-10-03T21:00:15-07:00",
+            "evidence": 30,
             "ai_used": true
         }
     },
@@ -284,11 +291,11 @@
             "reasons": [
                 "No consistent pattern could be inferred from the stored links."
             ],
-            "checked_at": "2026-09-24T18:44:04-07:00"
+            "checked_at": "2026-10-03T21:08:37-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:44:04-07:00",
-            "evidence": 23,
+            "on": "2026-10-03T21:08:37-07:00",
+            "evidence": 29,
             "ai_used": true
         }
     },
@@ -834,6 +841,37 @@
         "attempt": {
             "on": "2026-10-03T15:09:12-07:00",
             "evidence": 16,
+            "ai_used": true
+        }
+    },
+    "us/ri": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 7-6-30 (https://webserver.rilegislature.gov/Statutes/TITLE07/07-36.1/07-III/7-6-30.htm)."
+            ],
+            "tests": [
+                {
+                    "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.02(a)(1) (Powers of unit owners' association)",
+                    "section": "34-36.1-3.02",
+                    "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.02.htm",
+                    "passed": true
+                },
+                {
+                    "citation": "R.I. Gen. Laws \u00a7 7-6-30 (Rhode Island Nonprofit Corporation Act \u2013 Books and records)",
+                    "section": "7-6-30",
+                    "url": "https://webserver.rilegislature.gov/Statutes/TITLE07/07-36.1/07-III/7-6-30.htm",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-04T10:22:57-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-04T10:23:06-07:00",
+            "evidence": 19,
             "ai_used": true
         }
     }

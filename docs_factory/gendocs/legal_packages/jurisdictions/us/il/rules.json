@@ -116,6 +116,8 @@
                     "checked_at": "2026-10-02T18:59:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-45 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:44:48-07:00",
             "admission_rejected_by": "auto_split",
@@ -559,6 +561,8 @@
                     "checked_at": "2026-10-02T18:59:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-5 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:45:41-07:00",
             "admission_rejected_by": "auto_split",
@@ -735,6 +739,8 @@
                     "checked_at": "2026-10-02T18:59:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address corp_structure/governing_hierarchy); \u00a7 160 (no page could be found that displays it); \u00a7 1-20 (no page could be found that displays it). No cited section addresses corp_structure/governing_hierarchy, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:46:01-07:00",
             "admission_rejected_by": "auto_split",
@@ -874,6 +880,8 @@
                     "checked_at": "2026-10-02T18:59:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: \u00a7 765 (its own text does not address corp_structure/quasi_government); \u00a7 160 (no page could be found that displays it); \u00a7 1-30 (no page could be found that displays it). No cited section addresses corp_structure/quasi_government, so general guidance is used there until a better source is found.",
             "admission_rejected_at": "2026-09-30T13:46:16-07:00",
             "admission_rejected_by": "auto_split",
@@ -967,6 +975,8 @@
                     "checked_at": "2026-10-02T18:59:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-35 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:46:54-07:00",
             "admission_rejected_by": "auto_split",
@@ -1143,6 +1153,8 @@
                     "checked_at": "2026-10-02T18:59:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-25 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:47:10-07:00",
             "admission_rejected_by": "auto_split",
@@ -1483,6 +1495,8 @@
                     "checked_at": "2026-10-02T18:59:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1585,6 +1599,8 @@
                     "checked_at": "2026-10-02T18:59:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation bundled several acts in one record, so only part of it was ever checked. Each cited section was then checked on its own page against the subjects it was filed under. It was replaced by 1 source(s), each kept only for the subjects its own text addresses: \u00a7 765. Not carried over: \u00a7 160 (no page could be found that displays it); \u00a7 1-40 (no page could be found that displays it).",
             "admission_rejected_at": "2026-09-30T13:48:18-07:00",
             "admission_rejected_by": "auto_split",
@@ -1974,7 +1990,7 @@
             "authority_tier": "secondary"
         },
         {
-            "citation": "Illinois Common Interest Community Association Act \u00a7 765",
+            "citation": "765 ILCS 160 (Illinois Common Interest Community Association Act)",
             "url": "https://www.hopb.co/illinois-common-interest-community-association-act-765-ilcs-160",
             "last_verified": "2026-10-02T19:07:31-07:00",
             "last_change_check": "2026-10-02T19:07:31-07:00",
@@ -1995,7 +2011,7 @@
                 "reserves/disclosures",
                 "rules/amendment_procedures"
             ],
-            "admission_status": "rejected",
+            "admission_status": "",
             "discovery_confidence": 0.2,
             "discovered_at": "2026-09-30T13:54:19-07:00",
             "topic_discovery": {
@@ -2482,11 +2498,11 @@
             },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: 765 ILCS 160 (Illinois Common Interest Community Association Act).",
-            "admission_rejected_at": "2026-09-30T13:54:19-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "2026-10-04T10:37:33-07:00",
+            "admission_restored_reason": "Rejected as replaced by a citation naming this same section, so nothing replaced it. It stays in use; its act is not recorded yet.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
             "consolidated_citations": [],
@@ -2502,9 +2518,8 @@
                 "outcome": "created_by_split"
             },
             "repair_checked": {
-                "searched": {
-                    "assessments/general_and_notices": "2026-09-30T13:54:19-07:00"
-                }
+                "at": "2026-10-04T10:37:33-07:00",
+                "outcome": "replacements_share_defect"
             },
             "admission_replaced": null,
             "folded_into": null,
@@ -3513,6 +3528,8 @@
                     "checked_at": "2026-10-02T18:59:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

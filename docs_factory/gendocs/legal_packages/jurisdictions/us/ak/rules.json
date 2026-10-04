@@ -3660,9 +3660,9 @@
         },
         {
             "citation": "AS 34.08.330(a)",
-            "url": "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08",
+            "url": "https://www.akleg.gov/basis/statutes.asp#34.08.330|https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08",
             "last_verified": "2026-10-02T16:59:09-07:00",
-            "last_change_check": "2026-10-02T16:59:09-07:00",
+            "last_change_check": "2026-10-03T20:56:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "7cd5b807f13ab1754709ec5634fd3cd3df4f4c47c0fe36d013cd07443c290084",
             "notes": "AS 34.08.330(a) is the provision within the Alaska Uniform Common Interest Ownership Act governing executive board members and officers, and a secondary source quoting the statute states that 'the executive board may generally act for the association, and board members and officers must exercise the care required of fiduciaries of the unit owners (\u00a7 34.08.330(a))'. This establishes a general fiduciary standard of care for board members/officers, which is the closest AS 34.08 hook for a duty of investigation/informed decision-making, but I was unable to retrieve the full official statutory text of 34.08.330 (only a chapter table of contents was retrievable from Justia/FindLaw, and Touchngo's official Alaska Legal Resource Center page for the chapter did not return the section text in search results) to confirm whether it contains explicit 'reasonable inquiry' or 'reliance on reports/experts' language akin to nonprofit corporation acts, or whether that level of detail is absent and only the general fiduciary standard applies. Because I could not verify the full text on an official government page, confidence is moderate and governs_topic is marked partial rather than yes.",
@@ -3685,9 +3685,9 @@
                     "governs_topic": "partial",
                     "regime": "ucioa",
                     "verification": {
-                        "verified_at": "2026-09-27T18:13:00-07:00",
+                        "verified_at": "2026-10-03T20:56:09-07:00",
                         "verified_url": "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08",
-                        "content_hash": "7cd5b807f13ab1754709ec5634fd3cd3df4f4c47c0fe36d013cd07443c290084",
+                        "content_hash": "dc75c98a7b473e92318e31b62d3963cd1157b7ee100eac0875276d6da8677446",
                         "method": "section_containment",
                         "authority_tier": "secondary",
                         "citation_claimed": "AS 34.08.330(a)",
@@ -3697,10 +3697,11 @@
                         "sections_not_on_page": [],
                         "page_age": "",
                         "excerpt_chars": 3999,
-                        "excerpt_opening": "\u00a7 34.08.330 Executive board members and officers. (a) Except as provided in the declaration, the bylaws, (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise the care required of fiduciaries of the unit owners. ",
+                        "excerpt_opening": "Sec. 34.08.330. Executive board members and officers. \u00a0(a) Except as provided in the declaration, the bylaws, (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise the care required of fiduciaries of the unit own",
                         "topic_match": "yes",
                         "topic_match_reason": "AS 34.08.330(a) requires executive board members and officers to exercise fiduciary care, which relates to the due diligence/informed-decision standard for governance.",
-                        "last_change_check": "2026-09-29T16:14:25-07:00"
+                        "last_change_check": "2026-10-03T20:56:09-07:00",
+                        "baseline_accepted_from": "7cd5b807f13ab1754709ec5634fd3cd3df4f4c47c0fe36d013cd07443c290084"
                     },
                     "candidates": [
                         {
@@ -3736,13 +3737,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-29T16:14:25-07:00",
-            "link_content_hash": "7cd5b807f13ab1754709ec5634fd3cd3df4f4c47c0fe36d013cd07443c290084",
+            "link_checked_at": "2026-10-03T20:56:09-07:00",
+            "link_content_hash": "dc75c98a7b473e92318e31b62d3963cd1157b7ee100eac0875276d6da8677446",
             "link_url_status": {
+                "https://www.akleg.gov/basis/statutes.asp#34.08.330": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T20:56:08-07:00"
+                },
                 "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-29T16:15:41-07:00"
+                    "checked_at": "2026-10-03T20:56:09-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3752,8 +3758,8 @@
             "admission_rejected_by": "",
             "admission_restored_at": "",
             "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
+            "baseline_rebased_at": "2026-10-03T20:56:09-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
@@ -3765,7 +3771,12 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-10-03T20:56:08-07:00",
+                "free_checked_at": "2026-10-03T20:56:08-07:00",
+                "free_result": "upgraded"
+            }
         },
         {
             "citation": "Alaska Stat. \u00a7 34.07.200 (Maintenance, repair, and replacement of common areas and facilities)",
@@ -4719,7 +4730,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T16:59:48-07:00",
+        "checked_at": "2026-10-03T23:26:51-07:00",
         "healthy": true
     },
     "source_discovery": {

@@ -3,14 +3,14 @@
     "jurisdiction_label": "United States \u2014 Connecticut",
     "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-03T20:30:42-07:00",
+    "last_verified": "2026-10-03T21:08:26-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-261b(c)-(d)",
             "url": "https://www.cga.ct.gov/2015/TOB/S/2015SB-01121-R00-SB.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "2ba9c42fd3b9c0ecdaf06c2e84424487e14b625ed681672723a629709c4a8ac2",
             "notes": "Section 47-261b is part of the Connecticut Common Interest Ownership Act (CIOA), Title 47, Chapter 828. Subsection (c) provides that, subject to the declaration, an association may adopt rules to establish and enforce construction and design criteria and aesthetic standards, and must adopt procedures for enforcement and for approval of construction applications, including a reasonable time to act and consequences for failure to act. This is the direct statutory basis for architectural approval authority for common interest communities (condominiums, cooperatives, and planned communities) created after Jan 1, 1984, and for certain pre-1984 communities per \u00a7 47-216. Could not retrieve the exact official cga.ct.gov page displaying this specific section (only the chapter table of contents and a related section 47-260 page were retrieved from cga.ct.gov); Justia and FindLaw are code-publisher reproductions of the official statute.",
@@ -46,7 +46,7 @@
                         "page_age": "",
                         "excerpt_chars": 563,
                         "excerpt_opening": "47-261b Sec. 2 October 1, 2015 47-253(a) Sec. 3 October 1, 2015 47-224(a)(12) Statement of Purpose: To: (1) Allow the unit owner of a common interest community to install one or more solar panels to the roof of his or her unit, and (2) hold unit owners liable for property damage caused to a unit that is attributable to such owner's negligence. [Proposed deletions are enclosed in brackets. Proposed",
-                        "last_change_check": "2026-09-28T13:18:37-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -68,17 +68,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:37-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "2ba9c42fd3b9c0ecdaf06c2e84424487e14b625ed681672723a629709c4a8ac2",
             "link_url_status": {
                 "https://www.cga.ct.gov/2015/TOB/S/2015SB-01121-R00-SB.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:38-07:00"
+                    "checked_at": "2026-10-03T21:08:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -102,8 +100,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-257 (Common Interest Ownership Act, Chapter 828) - Assessments for common expenses",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "a4fd75400becf87115e9647a75e0bfb1c66ff97b0254033727a7940d69676a7a",
             "notes": "Section 47-257 of the Connecticut Common Interest Ownership Act (Title 47, Chapter 828) is the governing provision for common expense assessments. Subsection (a) provides that until the association makes a common expense assessment the declarant pays all common expenses, and that after an assessment is made, assessments must be made at least annually based on an adopted budget. Subsection (b) requires that, except for assessments under subsections (c),(d) and (e), all common expenses be assessed against all units per the allocations in the declaration under section 47-226, and allows interest up to 18% per year on past-due assessments. Subsections (c)-(g) address limited common element expense allocation, judgment assessments, wilful-misconduct/negligence assessments, recalculation upon reallocation, and prohibition on owners exempting themselves from liability. This section applies to condominiums, planned communities, and cooperatives created on or after Jan. 1, 1984, and (per \u00a747-216) key subsections including \u00a747-257 are also extended to pre-1984 common interest communities. The official CGA chapter page (cga.ct.gov) was retrieved and contains the full chapter text including \u00a747-257; per-section anchors are not separately indexed on the government site, so the chapter-level official page is used as the primary URL, with code-publisher pages (Justia, FindLaw, PocketLaw) that isolate the specific section provided as alternates. Note: Connecticut's assessment statute does not contain a distinct 'notice of assessment' requirement beyond the annual-budget/assessment mechanism described above, so the 'notice requirements' portion of the topic is only partially addressed by this section (notice is addressed elsewhere for foreclosure demands under \u00a747-258 and for board meetings under \u00a747-250, but not as a general assessment notice requirement).",
@@ -140,7 +138,7 @@
                         "page_age": "",
                         "excerpt_chars": 406,
                         "excerpt_opening": "Sec. 47-257. Assessments for common expenses. Assessments due to wilful misconduct, failure to comply with standards or gross negligence. (a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments shall be made at least annually, based on a budget adopted at least annually by the associ",
-                        "last_change_check": "2026-09-28T13:18:38-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -155,17 +153,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:38-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "a4fd75400becf87115e9647a75e0bfb1c66ff97b0254033727a7940d69676a7a",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:39-07:00"
+                    "checked_at": "2026-10-03T21:08:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -189,8 +185,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-261e (Adoption of budgets. Special assessments. Loan agreements.)",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-261e, requires the executive board to adopt a proposed annual budget at least once a year, provide unit owners a summary within 30 days, and set a vote (meeting or ballot) within 10-60 days; the budget is approved unless a majority of all unit owners (or a larger number set in the declaration) votes to reject it. The same section separately governs special assessments, including a 15% aggregate-of-last-budget threshold below which board-approved special assessments take effect without owner vote, and a two-thirds board vote mechanism for emergency assessments. There is no statutory cap on the percentage increase for the regular annual budget itself \u2014 the control mechanism is procedural (owner ratification/rejection right), not a numeric cap. This section applies to condominiums, cooperatives, and planned communities created on or after Jan. 1, 1984, and by cross-reference in \u00a7 47-216 to many pre-1984 communities as well.",
@@ -390,8 +386,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-243 (Organization of unit owners' association)",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "3672d8496f5c88dceeccab15dc58a6de545b3728d69ddd65fedfc6ddb0331455",
             "notes": "Section 47-243 of the Connecticut Common Interest Ownership Act (CIOA), Title 47, Chapter 828, provides that a unit owners' association 'shall be organized as a business or nonstock corporation, trust, partnership or unincorporated association,' expressly listing the permissible legal entity forms for community associations. This language replaced an older 'profit or nonprofit corporation' formulation via P.A. 09-225, effective July 1, 2010. The statute does not mandate incorporation or a single entity type, leaving associations free to choose among several forms, with nonstock corporation being the most common in practice according to bar association FAQs. I was unable to retrieve a cga.ct.gov page displaying the actual codified text of 47-243 itself (only its chapter table of contents/index page and definitional cross-references were retrieved from cga.ct.gov), so the cited page is Justia, a standard code-publisher mirror of the official Connecticut General Statutes.",
@@ -426,7 +422,7 @@
                         "page_age": "",
                         "excerpt_chars": 631,
                         "excerpt_opening": "Sec. 47-243. Organization of unit owners' association. A unit owners' association shall be organized no later than the date the first unit in the common interest community is conveyed. The membership of the association at all times shall consist exclusively of all unit owners or, following termination of the common interest community, of all former unit owners entitled to distributions of proceeds",
-                        "last_change_check": "2026-09-28T13:18:40-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -441,17 +437,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:40-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "3672d8496f5c88dceeccab15dc58a6de545b3728d69ddd65fedfc6ddb0331455",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:41-07:00"
+                    "checked_at": "2026-10-03T21:08:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -475,8 +469,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-222(c) (Common Interest Ownership Act, Chapter 828)",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "9a01cd8f1737549079556dc149c0d1496264db0423fb88cc90864b095866b2d5",
             "notes": "Conn. Gen. Stat. \u00a7 47-222(c), retrieved from the official Connecticut General Assembly site, provides: 'In the event of a conflict between the provisions of the declaration and the bylaws, the declaration prevails except to the extent the declaration is inconsistent with this chapter.' This establishes the priority order of Statute (chapter) > Declaration > Bylaws. The section (titled 'Construction and validity of declaration, bylaws and rules') also references rules in subsection (b) regarding the rule against perpetuities, but the retrieved text of subsection (c) does not explicitly state where association 'rules' rank in the conflict hierarchy relative to bylaws/declaration, so the four-tier hierarchy (Statutes > CC&Rs > Bylaws > Rules) is only partially codified in the text located; the rules-vs-bylaws/declaration priority is addressed elsewhere in the Act (e.g., \u00a7 47-244 regarding rule-making powers subject to the declaration) rather than in a single express statement in \u00a7 47-222.",
@@ -514,7 +508,7 @@
                         "page_age": "",
                         "excerpt_chars": 1885,
                         "excerpt_opening": "Sec. 47-222. Construction and validity of declaration, bylaws and rules. Marketability of title. Recording of surveys or plans. (a) All provisions of the declaration and bylaws are severable. (b) The rule against perpetuities does not apply to defeat any provision of the declaration or of the bylaws or rules of the association. (c) In the event of a conflict between the provisions of the declarati",
-                        "last_change_check": "2026-09-28T13:18:41-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -529,17 +523,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:41-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "9a01cd8f1737549079556dc149c0d1496264db0423fb88cc90864b095866b2d5",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:42-07:00"
+                    "checked_at": "2026-10-03T21:08:39-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -563,8 +555,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-244(a)(11)",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm#sec_47-244",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-244, is the general 'powers of the association' provision that gives the association its quasi-governmental enforcement tools: it may 'adopt and may amend bylaws, and may adopt and amend rules' (subdiv. 1), and 'after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' (subdiv. 11), plus a broad catch-all letting it 'exercise any other powers necessary and proper for the governance and operation of the association' (subdiv. 17). Related but separate CIOA sections cover pieces of the broader 'mini-government' topic not fully consolidated in 47-244: meetings open to unit owners (\u00a747-250), records availability (\u00a747-260), rule/hearing mechanics for fines (\u00a747-278), and restrictions on associations from banning solar/certain displays (\u00a747-261b, \u00a747-261h). Because the topic bundles many distinct governance duties (notice/hearing, uniform fines, rulemaking, open meetings, records access, sign restrictions) and no single CT statute consolidates all of them, \u00a747-244 is reported as the most directly applicable 'general powers/fines' section but only partially covers the full topic bundle; a full answer would require citing several adjoining CIOA sections as well.",
@@ -600,7 +592,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-244. Powers and duties of unit owners' association. (a) Except as provided in subsection (b) of this section, and subject to the provisions of the declaration, the association, even if unincorporated: (1) Shall adopt and may amend bylaws, and may adopt and amend rules; (2) Shall adopt and may amend budgets, may adopt and amend special assessments, may collect assessments for common expense",
-                        "last_change_check": "2026-09-28T13:18:42-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -615,17 +607,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:42-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm#sec_47-244": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:43-07:00"
+                    "checked_at": "2026-10-03T21:08:40-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -649,8 +639,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-261e(a)(1) - Adoption of budgets; disclosure of budget summary to unit owners",
             "url": "https://www.cga.ct.gov/current/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
             "notes": "Conn. Gen. Stat. \u00a7 47-261e(a)(1) requires the executive board to adopt a proposed budget at least annually, and: 'Not later than thirty days after the adoption of a proposed budget, the executive board shall provide to all unit owners a summary of the proposed budget, including a statement of the amount of any reserves, and a statement of the basis on which such reserves are calculated and funded.' The same section also governs disclosure/notice procedures for special assessments and emergency assessments (requiring prompt notice to all unit owners). This is the most directly applicable CIOA provision for mandatory annual budget and assessment-related disclosures to members. Related but distinct disclosure duties (e.g., member right to inspect/obtain copies of association records including financial statements, contracts, annual report) are separately codified at Conn. Gen. Stat. \u00a7 47-260, and resale-specific disclosures are covered under \u00a7 47-270 (excluded per topic scope). The official CGA legislative site (cga.ct.gov) chapter index page for Chapter 828 was retrieved but only lists section headings, not the full codified text of 47-261e, so the Justia code-publisher reproduction (which displays the actual current statutory text) is cited instead.",
@@ -685,7 +675,7 @@
                         "page_age": "",
                         "excerpt_chars": 1647,
                         "excerpt_opening": "Sec. 47-261e. Adoption of budgets. Special assessments. Loan agreements. (a)(1) Except as provided in subdivision (2) of this subsection, the executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than thirty days after the adoption of a proposed budget, the executive board shall provide to all unit owners",
-                        "last_change_check": "2026-09-28T13:18:43-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -714,17 +704,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:43-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
             "link_url_status": {
                 "https://www.cga.ct.gov/current/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:44-07:00"
+                    "checked_at": "2026-10-03T21:08:41-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -748,8 +736,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-270 (Resales of units)",
             "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "45f96a8c836cf1ef940ae732cbcb0da35da5c6ba27ed92ea0d88851bc433ac7d",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-270, governs resale disclosures. Subsection (a) requires a unit owner, before the earlier of conveyance or transfer of possession, to furnish the purchaser (or purchaser's attorney) a copy of the declaration (excluding surveys/plans), the bylaws, rules/regulations, and a resale certificate disclosing items such as any right of first refusal or other alienability restraints, and the amount of periodic common expense assessments and any unpaid assessments due. Subsection (b)(1) requires the association, within ten business days of a written request and payment of a statutory fee (currently $185, adjusted per \u00a747-213, plus copying costs), to furnish the certificate and required documents. The section also addresses voidability of the purchase contract if the certificate is not timely delivered, and requires annual filing with the town clerk of the officer/agent from whom a resale certificate may be requested. This section applies to condominiums and other common interest communities under CIOA; it does not apply where a public offering statement is instead required, or where the sale is exempt under \u00a747-262(b).",
@@ -785,7 +773,7 @@
                         "page_age": "",
                         "excerpt_chars": 3889,
                         "excerpt_opening": "Sec. 47-270. Resales of units. (a) Except in the case of a sale in which delivery of a public offering statement is required under either this chapter or chapter 825, or unless exempt under subsection (b) of section 47-262, a unit owner shall furnish to a purchaser or such purchaser's attorney, before the earlier of conveyance or transfer of the right to possession of a unit, a copy of the declara",
-                        "last_change_check": "2026-09-28T13:18:44-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -821,7 +809,7 @@
                         "page_age": "",
                         "excerpt_chars": 3889,
                         "excerpt_opening": "Sec. 47-270. Resales of units. (a) Except in the case of a sale in which delivery of a public offering statement is required under either this chapter or chapter 825, or unless exempt under subsection (b) of section 47-262, a unit owner shall furnish to a purchaser or such purchaser's attorney, before the earlier of conveyance or transfer of the right to possession of a unit, a copy of the declara",
-                        "last_change_check": "2026-09-28T13:18:44-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -850,17 +838,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:44-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "45f96a8c836cf1ef940ae732cbcb0da35da5c6ba27ed92ea0d88851bc433ac7d",
             "link_url_status": {
                 "https://www.cga.ct.gov/2024/sup/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:44-07:00"
+                    "checked_at": "2026-10-03T21:08:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -888,8 +874,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-245(b)(4)",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), \u00a7 47-245(b), enumerates the executive board's powers unless otherwise provided in the declaration/bylaws, including the power to 'Determine the qualifications, powers and duties, or terms of office of executive board members.' This delegates candidate-eligibility rulemaking to the association's governing documents rather than establishing specific statutory disqualification criteria (e.g., felony convictions, co-owner limits, term limits) itself, so the statute governs the topic only indirectly/partially. Separately, CIOA also contains a related consumer-protection provision (originating from a 2009 amendment, Public Act 09-225) stating that an association may suspend a delinquent owner's rights/privileges but may not 'Prevent a unit owner from seeking election as a director or officer of the association' \u2014 this appears to be codified within the association-powers section of the Act (around \u00a7 47-244), but I was only able to confirm this text in the enrolled public act rather than in a currently retrieved codified section page, so it is not used as the primary citation per sourcing rules. No official cga.ct.gov page displaying the specific \u00a7 47-245 section text (with anchor) was successfully retrieved, so a code-publisher reproduction (FindLaw/Justia) is used instead.",
@@ -926,7 +912,7 @@
                         "page_age": "",
                         "excerpt_chars": 1065,
                         "excerpt_opening": "Sec. 47-245. Executive board members and officers. Duties. Period of declarant control: Delivery of property and documents by declarant; current financial statement. Prohibitions re elections of executive board members. (a) Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf o",
-                        "last_change_check": "2026-09-28T13:18:44-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -969,17 +955,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:44-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:45-07:00"
+                    "checked_at": "2026-10-03T21:08:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1003,8 +987,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-251 (Common Interest Ownership Act, Chapter 828) - Quorum",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "35fcd48894d49796c722176812fd4238161df36c628562e9ccd864f1352d0652",
             "notes": "Section 47-251 of the Connecticut Common Interest Ownership Act (CIOA) sets quorum thresholds for meetings of unit owners and for the executive board (director) meetings. Subsection (a) provides that unless the bylaws otherwise provide, a quorum for a unit owners' meeting is 20% of the votes in the association present in person or by proxy; subsection (b) provides that unless bylaws specify a larger number, a quorum of the executive board (for validity of board actions, including elections) is a majority of votes on the board present when a vote is taken. This statute applies to CIOA communities (generally created on/after Jan. 1, 1984) and, per \u00a7 47-216(a), certain listed sections including \u00a7 47-251 also apply to pre-1984 common interest communities as to post-1984 events. The retrieved Justia page reproduces the current codified text of \u00a7 47-251; an official cga.ct.gov chapter index page for Chapter 828 was also retrieved but only lists section titles rather than displaying the full section text, so it was not included as an alternate URL.",
@@ -1041,7 +1025,7 @@
                         "page_age": "",
                         "excerpt_chars": 1427,
                         "excerpt_opening": "Sec. 47-251. Quorum. (a) Unless the bylaws otherwise provide, a quorum is present throughout any meeting of the unit owners if persons entitled to cast twenty per cent of the votes in the association are present in person or by proxy at the beginning of the meeting. (b) Unless the bylaws specify a larger number, a quorum of the executive board is present for purposes of determining the validity of",
-                        "last_change_check": "2026-09-28T13:18:45-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1070,17 +1054,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:45-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "35fcd48894d49796c722176812fd4238161df36c628562e9ccd864f1352d0652",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:46-07:00"
+                    "checked_at": "2026-10-03T21:08:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1104,8 +1086,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-250(a)(3) (2024): \"An association shall notify unit owners of the time, date and place of each annual and special meeting of unit owners not less than ten days or more than sixty days before the meeting date.\"",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-250(a)(3), requires that unit owners be notified of the time, date and place of each annual meeting (at which executive board elections typically occur under \u00a7 47-245) not less than ten days nor more than sixty days before the meeting date. Unlike some other states' HOA/condo statutes, Connecticut's CIOA does not set out a distinct 'first notice/second notice' election procedure, a mandated candidate nomination period, or a specific pre-election ballot-receipt deadline; those matters are generally left to the association's bylaws. Section 47-252 (Voting. Proxies. Ballots.) supplements this by governing the mechanics of voting and ballots but does not itself impose an election-specific notice timeline distinct from the general meeting notice in \u00a7 47-250. Accordingly, \u00a7 47-250 is the most directly applicable statutory provision governing the timeline for notice of the meeting at which board elections occur, but it only partially covers the broader 'election notice and preparation timeline' topic (e.g., no statutory nomination-period or nomination-list-distribution requirement).",
@@ -1141,7 +1123,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-250. Meetings. Rules. (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit owners annually at a time, date and place stated in or fixed in accordance with the bylaws; (2) An association shall hold a special meeting of unit owners if its president, a majority of the executive board, or unit owners having at least twenty per cent, or an",
-                        "last_change_check": "2026-09-28T13:18:46-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1156,17 +1138,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:46-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:47-07:00"
+                    "checked_at": "2026-10-03T21:08:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1190,8 +1170,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-278(b)",
             "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f3a6c1114da5f077bc6ffbdb36909eb93cfb45ba9a7877d7a6223ad2c22a9ec",
             "notes": "Conn. Gen. Stat. \u00a7 47-278(b) (part of the Common Interest Ownership Act, Chapter 828) allows parties to a dispute arising under the chapter, declaration, or bylaws to agree to resolve the dispute by binding or nonbinding ADR, but does not mandate ADR as a prerequisite to litigation for all associations. A related provision, \u00a7 47-244(a)(18), permits (but does not require) an association to adopt a regulation making nonbinding ADR a prerequisite to a judicial proceeding; \u00a7 47-278(a) further confirms that failure of the association to comply with related hearing procedures does not affect a unit owner's right to sue. Because CIOA's ADR scheme is opt-in/association-elective rather than a universal statutory prefiling mandate (with no state-wide certificate-of-compliance, tolling, or refusal-to-participate provisions like some other states' HOA acts), this is reported as governing only part of the topic.",
@@ -1229,7 +1209,7 @@
                         "page_age": "",
                         "excerpt_chars": 423,
                         "excerpt_opening": "Sec. 47-278. Cause of action to enforce chapter, declaration or bylaws. Attorney's fees and costs. Alternative dispute resolution. Hearings before executive board. (a) A declarant, association, unit owner or any other person subject to this chapter may bring an action to enforce a right granted or obligation imposed by this chapter, the declaration or the bylaws. The court may award reasonable att",
-                        "last_change_check": "2026-09-28T13:18:47-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1265,7 +1245,7 @@
                         "page_age": "",
                         "excerpt_chars": 423,
                         "excerpt_opening": "Sec. 47-278. Cause of action to enforce chapter, declaration or bylaws. Attorney's fees and costs. Alternative dispute resolution. Hearings before executive board. (a) A declarant, association, unit owner or any other person subject to this chapter may bring an action to enforce a right granted or obligation imposed by this chapter, the declaration or the bylaws. The court may award reasonable att",
-                        "last_change_check": "2026-09-28T13:18:47-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1302,7 +1282,7 @@
                         "page_age": "",
                         "excerpt_chars": 423,
                         "excerpt_opening": "Sec. 47-278. Cause of action to enforce chapter, declaration or bylaws. Attorney's fees and costs. Alternative dispute resolution. Hearings before executive board. (a) A declarant, association, unit owner or any other person subject to this chapter may bring an action to enforce a right granted or obligation imposed by this chapter, the declaration or the bylaws. The court may award reasonable att",
-                        "last_change_check": "2026-09-28T13:18:47-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1317,17 +1297,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:47-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "7f3a6c1114da5f077bc6ffbdb36909eb93cfb45ba9a7877d7a6223ad2c22a9ec",
             "link_url_status": {
                 "https://cga.ct.gov/2022/sup/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:48-07:00"
+                    "checked_at": "2026-10-03T21:08:42-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1355,8 +1333,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-244(a)(11) (Common Interest Ownership Act, Powers and duties of unit owners' association)",
             "url": "https://cga.ct.gov/2025/pub/chap_828.htm#sec_47-258",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "notes": "Connecticut's CIOA does not set a numeric statutory cap, per-day maximum, or aggregate limit on HOA/condominium fines. Instead, Conn. Gen. Stat. \u00a7 47-244(a)(11) authorizes the association to 'levy reasonable fines for violations of the declaration, bylaws, rules and regulations of the association' but only 'after notice and an opportunity to be heard.' The reasonableness standard and procedural (notice/hearing) requirement is the only statutory guidance on fine-setting; actual dollar amounts/schedules are left to the declaration and bylaws, and courts have invalidated fines imposed without a prior hearing (156 Conn. App. 117, cited in the annotations to \u00a7 47-244). No separate fine-schedule statute exists in CIOA (Conn. Gen. Stat. \u00a7\u00a7 47-200 to 47-295).",
@@ -1392,7 +1370,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-244. Powers and duties of unit owners' association. (a) Except as provided in subsection (b) of this section, and subject to the provisions of the declaration, the association, even if unincorporated: (1) Shall adopt and may amend bylaws, and may adopt and amend rules; (2) Shall adopt and may amend budgets, may adopt and amend special assessments, may collect assessments for common expense",
-                        "last_change_check": "2026-09-28T13:18:48-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1421,17 +1399,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:48-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "link_url_status": {
                 "https://cga.ct.gov/2025/pub/chap_828.htm#sec_47-258": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:49-07:00"
+                    "checked_at": "2026-10-03T21:08:43-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1455,8 +1431,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-245",
             "url": "https://www.cga.ct.gov/2021/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
             "notes": "Conn. Gen. Stat. \u00a7 47-245 (part of the Common Interest Ownership Act, CIOA) provides that executive board members and officers not appointed by a declarant 'shall exercise the degree of care and loyalty to the association required of an officer or director of a corporation organized under chapter 602' (the Connecticut Revised Nonstock Corporation Act), and are subject to the conflict-of-interest rules of that chapter; it further states these standards apply 'regardless of the form in which the association is organized.' This cross-reference imports the investigation/informed-decision and reliance-on-experts standards codified in Chapter 602's general standards of conduct provisions (Conn. Gen. Stat. \u00a7\u00a7 33-1104 for directors and 33-1111 for officers), which state that a director/officer 'is entitled to rely on information, opinions, reports or statements... prepared or presented by' officers/employees reasonably believed reliable and competent, or by legal counsel, accountants, or other experts as to matters within their professional competence, and is not acting in good faith if reliance is unwarranted given the person's actual knowledge. Section 47-245 is the most directly applicable HOA-specific provision because it is the operative statute that imposes this fiduciary standard on common-interest-community executive board members; the detailed content of the due-diligence/reliance rule is supplied by incorporation of Chapter 602. No provision within CIOA itself independently restates the reliance-on-experts language verbatim, so this is reported as 'yes' governing the topic via statutory incorporation rather than freestanding CIOA text.",
@@ -1491,7 +1467,7 @@
                         "page_age": "",
                         "excerpt_chars": 1065,
                         "excerpt_opening": "Sec. 47-245. Executive board members and officers. Duties. Period of declarant control: Delivery of property and documents by declarant; current financial statement. Prohibitions re elections of executive board members. (a) Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf o",
-                        "last_change_check": "2026-09-28T13:18:49-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1506,17 +1482,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:49-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
             "link_url_status": {
                 "https://www.cga.ct.gov/2021/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:50-07:00"
+                    "checked_at": "2026-10-03T21:08:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1540,8 +1514,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-245(a)",
             "url": "https://www.cga.ct.gov/current/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-245(a), is the governing provision. It states that officers and executive board members not appointed by a declarant must exercise the degree of care and loyalty to the association required of a corporate officer or director under chapter 602 (Connecticut's nonstock/business corporation acts), and are expressly 'subject to the conflict of interest rules governing directors and officers under chapter 602,' while declarant-appointed board members/officers owe a trustee-level standard of care and loyalty. This directly imposes conflict-of-interest avoidance and self-dealing prohibitions on HOA board members. The official Connecticut General Assembly site (cga.ct.gov/current/pub/chap_828.htm) hosts this chapter, but the retrieval only surfaced the chapter's table-of-contents/annotation content rather than the operative section text, so the Justia mirror (which reproduces the exact statutory language) is cited as the source actually retrieved and displaying the section's substantive text.",
@@ -1576,7 +1550,7 @@
                         "page_age": "",
                         "excerpt_chars": 1065,
                         "excerpt_opening": "Sec. 47-245. Executive board members and officers. Duties. Period of declarant control: Delivery of property and documents by declarant; current financial statement. Prohibitions re elections of executive board members. (a) Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf o",
-                        "last_change_check": "2026-09-28T13:18:50-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1598,17 +1572,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:50-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "bebdf0b747c36feef844da91b64d31db619b335c4ec9e9c7259f205e2aa1cee0",
             "link_url_status": {
                 "https://www.cga.ct.gov/current/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:51-07:00"
+                    "checked_at": "2026-10-03T21:08:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1632,8 +1604,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-244(a)(13)",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "notes": "This is the Connecticut Common Interest Ownership Act (CIOA) provision on association powers. Subsection (a)(13) expressly authorizes the association to indemnify its officers and executive board members and to maintain directors' and officers' liability insurance: 'May provide for the indemnification of its officers and executive board and maintain directors' and officers' liability insurance.' This is the statutory hook most directly addressing personal liability exposure/D&O insurance context for HOA (common interest community) directors/officers in Connecticut. It is permissive (association 'may' indemnify/insure) rather than a mandatory immunity or safe-harbor provision, and does not itself set a heightened standard of care or liability cap for volunteer directors \u2014 a related section, \u00a7 47-245, addresses executive board members' and officers' duties generally. Retrieved via Justia's reproduction of the current (2024/2025) Connecticut General Statutes; the official cga.ct.gov chapter file for Chapter 828 was located but only as a full-chapter document rather than a page isolating this section, so it was not used as the primary or alternate citation.",
@@ -1668,7 +1640,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-244. Powers and duties of unit owners' association. (a) Except as provided in subsection (b) of this section, and subject to the provisions of the declaration, the association, even if unincorporated: (1) Shall adopt and may amend bylaws, and may adopt and amend rules; (2) Shall adopt and may amend budgets, may adopt and amend special assessments, may collect assessments for common expense",
-                        "last_change_check": "2026-09-28T13:18:51-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1690,17 +1662,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:51-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:51-07:00"
+                    "checked_at": "2026-10-03T21:08:44-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1724,8 +1694,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 33-1104 (General standards for directors), Connecticut Revised Nonstock Corporation Act",
             "url": "https://www.cga.ct.gov/2021/pub/chap_602.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "2519b0e5a3a6a75ad62b96539ecca6594be824653479ccbaaad2b2481d63f52f",
             "notes": "Connecticut homeowners associations are typically organized as nonstock corporations, so director fiduciary duties are governed by the Connecticut Revised Nonstock Corporation Act rather than the Common Interest Ownership Act. Section 33-1104(a) provides that a director must discharge duties (1) in good faith, (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and (3) in a manner reasonably believed to be in the corporation's best interests. Note that the parallel Business Corporation Act provision (Conn. Gen. Stat. \u00a7 33-756) was amended by 2005 legislation to remove the 'ordinarily prudent person' language in favor of a 'like position...similar circumstances' standard for informational/oversight functions, but current retrievable versions of \u00a7 33-1104 for nonstock corporations still show the original 'ordinarily prudent person' formulation. I could not retrieve the full section text directly from the official cga.ct.gov site (only the chapter index listing the section title was retrievable there); the cited text is from Justia and FindLaw, which reproduce the official Connecticut General Statutes.",
@@ -1760,7 +1730,7 @@
                         "page_age": "",
                         "excerpt_chars": 1545,
                         "excerpt_opening": "Sec. 33-1104. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) In good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner he reasonably believes to be in the best interests of the corporation. (b) In discharging his duti",
-                        "last_change_check": "2026-09-28T13:18:52-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1775,17 +1745,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:52-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "2519b0e5a3a6a75ad62b96539ecca6594be824653479ccbaaad2b2481d63f52f",
             "link_url_status": {
                 "https://www.cga.ct.gov/2021/pub/chap_602.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:53-07:00"
+                    "checked_at": "2026-10-03T21:08:45-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1809,8 +1777,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-250(b) (Common Interest Ownership Act, 'Meetings. Rules.')",
             "url": "https://cga.ct.gov/2022/sup/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "notes": "CGA Chapter 828 (Common Interest Ownership Act) \u00a7 47-250(b) governs executive sessions of the executive board/committees for common interest communities (condominiums, planned communities, cooperatives). Subsection (b)(1) states meetings are open to unit owners except during executive sessions, which may be held only during a regular or special meeting, with no final vote or action taken in executive session. Subsection (b)(5) (as reproduced by publishers, corresponding to CGA's unlettered subsection) enumerates the permitted grounds for executive session: consulting with the association's attorney; discussing existing/potential litigation or ADR proceedings; labor or personnel matters; contracts/leases/commercial transactions currently being negotiated where premature disclosure would disadvantage the association; and matters where public knowledge would violate a person's privacy. Subsection (b)(6) addresses handling of materials/minutes related to executive session. The official CGA chapter page (cga.ct.gov/2022/sup/chap_828.htm) displays this statutory text directly; Justia, FindLaw, and LawServer reproduce the identical section as alternates.",
@@ -1846,7 +1814,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-250. Meetings. Rules. (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit owners annually at a time, date and place stated in or fixed in accordance with the bylaws; (2) An association shall hold a special meeting of unit owners if its president, a majority of the executive board, or unit owners having at least twenty per cent, or an",
-                        "last_change_check": "2026-09-28T13:18:53-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1861,17 +1829,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:53-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "link_url_status": {
                 "https://cga.ct.gov/2022/sup/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:53-07:00"
+                    "checked_at": "2026-10-03T21:08:45-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1895,8 +1861,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-260(a)(2), (c) \u2014 Association records. Copies. Fees.",
             "url": "https://cga.ct.gov/2024/sup/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "47f658861295fbce82ff531c201e6f91a18a16cf1258abdf1e62bd2c8be45a6b",
             "notes": "Conn. Gen. Stat. \u00a7 47-260(a)(2), part of the Common Interest Ownership Act (CIOA), requires an association to retain 'Minutes of all meetings of its unit owners and executive board other than executive sessions, a record of all actions taken by the unit owners or executive board without a meeting, and a record of all actions taken by a committee in place of the executive board.' The same section (subsections (b)-(f)) governs unit owners' right to inspect and obtain copies of these minutes/records, subject to reasonable fees and limited withholding grounds (e.g., executive session records, pending litigation). A related provision, \u00a7 47-250(b), separately requires that minutes of executive board meetings record how each board member voted on final actions (added by P.A. 14-215) and addresses related meeting-conduct rules, but \u00a7 47-260 is the primary section imposing the core minutes-recording and availability/inspection obligations. This official CGA page displays the full current text of Chapter 828 including \u00a7 47-260; Justia and FindLaw pages reproducing the same section text were also retrieved as alternates.",
@@ -1931,7 +1897,7 @@
                         "page_age": "",
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Sec. 47-260. Association records. Copies. Fees. (a) An association shall retain the following: (1) Detailed records of receipts and expenditures affecting the operation and administration of the association and other appropriate accounting records, including, but not limited to, records relating to reserve accounts, if any; (2) Minutes of all meetings of its unit owners and executive board other t",
-                        "last_change_check": "2026-09-28T13:18:53-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -1946,17 +1912,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:53-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "47f658861295fbce82ff531c201e6f91a18a16cf1258abdf1e62bd2c8be45a6b",
             "link_url_status": {
                 "https://cga.ct.gov/2024/sup/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:54-07:00"
+                    "checked_at": "2026-10-03T21:08:46-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1980,8 +1944,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-250(b)(5)",
             "url": "https://prdext2.cga.ct.gov/current/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "notes": "Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-250(b), governs executive board meeting notice. Subsection (b)(5) provides that 'Unless the meeting is included in a schedule given to the unit owners or the meeting is called to deal with an emergency, the secretary or other officer specified in the bylaws shall give notice of each executive board meeting to each board member and to the unit owners,' and that 'notice shall be given at least five days before the meeting and shall state the time, date, place and agenda of the meeting,' with an exception for rule-adoption meetings governed by \u00a7 47-261b(a). Notice delivery methods are cross-referenced to \u00a7 47-261c. Separately, \u00a7 47-250(a)(3) sets a 10-60 day notice window for annual/special unit-owner meetings, which is a related but distinct requirement (member meetings, not board meetings). The statute also states in (b)(10) that noncompliant board action remains valid unless set aside by a court, subject to a 60-day challenge window. The version retrieved (2024 Justia reproduction) matches the current codification; the official Connecticut General Assembly site's chapter page (chap_828.htm) was also retrieved and lists the same section within Title 47, Chapter 828, though its specific anchored section view could not be independently confirmed live.",
@@ -2017,7 +1981,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-250. Meetings. Rules. (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit owners annually at a time, date and place stated in or fixed in accordance with the bylaws; (2) An association shall hold a special meeting of unit owners if its president, a majority of the executive board, or unit owners having at least twenty per cent, or an",
-                        "last_change_check": "2026-09-28T13:18:54-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -2032,17 +1996,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:54-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "link_url_status": {
                 "https://prdext2.cga.ct.gov/current/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:55-07:00"
+                    "checked_at": "2026-10-03T21:08:47-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2066,8 +2028,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-252 (Voting. Proxies. Ballots.), subsec. (a)-(b)",
             "url": "https://www.cga.ct.gov/2024/sup/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "2b6a298e51c5b2f39c54ff4b1095e11c5e23059c474ebf400c695738b38d9883",
             "notes": "The Connecticut Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-252, expressly authorizes unit owner meetings to be conducted 'in person, electronically or both in person and electronically,' language added effective July 12, 2021 and further amended by P.A. 23-18 to address electronic/paper balloting at such meetings. The companion section \u00a7 47-250 (Meetings. Rules.) governs general meeting notice/quorum/agenda procedures but the specific statutory authorization for virtual/hybrid meeting format is codified in \u00a7 47-252(a)-(b). Because the retrieved cga.ct.gov supplement page displays consolidated current section text with legislative history notes rather than a single clean section URL, confidence is not higher; a companion CAI advocacy page (not used as source) quotes the same statutory text, and Justia's 2025 statutes site lists \u00a747-252 in the chapter index but a direct single-section Justia page for \u00a747-252 was not independently retrieved in this session.",
@@ -2102,7 +2064,7 @@
                         "page_age": "",
                         "excerpt_chars": 482,
                         "excerpt_opening": "Sec. 47-252. Voting. Proxies. Ballots. (a) Unless prohibited or limited by the declaration or bylaws, unit owners may vote (1) by electronic or paper ballot, prior to or at a meeting conducted in person, electronically, or both in person and electronically, and at any continuation of such meeting, (2) by a proxy pursuant to subsection (c) of this section, or (3) when a vote is conducted without a ",
-                        "last_change_check": "2026-09-28T13:18:55-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -2117,17 +2079,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:55-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "2b6a298e51c5b2f39c54ff4b1095e11c5e23059c474ebf400c695738b38d9883",
             "link_url_status": {
                 "https://www.cga.ct.gov/2024/sup/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:56-07:00"
+                    "checked_at": "2026-10-03T21:08:47-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2151,8 +2111,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-261b (Rules)",
             "url": "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "7505568bf99348da67871d83db6de56f8874cad1b87f62a83160bdc0f5bef8dc",
             "notes": "Conn. Gen. Stat. \u00a7 47-261b, part of the Connecticut Common Interest Ownership Act (CIOA, Title 47, Chapter 828), directly governs the procedure for adopting, amending, or repealing association rules. Subsection (a) requires the executive board to give unit owners at least ten days' notice of its intention to adopt, amend, or repeal a rule, including the text of the proposed rule/amendment/repeal and the date the board will act after considering owner comments. Subsection (b) requires post-adoption notice to all unit owners including a copy of the new or amended rule. The section also requires (subsection (i)/(h) depending on version) that rules be reasonable, and that internal business operating procedures need not be adopted as rules. Connecticut case law (321 Conn. 29) treats compliance with these notice-and-comment procedures as a jurisdictional requirement for valid rule adoption. Note: this CIOA section applies to condominiums and other common interest communities; it does not separately apply to traditional (non-CIOA) homeowners associations formed outside a common interest community structure, though most CT HOAs governed by declarations recorded after 1984 fall under CIOA. I could not retrieve a Connecticut General Assembly (cga.ct.gov) page displaying this specific section in isolation (only a full-chapter listing page), so a code-publisher reproduction (Justia) is used as the primary source, consistent with the instructions when an official single-section page is unavailable.",
@@ -2188,7 +2148,7 @@
                         "page_age": "",
                         "excerpt_chars": 4000,
                         "excerpt_opening": "47-261b ] 47-261c, as amended by this act, of a meeting of unit owners to consider termination under this section will not likely result in receipt of the notice, the executive board or any other interested person may commence an action in the Superior Court seeking to terminate the common interest community. During the pendency of the action, the court may issue whatever orders it considers appro",
-                        "last_change_check": "2026-09-28T13:18:56-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -2217,17 +2177,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:56-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "7505568bf99348da67871d83db6de56f8874cad1b87f62a83160bdc0f5bef8dc",
             "link_url_status": {
                 "https://www.cga.ct.gov/2010/ACT/PA/2010PA-00186-R00HB-05434-PA.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:56-07:00"
+                    "checked_at": "2026-10-03T21:08:47-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2251,8 +2209,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-244(h)",
             "url": "https://www.cga.ct.gov/current/pub/chap_828.htm#sec_47-244",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "notes": "Conn. Gen. Stat. \u00a7 47-244(h), part of the Common Interest Ownership Act (CIOA), provides that an executive board's decision not to enforce a covenant, restriction, or rule under one set of circumstances does not preclude enforcement under another set of circumstances, 'except that the executive board may not be arbitrary or capricious in taking enforcement action.' This directly establishes the non-arbitrary/non-capricious enforcement standard while also codifying that occasional non-enforcement does not waive future enforcement rights. Subsection (g) of the same section lists the grounds (legal position, inconsistency with law, immateriality, or association's best interests) on which a board may decline to enforce without breaching this duty. The primary text was verified via multiple code-publisher mirrors (Justia, FindLaw, elaws) reproducing identical statutory language; the official cga.ct.gov chapter page (which uses '#sec_XXX' anchors, confirmed for adjacent sections in this same chapter file) hosts the full chapter text including \u00a7 47-244.",
@@ -2288,7 +2246,7 @@
                         "page_age": "",
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-244. Powers and duties of unit owners' association. (a) Except as provided in subsection (b) of this section, and subject to the provisions of the declaration, the association, even if unincorporated: (1) Shall adopt and may amend bylaws, and may adopt and amend rules; (2) Shall adopt and may amend budgets, may adopt and amend special assessments, may collect assessments for common expense",
-                        "last_change_check": "2026-09-28T13:18:57-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": [
                         {
@@ -2303,17 +2261,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:57-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "7f0c67e5a57a94df9409431a4d33eddaba5c9ec1a87d251b81aabb8848486920",
             "link_url_status": {
                 "https://www.cga.ct.gov/current/pub/chap_828.htm#sec_47-244": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:57-07:00"
+                    "checked_at": "2026-10-03T21:08:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2337,8 +2293,8 @@
         {
             "citation": "Conn. Gen. Stat \u00a7 47-261e",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
             "notes": "Narrowed on 2026-09-26 from: Conn. Gen. Stat. \u00a7 47-261e (Adoption of budgets. Special assessments. Loan agreements.) \u2014 Connecticut's Common Interest Ownership Act (CIOA), Conn. Gen. Stat. \u00a7 47-261e, requires the executive board to adopt a proposed annual budget at least once a year, provide unit owners a summary within 30 days, and set a vote (meeting or ballot) within 10-60 days; the budget is approved unless a majority of all unit owners (or a larger number set in the declaration) votes to reject it. The same section separately governs special assessments, including a 15% aggregate-of-last-budget threshold below which board-approved special assessments take effect without owner vote, and a two-thirds board vote mechanism for emergency assessments. There is no statutory cap on the percentage increase for the regular annual budget itself \u2014 the control mechanism is procedural (owner ratification/rejection right), not a numeric cap. This section applies to condominiums, cooperatives, and planned communities created on or after Jan. 1, 1984, and by cross-reference in \u00a7 47-216 to many pre-1984 communities as well.",
@@ -2376,7 +2332,7 @@
                         "excerpt_opening": "Sec. 47-261e. Adoption of budgets. Special assessments. Loan agreements. (a)(1) Except as provided in subdivision (2) of this subsection, the executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than thirty days after the adoption of a proposed budget, the executive board shall provide to all unit owners",
                         "topic_match": "yes",
                         "topic_match_reason": "This section covers annual budget adoption process, unit owner vote to reject/approve, and continuation of prior budget, directly addressing regular assessment procedures and member-vote triggers.",
-                        "last_change_check": "2026-09-28T13:18:57-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": []
                 },
@@ -2406,24 +2362,22 @@
                         "excerpt_opening": "Sec. 47-261e. Adoption of budgets. Special assessments. Loan agreements. (a)(1) Except as provided in subdivision (2) of this subsection, the executive board, at least annually, shall adopt a proposed budget for the common interest community for consideration by the unit owners. Not later than thirty days after the adoption of a proposed budget, the executive board shall provide to all unit owners",
                         "topic_match": "yes",
                         "topic_match_reason": "This section directly covers special assessments and budget adoption procedures, including member-vote triggers for rejection/approval, matching the topic of special assessment authority and process.",
-                        "last_change_check": "2026-09-28T13:18:57-07:00"
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-28T13:18:57-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "34ccc90b0745845c9d8a5d2ecbbf9fadcbfa29948164e04fa165ca1af3c901b5",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-28T13:18:58-07:00"
+                    "checked_at": "2026-10-03T21:08:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2451,8 +2405,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-261g",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "271d811c8751a0e3baabd16082a3c767ae9788eef2aaaa1a6475ce7df4c07bc2",
             "notes": "Found by reading the whole document at www.cga.ct.gov.",
@@ -2488,24 +2442,23 @@
                         "excerpt_chars": 3952,
                         "excerpt_opening": "Sec. 47-261g. Electric vehicle charging station in unit parking space or limited common element parking space. (a) As used in this section: (1) \u201cAssociation\u201d, \u201cbylaws\u201d, \u201ccommon elements\u201d, \u201cdeclaration\u201d, \u201cexecutive board\u201d, \u201climited common element\u201d, \u201cpurchaser\u201d, \u201crule\u201d, \u201cunit\u201d and \u201cunit owner\u201d have the same meanings as provided in section 47-202; (2) \u201cElectric vehicle charging station\u201d has the same ",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (d) sets decision timeframes after an owner submits an application for an EV charging station: written acknowledgment within 30 days, written approval or denial within 60 days, and deemed approval if no denial. This is a required decision timeline for an architectural-type request, though"
+                        "topic_match_reason": "Subsection (d) sets decision timeframes after an owner submits an application for an EV charging station: written acknowledgment within 30 days, written approval or denial within 60 days, and deemed approval if no denial. This is a required decision timeline for an architectural-type request, though",
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:49:44-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "271d811c8751a0e3baabd16082a3c767ae9788eef2aaaa1a6475ce7df4c07bc2",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:49:44-07:00"
+                    "checked_at": "2026-10-03T21:08:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2529,8 +2482,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-250",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "notes": "Found by reading the whole document at www.cga.ct.gov.",
@@ -2566,24 +2519,23 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "Sec. 47-250. Meetings. Rules. (a) The following requirements apply to unit owner meetings: (1) An association shall hold a meeting of unit owners annually at a time, date and place stated in or fixed in accordance with the bylaws; (2) An association shall hold a special meeting of unit owners if its president, a majority of the executive board, or unit owners having at least twenty per cent, or an",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 47-250 provides that unit owners get a reasonable opportunity to comment at owner meetings (subsection (a)(4)) and that executive board and committee meetings are open to unit owners except during permitted executive sessions (subsection (b)(1)). This directly covers the right to attend and "
+                        "topic_match_reason": "Section 47-250 provides that unit owners get a reasonable opportunity to comment at owner meetings (subsection (a)(4)) and that executive board and committee meetings are open to unit owners except during permitted executive sessions (subsection (b)(1)). This directly covers the right to attend and ",
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:49:44-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "e44b04b2771539055cd4b91aa089884fd16ae99e7c9bb55bb5e95ebbf1c925ec",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:49:44-07:00"
+                    "checked_at": "2026-10-03T21:08:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2607,8 +2559,8 @@
         {
             "citation": "Conn. Gen. Stat. \u00a7 47-261b",
             "url": "https://www.cga.ct.gov/2023/pub/chap_828.htm",
-            "last_verified": "2026-10-03T20:28:14-07:00",
-            "last_change_check": "2026-10-03T20:28:14-07:00",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "e86e72e6c10113dde0803f1daf9b81edef17ab8d9e89e9b67a7a1d6498ef07a9",
             "notes": "Found by reading the whole document at www.cga.ct.gov.",
@@ -2644,24 +2596,254 @@
                         "excerpt_chars": 487,
                         "excerpt_opening": "Sec. 47-261b. Rules. (a) At least ten days before adopting, amending or repealing any rule, the executive board shall give all unit owners notice of (1) The executive board's intention to adopt, amend or repeal a rule and shall include with such notice the text of the proposed rule or amendment, or the text of the rule proposed to be repealed; and (2) the date on which the executive board will act",
                         "topic_match": "yes",
-                        "topic_match_reason": "Subsection (c) requires associations that adopt architectural/design rules to adopt procedures for approving applications, including a reasonable time within which the association must act after submission and the consequences of failing to act. This addresses the decision timeframe, though it sets "
+                        "topic_match_reason": "Subsection (c) requires associations that adopt architectural/design rules to adopt procedures for approving applications, including a reasonable time within which the association must act after submission and the consequences of failing to act. This addresses the decision timeframe, though it sets ",
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T13:49:44-07:00",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
             "link_content_hash": "e86e72e6c10113dde0803f1daf9b81edef17ab8d9e89e9b67a7a1d6498ef07a9",
             "link_url_status": {
                 "https://www.cga.ct.gov/2023/pub/chap_828.htm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T13:49:44-07:00"
+                    "checked_at": "2026-10-03T21:08:48-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Conn. Gen. Stat. \u00a7 33-1064",
+            "url": "https://www.cga.ct.gov/2025/pub/chap_602.htm",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "7ecf4eb2036402a8111f59ac7eb69d3dc5b0e5665ff69525e4ac427c97e8e2ab",
+            "notes": "Found by reading the whole document at www.cga.ct.gov.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T21:08:26-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsections (b)-(e) of the fetched section set out written ballot rules for member action without a meeting: required ballot contents, quorum and approval thresholds for ballot votes, solicitation requirements, and non-revocation. These are mail/written ballot rules, so the section is relevant to ballot requirements, though it does not mention secret ballots or double envelopes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T21:08:26-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T21:08:26-07:00",
+                        "verified_url": "https://www.cga.ct.gov/2025/pub/chap_602.htm",
+                        "content_hash": "7ecf4eb2036402a8111f59ac7eb69d3dc5b0e5665ff69525e4ac427c97e8e2ab",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Conn. Gen. Stat. \u00a7 33-1064",
+                        "sections_observed": [
+                            "33-1064"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 948,
+                        "excerpt_opening": "Sec. 33-1064. Action without meeting. Validity of actions at meetings not properly called. (a) Any action which, under any provision of sections 33-1000 to 33-1290, inclusive, may be taken at a meeting of members may be taken without a meeting by one or more consents in writing, setting forth the action so taken or to be taken, signed by all of the persons who would be entitled to vote upon such a",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsections (b)-(e) of the fetched section set out written ballot rules for member action without a meeting: required ballot contents, quorum and approval thresholds for ballot votes, solicitation requirements, and non-revocation. These are mail/written ballot rules, so the section is relevant to ba",
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
+            "link_content_hash": "7ecf4eb2036402a8111f59ac7eb69d3dc5b0e5665ff69525e4ac427c97e8e2ab",
+            "link_url_status": {
+                "https://www.cga.ct.gov/2025/pub/chap_602.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T21:08:49-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Conn. Gen. Stat. \u00a7 33-1078",
+            "url": "https://www.cga.ct.gov/2025/pub/chap_602.htm",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "05faa2a0bec4a2317f9ab96b2309d99c255b4f61599b52e8e648e1ce3add568f",
+            "notes": "Found by reading the whole document at www.cga.ct.gov.",
+            "topic_keys": [
+                "election/inspector"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T21:08:26-07:00",
+            "topic_discovery": {
+                "election/inspector": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section, Conn. Gen. Stat. \u00a7 33-1078 on inspectors, covers appointment of inspectors for member meetings, their oath of impartiality, their duties (determining voting power, validating proxies and ballots, counting votes, determining results), and who may serve. This directly matches the topic of the inspector of elections's role, qualifications, and duties."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T21:08:26-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T21:08:26-07:00",
+                        "verified_url": "https://www.cga.ct.gov/2025/pub/chap_602.htm",
+                        "content_hash": "05faa2a0bec4a2317f9ab96b2309d99c255b4f61599b52e8e648e1ce3add568f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Conn. Gen. Stat. \u00a7 33-1078",
+                        "sections_observed": [
+                            "33-1078"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 935,
+                        "excerpt_opening": "Sec. 33-1078. Inspectors. (a) A corporation may appoint one or more inspectors to act at a meeting of members and make a written report of the inspectors' determinations. Each inspector shall take and sign an oath faithfully to execute the duties of inspector with strict impartiality and according to the best of the inspector's ability. (b) The inspectors shall (1) ascertain the number of members ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, Conn. Gen. Stat. \u00a7 33-1078 on inspectors, covers appointment of inspectors for member meetings, their oath of impartiality, their duties (determining voting power, validating proxies and ballots, counting votes, determining results), and who may serve. This directly matches the ",
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
+            "link_content_hash": "05faa2a0bec4a2317f9ab96b2309d99c255b4f61599b52e8e648e1ce3add568f",
+            "link_url_status": {
+                "https://www.cga.ct.gov/2025/pub/chap_602.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T21:08:49-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Conn. Gen. Stat. \u00a7 33-1104",
+            "url": "https://www.cga.ct.gov/2025/pub/chap_602.htm",
+            "last_verified": "2026-10-03T21:18:53-07:00",
+            "last_change_check": "2026-10-03T21:18:53-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "2519b0e5a3a6a75ad62b96539ecca6594be824653479ccbaaad2b2481d63f52f",
+            "notes": "Found by reading the whole document at www.cga.ct.gov.",
+            "topic_keys": [
+                "fiduciary/business_judgment"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-03T21:08:26-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 33-1104 sets the director standards of conduct (good faith, ordinary prudence, reasonable belief in the corporation's best interests), permits reliance on officers, experts, and committees, and provides that a director who complies is not liable. These are the core elements of business judgment protection, and subsection (c) limits that reliance when the director has contrary knowledge. The statute does not use the phrase 'business judgment rule'."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-03T21:08:26-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-03T21:08:26-07:00",
+                        "verified_url": "https://www.cga.ct.gov/2025/pub/chap_602.htm",
+                        "content_hash": "2519b0e5a3a6a75ad62b96539ecca6594be824653479ccbaaad2b2481d63f52f",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Conn. Gen. Stat. \u00a7 33-1104",
+                        "sections_observed": [
+                            "33-1104"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1545,
+                        "excerpt_opening": "Sec. 33-1104. General standards for directors. (a) A director shall discharge his duties as a director, including his duties as a member of a committee: (1) In good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner he reasonably believes to be in the best interests of the corporation. (b) In discharging his duti",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 33-1104 sets the director standards of conduct (good faith, ordinary prudence, reasonable belief in the corporation's best interests), permits reliance on officers, experts, and committees, and provides that a director who complies is not liable. These are the core elements of business judgm",
+                        "last_change_check": "2026-10-03T21:08:38-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-03T21:08:38-07:00",
+            "link_content_hash": "2519b0e5a3a6a75ad62b96539ecca6594be824653479ccbaaad2b2481d63f52f",
+            "link_url_status": {
+                "https://www.cga.ct.gov/2025/pub/chap_602.htm": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-03T21:08:49-07:00"
+                }
+            },
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2839,18 +3021,18 @@
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
-            "citation_proposed": "Conn. Gen. Stat. \u00a7 47-252 (Voting. Proxies. Ballots.)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.cga.ct.gov.",
+            "citation_proposed": "Conn. Gen. Stat. \u00a7 33-1064",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T18:32:42-07:00",
-            "recheck_after": "2026-10-23T18:32:42-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-03T21:08:26-07:00",
+            "recheck_after": "2026-11-02T20:08:26-08:00",
+            "attempts": 2
         },
         "election/candidate_eligibility": {
             "status": "admitted",
@@ -2867,18 +3049,18 @@
             "attempts": 1
         },
         "election/inspector": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Connecticut's Common Interest Ownership Act (Conn. Gen. Stat. Chapter 828) contains the governing provisions on unit owner voting, proxies, and ballots at Conn. Gen. Stat. \u00a7 47-252, which sets requirements for meeting/ballot voting procedures, proxy execution, and vote tabulation. Retrieved text of \u00a7 47-252 (multiple years, including the official CGA supplement at cga.ct.gov/2024/sup/chap_828.htm and Justia mirrors) shows detailed rules on how ballots must be delivered, what they must contain, and how votes are counted, but none of the retrieved language creates, names, or defines a role of 'inspector of elections,' nor does it impose qualifications for such a person, require an independent/neutral third party to conduct or certify the vote, or address custody/retention of ballots by an inspector. No other CIOA section (e.g., 47-244, 47-245, 47-250, 47-251) or Condominium Act section (47-80, Chapter 825) located in these searches addresses an election-inspector role either. Based on the sections actually retrieved, Connecticut's statutory scheme for common interest communities does not appear to impose the specific 'inspector of elections' duty described in this topic; it instead relies on the association's own bylaw-based procedures for conducting and counting ballots under \u00a7 47-252.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.cga.ct.gov.",
+            "citation_proposed": "Conn. Gen. Stat. \u00a7 33-1078",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T18:33:49-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-03T21:08:26-07:00",
+            "recheck_after": "2026-11-02T20:08:26-08:00",
+            "attempts": 2
         },
         "election/quorum": {
             "status": "admitted",
@@ -2965,18 +3147,18 @@
             "attempts": 1
         },
         "fiduciary/business_judgment": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Conn. Gen. Stat. \u00a7 47-245(a)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.cga.ct.gov.",
+            "citation_proposed": "Conn. Gen. Stat. \u00a7 33-1104",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-23T18:37:05-07:00",
-            "recheck_after": "2026-10-23T18:37:05-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-03T21:08:26-07:00",
+            "recheck_after": "2026-11-02T20:08:26-08:00",
+            "attempts": 2
         },
         "fiduciary/due_diligence": {
             "status": "admitted",
@@ -3184,7 +3366,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-09-29T19:08:43-07:00",
+        "checked_at": "2026-10-03T21:01:10-07:00",
         "healthy": true
     },
     "topic_basis": {
