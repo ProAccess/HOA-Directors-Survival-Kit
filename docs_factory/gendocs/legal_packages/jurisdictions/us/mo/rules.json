@@ -152,6 +152,8 @@
                     "checked_at": "2026-10-02T20:25:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T22:34:46-07:00",
             "admission_rejected_by": "auto_repair",
@@ -416,6 +418,8 @@
                     "checked_at": "2026-10-02T20:25:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -508,6 +512,8 @@
                     "checked_at": "2026-10-02T20:25:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -639,6 +645,8 @@
                     "checked_at": "2026-10-02T20:25:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -826,6 +834,8 @@
                     "checked_at": "2026-10-02T20:25:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -918,6 +928,8 @@
                     "checked_at": "2026-10-02T20:25:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1050,6 +1062,8 @@
                     "checked_at": "2026-10-02T20:25:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1146,6 +1160,8 @@
                     "checked_at": "2026-10-02T20:25:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1167,97 +1183,6 @@
                 "found": [
                     "Mo. Rev. Stat. \u00a7 448.3-102(11) (Powers of unit owners' association)"
                 ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Mo. Rev. Stat. \u00a7 355.426 (Liability for unlawful distribution), subsection 3. It lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel or CPAs, or board committees.",
-            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.426",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "a1c1ffbdd70988340d9f729790acd7e1fa0ec65e568437005df4ef86ed6bc622",
-            "notes": "Missouri's Nonprofit Corporation Law, ch. 355, seems to have no general standard-of-care or duty-of-inquiry section for directors. In my results, \u00a7 355.416 is titled 'Director's conflict of interest', not 'General standards for directors'. I did not retrieve the full text of \u00a7 355.416. Section 355.426 is the closest provision I retrieved. Subsection 3 allows reliance on information prepared by officers or employees, legal counsel or CPAs, or a board committee. The retrieved text of subsection 3 was cut off after the committee item. It applies only to liability for unlawful distributions, and I found no general requirement to investigate or make informed decisions. Whether a given HOA is covered depends on its being incorporated under ch. 355. HOAs are often nonprofit corporations, but I did not verify that here.",
-            "topic_keys": [
-                "fiduciary/due_diligence"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.5,
-            "discovered_at": "2026-09-30T22:37:44-07:00",
-            "topic_discovery": {
-                "fiduciary/due_diligence": {
-                    "confidence": 0.5,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:37:44-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:37:44-07:00",
-                        "verified_url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.426",
-                        "content_hash": "a1c1ffbdd70988340d9f729790acd7e1fa0ec65e568437005df4ef86ed6bc622",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "RSMo \u00a7 355.426 (Missouri Nonprofit Corporation Law) \u2013 Liability for unlawful distribution; subsection 3 lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel or CPAs, and board committees",
-                        "sections_observed": [
-                            "355.426"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2150,
-                        "excerpt_opening": "355.426. Liability for unlawful distribution. - 1. Except in reliance on information described in subsection 3 of this section, a director who votes for or assents to a distribution made in violation of this chapter is personally liable to the corporation for the amount of the distribution that exceeds what could have been distributed without violating this chapter. 2. A director held liable for a",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Subsection 3 of the fetched section lets a director rely on information, opinions, reports, or statements from officers, employees, and counsel when discharging duties. This ties to informed decision-making and due diligence, though the section is framed around unlawful distributions."
-                    },
-                    "candidates": [
-                        {
-                            "host": "revisor.mo.gov",
-                            "origin": "official_pattern",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:37:44-07:00",
-            "link_content_hash": "a1c1ffbdd70988340d9f729790acd7e1fa0ec65e568437005df4ef86ed6bc622",
-            "link_url_status": {
-                "https://revisor.mo.gov/main/OneSection.aspx?section=355.426": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:37:44-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: RSMo \u00a7 355.426 (Missouri Nonprofit Corporation Law) \u2013 Liability for unlawful distribution; subsection 3 lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel or CPAs, and board committees.",
-            "admission_rejected_at": "2026-09-30T22:37:46-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "fiduciary/due_diligence": "2026-09-30T22:37:45-07:00"
-                }
             },
             "admission_replaced": null,
             "folded_into": null,
@@ -1328,6 +1253,8 @@
                     "checked_at": "2026-10-02T20:25:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1420,6 +1347,8 @@
                     "checked_at": "2026-10-02T20:25:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1603,6 +1532,8 @@
                     "checked_at": "2026-10-02T20:25:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1786,6 +1717,8 @@
                     "checked_at": "2026-10-02T20:25:13-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2028,6 +1961,8 @@
                     "checked_at": "2026-10-02T20:25:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2120,6 +2055,8 @@
                     "checked_at": "2026-10-02T20:25:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2212,6 +2149,8 @@
                     "checked_at": "2026-10-02T20:25:14-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2304,6 +2243,8 @@
                     "checked_at": "2026-10-02T20:25:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2395,6 +2336,8 @@
                     "checked_at": "2026-10-02T20:25:15-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2487,6 +2430,8 @@
                     "checked_at": "2026-10-02T20:25:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2579,6 +2524,8 @@
                     "checked_at": "2026-10-02T20:25:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2671,6 +2618,8 @@
                     "checked_at": "2026-10-02T20:25:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2763,6 +2712,8 @@
                     "checked_at": "2026-10-02T20:25:16-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2855,6 +2806,8 @@
                     "checked_at": "2026-10-02T20:25:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2947,6 +2900,8 @@
                     "checked_at": "2026-10-02T20:25:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3039,6 +2994,8 @@
                     "checked_at": "2026-10-02T20:25:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3138,6 +3095,8 @@
                     "checked_at": "2026-10-02T20:25:18-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

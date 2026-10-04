@@ -72,6 +72,8 @@
                     "checked_at": "2026-10-02T20:14:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -158,6 +160,8 @@
                     "checked_at": "2026-10-02T20:14:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -283,6 +287,8 @@
                     "checked_at": "2026-10-02T20:14:32-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -372,6 +378,8 @@
                     "checked_at": "2026-10-02T20:14:32-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -458,6 +466,8 @@
                     "checked_at": "2026-10-02T20:14:33-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -584,6 +594,8 @@
                     "checked_at": "2026-10-02T20:14:33-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -713,6 +725,8 @@
                     "checked_at": "2026-10-02T20:14:34-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -733,96 +747,6 @@
                 "outcome": "all_subjects_confirmed"
             },
             "repair_checked": [],
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
-            "citation": "La. R.S. 9:1124.107 (Louisiana Condominium Act) \u2013 Resales of units",
-            "url": "https://legis.la.gov/legis/Law.aspx?d=106586",
-            "last_verified": "2026-10-02T20:24:40-07:00",
-            "last_change_check": "2026-10-02T20:24:40-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
-            "notes": "The resale rule is in the Condominium Act. On a resale by a non-declarant owner, the owner must give the purchaser the declaration (without plats and plans), the association's articles or creating documents, and the bylaws. The owner must also give a certificate before the purchase contract is signed, or otherwise before conveyance. The certificate has eight items: current common expense assessments, approved capital expenditures, reserves, the latest financial statements, the budget, unsatisfied judgments and pending suits, insurance coverage, and any ground lease term. The association must furnish the certificate within ten days after the owner's request. The contract is voidable by the purchaser until the certificate is provided and for five days after, or until conveyance if that comes first. The retrieved text of Subsection C was cut off after the words \"five days\", so the \"or until conveyance, whichever first occurs\" wording comes from the LawPrint page. R.S. 9:1123.102(12) lets the association charge reasonable fees for resale certificates, but I saw that only on a Justia snippet. Separately, R.S. 9:1146(D) requires a statement of unpaid assessments within ten business days of a written request. I did not find an equivalent resale-document package for planned communities and HOAs in the Planned Community Act (R.S. 9:1141.1 et seq.), but I did not check every section of that Act.",
-            "topic_keys": [
-                "disclosures/resale_disclosure"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.85,
-            "discovered_at": "2026-09-30T18:43:23-07:00",
-            "topic_discovery": {
-                "disclosures/resale_disclosure": {
-                    "confidence": 0.85,
-                    "reasons": [
-                        "Cited section located on the retrieved official page."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T18:43:23-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T18:43:23-07:00",
-                        "verified_url": "https://legis.la.gov/legis/Law.aspx?d=106586",
-                        "content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "La. R.S. 9:1124.107 (Louisiana Condominium Act) \u2014 Resales of units",
-                        "sections_observed": [
-                            "1124.107"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2007,
-                        "excerpt_opening": "\u00a71124.107. Resales of units A. In the event of a resale of a unit by a unit owner other than a declarant, the unit owner shall furnish to a purchaser before execution of any contract to purchase a unit, or otherwise before conveyance, a copy of the declaration other than plats and plans, the articles of incorporation or documents creating the association, the bylaws, and a certificate containing: ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, La. R.S. 9:1124.107, governs resales of units and lists the documents a selling owner must give a purchaser (declaration, bylaws, articles, and a certificate with assessments, reserves, budget, financial statements, judgments, and insurance)."
-                    },
-                    "candidates": [
-                        {
-                            "host": "legis.la.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:43:23-07:00",
-            "link_content_hash": "520d34b20c921f6b84290a85f4522199ae87b629246fb75b76b10055d559a71b",
-            "link_url_status": {
-                "https://legis.la.gov/legis/Law.aspx?d=106586": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:43:23-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: La. R.S. 9:1124.107 (Louisiana Condominium Act) \u2014 Resales of units.",
-            "admission_rejected_at": "2026-09-30T18:43:25-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "disclosures/resale_disclosure": "2026-09-30T18:43:24-07:00"
-                }
-            },
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
@@ -893,6 +817,8 @@
                     "checked_at": "2026-10-02T20:14:34-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -979,6 +905,8 @@
                     "checked_at": "2026-10-02T20:14:35-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1064,6 +992,8 @@
                     "checked_at": "2026-10-02T20:14:35-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1230,6 +1160,8 @@
                     "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1565,6 +1497,8 @@
                     "checked_at": "2026-10-02T20:14:20-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1751,6 +1685,8 @@
                     "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1842,6 +1778,8 @@
                     "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1933,6 +1871,8 @@
                     "checked_at": "2026-10-02T20:14:36-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2018,6 +1958,8 @@
                     "checked_at": "2026-10-02T20:14:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2195,6 +2137,8 @@
                     "checked_at": "2026-10-02T20:14:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:46:26-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2284,6 +2228,8 @@
                     "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2461,6 +2407,8 @@
                     "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2551,6 +2499,8 @@
                     "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2642,6 +2592,8 @@
                     "checked_at": "2026-10-02T20:14:38-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2740,6 +2692,8 @@
                     "checked_at": "2026-10-02T20:14:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T19:15:18-07:00",
             "admission_rejected_by": "auto_repair",
@@ -3035,6 +2989,8 @@
                     "checked_at": "2026-10-02T20:14:39-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

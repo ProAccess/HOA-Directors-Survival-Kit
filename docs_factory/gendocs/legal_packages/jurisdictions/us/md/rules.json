@@ -244,6 +244,8 @@
                     "checked_at": "2026-10-02T19:21:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -694,96 +696,6 @@
             "repair_checked": {
                 "searched": {
                     "disclosures/general_disclosures": "2026-09-30T20:44:57-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
-            "citation": "Md. Code, Real Property \u00a7 11B-106 (Maryland Homeowners Association Act, contract of sale disclosures by vendor of a lot)",
-            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-106",
-            "last_verified": "2026-10-02T19:30:35-07:00",
-            "last_change_check": "2026-10-02T19:30:35-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "5054bafcfc00b627f73e7b8d3dd6e863cdf3899be79a33e999d56bb232f5b6a5",
-            "notes": "The retrieved hopb.co page for Title 11B lists a \u00a711B-106 anchor, but its title was blank in the index I saw. I did not retrieve the full text of \u00a711B-106, so I could not read it directly. Search snippets from that page show vendor and depository disclosure language that fits \u00a711B-106: the association may direct the vendor to get information from the depository, and need not supply a vendor with certain information. The same page lists \u00a711B-108 (cancellation of contract) and \u00a711B-112 and \u00a711B-113 (books and records and the depository) as related sections. The sale-by-lot-owner disclosure duty for HOAs most likely sits in \u00a711B-106, but confirm on the page itself. Condominium resales are covered separately by \u00a711-135, and cooperatives by Corporations and Associations Title 5, Subtitle 6B. The URL is a title-level page with a section anchor, not a stand-alone section page.",
-            "topic_keys": [
-                "disclosures/resale_disclosure"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-09-30T20:45:35-07:00",
-            "topic_discovery": {
-                "disclosures/resale_disclosure": {
-                    "confidence": 0.55,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T20:45:35-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T20:45:35-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-106",
-                        "content_hash": "5054bafcfc00b627f73e7b8d3dd6e863cdf3899be79a33e999d56bb232f5b6a5",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Md. Code, Real Property \u00a7 11B-106 (Maryland Homeowners Association Act, resale of lots)",
-                        "sections_observed": [
-                            "11B-106"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3984,
-                        "excerpt_opening": "\u00a7 11B-106 Resale of lot; initial sale of lot in development containing 12 or fewer lots (a) A contract for the resale of a lot within a development, or for the initial sale of a lot within a development containing 12 or fewer lots, to a member of the public who intends to occupy or rent the lot for residential purposes, is not enforceable by the vendor unless: (1) The purchaser is given, on or bef",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 11B-106 governs resale of lots in a Maryland homeowners association development, requiring the vendor to give the purchaser specified disclosures and a conspicuous notice in the sales contract. This is the resale disclosure topic."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.hopb.co",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:45:35-07:00",
-            "link_content_hash": "5054bafcfc00b627f73e7b8d3dd6e863cdf3899be79a33e999d56bb232f5b6a5",
-            "link_url_status": {
-                "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-106": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:45:35-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-106 (Maryland Homeowners Association Act, resale of lots).",
-            "admission_rejected_at": "2026-09-30T20:45:36-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "disclosures/resale_disclosure": "2026-09-30T20:45:35-07:00"
                 }
             },
             "admission_replaced": null,
@@ -1387,96 +1299,6 @@
             "authority_tier": "secondary"
         },
         {
-            "citation": "Md. Code, Real Property \u00a7 11B-113.6 \u2014 Attendance at virtual meetings; attendees deemed present; voting and ballots; technical linking difficulties not invalidating",
-            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-113-6",
-            "last_verified": "2026-10-02T19:30:35-07:00",
-            "last_change_check": "2026-10-02T19:30:35-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "d6623db3da28fccb4a45c2a8e32605ed2ef305af4372ed2074eea28c9274c0b9",
-            "notes": "I retrieved the HOPB page for the Maryland Homeowners Association Act (Real Property Title 11B). The search results showed this section's heading and its anchor link, but not the operative text, so I did not verify the detailed requirements. The suggested query pointed to Corporations and Associations Title 5, Subtitle 6B, which covers cooperative housing corporations. The matching cooperative section is \u00a7 5-6B-25.1 (Virtual meetings authorized). I did not retrieve that section's text. I chose \u00a7 11B-113.6 because the topic concerns homeowners associations. The condominium equivalent is Real Property \u00a7 11-139.3. The URL is a single full-text page for the whole Act, with an anchor to this section.",
-            "topic_keys": [
-                "meetings/virtual_meetings"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.7,
-            "discovered_at": "2026-09-30T20:46:03-07:00",
-            "topic_discovery": {
-                "meetings/virtual_meetings": {
-                    "confidence": 0.7,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T20:46:03-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T20:46:03-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-113-6",
-                        "content_hash": "d6623db3da28fccb4a45c2a8e32605ed2ef305af4372ed2074eea28c9274c0b9",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Md. Code, Real Property \u00a7 11B-113.6 (Attendance at virtual meetings - Attendees deemed present - Voting and ballots - Technical linking difficulties not invalidating)",
-                        "sections_observed": [
-                            "11B-113.6"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2572,
-                        "excerpt_opening": "\u00a7 11B-113.6 Attendance at virtual meetings - Attendees deemed present - Voting and ballots - Technical linking difficulties not invalidating (a) (1) Notwithstanding language contained in the governing documents of the homeowners association, the governing body may authorize meetings of the homeowners association, the governing body, or a committee of the homeowners association to be conducted or a",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, Md. Real Property \u00a7 11B-113.6, directly governs virtual meetings of homeowners associations. It covers authority to hold meetings by electronic means, notice requirements, and attendees being deemed present."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.hopb.co",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:46:03-07:00",
-            "link_content_hash": "d6623db3da28fccb4a45c2a8e32605ed2ef305af4372ed2074eea28c9274c0b9",
-            "link_url_status": {
-                "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-113-6": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:46:03-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-113.6 (Attendance at virtual meetings - Attendees deemed present - Voting and ballots - Technical linking difficulties not invalidating).",
-            "admission_rejected_at": "2026-09-30T20:46:03-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "meetings/virtual_meetings": "2026-09-30T20:46:03-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
             "citation": "Md. Code, Real Property \u00a7 11B-112.3 (Reserve study of homeowners association common areas - Criteria)",
             "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-3",
             "last_verified": "2026-10-02T19:30:35-07:00",
@@ -1582,6 +1404,8 @@
                     "checked_at": "2026-10-02T19:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1678,6 +1502,8 @@
                     "checked_at": "2026-10-02T19:21:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1699,256 +1525,6 @@
                 "found": [
                     "Md. Code, Real Property \u00a7 11B-116 (Amendment of governing document)"
                 ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
-            "citation": "Real Property \u00a7 11B-112.2",
-            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-2",
-            "last_verified": "2026-10-02T19:30:35-07:00",
-            "last_change_check": "2026-10-02T19:30:35-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "80e5f3d032944a01c896d0ea71daa60e59fd7f83980a221082ae347722a6345d",
-            "notes": "Narrowed on 2026-09-30 from: Md. Code, Real Property \u00a7 11B-112.2 (Annual budget) \u2014 The suggested query pointed to Corporations and Associations Title 5, Subtitle 6B. That subtitle covers cooperative housing corporations, not HOAs. Maryland HOAs are governed by the Homeowners Association Act, Real Property Title 11B (\u00a7\u00a7 11B-101 to 11B-119), which hopb.co reproduces on a single page. My searches only returned that page's table of contents and metadata. I did not see the body text of \u00a7 11B-112.2 or any other section. I chose \u00a7 11B-112.2 because its heading is 'Annual budget', and it is the likeliest home for budget-linked assessment notice. That choice rests on the heading alone. It is unverified, which is why governs_topic is 'partial' and confidence is low. The other candidate is \u00a7 11B-117, 'Liability for homeowners association assessments and charges on lots' (https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-117). Also relevant are \u00a7 11B-112.1 (late charges) and \u00a7 11B-113.1 (electronic transmission of notice). The URL is a section anchor within the full Title 11B page, not a standalone section page. The condominium equivalent is \u00a7 11-110, which is outside the HOA scope. The text should be checked on the page before relying on it.",
-            "topic_keys": [
-                "assessments/general_and_notices",
-                "assessments/regular_assessment_procedures"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.4,
-            "discovered_at": "2026-09-30T20:47:05-07:00",
-            "topic_discovery": {
-                "assessments/general_and_notices": {
-                    "confidence": 0.4,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T20:47:05-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T20:47:05-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-2",
-                        "content_hash": "80e5f3d032944a01c896d0ea71daa60e59fd7f83980a221082ae347722a6345d",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Md. Code, Real Property \u00a7 11B-112.2 (Annual budget), Maryland Homeowners Association Act",
-                        "sections_observed": [
-                            "11B-112.2"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3989,
-                        "excerpt_opening": "\u00a7 11B-112.2 Annual budget (a) This section applies only to a homeowners association that has responsibility under its declaration for maintaining and repairing common areas. (b) (1) The board of directors or other governing body of a homeowners association shall cause to be prepared and submitted to the lot owners an annual proposed budget at least 30 days before its adoption. (2) The annual propo",
-                        "topic_match": "uncertain",
-                        "topic_match_reason": "The section covers the annual budget, including a 30-day advance notice to lot owners and the reserve items that budgeted assessments fund. It does not directly address the purpose of assessments or assessment notice requirements. The fetched text is also truncated, so it does not clearly cover the "
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.hopb.co",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                },
-                "assessments/regular_assessment_procedures": {
-                    "confidence": 0.5,
-                    "reasons": [
-                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T20:42:31-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T20:42:31-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-2",
-                        "content_hash": "80e5f3d032944a01c896d0ea71daa60e59fd7f83980a221082ae347722a6345d",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Real Property \u00a7 11B-112.2",
-                        "sections_observed": [
-                            "11B-112.2"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3989,
-                        "excerpt_opening": "\u00a7 11B-112.2 Annual budget (a) This section applies only to a homeowners association that has responsibility under its declaration for maintaining and repairing common areas. (b) (1) The board of directors or other governing body of a homeowners association shall cause to be prepared and submitted to the lot owners an annual proposed budget at least 30 days before its adoption. (2) The annual propo",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Md. Real Prop. \u00a7 11B-112.2 governs the annual HOA budget: board preparation, 30-day owner notice before adoption, required line items including reserves, and hardship votes. This is the core process for setting annual regular assessments. The text shown has no dues-increase percentage cap or owner-v"
-                    },
-                    "candidates": []
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:47:05-07:00",
-            "link_content_hash": "80e5f3d032944a01c896d0ea71daa60e59fd7f83980a221082ae347722a6345d",
-            "link_url_status": {
-                "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-112-2": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:47:05-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-112.2 (Annual budget), Maryland Homeowners Association Act.",
-            "admission_rejected_at": "2026-09-30T20:47:05-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": {
-                "version": 1,
-                "at": "2026-09-30T20:42:31-07:00",
-                "outcome": "created_by_split"
-            },
-            "repair_checked": {
-                "searched": {
-                    "assessments/general_and_notices": "2026-09-30T20:47:05-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
-            "citation": "Real Property \u00a7 11B-118",
-            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-118",
-            "last_verified": "2026-10-02T19:30:35-07:00",
-            "last_change_check": "2026-10-02T19:30:35-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "694984ee34e7712103406a9c965529522aaf3d2fe375b91708195ae8bd5ce82b",
-            "notes": "Narrowed on 2026-09-30 from: Md. Code, Real Property \u00a7 11B-118 (Elections of governing body of homeowners association), Maryland Homeowners Association Act, Title 11B \u2014 The page I retrieved is hopb.co's full-text page for Real Property Title 11B. The search excerpts showed only the section index, where \u00a7 11B-118 is listed as the elections provision, and not the section's own text. I could not check whether it covers secret ballots, double envelopes or mail ballots. The excerpts also don't show whether it applies to every HOA or only some. The URL is a section anchor on the Title 11B page, not a standalone section page. I found no search result confirming a double-envelope rule. Related sections listed in the index are \u00a7 11B-113.2 (electronic transmission of votes or proxies) and \u00a7 11B-113.6 (virtual meetings, voting and ballots). hopb.co is a commercial site, not the official code. Cooperative housing corporations fall under Corporations and Associations Title 5, Subtitle 6B, not Title 11B. I did not retrieve that subtitle.",
-            "topic_keys": [
-                "election/ballot_requirements",
-                "election/inspector"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.4,
-            "discovered_at": "2026-09-30T20:47:50-07:00",
-            "topic_discovery": {
-                "election/ballot_requirements": {
-                    "confidence": 0.4,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T20:47:50-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T20:47:50-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-118",
-                        "content_hash": "694984ee34e7712103406a9c965529522aaf3d2fe375b91708195ae8bd5ce82b",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Md. Code, Real Property \u00a7 11B-118 (Elections of governing body of homeowners association)",
-                        "sections_observed": [
-                            "11B-118"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1673,
-                        "excerpt_opening": "\u00a7 11B-118 Elections of governing body of homeowners association (a) (1) Elections for the governing body of a homeowners association, including the collection and counting of ballots and the certifying of results, shall be conducted by independent parties who: (i) Are not candidates for positions on the governing body of the homeowners association in that election; and (ii) Do not have a conflict ",
-                        "topic_match": "uncertain",
-                        "topic_match_reason": ""
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.hopb.co",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                },
-                "election/inspector": {
-                    "confidence": 0.3,
-                    "reasons": [
-                        "Narrowed from a source filed under subjects never checked against its text; this section was confirmed on its page and addresses this subject."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T20:42:55-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T20:42:55-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-118",
-                        "content_hash": "694984ee34e7712103406a9c965529522aaf3d2fe375b91708195ae8bd5ce82b",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Real Property \u00a7 11B-118",
-                        "sections_observed": [
-                            "11B-118"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1673,
-                        "excerpt_opening": "\u00a7 11B-118 Elections of governing body of homeowners association (a) (1) Elections for the governing body of a homeowners association, including the collection and counting of ballots and the certifying of results, shall be conducted by independent parties who: (i) Are not candidates for positions on the governing body of the homeowners association in that election; and (ii) Do not have a conflict ",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The section sets out who may conduct HOA elections (independent parties), their qualifications (not candidates, no conflict of interest, lot owner conditions), and duties (fair process, accountability, counting and certifying results). This is the substance of an inspector of elections role, althoug"
-                    },
-                    "candidates": []
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T20:47:50-07:00",
-            "link_content_hash": "694984ee34e7712103406a9c965529522aaf3d2fe375b91708195ae8bd5ce82b",
-            "link_url_status": {
-                "https://www.hopb.co/maryland-homeowners-association-act-title-11b#s11b-118": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T20:47:50-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-118 (Elections of governing body of homeowners association).",
-            "admission_rejected_at": "2026-09-30T20:47:50-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": {
-                "version": 1,
-                "at": "2026-09-30T20:42:55-07:00",
-                "outcome": "created_by_split"
-            },
-            "repair_checked": {
-                "searched": {
-                    "election/ballot_requirements": "2026-09-30T20:47:50-07:00"
-                }
             },
             "admission_replaced": null,
             "folded_into": null,
@@ -2073,6 +1649,8 @@
                     "checked_at": "2026-10-02T19:21:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:48:28-07:00",
             "admission_rejected_by": "auto_repair",
@@ -2168,6 +1746,8 @@
                     "checked_at": "2026-10-02T19:21:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2385,6 +1965,8 @@
                     "checked_at": "2026-10-02T19:21:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2535,6 +2117,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2685,6 +2269,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2807,103 +2393,6 @@
             "repair_checked": {
                 "searched": {
                     "corp_structure/governing_hierarchy": "2026-09-30T21:10:00-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
-            "citation": "Md. Code, Real Property \u00a7 11B-106 (Maryland Homeowners Association Act, resale of lots: vendor disclosure to purchaser)",
-            "url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b",
-            "last_verified": "2026-10-02T19:30:35-07:00",
-            "last_change_check": "2026-10-02T19:30:35-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "5054bafcfc00b627f73e7b8d3dd6e863cdf3899be79a33e999d56bb232f5b6a5",
-            "notes": "The retrieved hopb.co page reproduces Real Property Title 11B in full. Its section list has an anchor for \u00a711B-106 (the section heading was not displayed in the snippet). A retrieved excerpt says the association may direct the vendor to get disclosure information from the depository, and that the association may not be required to supply the vendor with certain information. That is consistent with the resale-disclosure duty, but I did not see the full \u00a711B-106 text, so the section identification rests partly on my own knowledge of the Act. \u00a711B-108 (cancellation of contract) is related. The suggested query's reference to Corporations and Associations Title 5, Subtitle 6B is wrong for HOAs, since that subtitle covers cooperative housing corporations. For condominiums the resale provision is \u00a711-135.",
-            "topic_keys": [
-                "disclosures/resale_disclosure"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-09-30T21:10:19-07:00",
-            "topic_discovery": {
-                "disclosures/resale_disclosure": {
-                    "confidence": 0.55,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (www.hopb.co), which is admitted as a fallback and can be upgraded when an official page becomes reachable."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T21:10:19-07:00",
-                    "coverage": "full",
-                    "governs_topic": "yes",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T21:10:19-07:00",
-                        "verified_url": "https://www.hopb.co/maryland-homeowners-association-act-title-11b",
-                        "content_hash": "5054bafcfc00b627f73e7b8d3dd6e863cdf3899be79a33e999d56bb232f5b6a5",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Md. Code, Real Property \u00a7 11B-106 (Maryland Homeowners Association Act, resale of lots)",
-                        "sections_observed": [
-                            "11B-106"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3984,
-                        "excerpt_opening": "\u00a7 11B-106 Resale of lot; initial sale of lot in development containing 12 or fewer lots (a) A contract for the resale of a lot within a development, or for the initial sale of a lot within a development containing 12 or fewer lots, to a member of the public who intends to occupy or rent the lot for residential purposes, is not enforceable by the vendor unless: (1) The purchaser is given, on or bef",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section, Md. Code Real Property \u00a7 11B-106, governs resale of lots and requires the vendor to give the purchaser specified disclosures (and amendments) for the contract to be enforceable. This matches the topic of documents required at resale."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.hopb.co",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
-                        },
-                        {
-                            "host": "www.hopb.co",
-                            "origin": "search_result",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T21:10:19-07:00",
-            "link_content_hash": "5054bafcfc00b627f73e7b8d3dd6e863cdf3899be79a33e999d56bb232f5b6a5",
-            "link_url_status": {
-                "https://www.hopb.co/maryland-homeowners-association-act-title-11b": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T21:10:19-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Md. Code, Real Property \u00a7 11B-106 (Maryland Homeowners Association Act, resale of lots).",
-            "admission_rejected_at": "2026-09-30T21:10:20-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "disclosures/resale_disclosure": "2026-09-30T21:10:19-07:00"
                 }
             },
             "admission_replaced": null,
@@ -3065,6 +2554,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3142,6 +2633,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3219,6 +2712,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3296,6 +2791,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3486,6 +2983,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3563,6 +3062,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3671,6 +3172,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3752,6 +3255,8 @@
                     "checked_at": "2026-10-02T19:21:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

@@ -7,167 +7,6 @@
     "next_review_due": "2028-01-01",
     "sources": [
         {
-            "citation": "Tenn. Code Ann. \u00a7 66-27-311 (Tennessee Condominium Act of 2008 \u2013 Alterations of units)",
-            "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "c53f465c6bb58da0886b82dc01f47623ebb8af3841a87b72069acaad3c6377d8",
-            "notes": "Subject to the declaration and other law, a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or any other part of the condominium without the association's permission (subdivision (2)). This is the only statutory basis I found for architectural approval authority. It is limited to condominiums. By \u00a7 66-27-202, Parts 2-5 apply to condominiums created after Jan. 1, 2009. The retrieved text of \u00a7 66-27-202 lists the sections that also reach older condominiums, and \u00a7 66-27-311 is not in that list. Tennessee has no general statute giving architectural review authority to single-family or planned-community HOAs, so that authority comes from the recorded declaration or covenants. A secondary source (hoaweekly.com) says there is no statutory architectural mandate beyond the declaration. I retrieved the section only from Justia, a code publisher. I did not retrieve the official Tennessee code site (Lexis), so the Justia page may not reflect the very latest amendments.",
-            "topic_keys": [
-                "architectural/approval_authority"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-10-01T16:36:34-07:00",
-            "topic_discovery": {
-                "architectural/approval_authority": {
-                    "confidence": 0.55,
-                    "reasons": [
-                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (communityassociations.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-10-01T16:36:34-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-10-01T16:36:34-07:00",
-                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
-                        "content_hash": "c53f465c6bb58da0886b82dc01f47623ebb8af3841a87b72069acaad3c6377d8",
-                        "method": "section_containment",
-                        "authority_tier": "secondary",
-                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-311 (Alterations of units), Tennessee Condominium Act of 2008",
-                        "sections_observed": [
-                            "66-27-311"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "786 days ago",
-                        "excerpt_chars": 1146,
-                        "excerpt_opening": "\u00a7 66-27-311. Alterations of Units Subject to the declaration and other law, a unit owner: May make any improvements or alterations to the unit owner\u2019s unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; May not change the appearance of the common elements, or the exterior appearance of a unit or any other portion of the co",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The fetched section states that a unit owner may not change the appearance of common elements or the exterior appearance of a unit without the association's permission. This is a statutory basis for the association's architectural approval authority, though it is limited to condominiums."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.capitol.tn.gov",
-                            "origin": "search_result",
-                            "tier": "",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
-                        },
-                        {
-                            "host": "capitol.tn.gov",
-                            "origin": "search_result",
-                            "tier": "",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
-                        },
-                        {
-                            "host": "www.tn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.capitol.tn.gov",
-                            "origin": "search_result",
-                            "tier": "",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
-                        },
-                        {
-                            "host": "www.capitol.tn.gov",
-                            "origin": "search_result",
-                            "tier": "",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
-                        },
-                        {
-                            "host": "law.justia.com",
-                            "origin": "model_choice",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "law.justia.com",
-                            "origin": "model_alternate",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "codes.findlaw.com",
-                            "origin": "search_result",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "law.justia.com",
-                            "origin": "search_result",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "law.justia.com",
-                            "origin": "search_result",
-                            "tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "host": "communityassociations.law",
-                            "origin": "search_result",
-                            "tier": "secondary",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-01T16:36:34-07:00",
-            "link_content_hash": "c53f465c6bb58da0886b82dc01f47623ebb8af3841a87b72069acaad3c6377d8",
-            "link_url_status": {
-                "https://communityassociations.law/tennessee-condominium-act/": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-01T16:36:34-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Tenn. Code Ann. \u00a7 66-27-311 (Alterations of units), Tennessee Condominium Act of 2008.",
-            "admission_rejected_at": "2026-10-01T16:36:34-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "architectural/approval_authority": "2026-10-01T16:36:34-07:00"
-                }
-            },
-            "admission_replaced": true,
-            "folded_into": null,
-            "authority_tier": "secondary"
-        },
-        {
             "citation": "Tenn. Code Ann. \u00a7 66-27-311(2) (Tennessee Condominium Act of 2008, Alterations of units)",
             "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
             "last_verified": "2026-10-02T21:21:42-07:00",
@@ -269,6 +108,8 @@
                     "checked_at": "2026-10-02T21:15:35-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -425,6 +266,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -537,6 +380,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -673,6 +518,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -836,6 +683,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -965,6 +814,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1063,6 +914,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1140,6 +993,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1221,6 +1076,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1302,6 +1159,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1441,6 +1300,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1522,6 +1383,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1599,6 +1462,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1727,6 +1592,8 @@
                     "checked_at": "2026-10-02T21:15:37-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",

@@ -71,6 +71,8 @@
                     "checked_at": "2026-10-02T19:57:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -235,6 +237,8 @@
                     "checked_at": "2026-10-02T19:57:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -456,6 +460,8 @@
                     "checked_at": "2026-10-02T19:57:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -581,6 +587,8 @@
                     "checked_at": "2026-10-02T19:57:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -671,6 +679,8 @@
                     "checked_at": "2026-10-02T19:57:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -757,6 +767,8 @@
                     "checked_at": "2026-10-02T19:57:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -843,6 +855,8 @@
                     "checked_at": "2026-10-02T19:57:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -928,6 +942,8 @@
                     "checked_at": "2026-10-02T19:57:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1014,6 +1030,8 @@
                     "checked_at": "2026-10-02T19:57:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1100,6 +1118,8 @@
                     "checked_at": "2026-10-02T19:57:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1225,6 +1245,8 @@
                     "checked_at": "2026-10-02T19:57:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1334,97 +1356,6 @@
             "repair_checked": {
                 "searched": {
                     "fiduciary/due_diligence": "2026-09-30T18:23:27-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
-            "citation": "K.S.A. 17-6304 (Kansas General Corporation Code), Financial interest of officer or director in corporate transaction; effect; quorum",
-            "url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0004.html",
-            "last_verified": "2026-10-02T20:05:19-07:00",
-            "last_change_check": "2026-10-02T20:05:19-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "970c7b2fb10021e60ec079c1c5c1cafe2375e7a0643d872cbc8a38e388fbb9ff",
-            "notes": "The section is a safe harbor. A contract or transaction between a corporation and its directors or officers, or an entity in which they are directors, officers or financially interested, is not void or voidable solely for that reason. This holds if the material facts are disclosed and a majority of disinterested directors approves in good faith, or if stockholders approve, or if the transaction is fair to the corporation. It does not flatly prohibit self-dealing, and it does not state a general duty of loyalty. K.S.A. 17-6014 applies the Code to nonstock corporations, which would include HOAs organized as nonprofit nonstock corporations. The 17-6014 results list 17-6304(a)(2), the stockholder-approval prong, among provisions treated differently for nonprofit nonstock corporations. I did not retrieve the full 17-6014 text, so how it applies to a particular HOA is unconfirmed. The 2021 legislature.gov page is an older version, and I did not verify that its text matches the current ksrevisor.gov text. I did not search or retrieve Kansas common-interest-community statutes (for example the Uniform Common Interest Owners Bill of Rights Act) for a more specific HOA conflict-of-interest rule.",
-            "topic_keys": [
-                "fiduciary/duty_of_loyalty"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.68,
-            "discovered_at": "2026-09-30T18:23:40-07:00",
-            "topic_discovery": {
-                "fiduciary/duty_of_loyalty": {
-                    "confidence": 0.68,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T18:23:40-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T18:23:40-07:00",
-                        "verified_url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0004.html",
-                        "content_hash": "970c7b2fb10021e60ec079c1c5c1cafe2375e7a0643d872cbc8a38e388fbb9ff",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum)",
-                        "sections_observed": [
-                            "17-6304"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1832,
-                        "excerpt_opening": "17-6304. Financial interest of officer or director in corporate transaction; effect; quorum. (a) No contract or transaction between a corporation and one or more of its directors or officers, or between a corporation and any other corporation, partnership, association or other organization in which one or more of its directors or officers, are directors or officers, or have a financial interest, s",
-                        "topic_match": "yes",
-                        "topic_match_reason": "K.S.A. 17-6304 addresses contracts and transactions between a corporation and its directors or officers, including disclosure and disinterested-director approval. That is the conflict-of-interest and self-dealing topic."
-                    },
-                    "candidates": [
-                        {
-                            "host": "ksrevisor.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T18:23:40-07:00",
-            "link_content_hash": "970c7b2fb10021e60ec079c1c5c1cafe2375e7a0643d872cbc8a38e388fbb9ff",
-            "link_url_status": {
-                "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0004.html": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T18:23:40-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: K.S.A. 17-6304 (Financial interest of officer or director in corporate transaction; effect; quorum).",
-            "admission_rejected_at": "2026-09-30T18:23:41-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "fiduciary/duty_of_loyalty": "2026-09-30T18:23:41-07:00"
                 }
             },
             "admission_replaced": null,
@@ -1626,6 +1557,8 @@
                     "checked_at": "2026-10-02T19:57:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1716,6 +1649,8 @@
                     "checked_at": "2026-10-02T19:57:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1805,6 +1740,8 @@
                     "checked_at": "2026-10-02T19:57:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1890,6 +1827,8 @@
                     "checked_at": "2026-10-02T19:57:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1976,6 +1915,8 @@
                     "checked_at": "2026-10-02T19:57:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2053,6 +1994,8 @@
                     "checked_at": "2026-10-02T19:57:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2150,6 +2093,8 @@
                     "checked_at": "2026-10-02T19:57:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2242,6 +2187,8 @@
                     "checked_at": "2026-10-02T19:57:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T18:35:34-07:00",
             "admission_rejected_by": "auto_repair",

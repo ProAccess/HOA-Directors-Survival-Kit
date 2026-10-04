@@ -72,6 +72,8 @@
                     "checked_at": "2026-09-30T23:16:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -94,6 +96,8 @@
                     "Minn. Stat. \u00a7 515B.3-102(a)(1)(v) and (a)(6) (Powers of unit owners' association)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -228,6 +232,8 @@
                     "assessments/general_and_notices": "2026-09-30T21:44:35-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -317,6 +323,8 @@
                     "assessments/special_assessment_procedures": "2026-09-30T21:45:32-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -384,6 +392,8 @@
                     "checked_at": "2026-09-30T23:16:47-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -406,95 +416,8 @@
                     "Minn. Stat. \u00a7 515B.3-101 (Minnesota Common Interest Ownership Act) \u2013 Organization of Unit Owners' Association"
                 ]
             },
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act): if the declaration and bylaws conflict, the declaration prevails except to the extent it is inconsistent with chapter 515B.",
-            "url": "https://www.revisor.mn.gov/statutes/cite/515B.2-103",
-            "last_verified": "2026-09-30T23:23:47-07:00",
-            "last_change_check": "2026-09-30T23:23:47-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "fba56bce57cfd4828f0800f562582de69a63721cc26e67348ab6fdc08aaa93df",
-            "notes": "The 2025 PDF of the section confirms subsection (c). The HTML page at the main URL was retrieved only as a snippet showing subsections (a) and (b), so subsection (c) is confirmed from the PDF and chapter PDF. This section sets only one tier of the hierarchy: the declaration (CC&Rs) prevails over the bylaws, and neither can be inconsistent with chapter 515B. Rules are not ranked here. Section 515B.3-102(a)(1) lets the association adopt rules not inconsistent with the articles, bylaws and declaration (seen only in a chapter PDF snippet). Section 515B.1-108 (\"This Chapter Prevails; Supplemental Law\") appears in the chapter table but I did not retrieve its text. The ranking of articles of incorporation over bylaws comes from a law-firm article, not from statute.",
-            "topic_keys": [
-                "corp_structure/governing_hierarchy"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.7,
-            "discovered_at": "2026-09-30T22:00:51-07:00",
-            "topic_discovery": {
-                "corp_structure/governing_hierarchy": {
-                    "confidence": 0.7,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:00:51-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:00:51-07:00",
-                        "verified_url": "https://www.revisor.mn.gov/statutes/cite/515B.2-103",
-                        "content_hash": "fba56bce57cfd4828f0800f562582de69a63721cc26e67348ab6fdc08aaa93df",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act, Construction and Validity of Declaration and Bylaws)",
-                        "sections_observed": [
-                            "515B.2-103"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 683,
-                        "excerpt_opening": "515B.2-103 CONSTRUCTION AND VALIDITY OF DECLARATION AND BYLAWS. (a) All provisions of the declaration and bylaws are severable. (b) The rule against perpetuities may not be applied to defeat any provision of the declaration or this chapter, or any instrument executed pursuant to the declaration or this chapter. (c) In the event of a conflict between the provisions of the declaration and the bylaws",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 515B.2-103(c) states that the declaration (CC&Rs) prevails over the bylaws in a conflict, except where the declaration is inconsistent with the chapter (statute). This directly sets part of the priority hierarchy of statute, declaration, then bylaws, though it does not mention rules."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:00:51-07:00",
-            "link_content_hash": "fba56bce57cfd4828f0800f562582de69a63721cc26e67348ab6fdc08aaa93df",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.2-103": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:00:51-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act, Construction and Validity of Declaration and Bylaws).",
-            "admission_rejected_at": "2026-09-30T22:00:52-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "corp_structure/governing_hierarchy": "2026-09-30T22:00:52-07:00"
-                }
-            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -603,6 +526,8 @@
                     "checked_at": "2026-09-30T23:16:48-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -629,6 +554,8 @@
                     "Minn. Stat. \u00a7 515B.3-102 (Powers of Unit Owners' Association), Minnesota Common Interest Ownership Act"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -718,6 +645,8 @@
                     "disclosures/general_disclosures": "2026-09-30T22:01:40-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -806,6 +735,8 @@
                     "disclosures/resale_disclosure": "2026-09-30T22:01:52-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -895,6 +826,8 @@
                     "election/ballot_requirements": "2026-09-30T22:02:06-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1054,6 +987,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1142,95 +1077,8 @@
                     "election/quorum": "2026-09-30T22:02:19-07:00"
                 }
             },
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Minn. Stat. \u00a7 515B.3-108 (Meetings)",
-            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
-            "last_verified": "2026-09-30T23:23:47-07:00",
-            "last_change_check": "2026-09-30T23:23:47-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
-            "notes": "Subd. (a) requires an annual meeting with an election of successor directors. Subd. (b) requires notice 21 to 30 days before an annual meeting, and 7 to 30 days before a special meeting. Notice must be hand-delivered or mailed by US mail to each unit or to a designated address. Subd. (c) requires the notice to state the date, time and place, the meeting purposes, and any proxy procedures. Subd. (d) lets the board adopt reasonable procedures for meetings and elections. Minnesota has no separate statutory timeline for a first and second election notice, candidate nominations, ballot deadlines or candidate lists, so the section covers only the meeting-notice part of the topic. Related: 515B.3-110(c) on voting by mailed or electronic ballot, and 515B.3-106 on the annual meeting. I did not retrieve 317A (nonprofit corporation act) provisions that might add requirements for incorporated associations.",
-            "topic_keys": [
-                "election/timeline"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.8,
-            "discovered_at": "2026-09-30T22:02:29-07:00",
-            "topic_discovery": {
-                "election/timeline": {
-                    "confidence": 0.8,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:02:29-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:02:29-07:00",
-                        "verified_url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
-                        "content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Minn. Stat. \u00a7 515B.3-108 (Minnesota Common Interest Ownership Act \u2013 Meetings)",
-                        "sections_observed": [
-                            "515B.3-108"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1466,
-                        "excerpt_opening": "515B.3-108 MEETINGS. (a) A meeting of the association shall be held at least once each year. At each annual meeting, there shall be, at a minimum, (i) an election of successor directors for those directors whose terms have expired, (ii) a report on the activities and financial condition of the association, and (iii) consideration of and action on any other matters included in the notice of meeting",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 515B.3-108 requires annual meetings with election of directors and sets notice windows (21-30 days for annual meetings, 7-30 days for special meetings) with delivery methods, which addresses required election notice and timeline."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:02:29-07:00",
-            "link_content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.3-108": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:02:29-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-108 (Minnesota Common Interest Ownership Act \u2013 Meetings).",
-            "admission_rejected_at": "2026-09-30T22:02:30-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "election/timeline": "2026-09-30T22:02:29-07:00"
-                }
-            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1320,6 +1168,8 @@
                     "enforcement/adrs": "2026-09-30T22:02:43-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1467,6 +1317,8 @@
                     "checked_at": "2026-09-30T23:16:48-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1493,6 +1345,8 @@
                     "Minn. Stat. \u00a7 515B.3-102(a)(11) and (c) (Minnesota Common Interest Ownership Act, powers of unit owners' association)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1585,101 +1439,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Minn. Stat \u00a7 317A.251",
-            "url": "https://www.revisor.mn.gov/statutes/cite/317a.251",
-            "last_verified": "2026-09-30T23:23:47-07:00",
-            "last_change_check": "2026-09-30T23:23:47-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "f52499038c5633e44febfb90b077944b8de4b8a46830899815df0c30842c79d7",
-            "notes": "Split on 2026-09-30 from: Minn. Stat. \u00a7 317A.251 (Standard of conduct), subds. 1\u20132. Section 515B.3-103(a) applies this standard to HOA directors elected by unit owners. \u2014 Subd. 1 requires a director to act in good faith and with the care an ordinarily prudent person in a like position would use. Subd. 2 lets a director rely on information, opinions, reports or statements from officers or employees, counsel, accountants or other experts, or a board committee. That reliance requires a reasonable belief that the source is reliable and competent. It is unavailable to a director with actual knowledge that makes reliance unwarranted. The statute has no express duty to investigate or make informed decisions. That duty comes only indirectly from the prudent-person standard and the limits on reliance, so I rated governs_topic partial. Section 515B.3-103(a) says declarant-appointed directors owe fiduciary care. It says owner-elected directors owe the care required by 302A.251, 308B.455, 308C.455 or 317A.251, as applicable. 317A.251 therefore applies to HOAs organized as nonprofit corporations. An HOA organized under another chapter would instead fall under the matching section of that chapter, such as 302A.251 for a business corporation. The page I retrieved for 515B.3-103 showed only part of the text, and the revisor site notes recent amendments to it.",
-            "topic_keys": [
-                "fiduciary/due_diligence"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.72,
-            "discovered_at": "2026-09-30T22:03:39-07:00",
-            "topic_discovery": {
-                "fiduciary/due_diligence": {
-                    "confidence": 0.72,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:03:39-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:03:39-07:00",
-                        "verified_url": "https://www.revisor.mn.gov/statutes/cite/317a.251",
-                        "content_hash": "f52499038c5633e44febfb90b077944b8de4b8a46830899815df0c30842c79d7",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Minn. Stat. \u00a7 317A.251 (Standard of conduct), subd. 1 and subd. 2. Section 515B.3-103(a) applies this standard to elected HOA directors.",
-                        "sections_observed": [
-                            "317A.251"
-                        ],
-                        "sections_not_on_page": [
-                            "515B.3-103"
-                        ],
-                        "page_age": "",
-                        "excerpt_chars": 2542,
-                        "excerpt_opening": "317A.251 STANDARD OF CONDUCT. \u00a7 Subdivision 1.Standard; liability. A director shall discharge the duties of the position of director in good faith, in a manner the director reasonably believes to be in the best interests of the corporation, and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. A person who so performs those duties is not liab",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 317A.251 sets the director standard of care (ordinarily prudent person) in subd. 1 and, in subd. 2, allows reliance on reports and experts only when the director reasonably believes them reliable. Together these imply a duty to be informed and make informed decisions, which fits the due dili"
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:03:39-07:00",
-            "link_content_hash": "f52499038c5633e44febfb90b077944b8de4b8a46830899815df0c30842c79d7",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/317a.251": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:03:39-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 317A.251 (Standard of conduct), subd. 1 and subd. 2. Section 515B.3-103(a) applies this standard to elected HOA directors..",
-            "admission_rejected_at": "2026-09-30T22:03:39-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": {
-                "version": 1,
-                "at": "2026-09-30T21:29:34-07:00",
-                "outcome": "created_by_split"
-            },
-            "repair_checked": {
-                "searched": {
-                    "fiduciary/due_diligence": "2026-09-30T22:03:39-07:00"
-                }
-            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1769,6 +1530,8 @@
                     "fiduciary/duty_of_loyalty": "2026-09-30T22:03:54-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1858,6 +1621,8 @@
                     "fiduciary/liability_exposure": "2026-09-30T22:04:08-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -1949,6 +1714,8 @@
                 "had_builder": false
             },
             "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2038,6 +1805,8 @@
                     "meetings/member_participation": "2026-09-30T22:04:20-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2166,6 +1935,8 @@
                     "disclosures/general_disclosures": "2026-09-30T22:01:40-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2234,6 +2005,8 @@
                     "checked_at": "2026-09-30T23:16:49-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2256,6 +2029,8 @@
                     "Minn. Stat. \u00a7 515B.3-103(g) (Minnesota Common Interest Ownership Act, board meetings open to unit owners; reasonable notice)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2326,6 +2101,8 @@
                     "checked_at": "2026-09-30T23:16:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2348,6 +2125,8 @@
                     "Minn. Stat. \u00a7 317A.450 (Remote communications for member meetings), which applies through the Minnesota Nonprofit Corporation Act to HOAs incorporated under chapter 317A. The Minnesota Common Interest Ownership Act (Minn. Stat. ch. 515B) has no express remote-meeting provision."
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2455,6 +2234,8 @@
                     "checked_at": "2026-09-30T23:16:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2481,95 +2262,8 @@
                     "Minn. Stat. \u00a7 515B.3-1141 (Minnesota Common Interest Ownership Act, Replacement Reserves)"
                 ]
             },
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Minn. Stat. \u00a7 515B.3-1141(a)(4) (Replacement Reserves), Minnesota Common Interest Ownership Act",
-            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1141",
-            "last_verified": "2026-09-30T23:23:47-07:00",
-            "last_change_check": "2026-09-30T23:23:47-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "d27ac8e0a7196dbe084ecd53df415a579c9f8530cb043007b927bd855dba37fd",
-            "notes": "The Revisor page says the association must reevaluate the adequacy of its budgeted replacement reserves at least every third year after the declaration is recorded. It also requires adequate annual reserves based on each component's estimated remaining useful life. Components with more than 30 years of remaining life are generally exempt, and reserves must be held in separate accounts. The section does not require a formal professional reserve study. It sets no qualifications for the preparer and no on-site inspection or report content. Secondary sources agree on this reading. The section applies to fiscal years commencing on or after Jan. 1, 2012. The older \u00a7 515B.3-114 applies only to fiscal years commencing before 2012. The Revisor page notes a 2026 amendment (2026 c 61 s 26). I did not retrieve its text, so the current wording of the section may differ from what I read.",
-            "topic_keys": [
-                "reserves/study_requirement"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.85,
-            "discovered_at": "2026-09-30T21:42:34-07:00",
-            "topic_discovery": {
-                "reserves/study_requirement": {
-                    "confidence": 0.85,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T21:42:34-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T21:42:34-07:00",
-                        "verified_url": "https://www.revisor.mn.gov/statutes/cite/515B.3-1141",
-                        "content_hash": "d27ac8e0a7196dbe084ecd53df415a579c9f8530cb043007b927bd855dba37fd",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Minn. Stat. \u00a7 515B.3-1141(a)(4) (Replacement Reserves), Minnesota Common Interest Ownership Act",
-                        "sections_observed": [
-                            "515B.3-1141"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 3143,
-                        "excerpt_opening": "515B.3-1141 REPLACEMENT RESERVES. (a) The association shall include in its annual budgets replacement reserves projected by the board to be adequate, together with past and future contributions to replacement reserves, to fund the replacement of those components of the common interest community which the association is obligated to replace by reason of ordinary wear and tear or obsolescence, subje",
-                        "topic_match": "uncertain",
-                        "topic_match_reason": "The section is the Minnesota replacement reserves statute, which requires budgeted reserves based on the estimated remaining useful life of components. The fetched text is truncated before subsection (a)(4), and nothing visible requires a formal reserve study or sets its frequency, so I cannot confi"
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T21:42:34-07:00",
-            "link_content_hash": "d27ac8e0a7196dbe084ecd53df415a579c9f8530cb043007b927bd855dba37fd",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.3-1141": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T21:42:34-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-1141 (Replacement Reserves), Minnesota Common Interest Ownership Act.",
-            "admission_rejected_at": "2026-09-30T22:05:51-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "reserves/study_requirement": "2026-09-30T22:05:50-07:00"
-                }
-            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2638,6 +2332,8 @@
                     "checked_at": "2026-09-30T23:16:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2660,138 +2356,8 @@
                     "Minn. Stat. \u00a7 515B.3-102(a)(1) (Minnesota Common Interest Ownership Act, powers of unit owners' association)"
                 ]
             },
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act)",
-            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-            "last_verified": "2026-09-30T23:23:47-07:00",
-            "last_change_check": "2026-09-30T23:23:47-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "443a5f709b8ad261b7b1de4aef4207210584848f6fd5ce1d60880e73d837104d",
-            "notes": "Section 515B.3-103(a) says officers and directors appointed by the declarant must enforce the declaration, bylaws, articles and chapter against all unit owners, including the declarant and its affiliates, 'in a uniform and fair manner.' That is a uniform-enforcement duty, but the text I retrieved applies it only to declarant-appointed officers and directors. The pages I retrieved showed no general rule requiring owner-elected boards to enforce uniformly or to avoid arbitrary or capricious enforcement. The same section also has no waiver or selective-enforcement language. The revisor page shows 2026 amendments (c. 61 s. 18 and c. 82 s. 4) in its history, and I did not check whether they changed this subsection. I did not retrieve \u00a7515B.1-113 (good faith) or \u00a7515B.3-102 in full, so there may be related provisions I did not read.",
-            "topic_keys": [
-                "rules/enforcement_consistency"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.55,
-            "discovered_at": "2026-09-30T21:43:05-07:00",
-            "topic_discovery": {
-                "rules/enforcement_consistency": {
-                    "confidence": 0.55,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text is mostly navigation and history for \u00a7 515B.3-102 (powers of the association) and is cut off at the start of that section. It does not contain \u00a7 515B.3-103(a) or any language on uniform, non-arbitrary enforcement."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T21:43:05-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T21:43:05-07:00",
-                        "verified_url": "https://www.revisor.mn.gov/statutes/cite/515B.3-102",
-                        "content_hash": "443a5f709b8ad261b7b1de4aef4207210584848f6fd5ce1d60880e73d837104d",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act)",
-                        "sections_observed": [
-                            "515B.3-103"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 4000,
-                        "excerpt_opening": "515B.3-103 2025 Minnesota Statutes Authenticate PDF Resources Search Minnesota Statutes About Minnesota Statutes 2025 Statutes New, Amended or Repealed 2025 Table of Chapters 2025 Statutes Topics (Index) Chapter 515B Table of Sections Full Chapter Text Version List Section 515B.3-102 Version List Recent History 2026 515B.3-102 Amended 2026 c 82 s 3 2026 515B.3-102 Amended 2026 c 61 s 17 2024 515B.",
-                        "topic_match": "no",
-                        "topic_match_reason": "The fetched text is mostly navigation and history for \u00a7 515B.3-102 (powers of the association) and is cut off at the start of that section. It does not contain \u00a7 515B.3-103(a) or any language on uniform, non-arbitrary enforcement."
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
-                        },
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T21:43:05-07:00",
-            "link_content_hash": "443a5f709b8ad261b7b1de4aef4207210584848f6fd5ce1d60880e73d837104d",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.3-102": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T21:43:05-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-102(a)(11) (powers of unit owners' association; reasonable fines after notice and opportunity to be heard).",
-            "admission_rejected_at": "2026-09-30T22:06:22-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "rules/enforcement_consistency": "2026-09-30T22:06:21-07:00"
-                }
-            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2915,6 +2481,8 @@
                     "election/candidate_eligibility": "2026-09-30T22:06:35-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -2983,6 +2551,8 @@
                     "checked_at": "2026-09-30T23:16:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3005,6 +2575,8 @@
                     "Minn. Stat. \u00a7 515B.3-102(a)(1)(v) and (a)(6) (Powers of unit owners' association)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3115,6 +2687,8 @@
                     "checked_at": "2026-09-30T23:16:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3137,6 +2711,8 @@
                     "Minn. Stat. \u00a7 515B.3-103(g) (Minnesota Common Interest Ownership Act, board meetings open to unit owners; reasonable notice)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3208,6 +2784,8 @@
                     "checked_at": "2026-09-30T23:16:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3230,6 +2808,8 @@
                     "Minn. Stat. \u00a7 317A.450 (Remote communications for member meetings), which applies through the Minnesota Nonprofit Corporation Act to HOAs incorporated under chapter 317A. The Minnesota Common Interest Ownership Act (Minn. Stat. ch. 515B) has no express remote-meeting provision."
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3304,6 +2884,8 @@
                     "checked_at": "2026-09-30T23:16:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3326,6 +2908,8 @@
                     "Minn. Stat. \u00a7 317A.251, subd. 1 (Standard of Conduct; Standard; liability)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3436,6 +3020,8 @@
                     "assessments/regular_assessment_procedures": "2026-09-30T23:06:37-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3511,6 +3097,8 @@
                     "checked_at": "2026-09-30T23:17:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3533,6 +3121,8 @@
                     "Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act, Construction and Validity of Declaration and Bylaws)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3608,6 +3198,8 @@
                     "checked_at": "2026-09-30T23:17:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3630,6 +3222,8 @@
                     "Minn. Stat. \u00a7 515B.3-103(e)(1) (Minnesota Common Interest Ownership Act, board of directors, officers and declarant control)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3725,95 +3319,8 @@
                     "election/quorum": "2026-09-30T23:07:22-07:00"
                 }
             },
-            "authority_tier": "official"
-        },
-        {
-            "citation": "Minn. Stat. \u00a7 515B.3-108(b)-(c) (Meetings) \u2014 Minnesota Common Interest Ownership Act",
-            "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
-            "last_verified": "2026-09-30T23:23:47-07:00",
-            "last_change_check": "2026-09-30T23:23:47-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
-            "notes": "Subsection (b) requires notice of an annual meeting, where directors are elected, to be hand delivered or mailed 21 to 30 days before the meeting. Subsection (c) requires the notice to state the date, time and place, the purposes, and any proxy procedures. Subsection (d) lets the board set reasonable procedures for meetings and elections. I found nothing in the statute that requires a two-step election notice, a candidate nomination period, a ballot-receipt deadline, or delivery of a candidate list. Those matters are left to the bylaws and board procedures. Mail or electronic ballots are covered separately in \u00a7 515B.3-110(c), which I did not retrieve from the current-statute page. The 2008 version of that section set a 10 to 30 day voting period. A CAI page I retrieved shows proposed changes to 15 to 45 days, and I did not confirm that those changes are in force. The lawserver.com page is a secondary publisher and displays the section's subsections (a), (c) and (d), so it may be an incomplete display.",
-            "topic_keys": [
-                "election/timeline"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.8,
-            "discovered_at": "2026-09-30T23:07:34-07:00",
-            "topic_discovery": {
-                "election/timeline": {
-                    "confidence": 0.8,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T23:07:34-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T23:07:34-07:00",
-                        "verified_url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
-                        "content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Minn. Stat. \u00a7 515B.3-108(b)\u2013(c) (Minnesota Common Interest Ownership Act, meetings of the association)",
-                        "sections_observed": [
-                            "515B.3-108"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1466,
-                        "excerpt_opening": "515B.3-108 MEETINGS. (a) A meeting of the association shall be held at least once each year. At each annual meeting, there shall be, at a minimum, (i) an election of successor directors for those directors whose terms have expired, (ii) a report on the activities and financial condition of the association, and (iii) consideration of and action on any other matters included in the notice of meeting",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 515B.3-108(b) sets the notice window for annual meetings (21\u201330 days) and special meetings (7\u201330 days) and the delivery method, and (c) covers notice contents. Subsection (a) ties the annual meeting to the election of directors. This directly addresses election notice and timeline requiremen"
-                    },
-                    "candidates": [
-                        {
-                            "host": "www.revisor.mn.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T23:07:34-07:00",
-            "link_content_hash": "0b50f9abef7bdbf32211c72be0cb64d6e8d4acb7f4ce39a96a18ef49a4f00dfd",
-            "link_url_status": {
-                "https://www.revisor.mn.gov/statutes/cite/515B.3-108": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T23:07:34-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Minn. Stat. \u00a7 515B.3-108(b)\u2013(c) (Minnesota Common Interest Ownership Act, meetings of the association).",
-            "admission_rejected_at": "2026-09-30T23:07:35-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "election/timeline": "2026-09-30T23:07:34-07:00"
-                }
-            },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3890,6 +3397,8 @@
                     "checked_at": "2026-09-30T23:17:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3917,6 +3426,8 @@
                     "Minn. Stat. \u00a7 317A.251, subd. 1 (Nonprofit Corporation Act, standard of conduct for directors). Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act) makes this standard apply to HOA directors elected by unit owners."
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -3994,6 +3505,8 @@
                     "checked_at": "2026-09-30T23:17:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4021,6 +3534,8 @@
                     "Minn. Stat. \u00a7 317A.251 (Standard of Conduct), subds. 1\u20132, applied to Minnesota common interest community boards through Minn. Stat. \u00a7 515B.3-103(a)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4125,6 +3640,8 @@
                     "fiduciary/duty_of_loyalty": "2026-09-30T23:08:39-07:00"
                 }
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4200,6 +3717,8 @@
                     "checked_at": "2026-09-30T23:17:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4222,6 +3741,8 @@
                     "Minn. Stat. \u00a7 515B.2-103(c) (Minnesota Common Interest Ownership Act, Construction and Validity of Declaration and Bylaws)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4290,6 +3811,8 @@
                     "checked_at": "2026-09-30T23:17:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4312,6 +3835,8 @@
                     "Minn. Stat. \u00a7 515B.3-103(e)(1) (Minnesota Common Interest Ownership Act, board of directors, officers and declarant control)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4388,6 +3913,8 @@
                     "checked_at": "2026-09-30T23:17:03-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4415,6 +3942,8 @@
                     "Minn. Stat. \u00a7 317A.251, subd. 1 (Nonprofit Corporation Act, standard of conduct for directors). Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act) makes this standard apply to HOA directors elected by unit owners."
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4492,6 +4021,8 @@
                     "checked_at": "2026-09-30T23:17:04-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4519,6 +4050,8 @@
                     "Minn. Stat. \u00a7 317A.251 (Standard of Conduct), subds. 1\u20132, applied to Minnesota common interest community boards through Minn. Stat. \u00a7 515B.3-103(a)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4594,6 +4127,8 @@
                     "checked_at": "2026-09-30T23:17:05-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4616,6 +4151,8 @@
                     "Minn. Stat. \u00a7 515B.3-108(a)-(c) (Minnesota Common Interest Ownership Act \u2013 Meetings)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         },
         {
@@ -4684,6 +4221,8 @@
                     "checked_at": "2026-09-30T23:17:05-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -4706,6 +4245,8 @@
                     "Minn. Stat. \u00a7 515B.3-108(a)-(c) (Minnesota Common Interest Ownership Act \u2013 Meetings)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
             "authority_tier": "official"
         }
     ],
