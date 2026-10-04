@@ -616,35 +616,56 @@ function regimeRepairMatchRules(string $jKey, string $layer, bool $apply): array
 }
 
 /**
- * Undoes a person's acceptance of a state's acts, leaving the state unconfirmed as it was before.
- * Only a person's acceptance can be withdrawn; an automatic confirmation rests on its evidence and
- * is re-checked on its own. The withdrawn acceptance is kept on the entry for the record.
+ * Records, or withdraws, a person's confirmation of acts in one state's entry. Pure.
  *
- * @return array{ok:bool,message:string}
+ * A confirmed act needs no proof and cannot hold its state back. Withdrawing one leaves the state
+ * unconfirmed until the checks say otherwise, and keeps the withdrawn confirmation on the act.
+ *
+ * @param string[] $actKeys
+ * @return array{entry:array,changed:int}
  */
-function regimeWithdrawPersonAcceptance(string $jKey, string $who): array
+function regimeApplyActConfirmation(array $entry, array $actKeys, string $by, bool $withdraw, string $now): array
+{
+    $changed = 0;
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $i => $node) {
+            if (!is_array($node) || !in_array((string)($node['key'] ?? ''), $actKeys, true)) continue;
+            if ($withdraw) {
+                if (empty($node['person_confirmed'])) continue;
+                $entry[$bucket][$i]['confirmation_withdrawn'][] = (array)$node['person_confirmed'] + ['withdrawn_by' => $by, 'withdrawn_on' => $now];
+                unset($entry[$bucket][$i]['person_confirmed']);
+            } else {
+                if (!empty($node['person_confirmed'])) continue;
+                $entry[$bucket][$i]['person_confirmed'] = ['by' => $by, 'on' => $now];
+            }
+            $changed++;
+        }
+    }
+    if ($changed && $withdraw) {
+        $entry['verified'] = false;
+        unset($entry['verified_by'], $entry['verified_on']);
+    }
+    return ['entry' => $entry, 'changed' => $changed];
+}
+
+/** regimeApplyActConfirmation() on the saved registry, under its lock. @return array{ok:bool,message:string,changed:int} */
+function regimeSaveActConfirmation(string $jKey, array $actKeys, string $by, bool $withdraw): array
 {
     $path = regimeRegistryPath();
     $lock = @fopen(legalDataLockPath($path), 'c');
     if ($lock) flock($lock, LOCK_EX);
     try {
         $document = json_decode((string)@file_get_contents($path), true);
-        $entry = $document['jurisdictions'][$jKey] ?? null;
-        if (!is_array($entry)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state.'];
-        if (!str_starts_with((string)($entry['verified_by'] ?? ''), 'person:')) {
-            return ['ok' => false, 'message' => 'These acts were not confirmed by a person, so there is no confirmation to withdraw.'];
+        if (!is_array($document['jurisdictions'][$jKey] ?? null)) return ['ok' => false, 'message' => 'No governing acts are recorded for this state.', 'changed' => 0];
+        $result = regimeApplyActConfirmation($document['jurisdictions'][$jKey], $actKeys, $by, $withdraw, date('c'));
+        if (!$result['changed']) {
+            return ['ok' => false, 'message' => $withdraw ? 'You have not confirmed that act, so there is nothing to withdraw.' : 'That act is already confirmed, or is no longer recorded for this state.', 'changed' => 0];
         }
-        $entry['acceptance_withdrawn'][] = [
-            'accepted_by' => (string)$entry['verified_by'],
-            'accepted_on' => (string)($entry['verified_on'] ?? ''),
-            'withdrawn_by' => $who,
-            'withdrawn_on' => date('c'),
-        ];
-        unset($entry['verified_by'], $entry['verified_on']);
-        $entry['verified'] = false;
-        $document['jurisdictions'][$jKey] = $entry;
-        file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-        return ['ok' => true, 'message' => 'Your confirmation was withdrawn. This state\'s acts are unconfirmed again, as they were before you confirmed them.'];
+        $document['jurisdictions'][$jKey] = $result['entry'];
+        if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) {
+            return ['ok' => false, 'message' => 'The change could not be saved.', 'changed' => 0];
+        }
+        return ['ok' => true, 'message' => '', 'changed' => $result['changed']];
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
@@ -742,11 +763,14 @@ function regimeAddAct(string $jKey, array $input, string $who): array
         $built = regimeBuildActNode($input, $entry, $who, date('c'));
         if (empty($built['ok'])) return ['ok' => false, 'message' => (string)$built['message']];
         $entry[$built['bucket']][] = $built['node'];
+        // The state is confirmed only while every act is, and this one is not yet.
+        $entry['verified'] = false;
+        unset($entry['verified_by'], $entry['verified_on']);
         $document['jurisdictions'][$jKey] = $entry;
         if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) {
             return ['ok' => false, 'message' => 'The act could not be saved.'];
         }
-        return ['ok' => true, 'message' => 'Added "' . $built['node']['label'] . '". It has no passage on file yet showing which associations it governs; citations to it are now recognised.'];
+        return ['ok' => true, 'message' => 'Added "' . $built['node']['label'] . '". It has no passage on file yet showing which associations it governs; citations to it are now recognised. It is unconfirmed until you confirm it or a passage is found.'];
     } finally {
         if ($lock) {
             flock($lock, LOCK_UN);
@@ -1682,6 +1706,11 @@ function regimeAutoRatifyAssessment(string $jKey, array $entry): array
 
     foreach ($claims as $claim) {
         $node = (array)$claim['node'];
+        // A person's decision about an act stands in for its proof, so the act is neither re-checked nor blocking.
+        if (!empty($node['person_confirmed'])) {
+            $claimResults[(string)($node['key'] ?? '')] = ['status' => 'person_confirmed', 'plain' => []];
+            continue;
+        }
         $evidence = (array)($node['evidence'] ?? []);
         $name = trim((string)($node['label'] ?? '')) !== ''
             ? trim((string)$node['label'])

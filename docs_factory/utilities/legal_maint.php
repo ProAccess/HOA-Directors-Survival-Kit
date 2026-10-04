@@ -14166,6 +14166,10 @@ switch ($action) {
                         'text_pages' => array_values(array_filter((array)($node['text_pages'] ?? []), 'is_string')),
                         'text_pages_by' => (string)($node['text_pages_by'] ?? ''),
                         'status' => (string)($claims[$key]['status'] ?? ''),
+                        'person_confirmed' => is_array($node['person_confirmed'] ?? null) ? [
+                            'by' => (string)($node['person_confirmed']['by'] ?? ''),
+                            'on' => (string)($node['person_confirmed']['on'] ?? ''),
+                        ] : null,
                         'status_plain' => array_values((array)($claims[$key]['plain'] ?? [])),
                     ];
                 }
@@ -14176,8 +14180,6 @@ switch ($action) {
                 'label' => (string)($entry['label'] ?? $jKey),
                 'verified' => !empty($entry['verified']),
                 'promoted' => ($ratify['outcome'] ?? '') === 'promoted',
-                'verified_by' => (string)($entry['verified_by'] ?? ''),
-                'verified_on' => (string)($entry['verified_on'] ?? ''),
                 'blockers_plain' => array_values((array)($ratify['blockers_plain'] ?? [])),
                 'acts' => $acts,
             ]);
@@ -14189,7 +14191,7 @@ switch ($action) {
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $decision = (string)($params['decision'] ?? '');
-            if (!$jKey || !in_array($decision, ['accept', 'remove_act', 'withdraw', 'add_act', 'set_text_pages'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
+            if (!$jKey || !in_array($decision, ['accept', 'confirm_act', 'withdraw_act', 'remove_act', 'add_act', 'set_text_pages'], true)) jsonExit(['error' => 'Missing jurisdiction or decision.'], 400);
             require_once __DIR__ . '/regime_registry.php';
 
             if ($decision === 'set_text_pages') {
@@ -14220,32 +14222,39 @@ switch ($action) {
                 jsonExit($added);
             }
 
-            if ($decision === 'withdraw') {
+            if (in_array($decision, ['confirm_act', 'withdraw_act', 'accept'], true)) {
                 $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
-                $withdrawn = regimeWithdrawPersonAcceptance($jKey, $who);
-                if (empty($withdrawn['ok'])) jsonExit(['error' => $withdrawn['message']], 409);
-                appendAuditLog('regimeActsAcceptanceWithdrawn', ['jurisdiction' => $jKey, 'by' => $who]);
-                jsonExit($withdrawn);
+                $withdraw = $decision === 'withdraw_act';
+                if ($decision === 'accept') {
+                    // Every act the page checks have not already settled; the others need nothing from a person.
+                    $claims = (array)(regimeRatifyFromEvidence($jKey, true)['claims'] ?? []);
+                    $actKeys = array_keys(array_filter($claims, static fn($c): bool => !in_array((string)($c['status'] ?? ''), ['confirmed', 'person_confirmed'], true)));
+                    if (!$claims) jsonExit(['error' => 'No acts are recorded for this state, so there is nothing to confirm. Add an act first.'], 409);
+                    if (!$actKeys) jsonExit(['ok' => true, 'message' => 'Every act is already confirmed.']);
+                } else {
+                    $actKey = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['act_key'] ?? ''));
+                    if ($actKey === '') jsonExit(['error' => 'Missing act.'], 400);
+                    $actKeys = [$actKey];
+                }
+                $saved = regimeSaveActConfirmation($jKey, $actKeys, $who, $withdraw);
+                if (empty($saved['ok'])) jsonExit(['error' => $saved['message']], 409);
+                appendAuditLog($withdraw ? 'regimeActConfirmationWithdrawn' : 'regimeActsConfirmedByPerson', ['jurisdiction' => $jKey, 'acts' => $actKeys, 'by' => $who]);
+                // Free: re-checks the state, which is confirmed once every act is.
+                regimeRatifyFromEvidence($jKey, true);
+                $stateConfirmed = !empty(loadRegimeRegistry()[$jKey]['verified']);
+                $count = (int)$saved['changed'];
+                jsonExit([
+                    'ok' => true,
+                    'confirmed' => $stateConfirmed,
+                    'message' => ($withdraw ? 'Your confirmation was withdrawn.' : ($count === 1 ? 'Confirmed.' : 'Confirmed ' . $count . ' acts.'))
+                        . ($stateConfirmed ? ' This state\'s governing acts are all confirmed.' : ' This state\'s governing acts are not all confirmed yet.'),
+                ]);
             }
 
             $path = regimeRegistryPath();
             $document = json_decode((string)file_get_contents($path), true);
             if (!is_array($document['jurisdictions'][$jKey] ?? null)) jsonExit(['error' => 'No governing acts are recorded for this state.'], 404);
             $who = 'person:' . (int)($_SESSION['uid'] ?? 0);
-
-            if ($decision === 'accept') {
-                if (!count((array)($document['jurisdictions'][$jKey]['regimes'] ?? [])) && !count((array)($document['jurisdictions'][$jKey]['overlays'] ?? []))) {
-                    jsonExit(['error' => 'No acts are recorded for this state, so there is nothing to accept. Add an act first.'], 409);
-                }
-                $document['jurisdictions'][$jKey] = array_merge($document['jurisdictions'][$jKey], [
-                    'verified' => true,
-                    'verified_by' => $who,
-                    'verified_on' => date('c'),
-                ]);
-                file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-                appendAuditLog('regimeActsAcceptedByPerson', ['jurisdiction' => $jKey, 'by' => $who]);
-                jsonExit(['ok' => true, 'message' => 'This state\'s governing acts are now confirmed.']);
-            }
 
             $actKey = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['act_key'] ?? ''));
             if ($actKey === '') jsonExit(['error' => 'Missing act.'], 400);

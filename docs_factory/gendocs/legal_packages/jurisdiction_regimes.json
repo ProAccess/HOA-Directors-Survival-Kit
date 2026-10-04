@@ -2702,7 +2702,12 @@
                             "proposed_by": "bootstrap_jurisdiction_regimes.php"
                         }
                     ],
-                    "bootstrap_confidence": 0.8
+                    "bootstrap_confidence": 0.8,
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-04T15:26:21-07:00",
+                        "carried_over": true
+                    }
                 }
             ],
             "bootstrap": {
@@ -2840,7 +2845,12 @@
                             "checked_on": "2026-09-14"
                         }
                     ],
-                    "note": "CONFIRMED FROM STATUTE 2026-09-13. Civ. Code 5350(a) reads: \"Notwithstanding any other law, and regardless of whether an association is incorporated or unincorporated, the provisions of Sections 7233 and 7234 of the Corporations Code shall apply to any contract or other transaction authorized, approved, or ratified by the board or a committee of the board.\" This is the same unconditional-import mechanism as Oregon ORS 94.640, but NARROWER: Oregon imports the general director duties including the standard of care, whereas California imports only the interested-director/self-dealing provisions and only for board-authorized transactions. Do not treat the two as equivalent. The mechanism is present in us/or and us/ca and absent in us/nv, us/wa and us/va, so it must be checked per jurisdiction."
+                    "note": "CONFIRMED FROM STATUTE 2026-09-13. Civ. Code 5350(a) reads: \"Notwithstanding any other law, and regardless of whether an association is incorporated or unincorporated, the provisions of Sections 7233 and 7234 of the Corporations Code shall apply to any contract or other transaction authorized, approved, or ratified by the board or a committee of the board.\" This is the same unconditional-import mechanism as Oregon ORS 94.640, but NARROWER: Oregon imports the general director duties including the standard of care, whereas California imports only the interested-director/self-dealing provisions and only for board-authorized transactions. Do not treat the two as equivalent. The mechanism is present in us/or and us/ca and absent in us/nv, us/wa and us/va, so it must be checked per jurisdiction.",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-04T15:26:21-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "nonprofit_corp_general_duties",
@@ -2852,7 +2862,12 @@
                     },
                     "applies_when": "Applies when the association is organized as a nonprofit mutual benefit corporation, which is the great majority of California common interest developments. Unlike the nonprofit_corp overlay above (Sections 7233-7234, which apply regardless of incorporation via Civ. Code Section 5350), this is not a special import from the Davis-Stirling Act - it applies as ordinary corporate law because the association is itself a corporation formed under the Corporations Code. It does not apply to an association confirmed to be genuinely unincorporated.",
                     "bootstrap_status": "reasoned_not_verified",
-                    "note": "Added 2026-09-17. Two paid bootstrap searches failed to confirm any Civil Code cross-reference importing Section 7231's duty-of-care standard 'regardless of incorporation' - the one candidate found, Civil Code Section 5800, is a volunteer-officer/director tort-liability shield (Chapter 9, \"Insurance and Liability\"), not a duty-of-care import, and its own subsection (f)(2) explicitly disclaims defining or expanding fiduciary duty (\"It is not the intent of the Legislature that these clarifications be construed to expand, or limit, the fiduciary duties owed by the directors or officers.\"), confirmed by directly reading the retrieved section text. Recorded here instead on the more basic ground that an incorporated nonprofit mutual benefit corporation is directly subject to Corporations Code Part 3 (commencing at Section 7110) as its own governing corporate law, independent of Davis-Stirling. This entry has NOT been verified against a source stating that basic proposition explicitly for common interest developments specifically - treat bootstrap_status accordingly and do not upgrade to 'verified' without doing so."
+                    "note": "Added 2026-09-17. Two paid bootstrap searches failed to confirm any Civil Code cross-reference importing Section 7231's duty-of-care standard 'regardless of incorporation' - the one candidate found, Civil Code Section 5800, is a volunteer-officer/director tort-liability shield (Chapter 9, \"Insurance and Liability\"), not a duty-of-care import, and its own subsection (f)(2) explicitly disclaims defining or expanding fiduciary duty (\"It is not the intent of the Legislature that these clarifications be construed to expand, or limit, the fiduciary duties owed by the directors or officers.\"), confirmed by directly reading the retrieved section text. Recorded here instead on the more basic ground that an incorporated nonprofit mutual benefit corporation is directly subject to Corporations Code Part 3 (commencing at Section 7110) as its own governing corporate law, independent of Davis-Stirling. This entry has NOT been verified against a source stating that basic proposition explicitly for common interest developments specifically - treat bootstrap_status accordingly and do not upgrade to 'verified' without doing so.",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-04T15:26:21-07:00",
+                        "carried_over": true
+                    }
                 }
             ],
             "verified_by": "person:1",
@@ -2890,6 +2905,11 @@
                         "found": false,
                         "reason": "The quote was not found on https://law.justia.com/codes/arkansas/2020/title-18/subtitle-2/chapter-13/section-18-13-103/ (could not fetch https://law.justia.com/codes/arkansas/2020/title-18/subtitle-2/chapter-13/section-18-13-103/).",
                         "version": 3
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-09-27T14:31:47-07:00",
+                        "carried_over": true
                     }
                 }
             ],
@@ -2987,6 +3007,11 @@
                         "found": false,
                         "reason": "The quote was not found on https://law.justia.com/codes/arkansas/title-4/subtitle-3/chapter-33/subchapter-17/section-4-33-1701/ (could not fetch https://law.justia.com/codes/arkansas/title-4/subtitle-3/chapter-33/subchapter-17/section-4-33-1701/).",
                         "version": 3
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-09-27T14:31:47-07:00",
+                        "carried_over": true
                     }
                 }
             ],
@@ -3279,7 +3304,12 @@
                                 "detail": "could not fetch https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-113/"
                             }
                         }
-                    ]
+                    ],
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-09-29T13:22:29-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "planned_community",
@@ -3313,7 +3343,12 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-09-29T13:22:29-07:00",
+                        "carried_over": true
+                    }
                 }
             ],
             "bootstrap": {
@@ -3478,7 +3513,12 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-09-29T13:22:29-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -3754,7 +3794,12 @@
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-03T21:01:30-07:00",
                     "text_pages_searched_on": "2026-10-03T21:01:30-07:00",
-                    "text_pages_probed_on": "2026-10-03T21:01:30-07:00"
+                    "text_pages_probed_on": "2026-10-03T21:01:30-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-23T18:52:53-07:00",
+                        "carried_over": true
+                    }
                 }
             ],
             "bootstrap": {
@@ -4883,7 +4928,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:55:47-07:00"
+                    "added_on": "2026-10-04T10:55:47-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T13:32:29-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -5151,6 +5201,11 @@
                         "transient": true,
                         "retries": 1,
                         "for_unreadable_proof": true
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-01T10:16:38-07:00",
+                        "carried_over": true
                     }
                 },
                 {
@@ -5191,6 +5246,11 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": true
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-01T10:16:38-07:00",
+                        "carried_over": true
                     }
                 }
             ],
@@ -5490,7 +5550,12 @@
                     "note": "Match rule set 2026-10-01 from this state's stored citations naming the act; the bootstrap answer gave no usable range.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.4,
-                    "evidence": []
+                    "evidence": [],
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T00:08:02-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "iowa_unit_owners_associations_access_to_",
@@ -5506,7 +5571,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T11:00:56-07:00"
+                    "added_on": "2026-10-04T11:00:56-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T00:08:02-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -6174,7 +6244,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:52:39-07:00"
+                    "added_on": "2026-10-04T10:52:39-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T00:27:00-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "louisiana_limitation_of_liability_of_dir",
@@ -6190,7 +6265,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:55:48-07:00"
+                    "added_on": "2026-10-04T10:55:48-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T00:27:00-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -6412,7 +6492,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T11:00:57-07:00"
+                    "added_on": "2026-10-04T11:00:57-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T00:33:48-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -6665,7 +6750,12 @@
                     "applies_when": "PROPOSED BY BOOTSTRAP — requires review. Association is incorporated as a nonprofit corporation.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.4,
-                    "evidence": []
+                    "evidence": [],
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T00:46:13-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -7230,7 +7320,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:46:46-07:00"
+                    "added_on": "2026-10-04T10:46:46-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T01:03:45-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "south_dakota_additional_disclosure_for_r",
@@ -7246,7 +7341,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:55:49-07:00"
+                    "added_on": "2026-10-04T10:55:49-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T01:03:45-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -7615,7 +7715,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:46:46-07:00"
+                    "added_on": "2026-10-04T10:46:46-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T01:12:49-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -7796,7 +7901,12 @@
                         }
                     ],
                     "text_pages_searched_on": "2026-10-04T10:15:37-07:00",
-                    "text_pages_probed_on": "2026-10-04T10:15:37-07:00"
+                    "text_pages_probed_on": "2026-10-04T10:15:37-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-04T10:06:54-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "cooperative",
@@ -7830,7 +7940,12 @@
                         "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.1/"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-04T10:06:32-07:00"
+                    "text_pages_on": "2026-10-04T10:06:32-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-04T10:06:54-07:00",
+                        "carried_over": true
+                    }
                 }
             ],
             "bootstrap": {
@@ -7959,7 +8074,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:46:45-07:00"
+                    "added_on": "2026-10-04T10:46:45-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-04T10:06:54-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -8913,7 +9033,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:55:48-07:00"
+                    "added_on": "2026-10-04T10:55:48-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-10-01T00:17:43-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -9714,7 +9839,12 @@
                     "note": "Match rule set 2026-10-01 from this state's stored citations naming the act; the bootstrap answer gave no usable range.",
                     "bootstrap_status": "incomplete",
                     "bootstrap_confidence": 0.4,
-                    "evidence": []
+                    "evidence": [],
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T22:19:44-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "missouri_liability_of_officers_and_membe",
@@ -9730,7 +9860,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:55:48-07:00"
+                    "added_on": "2026-10-04T10:55:48-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T22:19:44-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -10108,7 +10243,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T11:00:57-07:00"
+                    "added_on": "2026-10-04T11:00:57-07:00",
+                    "person_confirmed": {
+                        "by": "migration:state_was_confirmed",
+                        "on": "2026-09-30T22:48:23-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
@@ -10365,6 +10505,11 @@
                         "transient": true,
                         "retries": 1,
                         "for_unreadable_proof": true
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-02T15:35:59-07:00",
+                        "carried_over": true
                     }
                 },
                 {
@@ -10422,7 +10567,12 @@
                             "superseded_on": "2026-10-02",
                             "superseded_because": "its page could not be read"
                         }
-                    ]
+                    ],
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-02T15:35:59-07:00",
+                        "carried_over": true
+                    }
                 },
                 {
                     "key": "cooperative",
@@ -10479,7 +10629,12 @@
                             "superseded_on": "2026-10-02",
                             "superseded_because": "its page could not be read"
                         }
-                    ]
+                    ],
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-02T15:35:59-07:00",
+                        "carried_over": true
+                    }
                 }
             ],
             "bootstrap": {
@@ -10650,7 +10805,12 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:52:39-07:00"
+                    "added_on": "2026-10-04T10:52:39-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-02T15:35:59-07:00",
+                        "carried_over": true
+                    }
                 }
             ]
         },
