@@ -1578,72 +1578,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        /* Sources tab accordion */
-        .lp-accordion-item {
-            background: #fff;
-            border: 1px solid #dee2e6;
-            border-radius: 6px;
-            margin-bottom: 8px;
-            overflow: hidden;
-        }
-
-        .lp-accordion-item.nation-boundary {
-            margin-top: 2pt;
-            border-top: 2pt solid #000;
-        }
-
-        .lp-accordion-item.nation-boundary .lp-accordion-head {
-            border-top: 2pt solid #000;
-        }
-
-        .lp-accordion-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            cursor: pointer;
-            background: #f8f9fa;
-            border-bottom: 1px solid transparent;
-            user-select: none;
-        }
-
-        .lp-accordion-item.open .lp-accordion-head {
-            border-bottom-color: #dee2e6;
-        }
-
-        .lp-accordion-head:hover {
-            background: #eef2f6;
-        }
-
-        .lp-accordion-head .caret {
-            transition: transform 0.15s ease;
-            color: #6c757d;
-            margin-right: 8px;
-        }
-
-        .lp-accordion-item.open .lp-accordion-head .caret {
-            transform: rotate(90deg);
-        }
-
-        .lp-accordion-head .juris-label {
-            font-weight: 600;
-        }
-
-        .lp-accordion-head .juris-meta {
-            font-size: 0.8em;
-            color: #6c757d;
-            margin-left: 10px;
-        }
-
-        .lp-accordion-body {
-            padding: 12px 16px;
-            display: none;
-        }
-
-        .lp-accordion-item.open .lp-accordion-body {
-            display: block;
-        }
-
         /* Wider, easier-to-read tab tooltips for paragraph-style guidance */
         .tooltip.lpkg-tab-tooltip .tooltip-inner {
             max-width: 420px;
@@ -6369,25 +6303,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function _toggleJurisdiction(jKey) {
-            const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
-            const el = document.getElementById(safeId);
-            if (!el) return;
-            const isOpen = el.classList.toggle('open');
-            _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
-            _srcAccordionState[jKey].open = isOpen;
-            // Leaving this jurisdiction's level, either by closing it or by opening a
-            // different one while a source elsewhere is still framed.
-            if (_srcActiveJumpTarget && _srcActiveJumpTarget.jKey !== jKey) _srcClearJumpHighlight();
-            if (!isOpen && _srcActiveJumpTarget && _srcActiveJumpTarget.jKey === jKey) _srcClearJumpHighlight();
-            if (isOpen) {
-                _srcDetailJurisdiction = jKey;
-                _ecPendingJurisdiction = jKey;
-                _setAdminPref('ecJurisdiction', jKey);
-                _loadJurisdictionSources(jKey);
-            }
-        }
-
         async function _loadJurisdictionSources(jKey) {
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
@@ -7173,28 +7088,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<button type="button" class="btn btn-sm btn-outline-danger" title="Delete this source from this jurisdiction\'s rules file. This cannot be undone from the current screen." ' +
                     'onclick="_srcDelete(\'' + jKey + '\',' + i + ')"><i class="fa fa-trash"></i></button>' +
                     '</div></div></div>' +
-                    '<div id="' + formId + '-edit" style="display:none;margin-top:8px">' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">Citation <span class="text-danger">*</span></label>' +
-                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-citation" value="' +
-                    escapeHtml(s.citation) + '" placeholder="Full citation text">' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">URL <small class="text-muted">(optional)</small></label>' +
-                    '<input type="url" class="form-control form-control-sm" id="' + formId + '-url" value="' +
-                    escapeHtml(s.url || '') + '" placeholder="https://…">' +
-                    '</div>' +
-                    '<div class="form-group mb-2">' +
-                    '<label style="font-size:0.82em;font-weight:600">Notes <small class="text-muted">(optional)</small></label>' +
-                    '<input type="text" class="form-control form-control-sm" id="' + formId + '-notes" value="' +
-                    escapeHtml(s.notes || '') + '" placeholder="Scope, conditions…">' +
-                    '</div>' +
-                    '<div class="d-flex" style="gap:6px">' +
-                    '<button type="button" class="btn btn-sm btn-secondary" onclick="_srcCancelEdit(\'' + jKey + '\',' + i + ')">' +
-                    'Cancel</button>' +
-                    '<button type="button" class="btn btn-sm btn-primary" onclick="_srcSaveEdit(\'' + jKey + '\',' + i + ')">' +
-                    '<i class="fa fa-save"></i> Save</button>' +
-                    '</div></div>' +
+                    _srcReviewHostHtml(jKey, i, state) +
                     '<div id="' + formId + '-results" style="display:none;margin-top:8px;margin-left:10pt;padding-left:10pt;padding-bottom:8px;border-bottom:1px solid #000"></div>' +
                     '</div>';
             });
@@ -7444,11 +7338,43 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _srcPersist(jKey);
         }
 
+        function _srcReviewHostId(jKey, index) {
+            return 'src-' + _safeId(jKey) + '-' + index + '-review';
+        }
+
+        // Empties every in-card review at once, so the form's fixed element ids exist only where one is open.
+        function _srcReviewCloseNow() {
+            document.querySelectorAll('[data-src-review]').forEach(host => {
+                host.innerHTML = '';
+                host.style.display = 'none';
+            });
+            Object.keys(_srcAccordionState).forEach(k => {
+                _srcAccordionState[k].reviewIndex = null;
+            });
+        }
+
+        // The accepted source's review, held in the card's own panel; one is open at a time.
+        function _srcReviewHostHtml(jKey, i, state) {
+            const p = _activeSourceDiscoveryProposal;
+            const open = state.reviewIndex === i && p && p.mode === 'accepted' && p.jurisdiction === jKey && p.sourceIndex === i;
+            return '<div id="' + _srcReviewHostId(jKey, i) + '" data-src-review="1" style="display:' + (open ? 'block' : 'none') + ';margin-top:8px">' +
+                (open ? _sourceReviewHtml(p, true) : '') + '</div>';
+        }
+
         function _openAcceptedSourceReview(jKey, index) {
             const state = _srcAccordionState[jKey];
             const s = state && Array.isArray(state.sources) ? state.sources[index] : null;
             if (!s) return false;
+            const host = document.getElementById(_srcReviewHostId(jKey, index));
+            if (!host) return false;
+            if (state.reviewIndex === index && _lpShown(host)) return _returnFromSourceReview();
             const topicKeys = Array.isArray(s.topic_keys) ? s.topic_keys.filter(Boolean) : [];
+            _srcReviewCloseNow();
+            const pane = document.getElementById('sourceDiscoveryReviewPanel');
+            if (pane) {
+                pane.innerHTML = '';
+                pane.style.display = 'none';
+            }
             _activeSourceDiscoveryProposal = {
                 mode: 'accepted',
                 jurisdiction: jKey,
@@ -7466,20 +7392,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 discoveredAt: String(s.discovered_at || ''),
             };
             _sourceDiscoveryActiveRowKey = '';
-            document.getElementById('sourcesWrap').style.display = 'none';
-            _renderSourceDiscoveryReviewPanel(_activeSourceDiscoveryProposal);
+            state.reviewIndex = index;
+            host.innerHTML = _sourceReviewHtml(_activeSourceDiscoveryProposal, true);
+            _lpSlide(host, true);
+            host.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+            });
             return false;
         }
 
-        // Closes the shared review panel. Proposal-mode review is opened from the discovery
-        // results table (a different tab pane), so closing it switches back there; accepted-
-        // mode review is opened from right here in the Sources tab, so closing it should NOT
-        // change tabs — it should just re-show the accordion underneath.
+        // Closes the shared review. Proposal-mode review is opened from the discovery results table
+        // (a different tab pane), so closing it switches back there; accepted-mode review is open in its
+        // source's card right here, so closing it just slides the card's panel shut.
         function _returnFromSourceReview() {
             const proposal = _activeSourceDiscoveryProposal;
             if (proposal && proposal.mode === 'accepted') {
-                document.getElementById('sourceDiscoveryReviewPanel').style.display = 'none';
-                document.getElementById('sourcesWrap').style.display = '';
+                const state = _srcAccordionState[proposal.jurisdiction];
+                if (state) state.reviewIndex = null;
+                const host = document.getElementById(_srcReviewHostId(proposal.jurisdiction, proposal.sourceIndex));
+                if (host) {
+                    _lpSlide(host, false, 'block', () => {
+                        host.innerHTML = '';
+                    });
+                }
                 return false;
             }
             return _returnToSourceDiscoveryResults();
@@ -7505,6 +7441,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     delete source.topic_discovery[targetTopic];
                 }
             }
+            state.reviewIndex = null;
             await _srcPersist(proposal.jurisdiction);
             _returnFromSourceReview();
             return false;
@@ -7518,6 +7455,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
             if (!source) return false;
             source.admission_status = 'rejected';
+            state.reviewIndex = null;
             await _srcPersist(proposal.jurisdiction);
             _returnFromSourceReview();
             return false;
@@ -7530,6 +7468,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
             if (!source) return false;
             source.admission_status = 'admitted';
+            state.reviewIndex = null;
             await _srcPersist(proposal.jurisdiction);
             _returnFromSourceReview();
             return false;
@@ -7575,6 +7514,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 last_change_check: sourceChanged ? '' : (prior.last_change_check || ''),
             });
             _clearSessionVerifiedSource(proposal.jurisdiction, proposal.sourceIndex);
+            state.reviewIndex = null;
             await _srcPersist(proposal.jurisdiction);
             _returnFromSourceReview();
             return false;
@@ -7590,45 +7530,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _srcPersist(jKey);
         }
 
+        // Editing and reviewing share one panel: the same fields and the same save.
         function _srcStartEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            document.getElementById(formId + '-view').style.display = 'none';
-            document.getElementById(formId + '-edit').style.display = 'block';
-            document.getElementById(formId + '-citation').focus();
-        }
-
-        function _srcCancelEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            document.getElementById(formId + '-edit').style.display = 'none';
-            document.getElementById(formId + '-view').style.display = 'block';
-        }
-
-        async function _srcSaveEdit(jKey, i) {
-            const formId = 'src-' + _safeId(jKey) + '-' + i;
-            const citation = (document.getElementById(formId + '-citation').value || '').trim();
-            if (!citation) {
-                alert('Citation is required.');
-                return;
-            }
             const state = _srcAccordionState[jKey];
-            const prior = Object.assign({}, state.sources[i] || {});
-            const updatedUrl = (document.getElementById(formId + '-url').value || '').trim();
-            const updatedNotes = (document.getElementById(formId + '-notes').value || '').trim();
-            const sourceChanged =
-                String(prior.citation || '').trim() !== citation ||
-                String(prior.url || '').trim() !== updatedUrl ||
-                String(prior.notes || '').trim() !== updatedNotes;
-            state.sources[i] = Object.assign({}, state.sources[i], {
-                citation,
-                url: updatedUrl,
-                notes: updatedNotes,
-                // Source edits invalidate prior verification stamps and should
-                // re-enable verify/review actions immediately.
-                last_verified: sourceChanged ? '' : (state.sources[i].last_verified || ''),
-                last_change_check: sourceChanged ? '' : (state.sources[i].last_change_check || ''),
-            });
-            _clearSessionVerifiedSource(jKey, i);
-            await _srcPersist(jKey);
+            const host = document.getElementById(_srcReviewHostId(jKey, i));
+            if (!state || !host) return;
+            if (state.reviewIndex !== i || !_lpShown(host)) _openAcceptedSourceReview(jKey, i);
+            document.getElementById('sourceDiscoveryReviewCitation')?.focus();
         }
 
         // -- bulk source selection --------------------------------------------------
@@ -9881,6 +9789,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         }
 
+        // A function, not a const: it is called while the page loads, before a const here would exist.
+        function _lpSlideMs(opening) {
+            return opening ? 300 : 260;
+        }
+
         function _lpShown(el) {
             return el._lpAnim ? el._lpShown : el.style.display !== 'none';
         }
@@ -9913,7 +9826,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 height: to + 'px',
                 opacity: show ? 1 : 0
             }], {
-                duration: show ? 200 : 160,
+                duration: _lpSlideMs(show),
                 easing: show ? 'ease-out' : 'ease-in'
             });
             el._lpAnim = anim;
@@ -9950,7 +9863,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, {
                 height: to + 'px'
             }], {
-                duration: 200,
+                duration: _lpSlideMs(open),
                 easing: 'ease'
             });
             d._lpAnim = anim;
@@ -13080,9 +12993,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
-        function _renderSourceDiscoveryReviewPanel(proposal) {
-            const panel = document.getElementById('sourceDiscoveryReviewPanel');
-            if (!panel) return;
+        // One form for both uses: the pane above the list (a search result being reviewed) and, embedded,
+        // inside an accepted source's own card.
+        function _sourceReviewHtml(proposal, embedded) {
             const isAccepted = proposal.mode === 'accepted';
             const topicKeys = Array.isArray(proposal.topicKeys) ? proposal.topicKeys : [];
             const defaultTopicKey = isAccepted ? (topicKeys[0] || '') : proposal.topicKey;
@@ -13098,7 +13011,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<select class="form-control form-control-sm" id="sourceDiscoveryReviewTopicSelect" style="max-width:280px" onchange="return _updateSourceDiscoveryReviewMeta()">' +
                 topicKeys.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('') +
                 '</select></div>' : '';
-            panel.innerHTML = '<div class="border rounded p-3 mb-3" style="background:#f4fbf7;border-color:#b8dbc8;margin-left:16px;margin-right:16px">' +
+            return '<div class="border rounded p-3 ' + (embedded ? 'mb-0' : 'mb-3') + '" style="background:#f4fbf7;border-color:#b8dbc8;' + (embedded ? '' : 'margin-left:16px;margin-right:16px') + '">' +
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
                 '<strong><i class="fa fa-search"></i> ' + (isAccepted ? 'Review Source' : 'Review Proposed Source') + '</strong>' +
                 (isRejectedWhole ? '<span class="badge badge-danger">Rejected</span>' : '') +
@@ -13107,9 +13020,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic' + (isAccepted && topicKeys.length !== 1 ? 's' : '') + ':</strong> ' + topicsLine + '</div>' +
                 topicPicker +
                 '<div id="sourceDiscoveryReviewMeta">' + _sourceDiscoveryReviewMetaHtml(proposal, defaultTopicKey) + '</div>' +
-                '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" value="' + escapeHtml(proposal.citation) + '"></div>' +
-                '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" value="' + escapeHtml(proposal.url) + '"></div>' +
-                '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><textarea class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" rows="4">' + escapeHtml(proposal.notes) + '</textarea></div>' +
+                '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" oninput="_srcReviewDraft(\'citation\', this.value)" value="' + escapeHtml(proposal.citation) + '"></div>' +
+                '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" oninput="_srcReviewDraft(\'url\', this.value)" value="' + escapeHtml(proposal.url) + '"></div>' +
+                '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><textarea class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" oninput="_srcReviewDraft(\'notes\', this.value)" rows="4">' + escapeHtml(proposal.notes) + '</textarea></div>' +
                 '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return without further changes." onclick="return _returnFromSourceReview()"><i class="fa fa-arrow-left"></i> Done</button>' +
                 (isAccepted && topicKeys.length > 0 ? '<button type="button" class="btn btn-sm btn-outline-warning mr-2" title="Unlink only the selected topic from this source; the source stays registered for any other topics it covers. If this is the only topic, the source is removed entirely." onclick="return _rejectAcceptedSourceTopic()"><i class="fa fa-unlink"></i> Reject Source for This Subtopic Only</button>' : '') +
                 (isRejectedWhole ?
@@ -13119,7 +13032,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<button type="button" class="btn btn-sm btn-success" onclick="return _saveAcceptedSourceReview()"><i class="fa fa-save"></i> Save Changes</button>' :
                     '<button type="button" class="btn btn-sm btn-success" onclick="return _saveSourceDiscoveryProposal()"><i class="fa fa-plus"></i> Add Source</button>') +
                 '</div>';
+        }
+
+        function _renderSourceDiscoveryReviewPanel(proposal) {
+            const panel = document.getElementById('sourceDiscoveryReviewPanel');
+            if (!panel) return;
+            // The form's fixed element ids must exist once, so a review open inside a card is closed first.
+            _srcReviewCloseNow();
+            panel.innerHTML = _sourceReviewHtml(proposal, false);
             panel.style.display = 'block';
+        }
+
+        // Keeps what is typed in the review form, so a redraw of the card while it is open does not lose it.
+        function _srcReviewDraft(field, value) {
+            if (_activeSourceDiscoveryProposal) _activeSourceDiscoveryProposal[field] = value;
         }
 
         function _rejectSourceDiscoveryProposal() {
