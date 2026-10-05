@@ -14590,6 +14590,22 @@ switch ($action) {
         // Free, read-only: reports whatever the three per-source checks have already
         // recorded, and runs none of them. Feeds the Health column on the Review Status
         // table, which is a passive snapshot, not a check in itself.
+        // The batch runner's outcome for one state, kept on the server so a skipped step can be explained after the page is gone.
+    case 'recordEstateStateOutcome': {
+            requireLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['jurisdiction'] ?? ''));
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            $outcome = array_slice(array_map(static fn($p): string => mb_substr((string)$p, 0, 300), (array)($params['parts'] ?? [])), 0, 20);
+            $checks = array_intersect_key((array)($params['checks'] ?? []), array_flip(['integrity', 'links', 'relevance', 'autoFixes', 'searchMissing', 'searchFillActs', 'generateTopics', 'topicsFresh', 'acceptDrafts', 'acceptMinConf', 'acceptMaxDelta']));
+            appendAuditLog('estateRunState', [
+                'jurisdiction' => $jKey,
+                'origin' => mb_substr((string)($params['origin'] ?? ''), 0, 80),
+                'checks' => array_map(static fn($v) => is_numeric($v) ? $v + 0 : (bool)$v, $checks),
+                'outcome' => $outcome,
+            ]);
+            jsonExit(['ok' => true]);
+        }
+
         // Free, no AI or fetching. Runs the estate-wide checks when the last report is over 20 hours old.
     case 'runEstateCheck': {
             requireLegalMaint();

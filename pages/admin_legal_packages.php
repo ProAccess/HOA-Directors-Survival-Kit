@@ -940,48 +940,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             flex: 0 0 auto;
         }
 
-        .source-discovery-progress-detail {
-            display: block;
-            margin-top: 2px;
-            color: #2d638d;
-            font-size: 0.82rem;
-            font-weight: 600;
-        }
-
-        .source-discovery-progress-activity {
-            display: block;
-            margin-top: 2px;
-            color: #2d638d;
-            font-size: 0.78rem;
-            font-weight: 500;
-            font-style: italic;
-        }
-
-        .source-discovery-progress-retries {
-            display: block;
-            margin-top: 2px;
-            font-size: 0.76rem;
-            font-weight: 500;
-        }
-
-        .source-discovery-progress-bar {
-            width: 170px;
-            height: 5px;
-            margin-top: 5px;
-            overflow: hidden;
-            border-radius: 999px;
-            background: rgba(46, 134, 222, 0.16);
-        }
-
-        .source-discovery-progress-bar>span {
-            display: block;
-            height: 100%;
-            min-width: 18%;
-            border-radius: inherit;
-            background: linear-gradient(90deg, #2e86de, #17a2b8);
-            transition: width 0.35s ease;
-        }
-
         @keyframes sourceSearchPulse {
 
             from {
@@ -1870,6 +1828,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <strong>Then generate Adaptive Topics</strong>
                                         <span class="text-muted"> — once a state's sources are settled, drafts its topics that are not started or out of date, the same as generating in the Topics tab with 'Only missing or out of date' ticked. Uses AI for each topic drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</span>
                                     </label>
+                                    <label class="d-block mb-0 mt-1" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckAcceptDrafts">
+                                        <strong>Then accept qualifying drafts</strong>
+                                        <span class="text-muted"> — marks as accepted every draft still awaiting review in each state whose confidence and change size are within the limits below, the same as 'Accept matching drafts' in the Topics tab. Free. Accepted drafts still need writing to file before they are used.</span>
+                                    </label>
+                                    <div class="d-flex flex-wrap align-items-center ml-4" style="gap:12px">
+                                        <label class="mb-0">Min confidence: <input type="number" id="estateAcceptMinConf" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05"></label>
+                                        <label class="mb-0">Max change size: <input type="number" id="estateAcceptMaxDelta" class="form-control-sm" style="width:100px" min="0" step="50"> chars</label>
+                                    </div>
                                 </div>
                                 <div id="estateHealthEstimate" class="mt-2" style="font-size:0.85em"></div>
                                 <div id="estateHealthResumeWrap" class="mt-2" style="font-size:0.85em;display:none"></div>
@@ -4692,7 +4659,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<label class="d-block mb-0" style="cursor:pointer"><input type="radio" name="' + modalId + '-mode" data-opt="missing" checked> Only missing or out of date' +
                     '<span class="text-muted"> \u2014 topics with no text of their own yet, or whose sources changed since their text was accepted.</span></label>' +
                     '<label class="d-block mb-0" style="cursor:pointer"><input type="radio" name="' + modalId + '-mode" data-opt="fresh"> Every topic, freshly drafted' +
-                    '<span class="text-muted"> \u2014 redrafts even current topics with the drafting guidance now in effect. Use after changing that guidance; costs the most.</span></label>' +
+                    '<span class="text-muted"> \u2014 redrafts even current topics with the drafting guidance now in effect, and replaces drafts still waiting for review (the earlier text is kept as Previous Text). Use after changing that guidance; costs the most.</span></label>' +
                     '</div>' +
                     '<div data-role="cost" class="border rounded px-2 py-1 mt-3" style="background:#f8f9fb"></div>' +
                     '<p class="text-muted mt-2 mb-0">Steps that need a person are skipped and listed at the end. You can pause or stop at any time.</p>' +
@@ -5645,6 +5612,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>';
         }
 
+        // One look for every long-running job, top to bottom: a title, an optional bar for the states in a batch,
+        // the step in hand, what it is doing now, then that step's own n-of-m bar. All text arrives already escaped.
+        function _lpProgressHtml(o) {
+            const caption = text => '<span class="d-block text-muted" style="font-size:0.78rem;margin-top:4px">' + text + '</span>';
+            return (o.title ? '<strong class="d-block">' + o.title + '</strong>' : '') +
+                (o.states ? caption(o.states.text) + _renderProgressBar(o.states.fraction) : '') +
+                (o.step ? caption(o.step) : '') +
+                (o.detail ? '<span class="d-block" style="font-size:0.9em;margin-top:2px">' + o.detail + '</span>' : '') +
+                (o.item ? (o.item.text ? caption(o.item.text) : '') + _renderProgressBar(o.item.fraction, '#2f7d6d') : '');
+        }
+
         function _phaseLabelFromActivity(mode, progress, sourceLabel) {
             const activity = progress && progress.current_activity;
             const topicKey = (activity && typeof activity === 'object') ? String(activity.topic_key || '').trim() : '';
@@ -6097,9 +6075,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const processed = Number(p && p.processed_count || 0);
             const total = Number(p && p.total_count || 0);
             const activity = _currentActivityLabel(p && p.current_activity).replace(/^Currently /, '');
-            const parts = [p ? _synthesisProgressLabel(processed, total, scopeMeta) : 'Starting\u2026', activity, _formatElapsed(Date.now() - e.startedAt)].filter(Boolean);
-            return '<strong>' + escapeHtml(e.label) + '</strong><div class="text-muted" style="font-size:0.9em">' + escapeHtml(parts.join(' \u00b7 ')) + '</div>' +
-                _renderProgressBar(p ? _synthesisProgressFraction(processed, total, scopeMeta) : 0);
+            const count = p ? _synthesisProgressLabel(processed, total, scopeMeta) : 'Starting\u2026';
+            return _lpProgressHtml({
+                title: escapeHtml(e.label),
+                detail: activity ? escapeHtml(activity.charAt(0).toUpperCase() + activity.slice(1)) : '',
+                item: {
+                    text: escapeHtml([count, _formatElapsed(Date.now() - e.startedAt)].filter(Boolean).join(' \u00b7 ')),
+                    fraction: p ? _synthesisProgressFraction(processed, total, scopeMeta) : 0
+                },
+            });
         }
 
         function _topicsProgressShellHtml(jKey, e) {
@@ -6307,8 +6291,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const layer = document.getElementById('sourcesLayer').value;
             const safeId = 'lp-acc-' + jKey.replace(/[^a-z0-9]/gi, '-');
             const body = document.getElementById(safeId + '-body');
-            if (!body) return;
-            body.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>';
+            // A batch run loads states nobody has opened, which have no panel to draw in; their sources must load anyway.
+            if (body) body.innerHTML = '<div class="lp-loading"><i class="fa fa-spinner fa-spin lp-loading-spinner"></i>Loading…</div>';
             try {
                 const data = await call('getRulesJson', {
                     jurisdiction: jKey,
@@ -6330,6 +6314,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _renderJurisdictionBody(jKey);
                 await _loadCheckResults(jKey, false);
             } catch (e) {
+                // With no panel to show the error in, the caller (a batch step) has to hear about it.
+                if (!body) throw e;
                 body.innerHTML = '<div class="alert alert-danger">' + escapeHtml(_friendlyActionError('sources_load', e.message)) + '</div>';
             }
         }
@@ -8060,9 +8046,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '</div>';
 
             if (!isSourcesHost) {
-                // Auto-apply rules panel, with the count it drives shown alongside its thresholds.
+                // Bulk-accept panel, with the count it drives shown alongside its thresholds.
                 h += '<div class="border rounded p-2 mb-2" style="background:#f0f8ff">' +
-                    '<div class="font-weight-bold mb-1">Auto-apply Rules</div>' +
+                    '<div class="font-weight-bold mb-1">Accept in bulk</div>' +
                     '<div class="d-flex flex-wrap align-items-center" style="gap:12px;font-size:0.9em">' +
                     '<div>' +
                     '<label>Min confidence: <input type="number" id="auto-conf-' + safeId + '" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '" /></label>' +
@@ -8070,11 +8056,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<div>' +
                     '<label>Max change size: <input type="number" id="auto-delta-' + safeId + '" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '" /> chars</label>' +
                     '</div>' +
-                    '<button class="btn btn-sm btn-primary" id="auto-apply-btn-' + safeId + '" title="Automatically mark matching pending records as accepted using the confidence and max-change-size thresholds shown above." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Auto-apply matching records</button>' +
+                    '<button class="btn btn-sm btn-primary" id="auto-apply-btn-' + safeId + '" title="Marks every draft still awaiting review that meets the confidence and max-change-size limits above as accepted. Nothing goes into effect until accepted topics are written to file." onclick="_autoApplyMatching(\'' + jKey + '\', \'' + safeId + '\')">Accept matching drafts</button>' +
                     '<div id="auto-apply-status-' + safeId + '" class="w-100"></div>' +
                     '</div>' +
                     '<div style="margin-top:6px;border-top:1px solid #ddd;padding-top:6px;font-size:0.9em">' +
-                    '<strong>Auto-applicable (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span>' +
+                    '<strong>Drafts that qualify (conf ≥ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '; if previous text ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD)) + ' chars, delta ≤ ' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '):</strong> <span id="stat-auto-' + safeId + '">Loading…</span>' +
                     '</div>' +
                     '</div>';
             }
@@ -8338,6 +8324,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
+        // The drafts a bulk accept would take: awaiting review, confident enough, and a small enough change
+        // (the change-size limit applies only where the previous text is short).
+        function _bulkAcceptEligibleIds(records, minConf, maxDelta) {
+            const ids = [];
+            for (const r of records || []) {
+                if (String(r.record_stage || 'synthesis') === 'evidence') continue;
+                if ((r.decision || '') !== 'deferred') continue;
+                if ((r.confidence || 0) < minConf) continue;
+                const prevLen = ((r.previous_text || '') || '').length;
+                const recLen = ((r.recommended_text || '') || '').length;
+                const applyDeltaGate = prevLen <= LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD;
+                if (!applyDeltaGate || Math.abs(recLen - prevLen) <= maxDelta) ids.push(r.record_id);
+            }
+            return ids;
+        }
+
         async function _autoApplyMatching(jKey, safeId) {
             const state = _srcAccordionState[jKey] || {};
             const run = state.checkRun || {};
@@ -8349,29 +8351,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const minConf = parseFloat(confInput.value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT;
             const maxDelta = parseInt(deltaInput.value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT;
 
-            // Find eligible records: deferred, meets confidence, change size within limit
-            const eligible = [];
-            for (const r of allRecords) {
-                if (String(r.record_stage || 'synthesis') === 'evidence') continue;
-                if ((r.decision || '') !== 'deferred') continue;
-                if ((r.confidence || 0) < minConf) continue;
-
-                const prevLen = ((r.previous_text || '') || '').length;
-                const recLen = ((r.recommended_text || '') || '').length;
-                const delta = Math.abs(recLen - prevLen);
-                const applyDeltaGate = prevLen <= LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD;
-
-                if (!applyDeltaGate || delta <= maxDelta) {
-                    eligible.push(r.record_id);
-                }
-            }
+            const eligible = _bulkAcceptEligibleIds(allRecords, minConf, maxDelta);
 
             if (eligible.length === 0) {
-                alert('No records match the auto-apply criteria (confidence ≥ ' + minConf + '; if previous text ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, delta ≤ ' + maxDelta + ' chars).');
+                alert('No drafts meet these limits (confidence ≥ ' + minConf + '; if previous text ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, delta ≤ ' + maxDelta + ' chars).');
                 return;
             }
 
-            if (!confirm('Auto-apply "accepted" decision to ' + eligible.length + ' matching record(s)?\n\nCriteria:\n- Decision: deferred\n- Confidence ≥ ' + minConf + '\n- If previous text length ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, change size ≤ ' + maxDelta + ' chars')) {
+            if (!confirm('Accept ' + eligible.length + ' draft(s) that meet these limits?\n\nThey still need writing to file before they are used.\n\nLimits:\n- Decision: deferred\n- Confidence ≥ ' + minConf + '\n- If previous text length ≤ ' + LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD + ' chars, change size ≤ ' + maxDelta + ' chars')) {
                 return;
             }
 
@@ -8379,7 +8366,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const applyBtn = document.getElementById('auto-apply-btn-' + safeId);
             const applyStatus = document.getElementById('auto-apply-status-' + safeId);
             if (applyBtn) applyBtn.disabled = true;
-            if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Applying \u201caccepted\u201d to ' + eligible.length + ' record(s)\u2026 please wait.</span>';
+            if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Accepting ' + eligible.length + ' draft(s)\u2026 please wait.</span>';
             try {
                 await call('bulkUpdateCheckResultDecisions', {
                     jurisdiction: jKey,
@@ -8389,7 +8376,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
                 if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Reloading the review list\u2026</span>';
                 await _loadCheckResults(jKey, true);
-                alert('Applied "accepted" decision to ' + eligible.length + ' record(s).');
+                alert('Accepted ' + eligible.length + ' draft(s). They go into effect once accepted topics are written to file.');
             } catch (e) {
                 alert(_friendlyActionError('check_review', e.message));
             } finally {
@@ -13502,20 +13489,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const hasProgress = !!(progress && progress.topic_key);
             const processed = Number(progress && progress.processed || 0);
             const total = Number(progress && progress.total || 0);
-            const pct = total > 0 ? Math.max(5, Math.min(100, Math.round((processed / total) * 100))) : 28;
-            const detail = hasProgress ?
-                escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) +
-                ' (' + processed + ' of ' + total + ' checked)' : 'Preparing search…';
             const activity = String((progress && progress.activity) || '').trim();
+            // Before the first topic, the work reported is whatever the activity says (reading a document on file);
+            // its "(n of m)" is that step's count.
+            const reading = hasProgress ? null : activity.match(/\((\d+) of (\d+)\)/);
+            const item = hasProgress && total > 0 ? {
+                    text: processed + ' of ' + total + ' subjects checked',
+                    fraction: processed / total
+                } :
+                (reading ? {
+                    text: reading[1] + ' of ' + reading[2] + ' sections of a document on file',
+                    fraction: Number(reading[1]) / Number(reading[2])
+                } : null);
             const parseRetries = Number(progress && progress.parse_retries || 0);
             const urlRetries = Number(progress && progress.url_retries || 0);
             const retryBits = [];
             if (parseRetries > 0) retryBits.push(parseRetries + ' unclear response' + (parseRetries === 1 ? '' : 's') + ' retried');
             if (urlRetries > 0) retryBits.push(urlRetries + ' stale URL' + (urlRetries === 1 ? '' : 's') + ' re-checked');
-            const activityLine = activity ?
-                '<span class="source-discovery-progress-activity">' + escapeHtml(activity) + '</span>' : '';
-            const retryLine = retryBits.length ?
-                '<span class="source-discovery-progress-retries text-muted">' + escapeHtml(retryBits.join(' · ')) + '</span>' : '';
             const stopLabel = _sourceDiscoveryStopRequested ? 'Stopping…' : 'Stop';
             const last = (progress && progress.last_result && typeof progress.last_result === 'object') ? progress.last_result : null;
             const lastStyle = {
@@ -13525,18 +13515,21 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 skipped: ['#5d6870', '↷'],
             } [String(last && last.outcome || '')] || ['#5d6870', '•'];
             const lastLine = (last && last.text) ?
-                '<span class="source-discovery-progress-last" style="display:block;margin-top:2px;font-size:0.82rem;font-weight:600;color:' + lastStyle[0] + '">' +
+                '<span class="d-block" style="margin-bottom:2px;font-size:0.82rem;font-weight:600;color:' + lastStyle[0] + '">' +
                 'Previous: ' + (last.jurisdiction ? escapeHtml(String(last.jurisdiction)) + ' / ' : '') + escapeHtml(String(last.topic_key || '')) + ' — ' + lastStyle[1] + ' ' + escapeHtml(String(last.text)) +
                 (Number(last.candidates || 0) > 0 ? ' <span style="font-weight:500;opacity:0.8">(' + Number(last.candidates) + ' page' + (Number(last.candidates) === 1 ? '' : 's') + ' tried)</span>' : '') +
                 ' <span style="font-weight:500;opacity:0.8">Saved so far: ' + Number(progress && progress.saved_so_far || 0) + '</span>' +
                 '</span>' : '';
+            const doing = hasProgress ? escapeHtml(String(progress.jurisdiction || '')) + ' / ' + escapeHtml(String(progress.topic_key || '')) +
+                (activity ? ' \u00b7 ' + escapeHtml(activity) : '') : escapeHtml(activity || 'Starting the search\u2026');
             return '<span class="source-discovery-progress" role="status" aria-live="polite">' +
                 '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="">' +
-                '<span><span>Searching for proposed sources</span>' +
-                lastLine +
-                '<span class="source-discovery-progress-detail">' + detail + '</span>' +
-                activityLine + retryLine +
-                '<span class="source-discovery-progress-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span></span>' +
+                '<span style="min-width:320px;font-weight:400;text-align:left">' +
+                _lpProgressHtml({
+                    title: 'Searching for proposed sources',
+                    detail: lastLine + doing + (retryBits.length ? '<span class="d-block text-muted" style="font-size:0.82em">' + escapeHtml(retryBits.join(' · ')) + '</span>' : ''),
+                    item,
+                }) + '</span>' +
                 '<button type="button" class="btn btn-sm btn-outline-danger ml-2" id="btnStopSourceDiscovery"' +
                 (_sourceDiscoveryStopRequested ? ' disabled' : '') +
                 ' title="Stop after the current topic. Sources already found are kept."' +
@@ -13863,27 +13856,37 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         // messageHtml must already be escaped.
-        // Two bars while a group run is active: the states, and the actions being done for the state in hand.
+        // Starting a step clears the previous step's count, so a stale "12 of 28 sources" is never shown under the new one.
         function _estateBeginAction(run, key) {
             const at = (run.actions || []).findIndex(a => a[0] === key);
             if (at < 0) return;
             run.actionIndex = at;
             run.actionFraction = 0;
+            run.itemText = '';
         }
 
-        function _estateProgressBarsHtml(fallbackFraction) {
+        // The batch's view of the job: the states, the step in hand, what it is doing, and that step's own count.
+        function _estateProgressBarsHtml(detailHtml, fallbackFraction) {
             const run = _estateHealthRun;
-            if (!(run && run.running && Array.isArray(run.actions) && run.actions.length)) return _renderProgressBar(fallbackFraction);
+            if (!(run && run.running && Array.isArray(run.actions) && run.actions.length)) {
+                return '<span class="text-info">' + detailHtml + '</span>' + _renderProgressBar(fallbackFraction);
+            }
             const states = run.jurisdictions.length;
             const actions = run.actions.length;
             const sub = Math.max(0, Math.min(1, Number(run.actionFraction) || 0));
-            const actionFrac = Math.min(1, (run.actionIndex + sub) / actions);
-            const current = run.actions[Math.min(run.actionIndex, actions - 1)];
-            const caption = text => '<span class="d-block text-muted" style="font-size:0.78rem;margin-top:4px">' + text + '</span>';
-            return caption('States: ' + Math.min(states, run.currentIndex + 1) + ' of ' + states) +
-                _renderProgressBar((run.currentIndex + actionFrac) / states) +
-                caption('Actions for ' + escapeHtml(String(run.currentJKey || '')) + ': ' + escapeHtml(String(current[1])) + ' (' + (Math.min(run.actionIndex, actions - 1) + 1) + ' of ' + actions + ')') +
-                _renderProgressBar(actionFrac, '#2f7d6d');
+            const at = Math.min(run.actionIndex, actions - 1);
+            return _lpProgressHtml({
+                states: {
+                    text: 'State ' + Math.min(states, run.currentIndex + 1) + ' of ' + states + ' \u00b7 ' + escapeHtml(String(run.currentJKey || '')),
+                    fraction: (run.currentIndex + (at + sub) / actions) / states
+                },
+                step: 'Step ' + (at + 1) + ' of ' + actions + ' \u00b7 ' + escapeHtml(String(run.actions[at][1])),
+                detail: detailHtml,
+                item: (run.itemText || sub > 0) ? {
+                    text: run.itemText || '',
+                    fraction: sub
+                } : null,
+            });
         }
 
         function _estateHealthStatusHtml(messageHtml, fraction) {
@@ -13891,7 +13894,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // and its filled part changes length every time the text does.
             return '<span style="display:flex;align-items:center;width:100%;min-width:320px">' +
                 '<i class="fa fa-spinner fa-spin lp-status-spinner-xl"></i>' +
-                '<span style="flex:1;min-width:0;margin-left:8px"><span class="text-info">' + messageHtml + '</span>' + _estateProgressBarsHtml(fraction) + '</span>' +
+                '<span style="flex:1;min-width:0;margin-left:8px">' + _estateProgressBarsHtml(messageHtml, fraction) + '</span>' +
                 '</span>';
         }
 
@@ -14032,6 +14035,27 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _estateHealthRenderLastRun();
             const wrap = document.getElementById('estateHealthEstimate');
             if (!wrap) return;
+            // While a run is going, say what it is doing. The figures below come from the Setup checkboxes,
+            // which a run started from 'Run Next Steps for Selected' never reads.
+            const active = _estateHealthRun && _estateHealthRun.running ? _estateHealthRun : null;
+            if (active) {
+                const c = active.checks || {};
+                const does = [
+                    c.links && 'screening source pages',
+                    c.relevance && 'verifying source relevance',
+                    c.autoFixes && 'checking sources and doing the automatic steps',
+                    (c.autoFixes && c.searchMissing) && 'searching for missing sources',
+                    c.generateTopics && (c.topicsFresh ? 'redrafting every Adaptive Topic' : 'drafting Adaptive Topics'),
+                    c.acceptDrafts && 'accepting qualifying drafts',
+                ].filter(Boolean);
+                const paid = !!(c.autoFixes || c.generateTopics);
+                wrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' + active.jurisdictions.length + ' jurisdiction' +
+                    (active.jurisdictions.length === 1 ? '' : 's') + ' \u2014 this run: ' + escapeHtml(does.join(', ')) + '. ' +
+                    (paid ? '<i class="fa fa-coins ml-1"></i> Includes paid AI work. States whose sources are not settled are skipped for searching and drafting.' :
+                        '<i class="fa fa-shield-alt ml-1"></i> No AI used.') +
+                    ' You can pause or stop partway and keep what was found.</span>';
+                return;
+            }
             const jCount = _discoverySelection.jurisdictions.length;
             if (jCount === 0) {
                 wrap.innerHTML = '<span class="text-danger">No jurisdictions selected above.</span>';
@@ -14109,7 +14133,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const progressId = 'bs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
             run.searchProgressId = progressId;
             _estateBeginAction(run, 'search');
-            const label = escapeHtml(jKey) + ': searching for missing sources (jurisdiction ' + (i + 1) + ' of ' + total + ')';
+            const label = 'Searching official sites for subjects with no source';
             if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(label + '\u2026', i / total);
             const poll = setInterval(async () => {
                 try {
@@ -14118,9 +14142,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     })) || {}).progress || {};
                     if (run.searchProgressId !== progressId || !statusEl || !p.total) return;
                     run.actionFraction = Number(p.processed || 0) / Number(p.total);
+                    run.itemText = Number(p.processed || 0) + ' of ' + Number(p.total) + ' subjects';
                     const found = Number(p.saved_so_far || 0);
-                    statusEl.innerHTML = _estateHealthStatusHtml(label + ': ' + Number(p.processed || 0) + ' of ' + Number(p.total) +
-                        (p.topic_key ? ', ' + escapeHtml(String(p.topic_key)) : '') +
+                    const doing = p.topic_key ? escapeHtml(String(p.topic_key)) : escapeHtml(String(p.activity || label));
+                    statusEl.innerHTML = _estateHealthStatusHtml(doing +
                         ' \u00b7 <strong>' + found + ' subject' + (found === 1 ? '' : 's') + ' newly covered</strong>' +
                         (p.sources_on_file !== undefined ? ' (' + Number(p.sources_on_file) + ' source' + (Number(p.sources_on_file) === 1 ? '' : 's') + ' on file)' : '') +
                         (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : '') + '\u2026', i / total);
@@ -14151,7 +14176,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             // New sources can be filed under several subjects, so they get one check, not a loop.
             if (!_aiAccountBlocked && Number(s.admitted || 0) > 0) {
-                if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': checking the new sources (jurisdiction ' + (i + 1) + ' of ' + total + ')\u2026', i / total);
+                if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Checking the new sources\u2026', i / total);
                 await _runSourceIntegrityCheck(jKey);
                 await _srcRunAutomaticFixes(jKey);
             }
@@ -14164,13 +14189,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             await _loadSourceReadiness([{
                 jurisdiction: jKey
             }]);
-            const blocking = (_nextStepsFor(jKey) || []).find(s => !s.optional && s.key !== 'topics');
+            const fresh = !!run.checks.topicsFresh;
+            // A forced redraft replaces drafts still awaiting review, so they are no reason to wait.
+            const blocking = (_nextStepsFor(jKey) || []).find(s => !s.optional && s.key !== 'topics' && !(fresh && s.key === 'topics_review'));
             if (blocking) return 'topics not drafted yet: first ' + blocking.text.charAt(0).toLowerCase() + blocking.text.slice(1);
             const c = _reviewTopicCounts(jKey);
-            const fresh = !!run.checks.topicsFresh;
             if (!c || (!fresh && !(c.gray + c.amber))) return 'no topics to draft';
             _estateBeginAction(run, 'topics');
-            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': ' + (fresh ? 'redrafting every Adaptive Topic' : 'drafting ' + (c.gray + c.amber) + ' Adaptive Topic(s)') + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')\u2026', i / total);
+            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml((fresh ? 'Redrafting every Adaptive Topic' : 'Drafting ' + (c.gray + c.amber) + ' Adaptive Topic(s)') + '\u2026', i / total);
             await _ecEnsureLanguageSynthesisScaffolding(jKey);
             run.synthesisJKey = jKey;
             // _runSynthesisPass polls per-topic progress into _srcAccordionState[jKey].checkRunProgress
@@ -14182,10 +14208,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const activityLabel = _currentActivityLabel(p.current_activity).replace(/^Currently /, '');
                 const processed = Number(p.processed_count || 0);
                 const totalTopics = Number(p.total_count || 0);
-                const countText = totalTopics ? processed + ' of ' + totalTopics + ' topic(s)' : '';
-                const text = [countText, activityLabel].filter(Boolean).join(', ');
                 run.actionFraction = totalTopics ? processed / totalTopics : 0;
-                if (text) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + text) + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
+                run.itemText = totalTopics ? processed + ' of ' + totalTopics + ' topics' : '';
+                if (run.itemText || activityLabel) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(activityLabel || 'Working\u2026'), i / total);
             }, 1000);
             let outcome;
             try {
@@ -14196,6 +14221,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (outcome && outcome.ok) return Number(outcome.generatedCount || 0) + ' topic draft(s) ready for review in the Topics tab';
             return 'topics: ' + String((outcome && outcome.message) || 'nothing drafted').split('\n')[0];
+        }
+
+        // Marks a state's drafts within the limits as accepted, as 'Accept matching drafts' in the Topics tab does. Free.
+        async function _estateAcceptDrafts(run, jKey, statusEl) {
+            _estateBeginAction(run, 'accept');
+            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Accepting drafts within the limits\u2026', run.currentIndex / run.jurisdictions.length);
+            await _loadCheckResults(jKey, false);
+            const records = ((_srcAccordionState[jKey] || {}).checkRun || {}).records || [];
+            const ids = _bulkAcceptEligibleIds(records, run.checks.acceptMinConf, run.checks.acceptMaxDelta);
+            if (!ids.length) return 'no drafts meet the acceptance limits';
+            await call('bulkUpdateCheckResultDecisions', {
+                jurisdiction: jKey,
+                layer: run.layer,
+                decision: 'accepted',
+                record_ids: ids
+            });
+            await _loadCheckResults(jKey, false);
+            return 'accepted ' + ids.length + ' draft(s)';
         }
 
         async function _runEstateSourceChecks(options = {}) {
@@ -14214,8 +14257,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 searchMissing: !!document.getElementById('estateCheckSearchMissing')?.checked,
                 searchFillActs: !!document.getElementById('estateCheckSearchFillActs')?.checked,
                 generateTopics: !!document.getElementById('estateCheckGenerateTopics')?.checked,
+                acceptDrafts: !!document.getElementById('estateCheckAcceptDrafts')?.checked,
+                acceptMinConf: parseFloat(document.getElementById('estateAcceptMinConf')?.value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT,
+                acceptMaxDelta: parseInt(document.getElementById('estateAcceptMaxDelta')?.value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT,
             });
-            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes && !checks.generateTopics) {
+            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes && !checks.generateTopics && !checks.acceptDrafts) {
                 alert('Choose at least one check to run.');
                 return;
             }
@@ -14237,6 +14283,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 currentIndex: 0,
                 actionIndex: 0,
                 actionFraction: 0,
+                itemText: '',
                 // In the order the loop does them; an action a state has nothing to do for is simply passed over.
                 actions: [
                     (checks.integrity && !checks.autoFixes) ? ['integrity', 'Structural check'] : null,
@@ -14245,10 +14292,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     checks.autoFixes ? ['autoFixes', 'Checking sources and automatic steps'] : null,
                     (checks.autoFixes && checks.searchMissing) ? ['search', 'Searching for missing sources'] : null,
                     checks.generateTopics ? ['topics', 'Drafting Adaptive Topics'] : null,
+                    checks.acceptDrafts ? ['accept', 'Accepting qualifying drafts'] : null,
                 ].filter(Boolean),
             };
             _estateHealthRun = run;
             _reviewSyncSelectionUi();
+            _estateHealthRenderEstimate();
 
             const startBtn = document.getElementById('btnEstateHealthStart');
             const pauseBtn = document.getElementById('btnEstateHealthPause');
@@ -14299,10 +14348,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 run.currentIndex = i;
                 run.actionIndex = 0;
                 run.actionFraction = 0;
+                run.itemText = '';
                 _syncWorkingSpinner();
                 const elapsed = _formatElapsed(Date.now() - started);
                 if (statusEl) {
-                    statusEl.innerHTML = _estateHealthStatusHtml('Checking ' + escapeHtml(jKey) + ' (' + (i + 1) + ' of ' + total + ')… <span class="text-muted">' + escapeHtml(elapsed) + '</span>', i / total);
+                    statusEl.innerHTML = _estateHealthStatusHtml('Starting this state\u2026 <span class="text-muted">' + escapeHtml(elapsed) + ' elapsed</span>', i / total);
                 }
 
                 const parts = [];
@@ -14348,9 +14398,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 continue;
                             }
                             run.actionFraction = sources.length ? s / sources.length : 0;
+                            run.itemText = (s + 1) + ' of ' + sources.length + ' sources';
                             if (statusEl) {
-                                statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': screening source ' + (s + 1) + ' of ' + sources.length +
-                                    ' (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
+                                statusEl.innerHTML = _estateHealthStatusHtml('Checking that the page shows its cited section\u2026', i / total);
                             }
                             const res = await call('checkSourceLinks', {
                                 jurisdiction: jKey,
@@ -14388,10 +14438,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 const activityLabel = _currentActivityLabel(snapshot && snapshot.current_activity).replace(/^Currently /, '');
                                 const processed = Number(snapshot && snapshot.processed_count || 0);
                                 const totalTopics = Number(snapshot && snapshot.total_count || 0);
-                                const countText = totalTopics ? processed + ' of ' + totalTopics + ' topic(s)' : '';
-                                const text = [countText, activityLabel].filter(Boolean).join(', ') || 'checking source relevance';
                                 run.actionFraction = totalTopics ? processed / totalTopics : 0;
-                                statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + text) + ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
+                                run.itemText = totalTopics ? processed + ' of ' + totalTopics + ' topics' : '';
+                                statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(activityLabel || 'Checking source relevance'), i / total);
                             } catch (_) {}
                         }, 1000);
                         let r;
@@ -14416,15 +14465,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (checks.autoFixes && !run.pauseRequested) {
                         _estateBeginAction(run, 'autoFixes');
                         if (statusEl) {
-                            statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey) + ': checking saved sources and doing the automatic steps (jurisdiction ' + (i + 1) + ' of ' + total + ')…', i / total);
+                            statusEl.innerHTML = _estateHealthStatusHtml('Checking saved sources and doing the automatic steps\u2026', i / total);
                         }
                         const state = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
                         // The automatic steps report into the state's own pane; this repeats them here, with the state named.
                         const stepTimer = setInterval(() => {
                             const t = String(state.autoStepText || '');
                             run.actionFraction = Number(state.autoStepFraction || 0);
-                            if (t && statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(jKey + ': ' + t.charAt(0).toLowerCase() + t.slice(1)) +
-                                ' (jurisdiction ' + (i + 1) + ' of ' + total + ')', i / total);
+                            if (t && statusEl) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(t), i / total);
                         }, 1000);
                         let before, splitBefore;
                         try {
@@ -14455,7 +14503,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     if (checks.generateTopics && !_aiAccountBlocked && !run.pauseRequested) {
                         parts.push(await _estateGenerateTopics(run, jKey, i, total, statusEl));
-                        if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
+                     
+
+                    // Free, so it still runs when the AI service is refusing requests.
+                    if (checks.acceptDrafts && !run.pauseRequested) {
+                        parts.push(await _estateAcceptDrafts(run, jKey, statusEl));
+                    }   if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
                     }
                 } catch (e) {
                     // A lost sign-in fails every later call too, so stop here and let 'Resume' continue this state.
@@ -14466,6 +14519,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     parts.push('error: ' + (e && e.message ? e.message : String(e)));
                 }
 
+                call('recordEstateStateOutcome', {
+                    jurisdiction: jKey,
+                    origin,
+                    checks,
+                    parts
+                }).catch(() => {});
                 if (logEl) {
                     const line = '<strong>' + escapeHtml(jKey) + '</strong>: ' + escapeHtml(parts.join(', ') || 'nothing selected') +
                         ' <button type="button" class="btn btn-link btn-sm p-0 align-baseline" onclick="openJurisdictionInSources(\'' + jKey + '\')">View</button>';
@@ -14499,6 +14558,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const finishedAll = run.index >= total && !run.pauseRequested && !run.stoppedForAccount;
             run.running = false;
+            _estateHealthRenderEstimate();
             _reviewSyncSelectionUi();
             if (run.searchedJurisdictions.length) {
                 await _screenSourceDiscoveryDuplicates(run.searchedJurisdictions, layer);
@@ -14906,9 +14966,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }));
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
-            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics'].forEach(id => {
+            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics', 'estateCheckAcceptDrafts'].forEach(id => {
                 document.getElementById(id)?.addEventListener('change', _estateHealthRenderEstimate);
             });
+            // The limits apply only while the option is ticked.
+            const acceptBox = document.getElementById('estateCheckAcceptDrafts');
+            const acceptConf = document.getElementById('estateAcceptMinConf');
+            const acceptDelta = document.getElementById('estateAcceptMaxDelta');
+            if (acceptConf) acceptConf.value = LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT;
+            if (acceptDelta) {
+                acceptDelta.value = LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT;
+                acceptDelta.max = LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT;
+            }
+            const syncAcceptLimits = () => {
+                if (acceptConf) acceptConf.disabled = !(acceptBox && acceptBox.checked);
+                if (acceptDelta) acceptDelta.disabled = !(acceptBox && acceptBox.checked);
+            };
+            acceptBox?.addEventListener('change', syncAcceptLimits);
+            syncAcceptLimits();
             // Searching waits on the automatic steps, so each box keeps the other consistent.
             const autoBox = document.getElementById('estateCheckAutoFixes');
             const searchBox = document.getElementById('estateCheckSearchMissing');
