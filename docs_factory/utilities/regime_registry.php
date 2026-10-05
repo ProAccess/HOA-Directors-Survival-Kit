@@ -103,10 +103,23 @@ function actsReviewSourcesByAct(string $jKey): array
 }
 
 /**
+ * What is known about an act without reading any page. Pure.
+ * person_confirmed | no_evidence | confirmed (its state was confirmed) | the last blocked result | unchecked
+ */
+function regimeActStoredStatus(array $entry, array $node): string
+{
+    if (!empty($node['person_confirmed'])) return 'person_confirmed';
+    if (empty($node['evidence'])) return 'no_evidence';
+    if (!empty($entry['verified'])) return 'confirmed';
+    $last = (string)($entry['ratify_last']['acts'][(string)($node['key'] ?? '')] ?? '');
+    return $last !== '' ? $last : 'unchecked';
+}
+
+/**
  * A state's recorded acts for display beside its sources. Reads the registry and the saved sources only:
  * no page fetches, so it is cheap enough to load with the source list.
  *
- * @return array{verified:bool,acts:array<int,array<string,mixed>>}
+ * @return array{verified:bool,label:string,acts:array<int,array<string,mixed>>}
  */
 function regimeActsSummary(string $jKey): array
 {
@@ -117,18 +130,33 @@ function regimeActsSummary(string $jKey): array
         foreach ((array)($entry[$bucket] ?? []) as $node) {
             if (!is_array($node)) continue;
             $key = (string)($node['key'] ?? '');
+            $evidence = array_values(array_map(static fn($r): array => [
+                'authority' => (string)($r['authority'] ?? ''),
+                'url' => (string)($r['url'] ?? ''),
+                'quote' => (string)($r['quote'] ?? ''),
+            ], array_filter((array)($node['evidence'] ?? []), 'is_array')));
             $acts[] = [
                 'key' => $key,
                 'kind' => $kind,
                 'label' => (string)($node['label'] ?? $key),
                 'citation' => (string)($node['citation_prefix'] ?? ''),
                 'applies_when' => (string)($node['applies_when'] ?? ''),
+                'confidence' => array_key_exists('bootstrap_confidence', $node) ? (float)$node['bootstrap_confidence'] : null,
                 'sources' => (int)($citing[$key]['any'] ?? 0),
-                'has_passage' => (bool)array_filter((array)($node['evidence'] ?? []), static fn($r): bool => is_array($r) && trim((string)($r['quote'] ?? '')) !== ''),
+                'sources_only' => (int)($citing[$key]['only'] ?? 0),
+                'evidence' => $evidence,
+                'has_passage' => (bool)array_filter($evidence, static fn(array $r): bool => trim($r['quote']) !== ''),
+                'status' => regimeActStoredStatus($entry, $node),
+                'person_confirmed' => is_array($node['person_confirmed'] ?? null) ? [
+                    'by' => (string)($node['person_confirmed']['by'] ?? ''),
+                    'on' => (string)($node['person_confirmed']['on'] ?? ''),
+                ] : null,
+                'text_pages' => array_values(array_filter((array)($node['text_pages'] ?? []), 'is_string')),
+                'text_pages_by' => (string)($node['text_pages_by'] ?? ''),
             ];
         }
     }
-    return ['verified' => !empty($entry['verified']), 'acts' => $acts];
+    return ['verified' => !empty($entry['verified']), 'label' => (string)($entry['label'] ?? $jKey), 'acts' => $acts];
 }
 
 /** Raised when the targeted search improves, so acts it could not settle are searched again. */

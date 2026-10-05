@@ -14130,58 +14130,40 @@ switch ($action) {
         // The search half runs the bootstrap utility as a command rather than reimplementing
         // it: that utility is the tested path for spending money on this question, and it
         // writes its own results, so a request that dies mid-search still keeps what was found.
-        // What a person needs to decide about a state's governing acts. Re-reads each act's recorded
-        // passage first (free, no AI), so each act shows whether it holds up today.
-    case 'getActsReview': {
+        // A state's recorded acts, as stored: no page is read, so it is cheap enough to refresh after every decision.
+    case 'getActsSummary': {
             requireLegalMaint();
             requireSystemLegalMaint();
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             if (!$jKey) jsonExit(['error' => 'Missing jurisdiction.'], 400);
             require_once __DIR__ . '/regime_registry.php';
-            if (!is_array(loadRegimeRegistry()[$jKey] ?? null)) jsonExit(['error' => 'No governing acts are recorded for this state yet. Run \'Check Source Health\' first; it searches for them.'], 404);
-            $ratify = regimeRatifyFromEvidence($jKey, true);
-            $claims = (array)($ratify['claims'] ?? []);
-            $entry = json_decode((string)file_get_contents(regimeRegistryPath()), true)['jurisdictions'][$jKey] ?? [];
+            jsonExit(['ok' => true, 'jurisdiction' => $jKey] + regimeActsSummary($jKey));
+        }
 
-            $citing = actsReviewSourcesByAct($jKey);
-            $acts = [];
-            foreach (['regimes' => 'act', 'overlays' => 'overlay'] as $bucket => $kind) {
+        // Re-reads one act's recorded passage on its official page (free, no AI), so a person looking at the act
+        // sees whether it holds up today.
+    case 'checkActEvidence': {
+            requireLegalMaint();
+            requireSystemLegalMaint();
+            $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
+            $actKey = preg_replace('/[^a-z0-9_\-]/', '', (string)($params['act_key'] ?? ''));
+            if (!$jKey || $actKey === '') jsonExit(['error' => 'Missing jurisdiction or act.'], 400);
+            require_once __DIR__ . '/regime_registry.php';
+            $entry = (array)(loadRegimeRegistry()[$jKey] ?? []);
+            $only = ['regimes' => [], 'overlays' => []];
+            foreach (['regimes', 'overlays'] as $bucket) {
                 foreach ((array)($entry[$bucket] ?? []) as $node) {
-                    if (!is_array($node)) continue;
-                    $key = (string)($node['key'] ?? '');
-                    $acts[] = [
-                        'key' => $key,
-                        'kind' => $kind,
-                        'label' => (string)($node['label'] ?? $key),
-                        'citation' => (string)($node['citation_prefix'] ?? ''),
-                        'applies_when' => (string)($node['applies_when'] ?? ''),
-                        'confidence' => array_key_exists('bootstrap_confidence', $node) ? (float)$node['bootstrap_confidence'] : null,
-                        'evidence' => array_values(array_map(static fn($r): array => [
-                            'authority' => (string)($r['authority'] ?? ''),
-                            'url' => (string)($r['url'] ?? ''),
-                            'quote' => (string)($r['quote'] ?? ''),
-                        ], array_filter((array)($node['evidence'] ?? []), 'is_array'))),
-                        'sources' => (int)($citing[$key]['any'] ?? 0),
-                        'sources_only' => (int)($citing[$key]['only'] ?? 0),
-                        'text_pages' => array_values(array_filter((array)($node['text_pages'] ?? []), 'is_string')),
-                        'text_pages_by' => (string)($node['text_pages_by'] ?? ''),
-                        'status' => (string)($claims[$key]['status'] ?? ''),
-                        'person_confirmed' => is_array($node['person_confirmed'] ?? null) ? [
-                            'by' => (string)($node['person_confirmed']['by'] ?? ''),
-                            'on' => (string)($node['person_confirmed']['on'] ?? ''),
-                        ] : null,
-                        'status_plain' => array_values((array)($claims[$key]['plain'] ?? [])),
-                    ];
+                    if (is_array($node) && (string)($node['key'] ?? '') === $actKey) $only[$bucket][] = $node;
                 }
             }
+            if (!$only['regimes'] && !$only['overlays']) jsonExit(['error' => 'That act is no longer recorded for this state.'], 404);
+            if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
+            $claim = (array)(regimeAutoRatifyAssessment($jKey, $only)['claims'][$actKey] ?? []);
             jsonExit([
                 'ok' => true,
-                'jurisdiction' => $jKey,
-                'label' => (string)($entry['label'] ?? $jKey),
-                'verified' => !empty($entry['verified']),
-                'promoted' => ($ratify['outcome'] ?? '') === 'promoted',
-                'blockers_plain' => array_values((array)($ratify['blockers_plain'] ?? [])),
-                'acts' => $acts,
+                'status' => (string)($claim['status'] ?? ''),
+                'plain' => array_values((array)($claim['plain'] ?? [])),
+                'checked_at' => date('c'),
             ]);
         }
 

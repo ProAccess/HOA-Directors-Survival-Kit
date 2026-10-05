@@ -3911,238 +3911,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (el) el.innerHTML = _nextStepsPanelHtml(jKey);
         }
 
-        // Who confirmed an act, in words, for the acts dialog.
+        // Who confirmed an act, in words.
         function _actConfirmedByText(pc) {
             const by = String((pc && pc.by) || '');
             const on = pc && pc.on ? ' on ' + fmtDateText(pc.on) : '';
             if (by.startsWith('migration:')) return '(carried over from this state\'s earlier confirmation)' + on;
             return (by === 'person:' + CURRENT_ADMIN_UID ? 'by you' : 'by another administrator') + on;
-        }
-
-        // The one decision the automatic checks cannot make: whether a state's recorded acts are right.
-        async function _openActsReview(jKey) {
-            const modalId = 'lpActsReview-' + Date.now();
-            const shell = document.createElement('div');
-            shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg" role="document" style="max-width:80%"><div class="modal-content">' +
-                '<div class="modal-header"><h5 class="modal-title">Review governing acts</h5>' +
-                '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
-                '<div class="modal-body"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Re-reading each act\'s official page to see which ones hold up today. This takes a moment and costs nothing.</div>' +
-                '</div></div></div>';
-            const modalEl = shell.firstChild;
-            document.body.appendChild(modalEl);
-            $('#' + modalId).on('hidden.bs.modal', function() {
-                $(this).remove();
-            }).modal('show');
-            let data;
-            try {
-                data = await call('getActsReview', {
-                    jurisdiction: jKey
-                });
-            } catch (e) {
-                modalEl.querySelector('.modal-body').innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
-                return;
-            }
-            // The free re-read can itself settle acts; a person confirms the rest one at a time, or all at once.
-            if (data.promoted || data.verified) {
-                await _loadSourceReadiness([{
-                    jurisdiction: jKey
-                }]);
-            }
-            const isDone = a => a.status === 'confirmed' || a.status === 'person_confirmed';
-            const actsSorted = (data.acts || []).slice().sort((x, y) => isDone(x) - isDone(y));
-            data.acts = actsSorted;
-            const confirmedCount = actsSorted.filter(isDone).length;
-            const actHtml = (a, i) => {
-                const ev = (a.evidence || [])[0];
-                return '<div class="border rounded p-2 mb-2" data-act="' + escapeHtml(a.key) + '">' +
-                    '<div><strong>' + escapeHtml(a.label) + '</strong>' + (a.citation ? ' <span class="text-muted">(' + escapeHtml(a.citation) + ')</span>' : '') +
-                    (a.kind === 'overlay' ? ' <span class="badge badge-light" title="Applies in addition to the main act, for example to incorporated associations.">applies in addition</span>' : '') + '</div>' +
-                    (a.applies_when ? '<div class="text-muted" style="font-size:0.9em">Governs: ' + escapeHtml(a.applies_when) + '</div>' : '') +
-                    (ev ? '<div class="mt-1" style="font-size:0.9em">Passage on file' + (ev.authority ? ' (' + escapeHtml(ev.authority) + ')' : '') + ': <em>\u201c' + escapeHtml(_srcTruncate(ev.quote, 300)) + '\u201d</em>' +
-                        (ev.url ? ' <a href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener noreferrer">Open the official page</a>' : '') + '</div>' :
-                        '<div class="mt-1 text-muted" style="font-size:0.9em">No passage is on file showing which associations this act governs.</div>') +
-                    '<div class="text-muted" style="font-size:0.9em">' + (a.confidence !== null ? 'Proposed by the automatic search with ' + Math.round(a.confidence * 100) + '% confidence. ' : '') +
-                    a.sources + ' saved source(s) cite this act' + (a.sources ? ' (' + a.sources_only + ' cite only this act)' : '') + '.</div>' +
-                    '<div class="mt-1" style="font-size:0.9em"><label class="mb-0"><strong>Where this act\'s text is online</strong> <span class="text-muted">(optional)</span></label>' +
-                    ((a.text_pages || []).length && a.text_pages_by === 'auto' ? '<div class="text-success"><i class="fa fa-check-circle"></i> Found automatically.</div>' : '') +
-                    '<div class="d-flex align-items-start" style="gap:8px"><textarea class="form-control form-control-sm" rows="2" data-role="text-pages-input" placeholder="https://…" style="flex:1">' + escapeHtml((a.text_pages || []).join('\n')) + '</textarea>' +
-                    '<button type="button" class="btn btn-sm btn-outline-secondary" data-role="text-pages-save" data-index="' + i + '">Save Address</button></div>' +
-                    '<small class="text-muted">A page that lists or contains this act\'s sections, such as a chapter or title page, one address per line. Searches read it once to find sources for many subjects at once. The site looks for this page on its own, so fill it in only if none has been found.</small> ' +
-                    '<span data-role="text-pages-status"></span></div>' +
-                    // Otherwise "0 sources" reads as "does not apply", when it only means nobody has looked yet.
-                    (!isDone(a) && !a.sources ? '<div class="mt-1 text-muted" style="font-size:0.9em"><i class="fa fa-info-circle"></i> Having no sources is expected here: sources are searched one act at a time, and that waits until the acts are confirmed. Remove this act only if it does not govern associations in this state, not because nothing cites it yet.</div>' : '') +
-                    (a.status === 'confirmed' ?
-                        '<div class="mt-1 text-success" style="font-size:0.9em"><i class="fa fa-check-circle"></i> <strong>Confirmed:</strong> its passage was found on its official page just now. Nothing to decide for this act.</div>' :
-                        (a.status === 'person_confirmed' ?
-                            '<div class="mt-1 text-success" style="font-size:0.9em"><i class="fa fa-check-circle"></i> <strong>Confirmed ' + escapeHtml(_actConfirmedByText(a.person_confirmed)) + '.</strong> ' +
-                            '<button type="button" class="btn btn-sm btn-outline-danger ml-1" data-role="withdraw-act" data-index="' + i + '" title="Returns this act to unconfirmed, and with it this state\'s list. Nothing else changes.">Withdraw my confirmation</button></div>' :
-                            ((a.status_plain || []).length ? '<div class="mt-1" style="font-size:0.9em;color:#725b00"><strong>Not confirmed:</strong> ' + escapeHtml(a.status_plain.join(' ')) + '</div>' : '') +
-                            '<div class="mt-1"><button type="button" class="btn btn-sm btn-primary" data-role="confirm-act" data-index="' + i + '" title="Records that you have looked at this act and it governs associations in this state.">Confirm this act</button></div>') +
-                        '<div class="mt-1"><button type="button" class="btn btn-sm btn-outline-secondary" data-role="remove" data-index="' + i + '" title="Choose this if the act does not govern associations in this state. You confirm on the next step before anything changes.">Mark as inapplicable\u2026</button></div>') +
-                    '<div class="mt-1" data-role="remove-confirm" style="display:none;font-size:0.9em">' +
-                    (a.sources_only ? '<label class="d-block mb-1" style="cursor:pointer" title="Sources that cite only this act would otherwise keep presenting its rules as this state\'s law. They are marked Rejected, stay on file, and can be restored from the source list. Sources that also cite another act are kept, because they still carry that act\'s authority.">' +
-                        '<input type="checkbox" data-role="set-aside" checked> Also set aside the ' + a.sources_only + ' source(s) that cite only this act (kept on file, can be restored)</label>' : '') +
-                    '<button type="button" class="btn btn-sm btn-danger" data-role="remove-go" data-index="' + i + '">Remove this act</button> ' +
-                    '<span class="text-muted">Removing is recorded as your decision and is not undone by the automatic checks.</span></div>' +
-                    '</div>';
-            };
-            const unconfirmed = actsSorted.length - confirmedCount;
-            const noActs = actsSorted.length === 0;
-            const allConfirmed = !noActs && unconfirmed === 0;
-            modalEl.querySelector('.modal-content').innerHTML =
-                '<div class="modal-header"><h5 class="modal-title">Review ' + escapeHtml(data.label || jKey) + '\'s governing acts</h5>' +
-                '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
-                '<div class="modal-body" style="font-size:0.95em">' +
-                (allConfirmed ? '<div class="alert alert-success py-2"><strong>\u2713 ' + escapeHtml(data.label || jKey) + '\'s governing acts are confirmed.</strong> ' +
-                    (data.promoted ? 'Every recorded passage was found on its official page just now, so they were confirmed automatically. ' : '') +
-                    'Nothing left to decide; this is the list.</div>' : '') +
-                (noActs ? '<div class="alert alert-warning py-2"><strong>No governing acts are recorded for ' + escapeHtml(data.label || jKey) + ' yet.</strong> ' +
-                    'The automatic search did not find one, so there is nothing to confirm. If you know which law governs associations here, use \'Add an act\u2026\' below. Otherwise click \'Close\' and leave this state as it is.</div>' :
-                    allConfirmed ? '' : '<p>These are the laws recorded as governing associations in this state. ' +
-                    (confirmedCount ? '<strong>' + confirmedCount + ' of ' + actsSorted.length + '</strong> are confirmed. ' : '') +
-                    'The automatic checks cannot confirm the other' + (unconfirmed === 1 ? '' : 's') + ' on their own, so ' + (unconfirmed === 1 ? 'it is' : 'they are') + ' listed first for your decision.</p>' +
-                    '<p>Look over each one, using the passage and the official page where one is on file. Click \'Confirm this act\' on each one that governs associations here' + (unconfirmed > 1 ? ', or \'Confirm all remaining acts\' below once the whole list is right' : '') + '. If an act does not govern associations here, use \'Mark as inapplicable\' to remove it. Not sure? Leave it; nothing else is held up except searches and repairs that go one act at a time.</p>') +
-                actsSorted.map(actHtml).join('') +
-                '<div class="mt-2"><button type="button" class="btn btn-sm btn-outline-primary" data-role="add-act-open" title="Record an act this state\'s list is missing. Its citations are recognised from then on; it has no passage on file until one is found."><i class="fa fa-plus"></i> Add an act\u2026</button></div>' +
-                '<div data-role="add-act-form" class="border rounded p-2 mt-2" style="display:none;background:#f8f9fb">' +
-                '<div class="form-group mb-2"><label class="mb-0"><strong>Name of the act</strong></label>' +
-                '<input type="text" class="form-control form-control-sm" data-f="label" maxlength="120" placeholder="Condominium Act"></div>' +
-                '<div class="form-group mb-2"><label class="mb-0"><strong>Citation range</strong></label>' +
-                '<input type="text" class="form-control form-control-sm" data-f="citation" maxlength="200" placeholder="N.J.S.A. 46:8B-1 to 46:8B-38">' +
-                '<small class="text-muted">The first and last section of the act, as they are cited.</small></div>' +
-                '<div class="form-group mb-2"><label class="mb-0">What it governs <span class="text-muted">(optional)</span></label>' +
-                '<input type="text" class="form-control form-control-sm" data-f="applies_when" maxlength="300" placeholder="Condominium associations"></div>' +
-                '<div class="form-group mb-2"><label class="mb-0">Section numbers start with <span class="text-muted">(optional)</span></label>' +
-                '<input type="text" class="form-control form-control-sm" data-f="prefixes" maxlength="80" placeholder="8B-">' +
-                '<small class="text-muted">Only needed if saving says the section numbers cannot be worked out from the range. Separate several with commas.</small></div>' +
-                '<div class="form-check mb-2"><input type="checkbox" class="form-check-input" data-f="overlay" id="' + modalId + '-overlay">' +
-                '<label class="form-check-label" for="' + modalId + '-overlay">It applies in addition to the state\'s main act (for example a nonprofit corporation act for incorporated associations)</label></div>' +
-                '<button type="button" class="btn btn-sm btn-primary" data-role="add-act-go">Save this act</button> ' +
-                '<button type="button" class="btn btn-sm btn-link" data-role="add-act-cancel">Cancel</button>' +
-                '</div>' +
-                '<div data-role="status" class="mt-2"></div>' +
-                '</div><div class="modal-footer">' +
-                ((noActs || unconfirmed < 2) ? '<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>' :
-                    '<button type="button" class="btn btn-secondary" data-dismiss="modal">Leave for later</button>' +
-                    '<button type="button" class="btn btn-primary" data-role="accept" title="Records that you have looked at every act not yet confirmed and they all govern associations in this state.">Confirm all remaining acts</button>') +
-                '</div>';
-            const status = modalEl.querySelector('[data-role="status"]');
-            // reopen: a decision about one act keeps the dialog open on the updated list.
-            const decide = async (params, reopen = false) => {
-                modalEl.querySelectorAll('button').forEach(b => b.disabled = true);
-                if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Saving\u2026';
-                try {
-                    const r = await call('reviewActsDecision', Object.assign({
-                        jurisdiction: jKey
-                    }, params));
-                    $('#' + modalId).modal('hide');
-                    if (!reopen) alert(String((r && r.message) || 'Saved.'));
-                    await _loadSourceReadiness([{
-                        jurisdiction: jKey
-                    }]);
-                    if (reopen) {
-                        if (document.getElementById('integrity-check-' + _safeId(jKey))) await _loadJurisdictionSources(jKey);
-                        _openActsReview(jKey);
-                        return;
-                    }
-                    if (document.getElementById('integrity-check-' + _safeId(jKey))) {
-                        await _loadJurisdictionSources(jKey);
-                        await _runSourceIntegrityCheck(jKey);
-                    }
-                } catch (e) {
-                    modalEl.querySelectorAll('button').forEach(b => b.disabled = false);
-                    if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
-                }
-            };
-            const addForm = modalEl.querySelector('[data-role="add-act-form"]');
-            modalEl.querySelector('[data-role="add-act-open"]')?.addEventListener('click', () => {
-                addForm.style.display = addForm.style.display === 'none' ? '' : 'none';
-            });
-            modalEl.querySelector('[data-role="add-act-cancel"]')?.addEventListener('click', () => {
-                addForm.style.display = 'none';
-            });
-            modalEl.querySelector('[data-role="add-act-go"]')?.addEventListener('click', async () => {
-                const field = f => addForm.querySelector('[data-f="' + f + '"]');
-                const params = {
-                    jurisdiction: jKey,
-                    decision: 'add_act',
-                    label: field('label').value,
-                    citation: field('citation').value,
-                    applies_when: field('applies_when').value,
-                    prefixes: field('prefixes').value,
-                    overlay: field('overlay').checked ? 1 : 0
-                };
-                modalEl.querySelectorAll('button').forEach(b => b.disabled = true);
-                if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Saving\u2026';
-                try {
-                    const r = await call('reviewActsDecision', params);
-                    $('#' + modalId).modal('hide');
-                    alert(String((r && r.message) || 'Saved.'));
-                    await _loadSourceReadiness([{
-                        jurisdiction: jKey
-                    }]);
-                    if (document.getElementById('integrity-check-' + _safeId(jKey))) await _loadJurisdictionSources(jKey);
-                    _openActsReview(jKey);
-                } catch (e) {
-                    modalEl.querySelectorAll('button').forEach(b => b.disabled = false);
-                    if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
-                }
-            });
-            modalEl.querySelector('[data-role="accept"]')?.addEventListener('click', () => {
-                if (!confirm('Confirm every act not yet confirmed as governing associations in ' + (data.label || jKey) + '?\n\nSearches and repairs will treat them as confirmed. You can withdraw a confirmation later from this same dialog.')) return;
-                decide({
-                    decision: 'accept'
-                });
-            });
-            modalEl.querySelectorAll('[data-role="confirm-act"]').forEach(btn => btn.addEventListener('click', () => {
-                decide({
-                    decision: 'confirm_act',
-                    act_key: (data.acts || [])[Number(btn.dataset.index)].key
-                }, true);
-            }));
-            modalEl.querySelectorAll('[data-role="withdraw-act"]').forEach(btn => btn.addEventListener('click', () => {
-                const act = (data.acts || [])[Number(btn.dataset.index)];
-                if (!confirm('Withdraw your confirmation of "' + act.label + '"? It returns to unconfirmed.')) return;
-                decide({
-                    decision: 'withdraw_act',
-                    act_key: act.key
-                }, true);
-            }));
-            modalEl.querySelectorAll('[data-role="remove"]').forEach(btn => btn.addEventListener('click', () => {
-                const box = btn.closest('[data-act]').querySelector('[data-role="remove-confirm"]');
-                if (box) box.style.display = box.style.display === 'none' ? '' : 'none';
-            }));
-            modalEl.querySelectorAll('[data-role="text-pages-save"]').forEach(btn => btn.addEventListener('click', async () => {
-                const act = (data.acts || [])[Number(btn.dataset.index)];
-                const card = btn.closest('[data-act]');
-                const input = card.querySelector('[data-role="text-pages-input"]');
-                const note = card.querySelector('[data-role="text-pages-status"]');
-                btn.disabled = true;
-                note.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i>';
-                try {
-                    const r = await call('reviewActsDecision', {
-                        jurisdiction: jKey,
-                        decision: 'set_text_pages',
-                        act_key: act.key,
-                        text_pages: input.value
-                    });
-                    note.innerHTML = '<span class="text-success">' + escapeHtml(String((r && r.message) || 'Saved.')) + '</span>';
-                } catch (e) {
-                    note.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
-                } finally {
-                    btn.disabled = false;
-                }
-            }));
-            modalEl.querySelectorAll('[data-role="remove-go"]').forEach(btn => btn.addEventListener('click', () => {
-                const act = (data.acts || [])[Number(btn.dataset.index)];
-                const card = btn.closest('[data-act]');
-                const setAside = card.querySelector('[data-role="set-aside"]');
-                decide({
-                    decision: 'remove_act',
-                    act_key: act.key,
-                    set_aside_sources: !!(setAside && setAside.checked)
-                });
-            }));
         }
 
         // One click carries on through every step the app can do itself, stopping at anything that
@@ -4553,7 +4327,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = document.getElementById('unknown-review-list-body');
             const btn = document.getElementById('unknown-review-list-toggle');
             if (body) {
-                body.style.display = _unknownReviewListExpanded ? 'block' : 'none';
+                _lpSlide(body, _unknownReviewListExpanded);
             }
             if (btn) {
                 btn.setAttribute('aria-expanded', _unknownReviewListExpanded ? 'true' : 'false');
@@ -6645,32 +6419,355 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        // The state's governing acts, listed above its sources. The purple left border sets them apart from source cards.
-        function _srcActsSectionHtml(jKey, summary) {
-            if (!summary) return '';
-            const acts = (summary.acts || []).slice().sort((a, b) => (a.kind === 'overlay') - (b.kind === 'overlay'));
-            const open = '_openActsReview(\'' + jKey + '\')';
-            const border = 'border-left:5px solid #6f42c1;background:#f7f4fc';
-            let h = '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
-                '<h5 class="mb-0">Governing acts (' + acts.length + ')</h5>' +
-                '<button class="btn btn-sm btn-outline-secondary" title="Open this state\'s list of governing acts to review, add or remove one." onclick="' + open + '">' +
-                '<i class="fa fa-balance-scale"></i> Review acts</button>' +
-                (acts.length ? '<span class="text-muted" style="font-size:0.82em">' + (summary.verified ? '<i class="fa fa-check-circle text-success"></i> Confirmed' : 'Not yet confirmed') + '</span>' : '') +
-                '</div>';
-            if (!acts.length) {
-                return h + '<div class="rounded p-2 mb-3 text-muted" style="' + border + ';font-size:0.9em">No governing acts are recorded for this state yet. ' +
-                    'If you know the law that governs associations here, use \'Review acts\' and then \'Add an act\u2026\'.</div>';
+        // Governing acts, listed above the sources. Each card expands in place; the purple left border sets them apart from sources.
+        function _srcActState(jKey) {
+            const st = _srcAccordionState[jKey] || (_srcAccordionState[jKey] = {});
+            st.actsOpen = st.actsOpen || {};
+            st.actsLive = st.actsLive || {};
+            st.actsDraft = st.actsDraft || {};
+            st.actsRemoveOpen = st.actsRemoveOpen || {};
+            return st;
+        }
+
+        function _srcActDone(status) {
+            return status === 'confirmed' || status === 'person_confirmed';
+        }
+
+        // A page check made this session outranks what was stored.
+        function _srcActStatus(st, a) {
+            if (a.status === 'person_confirmed') return a.status;
+            const live = st.actsLive[a.key];
+            return live && live.status ? live.status : a.status;
+        }
+
+        function _srcActCardHtml(jKey, a, st) {
+            const id = _safeId(jKey);
+            const J = '\'' + jKey + '\'';
+            const K = '\'' + a.key + '\'';
+            const status = _srcActStatus(st, a);
+            const done = _srcActDone(status);
+            const open = !!st.actsOpen[a.key];
+            const badge = status === 'person_confirmed' ?
+                '<span class="badge badge-success" title="You or another administrator looked at this act and confirmed it governs associations in this state.">Confirmed ' + escapeHtml(_actConfirmedByText(a.person_confirmed)) + '</span>' :
+                (status === 'confirmed' ?
+                    '<span class="badge badge-success" title="Its recorded passage was found on its official page.">Confirmed</span>' :
+                    '<span class="badge badge-warning" title="Nothing yet shows that this act governs associations in this state. Review it, then confirm it or mark it as inapplicable.">' + (status === 'unchecked' ? 'Not checked yet' : 'Not confirmed') + '</span>');
+            let h = '<div class="rounded p-2 mb-2" style="border-left:5px solid #6f42c1;background:#f7f4fc" data-act="' + escapeHtml(a.key) + '">' +
+                '<div class="d-flex align-items-start justify-content-between" style="gap:8px">' +
+                '<div style="flex:1;min-width:0;cursor:pointer" title="Show or hide this act\'s details." onclick="_srcActToggle(' + J + ',' + K + ')">' +
+                '<i class="fa fa-caret-' + (open ? 'down' : 'right') + ' mr-1" id="acts-caret-' + id + '-' + a.key + '"></i><strong>' + escapeHtml(a.label) + '</strong>' +
+                (a.citation ? ' <span class="text-muted">(' + escapeHtml(a.citation) + ')</span>' : '') +
+                (a.kind === 'overlay' ? ' <span class="badge badge-light" title="Applies in addition to the main act, for example to incorporated associations.">applies in addition</span>' : '') +
+                ' ' + badge +
+                (a.applies_when ? '<div class="text-muted" style="font-size:0.9em">Governs: ' + escapeHtml(a.applies_when) + '</div>' : '') +
+                '<div class="text-muted" style="font-size:0.85em">' + a.sources + ' saved source' + (a.sources === 1 ? '' : 's') + ' cite this act' +
+                (a.has_passage ? '' : ' &middot; no passage on file proving it applies') + '</div>' +
+                '</div>' +
+                '<div class="d-flex" style="gap:6px;flex-shrink:0">' +
+                (done ? '' : '<button type="button" class="btn btn-sm btn-success" title="Records that you have looked at this act and it governs associations in this state." onclick="_srcActConfirm(' + J + ',' + K + ')">Confirm</button>') +
+                '<button type="button" class="btn btn-sm btn-outline-primary" title="Show the passage, its official page and the actions for this act." onclick="_srcActToggle(' + J + ',' + K + ')"><i class="fa fa-search"></i> Review</button>' +
+                '</div></div>';
+            // Always rendered and hidden while closed, so opening and closing can animate.
+            {
+                const ev = (a.evidence || [])[0];
+                const draft = st.actsDraft[a.key];
+                const addr = draft !== undefined ? draft : (a.text_pages || []).join('\n');
+                h += '<div id="acts-detail-' + id + '-' + a.key + '" style="display:' + (open ? 'block' : 'none') + '"><div class="mt-2 pt-2" style="border-top:1px solid #d9d0ec;font-size:0.92em">' +
+                    (ev ? '<div>Passage on file' + (ev.authority ? ' (' + escapeHtml(ev.authority) + ')' : '') + ': <em>\u201c' + escapeHtml(_srcTruncate(ev.quote, 300)) + '\u201d</em>' +
+                        (ev.url ? ' <a href="' + escapeHtml(ev.url) + '" target="_blank" rel="noopener noreferrer">Open the official page</a>' : '') + '</div>' :
+                        '<div class="text-muted">No passage is on file showing which associations this act governs.</div>') +
+                    '<div class="text-muted">' + (a.confidence !== null ? 'Proposed by the automatic search with ' + Math.round(a.confidence * 100) + '% confidence. ' : '') +
+                    a.sources + ' saved source(s) cite this act' + (a.sources ? ' (' + a.sources_only + ' cite only this act)' : '') + '.</div>' +
+                    '<div class="mt-1" id="acts-live-' + id + '-' + a.key + '">' + _srcActLiveHtml(a, st) + '</div>' +
+                    // Otherwise "0 sources" reads as "does not apply", when it only means nobody has looked yet.
+                    (!done && !a.sources ? '<div class="mt-1 text-muted"><i class="fa fa-info-circle"></i> Having no sources is expected here: sources are searched one act at a time, and that waits until the acts are confirmed. Mark this act as inapplicable only if it does not govern associations in this state, not because nothing cites it yet.</div>' : '') +
+                    '<div class="mt-2"><label class="mb-0"><strong>Where this act\'s text is online</strong> <span class="text-muted">(optional)</span></label>' +
+                    ((a.text_pages || []).length && a.text_pages_by === 'auto' ? '<div class="text-success"><i class="fa fa-check-circle"></i> Found automatically.</div>' : '') +
+                    '<div class="d-flex align-items-start" style="gap:8px"><textarea class="form-control form-control-sm" rows="2" placeholder="https://\u2026" style="flex:1" id="acts-addr-' + id + '-' + a.key + '" oninput="_srcActDraft(' + J + ',' + K + ',this.value)">' + escapeHtml(addr) + '</textarea>' +
+                    '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="_srcActSaveAddress(' + J + ',' + K + ')">Save Address</button></div>' +
+                    '<small class="text-muted">A page that lists or contains this act\'s sections, such as a chapter or title page, one address per line. Searches read it once to find sources for many subjects at once. The site looks for this page on its own, so fill it in only if none has been found.</small> ' +
+                    '<span id="acts-addr-status-' + id + '-' + a.key + '"></span></div>' +
+                    '<div class="mt-2 d-flex flex-wrap" style="gap:6px">' +
+                    (status === 'person_confirmed' ?
+                        '<button type="button" class="btn btn-sm btn-outline-danger" title="Returns this act to unconfirmed, and with it this state\'s list. Nothing else changes." onclick="_srcActWithdraw(' + J + ',' + K + ')">Withdraw my confirmation</button>' :
+                        (done ? '' : '<button type="button" class="btn btn-sm btn-success" onclick="_srcActConfirm(' + J + ',' + K + ')">Confirm this act</button>')) +
+                    (status === 'confirmed' ? '' : '<button type="button" class="btn btn-sm btn-outline-secondary" title="Choose this if the act does not govern associations in this state. You confirm on the next step before anything changes." onclick="_srcActRemoveToggle(' + J + ',' + K + ')">Mark as inapplicable\u2026</button>') +
+                    '</div>' +
+                    '<div id="acts-remove-' + id + '-' + a.key + '" style="display:' + (st.actsRemoveOpen[a.key] ? 'block' : 'none') + '"><div class="mt-2">' +
+                    (a.sources_only ? '<label class="d-block mb-1" style="cursor:pointer" title="Sources that cite only this act would otherwise keep presenting its rules as this state\'s law. They are marked Rejected, stay on file, and can be restored from the source list. Sources that also cite another act are kept, because they still carry that act\'s authority.">' +
+                        '<input type="checkbox" id="acts-setaside-' + id + '-' + a.key + '" checked> Also set aside the ' + a.sources_only + ' source(s) that cite only this act (kept on file, can be restored)</label>' : '') +
+                    '<button type="button" class="btn btn-sm btn-danger" onclick="_srcActRemoveGo(' + J + ',' + K + ')">Remove this act</button> ' +
+                    '<span class="text-muted">Removing is recorded as your decision and is not undone by the automatic checks.</span></div></div>' +
+                    '</div></div>';
             }
-            acts.forEach(a => {
-                h += '<div class="rounded p-2 mb-2" style="' + border + '">' +
-                    '<strong>' + escapeHtml(a.label) + '</strong>' + (a.citation ? ' <span class="text-muted">(' + escapeHtml(a.citation) + ')</span>' : '') +
-                    (a.kind === 'overlay' ? ' <span class="badge badge-light" title="Applies in addition to the main act, for example to incorporated associations.">applies in addition</span>' : '') +
-                    (a.applies_when ? '<div class="text-muted" style="font-size:0.9em">Governs: ' + escapeHtml(a.applies_when) + '</div>' : '') +
-                    '<div class="text-muted" style="font-size:0.85em">' + a.sources + ' saved source' + (a.sources === 1 ? '' : 's') + ' cite this act' +
-                    (a.has_passage ? '' : ' &middot; no passage on file proving it applies') + '</div>' +
-                    '</div>';
+            return h + '</div>';
+        }
+
+        function _srcActLiveHtml(a, st) {
+            const live = st.actsLive[a.key] || null;
+            if (_srcActStatus(st, a) === 'person_confirmed') {
+                return '<div class="text-success"><i class="fa fa-check-circle"></i> <strong>Confirmed ' + escapeHtml(_actConfirmedByText(a.person_confirmed)) + '.</strong> The recorded passage is not re-checked for an act a person has confirmed.</div>';
+            }
+            if (live && live.loading) return '<div class="text-muted"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Re-reading this act\'s official page\u2026</div>';
+            if (live && live.error) return '<div class="text-danger">' + escapeHtml(live.error) + '</div>';
+            if (live && live.status === 'confirmed') return '<div class="text-success"><i class="fa fa-check-circle"></i> <strong>Confirmed:</strong> its passage was found on its official page just now. Nothing to decide for this act.</div>';
+            return live ? '<div style="color:#725b00"><strong>Not confirmed:</strong> ' + escapeHtml((live.plain || []).join(' ') || 'Its passage could not be confirmed.') + '</div>' : '';
+        }
+
+        function _srcActsInnerHtml(jKey) {
+            const st = _srcActState(jKey);
+            const summary = st.actsSummary;
+            if (!summary) return '';
+            const id = _safeId(jKey);
+            const acts = (summary.acts || []).slice().sort((a, b) => (a.kind === 'overlay') - (b.kind === 'overlay'));
+            const todo = acts.filter(a => !_srcActDone(_srcActStatus(st, a))).length;
+            const J = '\'' + jKey + '\'';
+            const h = '<div class="d-flex align-items-center flex-wrap mb-2" style="gap:8px">' +
+                '<h5 class="mb-0">Governing acts (' + acts.length + ')</h5>' +
+                '<button type="button" class="btn btn-sm btn-outline-primary" title="Record an act this state\'s list is missing. Its citations are recognised from then on; it has no passage on file until one is found." onclick="_srcActAddToggle(' + J + ')"><i class="fa fa-plus"></i> Add an act\u2026</button>' +
+                (todo > 1 ? '<button type="button" class="btn btn-sm btn-outline-success" title="Records that you have looked at every act not yet confirmed and they all govern associations in this state." onclick="_srcActConfirmAll(' + J + ')"><i class="fa fa-check-double"></i> Confirm all remaining acts</button>' : '') +
+                (acts.length ? '<span class="text-muted" style="font-size:0.82em">' + (summary.verified ? '<i class="fa fa-check-circle text-success"></i> Confirmed' : 'Not yet confirmed') + '</span>' : '') +
+                '<span class="text-muted" style="font-size:0.82em" id="acts-msg-' + id + '">' + escapeHtml(st.actsMsg || '') + '</span></div>';
+            if (!acts.length) {
+                return h + '<div class="rounded p-2 mb-3 text-muted" style="border-left:5px solid #6f42c1;background:#f7f4fc;font-size:0.9em">No governing acts are recorded for this state yet. ' +
+                    'If you know the law that governs associations here, use \'Add an act\u2026\'.</div>';
+            }
+            return h + acts.map(a => _srcActCardHtml(jKey, a, st)).join('') + '<div class="mb-3"></div>';
+        }
+
+        function _srcActAddFormHtml(jKey) {
+            const id = _safeId(jKey);
+            return '<div id="acts-add-' + id + '" style="display:none"><div class="border rounded p-2 mb-3" style="background:#f8f9fb">' +
+                '<div class="form-group mb-2"><label class="mb-0"><strong>Name of the act</strong></label>' +
+                '<input type="text" class="form-control form-control-sm" id="acts-add-' + id + '-label" maxlength="120" placeholder="Condominium Act"></div>' +
+                '<div class="form-group mb-2"><label class="mb-0"><strong>Citation range</strong></label>' +
+                '<input type="text" class="form-control form-control-sm" id="acts-add-' + id + '-citation" maxlength="200" placeholder="N.J.S.A. 46:8B-1 to 46:8B-38">' +
+                '<small class="text-muted">The first and last section of the act, as they are cited.</small></div>' +
+                '<div class="form-group mb-2"><label class="mb-0">What it governs <span class="text-muted">(optional)</span></label>' +
+                '<input type="text" class="form-control form-control-sm" id="acts-add-' + id + '-applies" maxlength="300" placeholder="Condominium associations"></div>' +
+                '<div class="form-group mb-2"><label class="mb-0">Section numbers start with <span class="text-muted">(optional)</span></label>' +
+                '<input type="text" class="form-control form-control-sm" id="acts-add-' + id + '-prefixes" maxlength="80" placeholder="8B-">' +
+                '<small class="text-muted">Only needed if saving says the section numbers cannot be worked out from the range. Separate several with commas.</small></div>' +
+                '<div class="form-check mb-2"><input type="checkbox" class="form-check-input" id="acts-add-' + id + '-overlay">' +
+                '<label class="form-check-label" for="acts-add-' + id + '-overlay">It applies in addition to the state\'s main act (for example a nonprofit corporation act for incorporated associations)</label></div>' +
+                '<button type="button" class="btn btn-sm btn-primary" onclick="_srcActAddSave(\'' + jKey + '\')">Save this act</button> ' +
+                '<button type="button" class="btn btn-sm btn-link" onclick="_srcActAddToggle(\'' + jKey + '\')">Cancel</button>' +
+                '<div id="acts-add-' + id + '-status" class="mt-2"></div></div></div>';
+        }
+
+        // Called by _renderJurisdictionBody. The add form sits outside the part redrawn after each decision, so typing in it survives.
+        function _srcActsSectionHtml(jKey) {
+            const st = _srcActState(jKey);
+            if (!st.actsSummary) return '';
+            if (st.actsFocus) setTimeout(() => _srcActsApplyFocus(jKey), 150);
+            const id = _safeId(jKey);
+            return '<div id="acts-wrap-' + id + '"><div id="acts-section-' + id + '">' + _srcActsInnerHtml(jKey) + '</div>' + _srcActAddFormHtml(jKey) + '</div>';
+        }
+
+        function _srcRenderActs(jKey) {
+            const el = document.getElementById('acts-section-' + _safeId(jKey));
+            if (el) el.innerHTML = _srcActsInnerHtml(jKey);
+        }
+
+        function _srcActDraft(jKey, actKey, value) {
+            _srcActState(jKey).actsDraft[actKey] = value;
+        }
+
+        // Re-reads one act's passage on its official page, once, when its card is opened.
+        async function _srcActCheck(jKey, actKey) {
+            const st = _srcActState(jKey);
+            const a = ((st.actsSummary || {}).acts || []).find(x => x.key === actKey);
+            const live = st.actsLive[actKey];
+            if (!a || a.status === 'person_confirmed' || (live && !live.error)) return;
+            st.actsLive[actKey] = {
+                loading: true
+            };
+            // Only the status line changes here, so the card that is still sliding open is not redrawn.
+            const line = document.getElementById('acts-live-' + _safeId(jKey) + '-' + actKey);
+            if (line) line.innerHTML = _srcActLiveHtml(a, st);
+            try {
+                const r = await call('checkActEvidence', {
+                    jurisdiction: jKey,
+                    act_key: actKey
+                });
+                st.actsLive[actKey] = {
+                    status: r.status,
+                    plain: r.plain || []
+                };
+            } catch (e) {
+                st.actsLive[actKey] = {
+                    error: String((e && e.message) || e)
+                };
+            }
+            _srcRenderActs(jKey);
+        }
+
+        function _srcActToggle(jKey, actKey) {
+            const st = _srcActState(jKey);
+            _srcActSetOpen(jKey, actKey, !st.actsOpen[actKey]);
+        }
+
+        // Slides one card's details open or shut in place, so the page grows or shrinks visibly by exactly that much.
+        function _srcActSetOpen(jKey, actKey, open) {
+            const st = _srcActState(jKey);
+            const id = _safeId(jKey);
+            st.actsOpen[actKey] = open;
+            const caret = document.getElementById('acts-caret-' + id + '-' + actKey);
+            if (caret) caret.className = 'fa fa-caret-' + (open ? 'down' : 'right') + ' mr-1';
+            _lpSlide(document.getElementById('acts-detail-' + id + '-' + actKey), open);
+            if (open) _srcActCheck(jKey, actKey);
+        }
+
+        // Opens the acts still needing a decision ('*'), or one named act, and scrolls to them.
+        function _srcActsApplyFocus(jKey) {
+            const st = _srcActState(jKey);
+            const focus = st.actsFocus;
+            if (!focus || !st.actsSummary) return;
+            st.actsFocus = null;
+            _srcRenderActs(jKey);
+            document.getElementById('acts-wrap-' + _safeId(jKey))?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
             });
-            return h + '<div class="mb-3"></div>';
+            (st.actsSummary.acts || []).forEach(a => {
+                if ((focus === '*' ? !_srcActDone(_srcActStatus(st, a)) : a.key === focus) && !st.actsOpen[a.key]) _srcActSetOpen(jKey, a.key, true);
+            });
+        }
+
+        // Takes the admin to a state's acts, with the ones needing a decision (or one named act) opened.
+        function _openActsReview(jKey, actKey = null) {
+            const st = _srcActState(jKey);
+            st.actsFocus = actKey || '*';
+            if (document.getElementById('acts-section-' + _safeId(jKey)) && document.getElementById('tab-sources')?.classList.contains('active')) {
+                _srcActsApplyFocus(jKey);
+            } else {
+                openJurisdictionInSources(jKey);
+            }
+        }
+
+        // Saves a person's decision, then refreshes the acts, the state's readiness and its health report. Returns whether it saved.
+        async function _srcActDecide(jKey, params, onError = null) {
+            const st = _srcActState(jKey);
+            const msg = document.getElementById('acts-msg-' + _safeId(jKey));
+            if (msg) msg.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Saving\u2026';
+            try {
+                const r = await call('reviewActsDecision', Object.assign({
+                    jurisdiction: jKey
+                }, params));
+                st.actsMsg = String((r && r.message) || 'Saved.');
+                st.actsSummary = await call('getActsSummary', {
+                    jurisdiction: jKey
+                });
+                if (params.act_key) delete st.actsLive[params.act_key];
+                else st.actsLive = {};
+                _srcRenderActs(jKey);
+                await _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
+                _renderNextStepsPanel(jKey);
+                if (params.decision === 'remove_act') await _loadJurisdictionSources(jKey);
+                await _runSourceIntegrityCheck(jKey);
+                return true;
+            } catch (e) {
+                st.actsMsg = '';
+                _srcRenderActs(jKey);
+                const text = String((e && e.message) || e);
+                if (onError) onError(text);
+                else alert(text);
+                return false;
+            }
+        }
+
+        function _srcActConfirm(jKey, actKey) {
+            _srcActDecide(jKey, {
+                decision: 'confirm_act',
+                act_key: actKey
+            });
+        }
+
+        function _srcActConfirmAll(jKey) {
+            if (!confirm('Confirm every act not yet confirmed as governing associations in ' + _jurisdictionName(jKey) + '?\n\nSearches and repairs will treat them as confirmed. You can withdraw a confirmation later.')) return;
+            _srcActDecide(jKey, {
+                decision: 'accept'
+            });
+        }
+
+        function _srcActWithdraw(jKey, actKey) {
+            if (!confirm('Withdraw your confirmation of this act? It returns to unconfirmed.')) return;
+            _srcActDecide(jKey, {
+                decision: 'withdraw_act',
+                act_key: actKey
+            });
+        }
+
+        function _srcActRemoveToggle(jKey, actKey) {
+            const st = _srcActState(jKey);
+            st.actsRemoveOpen[actKey] = !st.actsRemoveOpen[actKey];
+            _lpSlide(document.getElementById('acts-remove-' + _safeId(jKey) + '-' + actKey), st.actsRemoveOpen[actKey]);
+        }
+
+        function _srcActRemoveGo(jKey, actKey) {
+            const box = document.getElementById('acts-setaside-' + _safeId(jKey) + '-' + actKey);
+            _srcActDecide(jKey, {
+                decision: 'remove_act',
+                act_key: actKey,
+                set_aside_sources: !!(box && box.checked)
+            });
+        }
+
+        async function _srcActSaveAddress(jKey, actKey) {
+            const st = _srcActState(jKey);
+            const id = _safeId(jKey);
+            const input = document.getElementById('acts-addr-' + id + '-' + actKey);
+            const note = document.getElementById('acts-addr-status-' + id + '-' + actKey);
+            if (!input || !note) return;
+            note.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i>';
+            try {
+                const r = await call('reviewActsDecision', {
+                    jurisdiction: jKey,
+                    decision: 'set_text_pages',
+                    act_key: actKey,
+                    text_pages: input.value
+                });
+                const a = ((st.actsSummary || {}).acts || []).find(x => x.key === actKey);
+                if (a) {
+                    a.text_pages = input.value.split(/[\s,]+/).filter(Boolean);
+                    a.text_pages_by = 'person';
+                }
+                delete st.actsDraft[actKey];
+                note.innerHTML = '<span class="text-success">' + escapeHtml(String((r && r.message) || 'Saved.')) + '</span>';
+            } catch (e) {
+                note.innerHTML = '<span class="text-danger">' + escapeHtml(String((e && e.message) || e)) + '</span>';
+            }
+        }
+
+        function _srcActAddToggle(jKey) {
+            const form = document.getElementById('acts-add-' + _safeId(jKey));
+            if (form) _lpSlide(form, !_lpShown(form));
+        }
+
+        async function _srcActAddSave(jKey) {
+            const id = _safeId(jKey);
+            const field = f => document.getElementById('acts-add-' + id + '-' + f);
+            const status = field('status');
+            if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Saving\u2026';
+            const saved = await _srcActDecide(jKey, {
+                decision: 'add_act',
+                label: field('label').value,
+                citation: field('citation').value,
+                applies_when: field('applies').value,
+                prefixes: field('prefixes').value,
+                overlay: field('overlay').checked ? 1 : 0
+            }, text => {
+                if (status) status.innerHTML = '<span class="text-danger">' + escapeHtml(text) + '</span>';
+            });
+            if (!saved) return;
+            ['label', 'citation', 'applies', 'prefixes'].forEach(f => {
+                field(f).value = '';
+            });
+            field('overlay').checked = false;
+            if (status) status.innerHTML = '';
+            _srcActAddToggle(jKey);
         }
 
         function _renderJurisdictionBody(jKey) {
@@ -6878,7 +6975,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>';
             }
 
-            h += _srcActsSectionHtml(jKey, state.actsSummary);
+            h += _srcActsSectionHtml(jKey);
 
             h += '<div class="d-flex align-items-center mb-2" style="gap:8px">' +
                 '<h5 class="mb-0">Sources (' + sources.length + ')</h5>' +
@@ -9534,19 +9631,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const isOpen = host.style.display !== 'none' && panel.style.display !== 'none' && state.activeSourcePanel === sourceIndex;
             if (isOpen) {
-                host.style.display = 'none';
-                panel.style.display = 'none';
                 state.activeSourcePanel = null;
                 _setSourceCaretState(jKey, sourceIndex, false);
+                _lpSlide(host, false, 'block', () => {
+                    panel.style.display = 'none';
+                });
                 return;
             }
 
             _hideAllSourceResultHosts(jKey);
             state.activeSourcePanel = sourceIndex;
-            host.style.display = 'block';
             panel.style.display = 'block';
             _setSourceCaretState(jKey, sourceIndex, true);
             _refreshCheckPanel(jKey);
+            _lpSlide(host, true);
             if (scrollToPanel) {
                 host.scrollIntoView({
                     behavior: 'smooth',
@@ -9586,16 +9684,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _hideAllSourceResultHosts(jKey);
             state.activeSourcePanel = null;
 
-            const show = panel.style.display === 'none';
-            panel.style.display = show ? 'block' : 'none';
+            const show = !_lpShown(panel);
             if (show) {
                 _refreshCheckPanel(jKey);
+                _lpSlide(panel, true);
                 if (scrollToPanel) {
                     panel.scrollIntoView({
                         behavior: 'smooth',
                         block: 'nearest'
                     });
                 }
+            } else {
+                _lpSlide(panel, false);
             }
         }
 
@@ -9775,14 +9875,115 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return '<span class="text-success"><strong>&#10003;</strong> Healthy</span>';
         }
 
+        // Slides a region open or shut so the reader sees how far the page grew or shrank, instead of
+        // content appearing and the layout jumping. Honors the system's reduced-motion setting.
+        function _lpReducedMotion() {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
+
+        function _lpShown(el) {
+            return el._lpAnim ? el._lpShown : el.style.display !== 'none';
+        }
+
+        function _lpSlide(el, show, display = 'block', onHidden = null) {
+            if (!el) return;
+            // A slide already under way is reversed from wherever it has got to.
+            const live = el._lpAnim ? el.offsetHeight : null;
+            if (el._lpAnim) el._lpAnim.cancel();
+            el._lpShown = show;
+            if (!el.animate || _lpReducedMotion()) {
+                el.style.display = show ? display : 'none';
+                if (!show && onHidden) onHidden();
+                return;
+            }
+            const visible = getComputedStyle(el).display !== 'none';
+            if (!show && !visible) {
+                if (onHidden) onHidden();
+                return;
+            }
+            if (show && visible && live === null) return;
+            const from = live !== null ? live : (show ? 0 : el.offsetHeight);
+            el.style.display = display;
+            el.style.overflow = 'hidden';
+            const to = show ? el.scrollHeight : 0;
+            const anim = el.animate([{
+                height: from + 'px',
+                opacity: show ? 0 : 1
+            }, {
+                height: to + 'px',
+                opacity: show ? 1 : 0
+            }], {
+                duration: show ? 200 : 160,
+                easing: show ? 'ease-out' : 'ease-in'
+            });
+            el._lpAnim = anim;
+            anim.onfinish = () => {
+                if (el._lpAnim !== anim) return;
+                el._lpAnim = null;
+                el.style.overflow = '';
+                if (!show) {
+                    el.style.display = 'none';
+                    if (onHidden) onHidden();
+                }
+            };
+            anim.oncancel = () => {
+                if (el._lpAnim !== anim) return;
+                el._lpAnim = null;
+                el.style.overflow = '';
+            };
+        }
+
+        // The same for native <details> blocks, which otherwise snap open and shut.
+        function _lpDetailsSlide(d, open) {
+            const head = d.querySelector(':scope > summary');
+            const live = d._lpAnim ? d.offsetHeight : null;
+            if (d._lpAnim) d._lpAnim.cancel();
+            d._lpOpening = open;
+            const from = live !== null ? live : d.offsetHeight;
+            if (open) d.open = true;
+            const cs = getComputedStyle(d);
+            const closedHeight = (head ? head.offsetHeight : 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+            const to = open ? d.offsetHeight : closedHeight;
+            d.style.overflow = 'hidden';
+            const anim = d.animate([{
+                height: from + 'px'
+            }, {
+                height: to + 'px'
+            }], {
+                duration: 200,
+                easing: 'ease'
+            });
+            d._lpAnim = anim;
+            anim.onfinish = () => {
+                if (d._lpAnim !== anim) return;
+                d._lpAnim = null;
+                d.style.overflow = '';
+                if (!open) d.open = false;
+            };
+            anim.oncancel = () => {
+                if (d._lpAnim !== anim) return;
+                d._lpAnim = null;
+                d.style.overflow = '';
+            };
+        }
+
+        document.addEventListener('click', e => {
+            const summary = e.target.closest ? e.target.closest('summary') : null;
+            const d = summary ? summary.parentElement : null;
+            if (!d || d.tagName !== 'DETAILS' || e.target.closest('a, button, input, select, textarea, label')) return;
+            if (!d.animate || _lpReducedMotion() || getComputedStyle(d).display === 'inline') return;
+            e.preventDefault();
+            _lpDetailsSlide(d, d._lpAnim ? !d._lpOpening : !d.open);
+        });
+
         // Shows/hides a details region and flips its caret. Used by every check button so
         // "how do I see more" works the same way everywhere.
         function _srcToggleDetail(id) {
             const el = document.getElementById(id);
             if (!el) return;
             const caret = document.getElementById(id + '-caret');
-            const showing = el.style.display === 'none';
-            el.style.display = showing ? '' : 'none';
+            const showing = !_lpShown(el);
+            _lpSlide(el, showing, '');
             if (caret) caret.className = 'fa ' + (showing ? 'fa-caret-up' : 'fa-caret-down');
         }
 
@@ -10032,7 +10233,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         '</div>';
                 }
                 // A citation outside every recorded act is often a law that applies here but is not on the list yet;
-                // the list is edited in the acts review, which was otherwise reachable only while acts are unconfirmed.
+                // the list is edited under 'Governing acts', which was otherwise reachable only while acts are unconfirmed.
                 if ((g.code === 'citation_unmatched' || g.code === 'citation_outside_recorded_acts') && jKey) {
                     out += '<div class="mt-1">' +
                         '<button type="button" class="btn btn-sm btn-outline-dark" ' +
@@ -12496,49 +12697,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return false;
         }
 
-        function _slideSetupPanel(body, expand, duration = 250) {
+        function _slideSetupPanel(body, expand) {
             if (!body) return;
 
-            // scrollHeight reads 0 while an ancestor panel is hidden (for example the research
-            // path this panel belongs to is not the selected one), which would set an inline
-            // height of 0px with no property change to end the transition — leaving the panel
-            // stuck collapsed even after the ancestor becomes visible. Skip the animation and
-            // let it size naturally once that happens.
+            // Height reads 0 while an ancestor panel is hidden (for example the research path this
+            // panel belongs to is not the selected one), so there is nothing to animate yet; it
+            // sizes naturally once the ancestor shows.
             if (_hasHiddenAncestor(body)) {
-                body.style.transition = '';
-                body.style.overflow = '';
-                body.style.height = '';
                 body.style.display = expand ? 'block' : 'none';
                 return;
             }
-
-            body.style.transition = 'none';
-            body.style.overflow = 'hidden';
-
-            if (expand) {
-                body.style.display = 'block';
-                const targetHeight = body.scrollHeight;
-                body.style.height = '0px';
-                requestAnimationFrame(() => {
-                    body.style.transition = 'height ' + duration + 'ms ease';
-                    body.style.height = targetHeight + 'px';
-                });
-            } else {
-                body.style.height = body.scrollHeight + 'px';
-                requestAnimationFrame(() => {
-                    body.style.transition = 'height ' + duration + 'ms ease';
-                    body.style.height = '0px';
-                });
-            }
-
-            const finish = () => {
-                body.style.transition = '';
-                body.style.overflow = '';
-                body.style.height = '';
-                if (!expand) body.style.display = 'none';
-                body.removeEventListener('transitionend', finish);
-            };
-            body.addEventListener('transitionend', finish);
+            _lpSlide(body, expand);
         }
 
         function _toggleSourcesSetupSection(forceExpanded = null, skipPersist = false) {
@@ -17571,8 +17740,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = document.getElementById('ecLangSynthesisBody');
             const caret = document.getElementById('ecLangSynthesisCaret');
             if (!body || !caret) return;
-            const expand = typeof forceExpanded === 'boolean' ? forceExpanded : (body.style.display === 'none');
-            body.style.display = expand ? 'block' : 'none';
+            const expand = typeof forceExpanded === 'boolean' ? forceExpanded : !_lpShown(body);
+            _lpSlide(body, expand);
             caret.classList.toggle('fa-caret-right', !expand);
             caret.classList.toggle('fa-caret-down', expand);
             _setAdminPref('ecLangSynthesisExpanded', expand);
@@ -17666,8 +17835,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = document.getElementById('ec-review-body-' + safeId);
             const caret = document.getElementById('ec-review-caret-' + safeId);
             if (!body || !caret) return;
-            const expand = typeof forceExpanded === 'boolean' ? forceExpanded : (body.style.display === 'none');
-            body.style.display = expand ? 'block' : 'none';
+            const expand = typeof forceExpanded === 'boolean' ? forceExpanded : !_lpShown(body);
+            _lpSlide(body, expand);
             caret.classList.toggle('fa-caret-right', !expand);
             caret.classList.toggle('fa-caret-down', expand);
             if (expand) {

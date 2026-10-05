@@ -7840,6 +7840,50 @@
                     "tokens_per_base_char": 0,
                     "duration_ms": 3,
                     "at": "2026-10-04T15:51:54-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 3,
+                    "at": "2026-10-04T16:47:18-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 3,
+                    "at": "2026-10-04T16:47:19-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 3,
+                    "at": "2026-10-04T17:02:26-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 3,
+                    "at": "2026-10-04T17:02:26-07:00"
                 }
             ]
         }

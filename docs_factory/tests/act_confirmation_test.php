@@ -68,5 +68,13 @@ $check('an automatically confirmed state marks only the acts that have no proof'
 $check('an unconfirmed state is left alone', regimeMigrateActConfirmation(['verified' => false] + $auto, $now)['marked'] === []);
 $check('running it again changes nothing', regimeMigrateActConfirmation($m['entry'], $now)['marked'] === []);
 
+echo "\nD: what a card shows before any page is read\n";
+$proof = [['quote' => 'q', 'url' => 'https://example.gov/x']];
+$check('a person-confirmed act says so', regimeActStoredStatus(['verified' => false], ['key' => 'a', 'person_confirmed' => ['by' => 'person:1'], 'evidence' => $proof]) === 'person_confirmed');
+$check('an act with no proof is not confirmed', regimeActStoredStatus(['verified' => true], ['key' => 'a', 'evidence' => []]) === 'no_evidence');
+$check('an act with proof in a confirmed state is confirmed', regimeActStoredStatus(['verified' => true], ['key' => 'a', 'evidence' => $proof]) === 'confirmed');
+$check('an act in an unconfirmed state shows its last blocked result', regimeActStoredStatus(['verified' => false, 'ratify_last' => ['acts' => ['a' => 'unreachable']]], ['key' => 'a', 'evidence' => $proof]) === 'unreachable');
+$check('with nothing recorded it is unchecked', regimeActStoredStatus(['verified' => false], ['key' => 'a', 'evidence' => $proof]) === 'unchecked');
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);
