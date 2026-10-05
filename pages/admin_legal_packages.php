@@ -1789,7 +1789,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             <div class="border rounded p-2 mb-3" style="background:#fbf7f2;border-color:#ddc9ae">
                                 <div class="d-flex align-items-center" style="gap:8px">
                                     <i class="fas fa-briefcase-medical" style="color:#8a5a1e"></i>
-                                    <strong id="estateHealthHeading" title="Runs the same three checks available in the Jurisdiction Sources tab, across every jurisdiction selected above, instead of opening each one in turn.">Check Health of Selected Sources</strong>
+                                    <strong id="estateHealthHeading" title="Runs the checks, automatic fixes, searches and topic steps you tick below for every jurisdiction selected above, one after another, instead of opening each one in turn.">Process Selected Jurisdictions</strong>
                                 </div>
                                 <small class="text-muted d-block mt-1">Uses the <strong>Jurisdictions</strong> selected above. Each check always covers a jurisdiction's whole source library — the <strong>Topic/Subtopics</strong> selection above does not narrow these checks (it only scopes Search for Official Sources); narrowing would let a jurisdiction with real problems outside the selected topics look clean.</small>
                                 <div class="mt-2" style="font-size:0.9em">
@@ -1810,13 +1810,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     </label>
                                     <label class="d-block mb-0" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckAutoFixes">
-                                        <strong>Also do what the check does on its own: confirm acts, rebuild links, split and narrow sources, and repair flagged ones</strong>
-                                        <span class="text-muted"> — the same automatic steps the Jurisdiction Sources tab's 'Check Source Health' runs. Uses AI: one search per state whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
+                                        <strong>Also run the automatic fixes from each jurisdiction's 'Check Source Health': confirm acts, rebuild links, split and narrow sources, and repair flagged ones</strong>
+                                        <span class="text-muted"> — the same automatic steps the Jurisdiction Sources tab's 'Check Source Health' runs. Uses AI: one search per jurisdiction whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
                                     </label>
                                     <label class="d-block mb-0 mt-1 ml-3" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchMissing">
                                         <strong>Then search for missing sources</strong>
-                                        <span class="text-muted"> — once a state's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' for that state, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
+                                        <span class="text-muted"> — once a jurisdiction's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' fojurisdictiont state, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
                                     </label>
                                     <label class="d-block mb-0 ml-5" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchFillActs" disabled>
@@ -1826,12 +1826,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-0 mt-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckGenerateTopics">
                                         <strong>Then generate Adaptive Topics</strong>
-                                        <span class="text-muted"> — once a state's sources are settled, drafts its topics that are not started or out of date, the same as generating in the Topics tab with 'Only missing or out of date' ticked. Uses AI for each topic drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</span>
+                                        <span class="text-muted"> — once a jurisdiction's sources are settled, drafts its topics that are not started or out of date, the same as generating in the Topics tab with 'Only missing or out of date' ticked. Uses AI for each topic drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</span>
                                     </label>
                                     <label class="d-block mb-0 mt-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckAcceptDrafts">
                                         <strong>Then accept qualifying drafts</strong>
-                                        <span class="text-muted"> — marks as accepted every draft still awaiting review in each state whose confidence and change size are within the limits below, the same as 'Accept matching drafts' in the Topics tab. Free. Accepted drafts still need writing to file before they are used.</span>
+                                        <span class="text-muted"> — marks as accepted every draft still awaiting review in each jurisdiction whose confidence and change size are within the limits below, the same as 'Accept matching drafts' in the Topics tab. Free. Accepted drafts still need writing to file before they are used.</span>
                                     </label>
                                     <div class="d-flex flex-wrap align-items-center ml-4" style="gap:12px">
                                         <label class="mb-0">Min confidence: <input type="number" id="estateAcceptMinConf" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05"></label>
@@ -1842,7 +1842,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                 <div id="estateHealthResumeWrap" class="mt-2" style="font-size:0.85em;display:none"></div>
                                 <div class="d-flex flex-wrap align-items-center mt-2" style="gap:8px">
                                     <button type="button" class="btn btn-sm btn-outline-primary" id="btnEstateHealthStart" title="Run the checked boxes above for every jurisdiction currently selected.">
-                                        <i class="fas fa-briefcase-medical"></i> Check Health of Selected Sources
+                                        <i class="fas fa-briefcase-medical"></i> Process Selected Jurisdictions
                                     </button>
                                     <button type="button" class="btn btn-sm btn-outline-secondary" id="btnEstateHealthPause" style="display:none" title="Finish the jurisdiction in progress, then stop. Resume later to continue from here.">
                                         <i class="fa fa-pause"></i> Pause
@@ -3932,7 +3932,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const tidy = Number(d.to_tidy || 0);
             const tidyTitle = d.to_split + ' to split or narrow, ' + d.duplicates + ' duplicate(s) to merge' + (d.actions ? '; ' + d.actions + ' finding(s) need a look' : '') + '. Click to open.';
             const acts = d.acts_confirmed === null ? '\u2014' : (d.acts_confirmed ? '<span class="text-success" style="cursor:pointer" onclick="_openActsReview(\'' + r.jurisdiction + '\')" title="Governing acts confirmed. Click to see this state\'s acts.">\u2713</span>' :
-                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Jurisdiction Sources tab, then click \'Check Source Health\' to confirm them. For several states at once, use \'Check Health of Selected Sources\' in \'Setup & Maintenance\' with \'Also do what the check does on its own\' ticked.">\u2717</span>');
+                '<span class="text-warning" style="cursor:pointer" onclick="openJurisdictionInSources(\'' + r.jurisdiction + '\')" title="Governing acts not yet confirmed. Click to open this state in the Jurisdiction Sources tab, then click \'Check Source Health\' to confirm them. For several states at once, use \'Process Selected Jurisdictions\' in \'Setup & Maintenance\' with \'Also run the automatic fixes\' ticked.">\u2717</span>');
             const gapsTitle = d.uncovered + ' subject(s) with no source of this jurisdiction\'s own; a new search would make about ' + d.searches + ' paid search(es). Click to open.';
             return '<td id="ready-tidy-' + id + '" ' + open + ' title="' + escapeHtml(tidyTitle) + '">' + (tidy || d.actions ? '<strong>' + tidy + '</strong>' + (d.actions ? ' <span class="text-warning">!</span>' : '') : '<span class="text-success">\u2713</span>') + '</td>' +
                 '<td id="ready-acts-' + id + '" style="text-align:center">' + acts + '</td>' +
@@ -4012,7 +4012,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const p = _reviewReadinessLoading;
             if (el) {
                 el.style.display = p ? '' : 'none';
-                el.innerHTML = p ? '<i class="fa fa-spinner fa-spin"></i> Working out To tidy, Acts, Gaps and Next step: ' + p.done + ' of ' + p.total + ' states\u2026' : '';
+                el.innerHTML = p ? '<i class="fa fa-spinner fa-spin"></i> Working out To tidy, Acts, Gaps and Next step: ' + p.done + ' of ' + p.total + ' jurisdictions\u2026' : '';
             }
             _reviewSyncSelectionUi();
         }
@@ -4604,7 +4604,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Its cost summary is built from these figures, so it waits until they are all in.
             const loading = !!_reviewReadinessLoading;
             const countEl = document.getElementById('reviewBatchCount');
-            if (countEl) countEl.textContent = selected.size ? selected.size + ' state(s) selected' : 'Tick states in the first column to run their next steps one after another.';
+            if (countEl) countEl.textContent = selected.size ? selected.size + ' jurisdiction(s) selected' : 'Tick jurisdictions in the first column to run their next steps one after another.';
             const btn = document.getElementById('btnRunNextStepsSelected');
             if (btn) {
                 btn.disabled = running || loading || !selected.size;
@@ -4645,16 +4645,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const modalId = 'lpNextSteps-' + Date.now();
                 const shell = document.createElement('div');
                 shell.innerHTML = '<div class="modal fade" id="' + modalId + '" tabindex="-1" role="dialog" aria-hidden="true"><div class="modal-dialog modal-lg" role="document"><div class="modal-content">' +
-                    '<div class="modal-header"><h5 class="modal-title">Run next steps for ' + jurisdictions.length + ' state(s)</h5>' +
+                    '<div class="modal-header"><h5 class="modal-title">Run next steps for ' + jurisdictions.length + ' jurisdiction(s)</h5>' +
                     '<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>' +
                     '<div class="modal-body" style="font-size:0.92em">' +
-                    '<p>Each state is taken in turn. Its source pages are screened and its sources checked and repaired first; those steps always run. Choose what else to do:</p>' +
+                    '<p>Each jurisdiction is taken in turn. Its source pages are screened and its sources checked and repaired first; those steps always run. Choose what else to do:</p>' +
                     '<label class="d-block mb-1" style="cursor:pointer"><input type="checkbox" data-opt="search" checked> <strong>Search for missing sources</strong>' +
-                    '<span class="text-muted"> \u2014 only in states whose sources are settled. Usually the largest spend.</span></label>' +
+                    '<span class="text-muted"> \u2014 only in jurisdictions whose sources are settled. Usually the largest spend.</span></label>' +
                     '<label class="d-block mb-2 ml-4" style="cursor:pointer"><input type="checkbox" data-opt="fill"> Also search each act with no source yet' +
                     '<span class="text-muted"> \u2014 for a subject one act already covers, also look in the others.</span></label>' +
                     '<label class="d-block mb-1" style="cursor:pointer"><input type="checkbox" data-opt="topics" checked> <strong>Draft Adaptive Topics</strong>' +
-                    '<span class="text-muted"> \u2014 once a state\'s sources are settled. Drafts wait for your review in the Topics tab.</span></label>' +
+                    '<span class="text-muted"> \u2014 once a jurisdiction\'s sources are settled. Drafts wait for your review in the Topics tab.</span></label>' +
                     '<div class="ml-4">' +
                     '<label class="d-block mb-0" style="cursor:pointer"><input type="radio" name="' + modalId + '-mode" data-opt="missing" checked> Only missing or out of date' +
                     '<span class="text-muted"> \u2014 topics with no text of their own yet, or whose sources changed since their text was accepted.</span></label>' +
@@ -4693,7 +4693,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ].filter(Boolean);
                     modalEl.querySelector('[data-role="cost"]').innerHTML = '<i class="fa fa-coins"></i> ' +
                         (paid.length ? '<strong>Paid AI work, at most:</strong> ' + escapeHtml(paid.join('; ')) + '.' : 'No paid AI work is expected.') +
-                        (w.unknown ? ' <span class="text-muted">' + w.unknown + ' state(s) are not counted yet, so the real figure may be higher.</span>' : '');
+                        (w.unknown ? ' <span class="text-muted">' + w.unknown + ' jurisdiction(s) are not counted yet, so the real figure may be higher.</span>' : '');
                 };
                 modalEl.addEventListener('change', render);
                 modalEl.querySelector('[data-role="run"]').addEventListener('click', () => {
@@ -13877,7 +13877,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const at = Math.min(run.actionIndex, actions - 1);
             return _lpProgressHtml({
                 states: {
-                    text: 'State ' + Math.min(states, run.currentIndex + 1) + ' of ' + states + ' \u00b7 ' + escapeHtml(String(run.currentJKey || '')),
+                    text: 'Jurisdiction ' + Math.min(states, run.currentIndex + 1) + ' of ' + states + ' \u00b7 ' + escapeHtml(String(run.currentJKey || '')),
                     fraction: (run.currentIndex + (at + sub) / actions) / states
                 },
                 step: 'Step ' + (at + 1) + ' of ' + actions + ' \u00b7 ' + escapeHtml(String(run.actions[at][1])),
@@ -14051,7 +14051,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const paid = !!(c.autoFixes || c.generateTopics);
                 wrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' + active.jurisdictions.length + ' jurisdiction' +
                     (active.jurisdictions.length === 1 ? '' : 's') + ' \u2014 this run: ' + escapeHtml(does.join(', ')) + '. ' +
-                    (paid ? '<i class="fa fa-coins ml-1"></i> Includes paid AI work. States whose sources are not settled are skipped for searching and drafting.' :
+                    (paid ? '<i class="fa fa-coins ml-1"></i> Includes paid AI work. Jurisdictions whose sources are not settled are skipped for searching and drafting.' :
                         '<i class="fa fa-shield-alt ml-1"></i> No AI used.') +
                     ' You can pause or stop partway and keep what was found.</span>';
                 return;
@@ -14071,12 +14071,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ', <strong>' + w.toSplit + '</strong> source' + (w.toSplit === 1 ? '' : 's') + ' to split or narrow (small AI checks each)' +
                     ' and up to <strong>' + w.repairSearches + '</strong> repair search' + (w.repairSearches === 1 ? '' : 'es') +
                     (document.getElementById('estateCheckSearchMissing')?.checked ?
-                        '; then up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' for missing sources, only in states whose sources are settled' : '') +
+                        '; then up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' for missing sources, only in jurisdictions whose sources are settled' : '') +
                     (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted (open Review Status to count them)' : '') + '.';
             }
             if (document.getElementById('estateCheckGenerateTopics')?.checked) {
                 const t = _estateTopicsToGenerate();
-                costText += ' <i class="fa fa-coins ml-1"></i> Then drafting up to <strong>' + t + '</strong> Adaptive Topic' + (t === 1 ? '' : 's') + ' with AI, only in states whose sources are settled.';
+                costText += ' <i class="fa fa-coins ml-1"></i> Then drafting up to <strong>' + t + '</strong> Adaptive Topic' + (t === 1 ? '' : 's') + ' with AI, only in jurisdictions whose sources are settled.';
             }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
                 '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
@@ -14245,7 +14245,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (_estateHealthRun && _estateHealthRun.running) return;
 
             const resume = options.resumeFrom || null;
-            const jurisdictions = resume ? resume.jurisdictions.slice() : await _resolveActionScope(options.origin || 'Check Health of Selected Sources');
+            const jurisdictions = resume ? resume.jurisdictions.slice() : await _resolveActionScope(options.origin || 'Process Selected Jurisdictions');
             if (!jurisdictions) return;
             if (_estateHealthRun && _estateHealthRun.running) return;
             const layer = resume ? resume.layer : (document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system');
@@ -14330,7 +14330,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 logEl.insertAdjacentHTML('afterbegin', '<div class="text-muted">' + escapeHtml(new Date().toLocaleTimeString([], {
                         hour: '2-digit',
                         minute: '2-digit'
-                    })) + ' \u2014 group run started by \'' + escapeHtml(origin) + '\' for ' + jurisdictions.length + ' state(s): ' +
+                    })) + ' \u2014 group run started by \'' + escapeHtml(origin) + '\' for ' + jurisdictions.length + ' jurisdiction(s): ' +
                     escapeHtml(jurisdictions.join(', ')) + '</div>');
             }
 
@@ -14566,7 +14566,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             if (startBtn) {
                 startBtn.disabled = false;
-                startBtn.innerHTML = '<i class="fas fa-briefcase-medical"></i> Check Health of Selected Sources';
+                startBtn.innerHTML = '<i class="fas fa-briefcase-medical"></i> Process Selected Jurisdictions';
             }
             if (pauseBtn) pauseBtn.style.display = 'none';
             if (stopBtn) stopBtn.style.display = 'none';
@@ -14616,7 +14616,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const upToDate = lines.filter(l => !l.first).length;
             return '<div class="border rounded p-2 mb-2" style="background:#f7fbff;border-color:#bdd2e8">' +
                 '<div><strong>What\'s next</strong>' +
-                (person ? ' <span class="text-muted">\u00b7 ' + person + ' state(s) need a person</span>' : '') +
+                (person ? ' <span class="text-muted">\u00b7 ' + person + ' jurisdiction(s) need a person</span>' : '') +
                 (upToDate ? ' <span class="text-muted">\u00b7 ' + upToDate + ' up to date</span>' : '') + '</div>' +
                 lines.map(l => '<div class="mt-1"><strong>' + escapeHtml(l.j) + '</strong>: ' +
                     (l.first ? _nextStepButtonHtml(l.j, l.first, l.steps) + (l.steps.length > 1 ? ' <small class="text-muted">+' + (l.steps.length - 1) + ' more</small>' : '') :
@@ -14962,7 +14962,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
 
             document.getElementById('btnEstateHealthStart')?.addEventListener('click', () => _runEstateSourceChecks({
-                origin: 'Check Health of Selected Sources'
+                origin: 'Process Selected Jurisdictions'
             }));
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
@@ -15028,7 +15028,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const groupSize = _discoverySelection.jurisdictions.filter(j => !jurisdictions.includes(j)).length;
             const scopeNote = scoped ?
                 ' This was a one-off search for ' + jurisdictions.join(', ') + ' only' +
-                (groupSize ? '; the other ' + groupSize + ' selected state(s) were not searched.' : '.') : '';
+                (groupSize ? '; the other ' + groupSize + ' selected jurisdiction(s) were not searched.' : '.') : '';
             const status = document.getElementById('sourceDiscoveryStatus');
             const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
             const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
@@ -15069,7 +15069,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const approved = opts.approval && planned !== null && planned <= opts.approval.searches;
                 const count = planned === null ? 'some' : ('about ' + planned);
                 const question = scoped ?
-                    'Search ' + jurisdictions.join(', ') + ' only for missing sources?' + (groupSize ? '\n\nYour ' + groupSize + ' other selected state(s) are not searched and stay selected.' : '') :
+                    'Search ' + jurisdictions.join(', ') + ' only for missing sources?' + (groupSize ? '\n\nYour ' + groupSize + ' other selected jurisdiction(s) are not searched and stay selected.' : '') :
                     'Search ' + jurisdictions.join(', ') + ' for missing sources?';
                 if (!approved && !confirm(question + '\n\n' +
                         'This makes ' + count + ' paid search(es). Subjects that already have a verified source, or were answered by an earlier search, are skipped.')) return false;

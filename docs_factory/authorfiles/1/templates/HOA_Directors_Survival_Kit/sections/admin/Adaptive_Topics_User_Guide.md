@@ -285,7 +285,7 @@ Drafting Adaptive Topics reports in its own strip directly under the 'Setup & Ma
 
 ### Working On Several States At Once, In Separate Tabs
 
-You can work on different states at the same time by opening this page in more than one browser tab — one tab per state, or one tab per group of states run through 'Check Health of Selected Sources' or 'Run Next Steps for Selected'. Each tab tracks its own progress, so pausing or stopping in one tab does not affect another.
+You can work on different states at the same time by opening this page in more than one browser tab — one tab per state, or one tab per group of states run through 'Process Selected Jurisdictions' or 'Run Next Steps for Selected'. Each tab tracks its own progress, so pausing or stopping in one tab does not affect another.
 
 Keep two things in mind:
 
