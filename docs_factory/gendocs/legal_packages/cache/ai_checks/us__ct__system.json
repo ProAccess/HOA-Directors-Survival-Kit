@@ -60404,14 +60404,14 @@
             "ai_self_confidence": 0.35,
             "ai_self_confidence_reason": "The excerpt is only a 2015 bill's statement of purpose about rooftop solar panels, so it does not clearly confirm the enacted text or current content of \u00a7 47-261b(c)-(d).",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:09:08-07:00",
+            "reviewed_at": "2026-10-05T13:34:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60420,14 +60420,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:35:16-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_63bb3e5f600f0f3aa842",
@@ -60499,14 +60504,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The EV deadlines and rule-notice requirement are directly supported by the excerpts, but the excerpts give no general statutory deadline for other architectural applications.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:09:44-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60515,14 +60520,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_212ef0819e667d483dee",
@@ -60583,14 +60593,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the ratification process, but subdivision (2) was not supplied and the amendment point rests on general practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:10:00-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60599,14 +60609,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_60b3d92b07a0e0b876e4",
@@ -60667,14 +60682,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the budget-ratification claims, but it omits the special assessment subsections, so the text rightly directs the board to review them rather than state their terms.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:10:17-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60748,14 +60763,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the organization, membership, and executive-board claims, but the Act's name and corporation-law applicability rely on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:10:31-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60764,14 +60779,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f7d40886b71e00e4f2be",
@@ -60823,14 +60843,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt supports the declaration-over-bylaws rule and the statutory exception, but the placement of the certificate of incorporation and rules comes from general practice, not the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:10:48-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60839,14 +60859,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6564bd6a8f74e3599e51",
@@ -60900,14 +60925,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied \u00a7 47-244 excerpt directly supports the fine, late-charge, suspension-limit, and \"subject to the declaration\" claims, and the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:11:08-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60916,14 +60941,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7b5900c81863c086a874",
@@ -60978,14 +61008,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Budget cycle claims track the supplied \u00a7 47-261e(a)(1) excerpt directly; other disclosures are framed only as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:11:22-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -60994,14 +61024,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_828fe0b53138a96b2a5d",
@@ -61058,14 +61093,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every required certificate item and the delivery timing are drawn directly from the supplied \u00a7 47-270(a) excerpt, and deadline and fee questions are deferred to counsel.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:11:56-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61074,14 +61109,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_432dd32ced422cd03ad7",
@@ -61134,14 +61174,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the \u00a7 33-1064 unanimous written consent content, but the secret-ballot and double-envelope references rest on general framing that no supplied authority covers.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:12:25-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61150,14 +61190,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_81eb553a8525d659ea93",
@@ -61209,14 +61254,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the \u00a7 47-245(a) duty, conflict-of-interest, and board-authority statements, but it does not include the text of subsection (b), so the earlier claim about (b) was replaced with what the excerpt supports.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:12:47-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61225,14 +61270,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_614ed7cafe0c73def2cc",
@@ -61285,14 +61335,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The duties, oath, written report, and officer/employee eligibility come directly from the supplied \u00a7 33-1078 excerpt; the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:13:07-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61301,14 +61351,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7173a35a3e5d141967f4",
@@ -61374,14 +61429,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied \u00a7 47-251(a) excerpt directly supports each legal claim, and the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:13:24-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61390,14 +61445,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_ea2902903f45e9571d09",
@@ -61428,8 +61488,8 @@
             "previous_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot or proxy preparation, the meeting notice, the voting deadline, the counting, the announcement of results, and record retention.\n\nConnecticut law requires an annual meeting of owners at a time, date, and place stated in or fixed under our bylaws. Conn. Gen. Stat. \u00a7 47-250(a)(3) then sets a firm notice window. Owners must receive notice of each annual and special meeting *not less than ten days and not more than sixty days* before the meeting date.\n\nThe notice must state:\n\n- the time, date, and place of the meeting\n- the items on the agenda\n- the general nature of any proposed amendment to the declaration or bylaws\n- any budget changes\n- any proposal to remove an officer or board member\n\nNotice may be given by any method permitted under Conn. Gen. Stat. \u00a7 47-261c. Treat the ten-to-sixty-day window as immovable, and check our {docs_abbrev} and bylaws for any additional election deadlines, such as nomination periods or ballot return dates. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds meeting notice requirements that apply alongside our \" + docs_abbrev + \" and bylaws. \")}Where two requirements differ, following the more demanding one is the safest practice.\n\nAs a best practice, close nominations before the notice goes out. That way the candidate list, statements, and any ballots or proxies can be mailed with the notice rather than chasing it.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a notice sent late or too early invites a challenge to the election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list and mailing or electronic addresses before anything is printed or sent.\n\nAssign each step to a named person (a director, the manager, or an independent inspector of election) so no task sits unowned. Record completion dates as you go.\n\nConfirm the current notice and election requirements applicable in {state_abbr} each cycle, because statutes and our own documents can change. Then keep the completed timeline, the notices, and proof of mailing or delivery with our election records as evidence that each step occurred when required.",
             "canonical_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot or proxy preparation, the meeting notice, the voting deadline, the counting, the announcement of results, and record retention.\n\nConnecticut law requires an annual meeting of owners at a time, date, and place stated in or fixed under our bylaws. Conn. Gen. Stat. \u00a7 47-250(a)(3) then sets a firm notice window. Owners must receive notice of each annual and special meeting *not less than ten days and not more than sixty days* before the meeting date.\n\nThe notice must state:\n\n- the time, date, and place of the meeting\n- the items on the agenda\n- the general nature of any proposed amendment to the declaration or bylaws\n- any budget changes\n- any proposal to remove an officer or board member\n\nNotice may be given by any method permitted under Conn. Gen. Stat. \u00a7 47-261c. Treat the ten-to-sixty-day window as immovable, and check our {docs_abbrev} and bylaws for any additional election deadlines, such as nomination periods or ballot return dates. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds meeting notice requirements that apply alongside our \" + docs_abbrev + \" and bylaws. \")}Where two requirements differ, following the more demanding one is the safest practice.\n\nAs a best practice, close nominations before the notice goes out. That way the candidate list, statements, and any ballots or proxies can be mailed with the notice rather than chasing it.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a notice sent late or too early invites a challenge to the election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list and mailing or electronic addresses before anything is printed or sent.\n\nAssign each step to a named person (a director, the manager, or an independent inspector of election) so no task sits unowned. Record completion dates as you go.\n\nConfirm the current notice and election requirements applicable in {state_abbr} each cycle, because statutes and our own documents can change. Then keep the completed timeline, the notices, and proof of mailing or delivery with our election records as evidence that each step occurred when required.",
             "superseded_record_id": "",
-            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot or proxy preparation, the meeting notice, the voting deadline, the counting, the announcement of results, and record retention.\n\nConnecticut law requires us to hold an annual meeting of owners at a time, date, and place stated in or fixed under our bylaws (Conn. Gen. Stat. \u00a7 47-250(a)(1)). Section 47-250(a)(3) then sets a firm notice window. The association must notify owners of each annual and special meeting *not less than ten days and not more than sixty days* before the meeting date.\n\nThe notice must state:\n\n- the time, date, and place of the meeting\n- the items on the agenda\n- the general nature of any proposed amendment to the declaration or bylaws\n- any budget changes\n- any proposal to remove an officer or board member\n\nAt a special meeting, owners may consider only the matters described in the notice. If an election or removal vote is planned for a special meeting, make sure the notice says so.\n\nNotice may be given by any method permitted under Conn. Gen. Stat. \u00a7 47-261c. Treat the ten-to-sixty-day window as immovable. Check our {docs_abbrev} and bylaws for any additional election deadlines, such as nomination periods or ballot return dates. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds meeting notice requirements that apply alongside our \" + docs_abbrev + \" and bylaws. \")}Where two requirements differ, following the more demanding one is the safest practice.\n\nAs a best practice, close nominations before the notice goes out. That way the candidate list, statements, and any ballots or proxies can be mailed with the notice instead of following it.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take up days a tight schedule doesn't have. A notice sent too late or too early invites a challenge to the election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list and mailing or electronic addresses before anything is printed or sent.\n\nAssign each step to a named person (a director, the manager, or an independent inspector of election) so no task sits unowned. Record completion dates as you go.\n\nConfirm the current notice and election requirements in {state_abbr} each cycle, because statutes and our own documents can change. Keep the completed timeline, the notices, and proof of mailing or delivery with our election records. Together they show that each step occurred when required.\n\n-",
-            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot or proxy preparation, the meeting notice, the voting deadline, the counting, the announcement of results, and record retention.\n\nConnecticut law requires us to hold an annual meeting of owners at a time, date, and place stated in or fixed under our bylaws (Conn. Gen. Stat. \u00a7 47-250(a)(1)). Section 47-250(a)(3) then sets a firm notice window. The association must notify owners of each annual and special meeting *not less than ten days and not more than sixty days* before the meeting date.\n\nThe notice must state:\n\n- the time, date, and place of the meeting\n- the items on the agenda\n- the general nature of any proposed amendment to the declaration or bylaws\n- any budget changes\n- any proposal to remove an officer or board member\n\nAt a special meeting, owners may consider only the matters described in the notice. If an election or removal vote is planned for a special meeting, make sure the notice says so.\n\nNotice may be given by any method permitted under Conn. Gen. Stat. \u00a7 47-261c. Treat the ten-to-sixty-day window as immovable. Check our {docs_abbrev} and bylaws for any additional election deadlines, such as nomination periods or ballot return dates. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds meeting notice requirements that apply alongside our \" + docs_abbrev + \" and bylaws. \")}Where two requirements differ, following the more demanding one is the safest practice.\n\nAs a best practice, close nominations before the notice goes out. That way the candidate list, statements, and any ballots or proxies can be mailed with the notice instead of following it.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take up days a tight schedule doesn't have. A notice sent too late or too early invites a challenge to the election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list and mailing or electronic addresses before anything is printed or sent.\n\nAssign each step to a named person (a director, the manager, or an independent inspector of election) so no task sits unowned. Record completion dates as you go.\n\nConfirm the current notice and election requirements in {state_abbr} each cycle, because statutes and our own documents can change. Keep the completed timeline, the notices, and proof of mailing or delivery with our election records. Together they show that each step occurred when required.\n\n-",
+            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot or proxy preparation, the meeting notice, the voting deadline, the counting, the announcement of results, and record retention.\n\nConnecticut law requires us to hold an annual meeting of owners at a time, date, and place stated in or fixed under our bylaws (Conn. Gen. Stat. \u00a7 47-250(a)(1)). Section 47-250(a)(3) then sets a firm notice window. The association must notify owners of each annual and special meeting *not less than ten days and not more than sixty days* before the meeting date.\n\nThe notice must state:\n\n- the time, date, and place of the meeting\n- the items on the agenda\n- the general nature of any proposed amendment to the declaration or bylaws\n- any budget changes\n- any proposal to remove an officer or board member\n\nAt a special meeting, owners may consider only the matters described in the notice. If an election or removal vote is planned for a special meeting, make sure the notice says so.\n\nNotice may be given by any method permitted under Conn. Gen. Stat. \u00a7 47-261c. Treat the ten-to-sixty-day window as immovable. Check our {docs_abbrev} and bylaws for any additional election deadlines, such as nomination periods or ballot return dates. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds meeting notice requirements that apply alongside our \" + docs_abbrev + \" and bylaws. \")}Where two requirements differ, following the more demanding one is the safest practice.\n\nAs a best practice, close nominations before the notice goes out. That way the candidate list, statements, and any ballots or proxies can be mailed with the notice instead of following it.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take up days a tight schedule doesn't have. A notice sent too late or too early invites a challenge to the election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list and mailing or electronic addresses before anything is printed or sent.\n\nAssign each step to a named person (a director, the manager, or an independent inspector of election) so no task sits unowned. Record completion dates as you go.\n\nConfirm the current notice and election requirements in {state_abbr} each cycle, because statutes and our own documents can change. Keep the completed timeline, the notices, and proof of mailing or delivery with our election records. Together they show that each step occurred when required.",
+            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot or proxy preparation, the meeting notice, the voting deadline, the counting, the announcement of results, and record retention.\n\nConnecticut law requires us to hold an annual meeting of owners at a time, date, and place stated in or fixed under our bylaws (Conn. Gen. Stat. \u00a7 47-250(a)(1)). Section 47-250(a)(3) then sets a firm notice window. The association must notify owners of each annual and special meeting *not less than ten days and not more than sixty days* before the meeting date.\n\nThe notice must state:\n\n- the time, date, and place of the meeting\n- the items on the agenda\n- the general nature of any proposed amendment to the declaration or bylaws\n- any budget changes\n- any proposal to remove an officer or board member\n\nAt a special meeting, owners may consider only the matters described in the notice. If an election or removal vote is planned for a special meeting, make sure the notice says so.\n\nNotice may be given by any method permitted under Conn. Gen. Stat. \u00a7 47-261c. Treat the ten-to-sixty-day window as immovable. Check our {docs_abbrev} and bylaws for any additional election deadlines, such as nomination periods or ballot return dates. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm whether the state nonprofit corporation statute adds meeting notice requirements that apply alongside our \" + docs_abbrev + \" and bylaws. \")}Where two requirements differ, following the more demanding one is the safest practice.\n\nAs a best practice, close nominations before the notice goes out. That way the candidate list, statements, and any ballots or proxies can be mailed with the notice instead of following it.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take up days a tight schedule doesn't have. A notice sent too late or too early invites a challenge to the election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list and mailing or electronic addresses before anything is printed or sent.\n\nAssign each step to a named person (a director, the manager, or an independent inspector of election) so no task sits unowned. Record completion dates as you go.\n\nConfirm the current notice and election requirements in {state_abbr} each cycle, because statutes and our own documents can change. Keep the completed timeline, the notices, and proof of mailing or delivery with our election records. Together they show that each step occurred when required.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "first notice of election",
@@ -61449,14 +61509,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied \u00a7 47-250(a) excerpt directly supports the annual meeting, notice window, notice contents, and special-meeting limits, while \u00a7 47-261c methods and nonprofit statute points are referenced only, not detailed.",
             "grounding_overridden": true,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:13:39-07:00",
+            "reviewed_at": "2026-10-05T13:34:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61465,14 +61525,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:35:16-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c5db4d5ab193af49a9cb",
@@ -61537,14 +61602,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supplied only the section heading and subsection (a), not the cited \u00a7 47-278(b) text, so no ADR requirements or statutory notice text could be confirmed.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:14:00-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61553,14 +61618,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e2068dfb8c3d62e169d0",
@@ -61614,14 +61684,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports only the enforcement-action and fee-award claim, and its text appears to be subsection (a) rather than the cited (b), so I cited the section without a subsection.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:14:17-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61630,14 +61700,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1b75c25dc049f5f7c574",
@@ -61691,14 +61766,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim is directly supported by the quoted text of \u00a7 47-244(a)(11), and the schedule guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:14:31-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61707,14 +61782,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c41ef3ac97ca9e87228f",
@@ -61780,14 +61860,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the \u00a7 47-278(a) claims, but it does not include the text of subsection (b), so any ADR or notice specifics could not be verified.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:14:46-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61854,14 +61934,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the standards, reliance, and liability statements, but the nonstock-corporation characterization comes from chapter context rather than the excerpt text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:15:21-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61870,14 +61950,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a726d8ece120acf79e3b",
@@ -61929,14 +62014,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The excerpt directly supports the only statutory claim (\u00a7 47-244(a)(13) indemnification and D&O power, subject to the declaration); all other content is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:15:36-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -61945,14 +62030,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7cfb0038882a0d843dbc",
@@ -62007,14 +62097,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied \u00a7 33-1104 excerpt, and the conduct guidance is framed as practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:16:13-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62023,14 +62113,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_635683afdd9b9ef9b7f4",
@@ -62061,8 +62156,8 @@
             "previous_text": "Connecticut's Common Interest Ownership Act requires our board meetings to be open to unit owners and to any representative an owner designates, except during executive session. An executive session is a closed portion of a meeting. The same rule covers any committee authorized to act for the association.\n\nConn. Gen. Stat. \u00a7 47-250(b)(1) allows executive session only to:\n\n- consult with our attorney about legal matters;\n- discuss existing or potential litigation, mediation, arbitration, or administrative proceedings;\n- discuss labor or personnel matters;\n- discuss contracts, leases, and other commercial transactions currently being negotiated, including review of bids or proposals, when premature general knowledge would put us at a disadvantage; or\n- prevent public knowledge of a matter when the board or committee determines that public knowledge would violate someone's privacy. Examples include an owner's delinquency, payment plan, or alleged rule violation.\n\nThat list is a limit, not a convenience. The most common misuse is taking routine business behind closed doors because the conversation feels easier without owners present. Nothing damages a board's credibility faster.\n\nThe statute also bars directors from using incidental or social gatherings, \"or any other method,\" to evade the open meeting requirements. A chain of emails that effectively decides association business invites exactly that problem. A gathering of directors where no association business is conducted is not a board meeting.\n\nFollow the mechanics. The law allows executive session only during a regular or special meeting, so always convene it from within a properly held meeting. As best practice, we should:\n\n- announce the general purpose without revealing confidential details;\n- discuss only that subject; and\n- note in the minutes that an executive session occurred and its general purpose.\n\nNo final vote or action may be taken in executive session. Return to open session to vote, and describe the action in a way that still protects any private information.\n\nKeep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide. Also check our declaration and bylaws for any additional procedures they require.",
             "canonical_text": "Connecticut's Common Interest Ownership Act requires our board meetings to be open to unit owners and to any representative an owner designates, except during executive session. An executive session is a closed portion of a meeting. The same rule covers any committee authorized to act for the association.\n\nConn. Gen. Stat. \u00a7 47-250(b)(1) allows executive session only to:\n\n- consult with our attorney about legal matters;\n- discuss existing or potential litigation, mediation, arbitration, or administrative proceedings;\n- discuss labor or personnel matters;\n- discuss contracts, leases, and other commercial transactions currently being negotiated, including review of bids or proposals, when premature general knowledge would put us at a disadvantage; or\n- prevent public knowledge of a matter when the board or committee determines that public knowledge would violate someone's privacy. Examples include an owner's delinquency, payment plan, or alleged rule violation.\n\nThat list is a limit, not a convenience. The most common misuse is taking routine business behind closed doors because the conversation feels easier without owners present. Nothing damages a board's credibility faster.\n\nThe statute also bars directors from using incidental or social gatherings, \"or any other method,\" to evade the open meeting requirements. A chain of emails that effectively decides association business invites exactly that problem. A gathering of directors where no association business is conducted is not a board meeting.\n\nFollow the mechanics. The law allows executive session only during a regular or special meeting, so always convene it from within a properly held meeting. As best practice, we should:\n\n- announce the general purpose without revealing confidential details;\n- discuss only that subject; and\n- note in the minutes that an executive session occurred and its general purpose.\n\nNo final vote or action may be taken in executive session. Return to open session to vote, and describe the action in a way that still protects any private information.\n\nKeep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide. Also check our declaration and bylaws for any additional procedures they require.",
             "superseded_record_id": "",
-            "recommended_text": "Connecticut's Common Interest Ownership Act requires our board meetings to be open to unit owners and to any representative an owner designates, except during executive session. An executive session is a closed portion of a meeting. The same rule covers any committee authorized to act for the association.\n\nConn. Gen. Stat. \u00a7 47-250(b)(1) allows executive session only to:\n\n- consult with our attorney about legal matters;\n- discuss existing or potential litigation, mediation, arbitration, or administrative proceedings;\n- discuss labor or personnel matters;\n- discuss contracts, leases, and other commercial transactions to buy or provide goods or services that are currently being negotiated, including review of bids or proposals, when premature general knowledge would put us at a disadvantage; or\n- prevent public knowledge of a matter when the board or committee determines that public knowledge would violate someone's privacy.\n\nThe board or committee must make that privacy determination. Matters that often qualify include an owner's delinquency, payment plan, or alleged rule violation.\n\nThat list is a limit, not a convenience. The most common misuse is taking routine business behind closed doors because the conversation feels easier without owners present. Nothing damages a board's credibility faster.\n\nThe statute also bars the board and its members from using incidental or social gatherings, \"or any other method,\" to evade the open meeting requirements. A chain of emails that effectively decides association business invites exactly that problem. A gathering of directors where no association business is conducted is not a board meeting.\n\nFollow the mechanics. The law allows executive session only during a regular or special meeting, so always convene it from within a properly held meeting. As best practice, we should:\n\n- announce the general purpose without revealing confidential details;\n- discuss only that subject; and\n- note in the minutes that an executive session occurred and its general purpose.\n\nNo final vote or action may be taken in executive session. Return to open session to vote, and describe the action in a way that still protects any private information.\n\nKeep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide. Also check our declaration and bylaws for any additional procedures they require.\n\n--",
-            "accepted_text": "Connecticut's Common Interest Ownership Act requires our board meetings to be open to unit owners and to any representative an owner designates, except during executive session. An executive session is a closed portion of a meeting. The same rule covers any committee authorized to act for the association.\n\nConn. Gen. Stat. \u00a7 47-250(b)(1) allows executive session only to:\n\n- consult with our attorney about legal matters;\n- discuss existing or potential litigation, mediation, arbitration, or administrative proceedings;\n- discuss labor or personnel matters;\n- discuss contracts, leases, and other commercial transactions to buy or provide goods or services that are currently being negotiated, including review of bids or proposals, when premature general knowledge would put us at a disadvantage; or\n- prevent public knowledge of a matter when the board or committee determines that public knowledge would violate someone's privacy.\n\nThe board or committee must make that privacy determination. Matters that often qualify include an owner's delinquency, payment plan, or alleged rule violation.\n\nThat list is a limit, not a convenience. The most common misuse is taking routine business behind closed doors because the conversation feels easier without owners present. Nothing damages a board's credibility faster.\n\nThe statute also bars the board and its members from using incidental or social gatherings, \"or any other method,\" to evade the open meeting requirements. A chain of emails that effectively decides association business invites exactly that problem. A gathering of directors where no association business is conducted is not a board meeting.\n\nFollow the mechanics. The law allows executive session only during a regular or special meeting, so always convene it from within a properly held meeting. As best practice, we should:\n\n- announce the general purpose without revealing confidential details;\n- discuss only that subject; and\n- note in the minutes that an executive session occurred and its general purpose.\n\nNo final vote or action may be taken in executive session. Return to open session to vote, and describe the action in a way that still protects any private information.\n\nKeep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide. Also check our declaration and bylaws for any additional procedures they require.\n\n--",
+            "recommended_text": "Connecticut's Common Interest Ownership Act requires our board meetings to be open to unit owners and to any representative an owner designates, except during executive session. An executive session is a closed portion of a meeting. The same rule covers any committee authorized to act for the association.\n\nConn. Gen. Stat. \u00a7 47-250(b)(1) allows executive session only to:\n\n- consult with our attorney about legal matters;\n- discuss existing or potential litigation, mediation, arbitration, or administrative proceedings;\n- discuss labor or personnel matters;\n- discuss contracts, leases, and other commercial transactions to buy or provide goods or services that are currently being negotiated, including review of bids or proposals, when premature general knowledge would put us at a disadvantage; or\n- prevent public knowledge of a matter when the board or committee determines that public knowledge would violate someone's privacy.\n\nThe board or committee must make that privacy determination. Matters that often qualify include an owner's delinquency, payment plan, or alleged rule violation.\n\nThat list is a limit, not a convenience. The most common misuse is taking routine business behind closed doors because the conversation feels easier without owners present. Nothing damages a board's credibility faster.\n\nThe statute also bars the board and its members from using incidental or social gatherings, \"or any other method,\" to evade the open meeting requirements. A chain of emails that effectively decides association business invites exactly that problem. A gathering of directors where no association business is conducted is not a board meeting.\n\nFollow the mechanics. The law allows executive session only during a regular or special meeting, so always convene it from within a properly held meeting. As best practice, we should:\n\n- announce the general purpose without revealing confidential details;\n- discuss only that subject; and\n- note in the minutes that an executive session occurred and its general purpose.\n\nNo final vote or action may be taken in executive session. Return to open session to vote, and describe the action in a way that still protects any private information.\n\nKeep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide. Also check our declaration and bylaws for any additional procedures they require.",
+            "accepted_text": "Connecticut's Common Interest Ownership Act requires our board meetings to be open to unit owners and to any representative an owner designates, except during executive session. An executive session is a closed portion of a meeting. The same rule covers any committee authorized to act for the association.\n\nConn. Gen. Stat. \u00a7 47-250(b)(1) allows executive session only to:\n\n- consult with our attorney about legal matters;\n- discuss existing or potential litigation, mediation, arbitration, or administrative proceedings;\n- discuss labor or personnel matters;\n- discuss contracts, leases, and other commercial transactions to buy or provide goods or services that are currently being negotiated, including review of bids or proposals, when premature general knowledge would put us at a disadvantage; or\n- prevent public knowledge of a matter when the board or committee determines that public knowledge would violate someone's privacy.\n\nThe board or committee must make that privacy determination. Matters that often qualify include an owner's delinquency, payment plan, or alleged rule violation.\n\nThat list is a limit, not a convenience. The most common misuse is taking routine business behind closed doors because the conversation feels easier without owners present. Nothing damages a board's credibility faster.\n\nThe statute also bars the board and its members from using incidental or social gatherings, \"or any other method,\" to evade the open meeting requirements. A chain of emails that effectively decides association business invites exactly that problem. A gathering of directors where no association business is conducted is not a board meeting.\n\nFollow the mechanics. The law allows executive session only during a regular or special meeting, so always convene it from within a properly held meeting. As best practice, we should:\n\n- announce the general purpose without revealing confidential details;\n- discuss only that subject; and\n- note in the minutes that an executive session occurred and its general purpose.\n\nNo final vote or action may be taken in executive session. Return to open session to vote, and describe the action in a way that still protects any private information.\n\nKeep what is said there confidential. A director who repeats executive session discussion undermines the protection the session exists to provide. Also check our declaration and bylaws for any additional procedures they require.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "executive session",
@@ -62085,14 +62180,14 @@
             "ai_self_confidence": 0.88,
             "ai_self_confidence_reason": "Every statutory claim tracks the supplied \u00a7 47-250(b)(1)\u2013(2) text, and the remaining guidance is labeled best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:16:27-07:00",
+            "reviewed_at": "2026-10-05T13:34:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62101,14 +62196,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:35:16-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4af285566903ae4e5efb",
@@ -62167,14 +62267,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Attendance, committee, executive-session, and owner-meeting comment rules are directly supported by the excerpt, but board-meeting comment and agenda guidance are framed as best practice because the excerpt is truncated.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:16:48-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62183,14 +62283,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_3125c7e430efaa355ac5",
@@ -62243,14 +62348,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied \u00a7 47-260 excerpt directly supports each legal claim, though subsection (e) is truncated and the drafting practices are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:17:08-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62259,14 +62364,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_47f76b733d4c4aebdf2f",
@@ -62321,14 +62431,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supports the open-meeting, executive-session, and location rules but cuts off before \u00a7 47-250(b)(5), so the notice details rely on general knowledge.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:17:46-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62337,14 +62447,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_cf4bfa5d9aaac8f3dd7c",
@@ -62400,14 +62515,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports the voting and meeting-format claims, while notice, verification, and other mechanics are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:18:02-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62416,14 +62531,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9e77d46d4b45156ef8f8",
@@ -62477,14 +62597,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "All statutory claims track the supplied \u00a7 47-270 excerpt directly. The reserve-study guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:18:17-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62493,14 +62613,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_d99ca3a1e0c2af5f9ef8",
@@ -62531,8 +62656,8 @@
             "previous_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, however the vote goes. That change requires an amendment with the owner approval our documents specify.\n\nA valid rule must also:\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- apply uniformly to similarly situated owners\n\n*Handle sensitive subjects carefully.* Any proposed rule touching speech, signage, flags, assembly, or owner-to-owner communication deserves counsel's review before the board votes. These areas carry legal limits that can make an otherwise well-meant rule invalid.\n\n*Follow the adoption procedure.* Connecticut's Common Interest Ownership Act addresses rulemaking in Conn. Gen. Stat. \u00a7 47-261b. As a working sequence, the board should:\n1. Give all owners advance notice of the proposed rule, including its full text and the date the board will act.\n2. Allow a genuine opportunity for owner comment.\n3. Consider those comments and adopt the rule by vote at a board meeting open to owners.\n4. Notify owners of the action and send them a copy of the adopted rule before enforcing it.\n\nOwners may push back after adoption. Plan for requests to reconsider rather than treating the vote as the final word.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and record in the minutes the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\n*Plan for enforcement.* Under Conn. Gen. Stat. \u00a7 47-244(g) and (h), the board may decide case by case whether to enforce a rule. It may decline when:\n- our legal position is weak\n- the rule is likely inconsistent with law\n- the violation is immaterial\n- enforcement is not in the association's best interests\n\nDeclining to enforce in one situation does not bar enforcement in another. However, the board may not act arbitrarily or capriciously, so it should document its reasons each time.\n\nConfirm our current notice periods and adoption requirements under \u00a7 47-261b with counsel or management before the board votes.",
             "canonical_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, however the vote goes. That change requires an amendment with the owner approval our documents specify.\n\nA valid rule must also:\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- apply uniformly to similarly situated owners\n\n*Handle sensitive subjects carefully.* Any proposed rule touching speech, signage, flags, assembly, or owner-to-owner communication deserves counsel's review before the board votes. These areas carry legal limits that can make an otherwise well-meant rule invalid.\n\n*Follow the adoption procedure.* Connecticut's Common Interest Ownership Act addresses rulemaking in Conn. Gen. Stat. \u00a7 47-261b. As a working sequence, the board should:\n1. Give all owners advance notice of the proposed rule, including its full text and the date the board will act.\n2. Allow a genuine opportunity for owner comment.\n3. Consider those comments and adopt the rule by vote at a board meeting open to owners.\n4. Notify owners of the action and send them a copy of the adopted rule before enforcing it.\n\nOwners may push back after adoption. Plan for requests to reconsider rather than treating the vote as the final word.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and record in the minutes the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\n*Plan for enforcement.* Under Conn. Gen. Stat. \u00a7 47-244(g) and (h), the board may decide case by case whether to enforce a rule. It may decline when:\n- our legal position is weak\n- the rule is likely inconsistent with law\n- the violation is immaterial\n- enforcement is not in the association's best interests\n\nDeclining to enforce in one situation does not bar enforcement in another. However, the board may not act arbitrarily or capriciously, so it should document its reasons each time.\n\nConfirm our current notice periods and adoption requirements under \u00a7 47-261b with counsel or management before the board votes.",
             "superseded_record_id": "",
-            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is a common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, however the vote goes. That change requires an amendment with the owner approval our documents specify.\n\nA valid rule must also:\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- apply uniformly to similarly situated owners\n\n*Handle sensitive subjects carefully.* Any proposed rule touching speech, signage, flags, assembly, or owner-to-owner communication deserves counsel's review before the board votes. These areas carry legal limits that can make an otherwise well-meant rule invalid.\n\n*Follow the adoption procedure.* Connecticut's Common Interest Ownership Act addresses rulemaking in Conn. Gen. Stat. \u00a7 47-261b. As a working sequence, the board should:\n1. Give all owners advance notice of the proposed rule, including its full text and the date the board will act.\n2. Allow a genuine opportunity for owner comment.\n3. Consider those comments and adopt the rule by vote at a board meeting open to owners.\n4. Notify owners of the action and send them a copy of the adopted rule before enforcing it.\n\nOwners may push back after adoption. Plan for requests to reconsider rather than treating the vote as the final word.\n\n*Handle the meeting mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and record in the minutes the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\n*Plan for enforcement.* Under Conn. Gen. Stat. \u00a7 47-244(g) and (h), the board decides case by case whether to enforce our declaration, bylaws, and rules. That includes imposing sanctions, filing suit, or compromising a claim. The board has no duty to enforce when it determines that:\n- our legal position does not justify enforcement\n- the rule is, or is likely to be construed as, inconsistent with law\n- the violation is not material enough to bother a reasonable person or to justify spending association resources\n- enforcement is not in the association's best interests\n\nDeclining to enforce in one situation does not bar enforcement in another. However, the board may not act arbitrarily or capriciously, so it should document its reasons each time.\n\nConfirm our current notice periods and adoption requirements under \u00a7 47-261b with counsel or management before the board votes.\n\n---",
-            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is a common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, however the vote goes. That change requires an amendment with the owner approval our documents specify.\n\nA valid rule must also:\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- apply uniformly to similarly situated owners\n\n*Handle sensitive subjects carefully.* Any proposed rule touching speech, signage, flags, assembly, or owner-to-owner communication deserves counsel's review before the board votes. These areas carry legal limits that can make an otherwise well-meant rule invalid.\n\n*Follow the adoption procedure.* Connecticut's Common Interest Ownership Act addresses rulemaking in Conn. Gen. Stat. \u00a7 47-261b. As a working sequence, the board should:\n1. Give all owners advance notice of the proposed rule, including its full text and the date the board will act.\n2. Allow a genuine opportunity for owner comment.\n3. Consider those comments and adopt the rule by vote at a board meeting open to owners.\n4. Notify owners of the action and send them a copy of the adopted rule before enforcing it.\n\nOwners may push back after adoption. Plan for requests to reconsider rather than treating the vote as the final word.\n\n*Handle the meeting mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and record in the minutes the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\n*Plan for enforcement.* Under Conn. Gen. Stat. \u00a7 47-244(g) and (h), the board decides case by case whether to enforce our declaration, bylaws, and rules. That includes imposing sanctions, filing suit, or compromising a claim. The board has no duty to enforce when it determines that:\n- our legal position does not justify enforcement\n- the rule is, or is likely to be construed as, inconsistent with law\n- the violation is not material enough to bother a reasonable person or to justify spending association resources\n- enforcement is not in the association's best interests\n\nDeclining to enforce in one situation does not bar enforcement in another. However, the board may not act arbitrarily or capriciously, so it should document its reasons each time.\n\nConfirm our current notice periods and adoption requirements under \u00a7 47-261b with counsel or management before the board votes.\n\n---",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is a common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, however the vote goes. That change requires an amendment with the owner approval our documents specify.\n\nA valid rule must also:\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- apply uniformly to similarly situated owners\n\n*Handle sensitive subjects carefully.* Any proposed rule touching speech, signage, flags, assembly, or owner-to-owner communication deserves counsel's review before the board votes. These areas carry legal limits that can make an otherwise well-meant rule invalid.\n\n*Follow the adoption procedure.* Connecticut's Common Interest Ownership Act addresses rulemaking in Conn. Gen. Stat. \u00a7 47-261b. As a working sequence, the board should:\n1. Give all owners advance notice of the proposed rule, including its full text and the date the board will act.\n2. Allow a genuine opportunity for owner comment.\n3. Consider those comments and adopt the rule by vote at a board meeting open to owners.\n4. Notify owners of the action and send them a copy of the adopted rule before enforcing it.\n\nOwners may push back after adoption. Plan for requests to reconsider rather than treating the vote as the final word.\n\n*Handle the meeting mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and record in the minutes the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\n*Plan for enforcement.* Under Conn. Gen. Stat. \u00a7 47-244(g) and (h), the board decides case by case whether to enforce our declaration, bylaws, and rules. That includes imposing sanctions, filing suit, or compromising a claim. The board has no duty to enforce when it determines that:\n- our legal position does not justify enforcement\n- the rule is, or is likely to be construed as, inconsistent with law\n- the violation is not material enough to bother a reasonable person or to justify spending association resources\n- enforcement is not in the association's best interests\n\nDeclining to enforce in one situation does not bar enforcement in another. However, the board may not act arbitrarily or capriciously, so it should document its reasons each time.\n\nConfirm our current notice periods and adoption requirements under \u00a7 47-261b with counsel or management before the board votes.",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is a common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, however the vote goes. That change requires an amendment with the owner approval our documents specify.\n\nA valid rule must also:\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- apply uniformly to similarly situated owners\n\n*Handle sensitive subjects carefully.* Any proposed rule touching speech, signage, flags, assembly, or owner-to-owner communication deserves counsel's review before the board votes. These areas carry legal limits that can make an otherwise well-meant rule invalid.\n\n*Follow the adoption procedure.* Connecticut's Common Interest Ownership Act addresses rulemaking in Conn. Gen. Stat. \u00a7 47-261b. As a working sequence, the board should:\n1. Give all owners advance notice of the proposed rule, including its full text and the date the board will act.\n2. Allow a genuine opportunity for owner comment.\n3. Consider those comments and adopt the rule by vote at a board meeting open to owners.\n4. Notify owners of the action and send them a copy of the adopted rule before enforcing it.\n\nOwners may push back after adoption. Plan for requests to reconsider rather than treating the vote as the final word.\n\n*Handle the meeting mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and record in the minutes the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\n*Plan for enforcement.* Under Conn. Gen. Stat. \u00a7 47-244(g) and (h), the board decides case by case whether to enforce our declaration, bylaws, and rules. That includes imposing sanctions, filing suit, or compromising a claim. The board has no duty to enforce when it determines that:\n- our legal position does not justify enforcement\n- the rule is, or is likely to be construed as, inconsistent with law\n- the violation is not material enough to bother a reasonable person or to justify spending association resources\n- enforcement is not in the association's best interests\n\nDeclining to enforce in one situation does not bar enforcement in another. However, the board may not act arbitrarily or capriciously, so it should document its reasons each time.\n\nConfirm our current notice periods and adoption requirements under \u00a7 47-261b with counsel or management before the board votes.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "adopt amend or repeal rules",
@@ -62553,14 +62678,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt directly supports the \u00a7 47-244(g)\u2013(h) enforcement guidance, but it does not contain \u00a7 47-261b's rulemaking text, so the adoption steps rest on general knowledge.",
             "grounding_overridden": true,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:18:40-07:00",
+            "reviewed_at": "2026-10-05T13:34:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62569,14 +62694,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:35:16-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_110646d8414836608a56",
@@ -62629,14 +62759,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The fine and notice-and-hearing claim is directly supported by the \u00a7 47-244(a)(11) excerpt, but the listed citation, subsection (h), does not appear in the supplied excerpt.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-03T21:18:53-07:00",
+            "reviewed_at": "2026-10-05T13:16:26-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -62645,14 +62775,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:16:27-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-03T21:18:53-07:00",

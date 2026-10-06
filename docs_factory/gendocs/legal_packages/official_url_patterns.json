@@ -165,7 +165,7 @@
         "template": "https://www.akleg.gov/basis/statutes.asp#{section}",
         "support": 23,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "The section template is unchanged. Every example uses the same pattern, with the dotted section number as a URL fragment on statutes.asp. I set index_template to empty because I did not retrieve a page listing every section of a chapter. The only related page I found was a print-format range URL, statutes.asp?media=print&secStart=36.30.850&secEnd=36.30.990. It needs explicit start and end section",
+        "ai_notes": "The section template is unchanged. I did not retrieve a chapter-level page for AS 34.08. The akleg.gov print view (statutes.asp?media=print&secStart=\u2026&secEnd=\u2026) returns a section range. I only saw it for 36.30.850\u201336.30.990. Each chapter's last section number differs, and the allowed placeholders can't express it. The plain statutes.asp page I retrieved lists only titles. So I left index_template",
         "human_confirmed": false,
         "proof": {
             "passed": true,
@@ -190,11 +190,11 @@
             ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-03T21:00:14-07:00"
+            "checked_at": "2026-10-06T10:46:18-07:00"
         },
         "attempt": {
-            "on": "2026-10-03T21:00:15-07:00",
-            "evidence": 30,
+            "on": "2026-10-06T10:46:18-07:00",
+            "evidence": 31,
             "ai_used": true
         }
     },
@@ -264,24 +264,30 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 33-1817 (https://www.azleg.gov/ars/33/01242.htm)."
+                "The pattern did not build a page displaying 10-3842 (https://www.azleg.gov/ars/10/01242.htm)."
             ],
             "tests": [
                 {
-                    "citation": "A.R.S. \u00a7 33-1817(A)(3)",
-                    "section": "33-1817",
+                    "citation": "A.R.S. \u00a7 33-1242 (Powers of unit owners' association; notice to unit owner of violation)",
+                    "section": "33-1242",
                     "url": "https://www.azleg.gov/ars/33/01242.htm",
+                    "passed": true
+                },
+                {
+                    "citation": "A.R.S. \u00a7 10-3842",
+                    "section": "10-3842",
+                    "url": "https://www.azleg.gov/ars/10/01242.htm",
                     "passed": false
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-27T14:12:29-07:00"
+            "checked_at": "2026-10-06T11:10:42-07:00"
         },
         "attempt": {
-            "on": "2026-09-27T14:13:36-07:00",
-            "evidence": 41,
+            "on": "2026-10-06T11:10:57-07:00",
+            "evidence": 42,
             "ai_used": true
         }
     },

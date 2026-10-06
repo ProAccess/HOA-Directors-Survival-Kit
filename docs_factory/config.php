@@ -280,6 +280,10 @@ $legal_check_auto_apply = [
     'previous_text_short_threshold' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD') ?: 5),
 ];
 
+// Below this AI rating, a source linked to a topic is a lead (typically a chapter landing page), not coverage,
+// unless a person ticks it in the source's Review panel.
+if (!defined('SOURCE_TOPIC_MIN_CONFIDENCE')) define('SOURCE_TOPIC_MIN_CONFIDENCE', 0.5);
+
 // Source review scheduling policy:
 // - Verification during the configured end-of-year window (default Oct 1 through
 //   shortly after Jan 1) counts for the upcoming Jan 1 cycle.

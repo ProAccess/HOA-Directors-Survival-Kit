@@ -1127,7 +1127,7 @@
             "citation": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
             "url": "https://www.akleg.gov/basis/statutes.asp#34.08.800",
             "last_verified": "2026-10-04T19:31:53-07:00",
-            "last_change_check": "2026-10-04T19:31:53-07:00",
+            "last_change_check": "2026-10-06T10:45:44-07:00",
             "last_verified_method": "ai",
             "content_hash": "0d685a08d38b73f0b3d1b240f7077d2d66e532517d38579c985ed342f95dbf6e",
             "notes": "Alaska's AUCIOA (AS 34.08) does not contain a provision expressly requiring that association rules be enforced uniformly, reasonably, or without arbitrary/capricious discrimination among similarly situated owners, nor a provision stating that isolated non-enforcement does not waive future enforcement. The closest analog located is AS 34.08.800, the general 'Obligation of good faith,' under which every contract and duty under the Act carries an obligation of good faith; this is a general contract-law principle rather than a specific enforcement-consistency mandate. Note that AS 34.08.770 ('Uniformity of application and construction') is NOT relevant to this topic despite its similar title \u2014 that section (like its counterparts in other UCIOA-adopting states, e.g., RCW 64.34.950) only directs courts to construe the Act so as to promote uniformity of the law among the various states that have enacted the Uniform Common Interest Ownership Act, and has nothing to do with uniform enforcement of rules against unit owners. Other remedy provisions such as AS 34.08.670 (effect of violations) and AS 34.08.810 (liberal administration of remedies) were also reviewed and do not impose an enforcement-consistency duty. Because no Alaska statute squarely codifies the non-arbitrary/uniform-enforcement doctrine for common interest communities, this should be treated as only partially/weakly governed by statute, with the doctrine more likely arising (if at all) from Alaska common law or declaration/bylaw language rather than AUCIOA itself.",
@@ -1135,49 +1135,57 @@
                 "rules/enforcement_consistency"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.3,
-            "discovered_at": "2026-09-20T14:58:57-07:00",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-10-06T10:45:44-07:00",
             "topic_discovery": {
                 "rules/enforcement_consistency": {
-                    "confidence": 0.3,
+                    "confidence": 0.45,
                     "reasons": [
                         "Cited section located on the retrieved official page.",
                         "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
                     ],
                     "admission_status": "admitted",
-                    "discovered_at": "2026-09-20T14:58:57-07:00",
+                    "discovered_at": "2026-10-06T10:45:44-07:00",
                     "coverage": "partial",
                     "governs_topic": "partial",
-                    "regime": "",
+                    "regime": "ucioa",
                     "verification": {
-                        "verified_at": "2026-09-20T20:28:14-07:00",
-                        "verified_url": "https://www.akleg.gov/basis/statutes.asp",
+                        "verified_at": "2026-10-06T10:45:44-07:00",
+                        "verified_url": "https://www.akleg.gov/basis/statutes.asp#34.08.800",
+                        "content_hash": "0d685a08d38b73f0b3d1b240f7077d2d66e532517d38579c985ed342f95dbf6e",
                         "method": "section_containment",
                         "authority_tier": "official",
-                        "citation_claimed": "Alaska Stat. \u00a7 34.08.800 - Obligation of good faith",
+                        "citation_claimed": "AS 34.08.800 (Obligation of good faith), Alaska Uniform Common Interest Ownership Act",
                         "sections_observed": [
                             "34.08.800"
                         ],
                         "sections_not_on_page": [],
                         "page_age": "",
-                        "excerpt_chars": 595,
+                        "excerpt_chars": 156,
                         "excerpt_opening": "Sec. 34.08.800. Obligation of good faith. A contract or duty governed by this chapter imposes an obligation of good faith in its performance or enforcement.",
-                        "last_change_check": "2026-09-29T16:14:25-07:00",
-                        "content_hash": "0d685a08d38b73f0b3d1b240f7077d2d66e532517d38579c985ed342f95dbf6e",
-                        "baseline_accepted_from": "2b56821e7b500a50441f5f24b9694fe5ae63b55892432ccdf35dd630d15c3cdd"
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "AS 34.08.800 is a real AS 34.08 provision imposing a general good-faith obligation in performing or enforcing contracts and duties under the chapter. This arguably bears on enforcement, but it does not explicitly require uniform, non-arbitrary, or non-capricious enforcement of association rules."
                     },
-                    "candidates": []
+                    "candidates": [
+                        {
+                            "host": "www.akleg.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-29T16:14:25-07:00",
+            "link_checked_at": "2026-10-06T10:45:44-07:00",
             "link_content_hash": "0d685a08d38b73f0b3d1b240f7077d2d66e532517d38579c985ed342f95dbf6e",
             "link_url_status": {
                 "https://www.akleg.gov/basis/statutes.asp#34.08.800": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-29T16:15:33-07:00"
+                    "checked_at": "2026-10-06T10:45:44-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2390,17 +2398,18 @@
             "citation": "Alaska Stat \u00a7 34.08.460",
             "url": "https://www.akleg.gov/basis/statutes.asp#34.08.460",
             "last_verified": "2026-10-04T19:31:53-07:00",
-            "last_change_check": "2026-10-04T19:31:53-07:00",
+            "last_change_check": "2026-10-06T10:45:29-07:00",
             "last_verified_method": "ai",
             "content_hash": "0f4cbe0549b82f487afe5b62cd3c6728e1ad839f454ee13aba54854d28159564",
             "notes": "Narrowed on 2026-09-27 from: Alaska Stat. \u00a7 34.08.460 (Assessments for common expenses) \u2014 AS 34.08.460, part of the Alaska Uniform Common Interest Ownership Act (Article 3, Management of the Common Interest Community), is the operative provision governing common expense assessments. It provides that until the association levies a common expense assessment the declarant must pay all common expenses, and that thereafter assessments must be made at least annually from an annually adopted budget and allocated as the declaration provides, with delinquent assessments bearing interest capped at 18% per year, and certain limited-common-element, insurance, and misconduct-related expenses assessable to particular units. Retrieved text confirms: 'Until the association makes a common expense assessment, the declarant shall pay all common expenses.' Full official akleg.gov statute pages could not be retrieved directly (search returned only tables of contents/bill text), so a code-publisher reproduction (elaws.us) displaying the section text was used as the primary source, consistent with instructions when the official page cannot be retrieved. A secondary summary source (hopb.co) corroborating the same section's substance was also retrieved and listed as an alternate. Notice-specific mechanics (e.g., meeting notice for budget ratification) may reside in adjoining sections such as AS 34.08.390 (Meetings), but 34.08.460 is the single most directly applicable provision for the 'assessments purpose and notice requirements' topic as it defines when and how assessments arise and are levied.",
             "topic_keys": [
                 "assessments/general_and_notices",
-                "assessments/regular_assessment_procedures"
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.75,
-            "discovered_at": "2026-09-27T13:32:13-07:00",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-06T10:45:29-07:00",
             "topic_discovery": {
                 "assessments/general_and_notices": {
                     "confidence": 0.78,
@@ -2461,17 +2470,55 @@
                         "last_change_check": "2026-09-29T16:14:25-07:00"
                     },
                     "candidates": []
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T10:45:29-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "ucioa",
+                    "verification": {
+                        "verified_at": "2026-10-06T10:45:29-07:00",
+                        "verified_url": "https://www.akleg.gov/basis/statutes.asp#34.08.460",
+                        "content_hash": "0f4cbe0549b82f487afe5b62cd3c6728e1ad839f454ee13aba54854d28159564",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "AS 34.08.460 (Alaska Statutes, Alaska Uniform Common Interest Ownership Act) \u2013 Assessments for common expenses",
+                        "sections_observed": [
+                            "34.08.460"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1995,
+                        "excerpt_opening": "Sec. 34.08.460. Assessments for common expenses. \u00a0(a) Until the association makes a common expense assessment, the declarant shall pay all common expenses. After an assessment has been made by the association, assessments must be made at least annually, based on a budget adopted at least annually by the association.\u00a0(b) Except for assessments under (c) ? (e) of this section, all common expenses mu",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": ""
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.akleg.gov",
+                            "origin": "official_pattern",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-29T16:14:25-07:00",
+            "link_checked_at": "2026-10-06T10:45:29-07:00",
             "link_content_hash": "0f4cbe0549b82f487afe5b62cd3c6728e1ad839f454ee13aba54854d28159564",
             "link_url_status": {
                 "https://www.akleg.gov/basis/statutes.asp#34.08.460": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-29T16:15:34-07:00"
+                    "checked_at": "2026-10-06T10:45:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -4134,11 +4181,89 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "Alaska Stat. \u00a7 10.20.081",
+            "url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
+            "last_verified": "2026-10-06T10:45:11-07:00",
+            "last_change_check": "2026-10-06T10:45:11-07:00",
+            "last_verified_method": "",
+            "content_hash": "54a7a327d0695cf7f4bab36e729198be53517d5362e4287776067b22aeda70e5",
+            "notes": "Found by reading the whole document at www.commerce.alaska.gov.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-06T10:45:11-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section states that directors need not be state residents or members unless the articles or bylaws require it, and that the articles or bylaws may prescribe other director qualifications. This directly addresses candidate qualification rules, though it says nothing about disqualification."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T10:45:11-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T10:45:11-07:00",
+                        "verified_url": "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf",
+                        "content_hash": "54a7a327d0695cf7f4bab36e729198be53517d5362e4287776067b22aeda70e5",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Alaska Stat. \u00a7 10.20.081",
+                        "sections_observed": [
+                            "10.20.081"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "Sec. 10.20.081. Board of directors. The affairs of a corporation shall be managed by a board of directors. Directors need not be residents of the state or members of the corporation unless the articles of incorporation or the bylaws so require. The articles of incorporation or the bylaws may prescribe other qualifications for directors. Sec. 10.20.086. Number of directors. (a) The number of direct",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section states that directors need not be state residents or members unless the articles or bylaws require it, and that the articles or bylaws may prescribe other director qualifications. This directly addresses candidate qualification rules, though it says nothing about disqualification"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-06T10:45:11-07:00",
+            "link_content_hash": "54a7a327d0695cf7f4bab36e729198be53517d5362e4287776067b22aeda70e5",
+            "link_url_status": {
+                "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-06T10:45:11-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
         }
     ],
     "next_review_due": "2028-01-01",
-    "last_verified": "2026-10-02T12:00:49-07:00",
-    "version": "1.6",
+    "last_verified": "2026-10-06T10:45:44-07:00",
+    "version": "1.9",
     "topic_status": {
         "architectural/appeal_rights": {
             "status": "no_authority_found",
@@ -4228,19 +4353,19 @@
         "assessments/special_assessment_procedures": {
             "status": "admitted",
             "reason_code": "admitted",
-            "detail": "The section text on the page does not appear to address this topic: This is the general definitions section (mainly defining 'apartment'), not the provision defining 'common expenses' or addressing special assessment authority/process/limits.",
-            "citation_proposed": "Alaska Statutes \u00a7 34.07.450 (Horizontal Property Regimes Act - Definitions, defining 'common expenses' to include all sums lawfully assessed by the association)",
+            "detail": "",
+            "citation_proposed": "AS 34.08.460 (Alaska Statutes, Alaska Uniform Common Interest Ownership Act) \u2013 Assessments for common expenses",
             "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 1,
-            "regime": "horizontal_property",
+            "regime": "ucioa",
             "acts_searched": [
                 "horizontal_property",
                 "ucioa"
             ],
-            "checked_at": "2026-09-27T15:23:57-07:00",
-            "recheck_after": "2026-10-27T15:23:57-07:00",
-            "attempts": 3
+            "checked_at": "2026-10-06T10:45:29-07:00",
+            "recheck_after": "2026-11-05T09:45:29-08:00",
+            "attempts": 4
         },
         "corp_structure/entity_type": {
             "status": "admitted",
@@ -4344,20 +4469,20 @@
             "attempts": 3
         },
         "election/candidate_eligibility": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "AS 34.07 (Alaska's Horizontal Property Regimes Act, applicable to older, pre-1986 Alaska condominiums) is a short, largely formation- and administration-focused statute. Searches of the official Alaska Legislature statute site (akleg.gov) and code-publisher mirrors (Justia, LawServer) turned up the chapter's structure \u2014 Articles covering formation, declarations, survey maps/floor plans, removal from the regime, and general/miscellaneous provisions \u2014 plus general references to an 'association of apartment owners,' 'board of directors,' and meetings/voting provisions, but no retrievable section text imposing candidate qualification or disqualification standards (e.g., felony convictions, delinquency, co-owner limits, term limits) for board elections. Secondary sources confirm the chapter 'governs the formation, management, powers, and operation' of these older regimes but do not identify any specific candidate-eligibility statute within it. Under AS 34.07, director/candidate qualification rules \u2014 to the extent they exist for a given association \u2014 are almost certainly left to the association's own declaration and bylaws rather than being fixed by the statute itself, unlike the more detailed AUCIOA (AS 34.08) or nonprofit corporation provisions. I could not locate and verify an official-source page displaying a specific section on this topic, so I am not reporting a citation from memory.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.commerce.alaska.gov.",
+            "citation_proposed": "Alaska Stat. \u00a7 10.20.081",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
-            "regime": "horizontal_property",
+            "regime": "",
             "acts_searched": [
                 "horizontal_property"
             ],
-            "checked_at": "2026-09-27T15:26:43-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 2
+            "checked_at": "2026-10-06T10:45:11-07:00",
+            "recheck_after": "2026-11-05T09:45:11-08:00",
+            "attempts": 3
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -4714,23 +4839,24 @@
         },
         "rules/enforcement_consistency": {
             "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "AS 34.07 (Alaska's Horizontal Property Regimes Act, the older condominium statute referenced) contains no provision requiring an association to enforce its bylaws/rules uniformly, in good faith, or without arbitrary/capricious application. The Act's compliance-related provision (titled 'Strict compliance with bylaws by apartment owner necessary,' commonly cited as AS 34.07.220 per secondary sources) imposes a duty on the individual apartment owner to comply strictly with the bylaws \u2014 it is not a duty imposed on the board/association to enforce rules consistently against all owners. I was unable to retrieve the full text of that section directly from the official Alaska Legislature site (akleg.gov) or the Touch N' Go Alaska Legal Resource Center (touchngo.com) during this search, and I could not locate any other AS 34.07 section (or cross-referenced AS 34.08 'enumerated section' applicable to pre-1986 regimes) that codifies a uniform/non-arbitrary enforcement standard comparable to what modern UCIOA-style statutes sometimes provide via a general good-faith obligation. Because I could not confirm this duty exists in the statute as applied to this jurisdiction/entity type, source_found is 'no' rather than reporting an unverified or inapplicable section.",
-            "citation_proposed": "",
+            "reason_code": "topic_not_governed",
+            "detail": "I found no provision in AS 34.07 that requires uniform, non-arbitrary enforcement of association rules. My searches did not retrieve the text of any AS 34.07 compliance, bylaws or enforcement section. The AS 34.07 pages I did retrieve were only \u00a7 34.07.010 and the definitions section, and neither addresses enforcement. The page I am reporting is an older (2011) Justia copy, not the current official akleg.gov text. It shows that AS 34.08.040 extends only a listed set of AS 34.08 sections to pre-1986 communities. That list includes 34.08.320(a)(1)-(6) and (11)-(16). A secondary source says 34.08.320(a)(11) requires notice and a hearing before a fine, which would be a procedural protection only. I did not retrieve 34.08.320 or any good-faith section of AS 34.08, so I can't confirm that any of them requires uniform enforcement. The closest likely authority is the common-law rule against arbitrary or discriminatory enforcement, which a statute does not supply. Verify the current AS 34.08.040 text on akleg.gov.",
+            "citation_proposed": "AS 34.08.040 (Applicability to preexisting common interest communities), 2011 Justia version. It makes only certain listed AS 34.08 sections apply to communities created before Jan. 1, 1986.",
             "authority_tier": "",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "horizontal_property",
             "acts_searched": [
-                "horizontal_property"
+                "horizontal_property",
+                "ucioa"
             ],
-            "checked_at": "2026-09-27T15:53:49-07:00",
+            "checked_at": "2026-10-06T10:46:03-07:00",
             "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 2
+            "attempts": 4
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-04T19:22:41-07:00",
+        "checked_at": "2026-10-06T10:46:21-07:00",
         "healthy": true
     },
     "source_discovery": {
@@ -4739,6 +4865,108 @@
             "found": false,
             "host": "",
             "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "topic_basis": {
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "283ac885a7415ba0e39ae2f3da4dd85b6dbbd5dadf1783d03af8f60f69693e74",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "architectural/approval_authority": {
+            "sources_signature": "a38c77d587b9f648a69f50dde26ba7722a52cc2858d628569c8d02d266f673ca",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "260def0d1cd0f78f8dea8c3c652a21a5d6be3167da2e1fc0181e30043024ae03",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "8ba9694eec263954f2aa6adeb8f1cf159adc3ddcadf3b2ca9e5e18779b80d05f",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "505d20c429c9dd6054ad8cc526f77b8ee5cc9cf1b8aed32e6fc1f2859b6988fb",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "ffb9d73bb052afcde894ab31bb80f4fec24c6f61b1690a07d6f98733fe06cc64",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "f26d0234f0a8b9e3d5df7f329cfc07f23519bd7a767d3f582ca4d182ab2a6a77",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "82c5083c854d20c9b1ce8e58c83c87a62b85cd0349fb24a39ec5cd4fada66ae7",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "6da10c4efc8bc0f717e6e2c3d811acde1a328cbc31a322a7306a1e26226f2780",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "e9bbe77246c06cf456d6d8b62234441223128b7418c46a0e273b01a2ad2a4423",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "575164961bfd713c9e0acb1f752d8f7112c4ef3e368d05d29560862401352c1c",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "841b314c15ad465f27e125cd4729ff11328c0c4000f3cc5edd9bbe8d3fa18643",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "4f4cb759ff6ff6e87856dba4e27a3fa58b19a47d3ed627f4b78a24e51ea6865e",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "c9ad0a4aafd403a3632535de32498998deb168e4f442f526b7a1835e0620b58c",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "4607f84d77a99598d2c7ea704ef4f070cf66069238b2b367cf29a7ea34d0bd2c",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "3eb466d9a6c7b60cd72c51c736cee93383cac6ab5409d07c923c4c3208183ccd",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "6da10c4efc8bc0f717e6e2c3d811acde1a328cbc31a322a7306a1e26226f2780",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "a20cb58e5675558bdafda267b7cad6fbd8100e416396d77737b9e99f49edef79",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "732d8e1a6abd3c563bb2be7eff961d2cfe5a3525d1dcacc22dc9e06ed09f8761",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "a1447cc0454bf1d935bbba88bc33b77edeb7d65b554a4e6a4fa552cc49d6522a",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "a1447cc0454bf1d935bbba88bc33b77edeb7d65b554a4e6a4fa552cc49d6522a",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "82c5083c854d20c9b1ce8e58c83c87a62b85cd0349fb24a39ec5cd4fada66ae7",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "05330336248e213589f7694f1885f15808753b2f74703959a332a5fa68834a83",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "rules/enforcement_consistency": {
+            "sources_signature": "4103a92aab5a1a4384cb8aba3a36029fc5b86e9830873066105bda600ecc2a8d",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "4a9dc66ac3b93700ce095f9779c5e49bdf84055a4d3d2d4715c562ea46ae6fdd",
+            "recorded_at": "2026-10-05T12:17:26-07:00"
         }
     }
 }

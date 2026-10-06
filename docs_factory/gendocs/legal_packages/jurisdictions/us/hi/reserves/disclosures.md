@@ -1,0 +1,19 @@
+Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Because ours is a condominium, Haw. Rev. Stat. § 514B-148 sets the minimum reserve information our annual budget must include:", "Haw. Rev. Stat. § 514B-148 governs condominium budgets rather than ours, but its required reserve information is a sound model for our annual budget:")}
+
+- total replacement reserves as of the budget date;
+- the estimated replacement reserves needed to maintain the property, based on our reserve study;
+- a general explanation of how that estimate is computed;
+- the amount we must collect this fiscal year to fund the estimate; and
+- whether that amount was calculated using a *percent-funded* plan (reserves measured against the study's total need) or a *cash flow* plan (contributions sized to cover projected expenses year by year).
+
+The budget should also show estimated revenues and operating expenses, and whether it was prepared on a cash or accrual basis.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "The estimate must be based on the estimated life and expected capital expenditure or major maintenance for each part of the property. Each part costing more than $10,000 needs its own designated reserve, and smaller items may be grouped together. We must assess owners enough to fund at least 50 percent of the estimated replacement reserves, or 100 percent under a cash flow plan, and our chosen method may not circumvent the study's figure. These requirements override contrary budget and reserve provisions in our governing documents, except provisions requiring us to collect more than 50 percent. Directors, officers, and managers who make a good-faith effort to calculate the estimate are not liable if it later proves incorrect, so keep the study and the board's reasoning on file.", "Following the statute's approach is sound practice. Base the estimate on each component's estimated life and replacement cost, and keep a separate reserve line for each component costing more than $10,000. Fund at least 50 percent of the estimate, or 100 percent under a cash flow plan, unless our governing documents require more.")}
+
+Disclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Section 514B-148(e) bars exceeding the adopted operating budget by more than 20 percent except in an emergency or with majority owner approval. An assessment imposed without that owner approval requires a board resolution with written findings on why the expense was necessary and why it could not reasonably have been foreseen, distributed with the notice of assessment.", "If an unbudgeted assessment becomes necessary, sound practice is to adopt a resolution explaining why the expense is needed and why it could not have been foreseen, and to send it with the assessment notice.")} Members generally accept difficult facts disclosed early and rarely accept them discovered late.
+
+Reconcile before distributing. The reserve study, the budget, the actual reserve account balances, and any resale package should agree. Members and buyers compare them, and inconsistencies invite challenge.
+
+Disclosure is not funding. Accurately reporting a shortfall does not satisfy our obligation to maintain the property. Pair the disclosure with a recorded board decision about how and when we will close the gap. Requirements for resale and buyer disclosures are set outside § 514B-148, so confirm them with counsel before preparing a resale package.

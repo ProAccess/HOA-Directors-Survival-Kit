@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/ga",
     "jurisdiction_label": "United States \u2014 Georgia",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-02T14:30:07-07:00",
+    "last_verified": "2026-10-05T14:44:07-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(a)(3) (Georgia Property Owners' Association Act, Powers and duties of association)",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "I did not retrieve the official Georgia General Assembly site, so the URL is a code publisher (Justia, 2024 code). The Justia snippet I retrieved confirms \u00a7 44-3-231(a) lists association powers 'except to the extent prohibited by the instrument'. It did not display the text of subsection (a)(3). That text appears only in a non-official PDF (Gaddis Lanier) of the Act. It says the association may grant or withhold approval of owner actions that would change the exterior appearance of any lot, structure or other part of the development, or provide for an architectural control committee to grant or withhold that approval. Because the power applies only where the instrument doesn't prohibit it, it is a default statutory power and not a mandate. The Act applies only to associations that opted in under \u00a7 44-3-222. For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-106(a)(3) (retrieved at https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Communities not governed by the Act rely on their recorded covenants.",
@@ -142,8 +142,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-225 (Georgia Property Owners' Association Act) \u2013 Assessment of Expenses; Exemption From Liability; Liability for Unpaid Assessments",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "59ba14f70a68b0acce9704c063a154ea4c29d158dd85ecbfde14ad398ea613b3",
             "notes": "Section 44-3-225 covers how common-expense assessments are allocated: special assessments for expenses that benefit fewer than all lots, and for expenses caused by particular owners. It also says no owner is exempt from assessment liability, and it covers grantee liability. The retrieved pages did not show a general notice-of-assessment requirement. The Act applies only to communities that opted in by recording a declaration. Related provisions I did not retrieve in full are \u00a7 44-3-232 (lien, late charges, statement of amounts due) and, for condominiums, \u00a7 44-3-80. The Justia page I retrieved is the 2022 version. Justia's 2025 Code index shows \u00a7 44-3-225 with an effective date of July 1, 2026, and I did not open that version, so the current wording may differ. The FindLaw page is an undated reproduction of the section.",
@@ -255,8 +255,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-101 (Georgia Condominium Act)",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbf4f4c467a1e24c19bebcbf0008a020ae51ae5f21164ad9bff1d55765fbac36",
             "notes": "The retrieved FindLaw text of \u00a7 44-3-101 lists a condominium association duty to prepare an annual operating budget, set the annual assessment, and send the budget and notice of assessment to owners no later than 30 days after the fiscal year begins. The snippet I retrieved was fragmentary, and I did not retrieve the full section text. The section does not set a percentage cap on assessment increases or a member-vote trigger for regular assessments. I did not find a Georgia statute that does either. This covers condominiums only. I retrieved \u00a7 44-3-225 of the Property Owners' Association Act, which covers only the allocation of common expenses (special assessments), liability for assessments, and exemptions. From that page I saw no annual-budget, increase-cap or ratification requirement for HOAs, but I did not retrieve the whole Act. Under the Condominium Act, \u00a7 44-3-80(g) reportedly limits board-imposed special assessments to one-sixth of the annual assessment, but I only saw this in secondary sources and case annotations. I did not retrieve an official legislative page (legis.ga.gov), only code publishers. Some sections carry future effective dates (July 1, 2026 and January 1, 2027), so confirm the current text.",
@@ -376,8 +376,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "notes": "The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
@@ -610,8 +610,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-1602 (Georgia Nonprofit Corporation Code) \u2013 Members' right to copy and inspect records",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "ead4cd36b4ba2e9650186ad1fb4f14a07b1b0a6d29d6b5a29e301c9bb474e329",
             "notes": "Georgia has no single HOA statute on general disclosures. Under \u00a7 14-3-1602, a member may inspect and copy the corporation's core records (articles, bylaws, minutes, member communications) on written demand at least five business days ahead. Accounting records and the membership list are also available, but only with a good-faith, proper-purpose demand described with particularity. This applies to HOAs incorporated as nonprofits. The Property Owners' Association Act, \u00a7 44-3-231(d), only requires the association to keep minutes, financial records and other books. It does not create an inspection or disclosure right. I found no Georgia requirement for an annual budget delivery, reserve study summary or insurance summary. \u00a7 14-3-1620 (annual financial statements to members) is referenced in the retrieved text but I did not retrieve that section, so I cannot confirm it. The Justia copy I retrieved is the 2010 version. The FindLaw and Syfert pages show more recent text.",
@@ -736,8 +736,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-228 (Georgia Property Owners' Association Act) \u2014 Presence of quorums at meetings",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "a4593ca7df5abbf04f52b8e7e7f8f04e7c3abbe6fd3d6e3ff648777b0f0ac5a7",
             "notes": "I could not retrieve the official Georgia General Assembly page, so this is the Justia 2024 code page. It says that, unless the instrument or bylaws provide otherwise, a quorum is present throughout a members' meeting if persons entitled to cast more than one-third of the votes are present at the beginning. The Justia snippet showed only the member-meeting sentence. The board-quorum sentence (one-half of board votes unless a larger percentage is specified) comes from the eLaws and Trellis copies. The section sets one quorum rule for all member meetings, so it covers director elections and owner votes alike. It has no separate rule for director elections and no adjourned-meeting quorum rule. The Act applies only to communities that have opted in (O.C.G.A. \u00a7 44-3-222). For condominiums, the parallel provision is O.C.G.A. \u00a7 44-3-103 (Georgia Condominium Act), which I saw only in the 2010 Justia copy. Nonprofit-corporation defaults may apply if the association is incorporated. I did not retrieve that statute, so I am not citing it.",
@@ -869,8 +869,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(d)(1) (Georgia Property Owners' Association Act)",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "The retrieved text of subsection (d) requires the association to keep detailed minutes of all meetings of the members and of the board of directors. It also requires detailed financial records and any other books and records the law requires. The pages I retrieved do not say how quickly minutes must be made available or how long they must be kept, so the section covers only the recording duty. The POAA applies only to communities that have opted in by recording a declaration. Condominiums have a parallel provision, O.C.G.A. \u00a7 44-3-106(d) (https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-106/). Nonprofit associations are also subject to O.C.G.A. \u00a7 14-3-1602, which I did not retrieve from an official or code-publisher page. I could not retrieve the official Georgia legislative site. The URL is a Justia code-publisher page.",
@@ -979,8 +979,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-111 (Georgia Condominium Act) \u2013 Sales of residential condominium units for residential occupancy; information required to be furnished by seller",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "80330fbba4d8eb5eb0c3a9d6a4a36393945ecead6abfd5b2390620f6cdf257a7",
             "notes": "The retrieved text of \u00a7 44-3-111 applies only to the first bona fide sale of a residential condominium unit. Among the items the seller must furnish is a budget that includes reserve line items: reserve for deferred maintenance, reserve for depreciation, and other reserves. It does not require a reserve study, a reserve balance statement, or a resale disclosure. I found no Georgia provision that requires reserve disclosure to members generally or on resales, and the Property Owners' Association Act (44-3-220 et seq.) has none that I retrieved. The only reserve-related member reporting I saw is \u00a7 44-3-230, which requires 'comprehensive reports' of finances and budget projections at the annual meeting. Pages retrieved were Justia and FindLaw code publishers, not the official Georgia site, and I did not retrieve the full text of subsection (b).",
@@ -1102,8 +1102,8 @@
         {
             "citation": "\u00a7 44-3-223",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
             "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
@@ -1216,8 +1216,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-231(d) (Georgia Property Owners' Association Act), powers and duties of the association, including record-keeping",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "a7c42fabfb25cf09950f1fb9035b93cb6a66afeab876f0e6ed2a03467fb42d67",
             "notes": "The retrieved pages show that subsection (d) requires the association to keep detailed minutes of member and board meetings. It also requires detailed, accurate financial records with itemized receipts and expenditures, and any other books and records needed to reflect the association's affairs. This is a record-keeping duty only. The pages I retrieved did not show a POA Act requirement for annual budget or financial disclosures, assessment-increase notices, reserve study or insurance summaries, or a member inspection right with deadlines. One secondary source (hopb.co, not official) says member inspection rights for incorporated associations come from O.C.G.A. \u00a7 14-3-1602 (five business days' written notice), and that \u00a7 44-3-227(c) requires copies of the articles and bylaws on request. I did not retrieve either section, so I have not verified them. Both URLs are Justia and FindLaw code-publisher pages, not the official Georgia legislative or LexisNexis site, which I did not retrieve. The Georgia Condominium Act (e.g., \u00a7 44-3-106) is a separate regime for condominiums and is not covered here.",
@@ -1340,8 +1340,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-227",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "9bee4ab38a39813c6c4bed3af39473c1041e538d36eb786eb0db6154095b4dcf",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1419,8 +1419,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-232",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "b5caaf9f6ae2b933b345de230546c0733c07587d0e819de6ec659c5e36f33cb6",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1498,8 +1498,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-229",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "39babe39aa01aafce9126beaa56d74bfc2b93c2e58d6b35b9a2ca1ce1f6bc426",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1577,8 +1577,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-842",
             "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download|https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "692801f609d5a7c9eb92cba8292446a69fbb4d0bd66c371c65b33f8d6357a834",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1734,8 +1734,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-855",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "447538c5857c01a6cbeda9701922c1bc3675c55aa917bedc5905c80fdb2cdade",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1780,8 +1780,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-861",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "d5aa8432134433d4b7ced96815c4a11aa756a7695858aada964bec973d2e9c16",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1826,8 +1826,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-862",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "1f44eaaba86e2d6e0625a83f42ec5403104eec637dc3416f0325c88d978be4ed",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1872,8 +1872,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-870",
             "url": "https://gov.georgia.gov/document/2023-signed-legislation/sb-148/download|https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "c856577e7e8bfc7ae82e6bea95e737fc9b450c31a33fde559f434b9a472fcf1d",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1961,8 +1961,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-202",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "501482dc8e7ee89ed947494bb2be8a1162a6309c4489a9eeaaeca0296e04af15",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2044,8 +2044,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-701",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "7b22252eef3ad4406b3bbfec67f5d718343dd3e6ef8b4fcc8e643dd886fbf57b",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2127,8 +2127,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-702",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "a16f143fef1c6d4953878d744296d631953430f6b7cfb4c4e838b05598d0d398",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2206,8 +2206,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-707",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "a116f559714c3502f0e1cd94d758a9993a534d3d49e6d952f352170606f771d3",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2285,8 +2285,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-709",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "c9f518bb31eed272e70d3d0ac4efa1212f5335f1c7da10e4fc4922336715d683",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2364,8 +2364,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-820",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "0aa30e6e64d4a5a879cc7d55cb8c40087db4238f796d87df28070e0f80563151",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2443,8 +2443,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-822",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "930b2225bd5b07335b45254099f1ac5f934d8315e09e1df14b7533a3a69d9ecb",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2522,8 +2522,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-830",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "f79d7a62b42cffd86cf8713a291eef7d24b6a7b80bd960553a13784f1de61265",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2698,8 +2698,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-831",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "8f7fbd3755464a89828e7b01591d6136695540cf570143707a86e7c99d51e927",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2777,8 +2777,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-851",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "57f5da097f00b38ef9a3ace7f0a67dca1546f344962b71432a4268ce93247a73",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2823,8 +2823,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-852",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "7c8c020e23ee3c3bb00a000079becca9725090e53f853efcf02e17c9f4c07338",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2869,8 +2869,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-853",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "8694f5bf0f9b2c8a572ee847b1961bca8a85fe3f9bc8cc73cb2c56fdbc2e6c1b",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2915,8 +2915,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-854",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "1c01f11feecf7da90077e885870247c511ce6f47a81010e360be8f653059639d",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -2961,8 +2961,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-856",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "25e28928b4825aee960adc77eea8057f69cdd9b7bd8e11f703ba87357d842711",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3007,8 +3007,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-857",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "ba7414d93b2d6f3b0a58808a2bacfd44c99748e0cf6dacf3b877d88174a57522",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3053,8 +3053,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-858",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "5dc5df57e6778a3cafd8cb690f416eac0be3c57a38c15caddbb1949be9d2df46",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3099,8 +3099,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-859",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "98008b9c5ed2e3fd2c4d1bb7364c18508008fe135528e259b449e4cd84766aa2",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3145,8 +3145,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-863",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "33aadfc8b4d5702965ef4bb674dc8adecc56e75c3d16883140048a6b1c4d7f75",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3191,8 +3191,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-865",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "8b7bac60d3ccac42628ac3366d32175d7ed9f1eb63e9f1e8f9b97b87f949c5c9",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3270,8 +3270,8 @@
         {
             "citation": "O.C.G.A. \u00a7 14-3-1021",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "841749c36fb4df95286297e0b61c67e5b4811ca590d054f347faa90bd9668892",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3349,8 +3349,8 @@
         {
             "citation": "O.C.G.A. \u00a7 44-3-75",
             "url": "https://www.hopb.co/georgia-condominium-act-title-44-chapter-3-title-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "52ecee2cf605906a970c83a75b8330dc7e40a159ba93896b5ce72db37d30a6cc",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -3428,8 +3428,8 @@
         {
             "citation": "O.C.G.A. \u00a7\u00a7 14-3-851 to 14-3-859",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "57f5da097f00b38ef9a3ace7f0a67dca1546f344962b71432a4268ce93247a73",
             "notes": "Adjacent sections of one document folded into one source.",
@@ -3508,8 +3508,8 @@
         {
             "citation": "O.C.G.A. \u00a7\u00a7 14-3-861 to 14-3-863",
             "url": "https://www.hopb.co/georgia-nonprofit-corporation-code-title-14-chapter-3",
-            "last_verified": "2026-10-02T18:35:41-07:00",
-            "last_change_check": "2026-10-02T18:35:41-07:00",
+            "last_verified": "2026-10-05T14:41:07-07:00",
+            "last_change_check": "2026-10-05T14:41:07-07:00",
             "last_verified_method": "ai",
             "content_hash": "d5aa8432134433d4b7ced96815c4a11aa756a7695858aada964bec973d2e9c16",
             "notes": "Adjacent sections of one document folded into one source.",
@@ -4087,7 +4087,97 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T18:25:35-07:00",
+        "checked_at": "2026-10-05T14:41:12-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "750898b4646d0f7b22107f273695c48de9dccd467f795e0c4aff01b2c5b7d9ed",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "f0e1405d231dea3066e70d07a791c0cb08c448d102a9d77217b63bb78d1c4cd7",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "ad55ec2c4b861e44047ffe2caa7f028b6e4de51abeecda2a8fc281ed4678eb58",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "2196bb51dc5cce5ac1e1ca87f3f1be77b0b49f115a3b9a38999be0dce56f9e27",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "3138d66b4f6daf090248cad4d7a2d3017a7ae3486cd377555e8365c25c989a06",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "3939bfd518ccc8f7d823478c709126f0e992a5b94c342fe4a229670e65c64df6",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "d0bfc0ddbca2a8f949fe6665c1e8309098ca24d3672743baa158f09056efe645",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "c6fe2a4323dba4fc1628cce75e8541be0c8d6ab8f4f85cae0d92f1774a7a0f06",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "73e2bf1f326feb337c6bb4af54ba5d488516fbfc999e6b5cebcfdd94c079478e",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "4d6affaab70109b3eafcf22cdf21befb7ec7d43be53620c046867c8687bdae1e",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "36381b06793aa31aac1b3b490fca8c4adb6640ac3cbf5ff3f6e4770b1da71584",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "3939bfd518ccc8f7d823478c709126f0e992a5b94c342fe4a229670e65c64df6",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "215b50fca749a88df1877884fe8a7c698874a73f732ef6db0915271462a217bb",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "215b50fca749a88df1877884fe8a7c698874a73f732ef6db0915271462a217bb",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "afa5b5cfedf944e25210e5610f2fdca2061edab33b6cab6238a27250b0039529",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "2d3d26e262b3645a30f43eab3aa201b1775ec47ee2b999464c9c39c7d93d56cf",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "fde3809fc2fe66be914b13d5e9eb8d2484fc9174ffa4a3a34741b749d1d1237d",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "9f37a2b37843faac64f7a694c005cddd19a09499e575bcfedb32c01b091336ff",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "20436ef5188e7e1b155e2e4094032990663ed190ed31afa7d29f2208546c6448",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "bec88f04a86ccf6cefae5b8f73cc0672d4e0b68ea11aa5f277c599e33009ab68",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "5074aa32b5ba447a99d35918b59ca66b878493382161a1041426123fa6a33d2f",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "0e53eff0c5d1f0c90bac04ce0b60d90668b4d2c9cbe1546c38156b9ccf42feab",
+            "recorded_at": "2026-10-05T14:44:07-07:00"
+        }
     }
 }

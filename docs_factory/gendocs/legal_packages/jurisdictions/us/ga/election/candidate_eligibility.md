@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility comes from our declaration and bylaws. They may require that a candidate be an owner, be current on assessments, or not be a co-owner of a {dwelling_type} already represented on the board. Read the actual language before nominations open, and avoid applying any qualification the documents do not contain.
+
+{ifThenElse(hasText(assn_type, "ondo"), "If our documents require directors or officers to be owners, check whether they address ownership by a corporation, partnership, or trust. Apply the same reading to every nominee, and record it so future boards apply it consistently.", "If our documents require directors or officers to be lot owners, O.C.G.A. § 44-3-229 of the Georgia Property Owners' Association Act gives that term a broad meaning unless our documents provide otherwise. It includes any shareholder, director, officer, partner, or trustee of an entity that owns a lot, alone or with others. A nominee who represents an entity owner is therefore eligible on that basis. A director or officer who qualifies only through that affiliation is deemed disqualified from continuing in office once the affiliation ends. When that happens, the board should note the disqualification in the minutes and fill the seat as our bylaws provide.")}
+
+Handle disqualification carefully. Notify the candidate in writing and state the specific provision relied on. Give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.
+
+Before rejecting a nomination, confirm the decision against our documents and Georgia law. When the basis is disputed, consult association counsel.

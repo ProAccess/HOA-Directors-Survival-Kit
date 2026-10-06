@@ -1,32 +1,11 @@
 {
-    "checked_at": "2026-10-04T15:02:37-07:00",
+    "checked_at": "2026-10-06T09:07:13-07:00",
     "states": 51,
-    "changes": [
-        {
-            "jurisdiction": "us/ia",
-            "kind": "restored",
-            "text": "Restored Iowa Code § 499C.1 (Unit Owners Associations — Access to Records): a recorded act now covers it and nothing had replaced it."
-        },
-        {
-            "jurisdiction": "us/la",
-            "kind": "purged",
-            "text": "Deleted the set-aside copy of La. R.S. 12:226 (Louisiana Nonprofit Corporation Law) – Relation of directors and officers to corporation and members; liability of officers and directors: a recorded act now covers it and another source already carries its subjects."
-        },
-        {
-            "jurisdiction": "us/me",
-            "kind": "folded",
-            "text": "Moved the subjects of 33 M.R.S. §576-A(3) (Unit Ownership Act – Electric vehicle charging stations allowed, application to install) to 33 M.R.S. § 576-A(3) (Electric vehicle charging stations allowed – Application to install), which cites the same section."
-        },
-        {
-            "jurisdiction": "us/sd",
-            "kind": "purged",
-            "text": "Deleted the set-aside copy of S.D. Codified Laws § 47-23-12 (Nonprofit Corporations — Bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required): a recorded act now covers it and another source already carries its subjects."
-        }
-    ],
+    "changes": [],
     "needs_person": [
         {
             "jurisdiction": "us/wy",
-            "text": "Only an additional act (such as the nonprofit corporation act) is recorded. The main act for condominiums or planned communities is not, so use 'Add an act...' on this state's acts dialog if you know it."
+            "text": "Only an additional act (such as the nonprofit corporation act) is recorded. The main act for condominiums or planned communities is not, so use 'Add an act...' under this state's governing acts if you know it."
         }
     ],
     "applied": true

@@ -2889,10 +2889,11 @@
             }
         },
         "https://www.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm": {
-            "read_at": "2026-10-02T18:59:00-07:00",
+            "read_at": "2026-10-05T14:58:20-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://witnessslips.ilga.gov/Documents/legislation/ilcs/documents/076501600K1-45.htm": {
             "read_at": "2026-10-02T18:59:01-07:00",
@@ -2906,28 +2907,132 @@
             "sections": []
         },
         "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-35.htm": {
-            "read_at": "2026-10-02T18:59:02-07:00",
+            "read_at": "2026-10-05T14:58:21-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-25.htm": {
-            "read_at": "2026-10-02T18:59:02-07:00",
+            "read_at": "2026-10-05T14:58:21-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://ilga.gov/Documents/legislation/ilcs/documents/076501600K1-40.htm": {
-            "read_at": "2026-10-02T18:59:03-07:00",
+            "read_at": "2026-10-05T14:58:22-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://www.ilga.gov/legislation/ilcs/fulltext?DocName=076501600K1-30": {
             "read_at": "2026-10-02T18:59:03-07:00",
             "designation": "765 ILCS 160/",
             "sections": [],
             "too_few": 2
+        },
+        "https://ilga.gov/documents/legislation/ilcs/documents/076501600K1-20.htm": {
+            "read_at": "2026-10-05T14:58:20-07:00",
+            "designation": "765 ILCS 160/",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://www.ilga.gov/documents/legislation/ilcs/documents/076501600K1-30.htm": {
+            "read_at": "2026-10-05T14:58:21-07:00",
+            "designation": "765 ILCS 160/",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://ilga.gov/legislation/ILCS/details?MajorTopic=RIGHTS+AND+REMEDIES&Chapter=PROPERTY&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&SeqStart=&ChapAct=FullText": {
+            "designation": "765 ILCS 160/",
+            "read_at": "2026-10-05T14:58:23-07:00",
+            "sections": {
+                "2026": {
+                    "heading": "2026 ILGA.gov | All Rights Reserved | ADA | Disclaimers | Learn This site is maintained for the Illinois General Assembly by the Legislative",
+                    "text_hash": "98217d7a1ae0c66ee1d59bcaacbfe2c5b957cdf1",
+                    "words": 69,
+                    "first_seen": "2026-10-05T14:58:23-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The cited section does not appear on this page as a locatable section heading.",
+                        "checked_at": "2026-10-05T14:58:23-07:00"
+                    }
+                }
+            }
+        },
+        "https://ilga.gov/Legislation/ILCS/Articles?ActID=2200&ChapterID=62": {
+            "designation": "765 ILCS 605/",
+            "read_at": "2026-10-05T14:58:24-07:00",
+            "sections": {
+                "501": {
+                    "heading": "Section 501 (c)(3) of the Internal Revenue Code of 1986, as amended, or (iii) a Public Housing Authority created pursuant to the Housing Aut",
+                    "text_hash": "222a799d47da4b5f9d2a87c630aa2106d04338ad",
+                    "words": 141,
+                    "first_seen": "2026-10-05T14:58:24-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T14:58:25-07:00"
+                    }
+                },
+                "2026": {
+                    "heading": "2026 ILGA.gov | All Rights Reserved | ADA | Disclaimers | Learn This site is maintained for the Illinois General Assembly by the Legislative",
+                    "text_hash": "98217d7a1ae0c66ee1d59bcaacbfe2c5b957cdf1",
+                    "words": 69,
+                    "first_seen": "2026-10-05T14:58:24-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The cited section does not appear on this page as a locatable section heading.",
+                        "checked_at": "2026-10-05T14:58:27-07:00"
+                    }
+                }
+            }
         }
     }
 }

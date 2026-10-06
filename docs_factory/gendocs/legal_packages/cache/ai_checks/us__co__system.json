@@ -94637,14 +94637,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt cuts off before the cited subsection (3)(b), so only the (1)(k) fine-hearing requirement is directly supported, and appeal guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:03:44-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94653,14 +94653,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_3a6da7b54e15086dc338",
@@ -94738,14 +94743,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Claims rest on the supplied \u00a7 38-33.3-302(1) text, but the cited subsection (3)(b) was cut off in the excerpt and is not used.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:04:05-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94754,14 +94759,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_89cf6f588798bcc74c1b",
@@ -94824,14 +94834,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt ends before \u00a7 38-33.3-302(3)(b) and contains no architectural-review timing provisions, so the deadline guidance is framed as governing-document and best-practice content rather than statute.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:04:19-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94840,14 +94850,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f25be54c63d9b245d60d",
@@ -94879,8 +94894,8 @@
             "previous_text": "Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 *et seq.*, which confirms the association's power to assess and collect common expenses (\u00a7 38-33.3-302). The dollar amount comes from a budget the board adopts and can defend line by line.\n\n*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those are the terms most often disputed later.\n\n*Delinquency notices.* CCIOA requires us to adopt and follow a written policy governing collection of unpaid assessments (\u00a7 38-33.3-209.5), and it requires written notice to the owner before a delinquent account is referred for collection or legal action (\u00a7 38-33.3-123). Our statutory lien (\u00a7 38-33.3-316) secures the debt, but collection efforts fail more often on a defective notice than on the underlying obligation. Follow our adopted policy exactly, every time, for every owner.\n\n*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} and CCIOA require, send them to the address the owner has designated for notices, and retain proof of what was sent, to whom, and when. Records supporting assessments and collection activity are association records subject to member inspection under \u00a7 38-33.3-317, so assume every notice will eventually be read by someone other than the recipient.\n\nBefore each budget cycle, have the board confirm current CCIOA requirements and read them together with our {docs_abbrev}, then update our notice templates and collection policy to match.",
             "canonical_text": "Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 *et seq.*, which confirms the association's power to assess and collect common expenses (\u00a7 38-33.3-302). The dollar amount comes from a budget the board adopts and can defend line by line.\n\n*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those are the terms most often disputed later.\n\n*Delinquency notices.* CCIOA requires us to adopt and follow a written policy governing collection of unpaid assessments (\u00a7 38-33.3-209.5), and it requires written notice to the owner before a delinquent account is referred for collection or legal action (\u00a7 38-33.3-123). Our statutory lien (\u00a7 38-33.3-316) secures the debt, but collection efforts fail more often on a defective notice than on the underlying obligation. Follow our adopted policy exactly, every time, for every owner.\n\n*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} and CCIOA require, send them to the address the owner has designated for notices, and retain proof of what was sent, to whom, and when. Records supporting assessments and collection activity are association records subject to member inspection under \u00a7 38-33.3-317, so assume every notice will eventually be read by someone other than the recipient.\n\nBefore each budget cycle, have the board confirm current CCIOA requirements and read them together with our {docs_abbrev}, then update our notice templates and collection policy to match.",
             "superseded_record_id": "",
-            "recommended_text": "Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 *et seq.* Under \u00a7 38-33.3-315(1), once assessments begin, we must levy them at least annually, based on a budget the association adopts at least annually. The dollar amount should come from that adopted budget, and the board should be able to defend it line by line.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until our association levies its first common expense assessment, CCIOA requires the declarant (the developer) to pay all common expenses.\")}\n\n*Who pays what.* Common expenses are assessed against every {dwelling_type} according to the allocations in our declaration (\u00a7 38-33.3-315(2)). Where our declaration requires it, some costs are assessed differently (\u00a7 38-33.3-315(3)):\n\n- Upkeep of a limited common element (such as a balcony or parking space assigned to particular owners) is charged to the owners assigned to it.\n- Expenses that benefit only some owners are charged to those owners.\n- Insurance costs are charged in proportion to risk, and utility costs are charged in proportion to usage.\n\nAn expense caused by an owner's misconduct may be assessed solely against that owner's {dwelling_type} (\u00a7 38-33.3-315(4)). If allocations are ever changed, we must recalculate any installments not yet due (\u00a7 38-33.3-315(5)).\n\nEach owner is liable for assessments made while they own their {dwelling_type}. No owner can escape them by declining to use the common elements or by abandoning the property (\u00a7 38-33.3-315(6)). Unless our declaration or bylaws say otherwise, we may arrange with an owner's mortgage holder to collect assessments through the mortgage escrow payment (\u00a7 38-33.3-315(7)).\n\n*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those terms are the ones most often disputed later.\n\n*Delinquency notices.* Before any delinquent account is referred for collection or legal action, confirm and follow the notice steps that CCIOA and our adopted collection policy require. Follow that policy exactly, every time, for every owner. Collection efforts fail more often on a defective notice than on the underlying debt. {ifThenElse(incorporated, \"Because we are incorporated, \u00a7 38-33.3-316 gives us a statutory lien on a unit for assessments levied against it, but that lien is only as strong as the notices behind it.\", \"Under \u00a7 38-33.3-316, CCIOA's statutory lien for assessments is available to an association that is incorporated or organized as a limited liability company, so the board should confirm with counsel how our unpaid assessments are secured.\")}\n\n*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and send them to the address the owner has designated for notices. Keep proof of what was sent, to whom, and when. Treat these as records members may ask to see, and assume every notice will eventually be read by someone other than the recipient.\n\nBefore each budget cycle, the board should confirm current CCIOA requirements and read them together with our {docs_abbrev}. Then update our notice templates and collection policy to match.\n\n-",
-            "accepted_text": "Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 *et seq.* Under \u00a7 38-33.3-315(1), once assessments begin, we must levy them at least annually, based on a budget the association adopts at least annually. The dollar amount should come from that adopted budget, and the board should be able to defend it line by line.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until our association levies its first common expense assessment, CCIOA requires the declarant (the developer) to pay all common expenses.\")}\n\n*Who pays what.* Common expenses are assessed against every {dwelling_type} according to the allocations in our declaration (\u00a7 38-33.3-315(2)). Where our declaration requires it, some costs are assessed differently (\u00a7 38-33.3-315(3)):\n\n- Upkeep of a limited common element (such as a balcony or parking space assigned to particular owners) is charged to the owners assigned to it.\n- Expenses that benefit only some owners are charged to those owners.\n- Insurance costs are charged in proportion to risk, and utility costs are charged in proportion to usage.\n\nAn expense caused by an owner's misconduct may be assessed solely against that owner's {dwelling_type} (\u00a7 38-33.3-315(4)). If allocations are ever changed, we must recalculate any installments not yet due (\u00a7 38-33.3-315(5)).\n\nEach owner is liable for assessments made while they own their {dwelling_type}. No owner can escape them by declining to use the common elements or by abandoning the property (\u00a7 38-33.3-315(6)). Unless our declaration or bylaws say otherwise, we may arrange with an owner's mortgage holder to collect assessments through the mortgage escrow payment (\u00a7 38-33.3-315(7)).\n\n*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those terms are the ones most often disputed later.\n\n*Delinquency notices.* Before any delinquent account is referred for collection or legal action, confirm and follow the notice steps that CCIOA and our adopted collection policy require. Follow that policy exactly, every time, for every owner. Collection efforts fail more often on a defective notice than on the underlying debt. {ifThenElse(incorporated, \"Because we are incorporated, \u00a7 38-33.3-316 gives us a statutory lien on a unit for assessments levied against it, but that lien is only as strong as the notices behind it.\", \"Under \u00a7 38-33.3-316, CCIOA's statutory lien for assessments is available to an association that is incorporated or organized as a limited liability company, so the board should confirm with counsel how our unpaid assessments are secured.\")}\n\n*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and send them to the address the owner has designated for notices. Keep proof of what was sent, to whom, and when. Treat these as records members may ask to see, and assume every notice will eventually be read by someone other than the recipient.\n\nBefore each budget cycle, the board should confirm current CCIOA requirements and read them together with our {docs_abbrev}. Then update our notice templates and collection policy to match.\n\n-",
+            "recommended_text": "Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 *et seq.* Under \u00a7 38-33.3-315(1), once assessments begin, we must levy them at least annually, based on a budget the association adopts at least annually. The dollar amount should come from that adopted budget, and the board should be able to defend it line by line.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until our association levies its first common expense assessment, CCIOA requires the declarant (the developer) to pay all common expenses.\")}\n\n*Who pays what.* Common expenses are assessed against every {dwelling_type} according to the allocations in our declaration (\u00a7 38-33.3-315(2)). Where our declaration requires it, some costs are assessed differently (\u00a7 38-33.3-315(3)):\n\n- Upkeep of a limited common element (such as a balcony or parking space assigned to particular owners) is charged to the owners assigned to it.\n- Expenses that benefit only some owners are charged to those owners.\n- Insurance costs are charged in proportion to risk, and utility costs are charged in proportion to usage.\n\nAn expense caused by an owner's misconduct may be assessed solely against that owner's {dwelling_type} (\u00a7 38-33.3-315(4)). If allocations are ever changed, we must recalculate any installments not yet due (\u00a7 38-33.3-315(5)).\n\nEach owner is liable for assessments made while they own their {dwelling_type}. No owner can escape them by declining to use the common elements or by abandoning the property (\u00a7 38-33.3-315(6)). Unless our declaration or bylaws say otherwise, we may arrange with an owner's mortgage holder to collect assessments through the mortgage escrow payment (\u00a7 38-33.3-315(7)).\n\n*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those terms are the ones most often disputed later.\n\n*Delinquency notices.* Before any delinquent account is referred for collection or legal action, confirm and follow the notice steps that CCIOA and our adopted collection policy require. Follow that policy exactly, every time, for every owner. Collection efforts fail more often on a defective notice than on the underlying debt. {ifThenElse(incorporated, \"Because we are incorporated, \u00a7 38-33.3-316 gives us a statutory lien on a unit for assessments levied against it, but that lien is only as strong as the notices behind it.\", \"Under \u00a7 38-33.3-316, CCIOA's statutory lien for assessments is available to an association that is incorporated or organized as a limited liability company, so the board should confirm with counsel how our unpaid assessments are secured.\")}\n\n*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and send them to the address the owner has designated for notices. Keep proof of what was sent, to whom, and when. Treat these as records members may ask to see, and assume every notice will eventually be read by someone other than the recipient.\n\nBefore each budget cycle, the board should confirm current CCIOA requirements and read them together with our {docs_abbrev}. Then update our notice templates and collection policy to match.",
+            "accepted_text": "Assessments fund our operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 *et seq.* Under \u00a7 38-33.3-315(1), once assessments begin, we must levy them at least annually, based on a budget the association adopts at least annually. The dollar amount should come from that adopted budget, and the board should be able to defend it line by line.{ifThenElse(yearsSince(yr_assn) > 2, \"\", \" Until our association levies its first common expense assessment, CCIOA requires the declarant (the developer) to pay all common expenses.\")}\n\n*Who pays what.* Common expenses are assessed against every {dwelling_type} according to the allocations in our declaration (\u00a7 38-33.3-315(2)). Where our declaration requires it, some costs are assessed differently (\u00a7 38-33.3-315(3)):\n\n- Upkeep of a limited common element (such as a balcony or parking space assigned to particular owners) is charged to the owners assigned to it.\n- Expenses that benefit only some owners are charged to those owners.\n- Insurance costs are charged in proportion to risk, and utility costs are charged in proportion to usage.\n\nAn expense caused by an owner's misconduct may be assessed solely against that owner's {dwelling_type} (\u00a7 38-33.3-315(4)). If allocations are ever changed, we must recalculate any installments not yet due (\u00a7 38-33.3-315(5)).\n\nEach owner is liable for assessments made while they own their {dwelling_type}. No owner can escape them by declining to use the common elements or by abandoning the property (\u00a7 38-33.3-315(6)). Unless our declaration or bylaws say otherwise, we may arrange with an owner's mortgage holder to collect assessments through the mortgage escrow payment (\u00a7 38-33.3-315(7)).\n\n*Regular billing notices.* Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and when payment is due. State the due date and the consequences of late payment plainly rather than burying them, because those terms are the ones most often disputed later.\n\n*Delinquency notices.* Before any delinquent account is referred for collection or legal action, confirm and follow the notice steps that CCIOA and our adopted collection policy require. Follow that policy exactly, every time, for every owner. Collection efforts fail more often on a defective notice than on the underlying debt. {ifThenElse(incorporated, \"Because we are incorporated, \u00a7 38-33.3-316 gives us a statutory lien on a unit for assessments levied against it, but that lien is only as strong as the notices behind it.\", \"Under \u00a7 38-33.3-316, CCIOA's statutory lien for assessments is available to an association that is incorporated or organized as a limited liability company, so the board should confirm with counsel how our unpaid assessments are secured.\")}\n\n*Keep the paper trail.* Tie each billed figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and send them to the address the owner has designated for notices. Keep proof of what was sent, to whom, and when. Treat these as records members may ask to see, and assume every notice will eventually be read by someone other than the recipient.\n\nBefore each budget cycle, the board should confirm current CCIOA requirements and read them together with our {docs_abbrev}. Then update our notice templates and collection policy to match.",
             "adaptive_topic_parameters": {
                 "must_include": [
                     "purpose and required notice"
@@ -94908,14 +94923,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Allocation, liability, budget, and lien claims are directly supported by the \u00a7 315 and \u00a7 316 excerpts, but delinquency-notice steps are framed generally without excerpt support.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:04:52-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94924,14 +94939,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_950b86267f9e3a2f7fad",
@@ -94963,8 +94983,8 @@
             "previous_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
             "canonical_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
             "superseded_record_id": "",
-            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports. Then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nColorado law gives owners a direct check on the budget. Under Colo. Rev. Stat. \u00a7 38-33.3-303(4)(a), after the board adopts a proposed budget, it must:\n\n- mail or otherwise deliver a summary of the budget to all owners within 90 days,\n- set a date for an owners' meeting to consider it, and\n- give notice of that meeting as our bylaws allow.\n\nAt that meeting, the budget is ratified unless a majority of *all* owners reject it. That means a majority of the entire membership, not just those present, and the result stands whether or not a quorum attends. If owners reject the budget, the last budget they ratified stays in effect until they ratify a new one. Plan the calendar so this process finishes before the new fiscal year's assessments come due.\n\nThe statute's built-in check is this ratification vote, not a fixed percentage cap. Before adopting an increase, confirm whether our {docs_abbrev} caps annual increases, requires a larger rejection percentage, or requires an affirmative member vote above a set threshold. If we miss a cap or vote requirement, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes:\n\n- the budget the board reviewed,\n- the assumptions behind material line items,\n- the reason for any change,\n- the date the summary was delivered, and\n- the outcome of the ratification meeting.\n\nThat record shows the board acted on information rather than impulse and followed the required process.\n\n--",
-            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports. Then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nColorado law gives owners a direct check on the budget. Under Colo. Rev. Stat. \u00a7 38-33.3-303(4)(a), after the board adopts a proposed budget, it must:\n\n- mail or otherwise deliver a summary of the budget to all owners within 90 days,\n- set a date for an owners' meeting to consider it, and\n- give notice of that meeting as our bylaws allow.\n\nAt that meeting, the budget is ratified unless a majority of *all* owners reject it. That means a majority of the entire membership, not just those present, and the result stands whether or not a quorum attends. If owners reject the budget, the last budget they ratified stays in effect until they ratify a new one. Plan the calendar so this process finishes before the new fiscal year's assessments come due.\n\nThe statute's built-in check is this ratification vote, not a fixed percentage cap. Before adopting an increase, confirm whether our {docs_abbrev} caps annual increases, requires a larger rejection percentage, or requires an affirmative member vote above a set threshold. If we miss a cap or vote requirement, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes:\n\n- the budget the board reviewed,\n- the assumptions behind material line items,\n- the reason for any change,\n- the date the summary was delivered, and\n- the outcome of the ratification meeting.\n\nThat record shows the board acted on information rather than impulse and followed the required process.\n\n--",
+            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports. Then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nColorado law gives owners a direct check on the budget. Under Colo. Rev. Stat. \u00a7 38-33.3-303(4)(a), after the board adopts a proposed budget, it must:\n\n- mail or otherwise deliver a summary of the budget to all owners within 90 days,\n- set a date for an owners' meeting to consider it, and\n- give notice of that meeting as our bylaws allow.\n\nAt that meeting, the budget is ratified unless a majority of *all* owners reject it. That means a majority of the entire membership, not just those present, and the result stands whether or not a quorum attends. If owners reject the budget, the last budget they ratified stays in effect until they ratify a new one. Plan the calendar so this process finishes before the new fiscal year's assessments come due.\n\nThe statute's built-in check is this ratification vote, not a fixed percentage cap. Before adopting an increase, confirm whether our {docs_abbrev} caps annual increases, requires a larger rejection percentage, or requires an affirmative member vote above a set threshold. If we miss a cap or vote requirement, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes:\n\n- the budget the board reviewed,\n- the assumptions behind material line items,\n- the reason for any change,\n- the date the summary was delivered, and\n- the outcome of the ratification meeting.\n\nThat record shows the board acted on information rather than impulse and followed the required process.",
+            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports. Then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nColorado law gives owners a direct check on the budget. Under Colo. Rev. Stat. \u00a7 38-33.3-303(4)(a), after the board adopts a proposed budget, it must:\n\n- mail or otherwise deliver a summary of the budget to all owners within 90 days,\n- set a date for an owners' meeting to consider it, and\n- give notice of that meeting as our bylaws allow.\n\nAt that meeting, the budget is ratified unless a majority of *all* owners reject it. That means a majority of the entire membership, not just those present, and the result stands whether or not a quorum attends. If owners reject the budget, the last budget they ratified stays in effect until they ratify a new one. Plan the calendar so this process finishes before the new fiscal year's assessments come due.\n\nThe statute's built-in check is this ratification vote, not a fixed percentage cap. Before adopting an increase, confirm whether our {docs_abbrev} caps annual increases, requires a larger rejection percentage, or requires an affirmative member vote above a set threshold. If we miss a cap or vote requirement, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes:\n\n- the budget the board reviewed,\n- the assumptions behind material line items,\n- the reason for any change,\n- the date the summary was delivered, and\n- the outcome of the ratification meeting.\n\nThat record shows the board acted on information rather than impulse and followed the required process.",
             "adaptive_topic_parameters": {
                 "must_include": [
                     "any regular dues increase limits, considering both statutes and governing documents"
@@ -94992,14 +95012,14 @@
             "ai_self_confidence": 0.4,
             "ai_self_confidence_reason": "The supplied excerpt covers \u00a7\u00a7 38-33.3-305 to 307, not \u00a7 303(4)(a), so the ratification details rely on general knowledge of the statute.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:05:20-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95008,14 +95028,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f4645bb5643943c52418",
@@ -95047,8 +95072,8 @@
             "previous_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\nStart with the authority question, not the announcement. Our declaration and bylaws control how much the board may levy on its own, whether owner approval is required, and at what threshold; the cap, if we have one, almost always comes from our {docs_abbrev} rather than from statute. Colorado's Common Interest Ownership Act supplies the surrounding framework \u2014 association assessment powers (C.R.S. \u00a7 38-33.3-302), executive board duties and the budget ratification process (\u00a7 38-33.3-303), and required responsible governance policies (\u00a7 38-33.3-209.5). Where a statutory requirement and our documents differ, follow the stricter of the two, and confirm current requirements in {state} with counsel before we commit to an amount.\n\nLevy the assessment at a properly noticed board meeting that meets the open meeting and notice requirements (\u00a7\u00a7 38-33.3-308, -310, and -310.5), and record the motion and vote in the minutes. If owner ratification or a membership vote applies, calendar the notice period and meeting date before anything goes out to the community.\n\nThen write the notice so no member has to guess: the purpose, the total amount, each owner's share and how it was calculated, the due date or installment schedule, the specific document and statutory authority relied on, whether an owner vote applies, and whom to contact with questions.\n\nExplain why reserves are not covering the cost. Members reasonably ask, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall we have already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting file: bids, engineering reports, insurance correspondence, notices, and the board's deliberation. Those are association records subject to owner inspection (\u00a7 38-33.3-317), and that file is our defense if the assessment is later challenged.\n\nFinally, apply our adopted collection policy (\u00a7 38-33.3-209.5) evenly, remembering that unpaid special assessments are generally enforceable through the association's assessment lien (\u00a7 38-33.3-316), and update our owner disclosures (\u00a7 38-33.3-209.4) to reflect the new obligation.",
             "canonical_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\nStart with the authority question, not the announcement. Our declaration and bylaws control how much the board may levy on its own, whether owner approval is required, and at what threshold; the cap, if we have one, almost always comes from our {docs_abbrev} rather than from statute. Colorado's Common Interest Ownership Act supplies the surrounding framework \u2014 association assessment powers (C.R.S. \u00a7 38-33.3-302), executive board duties and the budget ratification process (\u00a7 38-33.3-303), and required responsible governance policies (\u00a7 38-33.3-209.5). Where a statutory requirement and our documents differ, follow the stricter of the two, and confirm current requirements in {state} with counsel before we commit to an amount.\n\nLevy the assessment at a properly noticed board meeting that meets the open meeting and notice requirements (\u00a7\u00a7 38-33.3-308, -310, and -310.5), and record the motion and vote in the minutes. If owner ratification or a membership vote applies, calendar the notice period and meeting date before anything goes out to the community.\n\nThen write the notice so no member has to guess: the purpose, the total amount, each owner's share and how it was calculated, the due date or installment schedule, the specific document and statutory authority relied on, whether an owner vote applies, and whom to contact with questions.\n\nExplain why reserves are not covering the cost. Members reasonably ask, and a clear answer \u2014 an unanticipated failure, an uninsured loss, or a shortfall we have already begun correcting \u2014 does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting file: bids, engineering reports, insurance correspondence, notices, and the board's deliberation. Those are association records subject to owner inspection (\u00a7 38-33.3-317), and that file is our defense if the assessment is later challenged.\n\nFinally, apply our adopted collection policy (\u00a7 38-33.3-209.5) evenly, remembering that unpaid special assessments are generally enforceable through the association's assessment lien (\u00a7 38-33.3-316), and update our owner disclosures (\u00a7 38-33.3-209.4) to reflect the new obligation.",
             "superseded_record_id": "",
-            "recommended_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\nStart with the authority question, not the announcement. Our governing documents control how much the board may levy on its own, whether owner approval is required, and at what dollar or percentage threshold. Any cap almost always comes from those documents rather than from statute. Colorado's Common Interest Ownership Act supplies the surrounding framework:\n\n- association assessment powers (C.R.S. \u00a7 38-33.3-302)\n- executive board duties and the budget ratification process for owners (\u00a7 38-33.3-303(4))\n- the requirement that we adopt and follow responsible governance policies (\u00a7 38-33.3-209.5)\n\nBefore we commit to an amount, confirm with counsel whether our documents treat a special assessment as a budget amendment that must go through owner ratification. Where a statutory requirement and our documents differ, follow the stricter of the two.\n\nLevy the assessment at a properly noticed, open board meeting (\u00a7 38-33.3-308), and record the motion and vote in the minutes. If owner ratification or a membership vote applies (\u00a7 38-33.3-310), schedule the notice period and meeting date before anything goes out to the community.\n\nThen write the notice so no member has to guess. Include:\n\n- the purpose and the total amount\n- each owner's share and how it was calculated\n- the due date or installment schedule\n- the specific document and statutory authority relied on\n- whether an owner vote applies\n- whom to contact with questions\n\nExplain why reserves are not covering the cost. Members reasonably ask. A clear answer, such as an unanticipated failure, an uninsured loss, or a shortfall we have already begun correcting, does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting file: bids, engineering reports, insurance correspondence, notices, and the board's deliberation. Those are association records subject to owner inspection (\u00a7 38-33.3-317), and that file is our defense if the assessment is later challenged.\n\nFinally, apply our adopted collection policy (\u00a7 38-33.3-209.5) evenly. Unpaid special assessments are generally enforceable through the association's assessment lien (\u00a7 38-33.3-316).\n\n--",
-            "accepted_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\nStart with the authority question, not the announcement. Our governing documents control how much the board may levy on its own, whether owner approval is required, and at what dollar or percentage threshold. Any cap almost always comes from those documents rather than from statute. Colorado's Common Interest Ownership Act supplies the surrounding framework:\n\n- association assessment powers (C.R.S. \u00a7 38-33.3-302)\n- executive board duties and the budget ratification process for owners (\u00a7 38-33.3-303(4))\n- the requirement that we adopt and follow responsible governance policies (\u00a7 38-33.3-209.5)\n\nBefore we commit to an amount, confirm with counsel whether our documents treat a special assessment as a budget amendment that must go through owner ratification. Where a statutory requirement and our documents differ, follow the stricter of the two.\n\nLevy the assessment at a properly noticed, open board meeting (\u00a7 38-33.3-308), and record the motion and vote in the minutes. If owner ratification or a membership vote applies (\u00a7 38-33.3-310), schedule the notice period and meeting date before anything goes out to the community.\n\nThen write the notice so no member has to guess. Include:\n\n- the purpose and the total amount\n- each owner's share and how it was calculated\n- the due date or installment schedule\n- the specific document and statutory authority relied on\n- whether an owner vote applies\n- whom to contact with questions\n\nExplain why reserves are not covering the cost. Members reasonably ask. A clear answer, such as an unanticipated failure, an uninsured loss, or a shortfall we have already begun correcting, does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting file: bids, engineering reports, insurance correspondence, notices, and the board's deliberation. Those are association records subject to owner inspection (\u00a7 38-33.3-317), and that file is our defense if the assessment is later challenged.\n\nFinally, apply our adopted collection policy (\u00a7 38-33.3-209.5) evenly. Unpaid special assessments are generally enforceable through the association's assessment lien (\u00a7 38-33.3-316).\n\n--",
+            "recommended_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\nStart with the authority question, not the announcement. Our governing documents control how much the board may levy on its own, whether owner approval is required, and at what dollar or percentage threshold. Any cap almost always comes from those documents rather than from statute. Colorado's Common Interest Ownership Act supplies the surrounding framework:\n\n- association assessment powers (C.R.S. \u00a7 38-33.3-302)\n- executive board duties and the budget ratification process for owners (\u00a7 38-33.3-303(4))\n- the requirement that we adopt and follow responsible governance policies (\u00a7 38-33.3-209.5)\n\nBefore we commit to an amount, confirm with counsel whether our documents treat a special assessment as a budget amendment that must go through owner ratification. Where a statutory requirement and our documents differ, follow the stricter of the two.\n\nLevy the assessment at a properly noticed, open board meeting (\u00a7 38-33.3-308), and record the motion and vote in the minutes. If owner ratification or a membership vote applies (\u00a7 38-33.3-310), schedule the notice period and meeting date before anything goes out to the community.\n\nThen write the notice so no member has to guess. Include:\n\n- the purpose and the total amount\n- each owner's share and how it was calculated\n- the due date or installment schedule\n- the specific document and statutory authority relied on\n- whether an owner vote applies\n- whom to contact with questions\n\nExplain why reserves are not covering the cost. Members reasonably ask. A clear answer, such as an unanticipated failure, an uninsured loss, or a shortfall we have already begun correcting, does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting file: bids, engineering reports, insurance correspondence, notices, and the board's deliberation. Those are association records subject to owner inspection (\u00a7 38-33.3-317), and that file is our defense if the assessment is later challenged.\n\nFinally, apply our adopted collection policy (\u00a7 38-33.3-209.5) evenly. Unpaid special assessments are generally enforceable through the association's assessment lien (\u00a7 38-33.3-316).",
+            "accepted_text": "A special assessment is a significant event for our members, and the board should treat it as one.\n\nStart with the authority question, not the announcement. Our governing documents control how much the board may levy on its own, whether owner approval is required, and at what dollar or percentage threshold. Any cap almost always comes from those documents rather than from statute. Colorado's Common Interest Ownership Act supplies the surrounding framework:\n\n- association assessment powers (C.R.S. \u00a7 38-33.3-302)\n- executive board duties and the budget ratification process for owners (\u00a7 38-33.3-303(4))\n- the requirement that we adopt and follow responsible governance policies (\u00a7 38-33.3-209.5)\n\nBefore we commit to an amount, confirm with counsel whether our documents treat a special assessment as a budget amendment that must go through owner ratification. Where a statutory requirement and our documents differ, follow the stricter of the two.\n\nLevy the assessment at a properly noticed, open board meeting (\u00a7 38-33.3-308), and record the motion and vote in the minutes. If owner ratification or a membership vote applies (\u00a7 38-33.3-310), schedule the notice period and meeting date before anything goes out to the community.\n\nThen write the notice so no member has to guess. Include:\n\n- the purpose and the total amount\n- each owner's share and how it was calculated\n- the due date or installment schedule\n- the specific document and statutory authority relied on\n- whether an owner vote applies\n- whom to contact with questions\n\nExplain why reserves are not covering the cost. Members reasonably ask. A clear answer, such as an unanticipated failure, an uninsured loss, or a shortfall we have already begun correcting, does more to preserve confidence than procedural correctness alone.\n\nKeep the supporting file: bids, engineering reports, insurance correspondence, notices, and the board's deliberation. Those are association records subject to owner inspection (\u00a7 38-33.3-317), and that file is our defense if the assessment is later challenged.\n\nFinally, apply our adopted collection policy (\u00a7 38-33.3-209.5) evenly. Unpaid special assessments are generally enforceable through the association's assessment lien (\u00a7 38-33.3-316).",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 400,
                 "must_include": [
@@ -95076,14 +95101,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt covers \u00a7\u00a7 38-33.3-306 and -307, not the cited \u00a7 303(4)(a)(II), so the statutory references rest on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:05:40-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95092,14 +95117,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bdb9bb38d7c9d9e21a71",
@@ -95143,8 +95173,8 @@
             "previous_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration and bylaws together with the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 et seq. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so Colorado nonprofit corporation law applies alongside CCIOA\", \"unincorporated, so CCIOA and our governing documents supply our operating framework\")}.\n\nOur {num_directors} directors act only as a board, in meetings noticed and open to owners as CCIOA requires (\u00a7 38-33.3-308), and each must act in good faith and in the association's best interests. Personal preference yields to the association's interests.\n\nCCIOA also requires written responsible governance policies (\u00a7 38-33.3-209.5), annual registration with the Division of Real Estate (\u00a7 38-33.3-209.4), and owner access to association records (\u00a7 38-33.3-317).\n\nWe also {ifThen(incorporated, \"keep our periodic report and registered agent current with the Secretary of State, \")}maintain accurate minutes, hold funds in accounts titled to the association, and sign contracts in the association's name.",
             "canonical_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration and bylaws together with the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-101 et seq. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so Colorado nonprofit corporation law applies alongside CCIOA\", \"unincorporated, so CCIOA and our governing documents supply our operating framework\")}.\n\nOur {num_directors} directors act only as a board, in meetings noticed and open to owners as CCIOA requires (\u00a7 38-33.3-308), and each must act in good faith and in the association's best interests. Personal preference yields to the association's interests.\n\nCCIOA also requires written responsible governance policies (\u00a7 38-33.3-209.5), annual registration with the Division of Real Estate (\u00a7 38-33.3-209.4), and owner access to association records (\u00a7 38-33.3-317).\n\nWe also {ifThen(incorporated, \"keep our periodic report and registered agent current with the Secretary of State, \")}maintain accurate minutes, hold funds in accounts titled to the association, and sign contracts in the association's name.",
             "superseded_record_id": "",
-            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration, bylaws, and the Colorado Common Interest Ownership Act (CCIOA). CCIOA directs every association to organize as a nonprofit, not-for-profit, or for-profit corporation or as a limited liability company (C.R.S. \u00a7 38-33.3-301).\n\n{ifThenElse(incorporated, \"We are incorporated, so our articles of incorporation and Colorado corporation law apply alongside CCIOA, and we keep our state filings and registered agent current.\", \"We are not incorporated. With narrow exceptions, that does not undermine our community's existence or the rights of those who rely on it, but the board should ask counsel about formally organizing.\")}\n\nOur entity form does not change our rights and obligations under CCIOA, and our members are always, and only, our owners. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"Our bylaws should also state whether we are a nonprofit corporation, an unincorporated association, or a corporation (C.R.S. \u00a7 38-33-106(3)(h)). \")}\n\nThe board acts in the association's name. It signs contracts as the association, keeps funds in accounts titled to it, and records decisions in accurate minutes.\n-",
-            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration, bylaws, and the Colorado Common Interest Ownership Act (CCIOA). CCIOA directs every association to organize as a nonprofit, not-for-profit, or for-profit corporation or as a limited liability company (C.R.S. \u00a7 38-33.3-301).\n\n{ifThenElse(incorporated, \"We are incorporated, so our articles of incorporation and Colorado corporation law apply alongside CCIOA, and we keep our state filings and registered agent current.\", \"We are not incorporated. With narrow exceptions, that does not undermine our community's existence or the rights of those who rely on it, but the board should ask counsel about formally organizing.\")}\n\nOur entity form does not change our rights and obligations under CCIOA, and our members are always, and only, our owners. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"Our bylaws should also state whether we are a nonprofit corporation, an unincorporated association, or a corporation (C.R.S. \u00a7 38-33-106(3)(h)). \")}\n\nThe board acts in the association's name. It signs contracts as the association, keeps funds in accounts titled to it, and records decisions in accurate minutes.\n-",
+            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration, bylaws, and the Colorado Common Interest Ownership Act (CCIOA). CCIOA directs every association to organize as a nonprofit, not-for-profit, or for-profit corporation or as a limited liability company (C.R.S. \u00a7 38-33.3-301).\n\n{ifThenElse(incorporated, \"We are incorporated, so our articles of incorporation and Colorado corporation law apply alongside CCIOA, and we keep our state filings and registered agent current.\", \"We are not incorporated. With narrow exceptions, that does not undermine our community's existence or the rights of those who rely on it, but the board should ask counsel about formally organizing.\")}\n\nOur entity form does not change our rights and obligations under CCIOA, and our members are always, and only, our owners. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"Our bylaws should also state whether we are a nonprofit corporation, an unincorporated association, or a corporation (C.R.S. \u00a7 38-33-106(3)(h)). \")}\n\nThe board acts in the association's name. It signs contracts as the association, keeps funds in accounts titled to it, and records decisions in accurate minutes.",
+            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration, bylaws, and the Colorado Common Interest Ownership Act (CCIOA). CCIOA directs every association to organize as a nonprofit, not-for-profit, or for-profit corporation or as a limited liability company (C.R.S. \u00a7 38-33.3-301).\n\n{ifThenElse(incorporated, \"We are incorporated, so our articles of incorporation and Colorado corporation law apply alongside CCIOA, and we keep our state filings and registered agent current.\", \"We are not incorporated. With narrow exceptions, that does not undermine our community's existence or the rights of those who rely on it, but the board should ask counsel about formally organizing.\")}\n\nOur entity form does not change our rights and obligations under CCIOA, and our members are always, and only, our owners. {ifThen(hasText(lowerCase(assn_type), \"condo\"), \"Our bylaws should also state whether we are a nonprofit corporation, an unincorporated association, or a corporation (C.R.S. \u00a7 38-33-106(3)(h)). \")}\n\nThe board acts in the association's name. It signs contracts as the association, keeps funds in accounts titled to it, and records decisions in accurate minutes.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
                 "target_length_words_max": 150,
@@ -95170,14 +95200,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Entity-form, membership, and bylaw-statement claims are directly supported by the \u00a7 38-33.3-301 and \u00a7 38-33-106(3)(h) excerpts, but filing upkeep and board practices are best practice not drawn from the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:06:16-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95186,14 +95216,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_caa503bfe38f5869d106",
@@ -95246,14 +95281,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports declaration-over-bylaws and statutory supremacy, but not the placement of articles or rules in the order.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:06:32-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95262,14 +95297,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_07242d8faf9b4ed94af7",
@@ -95338,14 +95378,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Powers, fine-hearing requirement, and pre-1992 applicability are directly supported by the excerpts; open-meeting and records points remain framed generally because those sections were not excerpted.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:06:54-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95354,14 +95394,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_427d21d6d040cebc3900",
@@ -95394,8 +95439,8 @@
             "previous_text": "Colorado's Common Interest Ownership Act (CCIOA) creates disclosure duties that recur every year, separate from the resale packet an owner requests when selling.\n\n*Annual owner disclosures (C.R.S. \u00a7 38-33.3-209.4).* Within 90 days after the close of each fiscal year, we must make current association information available to our members \u2014 by website posting or by another method the board designates and communicates. The required package generally covers:\n\n- our association's name, plus the name, physical address, and telephone number of our designated agent or management company;\n- the name of the common interest community and the recording information for the declaration;\n- the operating budget for the current fiscal year and our current assessments, listed by unit type, including regular and special assessments;\n- annual financial statements for the immediately preceding fiscal year and the results of the most recent audit or review, if any;\n- a list of insurance policies \u2014 property, general liability, director and officer liability, fidelity, and others \u2014 showing carriers, limits, deductibles, additional named insureds, and expiration dates;\n- our declaration, bylaws, articles, and rules and regulations;\n- minutes of member and executive board meetings for the immediately preceding fiscal year; and\n- the responsible governance policies we adopt under C.R.S. \u00a7 38-33.3-209.5, which address collections, conflicts of interest, conduct of meetings, covenant and rule enforcement including any fine schedule, records inspection, reserve investment, policy adoption, and owner-association dispute handling.\n\n*Budget ratification (C.R.S. \u00a7 38-33.3-303).* After the board adopts a proposed budget, we send a summary to every owner and schedule a ratification meeting within the statutory window. The budget takes effect unless owners reject it by the vote our declaration requires.\n\n*Meeting and on-request disclosures.* We give members notice of meetings as CCIOA and our bylaws require, keep board meetings open with the agenda reasonably available (C.R.S. \u00a7 38-33.3-308), furnish a written statement of unpaid assessments on request (C.R.S. \u00a7 38-33.3-316), and respond to records inspection requests within the statutory response period, redacting or withholding only what C.R.S. \u00a7 38-33.3-317 protects \u2014 such as privileged communications, personnel records, and other owners' individual files.\n\n*Board practice.* Assign one director or our manager to own the annual disclosure calendar, keep a dated copy of everything published, and confirm the current list with counsel before each posting.",
             "canonical_text": "Colorado's Common Interest Ownership Act (CCIOA) creates disclosure duties that recur every year, separate from the resale packet an owner requests when selling.\n\n*Annual owner disclosures (C.R.S. \u00a7 38-33.3-209.4).* Within 90 days after the close of each fiscal year, we must make current association information available to our members \u2014 by website posting or by another method the board designates and communicates. The required package generally covers:\n\n- our association's name, plus the name, physical address, and telephone number of our designated agent or management company;\n- the name of the common interest community and the recording information for the declaration;\n- the operating budget for the current fiscal year and our current assessments, listed by unit type, including regular and special assessments;\n- annual financial statements for the immediately preceding fiscal year and the results of the most recent audit or review, if any;\n- a list of insurance policies \u2014 property, general liability, director and officer liability, fidelity, and others \u2014 showing carriers, limits, deductibles, additional named insureds, and expiration dates;\n- our declaration, bylaws, articles, and rules and regulations;\n- minutes of member and executive board meetings for the immediately preceding fiscal year; and\n- the responsible governance policies we adopt under C.R.S. \u00a7 38-33.3-209.5, which address collections, conflicts of interest, conduct of meetings, covenant and rule enforcement including any fine schedule, records inspection, reserve investment, policy adoption, and owner-association dispute handling.\n\n*Budget ratification (C.R.S. \u00a7 38-33.3-303).* After the board adopts a proposed budget, we send a summary to every owner and schedule a ratification meeting within the statutory window. The budget takes effect unless owners reject it by the vote our declaration requires.\n\n*Meeting and on-request disclosures.* We give members notice of meetings as CCIOA and our bylaws require, keep board meetings open with the agenda reasonably available (C.R.S. \u00a7 38-33.3-308), furnish a written statement of unpaid assessments on request (C.R.S. \u00a7 38-33.3-316), and respond to records inspection requests within the statutory response period, redacting or withholding only what C.R.S. \u00a7 38-33.3-317 protects \u2014 such as privileged communications, personnel records, and other owners' individual files.\n\n*Board practice.* Assign one director or our manager to own the annual disclosure calendar, keep a dated copy of everything published, and confirm the current list with counsel before each posting.",
             "superseded_record_id": "",
-            "recommended_text": "Colorado's Common Interest Ownership Act (CCIOA) creates disclosure duties that recur every year, separate from the resale packet an owner requests when selling.\n\n*Annual owner disclosures (C.R.S. \u00a7 38-33.3-209.4).* Within 90 days after the close of each fiscal year, we must make current association information available to our members, either by website posting or by another method the board designates and communicates. The required package generally covers:\n\n- our association's name, plus the name, physical address, and telephone number of our designated agent or management company\n- the name of the common interest community and the recording information for the declaration\n- the operating budget for the current fiscal year and our current assessments, listed by unit type, including regular and special assessments\n- annual financial statements for the immediately preceding fiscal year and the results of the most recent audit or review, if any\n- a list of insurance policies (property, general liability, director and officer liability, fidelity, and others) showing carriers, limits, deductibles, additional named insureds, and expiration dates\n- our declaration, bylaws, articles, and rules and regulations\n- minutes of member and executive board meetings for the immediately preceding fiscal year\n- the responsible governance policies we adopt under C.R.S. \u00a7 38-33.3-209.5, which address collections, conflicts of interest, conduct of meetings, covenant and rule enforcement including any fine schedule, records inspection, reserve investment, policy adoption, and owner-association dispute handling\n\n*Budget ratification (C.R.S. \u00a7 38-33.3-303).* After the board adopts a proposed budget, we send a summary to every owner and schedule a ratification meeting within the statutory window. The budget takes effect unless owners reject it by the vote the statute and our declaration require.\n\n*Meeting and statement disclosures.* We give members notice of meetings as CCIOA and our bylaws require. We keep board meetings open and make the agenda reasonably available (C.R.S. \u00a7 38-33.3-308). We furnish a written statement of unpaid assessments on request (C.R.S. \u00a7 38-33.3-316).\n\n*Records inspection on request (C.R.S. \u00a7 38-33.3-317).* Any owner, or the owner's authorized agent, may examine and copy our records. Those records include our most recent annual report to the Secretary of State, our most recent reserve study, current contracts, and contracts for work performed in the past two years. They also include architectural approvals and denials, ballots and proxies (kept for one year after the vote), and all written communications to owners generally from the past three years. Our handling rules:\n\n- We may require a written request that describes the records \"with reasonable particularity\" (specific enough to identify them), submitted at least ten days before inspection.\n- We may limit inspection to normal business hours, or to the next regular board meeting if it falls within 30 days of the request.\n- We may not demand that an owner state a \"proper purpose\" for the request, whatever our governing documents say.\n- We may withhold architectural plans (unless the plans' owner consents in writing), contracts and bids still under negotiation, privileged attorney communications and work product, executive session records, other owners' unit files, and information whose release would violate law.\n- We must withhold personnel, salary, and medical records about specific individuals, and members' personal identification and account information, such as bank details, phone numbers, email addresses, and driver's license and Social Security numbers.\n- Without board consent, no one may use a membership list for purposes unrelated to their interest as an owner, for commercial purposes, or to solicit money other than for soliciting votes in an association election. Nor may anyone sell or buy it.\n\n*Board practice.* Assign one director or our manager to own the annual disclosure calendar and the records-request log. Keep a dated copy of everything published and every response sent. Confirm the current requirements with counsel before each posting.\n\n-",
-            "accepted_text": "Colorado's Common Interest Ownership Act (CCIOA) creates disclosure duties that recur every year, separate from the resale packet an owner requests when selling.\n\n*Annual owner disclosures (C.R.S. \u00a7 38-33.3-209.4).* Within 90 days after the close of each fiscal year, we must make current association information available to our members, either by website posting or by another method the board designates and communicates. The required package generally covers:\n\n- our association's name, plus the name, physical address, and telephone number of our designated agent or management company\n- the name of the common interest community and the recording information for the declaration\n- the operating budget for the current fiscal year and our current assessments, listed by unit type, including regular and special assessments\n- annual financial statements for the immediately preceding fiscal year and the results of the most recent audit or review, if any\n- a list of insurance policies (property, general liability, director and officer liability, fidelity, and others) showing carriers, limits, deductibles, additional named insureds, and expiration dates\n- our declaration, bylaws, articles, and rules and regulations\n- minutes of member and executive board meetings for the immediately preceding fiscal year\n- the responsible governance policies we adopt under C.R.S. \u00a7 38-33.3-209.5, which address collections, conflicts of interest, conduct of meetings, covenant and rule enforcement including any fine schedule, records inspection, reserve investment, policy adoption, and owner-association dispute handling\n\n*Budget ratification (C.R.S. \u00a7 38-33.3-303).* After the board adopts a proposed budget, we send a summary to every owner and schedule a ratification meeting within the statutory window. The budget takes effect unless owners reject it by the vote the statute and our declaration require.\n\n*Meeting and statement disclosures.* We give members notice of meetings as CCIOA and our bylaws require. We keep board meetings open and make the agenda reasonably available (C.R.S. \u00a7 38-33.3-308). We furnish a written statement of unpaid assessments on request (C.R.S. \u00a7 38-33.3-316).\n\n*Records inspection on request (C.R.S. \u00a7 38-33.3-317).* Any owner, or the owner's authorized agent, may examine and copy our records. Those records include our most recent annual report to the Secretary of State, our most recent reserve study, current contracts, and contracts for work performed in the past two years. They also include architectural approvals and denials, ballots and proxies (kept for one year after the vote), and all written communications to owners generally from the past three years. Our handling rules:\n\n- We may require a written request that describes the records \"with reasonable particularity\" (specific enough to identify them), submitted at least ten days before inspection.\n- We may limit inspection to normal business hours, or to the next regular board meeting if it falls within 30 days of the request.\n- We may not demand that an owner state a \"proper purpose\" for the request, whatever our governing documents say.\n- We may withhold architectural plans (unless the plans' owner consents in writing), contracts and bids still under negotiation, privileged attorney communications and work product, executive session records, other owners' unit files, and information whose release would violate law.\n- We must withhold personnel, salary, and medical records about specific individuals, and members' personal identification and account information, such as bank details, phone numbers, email addresses, and driver's license and Social Security numbers.\n- Without board consent, no one may use a membership list for purposes unrelated to their interest as an owner, for commercial purposes, or to solicit money other than for soliciting votes in an association election. Nor may anyone sell or buy it.\n\n*Board practice.* Assign one director or our manager to own the annual disclosure calendar and the records-request log. Keep a dated copy of everything published and every response sent. Confirm the current requirements with counsel before each posting.\n\n-",
+            "recommended_text": "Colorado's Common Interest Ownership Act (CCIOA) creates disclosure duties that recur every year, separate from the resale packet an owner requests when selling.\n\n*Annual owner disclosures (C.R.S. \u00a7 38-33.3-209.4).* Within 90 days after the close of each fiscal year, we must make current association information available to our members, either by website posting or by another method the board designates and communicates. The required package generally covers:\n\n- our association's name, plus the name, physical address, and telephone number of our designated agent or management company\n- the name of the common interest community and the recording information for the declaration\n- the operating budget for the current fiscal year and our current assessments, listed by unit type, including regular and special assessments\n- annual financial statements for the immediately preceding fiscal year and the results of the most recent audit or review, if any\n- a list of insurance policies (property, general liability, director and officer liability, fidelity, and others) showing carriers, limits, deductibles, additional named insureds, and expiration dates\n- our declaration, bylaws, articles, and rules and regulations\n- minutes of member and executive board meetings for the immediately preceding fiscal year\n- the responsible governance policies we adopt under C.R.S. \u00a7 38-33.3-209.5, which address collections, conflicts of interest, conduct of meetings, covenant and rule enforcement including any fine schedule, records inspection, reserve investment, policy adoption, and owner-association dispute handling\n\n*Budget ratification (C.R.S. \u00a7 38-33.3-303).* After the board adopts a proposed budget, we send a summary to every owner and schedule a ratification meeting within the statutory window. The budget takes effect unless owners reject it by the vote the statute and our declaration require.\n\n*Meeting and statement disclosures.* We give members notice of meetings as CCIOA and our bylaws require. We keep board meetings open and make the agenda reasonably available (C.R.S. \u00a7 38-33.3-308). We furnish a written statement of unpaid assessments on request (C.R.S. \u00a7 38-33.3-316).\n\n*Records inspection on request (C.R.S. \u00a7 38-33.3-317).* Any owner, or the owner's authorized agent, may examine and copy our records. Those records include our most recent annual report to the Secretary of State, our most recent reserve study, current contracts, and contracts for work performed in the past two years. They also include architectural approvals and denials, ballots and proxies (kept for one year after the vote), and all written communications to owners generally from the past three years. Our handling rules:\n\n- We may require a written request that describes the records \"with reasonable particularity\" (specific enough to identify them), submitted at least ten days before inspection.\n- We may limit inspection to normal business hours, or to the next regular board meeting if it falls within 30 days of the request.\n- We may not demand that an owner state a \"proper purpose\" for the request, whatever our governing documents say.\n- We may withhold architectural plans (unless the plans' owner consents in writing), contracts and bids still under negotiation, privileged attorney communications and work product, executive session records, other owners' unit files, and information whose release would violate law.\n- We must withhold personnel, salary, and medical records about specific individuals, and members' personal identification and account information, such as bank details, phone numbers, email addresses, and driver's license and Social Security numbers.\n- Without board consent, no one may use a membership list for purposes unrelated to their interest as an owner, for commercial purposes, or to solicit money other than for soliciting votes in an association election. Nor may anyone sell or buy it.\n\n*Board practice.* Assign one director or our manager to own the annual disclosure calendar and the records-request log. Keep a dated copy of everything published and every response sent. Confirm the current requirements with counsel before each posting.",
+            "accepted_text": "Colorado's Common Interest Ownership Act (CCIOA) creates disclosure duties that recur every year, separate from the resale packet an owner requests when selling.\n\n*Annual owner disclosures (C.R.S. \u00a7 38-33.3-209.4).* Within 90 days after the close of each fiscal year, we must make current association information available to our members, either by website posting or by another method the board designates and communicates. The required package generally covers:\n\n- our association's name, plus the name, physical address, and telephone number of our designated agent or management company\n- the name of the common interest community and the recording information for the declaration\n- the operating budget for the current fiscal year and our current assessments, listed by unit type, including regular and special assessments\n- annual financial statements for the immediately preceding fiscal year and the results of the most recent audit or review, if any\n- a list of insurance policies (property, general liability, director and officer liability, fidelity, and others) showing carriers, limits, deductibles, additional named insureds, and expiration dates\n- our declaration, bylaws, articles, and rules and regulations\n- minutes of member and executive board meetings for the immediately preceding fiscal year\n- the responsible governance policies we adopt under C.R.S. \u00a7 38-33.3-209.5, which address collections, conflicts of interest, conduct of meetings, covenant and rule enforcement including any fine schedule, records inspection, reserve investment, policy adoption, and owner-association dispute handling\n\n*Budget ratification (C.R.S. \u00a7 38-33.3-303).* After the board adopts a proposed budget, we send a summary to every owner and schedule a ratification meeting within the statutory window. The budget takes effect unless owners reject it by the vote the statute and our declaration require.\n\n*Meeting and statement disclosures.* We give members notice of meetings as CCIOA and our bylaws require. We keep board meetings open and make the agenda reasonably available (C.R.S. \u00a7 38-33.3-308). We furnish a written statement of unpaid assessments on request (C.R.S. \u00a7 38-33.3-316).\n\n*Records inspection on request (C.R.S. \u00a7 38-33.3-317).* Any owner, or the owner's authorized agent, may examine and copy our records. Those records include our most recent annual report to the Secretary of State, our most recent reserve study, current contracts, and contracts for work performed in the past two years. They also include architectural approvals and denials, ballots and proxies (kept for one year after the vote), and all written communications to owners generally from the past three years. Our handling rules:\n\n- We may require a written request that describes the records \"with reasonable particularity\" (specific enough to identify them), submitted at least ten days before inspection.\n- We may limit inspection to normal business hours, or to the next regular board meeting if it falls within 30 days of the request.\n- We may not demand that an owner state a \"proper purpose\" for the request, whatever our governing documents say.\n- We may withhold architectural plans (unless the plans' owner consents in writing), contracts and bids still under negotiation, privileged attorney communications and work product, executive session records, other owners' unit files, and information whose release would violate law.\n- We must withhold personnel, salary, and medical records about specific individuals, and members' personal identification and account information, such as bank details, phone numbers, email addresses, and driver's license and Social Security numbers.\n- Without board consent, no one may use a membership list for purposes unrelated to their interest as an owner, for commercial purposes, or to solicit money other than for soliciting votes in an association election. Nor may anyone sell or buy it.\n\n*Board practice.* Assign one director or our manager to own the annual disclosure calendar and the records-request log. Keep a dated copy of everything published and every response sent. Confirm the current requirements with counsel before each posting.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "Explain recurring disclosure obligations and delivery expectations, except resale disclosures as they are covered separately. Use unnumbered list(s) for itemizations.",
                 "search_terms_reference": [
@@ -95418,14 +95463,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The supplied excerpt is labeled \u00a7 209.4 but actually contains \u00a7 317 records provisions, so the annual-disclosure, budget, and meeting claims rest on general knowledge rather than the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:07:18-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95434,14 +95479,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_cd314e767a6d882cd046",
@@ -95473,8 +95523,8 @@
             "previous_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package generally includes our {docs_name}, bylaws, and rules; the current budget and most recent financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet in effect; any special assessment; the amounts owed on that unit and any open violations; and disclosure of pending litigation.\n\nTreat every resale or status-letter request as time-sensitive rather than routine correspondence. Response deadlines run from the date of the written request, and a missed deadline can delay or derail a closing and expose us to claims. Where a maximum fee applies, charge no more than allowed and itemize what we charge.\n\nAccuracy is the other half of the job. A statement of amounts due that we deliver in connection with a closing is the figure buyers, sellers, and title companies rely on, and it is difficult to walk back afterward. Before every release, verify the assessment balance, credits, and violation entries against current records, and confirm that the reserve and insurance information matches our most recent budget, reserve study, and policy declarations.\n\nMake the process repeatable:\n\n- Designate one recipient for resale requests, whether that is our manager or a named officer, and publish that contact.\n- Keep a dated log of each request, what we delivered, to whom, and the fee charged.\n- Maintain a standing document set that we refresh whenever the budget, rules, insurance, or reserve study changes.\n- Route requests involving pending litigation, an unresolved violation, or a disputed balance to counsel before responding.\n\nBoard members should confirm the current required contents, response deadline, and permitted fee for {state_abbr} associations with our manager or counsel, and revisit that checklist annually so our package stays current with the law and with our own records.",
             "canonical_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package generally includes our {docs_name}, bylaws, and rules; the current budget and most recent financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet in effect; any special assessment; the amounts owed on that unit and any open violations; and disclosure of pending litigation.\n\nTreat every resale or status-letter request as time-sensitive rather than routine correspondence. Response deadlines run from the date of the written request, and a missed deadline can delay or derail a closing and expose us to claims. Where a maximum fee applies, charge no more than allowed and itemize what we charge.\n\nAccuracy is the other half of the job. A statement of amounts due that we deliver in connection with a closing is the figure buyers, sellers, and title companies rely on, and it is difficult to walk back afterward. Before every release, verify the assessment balance, credits, and violation entries against current records, and confirm that the reserve and insurance information matches our most recent budget, reserve study, and policy declarations.\n\nMake the process repeatable:\n\n- Designate one recipient for resale requests, whether that is our manager or a named officer, and publish that contact.\n- Keep a dated log of each request, what we delivered, to whom, and the fee charged.\n- Maintain a standing document set that we refresh whenever the budget, rules, insurance, or reserve study changes.\n- Route requests involving pending litigation, an unresolved violation, or a disputed balance to counsel before responding.\n\nBoard members should confirm the current required contents, response deadline, and permitted fee for {state_abbr} associations with our manager or counsel, and revisit that checklist annually so our package stays current with the law and with our own records.",
             "superseded_record_id": "",
-            "recommended_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package generally includes:\n\n- our {docs_name}, bylaws, and rules\n- the current budget and most recent financial statements\n- reserve information, including our most recent reserve study, if any\n- an insurance summary\n- the regular assessment and any approved increase not yet in effect\n- any special assessment\n- the amounts owed on that unit and any open violations\n- disclosure of pending litigation\n\nTreat every resale or status-letter request as time-sensitive, not routine correspondence. Response deadlines are triggered by a written request. A missed deadline can delay or derail a closing and expose us to claims. Where a maximum fee applies, charge no more than allowed and itemize what we charge.\n\nAccuracy is the other half of the job. Buyers, sellers, and title companies rely on the statement of unpaid assessments we deliver for a closing, and that figure is difficult to walk back afterward. Before every release:\n\n- Verify the assessment balance, credits, and violation entries against current records.\n- Confirm that the reserve and insurance information matches our most recent budget, reserve study, and policy declarations.\n\nLimit the package to the unit being sold. Colorado's association-records statute lets us withhold records about other owners' units. It also requires us to withhold members' personal identification and account information, such as phone numbers, email addresses, and bank account details. Never include another owner's balance, violation history, or contact details in a resale package.\n\nMake the process repeatable:\n\n- Designate one recipient for resale requests, whether that is our manager or a named officer, and publish that contact.\n- Keep a dated log of each request, what we delivered, to whom, and the fee charged.\n- Keep a copy of every statement of unpaid assessments we issue. Colorado's records statute lists statements furnished under C.R.S. \u00a7 38-33.3-316(8) among the records our association must maintain.\n- Maintain a standing document set, and refresh it whenever the budget, rules, insurance, or reserve study changes.\n- Route requests involving pending litigation, an unresolved violation, or a disputed balance to counsel before responding.\n\nBoard members should confirm the current required contents, response deadline, and permitted fee for {state_abbr} associations with our manager or counsel. Revisit that checklist annually so our package stays current with the law and with our own records.\n\n-",
-            "accepted_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package generally includes:\n\n- our {docs_name}, bylaws, and rules\n- the current budget and most recent financial statements\n- reserve information, including our most recent reserve study, if any\n- an insurance summary\n- the regular assessment and any approved increase not yet in effect\n- any special assessment\n- the amounts owed on that unit and any open violations\n- disclosure of pending litigation\n\nTreat every resale or status-letter request as time-sensitive, not routine correspondence. Response deadlines are triggered by a written request. A missed deadline can delay or derail a closing and expose us to claims. Where a maximum fee applies, charge no more than allowed and itemize what we charge.\n\nAccuracy is the other half of the job. Buyers, sellers, and title companies rely on the statement of unpaid assessments we deliver for a closing, and that figure is difficult to walk back afterward. Before every release:\n\n- Verify the assessment balance, credits, and violation entries against current records.\n- Confirm that the reserve and insurance information matches our most recent budget, reserve study, and policy declarations.\n\nLimit the package to the unit being sold. Colorado's association-records statute lets us withhold records about other owners' units. It also requires us to withhold members' personal identification and account information, such as phone numbers, email addresses, and bank account details. Never include another owner's balance, violation history, or contact details in a resale package.\n\nMake the process repeatable:\n\n- Designate one recipient for resale requests, whether that is our manager or a named officer, and publish that contact.\n- Keep a dated log of each request, what we delivered, to whom, and the fee charged.\n- Keep a copy of every statement of unpaid assessments we issue. Colorado's records statute lists statements furnished under C.R.S. \u00a7 38-33.3-316(8) among the records our association must maintain.\n- Maintain a standing document set, and refresh it whenever the budget, rules, insurance, or reserve study changes.\n- Route requests involving pending litigation, an unresolved violation, or a disputed balance to counsel before responding.\n\nBoard members should confirm the current required contents, response deadline, and permitted fee for {state_abbr} associations with our manager or counsel. Revisit that checklist annually so our package stays current with the law and with our own records.\n\n-",
+            "recommended_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package generally includes:\n\n- our {docs_name}, bylaws, and rules\n- the current budget and most recent financial statements\n- reserve information, including our most recent reserve study, if any\n- an insurance summary\n- the regular assessment and any approved increase not yet in effect\n- any special assessment\n- the amounts owed on that unit and any open violations\n- disclosure of pending litigation\n\nTreat every resale or status-letter request as time-sensitive, not routine correspondence. Response deadlines are triggered by a written request. A missed deadline can delay or derail a closing and expose us to claims. Where a maximum fee applies, charge no more than allowed and itemize what we charge.\n\nAccuracy is the other half of the job. Buyers, sellers, and title companies rely on the statement of unpaid assessments we deliver for a closing, and that figure is difficult to walk back afterward. Before every release:\n\n- Verify the assessment balance, credits, and violation entries against current records.\n- Confirm that the reserve and insurance information matches our most recent budget, reserve study, and policy declarations.\n\nLimit the package to the unit being sold. Colorado's association-records statute lets us withhold records about other owners' units. It also requires us to withhold members' personal identification and account information, such as phone numbers, email addresses, and bank account details. Never include another owner's balance, violation history, or contact details in a resale package.\n\nMake the process repeatable:\n\n- Designate one recipient for resale requests, whether that is our manager or a named officer, and publish that contact.\n- Keep a dated log of each request, what we delivered, to whom, and the fee charged.\n- Keep a copy of every statement of unpaid assessments we issue. Colorado's records statute lists statements furnished under C.R.S. \u00a7 38-33.3-316(8) among the records our association must maintain.\n- Maintain a standing document set, and refresh it whenever the budget, rules, insurance, or reserve study changes.\n- Route requests involving pending litigation, an unresolved violation, or a disputed balance to counsel before responding.\n\nBoard members should confirm the current required contents, response deadline, and permitted fee for {state_abbr} associations with our manager or counsel. Revisit that checklist annually so our package stays current with the law and with our own records.",
+            "accepted_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A complete package generally includes:\n\n- our {docs_name}, bylaws, and rules\n- the current budget and most recent financial statements\n- reserve information, including our most recent reserve study, if any\n- an insurance summary\n- the regular assessment and any approved increase not yet in effect\n- any special assessment\n- the amounts owed on that unit and any open violations\n- disclosure of pending litigation\n\nTreat every resale or status-letter request as time-sensitive, not routine correspondence. Response deadlines are triggered by a written request. A missed deadline can delay or derail a closing and expose us to claims. Where a maximum fee applies, charge no more than allowed and itemize what we charge.\n\nAccuracy is the other half of the job. Buyers, sellers, and title companies rely on the statement of unpaid assessments we deliver for a closing, and that figure is difficult to walk back afterward. Before every release:\n\n- Verify the assessment balance, credits, and violation entries against current records.\n- Confirm that the reserve and insurance information matches our most recent budget, reserve study, and policy declarations.\n\nLimit the package to the unit being sold. Colorado's association-records statute lets us withhold records about other owners' units. It also requires us to withhold members' personal identification and account information, such as phone numbers, email addresses, and bank account details. Never include another owner's balance, violation history, or contact details in a resale package.\n\nMake the process repeatable:\n\n- Designate one recipient for resale requests, whether that is our manager or a named officer, and publish that contact.\n- Keep a dated log of each request, what we delivered, to whom, and the fee charged.\n- Keep a copy of every statement of unpaid assessments we issue. Colorado's records statute lists statements furnished under C.R.S. \u00a7 38-33.3-316(8) among the records our association must maintain.\n- Maintain a standing document set, and refresh it whenever the budget, rules, insurance, or reserve study changes.\n- Route requests involving pending litigation, an unresolved violation, or a disputed balance to counsel before responding.\n\nBoard members should confirm the current required contents, response deadline, and permitted fee for {state_abbr} associations with our manager or counsel. Revisit that checklist annually so our package stays current with the law and with our own records.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 500,
                 "search_terms_reference": [
@@ -95498,14 +95548,14 @@
             "ai_self_confidence": 0.5,
             "ai_self_confidence_reason": "The supplied excerpt is mainly Colorado's records statute, which references \u00a7 38-33.3-316(8), rather than the text of \u00a7 316(8) itself, so its deadline and binding-effect terms could not be verified.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:07:40-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95514,14 +95564,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9f4d754be56686ff9c09",
@@ -95587,14 +95642,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Secret-ballot, counting, proxy, co-owner, and ballot-rejection rules come directly from the supplied \u00a7 38-33.3-310 excerpt; double envelopes, observable counting, and record retention are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:08:09-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95603,14 +95658,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a7ea88385ee5afffcf14",
@@ -95642,8 +95702,8 @@
             "previous_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility for our board comes first from our {docs_abbrev} and bylaws. Common requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving simultaneously. Before we rely on any of them, confirm the requirement actually appears in our documents and that state law permits it; a qualification we merely assume exists will not survive a challenge.\n\nAssign one person \u2014 typically the secretary or an election committee \u2014 to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date, and to use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.\n\nHandle disqualification carefully. Notify the candidate in writing, identify the specific document or statutory provision relied on, and allow a real opportunity to cure where cure is possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation with the election file.\n\nBecause candidate eligibility is among the most contested aspects of association elections, we should confirm current {state} requirements on permitted qualifications, required notice, and any cure or reinstatement rights before rejecting a nomination. When the answer is close, ask counsel \u2014 seating a candidate we could have excluded is far less damaging than excluding one we should have seated.",
             "canonical_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility for our board comes first from our {docs_abbrev} and bylaws. Common requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving simultaneously. Before we rely on any of them, confirm the requirement actually appears in our documents and that state law permits it; a qualification we merely assume exists will not survive a challenge.\n\nAssign one person \u2014 typically the secretary or an election committee \u2014 to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date, and to use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.\n\nHandle disqualification carefully. Notify the candidate in writing, identify the specific document or statutory provision relied on, and allow a real opportunity to cure where cure is possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation with the election file.\n\nBecause candidate eligibility is among the most contested aspects of association elections, we should confirm current {state} requirements on permitted qualifications, required notice, and any cure or reinstatement rights before rejecting a nomination. When the answer is close, ask counsel \u2014 seating a candidate we could have excluded is far less damaging than excluding one we should have seated.",
             "superseded_record_id": "",
-            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nColorado law requires our bylaws to state the qualifications of executive board members, along with their powers, duties, terms of office, and the manner of electing and removing them (C.R.S. \u00a7 38-33.3-306(1)(c)). Our bylaws, read together with our declaration, are therefore the starting point.\n\nCommon requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving at once. Before we rely on any of them, confirm the requirement actually appears in our documents and is consistent with other Colorado law. A qualification we merely assume exists will not survive a challenge.\n\nAssign one person, typically the secretary or an election committee, to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date. That person should use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.\n\nHandle disqualification carefully. Notify the candidate in writing and cite the specific bylaw, declaration, or statutory provision relied on. Allow a real opportunity to cure where possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation in the election file.\n\nWhen the answer is close, ask counsel before rejecting a nomination. Seating a candidate we could have excluded is far less damaging than excluding one we should have seated.\n\n-",
-            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nColorado law requires our bylaws to state the qualifications of executive board members, along with their powers, duties, terms of office, and the manner of electing and removing them (C.R.S. \u00a7 38-33.3-306(1)(c)). Our bylaws, read together with our declaration, are therefore the starting point.\n\nCommon requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving at once. Before we rely on any of them, confirm the requirement actually appears in our documents and is consistent with other Colorado law. A qualification we merely assume exists will not survive a challenge.\n\nAssign one person, typically the secretary or an election committee, to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date. That person should use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.\n\nHandle disqualification carefully. Notify the candidate in writing and cite the specific bylaw, declaration, or statutory provision relied on. Allow a real opportunity to cure where possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation in the election file.\n\nWhen the answer is close, ask counsel before rejecting a nomination. Seating a candidate we could have excluded is far less damaging than excluding one we should have seated.\n\n-",
+            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nColorado law requires our bylaws to state the qualifications of executive board members, along with their powers, duties, terms of office, and the manner of electing and removing them (C.R.S. \u00a7 38-33.3-306(1)(c)). Our bylaws, read together with our declaration, are therefore the starting point.\n\nCommon requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving at once. Before we rely on any of them, confirm the requirement actually appears in our documents and is consistent with other Colorado law. A qualification we merely assume exists will not survive a challenge.\n\nAssign one person, typically the secretary or an election committee, to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date. That person should use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.\n\nHandle disqualification carefully. Notify the candidate in writing and cite the specific bylaw, declaration, or statutory provision relied on. Allow a real opportunity to cure where possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation in the election file.\n\nWhen the answer is close, ask counsel before rejecting a nomination. Seating a candidate we could have excluded is far less damaging than excluding one we should have seated.",
+            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nColorado law requires our bylaws to state the qualifications of executive board members, along with their powers, duties, terms of office, and the manner of electing and removing them (C.R.S. \u00a7 38-33.3-306(1)(c)). Our bylaws, read together with our declaration, are therefore the starting point.\n\nCommon requirements include being an owner of record, being current on assessments, or barring two co-owners of the same {dwelling_type} from serving at once. Before we rely on any of them, confirm the requirement actually appears in our documents and is consistent with other Colorado law. A qualification we merely assume exists will not survive a challenge.\n\nAssign one person, typically the secretary or an election committee, to verify eligibility against the ownership records and assessment ledger as of a stated cutoff date. That person should use the same records for every candidate. Inconsistent verification is a bigger risk than any single disputed nomination.\n\nHandle disqualification carefully. Notify the candidate in writing and cite the specific bylaw, declaration, or statutory provision relied on. Allow a real opportunity to cure where possible, such as paying a delinquent balance before ballots are prepared. Record the decision and its basis in the minutes, and keep the supporting documentation in the election file.\n\nWhen the answer is close, ask counsel before rejecting a nomination. Seating a candidate we could have excluded is far less damaging than excluding one we should have seated.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 300,
                 "search_terms_reference": [
@@ -95663,14 +95723,14 @@
             "ai_self_confidence": 0.55,
             "ai_self_confidence_reason": "The excerpt supports the bylaw-qualifications requirement under \u00a7 38-33.3-306(1)(c), but it does not contain the cited \u00a7 38-33.3-303(3)(a) text.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:08:24-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95679,14 +95739,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e487a4bce5f28a78eee1",
@@ -95740,14 +95805,14 @@
             "ai_self_confidence": 0.82,
             "ai_self_confidence_reason": "Counter qualifications, secret-ballot, anonymity, and good-faith rejection rules come directly from the supplied excerpt; duty-definition and retention points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:08:46-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95756,14 +95821,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e25a0bfad3bb1425da87",
@@ -95830,14 +95900,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory default thresholds, the start-of-meeting rule, and the co-owner rule come directly from the supplied excerpts, while ballot-counting and suspension points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:09:08-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95846,14 +95916,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_baa3c7dc860fd5f3ee91",
@@ -95906,14 +95981,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "The notice window, delivery, posting, email, and content requirements come directly from the supplied \u00a7 38-33.3-308(1) excerpt, but the nonprofit-act reference and the other election-specific dates rest on verification guidance rather than supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:09:34-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95922,14 +95997,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a570a624e7877cd05266",
@@ -95994,14 +96074,14 @@
             "ai_self_confidence": 0.82,
             "ai_self_confidence_reason": "Legal claims are limited to what the supplied \u00a7 38-33.3-124 excerpt directly states, and the other statutory citations were removed because no excerpts supported them.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:09:55-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96010,14 +96090,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_d8b1a2f268b3aafc500d",
@@ -96072,14 +96157,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The notice-and-hearing, reasonableness, and watering limits are directly supported by the excerpt, but the hearing details and ten-day interval are framed as best practice without excerpt support.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:10:11-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96088,14 +96173,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_12843fbde6645914f2a8",
@@ -96152,14 +96242,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpt directly supports the notice, hearing, reasonableness, and watering rules, while the other limits are framed as items to verify rather than asserted.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:10:29-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96168,14 +96258,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a5d14be20a1aa7b5b6ea",
@@ -96241,14 +96336,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim is drawn directly from the supplied \u00a7 38-33.3-124 excerpt, and unsupported citations to other sections were removed.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:10:43-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96257,14 +96352,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_24ee3c9eeb2202ac1a9d",
@@ -96318,14 +96418,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied \u00a7 7-128-401 excerpt directly supports the stated standards, reliance rules, and liability protection, and the limits are framed as practical guidance.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:11:17-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96334,14 +96434,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_03ae1ce84bd113b8399b",
@@ -96423,14 +96528,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Reliance and good-faith limits come directly from the supplied \u00a7 7-128-401 excerpt, while the scaling, bidding, and minutes guidance are presented as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:11:37-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96439,14 +96544,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a1c130ac8a027f095f54",
@@ -96490,8 +96600,8 @@
             "previous_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nConflicts arise more often than boards expect. A director whose company bids on our work, whose relative is in line for a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose unit is affected differently by a proposed rule all hold interests that need to be disclosed.\n\nDisclosure comes first, then abstention where impartiality could reasonably be questioned. Record both in the minutes. Several states and many governing documents prescribe a specific procedure for approving a transaction in which a director has an interest, including disclosure of the material facts and approval by the disinterested directors.\n\nTwo related obligations belong here. Confidential information learned as a director \u2014 member financial details, executive session discussion, legal advice \u2014 is not ours to use or repeat. And association funds, property, and staff time are for association purposes only. Confirm the conflict-of-interest procedures required by {state} law and by our {docs_abbrev} before approving any interested transaction.",
             "canonical_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nConflicts arise more often than boards expect. A director whose company bids on our work, whose relative is in line for a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose unit is affected differently by a proposed rule all hold interests that need to be disclosed.\n\nDisclosure comes first, then abstention where impartiality could reasonably be questioned. Record both in the minutes. Several states and many governing documents prescribe a specific procedure for approving a transaction in which a director has an interest, including disclosure of the material facts and approval by the disinterested directors.\n\nTwo related obligations belong here. Confidential information learned as a director \u2014 member financial details, executive session discussion, legal advice \u2014 is not ours to use or repeat. And association funds, property, and staff time are for association purposes only. Confirm the conflict-of-interest procedures required by {state} law and by our {docs_abbrev} before approving any interested transaction.",
             "superseded_record_id": "",
-            "recommended_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nC.R.S. \u00a7 38-33.3-310.5 applies Colorado's nonprofit conflict-of-interest statute, C.R.S. \u00a7 7-128-501, to our executive board. A \"conflicting interest transaction\" is any contract or financial relationship between the association and any of the following:\n\n- a director\n- a director's relative (spouse, descendant, ancestor, sibling, or a sibling's spouse or descendant)\n- an entity in which the director or relative is a director or officer or has a financial interest\n\nSuch a transaction is shielded from challenge only if one of three things is true:\n\n1. The material facts are disclosed and a majority of disinterested directors approves it in good faith.\n2. The voting members approve it after the same disclosure.\n3. It is fair to the association.\n\nInterested directors may still count toward a quorum.\n\nThe association may never lend money to a director or officer. \"Officer\" here includes our managing agent, attorney, or accountant. Anyone who assents to or participates in making such a loan is liable for it until it is repaid.\n\nOur practice is to disclose, step out of discussion and the vote, and record both in the minutes. We also follow any stricter procedure in our governing documents.\n\n-",
-            "accepted_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nC.R.S. \u00a7 38-33.3-310.5 applies Colorado's nonprofit conflict-of-interest statute, C.R.S. \u00a7 7-128-501, to our executive board. A \"conflicting interest transaction\" is any contract or financial relationship between the association and any of the following:\n\n- a director\n- a director's relative (spouse, descendant, ancestor, sibling, or a sibling's spouse or descendant)\n- an entity in which the director or relative is a director or officer or has a financial interest\n\nSuch a transaction is shielded from challenge only if one of three things is true:\n\n1. The material facts are disclosed and a majority of disinterested directors approves it in good faith.\n2. The voting members approve it after the same disclosure.\n3. It is fair to the association.\n\nInterested directors may still count toward a quorum.\n\nThe association may never lend money to a director or officer. \"Officer\" here includes our managing agent, attorney, or accountant. Anyone who assents to or participates in making such a loan is liable for it until it is repaid.\n\nOur practice is to disclose, step out of discussion and the vote, and record both in the minutes. We also follow any stricter procedure in our governing documents.\n\n-",
+            "recommended_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nC.R.S. \u00a7 38-33.3-310.5 applies Colorado's nonprofit conflict-of-interest statute, C.R.S. \u00a7 7-128-501, to our executive board. A \"conflicting interest transaction\" is any contract or financial relationship between the association and any of the following:\n\n- a director\n- a director's relative (spouse, descendant, ancestor, sibling, or a sibling's spouse or descendant)\n- an entity in which the director or relative is a director or officer or has a financial interest\n\nSuch a transaction is shielded from challenge only if one of three things is true:\n\n1. The material facts are disclosed and a majority of disinterested directors approves it in good faith.\n2. The voting members approve it after the same disclosure.\n3. It is fair to the association.\n\nInterested directors may still count toward a quorum.\n\nThe association may never lend money to a director or officer. \"Officer\" here includes our managing agent, attorney, or accountant. Anyone who assents to or participates in making such a loan is liable for it until it is repaid.\n\nOur practice is to disclose, step out of discussion and the vote, and record both in the minutes. We also follow any stricter procedure in our governing documents.",
+            "accepted_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nC.R.S. \u00a7 38-33.3-310.5 applies Colorado's nonprofit conflict-of-interest statute, C.R.S. \u00a7 7-128-501, to our executive board. A \"conflicting interest transaction\" is any contract or financial relationship between the association and any of the following:\n\n- a director\n- a director's relative (spouse, descendant, ancestor, sibling, or a sibling's spouse or descendant)\n- an entity in which the director or relative is a director or officer or has a financial interest\n\nSuch a transaction is shielded from challenge only if one of three things is true:\n\n1. The material facts are disclosed and a majority of disinterested directors approves it in good faith.\n2. The voting members approve it after the same disclosure.\n3. It is fair to the association.\n\nInterested directors may still count toward a quorum.\n\nThe association may never lend money to a director or officer. \"Officer\" here includes our managing agent, attorney, or accountant. Anyone who assents to or participates in making such a loan is liable for it until it is repaid.\n\nOur practice is to disclose, step out of discussion and the vote, and record both in the minutes. We also follow any stricter procedure in our governing documents.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 200,
                 "search_terms_reference": [
@@ -96514,14 +96624,14 @@
             "ai_self_confidence": 0.9,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied text of C.R.S. \u00a7\u00a7 38-33.3-310.5 and 7-128-501; abstention is framed as practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:12:12-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96530,14 +96640,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4d7006cef1be5deaa2a1",
@@ -96590,14 +96705,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Statutory claims track the supplied \u00a7 7-128-402 excerpt directly. Remaining steps are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:12:51-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96606,14 +96721,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9c0bf9fb970d0f487a3c",
@@ -96671,8 +96791,8 @@
             "previous_text": "Every director owes our association a duty of care: act in good faith, in a manner reasonably believed to be in the association's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry before voting.\n\nIn practice that is a short list of habits: read the packet before the meeting; ask the question you are unsure about rather than deferring to the most confident voice in the room; know our budget and reserve position well enough to spot an unaffordable proposal; and attend consistently, since a director who misses most meetings cannot exercise informed judgment.\n\nThe standard is objective \u2014 good intentions alone do not satisfy it \u2014 but it does not demand expertise. We are diligent volunteers, not engineers or attorneys, so reasonable reliance on qualified professionals is part of meeting the standard, not an admission of inadequacy. Our minutes should show what the board reviewed before any significant vote.",
             "canonical_text": "Every director owes our association a duty of care: act in good faith, in a manner reasonably believed to be in the association's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry before voting.\n\nIn practice that is a short list of habits: read the packet before the meeting; ask the question you are unsure about rather than deferring to the most confident voice in the room; know our budget and reserve position well enough to spot an unaffordable proposal; and attend consistently, since a director who misses most meetings cannot exercise informed judgment.\n\nThe standard is objective \u2014 good intentions alone do not satisfy it \u2014 but it does not demand expertise. We are diligent volunteers, not engineers or attorneys, so reasonable reliance on qualified professionals is part of meeting the standard, not an admission of inadequacy. Our minutes should show what the board reviewed before any significant vote.",
             "superseded_record_id": "",
-            "recommended_text": "Colorado's nonprofit corporation law (C.R.S. \u00a7 7-128-401) requires each director, including when serving on a board committee, to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests.\n\nIn practice, that means a few habits. Read the packet before the meeting. Ask questions rather than deferring to the most confident voice. Know our budget and reserves well enough to spot an unaffordable proposal. Attend consistently.\n\nThe standard does not demand expertise. Directors may rely on reports from officers, employees, attorneys, accountants, other qualified professionals, and board committees they reasonably believe are competent. That reliance is not in good faith if a director knows something that makes it unwarranted.\n\nA director who meets this standard is not personally liable to the association or its members for board actions or omissions. Our minutes should show what the board reviewed before each significant vote.\n\n-",
-            "accepted_text": "Colorado's nonprofit corporation law (C.R.S. \u00a7 7-128-401) requires each director, including when serving on a board committee, to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests.\n\nIn practice, that means a few habits. Read the packet before the meeting. Ask questions rather than deferring to the most confident voice. Know our budget and reserves well enough to spot an unaffordable proposal. Attend consistently.\n\nThe standard does not demand expertise. Directors may rely on reports from officers, employees, attorneys, accountants, other qualified professionals, and board committees they reasonably believe are competent. That reliance is not in good faith if a director knows something that makes it unwarranted.\n\nA director who meets this standard is not personally liable to the association or its members for board actions or omissions. Our minutes should show what the board reviewed before each significant vote.\n\n-",
+            "recommended_text": "Colorado's nonprofit corporation law (C.R.S. \u00a7 7-128-401) requires each director, including when serving on a board committee, to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests.\n\nIn practice, that means a few habits. Read the packet before the meeting. Ask questions rather than deferring to the most confident voice. Know our budget and reserves well enough to spot an unaffordable proposal. Attend consistently.\n\nThe standard does not demand expertise. Directors may rely on reports from officers, employees, attorneys, accountants, other qualified professionals, and board committees they reasonably believe are competent. That reliance is not in good faith if a director knows something that makes it unwarranted.\n\nA director who meets this standard is not personally liable to the association or its members for board actions or omissions. Our minutes should show what the board reviewed before each significant vote.",
+            "accepted_text": "Colorado's nonprofit corporation law (C.R.S. \u00a7 7-128-401) requires each director, including when serving on a board committee, to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests.\n\nIn practice, that means a few habits. Read the packet before the meeting. Ask questions rather than deferring to the most confident voice. Know our budget and reserves well enough to spot an unaffordable proposal. Attend consistently.\n\nThe standard does not demand expertise. Directors may rely on reports from officers, employees, attorneys, accountants, other qualified professionals, and board committees they reasonably believe are competent. That reliance is not in good faith if a director knows something that makes it unwarranted.\n\nA director who meets this standard is not personally liable to the association or its members for board actions or omissions. Our minutes should show what the board reviewed before each significant vote.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 150,
                 "search_terms_reference": [
@@ -96695,14 +96815,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Every legal claim comes from the supplied \u00a7 7-128-401 text, but the CCIOA excerpt did not include \u00a7 38-33.3-303(1), so its link to the nonprofit standard was not relied on.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:13:18-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96711,14 +96831,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a084de036c8475c9af9d",
@@ -96789,14 +96914,14 @@
             "ai_self_confidence": 0.55,
             "ai_self_confidence_reason": "The excerpt confirms subsection (3) and the start of (4)(a), but it is truncated, so the remaining categories, announcement, adoption, and minutes provisions rely partly on general knowledge of the statute.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:13:41-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96805,14 +96930,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_82a58296faa8b6fc383b",
@@ -96887,14 +97017,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The attendance, representative, speaking-before-vote, time-limit, opposing-views, and executive-session claims all track the supplied \u00a7 38-33.3-308 excerpt directly; the agenda-deferral and rules-adoption guidance is framed as practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:14:00-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96903,14 +97033,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_d0deca4b2cbecb9cf5ae",
@@ -96965,14 +97100,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The inspection and withholding rules are directly supported by the excerpt, but the subsection expressly listing minutes as required records was not included.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:14:25-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -96981,14 +97116,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_919a6fbe9c0880feaafc",
@@ -97071,14 +97211,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Statutory claims track the supplied \u00a7 38-33.3-308 excerpt; emergency-meeting and board-notice guidance is framed as best practice since the excerpt does not address it.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:14:47-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97087,14 +97227,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_2f09b838ac67e64e7e44",
@@ -97166,14 +97311,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "Notice, open-meeting, comment, executive-session, and telecommunication claims track the supplied excerpts, but the \u00a7 38-33.3-308(4) list is truncated and the recording guidance is best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:15:25-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97182,14 +97327,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_0df42848a6d8d5c12bfa",
@@ -97243,14 +97393,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the reserve study record and owner inspection rules, but it does not show subsection (2)(d) itself, and the funding and resale disclosure guidance rests on best practice rather than the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:15:40-07:00",
+            "reviewed_at": "2026-10-05T13:03:33-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97259,14 +97409,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:03:34-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_208ec8d92bbd0ca2cb7f",
@@ -97323,14 +97478,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt covers payment plans and foreclosure, not \u00a7 38-33.3-209.5(1)(b)(IX), so the reserve-policy description relies on general knowledge of Colorado law.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:16:02-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97339,14 +97494,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6307f44ba639b09cb264",
@@ -97402,14 +97562,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt covers payment plans rather than reserve studies, so the reserve-policy guidance is framed as best practice and rests on general knowledge, not the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:16:21-07:00",
+            "reviewed_at": "2026-10-05T13:05:59-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97418,14 +97578,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c5a51db297382d185d88",
@@ -97469,8 +97634,8 @@
             "previous_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "canonical_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "superseded_record_id": "",
-            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. We use the same notice-comment-vote sequence whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Under the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-302(1)(a) allows our association to adopt and amend rules and regulations, subject to our declaration. Our {docs_abbrev} and bylaws still determine which subjects the board may regulate by rule. Board action alone cannot adopt a rule on a subject the recorded {docs_abbrev} reserve to themselves. That change requires an amendment approved by owners as our documents specify.\n\nAs best practice, a rule should also:\n\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- be applied uniformly to similarly situated owners\n\nAny proposed rule touching signs, flags, speech, or assembly deserves counsel's review before the board votes.\n\n*Follow our written procedure.* C.R.S. \u00a7 38-33.3-209.5 requires Colorado associations to adopt written responsible governance policies, including a policy on how we adopt and amend policies, procedures, and rules. The board should follow that policy every time and update it if it no longer matches how we operate. As best practice, the board should:\n\n- give owners advance written notice of the proposed rule; a 30-day comment period is a common benchmark\n- consider owner comments genuinely\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule prospectively, not to past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nThese steps matter at enforcement time. Section 38-33.3-302(1)(k) permits reasonable fines for rule violations only after notice and an opportunity to be heard. A rule adopted by a clean, documented process makes that hearing far easier to defend.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n\n-",
-            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. We use the same notice-comment-vote sequence whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Under the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-302(1)(a) allows our association to adopt and amend rules and regulations, subject to our declaration. Our {docs_abbrev} and bylaws still determine which subjects the board may regulate by rule. Board action alone cannot adopt a rule on a subject the recorded {docs_abbrev} reserve to themselves. That change requires an amendment approved by owners as our documents specify.\n\nAs best practice, a rule should also:\n\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- be applied uniformly to similarly situated owners\n\nAny proposed rule touching signs, flags, speech, or assembly deserves counsel's review before the board votes.\n\n*Follow our written procedure.* C.R.S. \u00a7 38-33.3-209.5 requires Colorado associations to adopt written responsible governance policies, including a policy on how we adopt and amend policies, procedures, and rules. The board should follow that policy every time and update it if it no longer matches how we operate. As best practice, the board should:\n\n- give owners advance written notice of the proposed rule; a 30-day comment period is a common benchmark\n- consider owner comments genuinely\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule prospectively, not to past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nThese steps matter at enforcement time. Section 38-33.3-302(1)(k) permits reasonable fines for rule violations only after notice and an opportunity to be heard. A rule adopted by a clean, documented process makes that hearing far easier to defend.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n\n-",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. We use the same notice-comment-vote sequence whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Under the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-302(1)(a) allows our association to adopt and amend rules and regulations, subject to our declaration. Our {docs_abbrev} and bylaws still determine which subjects the board may regulate by rule. Board action alone cannot adopt a rule on a subject the recorded {docs_abbrev} reserve to themselves. That change requires an amendment approved by owners as our documents specify.\n\nAs best practice, a rule should also:\n\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- be applied uniformly to similarly situated owners\n\nAny proposed rule touching signs, flags, speech, or assembly deserves counsel's review before the board votes.\n\n*Follow our written procedure.* C.R.S. \u00a7 38-33.3-209.5 requires Colorado associations to adopt written responsible governance policies, including a policy on how we adopt and amend policies, procedures, and rules. The board should follow that policy every time and update it if it no longer matches how we operate. As best practice, the board should:\n\n- give owners advance written notice of the proposed rule; a 30-day comment period is a common benchmark\n- consider owner comments genuinely\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule prospectively, not to past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nThese steps matter at enforcement time. Section 38-33.3-302(1)(k) permits reasonable fines for rule violations only after notice and an opportunity to be heard. A rule adopted by a clean, documented process makes that hearing far easier to defend.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. We use the same notice-comment-vote sequence whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Under the Colorado Common Interest Ownership Act (CCIOA), C.R.S. \u00a7 38-33.3-302(1)(a) allows our association to adopt and amend rules and regulations, subject to our declaration. Our {docs_abbrev} and bylaws still determine which subjects the board may regulate by rule. Board action alone cannot adopt a rule on a subject the recorded {docs_abbrev} reserve to themselves. That change requires an amendment approved by owners as our documents specify.\n\nAs best practice, a rule should also:\n\n- be consistent with our governing documents and applicable law\n- be reasonably related to a legitimate association purpose\n- be applied uniformly to similarly situated owners\n\nAny proposed rule touching signs, flags, speech, or assembly deserves counsel's review before the board votes.\n\n*Follow our written procedure.* C.R.S. \u00a7 38-33.3-209.5 requires Colorado associations to adopt written responsible governance policies, including a policy on how we adopt and amend policies, procedures, and rules. The board should follow that policy every time and update it if it no longer matches how we operate. As best practice, the board should:\n\n- give owners advance written notice of the proposed rule; a 30-day comment period is a common benchmark\n- consider owner comments genuinely\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule prospectively, not to past conduct. Publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nThese steps matter at enforcement time. Section 38-33.3-302(1)(k) permits reasonable fines for rule violations only after notice and an opportunity to be heard. A rule adopted by a clean, documented process makes that hearing far easier to defend.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "adopt amend or repeal rules",
@@ -97491,14 +97656,14 @@
             "ai_self_confidence": 0.55,
             "ai_self_confidence_reason": "The \u00a7 38-33.3-302 excerpt directly supports rulemaking and fine authority, but the supplied \u00a7 209.5 excerpt does not show subsection (1)(b)(VII), so the governance-policy point relies on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:16:38-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97507,14 +97672,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bb74f09da6ddf59b1faf",
@@ -97568,14 +97738,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supports the \u00a7 38-33.3-302(1)(k) fine and hearing requirements but cuts off before the cited subsection (3)(b), so the uniform-enforcement points rest on best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:16:52-07:00",
+            "reviewed_at": "2026-10-05T13:06:18-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -97584,14 +97754,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T13:06:32-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-04T21:16:52-07:00",

@@ -18,5 +18,15 @@
             "role": "author"
         },
         "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "reserves/study_requirement": {
+        "sources_signature": "72586200695940ed30d1a8d2fa1be003bea6c5bddd59622fd61f21e5613aee78",
+        "approved_at": "2026-10-05T13:05:59-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
     }
 }

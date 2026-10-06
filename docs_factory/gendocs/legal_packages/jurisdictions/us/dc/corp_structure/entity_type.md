@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(hasText(assn_type, "ondo"), "Under D.C. Code § 42-1903.01, our recorded bylaws provide for self-government by an association of all unit owners and set our board's powers, size, and terms. The Act permits incorporation but does not require it. ", "")}We are {ifThenElse(incorporated, "incorporated as a nonprofit corporation, so our governing documents and nonprofit corporation law guide how we operate", "not incorporated, so our governing documents and other applicable law guide how we operate")}.
+
+As best practice, our {num_directors} directors act only as a board, in properly noticed meetings. Each director exercises care, loyalty, and good faith toward the association and sets personal preferences aside.
+
+We keep our entity in good order: {ifThen(incorporated, "file required periodic reports, maintain a registered agent, ")}record accurate minutes of every board and membership meeting, hold funds in association-titled accounts, and sign contracts in the association's name rather than any individual's.

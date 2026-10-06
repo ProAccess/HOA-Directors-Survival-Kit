@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy, in this order of precedence: Illinois law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, and our operating rules. A provision lower on that list cannot override one above it.
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, we need an amendment approved by the owner vote our documents require. Under 765 ILCS 160/1-20(a), that amendment is valid only once recorded. It takes effect when recorded unless it states another date. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.

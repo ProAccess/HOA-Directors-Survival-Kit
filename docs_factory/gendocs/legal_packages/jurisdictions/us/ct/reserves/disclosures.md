@@ -5,11 +5,12 @@ In Connecticut, resale disclosure has a legal minimum. Under Conn. Gen. Stat. §
 - The amount of any reserves for capital expenditures.
 - Any capital expenditures over $1,000 that the board has approved for the current and next fiscal year.
 - The current operating budget.
-- The regular assessment, plus any unpaid common expense or special assessment the seller currently owes.
-- The number of owners at least 60 days behind on common charges, as of a date within 60 days of the certificate.
+- The periodic common expense assessment, plus any unpaid common expense or special assessment currently due from the seller.
+- The number of units whose owners are at least 60 days behind on common charges, as of a specified date within 60 days of the certificate.
+- The number of foreclosure actions we brought in the past twelve months, and the number pending as of a specified date within 60 days of the certificate.
 - The most recent fiscal period, within the past five years, for which an independent CPA reported on our financial statements. The certificate must also say whether that report was a compilation, review, or audit.
 
-Different rules apply to sales that require a public offering statement and to certain exempt transfers. The legal duty falls on the seller, but sellers and buyers rely on us for these figures. We should keep them current and ready to issue.
+This requirement does not apply to sales that require a public offering statement, or to transfers exempt under § 47-262(b). The legal duty falls on the seller, but sellers and buyers rely on us for these figures. We should keep them current and ready to issue.
 
 Go beyond the minimum. The statute requires the reserve balance, not a funding analysis. As best practice, we should also summarize the reserve study. That summary should cover the major components, their remaining useful life and replacement cost, the percentage funded, and our plan for closing any gap.
 

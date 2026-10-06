@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/id",
     "jurisdiction_label": "United States \u2014 Idaho",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-09-30T15:10:00-07:00",
+    "last_verified": "2026-10-05T14:57:47-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Idaho Code \u00a7 55-3204A(2) (Homeowner's Association Act, Title 55, Ch. 32)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204a/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d02211c1b08df7d85684725c6cfa93d3e606f4806798a0e7e7a4c0ae05b14c6",
             "notes": "Subsection (2) says the declarant keeps architectural review authority during the period of declarant control unless the declaration says otherwise. The section applies only to homeowner's associations formed after July 1, 2025. I found no general Idaho statute that creates architectural approval authority, sets review procedures, or sets timelines. For other associations, that authority comes from the declaration or CC&Rs. The official section page search snippet showed subsection (1) text. I read subsection (2) on the legislature's chapter PDF, and the search snippet of the section page cut off before it. I did not open the page in full. Idaho Code \u00a7 55-3204 separately provides that board rules may not expand the restrictive covenants as they apply to a member's property. I did not retrieve that text from the official site, so I am not relying on it.",
@@ -97,8 +97,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204(3)(d) (Homeowner's Association Act, Title 55, Ch. 32)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "The search snippet of the official page shows \u00a7 55-3204(3)(d) requires every homeowner's association, incorporated or not, to set assessment amounts under its governing documents. If the documents are silent, the association needs approval from a majority of members. Subsection (7)(e), in the snippet, says no fee or assessment may be increased unless a majority of all members vote for it. Only the page snippet was available, not the full section, and the snippet does not show a notice requirement for assessments. Related provisions I did not retrieve in full: \u00a7 55-3205 (assessment-account statement and disclosures) and \u00a7 55-3207 (liens). For condominiums, the Condominium Property Act, \u00a7 55-1505(1)(m), requires the declaration to provide a method for notice and levy of assessments. Bill H0963 (2026) proposes amending \u00a7 55-3204. The bill is not law of record and I did not treat it as the source.",
@@ -186,8 +186,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204 (Homeowner's Association Act, Title 55, Ch. 32) \u2013 administration of an incorporated or unincorporated homeowner's association",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "The section page I retrieved is 55-3204, the administration section. Its search snippet showed only the subsection (3) lead-in: all homeowner's associations, incorporated or not, shall do certain things. It did not show the assessment-setting paragraph. The chapter PDF showed a provision that no fees or assessments may be increased unless a majority of all members vote in favor. It also showed a 'method of adopting and amending fees' item. I did not confirm which subsection holds each item, and I did not see the assessment-setting paragraph in the current code text. The 2022 bill text (H0703) and secondary sources describe it this way: assessment amounts are set under the governing documents, and if those are silent, a majority of members must approve. In the bill text, the majority-vote-for-increases rule applies to unincorporated associations; secondary sources say the same, and the chapter PDF snippet did not show that limit. One secondary source says Idaho has no percentage cap on increases, no budget-ratification mechanism and no reserve-study mandate. I treated that as background only. Condominiums are covered separately by the Condominium Property Act (Idaho Code ch. 15, title 55), which I did not retrieve. Idaho Code \u00a7 55-3207 covers assessment liens and common-area maintenance assessments, but I did not retrieve its text. It is not the main authority for this topic.",
@@ -361,8 +361,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3203(7)(a) (Homeowner's Association Act, Title 55, Ch. 32)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3203/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "94b3ca374507ca12ea904fe096a257564b0d7d0d96fd2e8295c09fc0a3161701",
             "notes": "Section 55-3203(7)(a) defines a homeowner's association as any incorporated or unincorporated residential association. Membership must be based on owning an interest in real property. The association must also have authority under recorded governing documents to assess and record liens. So Idaho recognizes both incorporated and unincorporated forms. The retrieved pages show no provision requiring a specific entity type, such as a mutual benefit or nonprofit corporation. The pages also do not classify associations into those categories. For condominiums, Idaho Code \u00a7 55-1506 (https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch15/sect55-1506/) addresses an association formed as a domestic corporation. The corporation's articles must be consistent with the Condominium Property Act, and its members or stockholders must be and remain all the condominium owners. That section is the condo-specific provision, and I retrieved only part of its text. I did not retrieve the Idaho Nonprofit Corporation Act (Title 30, Ch. 30) from an official source. Secondary sources say most Idaho HOAs are organized under it, but I did not verify that against the statute.",
@@ -450,8 +450,8 @@
         {
             "citation": "Idaho Code \u00a7 55-1506 (Condominium Property Act) \u2014 Administration \u2014 By-laws \u2014 Articles of incorporation \u2014 Recordation required to modify or amend",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch15/sect55-1506/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "4ed246ef7c33d46aae138cef9cc3c947ee1b99e67b6f1f0cfe845cc224a7ece2",
             "notes": "Idaho has no general HOA act and no statute I found that sets a full priority order of statutes, CC&Rs, bylaws and rules. The Condominium Property Act covers condominiums only. Section 55-1506 says project administration is governed by bylaws, which may be in the declaration or recorded separately. If a corporation is the management body, its articles must be consistent with the Act, and the administration is subject to corporate law. Amendments to the declaration, articles or recorded bylaws are not effective until recorded. Section 55-1505(2)(q) allows declaration provisions 'not inconsistent with this act', which implies the statute outranks the declaration. The text of 55-1505 was only partly shown in the search results. Section 55-1527 applies state and local plat, recording, subdivision and zoning laws to condominiums except where inconsistent with the Act. I did not find an express provision ranking bylaws, rules and the declaration against one another. I also did not find a general Idaho HOA statute for non-condominium planned communities.",
@@ -538,8 +538,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3205 (Disclosure of Fees and Financial Disclosures), Homeowner's Association Act, Title 55, Chapter 32",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3205/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "69a83f41e2afb3a16cb6cfb08aa01cd573888062c11e8e9b8a44f46be4e38a2d",
             "notes": "The retrieved section page and chapter PDF show these duties. (1) The association must give a member a statement of the member's assessment account within 5 business days of a written request. (3) It must give a member an updated financial disclosure within 10 business days of a request. (4) Within 60 days of fiscal year-end, it must give all members an updated and reconciled financial disclosure for the year. (5) Other records and reports duties come from the Idaho nonprofit corporation act, part 11, chapter 30, title 30 (see definition in \u00a7 55-3203(5)). The retrieved text of the section page was partial, so the exact wording of subsection (2) and the annual fee-disclosure provision was not confirmed. A 2025 bill (H0361) proposed amending this section. I did not confirm whether it was enacted, and the codified page shows the current text. I did not address resale disclosures.",
@@ -625,8 +625,8 @@
         {
             "citation": "Idaho Code \u00a7 55-1528 (Condominium Property Act) \u2013 Statement of account; disclosure of fees",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch15/sect55-1528/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "11d3f11e7acdb5c841801bc99f20d273e4049e97c30039da4b5750270076ef11",
             "notes": "Idaho has no full resale-certificate or resale-disclosure-package statute in what I retrieved. Section 55-1528 is the closest provision I found for condominiums. The management body must give a unit owner or the owner's agent a statement of account within 5 business days of a request. The statement must show the annual charges, their due dates, and any unpaid assessments. The management body is bound by those amounts, and charging a fee for the statement violates the Idaho consumer protection act. By January 1 each year, the management body must also give owners a disclosure of the fees that will be charged on a transfer of ownership of a unit. The section does not require delivery of governing documents, financials, or litigation and violation statements. It does not give a purchaser a right to cancel. Section 55-1507(h) (bylaws content) repeats the statement-of-account duty. Section 55-1528 covers condominiums only. A 2023 bill (H0157) suggests a parallel duty for homeowner's associations, but I did not retrieve the codified section for it, so I cannot confirm it or cite it. Section 55-115 was repealed and replaced by \u00a7 55-3211, which covers prohibited conduct, not resale.",
@@ -713,8 +713,8 @@
         {
             "citation": "Idaho Code \u00a7 30-30-508 (Idaho Nonprofit Corporation Act: action by mailed written ballot or absentee ballot)",
             "url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "ab8402473e1ded6e6c6433e1587103b2ecd25b3c51bf552e4c089b1dc35656ff",
             "notes": "I could not retrieve a page showing the text of \u00a7 30-30-508. The Justia Part 5 index lists the section title, and the legislature's chapter PDF turned up in search, but its snippet did not show \u00a7 30-30-508. The URL above is the whole-chapter PDF, not a single-section page. The Idaho Homeowner's Association Act (Title 55, Ch. 32) has no secret-ballot, double-envelope or mail-ballot rule. Its related voting provision, \u00a7 55-3204B, covers only proxies (no owner may hold more than 50% of total votes) and board membership. \u00a7 55-3204(6) applies only \u00a7\u00a7 30-30-502 and 30-30-608 of the nonprofit act to all HOAs, so the mail-ballot section would apply to incorporated HOAs through the nonprofit act, not through the HOA Act. An Idaho State Bar article says the nonprofit act allows electronic ballots if the board authorizes them. I found no Idaho requirement for a secret ballot or double envelope. The text of \u00a7 30-30-508 should be checked on the official section page before relying on it.",
@@ -811,8 +811,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204B (Restrictions on Board Membership \u2014 Proxy Votes), Homeowner's Association Act, Title 55, Chapter 32",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204B/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "6a42eb95961718f168a4c27c6a8186dedd5ef346a23e7e1288036df8b9f8db8b",
             "notes": "Section 55-3204B is the only Idaho HOA Act provision I found that limits who may serve on a board. Except during declarant control, only one owner per lot may serve on the board at the same time. A person also may not serve if they share a primary-residence household with another board member. Subsection (3) says the household rule does not apply to associations with fewer than 20 residences or during the declarant control period. I found nothing in the Act on felony disqualification, term limits, self-nomination, or other general candidate qualifications. I did not retrieve the Condominium Property Act (Ch. 15) or the Nonprofit Corporation Act (Title 30, Ch. 30) text, so I cannot rule out other eligibility rules there. The HB 361 (2025) session law is not the source. The codified section is cited. The Justia 2025 code lists 55-3204B but I did not open its section page.",
@@ -899,8 +899,8 @@
         {
             "citation": "Idaho Code \u00a7 30-30-511 (Idaho Nonprofit Corporation Act, Quorum requirements)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch30/sect30-30-511/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "d137158aa72489141bfe81f818581ac1b7b93afce1c113e2c48a2a60b75816e2",
             "notes": "Section 30-30-511(1) sets the default member quorum at 10% of the votes entitled to be cast on a matter. The quorum can be met in person, by proxy, by mailed written ballot, by absentee ballot, or by remote communication if the board authorizes it. The articles or bylaws can set a higher or lower quorum. Subsection (4) says that unless one-third or more of the voting power is present, an annual or regular meeting can vote only on matters described in the meeting notice. This applies to HOAs organized as nonprofit corporations. The Homeowner's Association Act (Idaho Code 55-3204) applies the Nonprofit Act (30-30-501 and 30-30-505) to HOA meetings only for notice. It sets no quorum rule of its own, so unincorporated HOAs have no statutory quorum figure. For condominiums, \u00a7 55-1507(b) requires the bylaws to state the quorum if it is other than a majority of unit owners. Neither statute separately sets a quorum for director elections. The Justia page is a code-publisher copy of the same section.",
@@ -993,8 +993,8 @@
         {
             "citation": "Idaho Code \u00a7 30-30-505 (Idaho Nonprofit Corporation Act, notice of member meetings), made applicable to homeowner's associations by Idaho Code \u00a7 55-3204(3)(b)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch30/sect30-30-505/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "684187412290ab7c108298d03fa50d46b8335dc2daef033cfdb438831b624eef",
             "notes": "Idaho's Homeowner's Association Act (Title 55, ch. 32) has no election-specific notice or preparation timeline. That means nothing on candidate nominations, a second notice of election, ballot receipt deadlines, or candidate lists. Section 55-3204(3)(b) (https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/) makes HOAs subject to \u00a7\u00a7 30-30-501 and 30-30-505 for notice of meetings. Section 30-30-505(3)(a) treats notice as fair and reasonable if members are told the place, date and time of each annual, regular and special meeting. That notice must go out at least 10 days before the meeting if sent by first class or registered mail, or at least 30 days before if sent by other means. In either case it can be no more than 60 days before. So this is a general meeting-notice rule that would cover a meeting where directors are elected, not an election procedure. Board election mechanics are otherwise left to the governing documents.",
@@ -1087,8 +1087,8 @@
         {
             "citation": "Idaho Code \u00a7 30-30-505",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch30/sect30-30-505/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "684187412290ab7c108298d03fa50d46b8335dc2daef033cfdb438831b624eef",
             "notes": "Split on 2026-09-30 from: Idaho Code \u00a7 30-30-505 (Idaho Nonprofit Corporation Act, notice of member meetings), made applicable to homeowner's associations by Idaho Code \u00a7 55-3204(3)(b) \u2014 Idaho's Homeowner's Association Act (Title 55, ch. 32) has no election-specific notice or preparation timeline. That means nothing on candidate nominations, a second notice of election, ballot receipt deadlines, or candidate lists. Section 55-3204(3)(b) (https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/) makes HOAs subject to \u00a7\u00a7 30-30-501 and 30-30-505 for notice of meetings. Section 30-30-505(3)(a) treats notice as fair and reasonable if members are told the place, date and time of each annual, regular and special meeting. That notice must go out at least 10 days before the meeting if sent by first class or registered mail, or at least 30 days before if sent by other means. In either case it can be no more than 60 days before. So this is a general meeting-notice rule that would cover a meeting where directors are elected, not an election procedure. Board election mechanics are otherwise left to the governing documents.",
@@ -1173,8 +1173,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3206 (Homeowner's Association Act, Title 55, Chapter 32) \u2014 Violations; due process and notice; limitation on fines; attorney's fees",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3206/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "11768e28a6a9db244399e01dd475a5678e62d974dbe62d4b423a4ad58cf35ec5",
             "notes": "The section page shows that a fine needs clear authority in the covenants and restrictions. It also needs a majority board vote. No fine may be imposed if the member starts resolving the violation before the meeting and keeps addressing it in good faith. Attorney's fees cannot be assessed until the section's requirements are met. The search snippet of the section page cut off the notice language. The chapter PDF snippet says written notice must be given at least 30 days before the meeting at which the fine vote is held, by personal service or certified mail. The statute requires notice, a board vote and a cure right. The snippets I retrieved do not show a right to present a defense at a hearing or a written-decision requirement. Former \u00a7 55-115 was repealed and replaced by this chapter, per 2022 H0703 and a secondary source. A 2025 bill (H0361) amended Chapter 32. I did not confirm that the current text of \u00a7 55-3206 is unchanged, and I did not retrieve a subsection-by-subsection view of the section.",
@@ -1260,8 +1260,8 @@
         {
             "citation": "Idaho Code \u00a7 30-30-618 (Idaho Nonprofit Corporation Act, General standards for directors)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch30/sect30-30-618/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "ff7f30832282d5bfe4ba6c1e0da3f2a9d0cf4faf1c4145585cac1aad386b9cba",
             "notes": "The retrieved official page shows three things. Subsection (1) requires a director to act in good faith, with the care an ordinarily prudent person in a like position would exercise, and in a manner the director reasonably believes is in the corporation's best interests. Subsection (2) lets a director rely on information, opinions, reports or statements from officers or employees, counsel or accountants, and board committees. Subsection (3) begins a limit on good faith (\"A director is not acting in good faith if the director has...\"), but my search snippet cut off before the rest of that sentence, so I could not read the full text. The section sets the standard of conduct and the reliance protection. It does not use the phrase 'business judgment rule' and does not codify a presumption in favor of board decisions, so I rated governs_topic 'partial'. I did not retrieve any provision of the Idaho HOA Act (Title 55, Ch. 31) that addresses this. Only the Part 6 index and this section page were checked. Section 30-30-1004 (seen in snippets only) limits how far the articles or bylaws can set different standards of conduct from those in \u00a7\u00a7 30-30-618 and 30-30-623.",
@@ -1437,8 +1437,8 @@
         {
             "citation": "Idaho Code \u00a7 6-1605 (Limitation on liability of volunteers, officers and directors of nonprofit corporations and organizations and trustees of charitable trusts)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title6/t6ch16/sect6-1605/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e97b25feb73491403fd5e3c2f5a21d87705412c7133ccb6698157aec9ea2eaa",
             "notes": "Section 6-1605 gives uncompensated officers, directors and volunteers of nonprofit corporations personal immunity from civil liability. The immunity applies only to conduct within the course and scope of their duties and at the direction of the organization. It does not cover willful or wanton conduct, fraud, intentional breach of fiduciary duty or duty of loyalty, bad-faith acts, improper personal benefit, or motor-vehicle damages. It also does not apply to the extent a liability insurance policy covers the conduct. That carve-out is the only D&O/insurance link I saw, and I did not see any statutory requirement to buy D&O insurance. Paid directors are not covered, and the statute does not mention homeowners associations by name. Related provisions in the Idaho Nonprofit Corporation Act (Title 30, ch. 30) are \u00a7 30-30-618 (director standards of conduct) and \u00a7 30-30-626 (indemnification). I retrieved only a snippet of \u00a7 30-30-626 and did not read it in full. An Idaho State Bar post describes a reform of the Nonprofit Corporation Act that adds a new section on standards of liability for directors. I did not find that section in the codified text I retrieved, so I can't say whether it is now in force. Check for it before relying on \u00a7 6-1605 alone.",
@@ -1531,8 +1531,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204(2) (Homeowner's Association Act, Title 55, Chapter 32)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "Subsection (1) says board meetings must be open to members and their designated representatives. Subsection (2) allows an executive session excluding members on a majority board vote for five purposes: (a) personnel, hiring, bid review, or contract negotiation; (b) records not subject to disclosure under Idaho Code title 30, chapter 30, part 11; (c) legal advice from an attorney (an attorney's presence alone does not justify a session); (d) ongoing or potential litigation, mediation, arbitration, or administrative proceedings; (e) sensitive matters about an individual member's property or assessments, such as violations or delinquent assessments. The retrieved text has no procedure for reconvening in open session and no requirement to record the subject in the minutes. Subsection (3) separately requires minutes of all meetings to be kept for 10 years. I did not retrieve the Condominium Property Act (chapter 15), so I did not check it for a separate provision.",
@@ -1618,8 +1618,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204(1) (Homeowner's Association Act, Title 55, Chapter 32)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "Subsection (1) says board meetings must be open to association members and to any representative or agent a member designates in a signed writing. Subsection (2) lets the board hold an executive session, which excludes members, on a majority vote for listed purposes. The retrieved text covers the right to attend only. I found no provision in the retrieved text giving members a right to speak, a comment period, or a reasonable opportunity to be heard. Subsection (3) requires an annual membership meeting and applies the notice provisions of Idaho Code 30-30-501 and 30-30-505, which I did not retrieve. I did not search the Condominium Property Act.",
@@ -1706,8 +1706,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204(3)(c) (Homeowner's Association Act, Title 55, Ch. 32); also \u00a7 55-3204(7)(c) for unincorporated associations",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "Subsection (3)(c) requires all homeowner's associations, incorporated or not, to take minutes at all membership and board meetings and keep them for at least 10 years. Subsection (7)(c) requires unincorporated associations' bylaws to provide for minutes to be taken and preserved. I read the minutes text in the chapter PDF on the legislature site. The legislature's section page and the Justia page came back as search snippets, and the snippets did not show the minutes language. Section 55-3204 does not say when or how minutes must be made available to members. Member access to records may fall under other provisions, such as the records provisions of Title 30, ch. 30, part 11, which \u00a7 55-3203 refers to for financial disclosure. I did not retrieve those provisions, so I can't confirm that.",
@@ -1794,8 +1794,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204 (Homeowner's Association Act), subsections (1) and (3)(b). This section makes board meetings open to members. It applies the notice rules of Idaho Code \u00a7\u00a7 30-30-501 and 30-30-505 to meetings of the homeowner's association. It also lets the board set up electronic notice in place of mail.",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "The retrieved text of \u00a7 55-3204 does not set a specific advance-notice period or delivery method for board meetings. It requires board meetings to be open to members. It says the association is governed by \u00a7\u00a7 30-30-501 and 30-30-505 on notice of association meetings. Section 30-30-505 (Idaho Nonprofit Corporation Act, member meetings) requires notice of the place, date and time of annual, regular and special member meetings at least 10 days before the meeting if sent by first-class or registered mail, or 30 days if sent another way, and no more than 60 days before. I did not retrieve the full text of \u00a7 30-30-505. Whether it reaches board meetings is unclear, because it sits in the member-meetings part of the Act. Section 30-30-104 says notice by electronic transmission counts as written notice. The board may let members opt in to electronic notice with the same dates and information as mail notice. A search snippet from the Nonprofit Corporation Act shows a practicability standard for notice of board meetings, but I could not confirm its section number, so I have not cited it. For a particular association, the bylaws may set the board-meeting notice period.",
@@ -1889,8 +1889,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "Split on 2026-09-30 from: Idaho Code \u00a7 55-3204 (Homeowner's Association Act), subsections (1) and (3)(b). This section makes board meetings open to members. It applies the notice rules of Idaho Code \u00a7\u00a7 30-30-501 and 30-30-505 to meetings of the homeowner's association. It also lets the board set up electronic notice in place of mail. \u2014 The retrieved text of \u00a7 55-3204 does not set a specific advance-notice period or delivery method for board meetings. It requires board meetings to be open to members. It says the association is governed by \u00a7\u00a7 30-30-501 and 30-30-505 on notice of association meetings. Section 30-30-505 (Idaho Nonprofit Corporation Act, member meetings) requires notice of the place, date and time of annual, regular and special member meetings at least 10 days before the meeting if sent by first-class or registered mail, or 30 days if sent another way, and no more than 60 days before. I did not retrieve the full text of \u00a7 30-30-505. Whether it reaches board meetings is unclear, because it sits in the member-meetings part of the Act. Section 30-30-104 says notice by electronic transmission counts as written notice. The board may let members opt in to electronic notice with the same dates and information as mail notice. A search snippet from the Nonprofit Corporation Act shows a practicability standard for notice of board meetings, but I could not confirm its section number, so I have not cited it. For a particular association, the bylaws may set the board-meeting notice period.",
@@ -2003,8 +2003,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204(3)(a) (Homeowner's Association Act, Title 55, Chapter 32)",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "Section 55-3204(3)(a) says the annual membership meeting of an HOA may be held in person. With approval of a simple majority of the members, it may instead be held through an electronic or hybrid meeting model. Subsection (3)(b) lets the board set up a process for members to choose electronic notice of meetings. The section does not cover technical standards, such as identity verification, simultaneous hearing, or voting procedures. It also does not address board meetings held by electronic means. Pending 2026 bill H0963 would add quorum language about remote communication, but it is not codified law and I did not treat it as the source. Other Idaho Code provisions, such as the Nonprofit Corporation Act (\u00a7 30-30-612), may also be relevant. I did not retrieve those pages.",
@@ -2091,8 +2091,8 @@
         {
             "citation": "Idaho Code \u00a7 55-3204(3)(b) (Homeowner's Association Act), incorporating Idaho Code \u00a7 30-30-505",
             "url": "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/sect55-3204/",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "e3d97ac1cfcb40f6615fa3d92757f7efd76919eced341453e2aac6878c304e00",
             "notes": "Idaho has no HOA-specific rule for an election notice and preparation timeline. That means no two-notice sequence, candidate nomination period, or ballot-list delivery deadline. Section 55-3204(3) requires every HOA, incorporated or not, to hold a membership meeting each calendar year. It makes the HOA subject to Idaho Code \u00a7\u00a7 30-30-501 and 30-30-505 on meeting notice. It also lets members opt into electronic notice, with the same dates and information as mailed notice. The actual notice timeline is in \u00a7 30-30-505 (retrieved at https://legislature.idaho.gov/statutesrules/idstat/title30/t30ch30/sect30-30-505/). The Justia copy (2021) of \u00a7 30-30-505 describes notice of the place, date and time of member meetings. It gives at least 10 days, or 30 days if mailed other than first-class or registered mail, and no more than 60 days before the meeting. The legislature page for \u00a7 30-30-505 showed only part of the text, so I relied on Justia for that timeline. Election specifics such as nominations, ballot deadlines and candidate lists are left to the governing documents and the nonprofit act's general provisions. Unincorporated HOAs have a separate bylaw requirement in \u00a7 55-3204(7).",
@@ -2185,8 +2185,8 @@
         {
             "citation": "Idaho Code \u00a7 30-30-619 (Director \u2014 Conflict of interest), Idaho Nonprofit Corporation Act",
             "url": "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf",
-            "last_verified": "2026-10-02T18:58:47-07:00",
-            "last_change_check": "2026-10-02T18:58:47-07:00",
+            "last_verified": "2026-10-05T14:56:24-07:00",
+            "last_change_check": "2026-10-05T14:56:24-07:00",
             "last_verified_method": "ai",
             "content_hash": "705134e9e9e4eec30038319c5b727be465a2f8adf2a41a1502861a1b9d673480",
             "notes": "Retrieved pages show that a conflict of interest transaction is one in which a director has a direct or indirect interest. Such a transaction is not voidable, and does not create director liability, if it was fair when entered into or was approved after disclosure of the material facts. Approval can come from disinterested directors (board or committee) or from members. Interested votes are excluded, and the articles, bylaws or a board resolution may add requirements. The Idaho Nonprofit Corporation Act applies to HOAs organized as nonprofit corporations. Section 30-30-618 (general standards for directors) also exists but was not retrieved. The Justia alternate is the 2022 version. The official legislature page states that statutes are updated each July 1, and I did not confirm its text against any later amendment.",
@@ -2788,7 +2788,105 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T23:09:30-07:00",
+        "checked_at": "2026-10-05T14:56:39-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "f50be570e626eae5dad9f96c25c6f7a2733c8de18b42e35a409582331086b694",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "f9544228b963916ceab68964b7c40c31cbca3b74c3acf1f80e53e79a9f134ce5",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "b52a470e001aa64c9961e45750af9e875e7e532571de6bc266953767153a532b",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "b52a470e001aa64c9961e45750af9e875e7e532571de6bc266953767153a532b",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "d963ddcf2f23efc3818570909f0312ba3eebcf401e5619a52c6ee5d9948a981d",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "91acbdac20ff777e1c490aee88485e9030d2c68aac9ac98b3559cf7ee0f6e6cf",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "b52a470e001aa64c9961e45750af9e875e7e532571de6bc266953767153a532b",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "0fb18621fdd95e81014fc7379e938f88a57cac62ec2e939f09662a7cc1fba990",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "e2a2edfabbc56471d4d7e9024c1c69cedd57cbe7cc919b8ded54d8c535442de4",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "fcceb30fb6da31d5f84846821de8d94381865ce0aaed3cbbb3448311c30071a8",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "36c421080a21a94713ae529f7409b222106411f5b559b2a0bd422daffe8ecb86",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "5605afed870cda8d631b6802bbed5eda02cf0b348c036adf37bc3b0125bf4489",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "2d651fca1e00439e96b0c35a460d57cb528793e3141c7b7d2788417d07938aae",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "7db6cc8613c683c466c72c12419f40830008272a21641ce69478233b7b328aa9",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "d5ff01dab4d6ad2c6c43ee2a9d3ed6f30c28c56aea1999aac47d559ba19d6ce3",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "d5ff01dab4d6ad2c6c43ee2a9d3ed6f30c28c56aea1999aac47d559ba19d6ce3",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "407bc7aba97d38fcf147b8dfe41bd67d5c9ec1496d6be3f3a5122df81bcc2a5e",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "dd111b1627385de159863882103b150e32d270629d4fc9e40c561fa5fc2068b7",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "d5ff01dab4d6ad2c6c43ee2a9d3ed6f30c28c56aea1999aac47d559ba19d6ce3",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "meetings/executive_session": {
+            "sources_signature": "ded182f2b86a581d3efa01beef9abe4b5cd8e0e376d54142aa9bb8a554fa4b89",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "ab073871cf9157f18d3932c771cfcd7087fa5c014c654abe54340b769e16673a",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "e50960a36d7039017c4bd7596be041fc8c9151940ce96350b268997bf32b3136",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "2d651fca1e00439e96b0c35a460d57cb528793e3141c7b7d2788417d07938aae",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "c74fe8c51d6bb6ae39f4fa1812b36571acb752555ed72f0eca22e5b2671098bb",
+            "recorded_at": "2026-10-05T14:57:47-07:00"
+        }
     }
 }

@@ -3810,6 +3810,35 @@ function repairTlsChainForUrl(string $url): string
 }
 
 /**
+ * Makes subjects that lost their last active source link to a person's edit (deleting or rejecting a source, or
+ * unticking a topic in its Review panel) due for a fresh search, whatever their settled window says: removing a
+ * source is how an operator asks for a replacement. Subjects another active source still links are left alone.
+ *
+ * @return string[] the subjects reopened
+ */
+function sourceDiscoveryReopenAfterRemoval(array $before, array $after, array &$topicStatus): array
+{
+    $linked = static function (array $sources): array {
+        $topics = [];
+        foreach ($sources as $s) {
+            if (!is_array($s) || (string)($s['admission_status'] ?? '') === 'rejected') continue;
+            foreach ((array)($s['topic_keys'] ?? []) as $t) $topics[(string)$t] = true;
+        }
+        return $topics;
+    };
+    $linkedAfter = $linked($after);
+
+    $reopened = [];
+    foreach (array_keys($linked($before)) as $t) {
+        $t = (string)$t;
+        if (isset($linkedAfter[$t]) || !is_array($topicStatus[$t] ?? null)) continue;
+        $topicStatus[$t]['recheck_after'] = date('c', time() - 1);
+        $reopened[] = $t;
+    }
+    return $reopened;
+}
+
+/**
  * Records what happened for a jurisdiction/topic pair even when NO source resulted.
  *
  * A timed-out search, an unreadable reply, or a citation no page could prove leaves
@@ -3874,7 +3903,7 @@ function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topic
         default => 'Already answered on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
     };
 
-    return ['asked_on' => $askedOnText, 'explanation' => $explanation . ' Use "Also re-search topics that already have a verified source" to ask again now.'];
+    return ['asked_on' => $askedOnText, 'explanation' => $explanation . ' Tick \'Also search subjects that already have a source, or that were searched in the last 30 days\' to ask again now.'];
 }
 
 /**
@@ -4970,6 +4999,19 @@ function sourceHasReliableProvenance(array $source): bool
     return trim((string)($source['discovered_at'] ?? '')) !== '' || !empty($source['topic_discovery']);
 }
 
+/**
+ * False only when discovery recorded how well this source covers this subject and rated it low. A source with no
+ * per-subject record keeps its tag: subjects admitted from a whole-document read have none. A person's
+ * confirmation (the Review panel's 'Confirm this source covers this subtopic') overrides a low rating.
+ */
+function sourceCoversTopicAdequately(array $source, string $topicKey): bool
+{
+    $found = $source['topic_discovery'][$topicKey] ?? null;
+    if (!is_array($found) || !isset($found['confidence'])) return true;
+    if (!empty($found['confirmed_by_person'])) return true;
+    return (float)$found['confidence'] >= SOURCE_TOPIC_MIN_CONFIDENCE;
+}
+
 /** Whether a source still in use covers this subject under this particular act. */
 function sourceDiscoveryTopicHasActSource(string $jKey, string $layer, string $topicKey, string $regimeKey): bool
 {
@@ -5003,7 +5045,7 @@ function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string
         $linkUsable = $linkStatus === '' || $linkStatus === 'ok' || $linkStatus === 'no_url';
         $entry = [
             'registered' => true,
-            'registered_reliable' => $linkUsable && sourceHasReliableProvenance($source),
+            'registered_reliable' => $linkUsable && sourceHasReliableProvenance($source) && sourceCoversTopicAdequately($source, $topicKey),
             'registered_citation' => (string)($source['citation'] ?? ''),
             'registered_url' => (string)($source['url'] ?? ''),
         ];
@@ -10057,6 +10099,20 @@ function countDistinctSynthesizedTopics(array $records, string $topicKeyFilter =
 }
 
 /**
+ * Re-derives a saved run's completed_count from its records. Discarding drafts left it at the figure from when the
+ * run finished, so a later cached run reported drafts that no longer existed.
+ */
+function checkRunRefreshCompletedCount(array &$run): void
+{
+    $records = (array)($run['records'] ?? []);
+    $topicKey = (string)($run['topic_key'] ?? '');
+    $category = (string)($run['category'] ?? 'all');
+    $run['completed_count'] = (string)($run['run_mode'] ?? '') === 'evidence_only'
+        ? countDistinctTopicsWithEvidence($records, $topicKey, $category)
+        : countDistinctSynthesizedTopics($records, $topicKey, $category);
+}
+
+/**
  * Count distinct topic keys that have at least one evidence-stage record.
  * Used as the "completed" number for evidence_only (source relevance check)
  * runs, which deliberately never create synthesis records. See
@@ -10075,6 +10131,72 @@ function countDistinctTopicsWithEvidence(array $records, string $topicKeyFilter 
         $topics[$topicKey] = true;
     }
     return count($topics);
+}
+
+/**
+ * The records a new check run starts from: everything from the previous run except the synthesis records this run
+ * is about to regenerate. A relevance check (evidence_only) regenerates none, so it keeps every synthesis record;
+ * dropping them deleted drafts awaiting review and accepted text not yet written to file. Force runs hand the
+ * replaced records back as `superseded`, so their text can be shown as the previous text. `replaced` is every
+ * synthesis record dropped, so checkRunKeepSkippedRecords() can give back those whose topic the run then skipped.
+ *
+ * @return array{records:array,superseded:array,replaced:array}
+ */
+function checkRunSeedRecords(array $previousRecords, string $contextKey, string $topicKey, string $scopeCategory, bool $verifyAll, ?int $sourceIndex, string $runMode, bool $forceRun): array
+{
+    $records = [];
+    $superseded = [];
+    $replaced = [];
+    foreach ($previousRecords as $existingRecord) {
+        if (!is_array($existingRecord)) continue;
+        $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
+        $existingTopicKey = trim((string)($existingRecord['entity']['topic_key'] ?? ''));
+        $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
+        $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
+        $isInCurrentScope = $runMode !== 'evidence_only'
+            && $existingStage === 'synthesis'
+            && $existingContextKey === $contextKey
+            && ($topicKey === '' || $existingTopicKey === $topicKey)
+            && ($scopeCategory === 'all' || str_starts_with($existingTopicKey, $scopeCategory . '/'))
+            && (!(!$verifyAll && $sourceIndex !== null) || $existingRecordSourceIndex === $sourceIndex);
+
+        if ($isInCurrentScope) {
+            $replaced[] = $existingRecord;
+            if ($forceRun) $superseded[] = $existingRecord;
+            continue;
+        }
+        $records[] = $existingRecord;
+    }
+    return ['records' => $records, 'superseded' => $superseded, 'replaced' => $replaced];
+}
+
+/**
+ * Gives back the synthesis records a run dropped for topics it then skipped as 'not_missing_or_stale': that topic's
+ * text is current, so a draft awaiting review or accepted text not yet written to file is still the live one. A topic
+ * the run did regenerate keeps its new record only. Skips for other reasons (no source of its own any more) stay dropped.
+ */
+function checkRunKeepSkippedRecords(array $replaced, array $records, array $skippedTopics): array
+{
+    $skipped = [];
+    foreach ($skippedTopics as $topic) {
+        if (is_array($topic) && (string)($topic['reason_code'] ?? '') === 'not_missing_or_stale') $skipped[(string)($topic['topic_key'] ?? '')] = true;
+    }
+    if (!$skipped) return $records;
+
+    $have = [];
+    foreach ($records as $record) {
+        if (is_array($record) && strtolower(trim((string)($record['record_stage'] ?? 'synthesis'))) === 'synthesis') {
+            $have[trim((string)($record['entity']['topic_key'] ?? '')) . '|' . normalizeContextKey((string)($record['context_key'] ?? ''))] = true;
+        }
+    }
+    foreach ($replaced as $record) {
+        $topic = trim((string)($record['entity']['topic_key'] ?? ''));
+        $key = $topic . '|' . normalizeContextKey((string)($record['context_key'] ?? ''));
+        if (!isset($skipped[$topic]) || isset($have[$key])) continue;
+        $records[] = $record;
+        $have[$key] = true;
+    }
+    return $records;
 }
 
 function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = [], ?string $progressCategoryFilter = null, bool $onlyMissingOrStale = false): array
@@ -11640,6 +11762,7 @@ switch ($action) {
                     'category' => $existingRun['category'] ?? $scopeCategory,
                     'record_count' => (int)($existingRun['record_count'] ?? 0),
                     'processed_count' => (int)($existingRun['completed_count'] ?? 0),
+                    'distinct_topic_count' => countDistinctTopicsWithEvidence((array)($existingRun['records'] ?? []), $topicKey, $scopeCategory),
                     'total_count' => (int)($existingRun['total_count'] ?? 0),
                     'resumed' => false,
                     'cached' => true,
@@ -11660,6 +11783,7 @@ switch ($action) {
                     'context_key' => $existingRun['context_key'] ?? $contextKey,
                     'record_count' => (int)($existingRun['record_count'] ?? 0),
                     'processed_count' => (int)($existingRun['completed_count'] ?? $existingRun['record_count'] ?? 0),
+                    'distinct_topic_count' => $existingSynthesisCount,
                     'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
                     'resumed' => false,
                     'cached' => true,
@@ -11722,36 +11846,22 @@ switch ($action) {
                 session_write_close();
             }
 
-            $records = [];
-            $supersededRecords = [];
             // Always carry forward records outside THIS run's scope, not just for force/
             // single-source runs — otherwise a normal Generate for one category silently wipes
             // out records from a prior category (e.g. sequential multi-select Generate calls,
             // which reuse the same jurisdiction+layer check-run file one category at a time).
-            if (!empty($previousRunSnapshot['records']) && is_array($previousRunSnapshot['records'])) {
-                foreach ($previousRunSnapshot['records'] as $existingRecord) {
-                    if (!is_array($existingRecord)) continue;
-                    $existingStage = strtolower(trim((string)($existingRecord['record_stage'] ?? 'synthesis')));
-                    $existingTopicKey = trim((string)($existingRecord['entity']['topic_key'] ?? ''));
-                    $existingContextKey = normalizeContextKey((string)($existingRecord['context_key'] ?? ''));
-                    $existingRecordSourceIndex = isset($existingRecord['source_index']) && is_numeric($existingRecord['source_index']) ? (int)$existingRecord['source_index'] : null;
-                    $isInCurrentScope = $existingStage === 'synthesis'
-                        && $existingContextKey === $contextKey
-                        && ($topicKey === '' || $existingTopicKey === $topicKey)
-                        && ($scopeCategory === 'all' || str_starts_with($existingTopicKey, $scopeCategory . '/'))
-                        && (!(!$verifyAll && $sourceIndex !== null) || $existingRecordSourceIndex === $sourceIndex);
-
-                    if ($isInCurrentScope) {
-                        // Regenerated fresh below; force runs feed the prior text back in as
-                        // "previous text" for comparison, normal runs just recreate it.
-                        if ($forceRun) {
-                            $supersededRecords[] = $existingRecord;
-                        }
-                        continue;
-                    }
-                    $records[] = $existingRecord;
-                }
-            }
+            $seeded = checkRunSeedRecords(
+                (array)($previousRunSnapshot['records'] ?? []),
+                (string)$contextKey,
+                (string)$topicKey,
+                (string)$scopeCategory,
+                (bool)$verifyAll,
+                $sourceIndex !== null ? (int)$sourceIndex : null,
+                (string)$runMode,
+                (bool)$forceRun
+            );
+            $records = $seeded['records'];
+            $supersededRecords = $seeded['superseded'];
             $totalCount = 0;
             $aborted = false;
             $skippedTopicsAll = [];
@@ -11789,6 +11899,9 @@ switch ($action) {
                     }
                 }
             }
+
+            // A topic this run skipped as already current keeps the draft or accepted text it had.
+            $records = checkRunKeepSkippedRecords($seeded['replaced'], $records, $skippedTopicsAll);
 
             $run = $existingRun;
             $run['record_count'] = count($records);
@@ -12105,6 +12218,7 @@ switch ($action) {
             }
 
             $run['record_count'] = count($run['records']);
+            checkRunRefreshCompletedCount($run);
             $run['updated_at'] = date('c');
 
             saveCheckRun($jKey, $layer, $run);
@@ -12780,6 +12894,7 @@ switch ($action) {
             }));
 
             $run['record_count'] = count($run['records']);
+            checkRunRefreshCompletedCount($run);
             $run['updated_at'] = date('c');
 
             saveCheckRun($jKey, $layer, $run);
@@ -13049,6 +13164,8 @@ switch ($action) {
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', $params['jurisdiction'] ?? '');
             $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
             $out = ['rules' => loadRulesJson($jKey, $layer), 'jurisdiction' => $jKey, 'layer' => $layer];
+            // Lets a reviewer add a subject a source covers that the AI did not list.
+            $out['topic_catalog'] = array_map(static fn(array $t): array => ['topic_key' => $t['topic_key'], 'description' => $t['description']], sourceDiscoveryTopicDefinitions([]));
             // Acts are recorded once per state, in the system registry; an author layer has none of its own.
             if ($layer === 'system' && $jKey !== '') {
                 require_once __DIR__ . '/regime_registry.php';
@@ -13141,8 +13258,12 @@ switch ($action) {
 
             // Merge with existing (preserve fields we don't expose)
             $existing = file_exists($path) ? (json_decode(file_get_contents($path), true) ?? []) : [];
+            $sourcesBefore = (array)($existing['sources'] ?? []);
             foreach ($allowed as $k) {
                 if (array_key_exists($k, $rules)) $existing[$k] = $rules[$k];
+            }
+            if (is_array($existing['topic_status'] ?? null)) {
+                sourceDiscoveryReopenAfterRemoval($sourcesBefore, (array)($existing['sources'] ?? []), $existing['topic_status']);
             }
             saveRulesJson($jKey, $layer, $existing);
             // A manual rejection can take away a subject's last source just as a split can.
@@ -14596,7 +14717,7 @@ switch ($action) {
             $jKey = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['jurisdiction'] ?? ''));
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
             $outcome = array_slice(array_map(static fn($p): string => mb_substr((string)$p, 0, 300), (array)($params['parts'] ?? [])), 0, 20);
-            $checks = array_intersect_key((array)($params['checks'] ?? []), array_flip(['integrity', 'links', 'relevance', 'autoFixes', 'searchMissing', 'searchFillActs', 'generateTopics', 'topicsFresh', 'acceptDrafts', 'acceptMinConf', 'acceptMaxDelta']));
+            $checks = array_intersect_key((array)($params['checks'] ?? []), array_flip(['integrity', 'links', 'relevance', 'autoFixes', 'searchMissing', 'searchFillActs', 'generateTopics', 'topicsFresh', 'topicsOnlyMissing', 'acceptDrafts', 'writeAccepted', 'acceptMinConf', 'acceptMaxDelta']));
             appendAuditLog('estateRunState', [
                 'jurisdiction' => $jKey,
                 'origin' => mb_substr((string)($params['origin'] ?? ''), 0, 80),

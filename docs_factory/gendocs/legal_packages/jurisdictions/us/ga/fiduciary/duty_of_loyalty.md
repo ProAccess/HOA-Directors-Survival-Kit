@@ -1,0 +1,7 @@
+The duty of loyalty is simple to state and easy to breach: put the association's interests ahead of our own. It binds every director, even one whose motives are beyond question.
+
+A director whose company bids on our work, whose relative seeks a contract, who has a claim against the association, or whose {dwelling_type} is affected differently by a proposed rule holds an interest that must be disclosed.
+
+Disclose first, then abstain where impartiality could reasonably be questioned, and record both in the minutes. {ifThenElse(incorporated, "Under Georgia's nonprofit code, a director's conflicting interest transaction cannot be set aside on that ground if qualified directors approved it (O.C.G.A. § 14-3-862), members approved it after disclosure (§ 14-3-863), the superior court approved it, or it was fair to the association when made (§ 14-3-861). Officers' transactions follow similar rules (§ 14-3-865). A director who wants a business opportunity the association might claim should first seek a disclaimer after full disclosure (§ 14-3-870).", "Georgia's conflict procedures (O.C.G.A. §§ 14-3-861 to 14-3-865) govern incorporated associations, but they are a sound model for us: full disclosure of the material facts, then approval by directors with no stake in the matter.")}
+
+Confidential information learned as a director, such as member finances, executive session discussion, or legal advice, is not ours to use or repeat. Association funds, property, and staff time serve association purposes only.

@@ -1,7 +1,7 @@
-Due diligence is the work that happens before the vote: identify what we do not know, obtain that information from a competent source, and weigh realistic alternatives.
+Due diligence is the work before the vote: identify what we do not know, get that information from a competent source, and weigh realistic alternatives.
 
-Scale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions, that ordinarily means competitive proposals, a written scope of work, and — where the subject is technical or legal — an opinion from someone qualified to give it.
+Scale the effort to the stakes. A routine landscaping contract needs less than a roof replacement or a construction-defect claim. For those, competitive proposals, a written scope of work, and a qualified technical or legal opinion are ordinarily warranted.
 
-Reliance on professionals is part of diligence, not a substitute for it. Reliance is unreasonable when we ignore contrary information, when the question falls outside that person's competence, or when we never framed the question clearly enough to get a usable answer.
+{ifThenElse(incorporated, "C.R.S. § 7-128-401 entitles", "C.R.S. § 7-128-401, which governs nonprofit corporations, offers a sound model: it entitles")} directors and officers to rely on reports and opinions from officers, employees, board committees, attorneys, accountants, and other experts acting within their competence. Reliance is not in good faith if we know something that makes it unwarranted. Frame questions clearly enough to get usable answers.
 
-Record what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what make diligence provable later. Confirm any inquiry or competitive-bidding requirements imposed by {state} law or our {docs_abbrev}.
+Minutes showing the information before us, the alternatives weighed, and the reason for our choice make diligence provable later. Confirm any bidding requirements in our governing documents.

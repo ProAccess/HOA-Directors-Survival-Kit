@@ -192,7 +192,14 @@ abstract class AbstractAiClient implements AiClientInterface
         if ($trimmed === '' || str_ends_with($trimmed, '-->')) {
             return false;
         }
-        if (substr_count($trimmed, '*') % 2 !== 0) {
+        // An asterisk inside a template expression is multiplication ({ceil(num_homes * 0.2)}), not emphasis, so
+        // expressions are set aside first. One cut off mid-expression is never balanced and keeps its asterisk.
+        $prose = $trimmed;
+        do {
+            $before = $prose;
+            $prose = (string)preg_replace('/\{[^{}]*\}/', '', $prose);
+        } while ($prose !== $before);
+        if (substr_count($prose, '*') % 2 !== 0) {
             return true;
         }
 

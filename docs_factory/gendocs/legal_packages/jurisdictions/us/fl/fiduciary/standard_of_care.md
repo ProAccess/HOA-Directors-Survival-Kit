@@ -1,7 +1,15 @@
-Every director owes the association a duty of care: act in good faith, in a manner the director reasonably believes to be in the association's best interests, and with the care an ordinarily prudent person would use in a like position under similar circumstances, including reasonable inquiry before voting.
+Florida's § 617.0830 sets the standard of care for our directors{ifThenElse(hasText(assn_type, "ondo"), ", and § 718.111(1)(d) applies it to condominium officers and directors", ifThenElse(hasText(assn_type, "omeowner"), ", and § 720.303(1) applies it to HOA directors", ""))}. Each director, including when serving on a committee, must act:
 
-In practice that means a short list of habits. Read the packet before the meeting. Ask the question you are unsure about rather than deferring to the most confident voice in the room. Know our budget and reserve position well enough to recognize an unaffordable proposal. Attend consistently, because a director who misses most meetings cannot meaningfully exercise judgment.
+- in good faith;
+- with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and
+- in a manner the director reasonably believes to be in the association's best interests.
 
-The standard is objective, so good intentions alone do not satisfy it. It does not demand expertise: directors are diligent volunteers, not engineers or attorneys, and reasonable reliance on qualified professionals helps meet the standard.
+In practice, that means reading the packet before the meeting and asking the question we're unsure about. It also means knowing our budget and reserve position and attending consistently.
 
-Read this alongside how the Florida statutes for our association type and our {docs_abbrev} and bylaws state the standard.
+The standard does not demand expertise. Directors may rely on:
+
+- officers and employees they reasonably believe are competent;
+- attorneys, accountants, and other professionals acting within their expertise; and
+- board committees that merit confidence.
+
+That reliance does not count as good faith if a director knows something that makes it unwarranted. A director who meets this standard is not liable for actions taken, or not taken, as a director.

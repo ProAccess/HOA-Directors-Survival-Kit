@@ -49,7 +49,7 @@ $s = sourceDiscoverySettledAnswer($jKey, 'system', 'fiduciary/standard_of_care',
 $check('settled, so skipped', $s !== null, 'null');
 $check('explains what was concluded', str_contains((string)($s['explanation'] ?? ''), 'no page displayed it'), (string)($s['explanation'] ?? ''));
 $check('names when it is due again', str_contains((string)($s['explanation'] ?? ''), 'Due to be re-checked'), '');
-$check('names the override', str_contains((string)($s['explanation'] ?? ''), 'Also re-search'), '');
+$check('names the override', str_contains((string)($s['explanation'] ?? ''), 'Also search subjects'), '');
 
 echo "\n2: once the window passes, it is asked again\n";
 $write(['fiduciary/standard_of_care' => [

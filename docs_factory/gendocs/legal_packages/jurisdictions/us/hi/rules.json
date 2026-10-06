@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/hi",
     "jurisdiction_label": "United States \u2014 Hawaii",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-02T12:29:02-07:00",
+    "last_verified": "2026-10-05T14:45:13-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-140 (Additions to and alterations of condominium)",
             "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "3ba0d463565b266b05decd875b43c5efa326f506115d1365f450cdab5aae4d1f",
             "notes": "This section covers condominiums only. The board must approve additions or alterations to a unit or common elements, and it may not unreasonably withhold approval. Subsection (b) requires more approvals for material alterations. Approval of nonmaterial alterations is subject to the declaration. The search result snippets also say the declaration may limit the board's ability to approve or condition a proposed alteration. They say the board can always disapprove an alteration it reasonably finds could jeopardize soundness or safety, impair an easement, or interfere with a nonconsenting owner's use or enjoyment. I saw only excerpts of the official page, not the full section text. The planned community chapter (HRS 421J) has no provision creating architectural review authority. It only defines 'declaration' and 'association documents' to include architectural control, so that authority comes from the recorded declaration. I found no provision on architectural approval in the cooperative chapter (HRS 421I), but I did not retrieve that chapter.",
@@ -117,8 +117,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-144 (Association fiscal matters; assessments for common expenses)",
             "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "2eaa397b6e83ecce46ad1804f9589ccaeebcc8369fe17d0d7773b20942886e31",
             "notes": "This is the condominium provision. Subsection (a) requires assessments to be based on a budget that the board adopts and distributes or makes available to unit owners at least annually. Subsection (b) says common expenses are assessed against all units under the \u00a7 514B-41 allocations, and caps interest on past-due assessments at 18% per year. The search snippets did not show a specific notice-of-assessment timing rule in this section. For planned communities, HRS \u00a7 421J-9 requires the board to notify members in writing of any increase in regular assessments at least 30 days before the increase. I saw that text only in a 2017 chapter PDF and in other publishers' pages, not on a retrieved section page at capitol.hawaii.gov. Cooperatives (chapter 421I) were not researched. \u00a7 514B-41(b) separately covers when a unit owner's common expense obligation begins. I chose \u00a7 514B-144 as the single best match, but the topic spans several chapters, so this is only a partial match.",
@@ -219,8 +219,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-148 (Association fiscal matters; budgets and replacement reserves), read with \u00a7 514B-144(a)",
             "url": "https://cca.hawaii.gov/reb/files/2019/12/CB1912.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "b486203d5c0e82ee2879b293be5a92cd39540de6ab25e1858eaeb89aa4fd59c6",
             "notes": "This covers condominiums only. \u00a7 514B-148 sets the content of the annual budget that drives assessments (the summary of revenues and expenses, and the replacement reserve requirements). Under subsection (e), a board may not exceed its adopted annual operating budget by more than 20% during the fiscal year unless there is an emergency or a majority of unit owners approve. The 20% cap applies to overspending the budget, not to the size of the annual dues increase. I did not find an owner ratification vote on the budget or a percentage cap on dues increases. I did not retrieve the text of \u00a7 514B-144(a) itself. A Hawaii Real Estate Branch condominium bulletin says that section requires assessments to be based on a budget the board adopts and distributes at least annually. For planned communities, the only assessment-increase provision I found is \u00a7 421J-9, which requires 30 days' written notice of any increase in regular assessments. I saw it only in secondary listings (Onecle) and did not retrieve the official page. I searched nothing for cooperatives (Chapter 421I).",
@@ -329,8 +329,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-148(e) (Association fiscal matters; budgets and replacement reserves)",
             "url": "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF%27s/HRS_0514B.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "b713083c517aa324af454f85d14c7997534e9717af8320f9cf88a1b83b75b967",
             "notes": "The search excerpt of the official section shows subsection (e). Unless there is an emergency or a majority of unit owners approves, a condominium board may not exceed its adopted annual operating budget by more than 20% during the budget year. Before imposing or collecting an assessment for an extraordinary expense that owners have not approved by majority, the board must adopt a resolution with written findings. The findings must explain why the expense is necessary and why it was not or could not have been reasonably foreseen. The excerpt was truncated, so I did not see the rest of the subsection. This applies to condominium associations under chapter 514B only. For planned community (HOA) associations, HRS 421J has no comparable special-assessment cap or vote requirement. I found only \u00a7 421J-3.5, which requires meeting notice to list any special assessment proposal unless the governing documents already authorize it. That is why I marked governs_topic as partial. Cooperative housing (chapter 421I) was not searched.",
@@ -453,8 +453,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-104 (Association; powers), Condominium Property Act, Chapter 514B",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
             "notes": "The only code-publisher pages found on hawaiicondolaw.com are whole-chapter PDFs, not pages for a single section. The search results showed the table of contents listing \u00a7514B-104 'Association; powers' and \u00a7514B-105 'Association; limitations on powers'. They did not show the text of \u00a7514B-104, so I could not confirm what it says about fines, rule-making or notice and hearing. The PDF is labeled 2014, so it may not reflect the current text, and later amendments are not confirmed. Hawaii has no single section on the topic of an association being both a business and a mini-government. The closest provisions are the powers and limitations sections, \u00a7514B-104 and \u00a7514B-105, for condominiums. Planned communities are covered by Chapter 421J, which has a similar PDF at https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf. That PDF's content for this topic was not retrieved. Cooperatives (Chapter 421I) were not located on this site.",
@@ -549,8 +549,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-148 (condominium association budget and reserves), as reproduced in the chapter 514B compilation PDF on hawaiicondolaw.com. I could not retrieve the text of this section.",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "c7773a0b80183428457d37e24d44698f18abc96a934a6d87af3e3ea01b1a6066",
             "notes": "The search snippets from the hawaiicondolaw.com chapter 514B PDFs did not show the text of \u00a7514B-148, \u00a7514B-150, \u00a7514B-152 or any other disclosure section, so I cannot confirm what they say. The PDF at the url is labeled 2014, so it may not reflect the current statute, and it is a compilation, not a page for the single section. A law-firm commentary page on the same site says \u00a7514B-148 requires the board's annual budget to include a reserve estimate based on a reserve study. The same site says \u00a7514B-150 requires annual audits for associations with 20 or more units, with copies available to owners. I treated both as pointers only, not as the codified text. I saw nothing on this domain for HRS Chapter 421J (planned communities) or 421I (cooperatives). The other likely candidates are \u00a7514B-152 (records and owner inspection) and \u00a7514B-150 (audit and financial statements). I did not verify their text, so there is no single section I can confirm as the one that governs general disclosures. The topic is therefore marked partial.",
@@ -785,8 +785,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-123 (Association meetings; voting; proxies), as reproduced in the hawaiicondolaw.com PDF compilation of HRS Chapter 514B",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "1d4d7df6df02dd4efe4bbb5e5d64955dceb73f5d7c6225c928cb6a84bbd97794",
             "notes": "I found no Hawaii provision for condominiums that requires a secret ballot or a double-envelope mail ballot. The retrieved text of 514B-123 covers only voting by proxy, including that an owner may vote by mail or electronic transmission through a duly executed proxy. It also covers proxy validity requirements. Mail and electronic voting appear to be authorized in 514B-121, which I could not retrieve as section text. A hawaiicondolaw.com update page quotes the 2022 amendment to that section. It says electronic, machine or mail voting may be authorized by the board in its sole discretion, and that the association must verify that each voter is a member or a member's proxy. That page is commentary, not the statute. The URL is a chapter-level PDF, not a page for the single section, and it appears to be a 2014 compilation. It may not show the current text of the section. I did not retrieve the text of HRS 421J or 421I on ballot procedures. I also did not retrieve 414D voting provisions on written ballots.",
@@ -881,8 +881,8 @@
         {
             "citation": "HRS \u00a7421J-3 (Planned Community Associations), limit of one board representative per unit. The text was retrieved from a 2014 chapter PDF on hawaiicondolaw.com.",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "ed92a3863cde8f8ae450e6b17d294e52972391dfbb1ada7363b3d7d223390a39",
             "notes": "The retrieved text says there may not be more than one board representative from any one unit owned by anyone other than the master developer or declarant. That is one narrow eligibility limit for planned community associations. I inferred the section number 421J-3 because the sentence sits just before the heading for \u00a7421J-3.5, and the snippet did not show the section heading itself. The URL is a whole-chapter PDF dated 2014, not a page for a single section, so it may be out of date. I did not retrieve the current text of HRS 514B (condominiums) on director qualifications or disqualification, such as felony convictions, co-owners, term limits or self-nomination. I also did not retrieve Chapter 421I (cooperatives). The condominium chapter index on hawaiicondolaw.com lists \u00a7514B-106 'Board; powers and duties' and \u00a7514B-110 'representation on board', but I did not retrieve their text. I found no statute text establishing general candidate qualification or disqualification rules.",
@@ -975,8 +975,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-111 (Quorum requirements), Hawaii Nonprofit Corporations Act, as reproduced on hawaiicondolaw.com (2014 PDF)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/414D-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "6e0da44fb466621b3418c7594ff74401b2ef00ca3eebe230c59a0c5db5dfd41f",
             "notes": "I did not retrieve the text of HRS 514B-123 (Association meetings; voting; proxies). That is the condominium section most likely to govern owner-meeting quorum. I also did not retrieve the planned-community equivalent in chapter 421J. The condo chapter PDFs on hawaiicondolaw.com only showed the table of contents for those sections in the search excerpts. The only quorum text I retrieved is HRS 414D-111(a), which the hawaiicondolaw.com PDF reproduces as a default rule. Unless the chapter, articles, or bylaws set a higher or lower quorum, ten per cent of the votes entitled to be cast on a matter must be represented at a members' meeting. This default applies to incorporated associations. The Old Condo Law 514A PDF notes that chapter 414D may apply where the condominium law has no specific provision. It also says the condominium law prevails in a direct conflict. The 421J PDF excerpts mention written consent of a voting interest equal to a quorum, but I did not retrieve the section that sets the quorum itself. The 414D URL is a whole-chapter PDF, not a single-section page, and it is a 2014 compilation, so it may not reflect the current text. Other retrieved pages on the site are commentary and were not used as sources. The real answer for condominiums and planned communities should be confirmed in 514B-123 and chapter 421J before relying on it.",
@@ -1066,8 +1066,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-121 (Association meetings), Condominium Property Act, as reproduced in a 2014 PDF compilation of chapter 514B on hawaiicondolaw.com",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "6b283515a26914369b99b36c7450478332012b971129f9befbd8ca938854ddb2",
             "notes": "The pages I retrieved are whole-chapter PDFs, not single-section pages. The 514B-121 text I saw is fragmentary. It requires an annual association meeting and says the meeting notice must state the date, time, place and agenda. I did not retrieve the election-specific timeline provisions for condominiums, which I believe are in 514B-123 (proxies and election notice). The PDFs appear to be a 2014 version, so they may not show the current text. I found no 'first notice / second notice' election scheme in what I retrieved. For planned communities, HRS 421J-4 (per a 2022 legislative update on the same site) requires a board to post notice at least 21 days before distributing proxies that include director elections. The 2014 421J PDF showed 30 days, so that figure is superseded. I did not retrieve 421J-4 as a section page. I did not check Chapter 421I (cooperatives).",
@@ -1262,8 +1262,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 421J-13 (Mediation of disputes), Planned Community Associations",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "de983e3f8387d7e5557173842da8be25fe128a34de19c36dd7a68bef0a419757",
             "notes": "Both URLs are whole-chapter PDFs from hawaiicondolaw.com, not single-section pages. The 2014 file is the more recent of the two. I did not confirm that either matches the current codified text. Subsection (a) says that, at the request of any party, a dispute between members and the association, board, manager or other members over the chapter or association documents must first go to mediation. Subsection (b) excludes equitable relief for threatened property damage or safety, assessment collection, personal injury claims, and certain claims over $2,500 where insurance would be unavailable. Subsection (c) says that if mediation is not completed within two months of commencement, no further mediation is required unless the parties agree. Section 421J-10 (as printed in that PDF) also withholds the association's attorneys' fees where an owner mediated first. The pages I retrieved show no certificate of compliance, tolling of limitations, service requirements, or court consideration of refusal to participate, so the topic is only partly covered. For condominiums, HRS 514B-161 (Mediation) and 514B-162 (Arbitration) appear in the 514B PDF table of contents, but I did not retrieve their operative text and cannot confirm what they require. Chapter 421I (cooperatives) was not checked.",
@@ -1356,8 +1356,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-104(a)(11) (Association; powers), condominiums",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "e7249946a1747130568fe12e7db4bf3969e6199ea9cac5f1d36be6d4a353fde4",
             "notes": "The retrieved page is a 2014 PDF of all of chapter 514B, not a page for this one section. Section 514B-104 appears in it. Subsection (a)(11) lets the association levy reasonable fines for violations of the declaration, bylaws or rules. The fines must follow the bylaws. If the bylaws are silent, they must follow a board resolution that sets a fining procedure. That procedure must state the basis for the fine and allow an appeal to the board with notice and an opportunity to be heard. After the fine is paid, the owner may start dispute resolution under sections 514B-161 and 514B-162 or request an administrative hearing. A separate provision in the same text lets the association fine a tenant only after notice to the tenant and the unit owner and an opportunity to be heard. The text I retrieved does not set the specific procedures named in the topic, such as a ten-day advance notice, a written decision, or a stated hearing time and place. Those details are left to the bylaws or a board resolution. The 2014 date means later amendments may not be reflected. I did not retrieve a section-level page for the planned community counterpart in chapter 421J, or any chapter 421I provision on fine procedures. The 421J text I retrieved (\u00a7421J-10) covers attorneys' fees, not fine hearings.",
@@ -1546,8 +1546,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-106(a) (Board; powers and duties), which incorporates the chapter 414D standard of loyalty. See also HRS \u00a7 414D-150 (Director conflict of interest).",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
             "notes": "Section 514B-106(a), as shown in the retrieved 514B PDF, says condominium board members and officers owe the association a fiduciary duty. It also says they must exercise the degree of care and loyalty required of a chapter 414D corporate officer or director. The self-dealing rules themselves are in HRS 414D-150, in the separate 414D PDF (alternate URL). That section defines a conflict-of-interest transaction and says it is not voidable if it was fair when entered into or was approved under subsection (b). Approval requires the affirmative vote of a majority of disinterested directors, and the attorney general must approve for a public benefit corporation. 514B-106 does not itself set out detailed conflict procedures. Both URLs are whole-chapter PDFs, not single-section pages. They are dated 2014 editions hosted on hawaiicondolaw.com, a law-firm site that republishes the statute text. They are not an official or current codification, so amendments after 2014 may not be reflected. Planned communities (chapter 421J) were not checked.",
@@ -1641,8 +1641,8 @@
         {
             "citation": "Haw. Rev. Stat \u00a7 514B-106",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "7d86da6bc8b2ff7057ad8d8418a8a404255230608622a7812a389377b5c01b0b",
             "notes": "Split on 2026-09-30 from: Haw. Rev. Stat. \u00a7 514B-106(a) (Board; powers and duties), which incorporates the chapter 414D standard of loyalty. See also HRS \u00a7 414D-150 (Director conflict of interest). \u2014 Section 514B-106(a), as shown in the retrieved 514B PDF, says condominium board members and officers owe the association a fiduciary duty. It also says they must exercise the degree of care and loyalty required of a chapter 414D corporate officer or director. The self-dealing rules themselves are in HRS 414D-150, in the separate 414D PDF (alternate URL). That section defines a conflict-of-interest transaction and says it is not voidable if it was fair when entered into or was approved under subsection (b). Approval requires the affirmative vote of a majority of disinterested directors, and the attorney general must approve for a public benefit corporation. 514B-106 does not itself set out detailed conflict procedures. Both URLs are whole-chapter PDFs, not single-section pages. They are dated 2014 editions hosted on hawaiicondolaw.com, a law-firm site that republishes the statute text. They are not an official or current codification, so amendments after 2014 may not be reflected. Planned communities (chapter 421J) were not checked.",
@@ -1730,8 +1730,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-125(a)-(b) (Board meetings; condominiums)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
             "notes": "The page is a hawaiicondolaw.com PDF of the whole of Chapter 514B, not a page for this one section. It is labeled 2014, so it may not include later amendments. A 2022 update on the same site says Act 62 changed \u00a7 514B-125(b) on owner-participation rules, and I did not retrieve the current text of that subsection. The retrieved text of \u00a7 514B-125(a) says all board meetings other than executive sessions are open to all association members. Under (b), a majority of a quorum of the board may adjourn and reconvene in executive session to discuss and vote on four kinds of matters: personnel; litigation in which the association is or may become involved; matters needed to protect the association's attorney-client privilege; and matters needed to protect the association's interests while negotiating contracts, leases and other commercial transactions. The general nature of the business must first be announced in open session. Section 514B-125 also has a provision (in \u00a7 514B-106 per the retrieved text) excluding a board member who is a managing-agent employee from executive sessions about the management contract. The retrieved text does not list executive-session grounds for alleged declaration violations, collection of assessments or member disciplinary hearings, apart from litigation and attorney-client privilege. Planned community associations are covered separately by HRS \u00a7 421J-5(c) at https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf. That section allows executive session only for personnel, litigation and attorney-client privilege. I did not retrieve any provision for cooperative housing (Chapter 421I).",
@@ -1823,8 +1823,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-125 (Board meetings), Condominium Property Act, as reproduced in the 2014 compilation PDF on hawaiicondolaw.com",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "558cfeb84a3fb1b0a8e416102b510a0b6b224a00df209844d07ea44f142bdf89",
             "notes": "The retrieved page is a 2014 compilation PDF, not a current codification. Section 514B-125(a) in that PDF says board meetings, other than executive sessions, are open to all association members. Non-board members may take part in any deliberation or discussion outside executive sessions, unless a majority of a quorum of the board votes otherwise. A 2022 legislative update on the same site says Act 62 (effective 1/1/2023) later amended 514B-125(b). As amended, the board may establish rules for owner participation, must notify owners only if those rules are amended, and may post them on the association website. I did not retrieve the current text of 514B-125, so the wording above may be out of date. For planned communities, the Chapter 421J compilation PDF on the same site (https://hawaiicondolaw.com/wp-content/uploads/2012/03/Planned-Community-Association-Act-421J.pdf) has a parallel board-meeting provision. I did not retrieve its section number, and it is also an older compilation. I did not retrieve anything on the cooperative law, Chapter 421I.",
@@ -1966,8 +1966,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-122 (Association meetings; minutes)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "0d3ab636d98151f7ad3235624f936a077f72105b5fbce3d4d00c2dc307d482c4",
             "notes": "The only codified text I retrieved on hawaiicondolaw.com is a 2014 PDF of the whole of Chapter 514B. It is not a page for the single section. In that PDF, \u00a7514B-122 requires association minutes to be approved at the next regular meeting, or by the board within 60 days if the owners authorize it. Owners must get a copy, or notice that the minutes are available, within 30 days after board approval. Approved minutes must be available within 7 calendar days after approval. Unapproved final drafts must be available within 60 days after the meeting. Owners may offer corrections at an association meeting. The PDF is out of date. The same site's 2022 legislative update says Act 62 (effective 1/1/2023) removed the 60-day deadline for board approval in \u00a7514B-122(a). I did not retrieve the current text of \u00a7514B-122. The provision covers only association (owner) meetings. Board-meeting minutes fall under \u00a7514B-126, and records under \u00a7\u00a7514B-153 and 514B-154. I did not retrieve the text of any of those. For planned communities, \u00a7421J-5 and \u00a7421J-7 cover minutes, including recorded votes, and member access to them. Hawaii has no cooperative-specific minutes provision that I retrieved.",
@@ -2060,8 +2060,8 @@
         {
             "citation": "HRS \u00a7421J-12 (Amendment of association documents when no procedure provided), Chapter 421J, Planned Community Associations, as reproduced on hawaiicondolaw.com",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/421J-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "af10bb8f8cf48f1f15ab809db217277a088a5a322a854b4e203ff853ea2f4863",
             "notes": "The retrieved hawaiicondolaw.com pages are whole-chapter PDFs, not single-section pages, and they appear to be 2014-era compilations, so they may not reflect the current text. I did not retrieve the section that directly covers how a board adopts or amends house or operating rules. That is probably the condominium rules provision in Chapter 514B or HRS 421J-4 for planned communities, but I could not confirm either. The 421J definition of 'association documents' includes rules on use of common areas, architectural control, maintenance of units, use restrictions and assessments. Section 421J-12 therefore says that, where neither the document nor other law sets an amendment procedure, rules can be amended by two-thirds member vote or written consent. It does not apply to documents the board may adopt or amend under their own terms or by law. It also says nothing about board-adopted rule notice periods or member petitions to reverse a rule. Section 421J-3.5 requires meeting notice to state the nature of proposed declaration or bylaw amendments, not rule changes. Condominium amendment and notice provisions in the 514B PDF likewise cover the declaration and bylaws, not rules. No cooperative (421I) text was retrieved.",
@@ -2163,8 +2163,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), applied to condominium boards by HRS \u00a7 514B-106(a)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
             "notes": "Section 414D-149(a) requires a director to act in good faith. It also requires the care an ordinarily prudent person in a like position would use, and a reasonable belief that the action is in the corporation's best interests. Subsection (b) lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel, accountants or other experts, or a board committee. The director must reasonably believe each is reliable, competent or merits confidence. Subsection (c) says reliance is unwarranted, and so not good faith, if the director knows something that makes it unwarranted. Subsection (d) says a director who complies with the section is not liable. The retrieved text has no explicit duty of 'reasonable inquiry', so the informed-decision requirement comes only indirectly from the prudent-person standard and the limits on reliance. Section 414D-155 sets parallel standards for officers. For condominiums, the retrieved text of HRS 514B-106(a) says board members and officers owe the association a fiduciary duty. It also says they must use the degree of care and loyalty required of a chapter 414D officer or director. Planned community associations would fall under chapter 414D as well, since chapter 421J was not checked here. The pages are hawaiicondolaw.com PDF reproductions of the chapter, labelled 2014 or older, not a single-section page. I could not confirm they reflect the current code. The alternate URL is an older copy of the same chapter.",
@@ -2264,8 +2264,8 @@
         {
             "citation": "Haw. Rev. Stat \u00a7 414D-149",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "b7929504ee525c74999789b0efb1549709497a56edb5147a5e81177f28fdd34c",
             "notes": "Split on 2026-09-30 from: Haw. Rev. Stat. \u00a7 414D-149 (General standards for directors), applied to condominium boards by HRS \u00a7 514B-106(a) \u2014 Section 414D-149(a) requires a director to act in good faith. It also requires the care an ordinarily prudent person in a like position would use, and a reasonable belief that the action is in the corporation's best interests. Subsection (b) lets a director rely on information, opinions, reports or statements from officers or employees, legal counsel, accountants or other experts, or a board committee. The director must reasonably believe each is reliable, competent or merits confidence. Subsection (c) says reliance is unwarranted, and so not good faith, if the director knows something that makes it unwarranted. Subsection (d) says a director who complies with the section is not liable. The retrieved text has no explicit duty of 'reasonable inquiry', so the informed-decision requirement comes only indirectly from the prudent-person standard and the limits on reliance. Section 414D-155 sets parallel standards for officers. For condominiums, the retrieved text of HRS 514B-106(a) says board members and officers owe the association a fiduciary duty. It also says they must use the degree of care and loyalty required of a chapter 414D officer or director. Planned community associations would fall under chapter 414D as well, since chapter 421J was not checked here. The pages are hawaiicondolaw.com PDF reproductions of the chapter, labelled 2014 or older, not a single-section page. I could not confirm they reflect the current code. The alternate URL is an older copy of the same chapter.",
@@ -2432,8 +2432,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-149(f) (Hawaii Nonprofit Corporations Act, director standards of conduct; unpaid-director limitation of liability)",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "1d85f6afb58d9e9a3186bf1ced996efc6dab968f3a2d782273a2b06ad6436951",
             "notes": "hawaiicondolaw.com only offered whole-chapter PDFs labeled 2014. I found no single-section page, and the PDFs may not show the current text. The retrieved excerpt has the operative language but not the section heading or number. The text says a director is not liable for actions taken in compliance with the section. It also says a director serving without remuneration is not liable for damage, injury, or loss unless grossly negligent. I took the number 149 from my own knowledge, not from the page, so please verify it. The excerpt is also how I identified the related provisions below. The same site's 514B PDF has a condominium association power to provide for indemnification of officers, board, committee members and agents, and to maintain directors' and officers' liability insurance. I could not confirm that section's number from the excerpt. It also has \u00a7 514B-106, which sets out the board's and officers' duties to the association. The 414D immunity applies to nonprofit-corporation associations. Condominium associations are covered by chapter 514B, and planned communities by chapter 421J. No single section covers both personal liability and D&O insurance, so the topic is only partly governed.",
@@ -2526,8 +2526,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 514B-154.5",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/514B-2014.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "d7785d3daed512287793de92f53a4a6815025adf5a59197e2d6a30d3d1b8971b",
             "notes": "Found by reading the whole document at hawaiicondolaw.com.",
@@ -2605,8 +2605,8 @@
         {
             "citation": "Haw. Rev. Stat. \u00a7 414D-311",
             "url": "https://hawaiicondolaw.com/wp-content/uploads/2012/03/Nonprofit-Corporation-Act-414D.pdf",
-            "last_verified": "2026-10-03T10:05:08-07:00",
-            "last_change_check": "2026-10-03T10:05:08-07:00",
+            "last_verified": "2026-10-05T14:44:09-07:00",
+            "last_change_check": "2026-10-05T14:44:09-07:00",
             "last_verified_method": "ai",
             "content_hash": "16dca0ec219812a4e073f300ce14e7f7d8c385bc80316aa3cce2c8de07a9d6cb",
             "notes": "Found by reading the whole document at hawaiicondolaw.com.",
@@ -3175,7 +3175,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-03T10:06:01-07:00",
+        "checked_at": "2026-10-05T14:44:14-07:00",
         "healthy": true
     },
     "source_discovery": {
@@ -3192,5 +3192,127 @@
         "reason": "The official site could not be verified for this state. hawaiicondolaw.com displayed the cited section and was recorded automatically.",
         "recorded_on": "2026-09-30",
         "learned": true
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "f7c25e20750a41886c1f5ffbb7e01f00c0c2753731b66ba3ebf830fb8f084820",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "2302a2c8152a0562054e33e47447d78bcc740b1f2917db89ae11c654cced83c3",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "9a9808b395f0a9c792abc841acc000352e793bed8928b910503af791dfa17383",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "b02c644f9607b44c327274f6972763793f1a6cbe6e903a6ed27f5bb22336c6e4",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "f16ff07b5ddda1fe682c71486de0518c942b1a76a74ea38edb5ce676fba21d14",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "4922511f9b574d26bfce552fd218b4e131e3fd24575c86eadc5c990c3b9198df",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "e3370559fccf751a379b6db7a58f67bea0f4cd18b531ea44e8a171cbac1708aa",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "96b19912194abd1f6b12378a4480fd7b6cafebae33b9a0de2c8b62b43599920c",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "a29b3db596d39806ac60b984d78ed66ff680be6ab3828c10be3a481741b75fff",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "e766bcdcd7150650ee15bde149dcd5b0f571f890d55cbd829c1f7b3a21533e1c",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "2f1f98fed82eb347965e36029a96c24526367dcb5a44f485277e3ed09d6c814a",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "2f1f98fed82eb347965e36029a96c24526367dcb5a44f485277e3ed09d6c814a",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "enforcement/adrs": {
+            "sources_signature": "6bbcb8fda240065dc76cefcf0b116784240d26ef252b9b5fac6a35844e85bc49",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "04d864526df5d5493498b5b9ccabb73fc96daeb381dc7193558aecb74a05b0d2",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "04d864526df5d5493498b5b9ccabb73fc96daeb381dc7193558aecb74a05b0d2",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "c720be554da7886caed4d55f6552eefe5ba7068df405bead9a2a619390b77e7b",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "c720be554da7886caed4d55f6552eefe5ba7068df405bead9a2a619390b77e7b",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "1ae4cf57e88b5955f8ca1fb04ad45c1896c701158be3139c57c9271fd346cea7",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "83fcf65dfec850b69102db093ed3ceef150cadd72a45a9b0425cc2185b48acb6",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "c720be554da7886caed4d55f6552eefe5ba7068df405bead9a2a619390b77e7b",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "meetings/executive_session": {
+            "sources_signature": "ce9cb5d81192c7bd499f8f07da2f7685642b6f018209657e1b7cb29d830fd794",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "471c8d4801201430ec2bcd050d1ead6bd61bf3763b5a232b004b94f5cce94e41",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "daa834853f23bf8a25d0b3a35f45d13595034a5743cad71a46881866be58236b",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "471c8d4801201430ec2bcd050d1ead6bd61bf3763b5a232b004b94f5cce94e41",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "2f1f98fed82eb347965e36029a96c24526367dcb5a44f485277e3ed09d6c814a",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "e3370559fccf751a379b6db7a58f67bea0f4cd18b531ea44e8a171cbac1708aa",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "reserves/funding_standard": {
+            "sources_signature": "e3370559fccf751a379b6db7a58f67bea0f4cd18b531ea44e8a171cbac1708aa",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "reserves/study_requirement": {
+            "sources_signature": "e3370559fccf751a379b6db7a58f67bea0f4cd18b531ea44e8a171cbac1708aa",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "e6b0da9118eeb3be5d22c2154cec0c7e37e59e6e2058aaa5f8f5be3603f43f69",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        },
+        "rules/enforcement_consistency": {
+            "sources_signature": "04d864526df5d5493498b5b9ccabb73fc96daeb381dc7193558aecb74a05b0d2",
+            "recorded_at": "2026-10-05T14:45:13-07:00"
+        }
     }
 }

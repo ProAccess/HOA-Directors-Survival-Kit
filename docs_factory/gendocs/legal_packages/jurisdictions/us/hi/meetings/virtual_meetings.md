@@ -1,0 +1,11 @@
+Virtual and hybrid owner meetings can improve attendance, but our governing documents must authorize them first. {ifThenElse(hasText(assn_type, "ondo"), "Haw. Rev. Stat. § 514B-121(d) allows association meetings to be conducted by any means that allow all unit owners to participate in any deliberation or discussion, but only if our declaration or bylaws so provide.", "Haw. Rev. Stat. § 514B-121(d), which governs condominium associations, allows meetings by any means that let all owners participate in deliberation or discussion, but only if the declaration or bylaws so provide. Following that approach is sound practice for us as well.")} Before scheduling one, we should confirm that our declaration or bylaws contain that authority.
+
+Notice matters even more in this format. Under § 514B-121(c), notice goes out at least 14 days before the meeting by hand delivery, prepaid mail, or email to owners who have chosen email in writing. It must state the date, time, place, and agenda items. For a virtual or hybrid meeting, the notice should also give the link or dial-in details and instructions for joining, speaking, and voting.
+
+Section 514B-121(e) requires meetings to be held at the condominium's address or elsewhere in Hawaii as the board determines. Naming a physical location in Hawaii makes the meeting hybrid and is the safest way to satisfy that "place" requirement.
+
+Meetings must still follow Robert's Rules of Order Newly Revised (§ 514B-121(d)). We should plan in writing how we will identify participants, confirm quorum, take and record votes, recognize speakers, and handle a dropped connection. Someone other than the chair should monitor the electronic channel so remote owners are not overlooked.
+
+Recording creates retention and privacy obligations, so we should decide deliberately whether to record rather than doing so by default.
+
+Our excerpt comes from a 2014 compilation of the statute, so we should confirm the current text of § 514B-121 before adopting procedures.

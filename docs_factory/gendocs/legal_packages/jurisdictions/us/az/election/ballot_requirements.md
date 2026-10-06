@@ -1,13 +1,28 @@
 An election is only as defensible as the ballot procedure behind it. Ours should state in writing who is eligible to vote, how ballots are issued and returned, how identity is verified, how challenges are decided, when and where counting occurs, and how long election materials are kept.
 
-Arizona law sets the outer limits, and it overrides contrary language in our documents. Under {ifThenElse(hasText(lowerCase(assn_type), "condo"), "A.R.S. § 33-1250", "A.R.S. § 33-1812")}, once the declarant's period of control has ended, votes may not be cast by proxy. We must provide for votes to be cast in person and by absentee ballot, and we may add another form of delivery, including electronic voting, if the board adopts it. {ifThen(incorporated, "That prohibition applies notwithstanding the proxy provisions of the nonprofit corporation statutes, so our incorporated status does not preserve proxy voting. ")}
+Arizona law sets the outer limits and overrides contrary language in our documents. Under {ifThenElse(hasText(lowerCase(assn_type), "condo"), "A.R.S. § 33-1250", "A.R.S. § 33-1812")}, {ifThenElse(yearsSince(yr_assn) > 2, "votes may not be cast by proxy", "votes may not be cast by proxy once the declarant's period of control has ended")}. We must allow members to vote in person and by absentee ballot. We may also add another form of delivery, such as e-mail or fax. Votes cast by absentee ballot or other delivery count toward a quorum. {ifThen(incorporated, "Because we are incorporated, note that the statute applies these ballot rules notwithstanding A.R.S. § 10-3708 of the nonprofit corporation statutes. ")}
 
-The same statute dictates ballot content. An absentee ballot must set forth each proposed position or issue so the member can vote for or against it, allow a write-in candidate in a board election, give instructions for delivery including the address for return, and state the date and time by which the ballot must be delivered. A ballot may not be counted on any matter that does not appear on it, so anything we hope to decide must be printed before mailing.
+Every absentee or other delivered ballot must:
+- set forth each proposed action and give the member a chance to vote for or against each one;
+- be valid for only one specified election or meeting, and expire automatically when it is completed;
+- state the date and time by which it must reach the board to be counted, at least seven days after the board delivers the unvoted ballot to the member;
+- not authorize anyone else to cast votes on the member's behalf; and
+- when completed, show the voter's name, address, and {ifThenElse(hasText(lowerCase(assn_type), "condo"), "actual or electronic signature", "signature")}.
 
-Count in the open. Meetings of the members are open to all members under {ifThenElse(hasText(lowerCase(assn_type), "condo"), "A.R.S. § 33-1248", "A.R.S. § 33-1804")}, so tally where owners may observe and record the count and the result in the minutes.
+Because the ballot must set forth each proposed action, anything we hope to decide must be printed on it before it goes out.
 
-Treat ballots, envelopes, voter lists, and tally sheets as association records subject to member examination under {ifThenElse(hasText(lowerCase(assn_type), "condo"), "A.R.S. § 33-1258", "A.R.S. § 33-1805")}. The statutory exemptions are narrow, so use an envelope method that separates the voter's identity from the ballot, and confirm with counsel before promising members complete anonymity.
+Secret ballots are allowed only if our {docs_abbrev} permit them. In that case, only the envelope carries the voter's name, address, and signature. Use a double envelope: the member seals the marked ballot in a plain inner envelope, then places it in a signed outer envelope. Inspectors verify eligibility from the outer envelope and set it aside before any inner envelope is opened. If our documents do not permit secret ballots, the ballot itself must be signed, so we should not promise anonymity.
+
+Keep ballots, envelopes, and related materials, including sign-in sheets, in paper or electronic form. Make them available for owner inspection for at least one year after the election.
 
 Our {docs_abbrev} and bylaws still govern voter eligibility, how many votes each {dwelling_type} carries, and the quorum required. Read them alongside the statute before printing a single ballot, and check with counsel before denying any owner a ballot.
 
-Sound practice: adopt the procedure by board resolution before notice goes out; appoint neutral inspectors who are not candidates or their household members; publish the deadline and delivery methods in the meeting notice; decide in advance how late, unsigned, duplicate, or disputed ballots will be handled and apply that rule uniformly; and retain all election materials, longer if a challenge is pending. Confirm current {state_abbr} requirements before the {month_annual_meeting} annual meeting notice is mailed.
+Sound practice:
+- Adopt the procedure by board resolution before notice goes out.
+- Appoint neutral inspectors who are not candidates or members of a candidate's household.
+- Publish the deadline and delivery methods in the meeting notice.
+- Count where owners may observe, and record the tally and result in the minutes.
+- Decide in advance how late, unsigned, duplicate, or disputed ballots will be handled, and apply that rule uniformly.
+- Keep materials beyond one year if a challenge is pending.
+
+Confirm current {state_abbr} requirements before the {month_annual_meeting} annual meeting notice is mailed.

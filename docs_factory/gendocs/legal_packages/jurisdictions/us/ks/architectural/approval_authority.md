@@ -1,0 +1,5 @@
+Our authority to review exterior modifications comes from our {docs_abbrev}, and Kansas law shapes how we use it. Under K.S.A. 58-4617(c), we may adopt rules setting construction and design criteria and aesthetic standards only if our declaration provides for them. When it does, we must adopt procedures for enforcing those standards and approving construction applications. Those procedures must include a reasonable deadline for acting on an application and spell out what happens if we miss it.
+
+Before adopting or amending these rules, we must send all owners the proposed text and the date the board will act after considering their comments. Afterward, we must send owners a copy of the final rule (K.S.A. 58-4617(a)–(b)). Every rule must be reasonable (K.S.A. 58-4617(h)).
+
+As best practice, we should apply our standards consistently, put denials and reasons in writing, offer owners a chance to be heard, and log decisions so precedent is traceable.

@@ -1,0 +1,11 @@
+Quorum is the minimum participation required before a member meeting can conduct business. That includes electing directors and voting on owner matters such as amendments, special assessments, or major projects. Actions taken without a quorum are open to challenge, so the board should settle three things before notice goes out: the threshold, what counts toward it, and what happens if we fall short.
+
+{ifThenElse(hasText(assn_type, "ondo"), "As a horizontal property regime under Arkansas law, our bylaws must be recorded with the master deed. They must specify how co-owners are called to assemble, who presides, and who keeps the minute book. They must also state that a majority of at least 51% is required to adopt decisions (Ark. Code Ann. § 18-13-108). That 51% figure is a voting threshold, not a quorum count. The board should confirm how our bylaws define each and apply them separately at every member meeting.", "Our {docs_abbrev} and bylaws set the quorum threshold for member meetings. The board should confirm the exact figure, and whether it is measured by members or by voting power, before each meeting.")}
+
+Next, confirm what counts toward quorum. Members present in person count. Whether proxies, mailed or written ballots, and electronic votes also count depends on our governing documents. Getting this wrong can undo an otherwise sound election.
+
+Check, too, whether our bylaws set a separate rule for director elections. Some associations elect directors by mail ballot, and some require no quorum for elections. Build the proxy forms, ballots, and meeting notice around whatever rule applies.
+
+Plan for falling short. Our bylaws may describe how to adjourn and reconvene, including any notice the reconvened meeting requires. Know that procedure in advance rather than improvising in front of the membership. The simplest protection is turnout: send proxies or ballots early and follow up with owners who have not responded.
+
+Finally, record attendance, proxies received, and the basis for determining quorum in the minutes. {ifThenElse(hasText(assn_type, "ondo"), "Our bylaws must designate who keeps the minute book, and that person should make this entry part of every member meeting record.", "The board should make this entry part of every member meeting record.")} When a decision is later challenged, that record often resolves it.

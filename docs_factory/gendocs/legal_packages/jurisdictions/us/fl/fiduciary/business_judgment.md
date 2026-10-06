@@ -1,7 +1,17 @@
-Florida law places our directors and officers in a fiduciary relationship with the members (Fla. Stat. §§ 720.303(1), 718.111(1)). The business judgment rule complements that duty: it protects a board that decides carefully, not one that decides casually. A director who acts in good faith, within the board's authority, on reasonable inquiry, and in what he or she reasonably believes is the association's best interests is generally shielded from personal liability for a decision that later proves wrong.
+Florida law places our directors and officers in a fiduciary relationship with the members (Fla. Stat. §§ 720.303(1), 718.111(1)). Section 617.0830 sets the standard. Each director must act in good faith, with the care an ordinarily prudent person in a like position would exercise, and in a manner he or she reasonably believes is in the association's best interests.
 
-Notice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning stands on solid ground even if the roof still fails early. A board that settles the same question in a hallway conversation has no record to point to.
+A director who meets that standard is not liable for any action taken, or any failure to act (§ 617.0830(4)). This is Florida's version of what is often called the business judgment rule.
 
-The protection has boundaries. It does not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our governing documents or a statute, or inaction in the face of a known hazard. Florida sets specific procedures we must follow, including meeting and notice requirements (§§ 720.306, 718.112), assessment and collection rules (§§ 720.308, 718.116), and the hearing requirements before levying fines or suspensions (§§ 720.305, 718.303). Skipping a required step is not a judgment call.
+The protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, and records its reasoning stands on solid ground even if the roof fails early. A board that decides in a hallway conversation has no record to point to.
 
-Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, act at a properly noticed meeting, and record in the minutes what we relied on. Those official records must be maintained and made available to members for inspection (§§ 720.303(4)–(5), 718.111(12)).
+Directors may rely on several sources (§ 617.0830(2)):
+
+- officers and employees they reasonably believe are competent
+- attorneys, accountants, and other experts on matters within their expertise
+- board committees that merit confidence
+
+Reliance is not good faith, however, when a director knows something that makes it unwarranted (§ 617.0830(3)).
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "For our condominium, § 718.111(1)(d) makes directors liable for money damages when a breach involves a crime, an improper personal benefit, recklessness, or bad faith. A director present at a vote is presumed to assent unless he or she votes no or abstains, and each vote must be recorded in the minutes (§ 718.111(1)(b)).", "The protection is no shield for bad faith or self-dealing. As best practice, a director with a personal interest in a decision should disclose it and abstain.")}
+
+Our working rule applies before any consequential vote. We learn what a careful board would want to know, decide at a properly noticed meeting, and record in the minutes what we relied on.

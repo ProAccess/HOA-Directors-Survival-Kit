@@ -1,9 +1,15 @@
-A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place — or the electronic access information — and identify the agenda items the board expects to consider, so owners can decide whether to attend.
+Colorado law sets the floor for meeting notice. Our {docs_abbrev} and adopted meeting policy fill in the rest.
 
-Two details cause most problems. The first is the delivery method: posting in a conspicuous place, mail, email, or website posting may each be required or merely permitted, and the method that is most convenient for us is not automatically sufficient. The second is the deadline, which is counted in days before the meeting and does not bend for scheduling pressure.
+C.R.S. § 38-33.3-308 requires all regular and special board meetings, including committee meetings, to be open to every owner or an owner's designated representative. Board agendas must be made reasonably available for owners to examine. Before the board votes on an issue, owners must be allowed to speak on it, subject to reasonable time limits.
 
-Colorado's Common Interest Ownership Act addresses board and owner meetings and owner participation at C.R.S. §§ 38-33.3-308 and 38-33.3-310, and § 38-33.3-209.5 requires associations to adopt written responsible governance policies, including one covering the conduct of meetings. Our adopted meeting policy, read together with our {docs_abbrev}, should state exactly how and when we give notice — and we should follow it consistently rather than improvising meeting to meeting.
+The statute does not set a fixed advance-notice period for board meetings, so our {docs_abbrev} and meeting policy control timing and delivery. Best practice is for each notice to state the date, time, and place (or electronic access information) along with the agenda. We should use the same method every time rather than improvising.
 
-Emergency meetings are the recognized exception, and they are narrower than boards assume. An emergency means a circumstance requiring immediate action that could not reasonably have been foreseen — not a decision we would simply prefer to make quickly. When we use that route, record the nature of the emergency in the minutes and ratify the action at the next regular meeting.
+Owner meetings have firm statutory rules. Notice must go out not less than 10 nor more than 50 days before the meeting. It must be hand delivered or sent prepaid by U.S. mail to each unit's address, or to another address the owner designates in writing. It must also be physically posted in a conspicuous place where feasible.
 
-Keep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Before scheduling, confirm the current notice period, agenda, and delivery requirements, and follow our {docs_abbrev} wherever it demands more than the statute.
+The notice must state the time, place, and agenda items. That includes the general nature of any proposed amendment to the declaration or bylaws, any budget changes, and any proposal to remove an officer or director.
+
+The statute encourages electronic notices and agendas, such as website posting, in addition to printed copies. Where electronic means are available, we must email owner-meeting notices to every owner who requests it and provides an email address. Electronic notice of a special meeting goes out as soon as possible, and at least 24 hours ahead.
+
+If our {docs_abbrev} allow emergency meetings, use that route only for unforeseeable situations requiring immediate action, and record the reason in the minutes.
+
+Keep proof: a dated copy of each notice and agenda, plus a record of how and when it was delivered or posted.

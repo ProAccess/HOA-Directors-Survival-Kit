@@ -1,0 +1,11 @@
+Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.
+
+Colorado law lists our most recent reserve study, if any, among the association records described in Colo. Rev. Stat. § 38-33.3-209.4, and records the association maintains must be available for examination and copying by an owner or the owner's authorized agent. We may require a written request that describes the records sought with reasonable particularity, submitted at least ten days in advance. We may also limit inspection to normal business hours or to the next regularly scheduled board meeting if that meeting occurs within thirty days of the request. We may not require the owner to state a reason for wanting the study.
+
+Keep the current study on file and ready to produce, and treat a routine request for it as ordinary business rather than a dispute.
+
+Disclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.
+
+Reconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.
+
+Disclosure is not funding. Accurately reporting an underfunded reserve does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a board decision, recorded in the minutes, about how and when we will address it. Check our {docs_abbrev} for any additional reserve disclosure requirements.

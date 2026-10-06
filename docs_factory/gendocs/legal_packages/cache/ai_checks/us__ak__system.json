@@ -65350,14 +65350,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpts directly support the statutory statements, but the Horizontal Property Regimes Act label for chapter 34.07 comes from general knowledge rather than the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:23:16-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65366,14 +65366,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_3e49ae860651e1d869b4",
@@ -65445,14 +65450,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Allocation, budget, and foreclosure points come directly from the excerpts, but the notice-content guidance is best practice and the applicability of AS 34.07 versus 34.08 is not established by the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:23:42-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65461,14 +65466,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b584b21fdd884822b273",
@@ -65550,14 +65560,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Corrected citations (budget and allocation rules are in AS 34.08.460, ratification in AS 34.08.330(c)) and every legal claim is directly supported by the supplied excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:23:58-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65566,14 +65576,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7a58e3782e2ada315b40",
@@ -65633,14 +65648,14 @@
             "ai_self_confidence": 0.5,
             "ai_self_confidence_reason": "The supplied excerpt only defines common expenses as sums lawfully assessed; the guidance on limits, votes, and notice is framed as best practice rather than supported by the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:24:20-07:00",
+            "reviewed_at": "2026-10-05T11:23:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65649,14 +65664,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T11:58:53-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_544f6f58f7a2d5b52f3a",
@@ -65725,14 +65745,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Membership and entity-form claims track the supplied AS 34.08.310 and AS 34.07.450(4) excerpts, and director duties and recordkeeping are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:24:54-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65741,14 +65761,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_0892ac8d6d6103020755",
@@ -65800,14 +65825,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports the declaration-over-bylaws rule and statutory supremacy, but the placement of articles and rules in the hierarchy rests on general practice rather than the supplied text.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:25:07-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65816,14 +65841,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_93fcb39c7c2b0bc3781b",
@@ -65890,14 +65920,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Statutory claims track the supplied excerpts, but the annual-package items rest on best practice rather than cited Alaska text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:25:29-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65906,14 +65936,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7759f83ed2fa36c6a11c",
@@ -65970,14 +66005,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied AS 34.08.590 excerpt directly, though the excerpt is truncated and the cross-referenced exemption sections were not provided.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:26:14-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -65986,14 +66021,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a84c7650e46be6f250ba",
@@ -66047,14 +66087,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory claims rest directly on \u00a7 34.08.330(a), (b), and (f) in the excerpt; the disqualification procedures are presented as best practice.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:26:35-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66063,14 +66103,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b1c2d46796e0a222513a",
@@ -66158,14 +66203,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Excerpts directly support the thresholds, proxy rules, and timing, but they do not resolve how AS 34.08 and AS 10.20 interact for every association.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:27:16-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66174,14 +66219,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a3e21409ad3d3924612c",
@@ -66233,14 +66283,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory notice claims track the supplied AS 10.20.066 excerpt directly, while the remaining guidance is framed as best practice.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:27:32-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66249,14 +66299,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_56a16a690961f6eb49c1",
@@ -66308,14 +66363,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the notice-and-hearing requirement, the reasonableness standard, and the subject-to-declaration limit; the ten-day interval, written decisions, and the extension to suspensions and damage charges are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:27:51-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66324,14 +66379,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_92eb23c9cacbe2973aaf",
@@ -66385,14 +66445,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The supplied excerpt of AS 34.08.320(a)(1) and (a)(11) directly supports the notice-and-hearing, reasonableness, and declaration-subject claims, and lien treatment is deliberately left to counsel because it is not in the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:28:10-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66401,14 +66461,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b9273bb1bb5540281627",
@@ -66455,8 +66520,8 @@
             "previous_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. Alaska's corporations code sets the standard. Each director must act in good faith, in a manner the director reasonably believes serves the corporation's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry (AS 10.06.450(b)). Courts generally defer to decisions made this way, even ones that prove wrong.\n\nThe protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.\n\nDirectors may rely on the following sources:\n\n- officers or employees they reasonably believe competent\n- professionals such as attorneys and accountants, on matters within their expertise\n- properly designated board committees they don't serve on\n\nReliance is not good faith, however, if a director knows something that makes it unwarranted (AS 10.06.450(c)).\n\nAs best practice, assume the protection will not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our governing documents or a statute, or ignoring a known hazard.\n\nBefore a consequential vote, we should ask what a careful board would want to know, obtain it, and record what we relied on. A director present at a board meeting is presumed to have agreed with the action taken. A director who disagrees should have the dissent entered in the minutes (AS 10.06.450(e)).\n\nWe should also confirm with counsel whether Alaska's nonprofit corporation statutes apply to us instead.",
             "canonical_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. Alaska's corporations code sets the standard. Each director must act in good faith, in a manner the director reasonably believes serves the corporation's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry (AS 10.06.450(b)). Courts generally defer to decisions made this way, even ones that prove wrong.\n\nThe protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.\n\nDirectors may rely on the following sources:\n\n- officers or employees they reasonably believe competent\n- professionals such as attorneys and accountants, on matters within their expertise\n- properly designated board committees they don't serve on\n\nReliance is not good faith, however, if a director knows something that makes it unwarranted (AS 10.06.450(c)).\n\nAs best practice, assume the protection will not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our governing documents or a statute, or ignoring a known hazard.\n\nBefore a consequential vote, we should ask what a careful board would want to know, obtain it, and record what we relied on. A director present at a board meeting is presumed to have agreed with the action taken. A director who disagrees should have the dissent entered in the minutes (AS 10.06.450(e)).\n\nWe should also confirm with counsel whether Alaska's nonprofit corporation statutes apply to us instead.",
             "superseded_record_id": "",
-            "recommended_text": "Alaska's Common Interest Ownership Act lets our board act for the association in all instances, except as limited by the declaration, the bylaws, or the Act. It also requires board members and officers to exercise the care required of fiduciaries of the unit owners (AS 34.08.330(a)). A fiduciary is someone trusted to act for others with loyalty and care.\n\nCourts often apply a \"business judgment rule\" that defers to board decisions made in good faith, on an informed basis, and free of conflicts, even decisions that turn out badly. As best practice, treat that protection as rewarding process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.\n\nAssume the protection will not cover:\n\n- acts outside our authority, such as amending the declaration or setting board members' qualifications or terms, which the Act withholds from the board (AS 34.08.330(b))\n- decisions tainted by an undisclosed conflict\n- disregard of our governing documents or a statute\n- ignoring a known hazard\n\nBefore a consequential vote, we should ask what a careful board would want to know, obtain it, and record what we relied on. That record should include advice from our manager, attorney, accountant, or engineer. A director who disagrees with an action should ask that the dissent be entered in the minutes.\n\n{ifThen(incorporated, \"Because we are incorporated, we should also ask counsel whether Alaska's corporation statutes impose additional standards on our directors.\")}\n\n-",
-            "accepted_text": "Alaska's Common Interest Ownership Act lets our board act for the association in all instances, except as limited by the declaration, the bylaws, or the Act. It also requires board members and officers to exercise the care required of fiduciaries of the unit owners (AS 34.08.330(a)). A fiduciary is someone trusted to act for others with loyalty and care.\n\nCourts often apply a \"business judgment rule\" that defers to board decisions made in good faith, on an informed basis, and free of conflicts, even decisions that turn out badly. As best practice, treat that protection as rewarding process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.\n\nAssume the protection will not cover:\n\n- acts outside our authority, such as amending the declaration or setting board members' qualifications or terms, which the Act withholds from the board (AS 34.08.330(b))\n- decisions tainted by an undisclosed conflict\n- disregard of our governing documents or a statute\n- ignoring a known hazard\n\nBefore a consequential vote, we should ask what a careful board would want to know, obtain it, and record what we relied on. That record should include advice from our manager, attorney, accountant, or engineer. A director who disagrees with an action should ask that the dissent be entered in the minutes.\n\n{ifThen(incorporated, \"Because we are incorporated, we should also ask counsel whether Alaska's corporation statutes impose additional standards on our directors.\")}\n\n-",
+            "recommended_text": "Alaska's Common Interest Ownership Act lets our board act for the association in all instances, except as limited by the declaration, the bylaws, or the Act. It also requires board members and officers to exercise the care required of fiduciaries of the unit owners (AS 34.08.330(a)). A fiduciary is someone trusted to act for others with loyalty and care.\n\nCourts often apply a \"business judgment rule\" that defers to board decisions made in good faith, on an informed basis, and free of conflicts, even decisions that turn out badly. As best practice, treat that protection as rewarding process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.\n\nAssume the protection will not cover:\n\n- acts outside our authority, such as amending the declaration or setting board members' qualifications or terms, which the Act withholds from the board (AS 34.08.330(b))\n- decisions tainted by an undisclosed conflict\n- disregard of our governing documents or a statute\n- ignoring a known hazard\n\nBefore a consequential vote, we should ask what a careful board would want to know, obtain it, and record what we relied on. That record should include advice from our manager, attorney, accountant, or engineer. A director who disagrees with an action should ask that the dissent be entered in the minutes.\n\n{ifThen(incorporated, \"Because we are incorporated, we should also ask counsel whether Alaska's corporation statutes impose additional standards on our directors.\")}",
+            "accepted_text": "Alaska's Common Interest Ownership Act lets our board act for the association in all instances, except as limited by the declaration, the bylaws, or the Act. It also requires board members and officers to exercise the care required of fiduciaries of the unit owners (AS 34.08.330(a)). A fiduciary is someone trusted to act for others with loyalty and care.\n\nCourts often apply a \"business judgment rule\" that defers to board decisions made in good faith, on an informed basis, and free of conflicts, even decisions that turn out badly. As best practice, treat that protection as rewarding process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.\n\nAssume the protection will not cover:\n\n- acts outside our authority, such as amending the declaration or setting board members' qualifications or terms, which the Act withholds from the board (AS 34.08.330(b))\n- decisions tainted by an undisclosed conflict\n- disregard of our governing documents or a statute\n- ignoring a known hazard\n\nBefore a consequential vote, we should ask what a careful board would want to know, obtain it, and record what we relied on. That record should include advice from our manager, attorney, accountant, or engineer. A director who disagrees with an action should ask that the dissent be entered in the minutes.\n\n{ifThen(incorporated, \"Because we are incorporated, we should also ask counsel whether Alaska's corporation statutes impose additional standards on our directors.\")}",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 250,
                 "search_terms_reference": [
@@ -66475,14 +66540,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The fiduciary-duty and board-authority claims rest directly on AS 34.08.330(a)\u2013(b), but the business judgment rule itself is drawn from general legal knowledge, not the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:28:28-07:00",
+            "reviewed_at": "2026-10-05T12:11:39-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66491,14 +66556,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:17:26-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_72608c0cac373079d14d",
@@ -66567,14 +66637,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the fiduciary-care standard, but the reliance and inquiry guidance is framed as best practice because the excerpt does not address it.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:28:44-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66583,14 +66653,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_07b1227aec9df83e0e86",
@@ -66659,14 +66734,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpts directly support the fiduciary standard and the limits on liability shields, while the disclosure, abstention, and confidentiality guidance is framed as best practice rather than statute.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:29:15-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66675,14 +66750,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_99be86e83bca62cd56e9",
@@ -66759,14 +66839,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory claims track the supplied excerpts, but whether AS 34.08.330(a) applies to a given community depends on the Act's coverage, which the excerpts do not show.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:29:37-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66775,14 +66855,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1b6f91d6f61129d453af",
@@ -66839,14 +66924,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The quoted fiduciary-care requirement comes directly from the supplied AS 34.08.330(a) excerpt, but the prudent-person elements are framed as best practice rather than drawn from the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:29:52-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66855,14 +66940,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f066ca5716deca2ec56f",
@@ -66921,14 +67011,14 @@
             "ai_self_confidence": 0.62,
             "ai_self_confidence_reason": "The excerpt directly supports the association-meeting agenda notice requirements, but board-meeting openness and comment guidance is best practice not covered by the supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:30:11-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -66937,14 +67027,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:49-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6eaaa4cf602bbec2a52b",
@@ -67009,14 +67104,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpts directly support the minutes-keeping, inspection, and record-return claims, but whether AS 34.08 applies to a given community and whether AS 10.20.131 is still the current codification were not confirmed by the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:30:29-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -67025,14 +67120,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:49-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b99f1fc53aa767981e8a",
@@ -67088,14 +67188,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied text of \u00a7 10.20.116, but other Alaska statutes that may apply to our community were not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:30:48-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -67104,14 +67204,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:49-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_db4e5f8b3c989ec492c4",
@@ -67168,14 +67273,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Board-meeting format, notice, waiver, and minutes claims track the supplied excerpts directly, but member-meeting rules and any Alaska common-interest statutes were not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:31:06-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -67184,14 +67289,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:49-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_34819978550914dfed29",
@@ -67245,14 +67355,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "All statutory claims track the supplied AS 34.08.590 excerpt directly, with remaining guidance framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:31:25-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -67261,14 +67371,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:49-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1e98de4250d797e2809e",
@@ -67321,14 +67436,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Statutory claims track the supplied AS 34.08.320(a)(1) and (a)(11) text, and the procedural steps are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:31:40-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -67337,14 +67452,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-05T12:09:49-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c884d18467bab352c06f",
@@ -67397,14 +67517,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The quoted good-faith obligation matches the supplied AS 34.08.800 excerpt verbatim, while the waiver and arbitrariness points are framed as risks and best practice rather than statutory claims.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T19:31:53-07:00",
+            "reviewed_at": "2026-10-05T12:09:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",

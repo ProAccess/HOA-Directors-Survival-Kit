@@ -9,7 +9,7 @@
         },
         "https://www.commerce.alaska.gov/web/portals/5/pub/corporationsstatutesandregulations.pdf": {
             "designation": "Alaska Stat.",
-            "read_at": "2026-10-02T11:56:34-07:00",
+            "read_at": "2026-10-06T10:44:59-07:00",
             "sections": {
                 "10.20.005": {
                     "heading": "Sec. 10.20.005. Purposes. Corporations may be organized under this chapter for any lawful purpose, including, but not limited to, one or mor",
@@ -877,9 +877,14 @@
                     ],
                     "topics": {
                         "election/candidate_eligibility": {
-                            "verdict": "proposed",
-                            "reason": "States that directors need not be residents or members unless the articles or bylaws require it, and that the articles or bylaws may prescribe other director qualifications.",
-                            "at": "2026-10-02T11:57:13-07:00"
+                            "verdict": "yes",
+                            "reason": "The fetched section states that directors need not be state residents or members unless the articles or bylaws require it, and that the articles or bylaws may prescribe other director qualifications. This directly addresses candidate qualification rules, though it says nothing about disqualification.",
+                            "at": "2026-10-06T10:45:08-07:00",
+                            "admission": {
+                                "ok": true,
+                                "at": "2026-10-06T10:45:11-07:00",
+                                "reason": ""
+                            }
                         }
                     },
                     "page": {

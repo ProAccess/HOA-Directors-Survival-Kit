@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower provision cannot override a higher one. {ifThenElse(hasText(assn_type, "condo"), "D.C. Code § 42-1902.07 confirms this: our instruments are read together, the declaration controls any conflict among them, and the Condominium Act prevails over all. Any unlawful provision is void (§ 42-1902.08).", "Following this order is sound practice for us.")}
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require.

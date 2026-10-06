@@ -1,9 +1,24 @@
-Executive session in Colorado is narrow and statutory, not a matter of board preference. Under the Colorado Common Interest Ownership Act (C.R.S. § 38-33.3-308), the board may close a portion of an otherwise open meeting only for specified subjects, including matters pertaining to employees of the association (other than the general organizational structure and compensation of employees), consultation with legal counsel on matters protected by attorney-client privilege, investigative proceedings concerning possible or actual criminal misconduct, matters subject to specific constitutional, statutory, or judicially imposed confidentiality requirements, matters whose disclosure would constitute an unwarranted invasion of individual privacy, and review of or discussion relating to communications from legal counsel. Discussions of an individual owner's alleged covenant or rule violation or delinquent account also belong in a closed portion, subject to the owner's right to request an open hearing under our enforcement and collection policies.
+Executive session in Colorado is narrow and set by statute, not by board preference. Under the Colorado Common Interest Ownership Act (C.R.S. § 38-33.3-308(3)), our board or any of its committees may close part of a regular or specially announced meeting. Attendance may then be limited to directors and anyone else the board invites. The discussion must stay within the subjects the statute lists:
 
-That list is a limit, not a convenience. Retreating behind closed doors for routine operations because the conversation is easier without members present is the most common misuse and the fastest way to lose the community's trust. The same principle applies to email: a chain among directors that debates and settles association business sidesteps the open meeting our members are entitled to attend. Discuss and decide at the meeting.
+- Matters involving association employees or the managing agent's contract, or the employment, promotion, discipline, or dismissal of an officer, agent, or employee
+- Consultation with legal counsel on matters protected by attorney-client privilege
+- Investigations of possible or actual criminal misconduct
+- Matters that a constitutional, statutory, or court-imposed confidentiality requirement protects from disclosure
+- Matters whose disclosure would be an unwarranted invasion of someone's privacy
+- Review or discussion of communications from legal counsel
 
-Follow the mechanics every time. Before convening, the chair announces in the open meeting the general matter to be discussed. Take up only that matter. Return to open session for any vote, and understand that a rule, regulation, or decision adopted in executive session is not effective unless the board reconvenes in open session and votes on it there. The minutes of the meeting must show that an executive session was held and the general subject matter considered, without disclosing the confidential content.
+As a matter of best practice, discussion of an individual owner's alleged violation or delinquent account usually fits the privacy category. Any hearing rights the owner has under our enforcement and collection policies still apply.
+
+That list is a limit, not a convenience. The most common misuse is moving routine business behind closed doors because it is easier to talk without members present. It is also the fastest way to lose the community's trust.
+
+The same principle applies to email. The statute requires our board meetings to be open to every owner. A chain of director emails that debates and settles association business sidesteps that right. Discuss and decide at the meeting.
+
+Follow the mechanics every time:
+
+- *Announce first.* Before going into executive session, the chair states in open session the general matter to be discussed. Take up only that matter.
+- *Vote in open session.* The statute does not allow rules or regulations to be adopted in executive session. A rule is valid only if adopted at a regular or special meeting, or after the board returns to open session. As best practice, take every vote in open session.
+- *Record it in the minutes.* The minutes should show that an executive session was held and its general subject, without disclosing confidential content.
 
 Keep what is said there confidential. A director who repeats executive session discussion destroys the protection the session exists to provide and can expose {formal_name} to added risk.
 
-Read § 38-33.3-308 together with our {docs_abbrev} and bylaws, and confirm any question about a specific subject with association counsel before the meeting rather than after.
+Read § 38-33.3-308 together with our {docs_abbrev} and bylaws. Confirm any question about a specific subject with association counsel before the meeting, not after.

@@ -1,7 +1,7 @@
-Due diligence is the work that happens before the vote: identify what we do not know, obtain that information from a competent source, and weigh realistic alternatives.
+Due diligence happens before the vote. We identify what we do not know, get that information from a competent source, and weigh realistic alternatives.
 
-Scale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions, that ordinarily means a written scope, competitive proposals, and a written opinion from a qualified engineer, accountant, or attorney when the question is technical or legal.
+Scale the effort to the stakes. A landscaping renewal needs less than a roof replacement, an insurance placement, or a construction-defect claim. Those larger decisions ordinarily call for a written scope, competitive proposals, and a written opinion from a qualified engineer, accountant, or attorney.
 
-Reliance on professionals is part of diligence, not a substitute for it. Reliance is unreasonable where we ignore contrary information, ask someone outside their competence, or never frame the question clearly enough to get a usable answer.
+Under Fla. Stat. § 617.0830, directors may rely on information and opinions from officers, employees, professionals, and board committees they reasonably believe are competent in the matter. Reliance does not replace judgment. A director who knows something that makes that reliance unwarranted is not acting in good faith.
 
-Record what we considered. Minutes are part of our official records under Florida law, so they should show the information before the board, the alternatives weighed, and the reason for the choice. Confirm any bidding or inquiry requirements in our {docs_abbrev}.
+Our minutes should show the information before the board, the alternatives weighed, and the reason for the choice.{ifThen(hasText(assn_type, "Condo"), " Fla. Stat. § 718.111 also requires the minutes to record each director's vote or abstention.")} Confirm any bidding requirements in our {docs_abbrev}.

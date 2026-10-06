@@ -14376,6 +14376,11 @@
             "designation": "Haw. Rev. Stat.",
             "read_at": "2026-10-02T12:29:11-07:00",
             "sections": []
+        },
+        "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0421J.pdf": {
+            "designation": "HRS",
+            "read_at": "2026-10-05T14:45:02-07:00",
+            "sections": []
         }
     }
 }

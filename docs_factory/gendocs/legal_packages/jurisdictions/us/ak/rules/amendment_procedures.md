@@ -1,15 +1,29 @@
-Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. We should follow the same notice-comment-vote sequence whether we are creating a rule, revising one, or striking one from the books.
+Adopting, amending, or repealing an operating rule is a defined process, and a skipped step can leave a rule open to challenge. We should follow the same notice-comment-vote sequence whether we are creating a rule, revising one, or striking one from the books.
 
-*Confirm authority first.* Alaska law gives our association the power to adopt and amend rules and regulations, but that power is "subject to the provisions of the declaration" (AS 34.08.320(a)(1)). Our declaration and bylaws determine which subjects may be regulated by rule and whether the board acts alone or owner approval is required. A rule on a subject the declaration reserves to itself cannot be adopted by board vote, however the vote goes. That change requires a declaration amendment with the owner approval our documents specify.
+*Confirm authority first.* Alaska law gives our association the power to "adopt and amend bylaws and rules and regulations," but that power is "subject to the provisions of the declaration" (AS 34.08.320(a)(1)). Our declaration and bylaws determine which subjects may be regulated by rule and whether the board acts alone or owner approval is required.
 
-As best practice, every rule should also be consistent with our governing documents and applicable law, reasonably related to a legitimate association purpose, and applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.
+A board vote cannot adopt a rule on a subject the declaration reserves to itself. That change requires a declaration amendment with the owner approval our documents specify.
 
-*Follow a fair adoption procedure.* Before the vote, we give owners advance written notice of the proposed rule and a genuine opportunity to comment. We adopt the rule by vote at a board meeting open to owners. Then we deliver the adopted rule to owners before enforcing it. Our bylaws may set specific notice periods or give owners a way to challenge or reverse a board-adopted rule, so we should check them before treating adoption as final.
+As best practice, every rule should also:
 
-*Handle the corporate mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.
+- be consistent with our governing documents and applicable law
+- be reasonably related to a legitimate association purpose
+- apply uniformly to similarly situated owners
 
-*Then make the rule usable.* State the effective date, apply the rule going forward rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.
+Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.
 
-Remember that enforcement has its own safeguard. Alaska law allows the association to levy a reasonable fine for a rule violation only after notice and an opportunity to be heard (AS 34.08.320(a)(11)).
+*Follow a fair adoption procedure.* The statute does not spell out an adoption procedure, so we follow a sound one as best practice:
 
-Confirm any additional notice and adoption requirements in our governing documents with counsel or management before the board votes.
+- Give owners advance written notice of the proposed rule and a genuine opportunity to comment.
+- Adopt the rule by vote at a board meeting open to owners.
+- Deliver the adopted rule to owners before enforcing it.
+
+Our bylaws may set specific notice periods or give owners a way to challenge or reverse a board-adopted rule. We should check them before treating adoption as final.
+
+*Handle the meeting mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.
+
+*Then make the rule usable.* We state the effective date and apply the rule going forward rather than to past conduct. We publish a current consolidated rule set instead of a stack of amendments. We keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.
+
+Enforcement has its own safeguard. Alaska law allows the association to levy a reasonable fine for a rule violation only "after notice and an opportunity to be heard" (AS 34.08.320(a)(11)).
+
+Before the board votes, we confirm any additional notice and adoption requirements in our governing documents with counsel or management.

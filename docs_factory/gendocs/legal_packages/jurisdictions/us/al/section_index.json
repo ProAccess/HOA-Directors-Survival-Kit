@@ -1,0 +1,1572 @@
+{
+    "version": 1,
+    "documents": {
+        "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302": {
+            "read_at": "2026-10-05T15:42:58-07:00",
+            "designation": "Ala. Code",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true
+        },
+        "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-11": {
+            "read_at": "2026-10-05T15:42:59-07:00",
+            "designation": "Ala. Code",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true
+        },
+        "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-5": {
+            "read_at": "2026-10-05T15:43:00-07:00",
+            "designation": "Ala. Code",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true
+        },
+        "https://alison.legislature.state.al.us/code-of-alabama?section=35-20-9": {
+            "read_at": "2026-10-05T15:43:00-07:00",
+            "designation": "Ala. Code",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true
+        },
+        "https://law.onecle.com/alabama/title-35/chapter-20/index.html": {
+            "designation": "Ala. Code",
+            "read_at": "2026-10-05T15:43:01-07:00",
+            "sections": {
+                "35-20-1": {
+                    "heading": "Section 35-20-1 Short title This chapter shall be known and may be cited as the Alabama Homeowners' Association Act.",
+                    "text_hash": "b88eca7767fc0015d759a30b473e315cf537cebc",
+                    "words": 20,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:01-07:00"
+                    }
+                },
+                "35-20-2": {
+                    "heading": "Section 35-20-2 Definitions For the purposes of this chapter, the following terms shall have the following meanings: (1) ASSOCIATION. A home",
+                    "text_hash": "b656a047f04c05a6096ea17b99799d0af1931743",
+                    "words": 27,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:02-07:00"
+                    }
+                },
+                "35-20-3": {
+                    "heading": "Section 35-20-3 Applicablity of chapter (a) This chapter applies to all developments subject to a declaration providing for a homeowners' as",
+                    "text_hash": "f99a735b8d01204f3aa8179d98c8261adb4f7d5d",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-4": {
+                    "heading": "Section 35-20-4 Construction and administration of chapter (a) The principles of law and equity, including, but not limited to, the law of n",
+                    "text_hash": "ad69c3e56321a6f33c8315086cd371ab1fba415f",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-5": {
+                    "heading": "Section 35-20-5 Organization of associations; filing requirements; rulemaking authority; organizational documents (a) On or after January 1,",
+                    "text_hash": "a9df21c1bef303a3bf3fe599e39d6a42fbe35ec0",
+                    "words": 35,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-6": {
+                    "heading": "Section 35-20-6 Formation of association A homeowners' association provided for in a declaration and subject to this chapter shall be formed",
+                    "text_hash": "34ffc742bada774b3381977c6c277c8de9b93c3d",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-7": {
+                    "heading": "Section 35-20-7 Election of a board of directors and officers; modification of declaration A declaration or the governing documents of a hom",
+                    "text_hash": "abfdb6b78ed5be598177f03065494ce1d3f71d7f",
+                    "words": 39,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-8": {
+                    "heading": "Section 35-20-8 Priority of declaration If a conflict exists between the declaration and the governing documents of a homeowners' associatio",
+                    "text_hash": "6fd3543e7a5618b889ee650b1f7488b605951395",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-9": {
+                    "heading": "Section 35-20-9 Notice of election (a) Within 120 days of the date the members have the right to elect a board of directors pursuant to the ",
+                    "text_hash": "5125eebbd03a90381795761fb638aa01622d6c98",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-10": {
+                    "heading": "Section 35-20-10 Delivery of certain information to the board upon election Within 90 days of the selection of the board of directors of the",
+                    "text_hash": "fac7cd0749f9e99ec2b33cb2b744d8412e2da571",
+                    "words": 37,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-11": {
+                    "heading": "Section 35-20-11 Powers of board (a) The board of directors, to the extent authorized by the declaration and governing documents, may do the",
+                    "text_hash": "a7524a8b812bb085918c0e1ec54f4adea04c1157",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-12": {
+                    "heading": "Section 35-20-12 Liens for unpaid assessments (a) Except as may be otherwise provided in the declaration or the governing documents of an as",
+                    "text_hash": "a3f3c915bcabebfd30431f4fb219c6e6ec4f8520",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-13": {
+                    "heading": "Section 35-20-13 Records (a) A homeowners' association subject to this chapter shall maintain records and information to be made available t",
+                    "text_hash": "7979a4863896942924ce354c1b22922249a8ab0d",
+                    "words": 29,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                },
+                "35-20-14": {
+                    "heading": "Section 35-20-14 Dissolution and liquidation of assets upon termination of declaration Upon the termination of a declaration, or at such oth",
+                    "text_hash": "db2617539b2601a98d6f95b67c2689eea6cc5764",
+                    "words": 123,
+                    "first_seen": "2026-10-05T15:43:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:05-07:00"
+                    }
+                }
+            }
+        },
+        "https://law.onecle.com/alabama/title-35/chapter-8a/index.html": {
+            "designation": "Ala. Code",
+            "read_at": "2026-10-05T15:43:08-07:00",
+            "sections": {
+                "35-8A-101": {
+                    "heading": "Section 35-8A-101 Short title This chapter shall be known and may be cited as the \"Alabama Uniform Condominium Act of 1991.\"",
+                    "text_hash": "ac2f4d7b51e423a520817feb5a3d57325b19b8c3",
+                    "words": 21,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-102": {
+                    "heading": "Section 35-8A-102 Applicability (a) This chapter applies to all condominiums created within this state after January 1, 1991. Sections 35-8A",
+                    "text_hash": "c586543606046bef07ed13d7d30bee03e60ab938",
+                    "words": 29,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-103": {
+                    "heading": "Section 35-8A-103 Definitions In the declaration and bylaws, unless specifically provided otherwise or the context otherwise requires, and i",
+                    "text_hash": "248bd4d530a77f06283ad73192328293f537158f",
+                    "words": 29,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-104": {
+                    "heading": "Section 35-8A-104 Variation by agreement Except as expressly provided in this chapter, provisions of this chapter may not be varied by agree",
+                    "text_hash": "72fe648664f947f6a1c4b2932953cc0719da648b",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-105": {
+                    "heading": "Section 35-8A-105 Separate titles and taxation (a) If there is any unit owner other than a declarant, each unit that has been created, toget",
+                    "text_hash": "5d4071be25b897f18f338d305b43e2d3e62c6d3e",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-106": {
+                    "heading": "Section 35-8A-106 Applicability of local ordinances, regulations, and building codes (a) A building code may not impose any requirements upo",
+                    "text_hash": "3b7bd58411152d91a8d4ffc60679842202eca95d",
+                    "words": 36,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-107": {
+                    "heading": "Section 35-8A-107 Eminent domain (a) If a unit is acquired by eminent domain, or if part of a unit is acquired by eminent domain leaving the",
+                    "text_hash": "79099ded90bd7752b72bfa0a2647868e0a96fd31",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-108": {
+                    "heading": "Section 35-8A-108 Supplemental general principles of law applicable The principles of law and equity, including the law of corporations, the",
+                    "text_hash": "c9eae81d43a3647bc5a77fb86d01d56481e39a33",
+                    "words": 34,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-109": {
+                    "heading": "Section 35-8A-109 Construction against implicit repeal This chapter being a general act intended as a unified coverage of its subject matter",
+                    "text_hash": "908e39451d778ef9d61b0c8db934013c2c575d53",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-110": {
+                    "heading": "Section 35-8A-110 Chapter to be liberally construed; remedies liberally administered (a) Notwithstanding a finding that this chapter is in d",
+                    "text_hash": "48f4b1b50f6ab1051fc316d3e0512ee25339d2ff",
+                    "words": 43,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:08-07:00"
+                    }
+                },
+                "35-8A-201": {
+                    "heading": "Section 35-8A-201 Creation of condominium (a) A condominium may be created pursuant to this chapter only by filing a declaration executed in",
+                    "text_hash": "c1b37c09cfe33cca4b688dbe88ea678e079dc5f5",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:10-07:00"
+                    }
+                },
+                "35-8A-202": {
+                    "heading": "Section 35-8A-202 Unit boundaries Except as provided by the declaration: (1) If walls, floors, or ceilings are designated as boundaries of a",
+                    "text_hash": "a1bf1a7d86093eef13ae79d349a460a04ed9c7c9",
+                    "words": 29,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:10-07:00"
+                    }
+                },
+                "35-8A-203": {
+                    "heading": "Section 35-8A-203 Construction and validity of declaration and bylaws (a) All provisions of the declaration and bylaws are severable. (b) Th",
+                    "text_hash": "de5d8a20aeedeafe187902eb7c81c448a39055b7",
+                    "words": 35,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:10-07:00"
+                    }
+                },
+                "35-8A-204": {
+                    "heading": "Section 35-8A-204 Description of units A description of a unit which sets forth the name of the condominium, the recording data for the decl",
+                    "text_hash": "c65e21a49114bca5445d569a83fe3a6c443004fc",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:12-07:00"
+                    }
+                },
+                "35-8A-205": {
+                    "heading": "Section 35-8A-205 Contents of declaration (a) The declaration for a condominium must contain: (1) The name of the condominium, which must in",
+                    "text_hash": "37d2f125e960b83bd9454cc38f282b313355433a",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:12-07:00"
+                    }
+                },
+                "35-8A-206": {
+                    "heading": "Section 35-8A-206 Leasehold condominiums (a) Any lease the expiration or termination of which may terminate the condominium or reduce its si",
+                    "text_hash": "29708fc317c41fe4470b022a30352dc8e7d6cdbd",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:12-07:00"
+                    }
+                },
+                "35-8A-207": {
+                    "heading": "Section 35-8A-207 Allocation of common element interests, votes, and common expense liabilities (a) The declaration must allocate to each un",
+                    "text_hash": "582ee73dd2879b5f0ca560846ef8f99209f4340d",
+                    "words": 38,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-208": {
+                    "heading": "Section 35-8A-208 Limited common elements (a) Except for the limited common elements described in Section 35-8A-202(2) and (4), the declarat",
+                    "text_hash": "e1c5b9ab5b0fa701a48dd8d6fcbd606b73ec1d5b",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-209": {
+                    "heading": "Section 35-8A-209 Plats and plans (a) A clear and legible plat of the condominium property and plans, if required under subsection (d), shal",
+                    "text_hash": "d72f282e4717e6271ac3d647f59e9e8e05a1c1dd",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-210": {
+                    "heading": "Section 35-8A-210 Exercise of development rights (a) To exercise any development right reserved under Section 35-8A-205(a)(8), the declarant",
+                    "text_hash": "ab133c06e7c8ab995a813f12a495da9889840a90",
+                    "words": 34,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-211": {
+                    "heading": "Section 35-8A-211 Alterations of units Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make ",
+                    "text_hash": "6a6598037da720f8bca72ad48846b91123ab664c",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-212": {
+                    "heading": "Section 35-8A-212 Relocation of boundaries between adjoining units (a) Subject to the provisions of the declaration and other provisions of ",
+                    "text_hash": "3a90a038299ba3ec9d98d59ad8cf0a5827e7c721",
+                    "words": 34,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-213": {
+                    "heading": "Section 35-8A-213 Subdivision of units (a) If the declaration expressly so permits, a unit may be subdivided into two or more units. Subject",
+                    "text_hash": "014f5b271e8893d17b6275d1ffb9dcb3d5ce4688",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:14-07:00"
+                    }
+                },
+                "35-8A-214": {
+                    "heading": "Section 35-8A-214 Monuments as boundaries The existing physical boundaries of a unit or the physical boundaries of a unit reconstructed in s",
+                    "text_hash": "5352157a7dfb0acc05f7d90e51d0e54d3e202743",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-215": {
+                    "heading": "Section 35-8A-215 Use for sales purposes A declarant may maintain sales offices, management offices, and models in units or on common elemen",
+                    "text_hash": "40dad7335ae9f77f544d244c4333b71f1f63b19e",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-216": {
+                    "heading": "Section 35-8A-216 Easement rights Subject to the provisions of the declaration, a declarant has an easement through the common elements as m",
+                    "text_hash": "539de276665607e2768db5aaaa1cdd8f7e44534a",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-217": {
+                    "heading": "Section 35-8A-217 Amendment of declaration (a) Except in cases of amendments that may be executed by a declarant under section 35-8A-209(f) ",
+                    "text_hash": "b86d73706b543d51c4b12ea7718db5a64e2d9d8e",
+                    "words": 39,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-218": {
+                    "heading": "Section 35-8A-218 Termination of condominium (a) Except in the case of a taking of all the units by eminent domain specified in Section 35-8",
+                    "text_hash": "86226a51b34299ff4d0ae2df81d848f3ced34db0",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-219": {
+                    "heading": "Section 35-8A-219 Rights of secured lenders The declaration may require that all or a specified number or percentage of the mortgagees or be",
+                    "text_hash": "8c6e2508c96bab9cc7ee6069a89b0b7689b0fd74",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-220": {
+                    "heading": "Section 35-8A-220 Master associations (a) If the declaration for a condominium provides that any of the powers described in Section 35-8A-30",
+                    "text_hash": "73bee1423996dbfc6887d482f564122b857c6fd5",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-221": {
+                    "heading": "Section 35-8A-221 Merger or consolidation of condominiums (a) Any two or more condominiums, by agreement of the unit owners as provided in s",
+                    "text_hash": "3c5ed4b29755985aab77776287ab1d196c5d7b98",
+                    "words": 37,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:15-07:00"
+                    }
+                },
+                "35-8A-301": {
+                    "heading": "Section 35-8A-301 Organization of unit owners' association A unit owners' association must be organized no later than the date the first uni",
+                    "text_hash": "89553d0eed0ce5e3e92c9fdcfb6e9968964d38df",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:17-07:00"
+                    }
+                },
+                "35-8A-302": {
+                    "heading": "Section 35-8A-302 Powers of unit owners' association (a) Except as provided in subsection (b), and subject to the provisions of the declarat",
+                    "text_hash": "09eba1b62f9b6681ab8a59f0a2c0504d592cc35b",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-303": {
+                    "heading": "Section 35-8A-303 Board members and officers (a) Except as provided in the declaration, the bylaws, the articles of incorporation in subsect",
+                    "text_hash": "13ec6e444578c7204a90b591a5bf5e3defa9006f",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-304": {
+                    "heading": "Section 35-8A-304 Transfer of special declarant rights (a) No special declarant right specified in Section 35-8A-103(24) created or reserved",
+                    "text_hash": "f33021d531006b07f6255df99bc7dc95441ae759",
+                    "words": 34,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-305": {
+                    "heading": "Section 35-8A-305 Termination of contracts and leases of declarant If entered into before the board elected by the unit owners pursuant to S",
+                    "text_hash": "8c2e266dd63f44bd3dd515c51698828924a84c0f",
+                    "words": 37,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-306": {
+                    "heading": "Section 35-8A-306 Bylaws (a) The bylaws of the association must provide for: (1) The number of members of the board and the titles of the of",
+                    "text_hash": "d71f50ad2dcd059a265830f938384f5e46b219a3",
+                    "words": 28,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-307": {
+                    "heading": "Section 35-8A-307 Upkeep of condominiums (a) Except to the extent provided by the declaration, subsection (b), or Section 35-8A-313(h), the ",
+                    "text_hash": "e07c5481af61529ae3247ba1f498f3be5d7a0a20",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-308": {
+                    "heading": "Section 35-8A-308 Meetings A meeting of the association must be held at least once each year. Special meetings of the association may be cal",
+                    "text_hash": "79b2ee97c1a0f9fe8b75bf55509cafccfb702382",
+                    "words": 29,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:21-07:00"
+                    }
+                },
+                "35-8A-309": {
+                    "heading": "Section 35-8A-309 Quorums (a) Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons ",
+                    "text_hash": "13465cd32d155dcbe55d9f0ea2574777074904c8",
+                    "words": 28,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-310": {
+                    "heading": "Section 35-8A-310 Voting; proxies (a) If only one of the multiple owners of a unit is present at a meeting of the association, he or she is ",
+                    "text_hash": "c2ac10a69121640a23bc8d8eb3eafce92fc10b48",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-311": {
+                    "heading": "Section 35-8A-311 Tort and contract liability Neither the association, any association mortgagee, nor any unit owner except the declarant is",
+                    "text_hash": "3ffb8da6fc4c4865f9d0e4da9928a6a52aa54986",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-312": {
+                    "heading": "Section 35-8A-312 Conveyance or encumbrance of common elements (a) In a condominium portions of the common elements may be conveyed or subje",
+                    "text_hash": "0ab4d9a52159abcc03be4dd4ffefd71c0341a2b3",
+                    "words": 34,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-313": {
+                    "heading": "Section 35-8A-313 Insurance (a) Commencing not later than the time of the first conveyance of a unit to a person other than a declarant, the",
+                    "text_hash": "84cf4a4bb323d0a85a461420629af305910dd4d4",
+                    "words": 29,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-314": {
+                    "heading": "Section 35-8A-314 Surplus funds Unless otherwise provided in the declaration or bylaws, any surplus funds of the association remaining after",
+                    "text_hash": "32251ebfad651561bf5107b17f9f99b0656044cf",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-315": {
+                    "heading": "Section 35-8A-315 Assessments for common expenses (a) Until the association makes a common expense assessment, the declarant must pay all co",
+                    "text_hash": "178c7b73219da95816dcc1b4b896a3cb53724ff9",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires the declarant to pay all common expenses until the association makes a common expense assessment, and addresses what follows once an assessment is made.",
+                            "at": "2026-10-05T15:43:28-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:24-07:00"
+                    }
+                },
+                "35-8A-316": {
+                    "heading": "Section 35-8A-316 Lien for assessments (a) The association has a lien on a unit for any assessment and any other moneys due the association ",
+                    "text_hash": "8dd4eb1d1dcd20a7cbed2f1d140da8fbd274ae26",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:28-07:00"
+                    }
+                },
+                "35-8A-317": {
+                    "heading": "Section 35-8A-317 Other liens affecting the condominium (a) Except as provided in subsection (b), a judgment for money against the associati",
+                    "text_hash": "732da0f351933a99e88240fa22e495cadf338ab1",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:28-07:00"
+                    }
+                },
+                "35-8A-318": {
+                    "heading": "Section 35-8A-318 Association records The association shall keep financial records sufficiently detailed to enable the association to comply",
+                    "text_hash": "4289cfded040d8bfaff12a63dded995c596c5fba",
+                    "words": 31,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:28-07:00"
+                    }
+                },
+                "35-8A-319": {
+                    "heading": "Section 35-8A-319 Association as trustee With respect to a third person dealing with the association in the association's capacity as a trus",
+                    "text_hash": "bcd15636b026ebe3d56f98da1f789635c057a016",
+                    "words": 36,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:28-07:00"
+                    }
+                },
+                "35-8A-401": {
+                    "heading": "Section 35-8A-401 Applicability; waiver (a) This article applies to all units subject to this chapter, except as provided in subsection (b) ",
+                    "text_hash": "968803d3c176a3965c6b9f4ed38950e2f70bbe5a",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-402": {
+                    "heading": "Section 35-8A-402 Liability for offering statement requirements (a) Except as provided in subsection (b), a declarant, prior to the offering",
+                    "text_hash": "fcf1b34b8f22b03f30c4c8e5814e0496c189453e",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-403": {
+                    "heading": "Section 35-8A-403 Offering statement - General provisions (a) Except as provided in subsection (b), an offering statement must contain or fu",
+                    "text_hash": "18174442f624117cd9a6ce11aac712a0a926a442",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-404": {
+                    "heading": "Section 35-8A-404 Offering statement - Condominiums subject to development rights If the declaration provides that a condominium is subject ",
+                    "text_hash": "cd301b17375bb493a7c9d06540d5c3734f1c9548",
+                    "words": 36,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-405": {
+                    "heading": "Section 35-8A-405 Offering statement - Time shares If the declaration provides that ownership or occupancy of any units is or may be in time",
+                    "text_hash": "fa8cc25d5887f1b29c24230fc0caf5426b4c7814",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-406": {
+                    "heading": "Section 35-8A-406 Offering statement - Condominiums containing conversion buildings The offering statement of a condominium containing any c",
+                    "text_hash": "0f789f3a0b2ea18891cff0199fe4a0d3fec3d9ba",
+                    "words": 35,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-407": {
+                    "heading": "Section 35-8A-407 Offering statement - Condominium securities If an interest in a condominium is currently registered with the Securities an",
+                    "text_hash": "acb3bc0da94cf8f3df35089f63266e12e75ab02a",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-408": {
+                    "heading": "Section 35-8A-408 Purchaser's right to cancel (a) A person required to deliver the required documents or report pursuant to Section 35-8A-40",
+                    "text_hash": "26f08e9416104fc124673f315f95f13e289d3653",
+                    "words": 35,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-409": {
+                    "heading": "Section 35-8A-409 Resales of units (a) Except in the case of a sale where delivery of an offering statement is required, or unless exempt un",
+                    "text_hash": "b05f7c9410d503f7a30f64ec5c43e15ca0e53824",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-410": {
+                    "heading": "Section 35-8A-410 Escrow of deposits (a) As used in this section, except as otherwise provided, the following terms shall have the following",
+                    "text_hash": "49f50dc1f172f0d17d09be41b079bd79aae3548a",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-411": {
+                    "heading": "Section 35-8A-411 Release of liens (a) In the case of a sale of a unit where delivery of an offering statement is required pursuant to Secti",
+                    "text_hash": "b0d1d305c88b230746f745e4c6d0c58d6633cac6",
+                    "words": 33,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-412": {
+                    "heading": "Section 35-8A-412 Conversion buildings (a) A declarant of a condominium containing conversion buildings, and any person in the business of s",
+                    "text_hash": "87bd61b6b4f02eb683296f6df0333689817ff5cf",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-413": {
+                    "heading": "Section 35-8A-413 Express warranties (a) Express warranties made by the declarant, an affiliate of the declarant, or any person in the busin",
+                    "text_hash": "98a5408f57a00f96c58d9aec46d6720dbd3c37cf",
+                    "words": 30,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-414": {
+                    "heading": "Section 35-8A-414 Effect of violations on rights of action; attorney's fees If a declarant or any other person subject to this chapter fails",
+                    "text_hash": "1e091da7e14831a8a16be04f2f9428b38b8e3b44",
+                    "words": 37,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-415": {
+                    "heading": "Section 35-8A-415 Labeling of promotional material No promotional material may be displayed or delivered to prospective purchasers which des",
+                    "text_hash": "c0211fc8cade8a31c23c0609b6c079dd656698fe",
+                    "words": 32,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-416": {
+                    "heading": "Section 35-8A-416 Declarant's obligation to complete and restore (a) Except for improvements labeled, \"NEED NOT BE BUILT\" the declarant shal",
+                    "text_hash": "159011fbce828b7f5119037db790044834f164ca",
+                    "words": 34,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                },
+                "35-8A-417": {
+                    "heading": "Section 35-8A-417 Substantial completion of units In the case of a sale of a unit where delivery of an offering statement is required or a d",
+                    "text_hash": "c4f6cf3883607c73528b073c0e0766abcf09ad44",
+                    "words": 118,
+                    "first_seen": "2026-10-05T15:43:08-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-05T15:43:29-07:00"
+                    }
+                }
+            }
+        }
+    }
+}

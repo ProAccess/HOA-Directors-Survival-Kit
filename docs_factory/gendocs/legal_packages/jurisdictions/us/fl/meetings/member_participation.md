@@ -1,11 +1,16 @@
-Members have the right to attend board meetings and to speak on designated agenda items, and the association may adopt written, reasonable rules governing the frequency, duration, and manner of member statements. See Fla. Stat. § 720.303(2)(b) (homeowners' associations) and § 718.112(2)(c) (condominiums); § 720.306(6) supplies a parallel right to speak at member meetings. Members may also tape record or videotape board meetings, subject to reasonable rules. Treat all of this as a feature rather than an obstacle: a board that hears objections early usually avoids litigating them later.
+Our members have the right to attend all board meetings and to speak on every designated agenda item. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Fla. Stat. § 718.112(2)(c)", ifThenElse(hasText(lowerCase(assn_type), "cooperative"), "Fla. Stat. § 719.106(1)(c)", "Fla. Stat. § 720.303(2)(b)"))} also lets the association adopt written, reasonable rules governing the frequency, duration, and manner of member statements. We should treat this right as useful, not as an obstacle. A board that hears objections early usually avoids litigating them later.
 
-Put our participation rules in writing and apply them evenly — a time limit per speaker, a total time for member comment, a sign-up procedure, and a rule that comments are addressed to the board rather than to other members will handle almost every meeting. Announce the rules at the start so that enforcing them never looks personal.
+*Put our rules in writing and apply them evenly.* A few rules will handle almost every meeting:
 
-Understand the limits. The right is to be heard, not to govern. Only directors deliberate and vote, and the speaking right attaches to items designated on the agenda. When a member raises something new from the floor, the sound practice is to listen, thank the member, and place the item on a future agenda so that it is properly noticed before the board acts.
+- a time limit per speaker
+- a total time for member comment
+- a simple sign-up procedure
+- a rule that comments are addressed to the board, not to other members
 
-Participation rights also do not reach the narrow closed sessions Florida recognizes: meetings with our attorney concerning proposed or pending litigation held to seek or render legal advice, and meetings held to discuss personnel matters. Keep those sessions to their stated purpose and handle any resulting decision in an open meeting.
+Announce the rules at the start of each meeting so that enforcing them never looks personal.
 
-Committees are not automatically outside the rule. A committee empowered to take final action on behalf of the board, or to make recommendations on the budget, follows the same open-meeting and member-participation requirements; treatment of other committees can differ if our {docs_abbrev} or bylaws so provide.
+*Understand the limits.* Members have the right to be heard, not to govern. Only directors deliberate and vote, and the speaking right applies to items on the agenda. When a member raises something new from the floor, listen, thank the member, and place the item on a future agenda. That way it is properly noticed before the board acts.
 
-Finally, our own documents may grant members more than the statute does — longer comment periods, broader notice, or committee access. Where they do, the more generous provision governs our practice, so review the {docs_abbrev} alongside the statute before adopting or revising meeting rules.
+The attendance right also does not extend to the narrow closed sessions the statute permits, such as meetings with our attorney about proposed or pending litigation.
+
+*Check our own documents.* Our {docs_abbrev} or written rules may give members more than the statute does, such as longer comment periods or a broader right to speak. Where they do, the more generous provision governs our practice. Review the {docs_abbrev} alongside the statute before adopting or revising meeting rules.

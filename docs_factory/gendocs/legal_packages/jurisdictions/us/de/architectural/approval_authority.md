@@ -1,0 +1,5 @@
+Our authority to review exterior modifications rests on our {docs_abbrev} and Delaware law. Under 25 Del. C. § 81-320(b), if our declaration reserves the right, the association may adopt rules setting construction and design criteria and aesthetic standards. If we do, we must also adopt procedures for enforcing those standards and for approving applications, including a reasonable deadline for acting on each application.
+
+{ifThenElse(yearsSince(yr_assn) > 2, "", "This power is subject to any special declarant right, reserved in our declaration, to control design review during the period of declarant control. ")}Before adopting or substantially amending these rules, the board must notify all owners of the proposal and of a meeting date to receive their comments (§ 81-320(a)). All rules must be reasonable (§ 81-320(e)), and the board must keep a current, complete statement of them available for reference.
+
+As best practice, apply the standards consistently, put denials and their reasons in writing, and log every decision so precedent is traceable.

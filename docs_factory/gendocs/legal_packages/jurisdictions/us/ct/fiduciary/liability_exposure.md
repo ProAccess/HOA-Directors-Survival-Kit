@@ -1,8 +1,8 @@
-Volunteer directors are generally well protected, but that protection has conditions, and understanding them is part of the job.
+Serving on our board carries some personal liability risk. Understanding where that risk comes from, and how our association can reduce it, is part of the job.
 
-Connecticut's Common Interest Ownership Act authorizes our association, even if unincorporated, to provide for indemnification of its officers and executive board and to maintain directors' and officers' (D&O) liability insurance (Conn. Gen. Stat. § 47-244(a)(13)). Indemnification means the association covers a director's defense costs and losses from claims arising out of board service. The statute permits these protections, subject to our declaration, but does not supply them automatically. Our governing documents and our insurance policy do that.
+Connecticut's Common Interest Ownership Act authorizes our association, even if unincorporated, to provide for indemnification of its officers and executive board and to maintain directors' and officers' (D&O) liability insurance (Conn. Gen. Stat. § 47-244(a)(13)). Indemnification means the association agrees to cover a director's defense costs and losses from claims arising out of board service. The statute permits these protections, subject to our declaration, but does not supply them automatically. Our governing documents and our insurance policy do that.
 
-Exposure rarely arises from an honest judgment call. It arises from:
+In practice, exposure rarely arises from an honest judgment call. It usually arises from:
 - acting outside our authority
 - ignoring our {docs_abbrev} or a statute
 - deciding a matter under an undisclosed conflict

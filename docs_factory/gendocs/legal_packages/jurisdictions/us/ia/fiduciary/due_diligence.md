@@ -1,0 +1,7 @@
+Due diligence is the work before the vote: identifying what we do not know, getting it from a competent source, and weighing realistic alternatives. {ifThenElse(incorporated, "Iowa Code § 504.831 requires directors who are becoming informed for a decision to use the care a person in a like position would reasonably believe appropriate under similar circumstances.", "Iowa Code § 504.831 sets this standard for nonprofit corporations, and it is sound practice for us: use the care a person in a like position would reasonably believe appropriate under similar circumstances.")}
+
+Scale the effort to the stakes. A roof replacement or defect claim warrants competitive proposals, a written scope, and a qualified expert's opinion. Routine landscaping does not.
+
+We may rely on reports and opinions from three sources: officers or employees we reasonably believe are reliable and competent; professionals such as counsel, accountants, or engineers on matters within their expertise; and board committees that merit our confidence. That protection is lost when we know something that makes reliance unwarranted.
+
+Minutes should record the information considered, the alternatives weighed, and the reasons for the choice. Confirm any bidding requirements in our {docs_abbrev}.

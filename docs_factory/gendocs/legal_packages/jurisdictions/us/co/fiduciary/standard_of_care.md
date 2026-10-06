@@ -1,5 +1,7 @@
-Every director owes our association a duty of care: act in good faith, in a manner reasonably believed to be in the association's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances, including reasonable inquiry before voting.
+Colorado's nonprofit corporation law (C.R.S. § 7-128-401) requires each director, including when serving on a board committee, to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests.
 
-In practice that is a short list of habits: read the packet before the meeting; ask the question you are unsure about rather than deferring to the most confident voice in the room; know our budget and reserve position well enough to spot an unaffordable proposal; and attend consistently, since a director who misses most meetings cannot exercise informed judgment.
+In practice, that means a few habits. Read the packet before the meeting. Ask questions rather than deferring to the most confident voice. Know our budget and reserves well enough to spot an unaffordable proposal. Attend consistently.
 
-The standard is objective — good intentions alone do not satisfy it — but it does not demand expertise. We are diligent volunteers, not engineers or attorneys, so reasonable reliance on qualified professionals is part of meeting the standard, not an admission of inadequacy. Our minutes should show what the board reviewed before any significant vote.
+The standard does not demand expertise. Directors may rely on reports from officers, employees, attorneys, accountants, other qualified professionals, and board committees they reasonably believe are competent. That reliance is not in good faith if a director knows something that makes it unwarranted.
+
+A director who meets this standard is not personally liable to the association or its members for board actions or omissions. Our minutes should show what the board reviewed before each significant vote.

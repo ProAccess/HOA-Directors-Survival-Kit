@@ -1,0 +1,3 @@
+We apply our governing framework in this order: {state} law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, and finally our operating rules. A lower-ranked provision cannot override a higher one. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "The Georgia Condominium Act supports this order. Under O.C.G.A. § 44-3-75(c), the Act controls over the declaration, and the declaration controls over the bylaws unless our condominium instruments provide otherwise.", "Following this order consistently is sound board practice.")}
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require.

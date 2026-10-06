@@ -1,0 +1,3 @@
+Our governing framework is a hierarchy of authority, in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our rules. A provision lower on the list cannot override one above it. Where it applies, the Kansas Uniform Common Interest Owners Bill of Rights Act prevails over conflicting Kansas law (K.S.A. § 58-4622).
+
+We cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add detail; they never rewrite recorded covenants.

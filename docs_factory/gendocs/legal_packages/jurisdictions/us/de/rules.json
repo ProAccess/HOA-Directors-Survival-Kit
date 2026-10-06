@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/de",
     "jurisdiction_label": "United States \u2014 Delaware",
-    "version": "0.1",
+    "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-02T13:16:11-07:00",
+    "last_verified": "2026-10-05T14:28:22-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "25 Del. C. \u00a7 81-320(b) (Delaware Uniform Common Interest Ownership Act, Rules)",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "d8fa779276ece245ba4a595359b82dfe05d1b85280d26ce8a5fba4066a8e8941",
             "notes": "Subsection (b) applies when the declaration reserves the right to adopt design criteria and aesthetic standards under \u00a7 81-205(a)(16). The association must then adopt procedures for enforcing those standards and for approving applications, including a reasonable time to act after an application is submitted. The text I retrieved does not mention a member's right to appeal a denied application, a hearing, or reconsideration. Any appeal right would therefore come from the association's own procedures or governing documents, not from an express statutory duty. I could not retrieve delcode.delaware.gov, so the URLs are code-publisher copies. Subsection (b) text came from the 2022 Justia and LawServer pages. The 2025 Justia snippet showed only other subsections of \u00a7 81-320, so check that page for any later change to (b).",
@@ -139,8 +139,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-320(b) (Delaware Uniform Common Interest Ownership Act)",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
             "notes": "Under \u00a7 81-320(b), if the declaration reserves the right under \u00a7 81-302(a)(16) and the association adopts construction and design criteria or aesthetic standards, it must also adopt procedures for approving applications. Those procedures must include \"a reasonable time within which the association must act after an application is submitted.\" The statute sets no fixed number of days and no deemed-approval rule, so the actual deadline comes from the association's own rules or declaration. The official delcode URL is the Subchapter III page, which includes \u00a7 81-302 and the rest of the subchapter. The search snippet I retrieved from it did not show the \u00a7 81-320 text. I confirmed the \u00a7 81-320(b) wording on the Justia 2022 page (section-specific), the Lawserver page and the FindLaw page. The Justia page is the 2022 edition. I did not retrieve a current official page that displays \u00a7 81-320 alone.",
@@ -178,7 +178,7 @@
                         "excerpt_opening": "\u00a7 81-320. Rules. (a) Before adopting or substantially amending any rule, the executive board must notify all unit owners of: (i) its intention to adopt the proposed rule and (ii) a date on which the executive board will convene a meeting to receive comments on them from the unit owners. (b) If the right is reserved in the declaration pursuant to \u00a7 81-302(a)(16) of this title, the association may a",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-320(b) requires associations that adopt architectural/design criteria to adopt approval procedures, including a reasonable time within which the association must act after an application is submitted, which addresses the decision timeframe topic.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -193,13 +193,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:42-07:00"
+                    "checked_at": "2026-10-05T14:20:22-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -227,8 +227,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-315 (Assessments for common expenses), Delaware Uniform Common Interest Ownership Act",
             "url": "https://delcode.delaware.gov/title25/c081/sc03|https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f2825a4ca02aab6c799bbb318dbc20610b624554678dcfa0a67933ae69d6ed4b",
             "notes": "I could not retrieve the official delcode.delaware.gov page, so the URL is Justia's copy of the current code. The Delaware Attorney General's DUCIOA compilation (Oct. 2021) also reproduces the section. The retrieved text of \u00a7 81-315 covers when assessments are made: the declarant pays common expenses until the association makes its first assessment, and assessments must be made at least annually from an annual budget. It also covers reserve funding, and the statutory lien and installment treatment for assessments. The retrieved excerpts did not show any specific notice-of-assessment requirement. Any such notice rules probably sit in other sections, such as the budget-adoption or notice provisions, which I did not retrieve. The definitions of 'assessment' and 'special assessment' are in \u00a7 81-103(4) and (44). \u00a7 81-314 covers surplus funds.",
@@ -266,7 +266,7 @@
                         "excerpt_opening": "\u00a7 81-315. Assessments for common expenses. (a) (1) Until the association is validly established pursuant to this chapter and makes a common expense assessment, the declarant shall pay all common expenses together, in the case of a condominium or cooperative, with all sums necessary to fully fund the repair and replacement reserve until the association makes its first assessment. (2) After an asses",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, 25 Del. C. \u00a7 81-315, covers assessments for common expenses, including when assessments must be made (at least annually, based on an adopted budget) and the purpose of funding reserves, so it addresses the general assessments topic. The visible text does not show notice requirem",
-                        "last_change_check": "2026-10-02T18:13:41-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "f2825a4ca02aab6c799bbb318dbc20610b624554678dcfa0a67933ae69d6ed4b"
                     },
                     "candidates": [
@@ -331,13 +331,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "59805c7f97fbf8071a1f44a51a0089b6967b7872778199dff6ef8f46176e216f",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:42-07:00"
+                    "checked_at": "2026-10-05T14:20:23-07:00"
                 },
                 "https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf": {
                     "status": "ok",
@@ -374,9 +374,9 @@
         },
         {
             "citation": "25 Del. C. \u00a7 81-324 (Adoption of budget), Delaware Uniform Common Interest Ownership Act",
-            "url": "https://delcode.delaware.gov/title25/title25.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "url": "https://delcode.delaware.gov/title25/c081/sc03|https://delcode.delaware.gov/title25/title25.pdf",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "df33ec10d255f8af5ef3bc68d39733bb89ef66a7306a554014769f05faf6badd",
             "notes": "I could not retrieve the official delcode.delaware.gov page for this section, so the URL is Justia's 2025 Delaware Code, a code publisher. Under \u00a7 81-324(a), the executive board must prepare a proposed budget at least annually. A condominium or cooperative budget must include a line item for any required repair and replacement reserve. Within 30 days after adopting the proposed budget, the board must give owners a summary. The summary must include any reserves and the basis on which they are calculated and funded. The board must set an owner meeting to consider ratification 14 to 60 days after the summary. The budget is ratified unless a majority of all unit owners (or a larger vote the declaration specifies) rejects it, whether or not a quorum is present. If a budget is rejected, the last ratified budget continues. Subsections (b) and (c) cover special assessments, including emergency ones. The pages I retrieved show no percentage cap on annual assessment increases. Assessment authority and the requirement for at least annual assessments based on an annually adopted budget are in \u00a7 81-315(a)(2), which I saw only as a search excerpt of older Justia versions. Excerpts of \u00a7 81-324 were partly truncated.",
@@ -400,7 +400,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T10:14:14-07:00",
                         "verified_url": "https://delcode.delaware.gov/title25/title25.pdf",
-                        "content_hash": "df33ec10d255f8af5ef3bc68d39733bb89ef66a7306a554014769f05faf6badd",
+                        "content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "25 Del. C. \u00a7 81-324 (Adoption of budget), Delaware Uniform Common Interest Ownership Act",
@@ -413,7 +413,7 @@
                         "excerpt_opening": "\u00a7 81-324. Adoption of budget. (a) The executive board shall, at least annually, prepare a proposed budget for the common interest community. In a condominium or cooperative, the proposed budget shall include a line item for any required funding of a repair and replacement reserve. Within 30 days after adoption of any proposed budget after the period of declarant control, the executive board shall ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section (25 Del. C. \u00a7 81-324) covers annual budget preparation by the executive board, notice to owners, and a ratification process in which a majority of all owners can reject the budget, with the last ratified budget continuing if rejected. This matches the topic of regular assessment ",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -428,13 +428,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
-            "link_content_hash": "df33ec10d255f8af5ef3bc68d39733bb89ef66a7306a554014769f05faf6badd",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
+            "link_content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
             "link_url_status": {
+                "https://delcode.delaware.gov/title25/c081/sc03": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-05T14:20:23-07:00"
+                },
                 "https://delcode.delaware.gov/title25/title25.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:43-07:00"
+                    "checked_at": "2026-10-05T13:16:57-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -457,13 +462,18 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-10-02T18:13:33-07:00",
+                "free_checked_at": "2026-10-05T13:16:56-07:00",
+                "free_result": "upgraded"
+            }
         },
         {
             "citation": "25 Del. C. \u00a7 81-301 (Delaware Uniform Common Interest Ownership Act) \u2013 Organization of unit owners' association",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "116b562e612f16047d3d224e61cc86f012bf10a8ccd5412f0658d7a870a05c0b",
             "notes": "The page states that the association may be organized as a profit or nonprofit unincorporated association, corporation, trust, limited liability company, or other lawful legal entity authorized by Delaware law. It must have an executive board, and its membership must consist exclusively of all unit owners. It must be organized no later than the date the first unit is conveyed. Delaware does not require a specific entity type such as a mutual benefit corporation. The delcode.delaware.gov URL is the subchapter page, and \u00a7 81-301 is the first section on it. Applies to common interest communities under the DUCIOA. The Justia page is labeled 2023 and was retrieved only as search-result text, not as a full page.",
@@ -500,7 +510,7 @@
                         "excerpt_opening": "\u00a7 81-301. Organization of unit owners\u2019 association. A unit owners\u2019 association must be organized no later than the date the first unit in the common interest community is conveyed. The association must have an executive board and the membership of the association at all times consists exclusively of all unit owners or, following termination of the common interest community, of all former unit owne",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-301 states that the association may be organized as a profit or nonprofit unincorporated association, corporation, trust, LLC, or other lawful legal entity, which directly addresses the legal entity type/classification topic.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -515,13 +525,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "116b562e612f16047d3d224e61cc86f012bf10a8ccd5412f0658d7a870a05c0b",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:43-07:00"
+                    "checked_at": "2026-10-05T14:20:23-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -549,8 +559,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-104 (Delaware Uniform Common Interest Ownership Act, Variation by agreement)",
             "url": "https://delcode.delaware.gov/title25/title25.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "974c623c4e30178f5a524cd0bff90ae248e49c2069911e05111af95ec2ba0ece",
             "notes": "Delaware has no single section that sets out the full priority order of statutes, declaration, bylaws and rules. \u00a7 81-104 says the chapter's provisions cannot be varied by agreement except where the chapter expressly allows it. That puts the statute above the governing documents, but only in part. Search snippets also showed wording that looks like a separate provision: the laws for the association's legal entity apply unless inconsistent with the chapter, in which case the chapter governs. I could not confirm which section holds that wording. It may be \u00a7 81-108, but that is unverified. The bylaws and rules provisions (\u00a7 81-306 for bylaws, \u00a7 81-320 for rules) were also not retrieved. The URL is the Delaware Attorney General's PDF of the whole chapter, not delcode.delaware.gov, because the delcode page for \u00a7 81-104 was not retrieved. The page is a consolidated chapter PDF dated about October 2021 and may not reflect later amendments.",
@@ -588,7 +598,7 @@
                         "excerpt_opening": "\u00a7 81-104. Variation by agreement. Except as expressly provided in this chapter, the effect of its provisions may not be varied by agreement, and rights conferred by it may not be waived. Except as provided in \u00a7 81-122 of this title, a declarant may not act under a power of attorney, or use any other device, for the purpose of evading the limitations or prohibitions of this chapter or the declarati",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 81-104 says the Act's effects cannot be varied by agreement except as the Act expressly allows, and that declarants cannot evade the Act or the declaration. This supports statute-over-governing-documents priority in part. It does not set out the full order of statutes, CC&Rs, bylaws, and rul",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -610,13 +620,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "974c623c4e30178f5a524cd0bff90ae248e49c2069911e05111af95ec2ba0ece",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/title25.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:43-07:00"
+                    "checked_at": "2026-10-05T14:20:25-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -639,13 +649,18 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-10-02T18:13:33-07:00",
+                "free_checked_at": "2026-10-05T13:16:58-07:00",
+                "free_result": "official_page_failed: The cited section does not appear on this page as a locatable section heading."
+            }
         },
         {
             "citation": "25 Del. C. \u00a7 81-302 (Delaware Uniform Common Interest Ownership Act, Powers of unit owners' association)",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
             "notes": "The official Delaware Code page is the Subchapter III page. It shows \u00a7 81-301 and \u00a7 81-302 together, and I did not find a page for \u00a7 81-302 alone. \u00a7 81-301 lets the association be organized as a profit or nonprofit corporation, LLC, trust or other lawful entity. \u00a7 81-302(a) gives it business-type powers: make contracts, hire and discharge agents, and exercise powers of legal entities of the same type. It also gives it governance powers: adopt bylaws and rules under \u00a7 81-320, and levy reasonable fines for violations 'after notice and an opportunity to be heard' (a)(11). Delaware has no single section on the business/mini-government duality. The fine-notice and rulemaking limits come from \u00a7 81-302(a)(11) and \u00a7 81-320. I retrieved the official page's text only as far as \u00a7 81-302(a)(4), so the (a)(11) fine language is confirmed from the Justia and FindLaw copies. I did not retrieve \u00a7 81-320 itself.",
@@ -683,7 +698,7 @@
                         "excerpt_opening": "\u00a7 81-302. Powers of unit owners\u2019 association. (a) Except as otherwise provided in subsection (b) of this section and other provisions of this chapter, the association: (1) Must adopt and may amend recorded bylaws consistent with \u00a7 81-306 of this title and may adopt rules consistent with \u00a7 81-320 of this title; (2) Must adopt and may amend budgets pursuant to \u00a7 81-324 of this title and collect asse",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-302 sets out the association's corporate-style powers (contracting, litigating, hiring, budgeting, levying assessments) alongside governance-style powers (adopting rules, regulating common elements). That dual business and mini-government role is what the topic describes, though the secti",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -698,13 +713,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:43-07:00"
+                    "checked_at": "2026-10-05T14:20:25-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -732,8 +747,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-324 (Adoption of budget), Delaware Uniform Common Interest Ownership Act",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
             "notes": "Section 81-324 requires the executive board to prepare a proposed budget at least annually. Within 30 days after adopting a proposed budget (after declarant control), the board must give all unit owners a summary. The summary must cover reserves and the basis on which they are calculated and funded. The board must also set an owner ratification meeting 14 to 60 days after the summary. Notice of an emergency special assessment must be given promptly. This covers only the annual and assessment disclosures. Owner-requested disclosures fall under 25 Del. C. \u00a7 81-318 (Association records): records are open to unit owners for examination and copying on 5 days' written notice. I retrieved only search snippets of \u00a7 81-318, on Justia and FindLaw, and did not open it in full. I could not retrieve the official delcode.delaware.gov page for \u00a7 81-324. The official subchapter page (https://delcode.delaware.gov/title25/c081/sc03) appeared in results, but only the text of \u00a7\u00a7 81-301 and 81-302 was visible. The URL given is therefore a code-publisher (Justia) page, and the FindLaw page is an alternate. Resale disclosures are excluded per the topic.",
@@ -771,7 +786,7 @@
                         "excerpt_opening": "\u00a7 81-324. Adoption of budget. (a) The executive board shall, at least annually, prepare a proposed budget for the common interest community. In a condominium or cooperative, the proposed budget shall include a line item for any required funding of a repair and replacement reserve. Within 30 days after adoption of any proposed budget after the period of declarant control, the executive board shall ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section requires the executive board to give all unit owners a budget summary, including reserves and how they are calculated, within 30 days of adopting a budget. It also sets the date for the ratification meeting (14 to 60 days after the summary). This is a required annual disclosure with a de",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -793,13 +808,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "97fa1c8c31810fe04587c40eac61d25e1415e14e0bbdfb25a88252a7308c1474",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:43-07:00"
+                    "checked_at": "2026-10-05T14:20:25-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -827,8 +842,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-409 (Delaware Uniform Common Interest Ownership Act, Resales of units)",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "6d3fbaa2b31755d11f3cfc2eafee11d87b34c7193dbe00ecf27a0d91021966e4",
             "notes": "I could not retrieve the official delcode.delaware.gov page for \u00a7 81-409, so the URL is Justia's 2025 code page. Under subsection (a), a unit owner must give the purchaser the following no later than signing the purchase contract. The items are the declaration (without plats and plans), its amendments, the bylaws, the association rules, and a certificate. The certificate must be correct to within 120 days before it is furnished. It covers items such as any right of first refusal and pending sales or encumbrances of common elements. Under subsection (b), the association must furnish the certificate within 10 days after the owner requests it. If it is late, it may not charge a fee. If the purchaser does not receive the certificate before signing the contract, the purchaser may cancel within 5 days after first receiving it. The 5-day cancellation window appears in the FindLaw page and the Justia 2021 page; the 2025 Justia snippet I retrieved did not show that sentence. Subsection (d) says a purchaser is not liable for unpaid assessments or fees above the amount stated in the certificate. The section does not apply to a sale that requires a public offering statement, or to a sale exempt under \u00a7 81-401(b). I retrieved only the snippets Justia displayed, not the full text. The Delaware Attorney General's PDF of the act and a 2015\u20132021 session-law amendment (83 Del. Laws c. 173) relate to the same section.",
@@ -866,7 +881,7 @@
                         "excerpt_opening": "\u00a7 81-409. Resales of units. (7) In a condominium or cooperative, a (a) Except in the case of a sale in which copy of the most recent reserve study; delivery of a public offering statement is (8) The most recent regularly prepared required, or unless exempt under \u00a7 81-401(b) balance sheet and income and expense of this title, a unit owner shall furnish to a statement, if any, of the association; pu",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, 25 Del. C. \u00a7 81-409 (Resales of units), requires a unit owner to give the purchaser the declaration, bylaws, rules, and a certificate with association financial and other disclosures at resale. This directly addresses documents required at unit resale.",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "6d3fbaa2b31755d11f3cfc2eafee11d87b34c7193dbe00ecf27a0d91021966e4",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -910,7 +925,7 @@
                         "excerpt_opening": "\u00a7 81-409. Resales of units. (7) In a condominium or cooperative, a (a) Except in the case of a sale in which copy of the most recent reserve study; delivery of a public offering statement is (8) The most recent regularly prepared required, or unless exempt under \u00a7 81-401(b) balance sheet and income and expense of this title, a unit owner shall furnish to a statement, if any, of the association; pu",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched text of 25 Del. C. \u00a7 81-409 requires a unit owner to give a purchaser a certificate with association documents, including the most recent reserve study, balance sheet, and current budget. That is reserve disclosure to prospective buyers.",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "6d3fbaa2b31755d11f3cfc2eafee11d87b34c7193dbe00ecf27a0d91021966e4",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -938,13 +953,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "1bc8e0d9ef6ef15c787814f76683c367278cb661d36824cbfb1fd2f3d5cf7c33",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -976,8 +991,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-310(f) (Delaware Uniform Common Interest Ownership Act, Voting; proxies)",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "cb2c9cc4fa0239742904bd8ff0fde54d8ce40a1c0150d24d2ff00d9b15bed9ce",
             "notes": "I could not retrieve the official delcode.delaware.gov page for this section. The URL is Justia's copy of the 2025 code, and the FindLaw alternate is dated January 2022. Subsection (f) allows action by written or electronic ballot without a meeting. The ballot must set out each proposed action and give a chance to vote for or against it. Solicitations must state the responses needed for a quorum and the approval percentage required. They must also set a return deadline at least 3 days after the association delivers the ballot. They must describe how owners can send information to all owners about the vote. Approval is valid only if the ballots cast meet the quorum and the approvals meet the threshold. The retrieved text of \u00a7 81-310 has no secret-ballot requirement and no double-envelope requirement. It does not require ballots to be unidentifiable to the voter. The CAI secret-ballot language I saw appears to come from another state's statute. So the topic is only partly covered. \u00a7 81-309(a)(2) separately lets ballots solicited under \u00a7 81-310(f) count toward a quorum. The Justia snippets I retrieved showed only part of subsection (f), so I am not certain of its full text.",
@@ -1015,7 +1030,7 @@
                         "excerpt_opening": "\u00a7 81-310. Voting; proxies. (c) If the declaration requires that votes on (a) If only 1 of several owners of a unit is specified matters affecting the common interest present at a meeting of the association, that community be cast by lessees rather than unit owner is entitled to cast all the votes allocated owners of leased units: (i) the provisions of to that unit. If more than 1 of the owners is ",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T22:34:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "cb2c9cc4fa0239742904bd8ff0fde54d8ce40a1c0150d24d2ff00d9b15bed9ce",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:34:35-07:00",
@@ -1036,13 +1051,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "d40fb9135f9ffa4ff23a3fe6a514aac1db31e1f01990a99535b7258d990c2a9d",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1070,8 +1085,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-303 (Executive board members and officers), esp. subsections (b) and (e). Delaware Uniform Common Interest Ownership Act.",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "5035abc22ded65c6ae146ef9f0be28a971034b40a48cb3fe59ad5faa01b3b079",
             "notes": "The Delaware Code site (delcode.delaware.gov) is a subchapter page. The snippet I retrieved from it showed only \u00a7 81-301, so I could not confirm that it displays \u00a7 81-303 text. The Justia 2025 page displays \u00a7 81-303, and I read subsections (a), (b), (c) and (d) in the retrieved text. Subsection (e), which requires an elected board of at least 3 members, a majority of them unit owners, came from the 2021 Justia page and the Attorney General's compiled DUCIOA PDF. Subsection (b) bars the executive board itself from determining executive board member qualifications or terms of office. The statute sets no detailed candidate eligibility or disqualification rules, such as felony bars, term limits or nomination procedures. Under \u00a7 81-306(a)(3) the bylaws must provide the qualifications, terms and manner of electing board members. That provision appeared only in the Whiteford compiled-code PDF and in the snippet from the Attorney General's PDF, so I did not cite it as a primary source. Detailed eligibility rules therefore come from each association's governing documents, not from the statute.",
@@ -1109,7 +1124,7 @@
                         "excerpt_opening": "\u00a7 81-303. Executive board members and officers. (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board shall exercise the degree",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(b) bars the executive board from determining the qualifications or terms of office of board members, which bears directly on candidate qualification rules. The fetched text is truncated and does not show subsection (e), but the core topic is addressed.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1124,13 +1139,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "5035abc22ded65c6ae146ef9f0be28a971034b40a48cb3fe59ad5faa01b3b079",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1158,8 +1173,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-309 (Delaware Uniform Common Interest Ownership Act) \u2014 Quorums",
             "url": "https://delcode.delaware.gov/title25/c081/sc03|https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "eb2d03c88351b36ca4082692256b6cbd7804743848d999b45b19bc4f5cc08577",
             "notes": "I retrieved this text from Justia, a code publisher. I did not retrieve the official delcode.delaware.gov page. Unless the bylaws say otherwise, a quorum for an association meeting is either (1) owners entitled to cast at least 20% of the votes present in person, by proxy or by ballot at the start, provided at least 25% of the unit owners not related to the declarant are present, or (2) enough ballots solicited under \u00a7 81-310(f) are delivered to the secretary to make up a quorum together with those present. Under subsection (b), an executive board quorum is a majority of the board's votes, unless the bylaws say otherwise. The section sets a default quorum for owner meetings generally, which would cover director elections and owner votes. It has no separate director-election quorum. It applies to common interest communities covered by DUCIOA, and the bylaws can override it.",
@@ -1196,7 +1211,7 @@
                         "excerpt_opening": "\u00a7 81-309. Quorums. (a) Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if: (1) Persons entitled to cast at least 20 percent of the votes in the association are present in person, by proxy or by ballot at the beginning of the meeting, provided that at least 25 percent of the unit owners not related to the declarant are present; or (2) Ballots solic",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, 25 Del. C. \u00a7 81-309, sets quorum requirements for association meetings, where owners vote, and for executive board meetings. This matches the topic of quorum thresholds for owner votes and director elections.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "eb2d03c88351b36ca4082692256b6cbd7804743848d999b45b19bc4f5cc08577"
                     },
                     "candidates": [
@@ -1289,13 +1304,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "5563338498bfb1087b02a1934f581a9f70ca0662732829d7a87856e62ae061d0",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 },
                 "https://www.whitefordlaw.com/sitefiles/practices/delaware%201%20-%20ducioa-final.doc.pdf": {
                     "status": "ok",
@@ -1333,8 +1348,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-302(a)(18) (Delaware Uniform Common Interest Ownership Act, Powers of unit owners' association)",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
             "notes": "Section 81-302(a)(18) says an association may, by rule, require that disputes between the executive board and unit owners, or between 2 or more unit owners, go to nonbinding ADR before a judicial proceeding. The Justia and FindLaw pages show this text. The official delcode.delaware.gov page I retrieved is the Subchapter III page, which includes \u00a7 81-302. Its excerpt showed (a)(1)-(4) but not (a)(18), so I confirmed (a)(18) only from the alternate publishers. The statute does not impose a statewide pre-suit ADR mandate. ADR is optional and depends on the association adopting a rule. I found no provision in DUCIOA for a certificate of compliance, tolling of limitations, cost allocation, service of the request, or court consideration of a refusal to participate. The other pages I retrieved (Justia/FindLaw for \u00a7 81-302, and court rules) did not show any such provisions.",
@@ -1372,7 +1387,7 @@
                         "excerpt_opening": "\u00a7 81-302. Powers of unit owners\u2019 association. (a) Except as otherwise provided in subsection (b) of this section and other provisions of this chapter, the association: (1) Must adopt and may amend recorded bylaws consistent with \u00a7 81-306 of this title and may adopt rules consistent with \u00a7 81-320 of this title; (2) Must adopt and may amend budgets pursuant to \u00a7 81-324 of this title and collect asse",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1387,13 +1402,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1421,8 +1436,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-302(a)(11) (Delaware Uniform Common Interest Ownership Act, powers of unit owners' association)",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
             "notes": "Section 81-302(a)(11) lets an association, \"after notice and an opportunity to be heard,\" levy reasonable fines for violations of the declaration, bylaws and rules. Section 81-302(c)(2) applies the same notice-and-hearing requirement to fines against a tenant, with notice given to both the tenant and the unit owner. The statute sets no detailed procedure. It gives no minimum notice period, hearing format, written-decision requirement or neutral decision-maker, so those details are left to the governing documents and rules. The official delcode page is a subchapter-level page (Subchapter III) that includes \u00a7 81-302. The search snippet of that page showed only the start of \u00a7 81-302. I read the (a)(11) text on the Justia and FindLaw copies, and the (c)(2) text in the Whiteford PDF of the code. The suggested 10-day notice and written-decision elements do not appear in the retrieved text of \u00a7 81-302.",
@@ -1460,7 +1475,7 @@
                         "excerpt_opening": "\u00a7 81-302. Powers of unit owners\u2019 association. (a) Except as otherwise provided in subsection (b) of this section and other provisions of this chapter, the association: (1) Must adopt and may amend recorded bylaws consistent with \u00a7 81-306 of this title and may adopt rules consistent with \u00a7 81-320 of this title; (2) Must adopt and may amend budgets pursuant to \u00a7 81-324 of this title and collect asse",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1475,13 +1490,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "ffb41f413691193cc25265df2648106d41d05955a7cb2a763413580ae13aeb04",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1509,8 +1524,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-302(a)(11) (Delaware Uniform Common Interest Ownership Act, Powers of unit owners' association)",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9db4080ab7fbed22c277316c14476ab1bb25102f3762da2944a1a6d9463f7f77",
             "notes": "I could not retrieve the official delcode.delaware.gov page. The URLs are code publishers (Justia, FindLaw) that reproduce the section. The FindLaw page says it is current as of January 1, 2026. Subsection (a)(11) lets the association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws and rules. The retrieved text sets no dollar caps, per-day limits, aggregate limits or fine-schedule requirements, so the only limit on fine amounts is that they be reasonable. The Justia snippet did not show (a)(11) itself. I took that text from the FindLaw page. \u00a7 81-316(a) also makes fines imposed against a unit owner part of the association's statutory lien. I saw that only in a law-firm compilation, not on an official or code-publisher page. I did not confirm how the Act applies to older communities.",
@@ -1548,7 +1563,7 @@
                         "excerpt_opening": "\u00a7 81-302. Powers of unit owners' subjected to a security interest only pursuant to association. \u00a7 81-312 of this title and (ii) part of a cooperative may be conveyed, or all or part of (a) Except as otherwise provided in a cooperative may be subjected to a security subsection (b) of this section and other interest, only pursuant to \u00a7 81-312 of this title; provisions of this chapter, the associatio",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "9db4080ab7fbed22c277316c14476ab1bb25102f3762da2944a1a6d9463f7f77",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -1569,13 +1584,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "656e4cc66992862cdccc6cf46dd3c8e576e9509b5cb5aa89d056bace8e8a2745",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1603,8 +1618,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act), Executive board members and officers",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9fb14ca8b46a72f5f7d01d6af1fd1549e14ba54db6dba4f026cb02587175c52b",
             "notes": "I could not retrieve the official delcode.delaware.gov page, so this is the Justia reproduction of the 2025 Delaware Code. Section 81-303(a) says that, in performing their duties, officers and executive board members must exercise the degree of care and loyalty required of an officer or director of a corporation organized under Delaware law. It does not mention the business judgment rule or its limits. It incorporates Delaware corporate fiduciary standards by reference, and the business judgment rule would come from that body of law, such as the DGCL and case law. Older versions of the section (2012, 2018) separated declarant-appointed board members from those the declarant did not appoint. The 2012 version also said the standards apply regardless of the association's legal form. The current text I retrieved is truncated and does not clearly show that last sentence. The section applies to common interest communities under DUCIOA, and pre-existing communities may be only partly covered. The section is not specific to homeowners associations, because Chapter 81 covers condominiums, cooperatives and planned communities.",
@@ -1643,7 +1658,7 @@
                         "excerpt_opening": "81-303 (g)] may only be removed by the electronic means according to instructions person that appointed that member: contained in that notice. (a) The unit owners may consider the (d) Whether a vote under subsection question of whether to remove a member of (c) of this section is taken before or after a the executive board either: (1) at any duly recess, and whether or not taken by electronic call",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text covers removal of executive board members (vote thresholds, meeting procedures) and the start of the budget adoption section. It does not address the business judgment rule, standards of conduct, or their limits, which is what the claimed \u00a7 81-303(a) topic concerns.",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "9fb14ca8b46a72f5f7d01d6af1fd1549e14ba54db6dba4f026cb02587175c52b",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -1664,13 +1679,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "bf360f688f9476357cafb8521f5327bd64acf641896fe20a36b31688e9061980",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:47-07:00"
+                    "checked_at": "2026-10-05T14:20:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1698,8 +1713,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-303(a) (Delaware Uniform Common Interest Ownership Act), Executive board members and officers",
             "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
             "notes": "I could not retrieve the official Delaware Code site (delcode.delaware.gov). The URLs above are Justia, a code publisher, and the 2025 version is the one I treated as current. Section 81-303(a) says officers and executive board members must exercise the degree of care and loyalty that Delaware law requires of a corporate officer or director. It also says these standards apply whatever legal form the association takes. The section does not itself say that board members must investigate or make informed decisions, and it has no reliance-on-experts or reports language. The investigation and informed-decision duty therefore comes only indirectly, through the incorporated Delaware corporate-law standard of care. I did not retrieve the Delaware General Corporation Law or nonprofit corporation provisions, so I cannot confirm their text. The Justia page for the 2019 version had a different subsection (a). It distinguished declarant-appointed board members from those not appointed by the declarant, and it referred to nonprofit-corporation standards for the latter.",
@@ -1738,7 +1753,7 @@
                         "excerpt_opening": "\u00a7 81-303. Executive board members and officers . (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board appointed by the declara",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(a) requires executive board members and officers to exercise the degree of care and loyalty of corporate or nonprofit directors under Delaware law. That standard of care implicitly includes duties of investigation and informed decision-making, though the text does not use those words.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1776,7 +1791,7 @@
                         "excerpt_opening": "\u00a7 81-303. Executive board members and officers . (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board appointed by the declara",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(a) sets the standard of care and loyalty for executive board members and officers, tying it to Delaware corporate and nonprofit corporation officers and directors. This directly addresses the director duty of care standard.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1798,13 +1813,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
             "link_url_status": {
                 "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&amp=&docTypeId=6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:48-07:00"
+                    "checked_at": "2026-10-05T14:20:30-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1836,8 +1851,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-303 (Delaware Uniform Common Interest Ownership Act) \u2013 Executive board members and officers",
             "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
             "notes": "I could not retrieve the official delcode.delaware.gov page. The URL is Justia's 2025 reproduction of the section. The section requires officers and executive board members to exercise the degree of care and loyalty owed by an officer or director of a Delaware corporation. The 2012 and 2019 Justia versions and the Attorney General's compiled PDF add a nonprofit-corporation standard for non-declarant-appointed members. The 2025 page I retrieved shows a single standard, and I did not check the current official text to confirm the change. The section says the standards apply whatever legal form the association takes. It has no specific conflict-of-interest disclosure, recusal or self-dealing provisions. Those rules are not in the pages I retrieved, because the section incorporates Delaware corporate and nonprofit-corporation law for them. The section applies to common interest communities subject to the Delaware UCIOA. I did not check whether other associations are covered.",
@@ -1875,7 +1890,7 @@
                         "excerpt_opening": "\u00a7 81-303. Executive board members and officers . (a) The declaration must create an executive board. Except as provided in the declaration, the bylaws, subsection (b) of this section, or other provisions of this chapter, the executive board may act in all instances on behalf of the association. In the performance of their duties, officers and members of the executive board appointed by the declara",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-303(a) expressly imposes a standard of 'care and loyalty' on executive board members and officers, tied to Delaware corporate and nonprofit director standards. That is the duty of loyalty, which covers conflict-of-interest avoidance and self-dealing. The section does not list specific sel",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1890,13 +1905,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "3e8d537fc1cdb50e5c4aa59441af3db25364eeeb000bf97913b14db07d8438ad",
             "link_url_status": {
                 "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?engrossmentId=24229&docTypeId=6": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1923,9 +1938,9 @@
         },
         {
             "citation": "25 Del. C. \u00a7 81-308A(c) (Delaware Uniform Common Interest Ownership Act, Executive board meeting)",
-            "url": "https://delcode.delaware.gov/title25/title25.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "url": "https://delcode.delaware.gov/title25/c081/sc03|https://delcode.delaware.gov/title25/title25.pdf",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "bc9cd052d76b673a1206ce2dbb8f2370522be080e2cf7915d781c28f440a2100",
             "notes": "I did not retrieve the official delcode.delaware.gov page for this section, so the URL is a code publisher (Justia 2025 edition). The Justia snippet I retrieved did not show subsection (c). The subsection (c) text comes from the Trellis and Lawserver pages. Under (c), once declarant control ends, all executive board meetings are open to unit owners. The exceptions are executive sessions for: (i) consulting the association's lawyer on, or board discussion of, litigation, mediation, arbitration, administrative proceedings or contract matters; (ii) labor or personnel matters; (iii) contract negotiations, including review of bids or proposals, if premature general knowledge would disadvantage the association; and (iv) a unit owner's complaint or alleged violation, when the board determines public knowledge would violate the owner's privacy. Subsection (d) says materials to be considered in executive session and unapproved minutes need not be distributed to owners. The pages I retrieved did not show any requirement to reconvene in open session or to note the subject in the minutes. Collection of unpaid assessments is not listed as a separate executive-session ground. The other pages I retrieved show nothing on a disciplinary hearing for a member. Section 81-118 exempts some small planned communities from most of the Act.",
@@ -1949,7 +1964,7 @@
                     "verification": {
                         "verified_at": "2026-09-30T10:20:06-07:00",
                         "verified_url": "https://delcode.delaware.gov/title25/title25.pdf",
-                        "content_hash": "bc9cd052d76b673a1206ce2dbb8f2370522be080e2cf7915d781c28f440a2100",
+                        "content_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "25 Del. C. \u00a7 81-308A(c) (Delaware Uniform Common Interest Ownership Act, Executive board meeting)",
@@ -1962,7 +1977,7 @@
                         "excerpt_opening": "\u00a7 81-308A. Executive board meeting. (a) A meeting of the executive board must be held at least quarterly. Special meetings of the executive board may be called by the president or a majority of the executive board. For purposes of this section, \u201cmeetings of the executive board\u201d do not include incidental or other informal gatherings of 2 or more directors for social or other purposes or any meeting",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -1984,13 +1999,18 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
-            "link_content_hash": "bc9cd052d76b673a1206ce2dbb8f2370522be080e2cf7915d781c28f440a2100",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
+            "link_content_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
             "link_url_status": {
+                "https://delcode.delaware.gov/title25/c081/sc03": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-05T14:20:31-07:00"
+                },
                 "https://delcode.delaware.gov/title25/title25.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T13:16:58-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2013,13 +2033,18 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "official"
+            "authority_tier": "official",
+            "official_upgrade": {
+                "pattern_on": "2026-10-02T18:13:33-07:00",
+                "free_checked_at": "2026-10-05T13:16:58-07:00",
+                "free_result": "upgraded"
+            }
         },
         {
             "citation": "25 Del. C. \u00a7 81-318 (Association records)",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "2c5ca772be05a3d2b635249ede115863989c5c959b2f134728ee345d99a28698",
             "notes": "I could not retrieve the official delcode.delaware.gov page, so this reports the Justia reproduction of the codified section. \u00a7 81-318(a)(2) requires the association to keep minutes of all member and executive board meetings. It must also keep records of actions taken without a meeting and of actions taken by board committees. Records can be kept in written form or in a form that can be converted to written form within a reasonable time. The association must keep the minutes of members' meetings and records of member actions without a meeting for the past 3 years at its principal office. Under subsection (b), owners may examine and copy records in good faith and for a proper purpose. They must give 5 days' written notice and the request must be made during reasonable business hours. Under subsection (c), executive session minutes may be withheld. The association may charge a fee of no more than actual cost. Related provision: \u00a7 81-308A covers executive board meetings. It says the association need not distribute unapproved minutes, and it sets a 60-day limit on challenges to board action after the minutes are approved. The statute has no specific deadline for approving or distributing minutes, and I did not retrieve all of the section's text.",
@@ -2056,7 +2081,7 @@
                         "excerpt_opening": "\u00a7 81-318. Association records. of the State; (6) in the case of a condominium (a) The association shall maintain the or cooperative, the association's most recent following records in written form or in another reserve study; and (7) financial and other form capable of conversion into written form records sufficiently detailed to enable the within a reasonable time: association to comply with \u00a7 81",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "2c5ca772be05a3d2b635249ede115863989c5c959b2f134728ee345d99a28698",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -2077,13 +2102,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "d2069f3c56b68b6dcbe4ae19a2501517dafeb0694a55ccce031205c6ab2ab185",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2111,8 +2136,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-315 (Assessments for common expenses), read with the 'reserve study' definition in 25 Del. C. \u00a7 81-103",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "f65a0cc5159807b88ce5cb02475654a955c612cfc8f06bf478054a83a554bb0c",
             "notes": "I could not retrieve the official delcode.delaware.gov page, so the URL is Justia's 2025 reproduction of the codified section. Section 81-315 requires condominium and cooperative budgets to include a reserve line item sufficient to reach the level of funding in the reserve study. It sets minimum budget percentages (15%, 10% or 5%, depending on how many listed systems the board maintains) that apply if the association has no current reserve study. The search snippets I retrieved show no fixed-interval mandate. They show 'current' is defined in \u00a7 81-103 as performed or updated within the last 5 years by independent engineering, architectural or construction contractors or other qualified persons. That definition covers the remaining useful life and replacement cost of each common-element system and component. I saw \u00a7 81-103 only in a 2017 Justia snippet and the AG's 2021 compilation, not as a current page. The duty applies to condominiums and cooperatives, not to other planned communities. Senate Bill 352 (legis.delaware.gov) proposes changes to reserve-study timing, inspections and frequency. I did not confirm whether it was enacted or is reflected in the current code, so check the official code for any post-2025 amendments.",
@@ -2152,7 +2177,7 @@
                         "excerpt_opening": "\u00a7 81-315. Assessments for common expenses. .....................................................................51 2 October 2021 \u00a7 81-316. Lien for assessments. .................................................................................................53 \u00a7 81-317. Other liens. ...................................................................................................................",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is only a table-of-contents excerpt listing section titles (including \u00a7 81-315 heading) and contains no substantive provisions on reserve studies, their frequency, or scope, nor the \u00a7 81-103 definition.",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "f65a0cc5159807b88ce5cb02475654a955c612cfc8f06bf478054a83a554bb0c",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -2180,13 +2205,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "1611acfbcd2f9fbc3e71956445bfdc76583a44f8853a32a12807ce6a7a112686",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2214,8 +2239,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-320(a) (Delaware Uniform Common Interest Ownership Act, Rules)",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
             "notes": "Section 81-320(a) says that before adopting or substantially amending any rule, the executive board must notify all unit owners of (i) its intention to adopt the proposed rule and (ii) the date of a meeting to receive owner comments. The statute sets no minimum notice period such as 30 days, and it gives owners no petition or reversal right. Other parts of \u00a7 81-320 are substantive limits on rules, for example that rules must be reasonable. \u00a7 81-302(a)(1) separately lets the association adopt rules consistent with \u00a7 81-320. The Justia page is the 2022 version of the section, and I could not confirm that it is the current text. The official delcode.delaware.gov page I retrieved is the Subchapter III page, and I saw only its start (\u00a7\u00a7 81-301 and 81-302), so I could not verify \u00a7 81-320 there. I did not retrieve a section-specific page on delcode.delaware.gov.",
@@ -2252,7 +2277,7 @@
                         "excerpt_opening": "\u00a7 81-320. Rules. (a) Before adopting or substantially amending any rule, the executive board must notify all unit owners of: (i) its intention to adopt the proposed rule and (ii) a date on which the executive board will convene a meeting to receive comments on them from the unit owners. (b) If the right is reserved in the declaration pursuant to \u00a7 81-302(a)(16) of this title, the association may a",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-320(a) requires the executive board to notify all unit owners of a proposed rule and hold a meeting to receive comments before adopting or substantially amending any rule. This is a procedural requirement for adopting or amending operating rules.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": [
                         {
@@ -2267,13 +2292,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2301,8 +2326,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-302 (Delaware Uniform Common Interest Ownership Act, Powers of unit owners' association), enforcement-discretion provisions",
             "url": "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "9db4080ab7fbed22c277316c14476ab1bb25102f3762da2944a1a6d9463f7f77",
             "notes": "I could not retrieve the official delcode.delaware.gov page. The URL is the Justia 2025 copy of the codified section, and FindLaw also reproduces it. I read only search excerpts of these pages, not the full text. Delaware has no explicit 'uniform enforcement' mandate that I found. Section 81-302 says the executive board must use reasonable judgment in deciding whether to sanction or sue over violations. It also says the association has no duty to enforce where the board, acting in good faith and without a conflict of interest, finds one of the listed grounds. The excerpts show that a decision not to enforce in one set of circumstances does not bar later enforcement in another, but the board 'may not be arbitrary or capricious in taking enforcement action.' The excerpts do not show which subsection holds the arbitrary-or-capricious sentence, so I gave no subsection letter. Section 81-302(a)(11) also limits fines to 'reasonable' fines after notice and an opportunity to be heard. Related: \u00a7 81-320(e) says all rules adopted by the association must be reasonable. I saw that text only on the 2022 Justia page, not a current one. The Act's applicability provisions in \u00a7 81-102 may limit its reach for older communities. I did not retrieve that section.",
@@ -2341,7 +2366,7 @@
                         "excerpt_opening": "\u00a7 81-302. Powers of unit owners' subjected to a security interest only pursuant to association. \u00a7 81-312 of this title and (ii) part of a cooperative may be conveyed, or all or part of (a) Except as otherwise provided in a cooperative may be subjected to a security subsection (b) of this section and other interest, only pursuant to \u00a7 81-312 of this title; provisions of this chapter, the associatio",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text of \u00a7 81-302 lists general association powers (adopting bylaws and rules, budgets, easements, fees, suspending privileges). It contains no provision requiring uniform, non-arbitrary, or non-capricious enforcement, and the excerpt is truncated and scrambled.",
-                        "last_change_check": "2026-10-02T22:33:35-07:00",
+                        "last_change_check": "2026-10-05T14:20:21-07:00",
                         "baseline_accepted_from": "9db4080ab7fbed22c277316c14476ab1bb25102f3762da2944a1a6d9463f7f77",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T22:33:35-07:00",
@@ -2362,13 +2387,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "656e4cc66992862cdccc6cf46dd3c8e576e9509b5cb5aa89d056bace8e8a2745",
             "link_url_status": {
                 "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2396,8 +2421,8 @@
         {
             "citation": "25 Del. C \u00a7 81-320",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
             "notes": "Narrowed on 2026-09-30 from: 25 Del. C. \u00a7 81-320(b) (Delaware Uniform Common Interest Ownership Act, Rules) \u2014 Subsection (b) applies when the declaration reserves the right to adopt design criteria and aesthetic standards under \u00a7 81-205(a)(16). The association must then adopt procedures for enforcing those standards and for approving applications, including a reasonable time to act after an application is submitted. The text I retrieved does not mention a member's right to appeal a denied application, a hearing, or reconsideration. Any appeal right would therefore come from the association's own procedures or governing documents, not from an express statutory duty. I could not retrieve delcode.delaware.gov, so the URLs are code-publisher copies. Subsection (b) text came from the 2022 Justia and LawServer pages. The 2025 Justia snippet showed only other subsections of \u00a7 81-320, so check that page for any later change to (b).",
@@ -2434,20 +2459,20 @@
                         "excerpt_opening": "\u00a7 81-320. Rules. (a) Before adopting or substantially amending any rule, the executive board must notify all unit owners of: (i) its intention to adopt the proposed rule and (ii) a date on which the executive board will convene a meeting to receive comments on them from the unit owners. (b) If the right is reserved in the declaration pursuant to \u00a7 81-302(a)(16) of this title, the association may a",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (b) of \u00a7 81-320 lets an association, if the declaration reserves the right, adopt rules establishing and enforcing construction and design criteria and aesthetic standards. It also requires procedures for approving applications, which directly addresses the statutory basis for architectur",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "7686509094ba2a5b635e9ae6d2737aa0c37d8b3736d4021ca4a0cb7ef2248088",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2479,8 +2504,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-308",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "a92b63d793df2707d3aa6ffd5631837072a607787673715f5e41e45f004a9b50",
             "notes": "Found by reading the whole document at delcode.delaware.gov.",
@@ -2517,20 +2542,20 @@
                         "excerpt_opening": "\u00a7 81-308. Unit owner meetings. A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the executive board, or by unit owners having at least 20 percent, or any lower percentage specified in the bylaws, of the votes in the association. Except in cases of emergency meetings, which may be held without prior ",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers unit owner meetings and gives owners a reasonable opportunity at any meeting to comment to the executive board on any matter affecting the community, along with notice and agenda rules. This addresses member participation and speaking rights, though it does not expressly state tha",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "a92b63d793df2707d3aa6ffd5631837072a607787673715f5e41e45f004a9b50",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2558,8 +2583,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-308A",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
             "notes": "Found by reading the whole document at delcode.delaware.gov.",
@@ -2598,7 +2623,7 @@
                         "excerpt_opening": "\u00a7 81-308A. Executive board meeting. (a) A meeting of the executive board must be held at least quarterly. Special meetings of the executive board may be called by the president or a majority of the executive board. For purposes of this section, \u201cmeetings of the executive board\u201d do not include incidental or other informal gatherings of 2 or more directors for social or other purposes or any meeting",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (b) of 25 Del. C. \u00a7 81-308A sets the advance notice period for regular and special executive board meetings (not fewer than 10 nor more than 60 days), the delivery method (any means in \u00a7 81-127), and the notice contents. This directly addresses the topic.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 },
@@ -2628,7 +2653,7 @@
                         "excerpt_opening": "\u00a7 81-308A. Executive board meeting. (a) A meeting of the executive board must be held at least quarterly. Special meetings of the executive board may be called by the president or a majority of the executive board. For purposes of this section, \u201cmeetings of the executive board\u201d do not include incidental or other informal gatherings of 2 or more directors for social or other purposes or any meeting",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers executive board meetings: they must be open to unit owners after declarant control ends (with limited executive-session exceptions), and the notice must include an opportunity for owners to comment. This directly addresses owner rights to attend and speak at open meetings.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 },
@@ -2658,20 +2683,20 @@
                         "excerpt_opening": "\u00a7 81-308A. Executive board meeting. (a) A meeting of the executive board must be held at least quarterly. Special meetings of the executive board may be called by the president or a majority of the executive board. For purposes of this section, \u201cmeetings of the executive board\u201d do not include incidental or other informal gatherings of 2 or more directors for social or other purposes or any meeting",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection (e) of the fetched section expressly authorizes executive board meetings by telephone, video conference, or interactive electronic communication. It also sets conditions: the notice must say so, owners must be told how to participate, and owners must be able to hear and comment. This dire",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "bfafa94a050e22c323274b9b7ac872058b9d3894caecb505bcd9c6756dfdccf4",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2703,8 +2728,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-311",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "dcc0143e42684f45357aa16a641281a4ea51eadd8566fdd550bd39130a3dd36b",
             "notes": "Found by reading the whole document at delcode.delaware.gov.",
@@ -2741,20 +2766,20 @@
                         "excerpt_opening": "\u00a7 81-311. Tort and contract liability; tolling of limitation period. (a) A unit owner is not liable, solely by reason of being a unit owner, for an injury or damage arising out of the condition or use of the common elements. Neither the association nor any unit owner except the declarant is liable for that declarant\u2019s torts in connection with any part of the common interest community which that de",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses liability exposure in a common interest community: unit owners are not personally liable solely for being owners, wrongs by the association must be pursued against the association, and declarants are liable for losses during declarant control. This is relevant to personal liabi",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "dcc0143e42684f45357aa16a641281a4ea51eadd8566fdd550bd39130a3dd36b",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2782,8 +2807,8 @@
         {
             "citation": "25 Del. C. \u00a7 81-315",
             "url": "https://delcode.delaware.gov/title25/c081/sc03",
-            "last_verified": "2026-10-02T22:34:20-07:00",
-            "last_change_check": "2026-10-02T22:34:20-07:00",
+            "last_verified": "2026-10-05T14:23:32-07:00",
+            "last_change_check": "2026-10-05T14:23:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "59805c7f97fbf8071a1f44a51a0089b6967b7872778199dff6ef8f46176e216f",
             "notes": "Found by reading the whole document at delcode.delaware.gov.",
@@ -2820,20 +2845,20 @@
                         "excerpt_opening": "\u00a7 81-315. Assessments for common expenses. (a) (1) Until the association is validly established pursuant to this chapter and makes a common expense assessment, the declarant shall pay all common expenses together, in the case of a condominium or cooperative, with all sums necessary to fully fund the repair and replacement reserve until the association makes its first assessment. (2) After an asses",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 81-315(a)(2) sets the required reserve funding level, requiring the budget to fund the reserve study level and prescribing minimum budget percentages (5%, 10%, 15%) based on the number of components the board maintains.",
-                        "last_change_check": "2026-10-02T18:13:41-07:00"
+                        "last_change_check": "2026-10-05T14:20:21-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T18:13:41-07:00",
+            "link_checked_at": "2026-10-05T14:20:21-07:00",
             "link_content_hash": "59805c7f97fbf8071a1f44a51a0089b6967b7872778199dff6ef8f46176e216f",
             "link_url_status": {
                 "https://delcode.delaware.gov/title25/c081/sc03": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T18:13:49-07:00"
+                    "checked_at": "2026-10-05T14:20:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3360,7 +3385,129 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T22:34:47-07:00",
+        "checked_at": "2026-10-05T14:20:19-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "architectural/decision_timeline": {
+            "sources_signature": "2453805b666979bdbb6d2500cc418e74e991e7161c5ae073de0cdf9d097028b9",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "1f0dbd93127d9bf3a411fc482001327eb884e09fb024bd34af23e9d5360e5f4c",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "e39255c93f88825d39366ef1d9fa6b1cd174ad6900696683a390307995bfe080",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "d9f3a59fd5f8bb46cdbb251b425542d20b127438af88ee0c37afc6e9a3e09134",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "292483f87129c75f0fdd5ad47aecfd5873926f7dccb04dc7ad7b6b4599be6449",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "65e89ea565f58f2f9ca964542d6a331f49f5a3dd64b772b025c12f5afa7c2246",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "e39255c93f88825d39366ef1d9fa6b1cd174ad6900696683a390307995bfe080",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "cf933c4da2fbc387d9351c1b89ab0127fd2870cf4a32cc11a9587ab98cf8b2c7",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "8419873aa01d85c599f62cfc435bab30a05cc403ce8b1d7fd040e00f30055899",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "7e6ece8cf47e6cedf80befd2e39b65a4200c8f287df1625bceef01cf1463774c",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "cfff8c6dc779cebe2ad15edb09b235dbe334df897eb0cc19b989ec3c10f00364",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "cfff8c6dc779cebe2ad15edb09b235dbe334df897eb0cc19b989ec3c10f00364",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "bdc860e0364f53a0547346d90addd107d8a46e804a0dc92b203fc547dda3bf1e",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "e9a6e24d357b6ddb79b241c9a31919ceaabcab07749e51ab9ac0ec1aa5e485d3",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "331ff54e643d4b10218436aa454defbe039d70af08f330918b7384d7cb9919c6",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "bdc860e0364f53a0547346d90addd107d8a46e804a0dc92b203fc547dda3bf1e",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "meetings/executive_session": {
+            "sources_signature": "79b7627e68356984a1f6266b6e75bfab89eb0f454f22160292943a1c8a106c9a",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "fbd60e9e8a5b861ea2361e1675eecafe9f2fdf10511f164554b2c51dfe566053",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "e038ce0bdb9dfdb4b42ef3d64b349cab721ecd304dac19925c33582610f1aa93",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "cf933c4da2fbc387d9351c1b89ab0127fd2870cf4a32cc11a9587ab98cf8b2c7",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "reserves/funding_standard": {
+            "sources_signature": "549e6b9301c06a6e24f5d9ddca76227fc74214f26f43bb2194495748ee453410",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "b93ecc172778e68e455ad83a076de38060acf668d371f4b1fbc356bcc2d35ce0",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "rules/enforcement_consistency": {
+            "sources_signature": "ad757ee424dcf36a3e3be7c116d3768d1365cd826f6414b352c398e627dc1cb7",
+            "recorded_at": "2026-10-05T13:17:00-07:00"
+        },
+        "architectural/approval_authority": {
+            "sources_signature": "ceeea1581217d9984784ee6aa922db9c66099d241480efa1d151c1a6464a002c",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        },
+        "enforcement/adrs": {
+            "sources_signature": "178229be4d78e6bb1bc3d6c6f539d3d7753d577e4dcdd1ca99e04dd7385c5079",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        },
+        "reserves/study_requirement": {
+            "sources_signature": "36d7647ea0292de372eb21ee6f5a6c174161b0a698d8851e97100cf00d76c442",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "e8f85377dbefb13d63c9ea28afd365cc573d04cc2a401d37a58800c58e28aa89",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "bdc860e0364f53a0547346d90addd107d8a46e804a0dc92b203fc547dda3bf1e",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "b483e16eeb804a0ea72531b651c01ffb7dd10f39158c07ce0bb72c1a2a2e9a31",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "e038ce0bdb9dfdb4b42ef3d64b349cab721ecd304dac19925c33582610f1aa93",
+            "recorded_at": "2026-10-05T14:28:22-07:00"
+        }
     }
 }

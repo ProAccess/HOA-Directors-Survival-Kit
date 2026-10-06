@@ -1,0 +1,3 @@
+Our governing documents form a hierarchy, applied in this order: applicable {state} law, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our rules. A lower provision cannot override a higher one. Colorado law confirms our {docs_name} prevails over our bylaws, except where it conflicts with the Colorado Common Interest Ownership Act (C.R.S. 38-33.3-203(3)).
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedure. They do not rewrite recorded covenants.

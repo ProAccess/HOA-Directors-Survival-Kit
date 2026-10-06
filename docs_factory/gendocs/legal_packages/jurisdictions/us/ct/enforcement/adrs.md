@@ -3,7 +3,7 @@ Alternative dispute resolution (ADR) means resolving a disagreement outside cour
 - *Mediation*, in which a mediator helps the parties reach their own agreement.
 - *Arbitration*, in which an arbitrator decides the dispute. The decision is binding or advisory depending on what the parties agreed.
 
-Under Conn. Gen. Stat. § 47-278(a), the declarant, the association, any unit owner, or any other person subject to Connecticut's Common Interest Ownership Act (Chapter 828) may sue to enforce a right or obligation created by the Act, the declaration, or the bylaws. The court may award reasonable attorney's fees and costs.
+Under Conn. Gen. Stat. § 47-278(a), {ifThenElse(yearsSince(yr_assn) > 2, "the association, any unit owner,", "the declarant (the developer), the association, any unit owner,")} or any other person subject to Connecticut's Common Interest Ownership Act (Chapter 828) may sue to enforce a right or obligation created by the Act, the declaration, or the bylaws. The court may award reasonable attorney's fees and costs.
 
 That fee exposure cuts both ways. A lawsuit we bring, or one brought against us, can cost far more than the underlying dispute. That is a strong practical reason to try ADR first.
 

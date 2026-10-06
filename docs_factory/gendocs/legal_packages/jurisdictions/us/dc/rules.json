@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/dc",
     "jurisdiction_label": "United States \u2014 District of Columbia",
-    "version": "0.1",
+    "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-02T17:07:13-07:00",
+    "last_verified": "2026-10-05T14:30:11-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "D.C. Code \u00a7 42-1902.24 (Improvements or alterations within unit; exterior appearance not to be changed; merger of adjoining units)",
             "url": "https://code.dccouncil.gov/us/dc/council/code/sections/42-1902.24",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "ca9447c6d77b1fc60f37fa66d26cc741196881119b485806e97f1ec9d544a38d",
             "notes": "The retrieved page says a condominium unit owner may not change the exterior appearance of the unit or any other part of the condominium. The exception is to the extent, and on the conditions, that the condominium instruments specify. The statute does not create or name an architectural review body or set approval procedures. It leaves approval authority to the declaration and bylaws. Related powers are in \u00a7 42-1903.01, where the bylaws set the executive board's powers, and \u00a7 42-1903.08, which covers association powers. I retrieved those two only as search excerpts, not as full pages. I did not retrieve anything on the cooperative statute (Title 29, Ch. 9), so I can't say whether it has a comparable provision. I found no DC statute that sets architectural-control standards for homeowners' associations or condominiums beyond this deference to the instruments.",
@@ -103,8 +103,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.12 (Liability for common expenses; special assessments; proportionate liability fixed in bylaws; installment payment of assessments; when assessment past due; interest thereon)",
             "url": "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.12",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "4315dca2b58ad2e2933250d67033d837bb73434c6290d1ef78a45e76e552f890",
             "notes": "This is the condominium section on how common expenses are assessed. It covers special assessments for limited common elements, allocation by the condominium instruments and bylaws, installment payment, when an assessment is past due, and interest. The retrieved text shows no general requirement to give notice of an assessment. The closest notice provision is \u00a7 42-1903.12a, which covers notice of intent to take legal action to collect past due amounts. Section 42-1903.13 covers assessment liens. I did not search the cooperative chapter (Title 29, Ch. 9). The search results only partly displayed the text of \u00a7 42-1903.12, so subsections on installments and past-due dates rest on the section title and on secondary sources.",
@@ -281,8 +281,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.01(a)",
             "url": "https://code.dccouncil.gov/us/dc/council/code/sections/42-1903.01",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "2416dff5729edd3c00be3ac7006a67df8eb00c67c7939437bbab6f9566719cb6",
             "notes": "Subsection (a) requires bylaws providing for self-government of the condominium by an association of all unit owners, and says the unit owners' association 'may be incorporated.' Incorporation is permissive, and the section does not require a particular entity type such as a mutual benefit or nonprofit corporation. I found no DC condominium provision that mandates an entity classification. Title 29, Chapter 9 (cooperative associations) was not retrieved, so it is not verified here. A separate DC provision on homestead housing (\u00a7 42-2103(1C)) refers to associations incorporated under Title 29, Chapter 9, but that is a definition in a different program and not a general rule. HOAs that are not condominiums and cooperatives were not researched.",
@@ -375,8 +375,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.08 (District of Columbia Condominium Act, Unit owners' associations; powers and rights; deemed attorney-in-fact to grant and accept beneficial easements)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "6f2b09ecddf7975fc88934461961a7a4a04d43edb5f073e55aba13589043f44b",
             "notes": "The only publisher domain available was whitefordlaw.com, a law firm site. The pages retrieved are the firm's compiled PDFs of the Condominium Act text, not an official code site. The URL is a whole-Act PDF, not a page for the single section. The 2025 PDF's retrieved excerpt shows the section heading and (a)(1), the power to adopt and amend bylaws or rules and regulations. The fine provision appears in the retrieved 2014 and 2017 PDFs, not the 2025 excerpt. There, \u00a7 42-1903.08(a)(11) gives the power to impose late charges and, after notice and an opportunity to be heard, levy a reasonable fine for violations of the condominium instruments or rules. Subsection (d) in the 2017 PDF requires officers and executive board members to act as fiduciaries of the unit owners. \u00a7 42-1903.03 separately requires meetings open to unit owners and a unit-owner comment period. The D.C. Condominium Act has no general provision on the 'quasi-government' character of associations. Section 42-1903.08 is the closest provision, so governs_topic is partial. I did not retrieve the general cooperative association provisions (Title 29, Ch. 9).",
@@ -469,8 +469,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.14 (Books, minutes, and records; inspection), District of Columbia Condominium Act",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "95f99293a2b0a03cf1227e6838cd8d59d607fc481d48b1c07485bd14c296f2c0",
             "notes": "The only publisher domain I was given is a law firm's site, www.whitefordlaw.com. It hosts PDF compilations of the D.C. Condominium Act, not a neutral code publisher. The URLs are whole-Act PDFs, not pages for a single section. The retrieved text of \u00a7 42-1903.14 covers two duties. The association must keep detailed records of receipts and expenditures. Books and records, including the membership list, mailing addresses and financial records, are open to unit owners for inspection, subject to a subsection (c) carve-out that I did not see. That covers the member-requested disclosure part of the topic. I did not retrieve text showing an annual budget delivery requirement, an assessment-increase notice, a reserve study summary or an annual financial statement. Those may sit in other sections of Title 42, Chapter 19, and I did not verify them. The retrieved PDFs may not be the current codified text, and I did not check the cooperative association provisions in Title 29, Chapter 9.",
@@ -598,8 +598,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03 (Condominium Act of 1976, \u00a7 303), subsection (g) on electronic votes and secret ballots",
             "url": "https://www.whitefordlaw.com/siteFiles/practices/2017%20DC%20Condominium%20Act%20final.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "6ae9791a3bf16eaeb32207bd91d968844d7eea286ab5dc2cedef7cd7af647a2d",
             "notes": "The only permitted domain was a law firm's site (whitefordlaw.com), not a code publisher. I found only a law-firm PDF of the 2017 D.C. Condominium Act, and only as a search snippet. I could not open the page or confirm that it matches the current codified text. The snippet shows subsection (g): the executive board may authorize electronic votes or proxies. It also says that if the condominium instruments require secret-ballot voting and anonymity of electronic votes cannot be guaranteed, electronic voting is allowed only if owners can still cast printed secret ballots. A law-firm client alert says \u00a7 42-1903.03(f) was amended in 2021 by emergency legislation, which covers virtual meetings and early electronic votes and ballots delivered with the meeting notice. That amendment may have been temporary. I found no D.C. provision that itself requires secret ballots, double envelopes, or mail-ballot procedures. The section only governs secret ballots when the condominium instruments require them. I did not search for the cooperative statute (Title 29, Chapter 9). Please verify against a true code publisher before relying on this.",
@@ -692,8 +692,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.06 (Officers; disqualification), District of Columbia Condominium Act, Title 42, Chapter 19",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "5c4f74a5809d1b1ccb84d964c47107c6f4d27497a82fa75d267ee7961efb0a1b",
             "notes": "The only permitted domain was a law firm's site (whitefordlaw.com). It hosts full-text PDFs of the D.C. Condominium Act, not an official code publisher, and the PDFs are whole-chapter documents, not pages for one section. The 2017 PDF shows the \u00a7 42-1903.06 heading and text. It says that if the condominium instruments require officers to be unit owners, an officer who disposes of all his units for 6 months or more is deemed disqualified, unless the instruments say otherwise. It also says an officer who is eligible only through affiliation with an entity unit owner is disqualified on ending that affiliation. The 2025 PDF snippet shows only the tail of this provision, so I could not confirm the 2025 text of the whole section. Section 42-1903.01(b) says the bylaws set the number and terms of board members and that the board is elected by the unit owners. Nothing I retrieved sets general candidate qualifications, such as felony bars, self-nomination rules or term limits. Those are left to the condominium instruments. I did not search the cooperative association statute (Title 29, Chapter 9).",
@@ -786,8 +786,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03 (Condominium Act, Meetings; electronic notice)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f821206fc9b64508ada4283857197fe608d8ee19a6dc88f8f0091eb34eab9c5",
             "notes": "The only domain provided, whitefordlaw.com, is a law firm site. It is not a true code publisher. The URL is a law-firm-hosted PDF of the D.C. Condominium Act (2025 edition) that reproduces the statute text. It is not an official or code-publisher page, and it covers the whole Act rather than one section. The PDF text says \u00a7 42-1903.03(a) requires the designated officer to send notice of time, place and purposes at least 21 days before any annual or regularly scheduled meeting, and at least 7 days before any other meeting. Subsection (f)(3)-(4) lets the executive board deliver a ballot with that notice, set a reasonable deadline for returning it, and allow electronic votes up to 7 days before the meeting. The retrieved text has no separate rules for candidate nominations, a first and second election notice, or a candidate list. Those may sit in the bylaws provisions (\u00a7 42-1903.08) or in the Cooperative Association Act (Title 29, Chapter 9). I did not retrieve either, so the section only partly covers the topic. I found no code-publisher page showing the section.",
@@ -920,8 +920,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.08(a)(11) (District of Columbia Condominium Act, Unit owners' associations; powers and rights)",
             "url": "https://www.whitefordlaw.com/siteFiles/practices/2017%20DC%20Condominium%20Act%20final.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "29466a4b18deaecf66a787cf92653f7cf60464a4bbdf180845671a10a5c73b85",
             "notes": "The only domain available, whitefordlaw.com, is a law firm's site. It hosts PDF copies of the Condominium Act, not an official code publisher's page. The 2017 and 2014 PDFs reproduce the power of a unit owners' association to impose a late-payment charge and, 'after notice and an opportunity to be heard,' levy a reasonable fine for violating the condominium instruments or rules. The 2014 PDF labels this as \u00a7 42-1903.08(a). The 2017 snippet does not show the section heading. I inferred the subsection number (a)(11) from the 2014 heading and the 2017 snippet's own numbering. I did not retrieve a current-code page from a code publisher, and the 2025 PDF snippet did not display this subsection. The statute requires only notice and an opportunity to be heard. It sets no minimum notice period, hearing format, or written-decision requirement. Searches for the cooperative-association provision (Title 29, Ch. 9) returned nothing usable.",
@@ -1018,8 +1018,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.04(d) (District of Columbia Condominium Act, executive board fiduciary standard)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
             "notes": "The retrieved Condo Act PDFs on the whitefordlaw.com domain reproduce the codified text of \u00a7 42-1903.04. Subsection (d) says an officer or executive board member must exercise the care required of a fiduciary of the unit owners. The 2017 and undated PDFs show the text of (d). In the 2025 PDF I saw only the \u00a7 42-1903.04 heading, not the text of (d). This is a general fiduciary standard. It has no express conflict-of-interest or self-dealing prohibition, so it covers only part of the topic. The more directly applicable provision appears to be D.C. Code \u00a7 29-406.70, the Nonprofit Corporation Act section on a director's conflicting-interest transactions. It would apply to incorporated associations. I did not retrieve its codified text from any code publisher. The only pages I found for it were a law-firm article that cites \u00a7 29-406.70, and I did not use that article as a source. Because no publisher page for \u00a7 29-406.70 was retrieved, I have not given a URL for it. The D.C. Code has no separate HOA act.",
@@ -1150,8 +1150,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03(b) (District of Columbia Condominium Act, Meetings; electronic notice), executive session provisions at paragraph (b)(5)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f821206fc9b64508ada4283857197fe608d8ee19a6dc88f8f0091eb34eab9c5",
             "notes": "The retrieved Whiteford-hosted PDF of the D.C. Condominium Act (2025 edition) shows \u00a7 42-1903.03. It says meetings of the association, committees and the executive board are open to unit owners in good standing. It also has a cross-reference to an executive session under paragraph (5) of subsection (b). The search excerpts did not display the text of paragraph (b)(5), so I could not verify the list of permitted executive-session topics or the procedures from the codified text. The search results did not reproduce the paragraph. The PDF is a law firm's reproduction of the code. It is not an official code site or a dedicated code publisher. A Whiteford commentary article (not relied on as authority) describes the permitted topics as personnel, contracts and leases, litigation, enforcement proceedings, legal counsel, matters involving individual owners, and compelling reasons backed by a two-thirds vote. It also says the D.C. Cooperative Association Act imposes no open-meeting requirement. The duty therefore exists only for condominiums. No HOA act exists in D.C. I did not retrieve a page showing the section with only its own text, so check the current paragraph (b)(5) wording against the PDF.",
@@ -1244,8 +1244,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03(a), (b)(2), (e), (f)(2) (Condominium Act, Meetings; electronic notice)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f821206fc9b64508ada4283857197fe608d8ee19a6dc88f8f0091eb34eab9c5",
             "notes": "The only publisher available was a law firm (whitefordlaw.com) that posts the Condominium Act text as a PDF compilation. No official code site was retrieved. The URL is a whole-Act PDF, not a page for the single section. The PDF text (2025 version, about 436 days old in the search index) may not match the current official code. Subsection (a) sets the notice period for unit owners' association meetings: at least 21 days ahead for annual or regularly scheduled meetings and at least 7 days ahead for any other meeting. Notice states the time, place and purposes. It goes by U.S. mail to the unit address and one other designated address, or by hand delivery with the officer's written certification. Electronic delivery is allowed only for owners who request it and waive mail or hand delivery, under subsection (e). Subsection (e) also requires the board's authorization and a written certification. Subsection (f)(2) requires a link or instructions for electronic meetings to be in the notice. The statute does not set a fixed advance-notice period for executive board meetings. Under (b)(2), notice of the time, date and place of each executive board meeting must be furnished to unit owners who ask for it, and owners must renew that request yearly in writing. Earlier versions also required the notice to be published where owners are likely to see it; the 2025 PDF excerpt I retrieved was truncated on this point. Special or emergency meetings require only notice reasonable under the circumstances, given at the same time as notice to board members. This applies to condominiums only. The cooperative and HOA statutes were not retrieved, and a Whiteford article says the D.C. Cooperative Act imposes no open-meeting requirements.",
@@ -1339,8 +1339,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03(f) (Condominium Act of 1976, \u00a7 303(f)) \u2014 Meetings; electronic notice",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f821206fc9b64508ada4283857197fe608d8ee19a6dc88f8f0091eb34eab9c5",
             "notes": "The only permitted domain was whitefordlaw.com, which is a law firm and not an official code publisher. The URL is a PDF of the whole D.C. Condominium Act with a table of contents. It is not a page for the single section. The PDF's file name suggests a 2025 edition, and I did not check it against the official code or for later amendments. The PDF reproduces \u00a7 42-1903.03(f). Under (f), meetings of the unit owners' association, executive board, or committees may be conducted or attended by telephone conference, video conference, or similar electronic means. The equipment must let attendees hear, be heard, and comprehend all other participants. Anyone attending that way counts as present for quorum. Under (f)(2), the notice must include a link or instructions for access. Under (f)(3)-(4), the board may set matters for ballot vote and may allow electronic votes up to 7 days before a meeting. Voters who do so are deemed present and voting in person. Subsection (g) separately covers electronic voting and proxies. The PDF does not cover the topic's 'hybrid' meeting and identity-verification language. I found no text for cooperative associations, and I did not retrieve the D.C. Code provisions for general cooperative associations (Title 29, Chapter 9). I did not retrieve the nonprofit corporation act text itself. A Whiteford article says D.C. Code \u00a7\u00a7 29-405.01 and 29-405.02 allow electronic member meetings if the articles or bylaws authorize them. That is commentary, not the statute. An older 2017 Whiteford PDF (whitefordlaw.com/siteFiles/practices/2017%20DC%20Condominium%20Act%20final.pdf) shows an earlier version of \u00a7 42-1903.03. That version had electronic-meeting language only for the executive board, at (b)(4), so the 2025 text is the more current one.",
@@ -1433,8 +1433,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1902.24 (Improvements or alterations within unit; exterior appearance not to be changed; merger of adjoining units)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "c407983f592ed4fb6c2ce070209f577aaf6a4a4193fcb21543e733f21570c80f",
             "notes": "The only page I retrieved showing this section is a law-firm-hosted PDF compilation of the D.C. Condominium Act. It is not an official code publisher, and it is a whole-act file rather than a page for the single section. The retrieved excerpt shows that unit owners may make improvements within their units unless the condominium instruments prohibit them. It also shows the sentence barring a unit owner from changing the unit's exterior appearance, but the excerpt cuts off before the rest of that sentence. So I could not confirm who the statute names as the approving authority, or whether it names one. Section 42-1903.01 and 42-1903.08 (association and board powers, rulemaking) are related but did not show architectural approval language in the excerpts. D.C. has no general HOA act. Cooperative provisions (Title 29, Ch. 9) were not retrieved. The section number is printed as 42-1902.24 in the source, and I gave it as 1902.24 per the instructions to use the bare section number.",
@@ -1527,8 +1527,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.12 (Liability for common expenses; special assessments; proportionate liability fixed in bylaws; installment payment of assessments; when assessment past due; interest thereon)",
             "url": "https://www.whitefordlaw.com/siteFiles/practices/2017%20DC%20Condominium%20Act%20final.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "047b99755a77d0482355b514dce746390cfd709b2507cd8f667f8c3bd2082374",
             "notes": "The only page I retrieved was a Whiteford, Taylor & Preston LLP PDF of the 2017 D.C. Condominium Act, which reproduces the statute text. I found no D.C. Council or other code-publisher page for this section, and the PDF is a whole-chapter document, not a single-section page. It may not reflect later amendments. The retrieved text of \u00a7 42-1903.12 covers what the assessments are for and how they are allocated. Subsection (a) specially assesses limited-common-element expenses to the units they serve. Subsection (b) allows special assessments for expenses that benefit or are caused by fewer than all units. Subsection (c) assesses all other common expenses against the units under the condominium instruments. It also says the association makes the assessments annually, though my excerpt of the full sentence was cut off. Subsection (d) covers installment payment and acceleration on default. Subsection (i) covers liability for unpaid assessments on transfer. The excerpts also mention a statement of assessments, and a related section, \u00a7 42-1903.12a, covers notice of intent to take legal action to collect past-due amounts. I did not see a general requirement to notify owners of each assessment. That is why governs_topic is 'partial'. This answer covers condominiums only. I did not retrieve anything on cooperatives under Title 29, Chapter 9.",
@@ -1627,8 +1627,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.12 (Liability for common expenses; special assessments; proportionate liability fixed in bylaws; installment payment of assessments; when assessment past due; interest thereon)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "eb3c97c6dce9fa20c45f1f59fc75e9a8d8a62f9923654fe074e2d5673d6a3d59",
             "notes": "The only permitted domain was a law firm's site (Whiteford), not a code publisher. Both pages are PDFs of the D.C. Condominium Act with the statute text reproduced. The URL is a whole-Act PDF, not a page for the single section, and I could not confirm that it matches the current codified text. In the retrieved text, subsection (a) says costs of maintaining, repairing or replacing a limited common element are specially assessed to the unit(s) it is assigned to. Subsection (b) allows special assessment of other expenses that benefit fewer than all units or are caused by the conduct of some owners, but only if the condominium instruments expressly provide for it. Subsection (c) says other common expenses are assessed under the condominium instruments, and that assessments are made annually or more often if the instruments so provide. I did not find any general member-vote trigger, notice-and-meeting procedure, or cap on special assessments in the retrieved text. Those are left to the condominium instruments. The retrieved results did not cover the cooperative statute (Title 29, Ch. 9).",
@@ -1721,8 +1721,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.01(a) (District of Columbia Condominium Act, Subchapter III, Control and Governance of Condominiums)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "62722378d5faafc8345d1f9fc7a55d29f838e423c6a4988366e7401a6a8ef23b",
             "notes": "The only domain provided, whitefordlaw.com, belongs to a law firm. It is not a code publisher. The retrieved page is a firm-hosted PDF of the full D.C. Condominium Act, not a page for this one section. It reproduces the statutory text, but I could not confirm it against an official or code-publisher page. As reproduced there, \u00a7 42-1903.01(a) requires bylaws recorded with the declaration that provide for self-government by an association of all unit owners. It says the unit owners' association 'may be incorporated.' That makes incorporation optional. It does not classify the entity as a mutual benefit, nonprofit or nonstock corporation, so it answers only part of the topic. I did not retrieve the D.C. Nonprofit Corporation Act (Title 29, Chapter 4) or the Cooperative Association Act text, so I can't say how an incorporated association would be classified. The PDF may not show the current text of the section, and I did not check the PDF's date or later amendments.",
@@ -1821,8 +1821,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.08 (Unit owners' associations; powers and rights; deemed attorney-in-fact to grant and accept beneficial easements)",
             "url": "https://www.whitefordlaw.com/siteFiles/practices/2017%20DC%20Condominium%20Act%20final.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "29466a4b18deaecf66a787cf92653f7cf60464a4bbdf180845671a10a5c73b85",
             "notes": "The only permitted domain, whitefordlaw.com, is a law firm site. It hosts PDF compilations of the D.C. Condominium Act. It is not a code publisher, so these PDFs are not the official code, and the 2017 and 2014 editions may be out of date. A 2025 edition also exists at https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf, but the excerpt I retrieved did not show the text of \u00a7 42-1903.08, so I did not rely on it. The 2017 and 2014 PDFs show \u00a7 42-1903.08(a). It lists the association's powers: to adopt and amend bylaws or rules and regulations, to set budgets and collect assessments, to regulate use of common elements, to impose fees and charges, and to exercise any power of a comparable legal entity in D.C. or any power 'necessary and proper for the governance or operation' of the association. The pages I retrieved show no express fine-levying power in this section. They also show no express notice-and-hearing or uniform-enforcement requirement. A law firm newsletter says the Act does not speak directly to sanctions or suspension of privileges, though it infers an intent to impose due process. Open-meeting and records duties are in \u00a7 42-1903.03 (meetings) and \u00a7 42-1903.14 (books, minutes, records), which I did not retrieve in full. I did not retrieve any text on cooperative associations (Title 29, Chapter 9). The section is the closest fit but covers only part of the topic.",
@@ -1921,8 +1921,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.01 (District of Columbia Condominium Act), the bylaws and executive board provision. It says that if the instruments require board members or officers to be unit owners, the term \"unit owner\" includes directors, officers, partners and trustees of an entity that owns a unit. It also says an officer who would not be eligible without that entity connection is deemed to have disqualified himself.",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "62722378d5faafc8345d1f9fc7a55d29f838e423c6a4988366e7401a6a8ef23b",
             "notes": "The only domain provided is a law firm's site, which hosts PDF copies of the D.C. Condominium Act. These are not an official code publisher, and I found no page showing the section on its own. The search snippets show the board-election language and the entity-owner eligibility and disqualification language. The snippets did not clearly show which section number contains that language, so \u00a7 42-1903.01 is my best reading and not confirmed. Elsewhere I found only definitions of \"unit owner in good standing\" (\u00a7 42-1902.01) and that the board is elected by unit owners after declarant control ends. I found no statutory rules on felony disqualification, term limits, co-owner restrictions or self-nomination in the Condominium Act. Eligibility is mostly left to the bylaws. I did not retrieve any text from the Cooperative Association Act (Title 29, Ch. 9). D.C. has no general HOA act, according to a Whiteford article.",
@@ -2021,8 +2021,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.04(a) (Condominium Act of 1976, \u00a7 304: Meetings \u2014 Executive board; quorums)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
             "notes": "The only permitted domain, whitefordlaw.com, is a law firm site. The retrieved page is a PDF of the whole Condominium Act (2025 edition), not an official code publisher's page for the single section. The PDF reproduces the statute text, but it is not a section-level page. Section 42-1903.04(a) says that, unless the condominium instruments provide otherwise, a quorum exists throughout a unit owners' association meeting until adjourned if persons entitled to cast more than 33 1/3% of the votes are present at the start. The bylaws may set a larger percentage, or a smaller one not below 25%. Subsection (b) sets the executive board quorum at one half of the board's votes, unless the instruments require a larger majority. Quorum rules for electronic attendance are in \u00a7 42-1903.03(f). Unit-owner quorum rules are in \u00a7 42-1903.04(f). The 2017 and 2014 PDFs show the same \u00a7 42-1903.04(a) text. Treating this as partial: the section sets the owner-meeting quorum and does not address director-election quorum separately. I did not retrieve any D.C. cooperative association (Title 29, ch. 9) quorum provision. Please verify against an official code publisher.",
@@ -2115,8 +2115,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03 (Condominium Act of 1976, Meetings; electronic notice), executive session provisions at subsection (b)(5)-(6)",
             "url": "https://www.whitefordlaw.com/sitefiles/practices/dc%20condominium%20act-final.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "34a759442e20473450b2aa74b62b4e92b692c103247a0354a4aabbc769bd1e62",
             "notes": "The only domain I could search was a law firm's site, and it hosts a PDF reproduction of the D.C. Condominium Act. It is not a code publisher or the official code, so I could not confirm the text against one; the 2025 PDF is the most recent version I found. The PDF text says the board may go into executive session only on a motion and affirmative vote in an open meeting. The permitted topics are: (i) personnel matters about identified persons, including medical records; (ii) contracts, leases and other commercial transactions in or under negotiation; (iii) pending or anticipated litigation; (iv) governmental proceedings to enforce the condominium instruments or rules; (v) consultation with legal counsel; (vi) matters involving individual unit owners, including violations and personal liability; and (vii) another exceptional reason, on an individually recorded two-thirds vote of board members present. The procedures are that the motion must state the specific purpose and the minutes must reference it. Discussion is limited to the stated purposes, and any motion passed or action taken is recorded in the open-meeting minutes without disclosing confidential details. The cooperative act has no open-meeting requirement, and D.C. has no HOA act. The section applies only to condominium unit owners' associations.",
@@ -2215,8 +2215,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03 (Condominium Act, Meetings; electronic notice), subsection (b)(2), with subsections (a) and (e)",
             "url": "https://www.whitefordlaw.com/sitefiles/practices/district%20of%20columbia%20condominium%20act%202014.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a9affb96ce390683283e8efdb38fae6166e1a7fd4792b01d46ec1cae9c9934a",
             "notes": "The only publisher I could retrieve was whitefordlaw.com. It hosts a PDF reproduction of the whole D.C. Condominium Act (2025 version), not a page for this one section. The official D.C. code site was not retrieved. Subsection (b)(2) requires notice of each executive board meeting, including its time, date and place, to be furnished to unit owners. A unit owner who wants continual notice must ask in writing at least once a year, giving name, address and zip code. The retrieved text for (b)(2) was partly garbled. Older versions say notice goes to a requesting owner and is published where owners are likely to see it. Special or emergency meetings need only notice that is reasonable under the circumstances, given at the same time as notice to board members. I found no fixed advance-notice period for executive board meetings. The fixed periods are in subsection (a) and cover unit owners' association meetings: at least 21 days for annual or regular meetings and at least 7 days for others. Under (a), notice goes by U.S. mail, or by hand delivery with the officer's written certification. Electronic notice is allowed under (e) if the board authorizes it, the owner consents in writing, and an officer certifies delivery in writing. I found no D.C. homeowners' association statute covering this topic. The cooperative act was not checked.",
@@ -2323,8 +2323,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1902.07",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "718e4e073d47a9d5e91c1cac42c503dafac28d8b9fd3b9d44409834ce2edfff0",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2402,8 +2402,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.09",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "9e332195c8c367a4645a692eac412c44a29b9757667e1daa2e444c2b3a00bfcf",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2481,8 +2481,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1904.04",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "ba12e599979f30c9a9fc36f96d78ebb7c39b41a47f4b4813d492527924ca94b8",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2560,8 +2560,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1904.11",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "9fecf991695e6a048721db94fef7973e72c87890a04c52d1e182d7c02d933e86",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2674,8 +2674,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1902.09",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "a033191e1ae8b2dd789afce924ab84e33bcd088e517d6a6ebfbaee416ac22a4f",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2753,8 +2753,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.03",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "7f821206fc9b64508ada4283857197fe608d8ee19a6dc88f8f0091eb34eab9c5",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2866,8 +2866,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.04",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "1baeb012bb74fbc4e1018905cae29e14b6e3838d82a7d26ac07921635054e92c",
             "notes": "Found by reading the whole document at www.whitefordlaw.com.",
@@ -2945,8 +2945,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.08(a)(11) (District of Columbia Condominium Act, unit owners' association powers)",
             "url": "https://www.whitefordlaw.com/files/2025FinalDCStatuteWTOC.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "6f2b09ecddf7975fc88934461961a7a4a04d43edb5f073e55aba13589043f44b",
             "notes": "The only permitted domain, whitefordlaw.com, hosts PDF reproductions of the D.C. Condominium Act. It is a law firm's site, not an official code publisher, and the PDF is not a single-section page. The 2025 PDF's retrieved snippet showed the heading and subsection (a)(1) of \u00a7 42-1903.08, not paragraph (11). The paragraph (11) text was retrieved only from the older PDFs (2014, 2017 and an undated final version). It lets the association impose a late-payment charge and, after notice and an opportunity to be heard, levy a reasonable fine for violating the condominium instruments or association rules. The only guidance on amount is that the fine be reasonable, with no dollar cap, per-day limit, or fine-schedule requirement. I did not retrieve any cooperative association (Title 29) provision on fines. The text should be checked against the current official D.C. Code.",
@@ -3033,8 +3033,8 @@
         {
             "citation": "D.C. Code \u00a7 42-1903.08(a)(1) (District of Columbia Condominium Act, unit owners' association powers)",
             "url": "https://www.whitefordlaw.com/sitefiles/practices/district%20of%20columbia%20condominium%20act%202014.pdf",
-            "last_verified": "2026-10-02T17:32:52-07:00",
-            "last_change_check": "2026-10-02T17:32:52-07:00",
+            "last_verified": "2026-10-05T14:23:36-07:00",
+            "last_change_check": "2026-10-05T14:23:36-07:00",
             "last_verified_method": "ai",
             "content_hash": "c26ed189d33f6bef7751d359673882e7939bcd3c4bc5428fdcac150d128569fa",
             "notes": "The only permitted domain, whitefordlaw.com, is a law firm. It hosts PDF reproductions of the D.C. Condominium Act, not an official code publisher, and the main copy I used is dated 6/2014, so it may be out of date. The retrieved text of \u00a7 42-1903.08(a)(1) says the unit owners' association has the power to adopt and amend bylaws or rules and regulations, unless the condominium instruments expressly prohibit it and subject to the restrictions in the chapter. I found no D.C. statutory procedure for adopting or amending rules, such as a notice period, a comment period, or a member petition to reverse a rule. The retrieved text only grants the power. Procedure for bylaw amendments is in \u00a7 42-1902.27, which requires a 2/3 owner vote for residential condominiums unless the instruments require more. Procedure for rules is left to the condominium instruments and the board's meeting and notice rules, including the open-meeting provisions in \u00a7 42-1903.03. I did not retrieve the 2017 PDF's text of \u00a7 42-1903.08. Only its table of contents entry appeared in the search snippet. I did not check the cooperative statute (Title 29, Ch. 9).",
@@ -3627,7 +3627,89 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T17:33:26-07:00",
+        "checked_at": "2026-10-05T14:23:39-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "9fd9c34f29983704b076b92abf7c3aa51bae45b41db314646f3365599b231feb",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "4ac17d3a72166881b0b0bab5475165bd674d5a559ef0dee76eac49c1493f49d5",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "fd72feb58486fca34483a81c08e4c0249850b08de61799860b1c9cb8d3f6beac",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "4ac17d3a72166881b0b0bab5475165bd674d5a559ef0dee76eac49c1493f49d5",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "7576bdb4072d96fae35511a70f23d6578e3acafa98154efda132c10feefa4a32",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "899b11f4536a92ceaf6eaf2351ceb52a43c6be81f0c5fbf526efbf106be5549b",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "ce1615359a20ad1d8b74ec118b7dd663ed45898c9105fa22169fb636868b4aac",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "70f5c789a88d217e853a510b7d49a4a581910eeb254f304c5e654b116555c971",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "6ccda4c977584650f884fcabe1e728daf6d371edc47c36f7e33931a5598c9a08",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "3852a87f9ba1ef16fc39400b3309b8289f43d2625244fff9d8f3041f1ddf6bda",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "c7d9814a88816b2d913130e2d9a5b8a9803241a1e8125a6129e407b3a194a771",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "564fefc45acecdb64b41c29befb3f7c08f6f4ccd5d2a325410c50b21e6ee4b63",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "d5bbf387a291e098effd813a74419cd495fb8e86eaa2fa3a7a9d2912af0e6135",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "437cd221a4ed48f08835676028f528ef208a6ea85ca88bdead2ef42b2eacb853",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "meetings/executive_session": {
+            "sources_signature": "d10ab7f4684abbcafb73c4e02ac3981e058b468ef1f19458e8c1d4737dc742d0",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "70f5c789a88d217e853a510b7d49a4a581910eeb254f304c5e654b116555c971",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "3e01f968feb470c2c0f05bbe9f4b0cc3c10a4f93711d29f2960785e404505b0d",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "dce7df6939ac66c6ba4578aa4a2621b63b4f6bdd6b4dfff05b40be52e7363c5f",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "5165ec91f5f526a681f5b69cb718ebdebc64d8591a80d7ba40e32ebf39b25743",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "2dc3f208c679d469dbb986cc29397391c8241669d13d90d00d2c5a338b8d4199",
+            "recorded_at": "2026-10-05T14:30:11-07:00"
+        }
     }
 }

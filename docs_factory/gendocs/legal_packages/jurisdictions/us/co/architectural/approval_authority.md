@@ -1,13 +1,13 @@
-Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.
+Our authority to review exterior modifications rests on our {docs_abbrev}. Colorado's Common Interest Ownership Act reinforces it. Subject to the declaration, C.R.S. § 38-33.3-302(1) lets the association adopt and amend rules, exercise powers granted by the declaration or bylaws, and exercise other powers necessary and proper for governance.
 
 How we exercise it:
 
-- Adopt written standards before applying them, and make them available to owners.
-- Use a written application and review procedure with defined decision deadlines.
-- Decide in good faith on the adopted standards, treating similarly situated owners alike.
-- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.
-- Record decisions in minutes or a review log so precedent is traceable.
+- Adopt written standards before applying them, and share them with owners.
+- Use a written application process with defined decision deadlines.
+- Decide in good faith, treating similarly situated owners alike.
+- Put denials in writing with reasons, and offer a chance to be heard or appeal.
+- Record decisions so precedent is traceable.
 
-Before denying a request, confirm that no state law protects the improvement the owner seeks; when that is unclear, ask counsel rather than guess.
+Before denying a request, confirm that state law does not protect the improvement. When that is unclear, ask counsel.
 
-Decisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of what our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.
+Before we fine an owner for an unapproved change, § 38-33.3-302(1)(k) requires notice and an opportunity to be heard. When our standards don't answer a question, amend them going forward rather than improvising a one-off ruling.

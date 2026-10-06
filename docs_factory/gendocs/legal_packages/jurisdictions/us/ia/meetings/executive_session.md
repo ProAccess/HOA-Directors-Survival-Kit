@@ -1,0 +1,13 @@
+{ifThenElse(hasText(assn_type, "condo"), "Because ours is a condominium, Iowa's Horizontal Property Act sets a strict rule. Under Iowa Code § 499B.15(2), board meetings must be open to all owners. The only exception is a meeting between the board and our attorney about proposed or pending litigation, where the discussion would otherwise be protected by attorney-client privilege (the rule that keeps legal advice confidential). Notice of each board meeting must be mailed or delivered to every owner at least seven days in advance.", "Iowa Code § 499B.15(2), which requires open board meetings, applies to condominiums, not to our association. Our limits on closed sessions therefore come from our {docs_abbrev} and bylaws. Best practice is to reserve executive session for a narrow set of subjects where open discussion would harm the association or a member: legal advice about litigation, contract negotiation, personnel matters, member discipline, and confidential member financial matters such as payment plans.")}
+
+That limit is real, not a convenience. {ifThenElse(hasText(assn_type, "condo"), "Personnel issues, contract negotiations, and individual owners' delinquencies are not on the statute's list. When these subjects come up in open session, we discuss them in general terms. For example, we refer to an account by number rather than an owner's name, and we keep sensitive documents in the file rather than reading them aloud. The stakes are high. Under the statute, any action the board takes at a meeting that violates these requirements is not valid or enforceable.", "Moving routine business behind closed doors because the conversation will be easier without members present is the most common misuse, and the one that most reliably damages a board's credibility.")} Deciding association business through a chain of emails among directors bypasses the open, noticed meeting entirely. It invites a challenge to whatever the board decided.
+
+Follow the mechanics:
+
+- Convene the closed session from a properly noticed meeting.
+- State the general subject without revealing confidential content.
+- Take up only that subject.
+- Return to open session to take any vote.
+- Keep written minutes of every board meeting. It is sound practice to note in them that a closed session occurred and its general subject.
+
+Keep what is said in executive session confidential. A director who repeats that discussion undermines the very protection the session exists to provide. Read these requirements together with our {docs_abbrev} and bylaws, and consult our attorney when a close question arises.

@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/in",
     "jurisdiction_label": "United States \u2014 Indiana",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-02T17:37:18-07:00",
+    "last_verified": "2026-10-05T14:59:04-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-3 (Homeowners Associations Act): annual budget, with notice to members of any assessment change, and member inspection of records on request",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "a5ef5c9274f84409a9dae34fefbc864e6f9e2476ae3eb46a958769e6939cc3b1",
             "notes": "Justia and FindLaw are code publishers. I did not retrieve the official Indiana General Assembly page. Under subsection (c), before the budget meeting the association must give each member a copy of the proposed annual budget, or written notice that a free copy is available on request. It must also give written notice of any increase or decrease in the regular annual assessment that approval would cause. Under subsection (g), financial records and board minutes must be available for member inspection on written request. The request must identify the records with reasonable particularity, and inspection cannot be unreasonably denied. Subsection (k) excludes some records, including those created more than two years before the request. Subsection (m) limits search fees. Subsection (i) makes communications about a lot available to its owner. I found no general requirement for an annual financial report, reserve study summary, or insurance summary for HOAs. Article 25.5 applies mainly to HOAs established after June 30, 2009, or to older ones that elect coverage. The records and fee provisions in subsections (g)-(m) apply to all HOAs. Condominiums fall under IC 32-25 and were not analyzed for this topic. The same annual-budget section also sets the budget-meeting and approval rules. A secondary source reports a July 2026 change (HEA 1115) to fees for document requests. I did not verify it against the codified text.",
@@ -221,8 +221,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-5 (Borrowing money; approval by members)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "4d3dfb75743d50ccae59dfab0f03f7056c3097dde2317719a3879bdfa39e6bc0",
             "notes": "I did not retrieve any Indiana provision on secret ballots, double envelopes, or mail ballots for homeowners associations. The closest provision is IC 32-25.5-3-5. It requires a paper ballot for member votes on borrowing above a threshold. It also requires the association to distribute paper ballots at least 30 days before the votes are opened and counted, and to open and count them at a public meeting. IC 32-25.5-3-4 (approval of certain contracts) has a similar paper-ballot rule, but I only saw it in 2011-era or secondary copies. The section does not address ballot secrecy, envelopes, or mailing. Secondary sources say Indiana's HOA statute does not specifically address electronic voting, and I did not verify that against the statute text. I did not find or retrieve condominium (IC 32-25) election-ballot provisions. The pages came from Justia and FindLaw, not iga.in.gov, because I could not retrieve the official site.",
@@ -359,8 +359,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-3(g)(2) (Annual budget; budget meeting; budget approval; records available to members; right of members to attend board meetings; communications not subject to disclosure; records retention; search fees)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "0d53f666b07eae63ef3138f8043ece43f378cb4770321a68e08bbe0dbf7f02f5",
             "notes": "I found no official iga.in.gov page for the section, so the URL is Justia's copy of the 2025 Indiana Code, with FindLaw as an alternate. The FindLaw page quotes subsection (g)(2). It says HOA board meeting minutes, including the annual meeting, must be available for member inspection on request, made in person, in writing or by email. Subsection (g) also gives members the right to attend board meetings. The Justia page confirms that a written inspection request must identify the information requested with reasonable particularity. It also says the member's ability to inspect cannot be unreasonably denied or conditioned on stating a purpose. Neither retrieved page text states an express duty to record minutes, their required content, or a minute-retention period. The availability duty is therefore covered, but the recording duty is only implied. Records older than two years are not required to be produced, and the retention rules appear to apply to communications. Under section 32-25.5-1-1 as summarized by a secondary source, subsections (g)-(m) apply to all HOAs, but I did not retrieve that section. Condominiums have a separate provision, IC 32-25-8-2.5, which I did not retrieve. A 2026 bill (HB 1152) proposed amending this section, but I treated the codified text as the law of record. The Justia page is labeled 2025 and may not reflect any 2026 amendments.",
@@ -482,8 +482,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-2 (Homeowners Associations, special meetings)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "ee4551616fc9603b45cb15cd89f3f245831a5303f399a12e81ae7483510e17c1",
             "notes": "I did not retrieve the current codified text of the section that sets board-meeting notice. The pages I retrieved are older versions of IC 32-25.5-3-2, which covers special meetings on demand by 10% of members. They show only that the board must send notice of the date, time and place within 30 days of a valid demand. They do not set an advance-notice period or a delivery method for board meetings. Secondary sources (law-firm and HOA-guide sites) say 2026 legislation (HB 1115 / HEA 1115, effective July 1, 2026) now requires at least four days' advance written notice of any board meeting, with an agenda. They also say delivery may be by hand, US mail, email or other electronic means. The introduced bill text I retrieved (legiscan, not official codified law) amends IC 32-25.5-3-2, but a secondary source places the rule in IC 32-25.5-3-3. I could not confirm which section holds it, and I did not retrieve it from iga.in.gov or a code publisher. Verify the current text of IC 32-25.5-3-2 and 3-3 on iga.in.gov. Condominiums (IC 32-25-8-2.5) give co-owners a right to attend board meetings but, as far as I retrieved, set no notice period.",
@@ -641,8 +641,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-4 (Approval of certain contracts; meeting; vote)",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "cf66c168e36d638fb2386406b60451a8f13de7f5d0e812a9ef6c4bba67c6f9f1",
             "notes": "Indiana has no general statute on secret ballots, double envelopes or mail ballots for HOA elections. The closest provision is IC 32-25.5-3-4. It covers member votes on contracts that raise assessments. Under it, the vote must be by paper ballot, and paper ballots must go out at least 30 days before they are opened and counted. The votes are opened and counted at a public meeting. IC 32-25.5-3-5 (borrowing money) has similar paper-ballot language. I confirmed the paper-ballot, 30-day and public-count text on the 2010 and 2015 Justia versions and the 2015 Justia chapter PDF. The 2025 Justia snippet I retrieved was truncated and did not show those subsections, and I did not retrieve an official Indiana General Assembly page. Proxies are addressed in IC 32-25.5-3-10, and board elections in IC 32-25.5-3-11, but neither sets secret-ballot or mail-ballot rules. I found nothing on voting in the condominium chapters (IC 32-25) that I retrieved. Secondary sources say Indiana does not authorize electronic member voting. Anything beyond the paper-ballot rules is left to the governing documents and the Nonprofit Corporation Act.",
@@ -819,8 +819,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-11",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "8d5851e245697c76d2c6b4595b4ba9caf7673b3f26b53f1385182a9b0d0fcaf2",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -902,8 +902,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-4-2",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "c85182a14d68bb3ac3c5839f7fb788261e4471006945bc47a80ef45d9a370ede",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -985,8 +985,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-5-10",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "aa4050fb626121f2907f84cf741bf9f002427d887d21ff35a87f7d302525e1dd",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -1068,8 +1068,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-5-11",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a28383826962bad02b5f686cb423c114eb84ffde6ae2875bf2dd8941fa62ada",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -1151,8 +1151,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-5-13",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "d73f405e878a11dc70fcb6c699f66768a3d0824585e543b727c873b5255d6760",
             "notes": "Found by reading the whole document at media.hd.pics.",
@@ -1234,8 +1234,8 @@
         {
             "citation": "Ind. Code \u00a7 32-25.5-3-4",
             "url": "https://media.hd.pics/1/ajspui0dzk.pdf",
-            "last_verified": "2026-10-02T19:12:00-07:00",
-            "last_change_check": "2026-10-02T19:12:00-07:00",
+            "last_verified": "2026-10-05T14:58:38-07:00",
+            "last_change_check": "2026-10-05T14:58:38-07:00",
             "last_verified_method": "ai",
             "content_hash": "cf66c168e36d638fb2386406b60451a8f13de7f5d0e812a9ef6c4bba67c6f9f1",
             "notes": "Narrowed on 2026-10-02 from: Ind. Code \u00a7 32-25.5-3-4 (Approval of certain contracts; meeting; vote) \u2014 Indiana has no general statute on secret ballots, double envelopes or mail ballots for HOA elections. The closest provision is IC 32-25.5-3-4. It covers member votes on contracts that raise assessments. Under it, the vote must be by paper ballot, and paper ballots must go out at least 30 days before they are opened and counted. The votes are opened and counted at a public meeting. IC 32-25.5-3-5 (borrowing money) has similar paper-ballot language. I confirmed the paper-ballot, 30-day and public-count text on the 2010 and 2015 Justia versions and the 2015 Justia chapter PDF. The 2025 Justia snippet I retrieved was truncated and did not show those subsections, and I did not retrieve an official Indiana General Assembly page. Proxies are addressed in IC 32-25.5-3-10, and board elections in IC 32-25.5-3-11, but neither sets secret-ballot or mail-ballot rules. I found nothing on voting in the condominium chapters (IC 32-25) that I retrieved. Secondary sources say Indiana does not authorize electronic member voting. Anything beyond the paper-ballot rules is left to the governing documents and the Nonprofit Corporation Act.",
@@ -1851,7 +1851,57 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T23:09:42-07:00",
+        "checked_at": "2026-10-05T14:58:38-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "assessments/general_and_notices": {
+            "sources_signature": "4ae15ccdb4fc956959711ef54022d41005371e70f722e49c701a7d036a8bfde2",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "78c404135a960a30524e4e25c9f5b7a705d5cae1c5673a555db9fd705bd69afb",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "4ae15ccdb4fc956959711ef54022d41005371e70f722e49c701a7d036a8bfde2",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "78c404135a960a30524e4e25c9f5b7a705d5cae1c5673a555db9fd705bd69afb",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "986d1ebdbed8b2915ac205bc451027d3ccb3546b1c60406a6e0282f09234f77e",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "f6675ad171e8d91ec616532b954bd2ee948e803d3615629407192b9a8c55f992",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "enforcement/adrs": {
+            "sources_signature": "4c8b3ec81bd0e8ff03b313bedc3ffd892bf1a87ba94a0fb56d80cef305253e08",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "9fcff40f247ee3992033f9dbdade877f9a08af732ce0ad6a5785f64673f82bd7",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "meetings/executive_session": {
+            "sources_signature": "78c404135a960a30524e4e25c9f5b7a705d5cae1c5673a555db9fd705bd69afb",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "78c404135a960a30524e4e25c9f5b7a705d5cae1c5673a555db9fd705bd69afb",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "ae58f806d2a8cbac38e11ea5ba1e9167b4926a2b5380e5bd5a80379e16d629f7",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "01d0ac0dde9d9b996c4cf0dfd7346a84d4e03aa026a2bd61ea89957534e516c1",
+            "recorded_at": "2026-10-05T14:59:04-07:00"
+        }
     }
 }

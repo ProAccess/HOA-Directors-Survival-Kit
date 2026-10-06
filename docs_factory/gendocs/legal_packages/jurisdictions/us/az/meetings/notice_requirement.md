@@ -1,11 +1,13 @@
-Board meeting notice in Arizona is a short deadline, and it is not flexible. Under A.R.S. {ifThenElse(hasText(assn_type, "Condo"), "§ 33-1248", "§ 33-1804")}, notice of each board meeting must be given to members at least *48 hours* before the meeting, by newsletter, conspicuous posting, or any other reasonable means the board determines. Where our {docs_abbrev} or bylaws call for longer notice or a specific delivery method, the stricter requirement controls.
+Under A.R.S. {ifThenElse(hasText(assn_type, "Condo"), "§ 33-1248", "§ 33-1804")}, notice of each board meeting must reach members at least *48 hours* in advance, by newsletter, conspicuous posting, or any other reasonable means the board determines. The notice must state the date, time, and place of the meeting. If our {docs_abbrev} call for longer notice or a specific method, sound practice is to follow the stricter standard.
 
-Two practical points keep us out of trouble. First, pick a delivery method the board has actually adopted and can repeat — a posting location, an email list, the community website, or a newsletter — rather than whatever is convenient that week. Second, count the 48 hours backward from the meeting start time, not from the day of the meeting, and build in a cushion so a late-breaking agenda item never squeezes the notice period.
+A few habits keep us compliant:
 
-Although the statute does not dictate the content of board meeting notice, sound practice is to state the date, time, and place — or the electronic access information for a meeting held by technological means — and to circulate the agenda with it. Members are entitled to attend and to speak at an appropriate time, and an advance agenda makes that right meaningful and our meetings shorter.
+- Adopt one or two delivery methods and use them every time. Options include a fixed posting location, an email list, the community website, or a newsletter.
+- Count the 48 hours back from the meeting's start time, and add a cushion so a late agenda item never shortens the notice period.
+- Send the agenda with the notice. Members may attend and speak at an appropriate time, including once after the board discusses an item but before it takes formal action. An advance agenda makes that right meaningful.
 
-Emergency meetings are the narrow exception. The board may call one to discuss business or take action that cannot wait the required 48 hours. When we use that route, the minutes must state the reason that necessitated the emergency meeting, and those minutes are read and approved at the next regularly scheduled board meeting.
+Emergency meetings are a narrow exception. They are limited to business or action that cannot wait 48 hours. The minutes must state the reason for the emergency, and the board reads and approves them at the next regularly scheduled meeting.
 
-Keep proof. A dated copy of the notice and agenda, a photo of the posting or a record of the email or newsletter distribution, and the meeting minutes together answer nearly every later challenge.
+Keep proof of every notice. Save a dated copy of the notice and agenda, a photo of the posting or a record of the email distribution, and the minutes. An officer's signed statement that notice was given (an affidavit of notice) is also useful evidence.
 
-Notice for membership meetings runs on a different and usually longer schedule set by our bylaws, so confirm those requirements separately before calling an annual or special meeting.
+Members' meetings follow a different schedule. The statute requires notice at least 10 but not more than 50 days in advance, and all meetings must be held in Arizona. Confirm those requirements, and any added bylaw terms, before calling an annual or special meeting.

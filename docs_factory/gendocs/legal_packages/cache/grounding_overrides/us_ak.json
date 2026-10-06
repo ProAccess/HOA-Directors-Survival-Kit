@@ -70,8 +70,8 @@
         "note": "Accepted via review despite any source-grounding warning(s) present."
     },
     "fiduciary/business_judgment": {
-        "sources_signature": "6476167925add31ba3871a69bca1a8b1317af5cdb8e0fea12b0ae13b6900982b",
-        "approved_at": "2026-09-23T15:57:38-07:00",
+        "sources_signature": "4a9dc66ac3b93700ce095f9779c5e49bdf84055a4d3d2d4715c562ea46ae6fdd",
+        "approved_at": "2026-10-05T12:11:39-07:00",
         "approved_by": {
             "uid": 1,
             "email": "georgemarkle@icloud.com",
@@ -102,6 +102,16 @@
     "fiduciary/liability_exposure": {
         "sources_signature": "bdeeaccc2e807de8635babd01317ef970bd711375c5256cd8f7763fbb657cdb8",
         "approved_at": "2026-09-23T16:00:14-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "assessments/special_assessment_procedures": {
+        "sources_signature": "283ac885a7415ba0e39ae2f3da4dd85b6dbbd5dadf1783d03af8f60f69693e74",
+        "approved_at": "2026-10-05T11:23:57-07:00",
         "approved_by": {
             "uid": 1,
             "email": "georgemarkle@icloud.com",

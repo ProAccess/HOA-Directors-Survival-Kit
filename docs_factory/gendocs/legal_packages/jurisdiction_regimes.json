@@ -207,7 +207,13 @@
                             "checked_on": "2026-09-14",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.flsenate.gov/Laws/Statutes/2023/Chapter720/All"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:31:22-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:31:22-07:00"
                 },
                 {
                     "key": "condominium",
@@ -229,7 +235,13 @@
                             "checked_on": "2026-09-14",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.flsenate.gov/Laws/Statutes/2025/Chapter718/All"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:31:41-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:31:41-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -251,7 +263,13 @@
                             "checked_on": "2026-09-14",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.flsenate.gov/Laws/Statutes/2025/Chapter719/All"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:31:56-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:31:56-07:00"
                 }
             ],
             "overlays": [
@@ -284,7 +302,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.flsenate.gov/Laws/Statutes/2025/Chapter617"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:32:37-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:32:37-07:00"
                 }
             ],
             "known_thresholds": "Fla. Stat. 720.303(7) tiers financial reporting by total annual revenue and carries a parcel-count provision. Measured: $90k revenue returned 720.303(7)(b), $2.4M returned 720.303(7)(a). The small-parcel/high-revenue interaction was NOT resolved by the model and needs a human ruling.",
@@ -2930,7 +2954,14 @@
                         "by": "person:1",
                         "on": "2026-09-27T14:31:47-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T13:54:15-07:00",
+                    "text_pages_searched_on": "2026-10-05T13:54:15-07:00",
+                    "text_pages_probed_on": "2026-10-05T13:54:15-07:00"
                 }
             ],
             "bootstrap": {
@@ -3032,7 +3063,9 @@
                         "by": "person:1",
                         "on": "2026-09-27T14:31:47-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-05T13:54:24-07:00",
+                    "text_pages_probed_on": "2026-10-05T13:54:24-07:00"
                 }
             ],
             "ratify_last": {
@@ -3329,7 +3362,14 @@
                         "by": "person:1",
                         "on": "2026-09-29T13:22:29-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://law.onecle.com/georgia/title-44/chapter-3/article-3/index.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:41:37-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:41:37-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:41:37-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -3368,7 +3408,14 @@
                         "by": "person:1",
                         "on": "2026-09-29T13:22:29-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://law.onecle.com/georgia/title-44/chapter-3/article-6/index.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:41:55-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:41:55-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:41:55-07:00"
                 }
             ],
             "bootstrap": {
@@ -3538,7 +3585,14 @@
                         "by": "person:1",
                         "on": "2026-09-29T13:22:29-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://unicourt.github.io/cic-code-ga/transforms/ga/ocga/r72/gov.ga.ocga.title.14.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:42:53-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:42:53-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:42:53-07:00"
                 }
             ]
         },
@@ -3992,7 +4046,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://attorneygeneral.delaware.gov/wp-content/uploads/sites/50/2022/02/DUCIOA-with-links-to-sections_01_26_22.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T13:16:54-07:00",
+                    "text_pages_searched_on": "2026-10-05T13:16:54-07:00",
+                    "text_pages_probed_on": "2026-10-05T13:16:54-07:00"
                 }
             ],
             "bootstrap": {
@@ -4155,7 +4216,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://code.dccouncil.gov/us/dc/council/code/titles/42/chapters/19/subchapters/I"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:23:51-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:23:51-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:23:51-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -4196,7 +4264,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://code.dccouncil.gov/us/dc/council/code/titles/29A/chapters/9"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:24:04-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:24:04-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:24:04-07:00"
                 }
             ],
             "bootstrap": {
@@ -4380,7 +4455,9 @@
                             "superseded_on": "2026-09-30",
                             "superseded_because": "its page could not be read"
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-05T14:44:27-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:44:27-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -4440,7 +4517,14 @@
                             "superseded_on": "2026-09-30",
                             "superseded_because": "its page could not be read"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://data.capitol.hawaii.gov/sessions/session2017/HRS-Chapter-PDF's/HRS_0421J.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:44:38-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:44:38-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:44:38-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -4500,7 +4584,9 @@
                             "superseded_on": "2026-09-30",
                             "superseded_because": "its page could not be read"
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-05T14:44:53-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:44:53-07:00"
                 }
             ],
             "bootstrap": {
@@ -4698,7 +4784,9 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-05T14:45:01-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:45:01-07:00"
                 }
             ]
         },
@@ -4739,7 +4827,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch15/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:56:43-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:56:43-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -4783,7 +4877,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://legislature.idaho.gov/statutesrules/idstat/title55/t55ch32/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:56:45-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:56:45-07:00"
                 }
             ],
             "bootstrap": {
@@ -4932,7 +5032,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://legislature.idaho.gov/wp-content/uploads/statutesrules/idstat/Title30/T30CH30.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:56:59-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:56:59-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:56:59-07:00"
                 },
                 {
                     "key": "idaho_limitation_on_liability_of_volunte",
@@ -4953,7 +5060,13 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T13:32:29-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://legislature.idaho.gov/statutesrules/idstat/title6/t6ch16/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:57:01-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:57:01-07:00"
                 }
             ]
         },
@@ -5004,7 +5117,14 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": false
-                    }
+                    },
+                    "text_pages": [
+                        "https://ilga.gov/legislation/ILCS/details?MajorTopic=RIGHTS+AND+REMEDIES&Chapter=PROPERTY&ActName=Common+Interest+Community+Association+Act.&ActID=3273&ChapterID=62&SeqStart=&ChapAct=FullText"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:58:04-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:58:04-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:58:04-07:00"
                 },
                 {
                     "key": "condominium",
@@ -5041,7 +5161,14 @@
                         }
                     ],
                     "added_by_bootstrap": "2026-10-01T13:38:58-07:00",
-                    "note": "Sections are flat numbers (765 ILCS 605/22.1) shared with every other Illinois act, so the act number 605 identifies it. Set 2026-10-01; the bootstrap parsed the span as 1 to 605."
+                    "note": "Sections are flat numbers (765 ILCS 605/22.1) shared with every other Illinois act, so the act number 605 identifies it. Set 2026-10-01; the bootstrap parsed the span as 1 to 605.",
+                    "text_pages": [
+                        "https://ilga.gov/Legislation/ILCS/Articles?ActID=2200&ChapterID=62"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:58:19-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:58:19-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:58:19-07:00"
                 }
             ],
             "bootstrap": {
@@ -5226,7 +5353,9 @@
                         "by": "person:1",
                         "on": "2026-10-01T10:16:38-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-05T14:58:50-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:58:50-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -5271,7 +5400,14 @@
                         "by": "person:1",
                         "on": "2026-10-01T10:16:38-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://media.hd.pics/1/ajspui0dzk.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:59:02-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:59:02-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:59:02-07:00"
                 }
             ],
             "bootstrap": {
@@ -5453,7 +5589,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.legis.iowa.gov/docs/code/499B.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:59:15-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:59:15-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:59:15-07:00"
                 }
             ],
             "bootstrap": {
@@ -5575,7 +5718,14 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T00:08:02-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://www.legis.iowa.gov/law/iowaCode/sections?codeChapter=504&year=2025"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:59:28-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:59:28-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:59:28-07:00"
                 },
                 {
                     "key": "iowa_unit_owners_associations_access_to_",
@@ -5596,7 +5746,14 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T00:08:02-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://www.legis.iowa.gov/docs/publications/lgi/87/attachments/ssb3066.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T14:59:40-07:00",
+                    "text_pages_searched_on": "2026-10-05T14:59:40-07:00",
+                    "text_pages_probed_on": "2026-10-05T14:59:40-07:00"
                 }
             ]
         },
@@ -5634,7 +5791,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-05T15:02:36-07:00",
+                    "text_pages_probed_on": "2026-10-05T15:02:36-07:00"
                 }
             ],
             "bootstrap": {
@@ -5780,7 +5939,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-05T15:02:38-07:00",
+                    "text_pages_searched_on": "2026-10-05T15:02:38-07:00"
                 }
             ]
         },

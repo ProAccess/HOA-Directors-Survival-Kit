@@ -1666,8 +1666,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div style="border-style:solid; border-width:.5px; padding: 10px 10px 0px 10px;; margin-bottom:10px">
                     <p class="text-muted">
                         <em>Sources</em> are records of the statutes, regulations, court decisions, and official guidance used to customize generated text to applicable governing authority. Each source record includes a citation and may include one or more links to the official material.
-                        Select a jurisdiction below to view and verify its sources. Verification can be conducted at any time but should be conducted <em>at least</em> once annually so changes in laws can be applied.<br><br>
-                        <strong>Stamp Author Reviewed</strong> and <strong>Stamp Attorney Reviewed</strong> stamps are provided as an administrative aid although lack of a stamp does not imply that jurisdiction is unverified and will not prevent generation of documents. <strong>Stamp Author Reviewed</strong> is intended for after an internal review, applies jurisdiction-wide, and <em>does not</em> indicate legal approval; this updates the <em>last-verified</em> date and bumps the package version. Use <strong>Stamp Attorney Reviewed</strong> after an external attorney review; this records an audit event but does <em>not</em> bump the version.
+                        Select a jurisdiction below to view and verify its sources. Verification can be conducted at any time but should be conducted <em>at least</em> once annually so changes in laws can be applied. Hover over the 'Verified By' column heading for details on the review stamps.
                         <button type="button" id="btnShowSourceSetup" class="btn btn-link btn-sm p-0 ml-1 align-baseline" title="Open the Setup Source Library section at the top of this tab.">
                             Show Setup
                         </button>
@@ -1766,7 +1765,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     </details>
                                     <label class="d-flex align-items-center mt-2 mb-0" style="gap:6px;font-size:0.85em;cursor:pointer">
                                         <input type="checkbox" id="sourceDiscoveryForceResearch" onchange="_discoveryRefreshPreview()">
-                                        <span class="text-muted">Also re-search topics that already have a verified source (normally skipped to save cost). A source verified before the origin-checking methods now in use existed does not count as verified here, and is always re-searched.</span>
+                                        <span class="text-muted">Also search subjects that already have a source, or that were searched in the last 30 days (normally skipped to save cost). Tick this after deleting sources and wanting replacements. A source found before the origin-checking methods now in use existed does not count as covering a subject, and is always re-searched.</span>
                                     </label>
                                     <label class="d-flex align-items-center mt-1 mb-0" style="gap:6px;font-size:0.85em;cursor:pointer">
                                         <input type="checkbox" id="sourceDiscoveryFillActs" onchange="_discoveryRefreshPreview()">
@@ -1816,7 +1815,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-0 mt-1 ml-3" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchMissing">
                                         <strong>Then search for missing sources</strong>
-                                        <span class="text-muted"> — once a jurisdiction's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' fojurisdictiont state, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
+                                        <span class="text-muted"> — once a jurisdiction's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' for that jurisdiction, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
                                     </label>
                                     <label class="d-block mb-0 ml-5" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchFillActs" disabled>
@@ -1826,8 +1825,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-0 mt-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckGenerateTopics">
                                         <strong>Then generate Adaptive Topics</strong>
-                                        <span class="text-muted"> — once a jurisdiction's sources are settled, drafts its topics that are not started or out of date, the same as generating in the Topics tab with 'Only missing or out of date' ticked. Uses AI for each topic drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</span>
+                                        <span class="text-muted"> — once a jurisdiction's sources are settled, drafts its topics as in the Language Synthesis section of the Topics tab, with the two options below. Uses AI for each topic drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.</span>
                                     </label>
+                                    <div class="ml-4">
+                                        <label class="d-block mb-0" style="cursor:pointer">
+                                            <input type="checkbox" id="estateTopicsOnlyMissing" checked>
+                                            Only missing or out of date
+                                            <span class="text-muted"> — topics with no text of their own yet, or whose sources changed since their text was accepted. Untick to draft every topic.</span>
+                                        </label>
+                                        <label class="d-block mb-0" style="cursor:pointer">
+                                            <input type="checkbox" id="estateTopicsForce">
+                                            Force regenerate
+                                            <span class="text-muted"> — redrafts with the drafting guidance now in effect, replacing drafts still waiting for review (the earlier text is kept as Previous Text). Together with every topic, this costs the most.</span>
+                                        </label>
+                                    </div>
                                     <label class="d-block mb-0 mt-1" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckAcceptDrafts">
                                         <strong>Then accept qualifying drafts</strong>
@@ -1837,6 +1848,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <label class="mb-0">Min confidence: <input type="number" id="estateAcceptMinConf" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05"></label>
                                         <label class="mb-0">Max change size: <input type="number" id="estateAcceptMaxDelta" class="form-control-sm" style="width:100px" min="0" step="50"> chars</label>
                                     </div>
+                                    <label class="d-block mb-0 mt-1" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckWriteAccepted">
+                                        <strong>Then write accepted topics to file</strong>
+                                        <span class="text-muted"> — puts each jurisdiction's accepted drafts into their Adaptive Topic files, the same as 'Apply accepted' in the Topics tab but without asking about each file: overwrites the file and bumps the version in rules.json. Free. Accepted drafts do nothing until written.</span>
+                                    </label>
                                 </div>
                                 <div id="estateHealthEstimate" class="mt-2" style="font-size:0.85em"></div>
                                 <div id="estateHealthResumeWrap" class="mt-2" style="font-size:0.85em;display:none"></div>
@@ -3140,6 +3156,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT = <?php echo json_encode((float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
+        const SOURCE_TOPIC_MIN_CONFIDENCE = <?php echo json_encode(SOURCE_TOPIC_MIN_CONFIDENCE); ?>;
         const LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD = <?php echo json_encode((int)($legal_check_auto_apply['previous_text_short_threshold'] ?? 5)); ?>;
         const JURISDICTION_ALIGNMENT_THRESHOLDS = <?php echo json_encode($jurisdiction_alignment_indicator ?? [], JSON_UNESCAPED_SLASHES); ?>;
         const REFERENCE_PREVIEW_TARGET_ANCHOR_PX = <?php echo json_encode((int)($reference_preview_target_anchor_px ?? 200)); ?>;
@@ -4170,6 +4187,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 renderReviewBanner(data.rows);
                 renderReviewTable(data.rows);
                 populateJurisdictionDropdowns(data.rows);
+                Array.from(_topicsProgress.keys()).forEach(_topicsProgressReconcile);
                 applyControlTooltips(document.getElementById('tab-review'));
                 _loadJurisdictionHealth(data.rows);
                 _loadSourceReadinessInBatches(data.rows);
@@ -4423,6 +4441,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const row = (_reviewRows || []).find(x => x.jurisdiction === jKey && x.layer === layer);
                 if (row) Object.assign(row, fields);
                 _patchTopicsCell(jKey, layer);
+                _topicsProgressReconcile(jKey);
             }
         }
 
@@ -4509,7 +4528,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<th style="text-align:center" title="Whether this jurisdiction\'s governing acts are confirmed. Confirmed acts are searched one at a time, so each subject costs one search per act.">Acts</th>' +
                 _reviewSortHeader('searches', 'Gaps', 'Subjects with no source of this jurisdiction\'s own, and the paid searches \'New Search for Official Sources\' would make for them, using the same rules as its preview.') +
                 _reviewSortHeader('next', 'Next step', 'What should happen next for this state, in the order the work has to be done. Steps marked \'needs a person\' are decisions the app cannot make; the others it does when you click them (paid searches stop at the cost preview). \'Up to date\' is the only state that means nothing is left to do. Sorting puts the states that need a person first.') +
-                '<th colspan="2" style="text-align:center">Verified By&hellip;</th></tr></thead><tbody>';
+                '<th colspan="2" style="text-align:center" title="\'Stamp Author Reviewed\' and \'Stamp Attorney Reviewed\' stamps are provided as an administrative aid. Lack of a stamp does not imply that a jurisdiction is unverified and will not prevent generation of documents.&#10;&#10;\'Stamp Author Reviewed\' is intended for after an internal review and applies jurisdiction-wide. It does not indicate legal approval; it updates the last-verified date and bumps the package version.&#10;&#10;Use \'Stamp Attorney Reviewed\' after an external attorney review; this records an audit event but does not bump the version.">Verified By&hellip; <i class="fa fa-info-circle text-muted"></i></th></tr></thead><tbody>';
             for (const r of filteredRows) {
                 const rowAuthorUid = Number.isFinite(parseInt(r.author_uid, 10)) ? parseInt(r.author_uid, 10) : null;
                 const nonSelfAuthorRow = r.layer === 'author' && rowAuthorUid !== null && rowAuthorUid !== CURRENT_ADMIN_UID;
@@ -4635,6 +4654,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     searchFillActs: choice.search && choice.fill,
                     generateTopics: choice.topics,
                     topicsFresh: choice.topics && choice.fresh,
+                    topicsOnlyMissing: choice.topics && !choice.fresh,
+                    acceptDrafts: choice.accept,
+                    acceptMinConf: choice.minConf,
+                    acceptMaxDelta: choice.maxDelta,
+                    writeAccepted: choice.write,
                 }
             });
         }
@@ -4661,6 +4685,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '<label class="d-block mb-0" style="cursor:pointer"><input type="radio" name="' + modalId + '-mode" data-opt="fresh"> Every topic, freshly drafted' +
                     '<span class="text-muted"> \u2014 redrafts even current topics with the drafting guidance now in effect, and replaces drafts still waiting for review (the earlier text is kept as Previous Text). Use after changing that guidance; costs the most.</span></label>' +
                     '</div>' +
+                    '<label class="d-block mb-1 mt-2" style="cursor:pointer"><input type="checkbox" data-opt="accept"> <strong>Accept qualifying drafts</strong>' +
+                    '<span class="text-muted"> \u2014 marks as accepted every draft awaiting review whose confidence and change size are within the limits below, the same as \'Accept matching drafts\' in the Topics tab. Free.</span></label>' +
+                    '<div class="d-flex flex-wrap align-items-center ml-4" style="gap:12px">' +
+                    '<label class="mb-0">Min confidence: <input type="number" data-opt="conf" class="form-control-sm" style="width:80px" min="0" max="1" step="0.05" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT)) + '"></label>' +
+                    '<label class="mb-0">Max change size: <input type="number" data-opt="delta" class="form-control-sm" style="width:100px" min="0" max="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT)) + '" step="50" value="' + escapeHtml(String(LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT)) + '"> chars</label>' +
+                    '</div>' +
+                    '<label class="d-block mb-1 mt-2" style="cursor:pointer"><input type="checkbox" data-opt="write" checked> <strong>Write accepted topics to file</strong>' +
+                    '<span class="text-muted"> \u2014 puts each accepted draft into its Adaptive Topic file, overwriting the file and bumping the version in rules.json. Free. Accepted drafts do nothing until written.</span></label>' +
                     '<div data-role="cost" class="border rounded px-2 py-1 mt-3" style="background:#f8f9fb"></div>' +
                     '<p class="text-muted mt-2 mb-0">Steps that need a person are skipped and listed at the end. You can pause or stop at any time.</p>' +
                     '</div>' +
@@ -4675,6 +4707,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     opt('fill').disabled = !opt('search').checked;
                     if (opt('fill').disabled) opt('fill').checked = false;
                     opt('missing').disabled = opt('fresh').disabled = !opt('topics').checked;
+                    opt('conf').disabled = opt('delta').disabled = !opt('accept').checked;
                     const w = _estateAutoFixWork({
                         searching: opt('search').checked,
                         fill: opt('fill').checked
@@ -4702,6 +4735,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         fill: opt('fill').checked,
                         topics: opt('topics').checked,
                         fresh: opt('fresh').checked,
+                        accept: opt('accept').checked,
+                        minConf: parseFloat(opt('conf').value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT,
+                        maxDelta: parseInt(opt('delta').value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT,
+                        write: opt('write').checked,
                     };
                     $('#' + modalId).modal('hide');
                 });
@@ -6059,9 +6096,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             e.status = 'done';
             e.count = fresh ? Number(o.generatedCount || 0) : 0;
             e.ok = fresh && !!o.ok && e.count > 0;
+            e.showReview = e.ok;
+            e.rev = 0;
             e.severity = fresh ? String(o.severity || 'info') : 'warning';
             e.message = !fresh ? 'Stopped before finishing. Saved progress is kept.' :
                 (e.ok ? e.count + ' topic draft(s) ready for review.' : String(o.message || 'Nothing was drafted.').split('\n')[0].slice(0, 240));
+            _renderTopicsProgress();
+        }
+
+        // Notes what a batch did to a jurisdiction's drafts after drafting, for the row that reports them.
+        function _topicsProgressNote(run, jKey, field, n) {
+            const e = _topicsProgress.get(jKey);
+            if (e && e.status !== 'running' && e.startedAt >= run.startedMs) e[field] = (e[field] || 0) + n;
+        }
+
+        // A finished row says what is true now: its drafts may since have been accepted or written, by a batch or in the Topics tab.
+        function _topicsProgressReconcile(jKey) {
+            const e = _topicsProgress.get(jKey);
+            if (!e || e.status === 'running' || !e.ok) return;
+            const c = _reviewTopicCounts(jKey);
+            if (!c) return;
+            const parts = [
+                e.accepted ? e.accepted + ' accepted automatically' : '',
+                e.written ? e.written + ' written to file' : '',
+                c.review > 0 ? c.review + ' ready for review' : '',
+                c.blue > 0 ? c.blue + ' accepted, not yet written to file' : '',
+            ].filter(Boolean);
+            e.message = e.count + ' topic draft(s)' + (parts.length ? ': ' + parts.join(', ') : ': none left to review or write') + '.';
+            const showReview = c.review > 0;
+            if (showReview !== !!e.showReview) {
+                e.showReview = showReview;
+                e.rev = (e.rev || 0) + 1;
+            }
             _renderTopicsProgress();
         }
 
@@ -6095,7 +6161,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const icon = e.ok ? 'fa-check-circle text-success' : (e.severity === 'error' ? 'fa-exclamation-circle text-danger' : 'fa-info-circle text-warning-readable');
             return '<i class="fa ' + icon + '" style="margin-top:3px"></i>' +
                 '<div class="tp-detail" style="flex:1;min-width:0"></div>' +
-                (e.ok ? '<button type="button" class="btn btn-sm btn-outline-primary" onclick="_goToTopicsToReview(\'' + escapeHtml(e.reviewJKey) + '\')"><i class="fa fa-arrow-right"></i> Go to Topics to Review</button>' : '') +
+                (e.showReview ? '<button type="button" class="btn btn-sm btn-outline-primary" onclick="_goToTopicsToReview(\'' + escapeHtml(e.reviewJKey) + '\')"><i class="fa fa-arrow-right"></i> Go to Topics to Review</button>' : '') +
                 '<button type="button" class="btn btn-sm btn-link text-muted" onclick="_topicsProgressDismiss(\'' + jKey + '\')">Dismiss</button>';
         }
 
@@ -6118,10 +6184,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const id = 'topics-progress-' + _safeId(jKey);
                 wanted.add(id);
                 let row = document.getElementById(id);
-                if (!row || row.dataset.status !== e.status) {
+                if (!row || row.dataset.status !== e.status + ':' + (e.rev || 0)) {
                     const fresh = document.createElement('div');
                     fresh.id = id;
-                    fresh.dataset.status = e.status;
+                    fresh.dataset.status = e.status + ':' + (e.rev || 0);
                     fresh.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin:4px 0';
                     fresh.innerHTML = _topicsProgressShellHtml(jKey, e);
                     if (row) row.replaceWith(fresh);
@@ -6302,6 +6368,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _srcAccordionState[jKey] = _srcAccordionState[jKey] || {};
                 _srcAccordionState[jKey].rules = rules;
                 _srcAccordionState[jKey].actsSummary = data.acts_summary || null;
+                _srcAccordionState[jKey].topicCatalog = Array.isArray(data.topic_catalog) ? data.topic_catalog : [];
                 _srcAccordionState[jKey].sources = Array.isArray(rules.sources) ?
                     rules.sources.map(s => Object.assign({
                         citation: '',
@@ -7407,32 +7474,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return _returnToSourceDiscoveryResults();
         }
 
-        async function _rejectAcceptedSourceTopic() {
-            const proposal = _activeSourceDiscoveryProposal;
-            if (!proposal || proposal.mode !== 'accepted') return false;
-            const select = document.getElementById('sourceDiscoveryReviewTopicSelect');
-            const targetTopic = select ? select.value : (proposal.topicKeys || [])[0];
-            if (!targetTopic) return false;
-            if (!confirm('Unlink topic "' + targetTopic + '" from this source?\nThe source stays registered for any other topics it covers.')) return false;
-            const state = _srcAccordionState[proposal.jurisdiction];
-            const source = state && Array.isArray(state.sources) ? state.sources[proposal.sourceIndex] : null;
-            if (!source) return false;
-            const remaining = (Array.isArray(source.topic_keys) ? source.topic_keys : []).filter(t => t !== targetTopic);
-            if (remaining.length === 0) {
-                // No topics left on this record — remove it entirely rather than leave an orphan.
-                state.sources.splice(proposal.sourceIndex, 1);
-            } else {
-                source.topic_keys = remaining;
-                if (source.topic_discovery && typeof source.topic_discovery === 'object') {
-                    delete source.topic_discovery[targetTopic];
-                }
-            }
-            state.reviewIndex = null;
-            await _srcPersist(proposal.jurisdiction);
-            _returnFromSourceReview();
-            return false;
-        }
-
         async function _rejectAcceptedSourceWhole() {
             const proposal = _activeSourceDiscoveryProposal;
             if (!proposal || proposal.mode !== 'accepted') return false;
@@ -7499,6 +7540,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 last_verified: sourceChanged ? '' : (prior.last_verified || ''),
                 last_change_check: sourceChanged ? '' : (prior.last_change_check || ''),
             });
+            _srcApplyCoverage(proposal, state.sources[proposal.sourceIndex]);
             _clearSessionVerifiedSource(proposal.jurisdiction, proposal.sourceIndex);
             state.reviewIndex = null;
             await _srcPersist(proposal.jurisdiction);
@@ -7895,12 +7937,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             const records = tableRows.slice(0, 100);
-            const decisionStats = {
-                deferred: records.filter(r => (r.decision || '') === 'deferred').length,
-                accepted: records.filter(r => (r.decision || '') === 'accepted').length,
-                accepted_with_edits: records.filter(r => (r.decision || '') === 'accepted_with_edits').length,
-                rejected: records.filter(r => (r.decision || '') === 'rejected').length,
-            };
             const autoApplicableCount = records.filter(r => {
                 const conf = Number(r.confidence || 0);
                 const prevLen = String(r.previous_text || '').length;
@@ -7947,23 +7983,30 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 evidenceByTopic.get(topic).push(ev);
             }
 
-            // Dashboard summary with statistics
+            // Draft counts come from the whole run, so they never shift with this panel's filters or source scope.
+            const runDrafts = run.records.filter(r => String(r && r.record_stage || 'synthesis') !== 'evidence');
+            const draftCount = d => runDrafts.filter(r => (r.decision || '') === d).length;
+            const draftBreakdown = runDrafts.length ? ' (' + [
+                [draftCount('deferred'), 'pending'],
+                [draftCount('accepted'), 'accepted'],
+                [draftCount('accepted_with_edits'), 'accepted with edits'],
+                [draftCount('rejected'), 'rejected'],
+            ].filter(([n]) => n > 0).map(([n, label]) => n + ' ' + label).join(', ') + ')' : '';
+            const sourceName = activeSourceIndex === null ? '' : String((state.sources && state.sources[activeSourceIndex] && state.sources[activeSourceIndex].citation) ? state.sources[activeSourceIndex].citation : ('Source #' + (activeSourceIndex + 1)));
+            const runScope = String(run.category || '') === 'all' || !run.category ? 'all topics' : String(run.category);
             let h = '<div class="border rounded p-2 mb-2" style="background:#f9f9f9;font-size:0.85em">' +
                 '<div class="font-weight-bold mb-2">Summary</div>' +
-                '<div class="mb-2">' +
-                '<strong>Matched category:</strong> ' + escapeHtml(String(run.category || 'n/a')) +
-                '</div>' +
-                (activeSourceIndex !== null ? '<div class="mb-2"><strong>Source scope:</strong> ' + escapeHtml(String((state.sources && state.sources[activeSourceIndex] && state.sources[activeSourceIndex].citation) ? state.sources[activeSourceIndex].citation : ('Source #' + (activeSourceIndex + 1)))) + '</div>' : '') +
-                '<div class="mb-2"><strong>View:</strong> ' + (displayMode === 'canonical' ? 'Canonical (one per topic/context)' : 'Source records (all)') + '</div>' +
-                '<div class="d-flex flex-wrap" style="gap:16px">' +
-                '<div><strong>Recommendations in view:</strong> ' + (records.length || 0) + '</div>' +
-                '<div><strong>Evidence:</strong> ' + filteredEvidenceRecords.length + ' (' + relevantEvidenceCount + ' relevant)</div>' +
-                '<div><strong>Current-run synthesis:</strong> ' + synthesisRecordsAll.length + '</div>' +
-                '<div><strong>Current-run pending:</strong> <span id="stat-deferred-' + safeId + '">—</span></div>' +
-                '<div><strong>Current-run accepted:</strong> <span id="stat-accepted-' + safeId + '">—</span></div>' +
-                '<div><strong>Current-run accepted w/ edits:</strong> <span id="stat-edited-' + safeId + '">—</span></div>' +
-                '<div><strong>Current-run rejected:</strong> <span id="stat-rejected-' + safeId + '">—</span></div>' +
-                '</div>' +
+                (isSourcesHost ?
+                    (sourceName ? '<div class="mb-1"><strong>Source:</strong> ' + escapeHtml(sourceName) + '</div>' : '') +
+                    '<div class="mb-1"><strong>Evidence for this source:</strong> ' + filteredEvidenceRecords.length + ' record(s), ' + relevantEvidenceCount + ' judged relevant</div>' +
+                    '<div><strong>Drafts in this jurisdiction\'s latest run:</strong> ' + runDrafts.length + escapeHtml(draftBreakdown) +
+                    '. <span class="text-muted">Drafts are written per topic from all of its sources, so they are reviewed in the <strong>Topics</strong> tab, not here.</span></div>' :
+                    '<div class="mb-1"><strong>Latest run covered:</strong> ' + escapeHtml(runScope) + '</div>' +
+                    '<div class="d-flex flex-wrap" style="gap:16px">' +
+                    '<div><strong>Drafts in latest run:</strong> ' + runDrafts.length + escapeHtml(draftBreakdown) + '</div>' +
+                    '<div><strong>Shown below:</strong> ' + records.length + (displayMode === 'canonical' ? ' (one row per topic)' : ' (every source record)') + '</div>' +
+                    '<div><strong>Evidence:</strong> ' + filteredEvidenceRecords.length + ' record(s), ' + relevantEvidenceCount + ' judged relevant</div>' +
+                    '</div>') +
                 '</div>';
 
             // Evidence Review section (collapsible, default collapsed)
@@ -8011,13 +8054,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             h += '</div></div>';
 
-            h += '<div class="font-weight-bold mb-1" style="font-size:0.95em">Draft Recommendation Review</div>';
-            if (isSourcesHost) {
+            // A source's own panel with nothing to review and no filter narrowing it has no use for this section.
+            const hideDraftSection = isSourcesHost && records.length === 0 && filterVal === '' && stageFilter === 'all' &&
+                displayMode === 'canonical' && !String(state.checkContext || run.context_key || '');
+
+            if (!hideDraftSection) h += '<div class="font-weight-bold mb-1" style="font-size:0.95em">Draft Recommendation Review</div>';
+            if (isSourcesHost && !hideDraftSection) {
                 h += '<div class="text-muted mb-2" style="font-size:0.85em">Review and approval controls are available in the <strong>Topics</strong> tab.</div>';
             }
 
             // Filter controls precede the actions that operate on the filtered set.
-            h += '<div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px">' +
+            if (!hideDraftSection) h += '<div class="d-flex flex-wrap align-items-center mb-2" style="gap:8px">' +
                 '<div class="text-muted" style="font-size:0.85em">Showing ' + records.length + ' result(s)' + (activeSourceIndex !== null && canFilterBySource ? ' for the selected source' : '') + '</div>' +
                 '<div class="d-flex align-items-center" style="gap:6px">' +
                 '<label class="mb-0" for="check-view-' + safeId + '" style="font-size:0.85em">Rows:</label>' +
@@ -8077,6 +8124,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>';
             }
 
+            if (records.length === 0) {
+                if (!hideDraftSection) h += '<div class="text-muted" style="font-size:0.85em">No draft recommendations match.</div>';
+            } else {
             h += '<div class="table-responsive"><table class="table table-sm table-bordered mb-0" style="font-size:0.88em">' +
                 '<thead class="thead-light"><tr>' +
                 '<th style="width:1%"></th><th>Topic / Source</th><th>Recommendation</th><th>Decision</th><th>Confidence</th><th>Checked</th><th>Action</th>' +
@@ -8157,6 +8207,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 });
             }
             h += '</tbody></table></div>';
+            }
 
             // Terminal, least-reversible action: placed after the review work it commits.
             // Enabled only when at least one non-evidence record in the FULL run (not just the
@@ -8184,10 +8235,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             panel.innerHTML = h;
 
-            document.getElementById('stat-deferred-' + safeId).textContent = decisionStats.deferred;
-            document.getElementById('stat-accepted-' + safeId).textContent = decisionStats.accepted;
-            document.getElementById('stat-edited-' + safeId).textContent = decisionStats.accepted_with_edits;
-            document.getElementById('stat-rejected-' + safeId).textContent = decisionStats.rejected;
             const autoStat = document.getElementById('stat-auto-' + safeId);
             if (autoStat) autoStat.textContent = autoApplicableCount + ' record(s)';
 
@@ -12584,7 +12631,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = document.getElementById('sourcesSetupBody');
             const btn = document.getElementById('btnShowSourceSetup');
             if (!body || !btn) return;
-            const open = body.style.display !== 'none';
+            const open = _lpShown(body);
             btn.textContent = open ? 'Hide Setup' : 'Show Setup';
         }
 
@@ -12614,7 +12661,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = document.getElementById('sourcesSetupBody');
             const caret = document.getElementById('sourcesSetupCaret');
             if (!body || !caret) return;
-            const expand = (typeof forceExpanded === 'boolean') ? forceExpanded : (body.style.display === 'none');
+            const expand = (typeof forceExpanded === 'boolean') ? forceExpanded : !_lpShown(body);
             _slideSetupPanel(body, expand);
             caret.classList.toggle('fa-caret-down', expand);
             caret.classList.toggle('fa-caret-right', !expand);
@@ -12651,7 +12698,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _openSourceBootstrapSetupFromIntro() {
             const setupBody = document.getElementById('sourcesSetupBody');
-            const isOpen = !!setupBody && setupBody.style.display !== 'none';
+            const isOpen = !!setupBody && _lpShown(setupBody);
             _toggleSourcesSetupSection(!isOpen);
             // Import Worksheet Sources lives under the manual research path.
             const manualRadio = document.getElementById('pathRadioManual');
@@ -12968,50 +13015,126 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return html;
         }
 
-        // Re-renders just the meta block when the topic dropdown changes, leaving any
-        // in-progress citation/URL/notes edits untouched.
-        function _updateSourceDiscoveryReviewMeta() {
+        // A topic starts ticked when it is linked and counts as coverage: a person said so, or the AI rated it adequate or not at all.
+        function _srcCoverageInitial(proposal, t) {
+            if (!(proposal.topicKeys || []).includes(t)) return false;
+            const e = (proposal.topicDiscovery || {})[t] || {};
+            if (e.confirmed_by_person || e.added_by_person) return true;
+            const r = e.confidence;
+            return r === null || r === undefined || isNaN(r) || Number(r) >= SOURCE_TOPIC_MIN_CONFIDENCE;
+        }
+
+        function _srcCoverageState(proposal) {
+            if (!proposal.coverage) {
+                proposal.coverage = {};
+                const topics = new Set((proposal.topicKeys || []).concat(Object.keys(proposal.topicDiscovery || {})));
+                for (const t of topics) proposal.coverage[t] = _srcCoverageInitial(proposal, t);
+            }
+            return proposal.coverage;
+        }
+
+        // Topics the AI linked to this source, including any a person has since unticked, so the original links stay visible.
+        function _srcAiTopics(proposal) {
+            const td = proposal.topicDiscovery || {};
+            const linked = (proposal.topicKeys || []).filter(t => !(td[t] || {}).added_by_person);
+            const unticked = Object.keys(td).filter(t => td[t] && td[t].removed_by_person && !td[t].added_by_person && !linked.includes(t));
+            return linked.concat(unticked);
+        }
+
+        function _sourceCoverageHtml(proposal) {
+            const cov = _srcCoverageState(proposal);
+            const td = proposal.topicDiscovery || {};
+            const aiTopics = _srcAiTopics(proposal);
+            const addedTopics = (proposal.topicKeys || []).filter(t => (td[t] || {}).added_by_person);
+            const box = t => '<input type="checkbox" data-topic="' + escapeHtml(t) + '"' + (cov[t] ? ' checked' : '') + ' onchange="_srcCoverageToggle(this)">';
+            const aiRow = t => {
+                const e = td[t] || {};
+                const hasRating = e.confidence !== null && e.confidence !== undefined && !isNaN(e.confidence);
+                const pct = hasRating ? Math.round(Number(e.confidence) * 100) : null;
+                const low = hasRating && Number(e.confidence) < SOURCE_TOPIC_MIN_CONFIDENCE;
+                let note = hasRating ? '<span style="color:' + (low ? '#a5231a' : '#1e7e34') + '">AI rating ' + pct + '%</span>' : '<span class="text-muted">no AI rating for this topic</span>';
+                if (e.removed_by_person) note += ' &middot; <span class="text-muted">unticked by you ' + escapeHtml(fmtDateText(e.removed_by_person)) + '</span>';
+                else if (e.confirmed_by_person) note += ' &middot; <span class="text-muted">confirmed by you ' + escapeHtml(fmtDateText(e.confirmed_by_person)) + '</span>';
+                else if (low) note += ' &middot; <span style="color:#a5231a">too low to count as coverage; tick it if the source does cover this topic</span>';
+                const why = Array.isArray(e.reasons) && e.reasons.length ? '<div class="text-muted" style="font-size:0.9em;margin-left:20px">' + escapeHtml(e.reasons.join(' ')) + '</div>' : '';
+                return '<label class="d-block mb-1" style="font-weight:normal">' + box(t) + ' <code>' + escapeHtml(t) + '</code> &middot; ' + note + why + '</label>';
+            };
+            const addedRow = t => '<label class="d-block mb-1" style="font-weight:normal">' + box(t) + ' <code>' + escapeHtml(t) + '</code> &middot; <span class="text-muted">added by you ' + escapeHtml(fmtDateText(td[t].added_by_person)) + '</span></label>';
+            const shown = new Set(aiTopics.concat(addedTopics));
+            const others = (((_srcAccordionState[proposal.jurisdiction] || {}).topicCatalog) || []).filter(c => !shown.has(c.topic_key));
+            const othersTicked = others.filter(c => cov[c.topic_key]).length;
+            const otherRows = others.map(c => '<label class="d-block mb-1" style="font-weight:normal">' + box(c.topic_key) + ' <code>' + escapeHtml(c.topic_key) + '</code>' +
+                (c.description ? ' <span class="text-muted">\u2014 ' + escapeHtml(c.description) + '</span>' : '') + '</label>').join('');
+            return '<div class="mt-3 p-2" style="background:#fff;border:1px solid #cfe3d6;border-radius:4px;font-size:0.85em">' +
+                '<strong>Topics this source covers</strong>' +
+                '<div class="text-muted mb-2">A ticked topic counts as covered by this source: drafting can use it, and \'New Search for Official Sources\' will not search for that topic again. Untick a topic the source does not really cover. Changes are saved with \'Save Changes\' below.</div>' +
+                (aiTopics.length ? aiTopics.map(aiRow).join('') : '<div class="text-muted mb-1">The AI linked no topics to this source.</div>') +
+                addedTopics.map(addedRow).join('') +
+                (others.length ? '<details class="mt-1"' + (othersTicked ? ' open' : '') + '><summary style="cursor:pointer">Other topics (' + others.length + '): tick any this source also covers that the AI missed</summary>' +
+                    '<div class="mt-1" style="max-height:220px;overflow-y:auto;margin-left:12px">' + otherRows + '</div></details>' : '') +
+                '</div>';
+        }
+
+        function _srcCoverageToggle(box) {
             const proposal = _activeSourceDiscoveryProposal;
-            if (!proposal) return false;
-            const select = document.getElementById('sourceDiscoveryReviewTopicSelect');
-            const topicKey = select ? select.value : (Array.isArray(proposal.topicKeys) ? proposal.topicKeys[0] : proposal.topicKey);
-            const metaDiv = document.getElementById('sourceDiscoveryReviewMeta');
-            if (metaDiv) metaDiv.innerHTML = _sourceDiscoveryReviewMetaHtml(proposal, topicKey);
-            return false;
+            if (proposal) _srcCoverageState(proposal)[box.dataset.topic] = box.checked;
+        }
+
+        // Writes the ticks onto the source. An unticked AI topic is unlinked but its AI record kept, so the original link stays on file.
+        function _srcApplyCoverage(proposal, source) {
+            const cov = proposal.coverage;
+            if (!cov) return;
+            const now = new Date().toISOString();
+            source.topic_keys = Array.isArray(source.topic_keys) ? source.topic_keys.slice() : [];
+            source.topic_discovery = (source.topic_discovery && typeof source.topic_discovery === 'object') ? source.topic_discovery : {};
+            for (const [t, ticked] of Object.entries(cov)) {
+                if (ticked === _srcCoverageInitial(proposal, t)) continue;
+                const had = source.topic_discovery[t];
+                if (ticked) {
+                    if (!source.topic_keys.includes(t)) source.topic_keys.push(t);
+                    const e = had || (source.topic_discovery[t] = {
+                        added_by_person: now
+                    });
+                    delete e.removed_by_person;
+                    if (!e.added_by_person) e.confirmed_by_person = now;
+                } else {
+                    source.topic_keys = source.topic_keys.filter(k => k !== t);
+                    if (had && had.added_by_person) {
+                        delete source.topic_discovery[t];
+                    } else if (had) {
+                        delete had.confirmed_by_person;
+                        had.removed_by_person = now;
+                    } else {
+                        source.topic_discovery[t] = {
+                            removed_by_person: now
+                        };
+                    }
+                }
+            }
         }
 
         // One form for both uses: the pane above the list (a search result being reviewed) and, embedded,
         // inside an accepted source's own card.
         function _sourceReviewHtml(proposal, embedded) {
             const isAccepted = proposal.mode === 'accepted';
-            const topicKeys = Array.isArray(proposal.topicKeys) ? proposal.topicKeys : [];
-            const defaultTopicKey = isAccepted ? (topicKeys[0] || '') : proposal.topicKey;
+            const aiTopics = isAccepted ? _srcAiTopics(proposal) : [];
             const topicsLine = isAccepted ?
-                (topicKeys.length ? topicKeys.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ') : '<span class="text-muted">none</span>') :
+                (aiTopics.length ? aiTopics.map(t => '<code>' + escapeHtml(t) + '</code>').join(', ') : '<span class="text-muted">none</span>') :
                 escapeHtml(proposal.topicKey);
             const isRejectedWhole = isAccepted && proposal.admissionStatus === 'rejected';
-            // Doubles as both "which topic's details am I viewing" and "which topic would
-            // 'this subtopic only' reject" — one selector, no need to make the reviewer
-            // reconcile two separate topic pickers that could disagree.
-            const topicPicker = (isAccepted && topicKeys.length > 1) ?
-                '<div class="form-group mb-2"><label><strong>Topic:</strong> <small class="text-muted">(shows that topic\'s details below; also targets "this subtopic only" reject)</small></label>' +
-                '<select class="form-control form-control-sm" id="sourceDiscoveryReviewTopicSelect" style="max-width:280px" onchange="return _updateSourceDiscoveryReviewMeta()">' +
-                topicKeys.map(t => '<option value="' + escapeHtml(t) + '">' + escapeHtml(t) + '</option>').join('') +
-                '</select></div>' : '';
             return '<div class="border rounded p-3 ' + (embedded ? 'mb-0' : 'mb-3') + '" style="background:#f4fbf7;border-color:#b8dbc8;' + (embedded ? '' : 'margin-left:16px;margin-right:16px') + '">' +
                 '<div class="d-flex flex-wrap align-items-center justify-content-between" style="gap:8px">' +
                 '<strong><i class="fa fa-search"></i> ' + (isAccepted ? 'Review Source' : 'Review Proposed Source') + '</strong>' +
                 (isRejectedWhole ? '<span class="badge badge-danger">Rejected</span>' : '') +
                 '</div>' +
                 '<div class="text-muted mt-2" style="font-size:0.85em">' + (isAccepted ? 'Changes save directly to this jurisdiction\'s source register.' : 'Review the citation and link below. Add it only when it is suitable for this jurisdiction and topic.') + '</div>' +
-                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>Topic' + (isAccepted && topicKeys.length !== 1 ? 's' : '') + ':</strong> ' + topicsLine + '</div>' +
-                topicPicker +
-                '<div id="sourceDiscoveryReviewMeta">' + _sourceDiscoveryReviewMetaHtml(proposal, defaultTopicKey) + '</div>' +
+                '<div class="mt-2"><strong>Jurisdiction:</strong> ' + escapeHtml(proposal.jurisdiction) + ' &middot; <strong>' + (isAccepted ? 'Topics adopted by AI' : 'Topic') + ':</strong> ' + topicsLine + '</div>' +
+                (isAccepted ? '' : '<div id="sourceDiscoveryReviewMeta">' + _sourceDiscoveryReviewMetaHtml(proposal, proposal.topicKey) + '</div>') +
+                (isAccepted && !isRejectedWhole ? '<div id="sourceDiscoveryReviewCoverage">' + _sourceCoverageHtml(proposal) + '</div>' : '') +
                 '<div class="form-group mt-3 mb-2"><label>Source citation <span class="text-danger">*</span></label><input type="text" class="form-control form-control-sm" id="sourceDiscoveryReviewCitation" oninput="_srcReviewDraft(\'citation\', this.value)" value="' + escapeHtml(proposal.citation) + '"></div>' +
                 '<div class="form-group mb-2"><label>Source URL <small class="text-muted">(optional)</small> <button type="button" class="btn btn-sm btn-outline-primary py-0 ml-2" onclick="return _openSourceDiscoveryReviewLink()"><i class="fa fa-external-link-alt"></i> Link</button></label><input type="url" class="form-control form-control-sm" id="sourceDiscoveryReviewUrl" oninput="_srcReviewDraft(\'url\', this.value)" value="' + escapeHtml(proposal.url) + '"></div>' +
                 '<div class="form-group mb-3"><label>Notes <small class="text-muted">(optional)</small></label><textarea class="form-control form-control-sm" id="sourceDiscoveryReviewNotes" oninput="_srcReviewDraft(\'notes\', this.value)" rows="4">' + escapeHtml(proposal.notes) + '</textarea></div>' +
                 '<button type="button" class="btn btn-sm btn-outline-secondary mr-2" title="Return without further changes." onclick="return _returnFromSourceReview()"><i class="fa fa-arrow-left"></i> Done</button>' +
-                (isAccepted && topicKeys.length > 0 ? '<button type="button" class="btn btn-sm btn-outline-warning mr-2" title="Unlink only the selected topic from this source; the source stays registered for any other topics it covers. If this is the only topic, the source is removed entirely." onclick="return _rejectAcceptedSourceTopic()"><i class="fa fa-unlink"></i> Reject Source for This Subtopic Only</button>' : '') +
                 (isRejectedWhole ?
                     '<button type="button" class="btn btn-sm btn-outline-success mr-2" title="Restore this source to active status." onclick="return _restoreAcceptedSource()"><i class="fa fa-undo"></i> Restore</button>' :
                     '<button type="button" class="btn btn-sm btn-outline-danger mr-2" title="' + (isAccepted ? 'Mark this entire source as rejected. It stays on file but is treated as not in effect; you can restore it later.' : 'Do not add this source. This is remembered so it stays marked Rejected in the results list.') + '" onclick="return ' + (isAccepted ? '_rejectAcceptedSourceWhole()' : '_rejectSourceDiscoveryProposal()') + '"><i class="fa fa-ban"></i> Reject Source</button>') +
@@ -13168,9 +13291,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ' | Cannot use: <strong class="text-danger" title="The result failed source requirements, such as a missing citation, invalid link, or unusable response.">' + Number(summary.blocked || 0) + '</strong>' +
                 ' | Use fallback: <strong class="text-muted" title="No suitable local authority was identified, so the applicable fallback text remains the working source.">' + Number(summary.no_authority_found || 0) + '</strong>' +
                 (Number(summary.skipped_already_reliable || 0) > 0 ?
-                    ' | Skipped (already verified): <strong style="color:#1e7e34" title="Already covered by a source with a checked origin, so it was not searched again. Tick \'Also re-search topics that already have a verified source\' to override.">' + Number(summary.skipped_already_reliable || 0) + '</strong>' : '') +
+                    ' | Not searched, source on file: <strong style="color:#1e7e34" title="These subjects already have a source with a checked origin that covers them with reasonable confidence, so no search was made. Tick \'Also search subjects that already have a source, or that were searched in the last 30 days\' to search them anyway.">' + Number(summary.skipped_already_reliable || 0) + '</strong>' : '') +
                 (Number(summary.skipped_recently_searched || 0) > 0 ?
-                    ' | Already answered: <strong style="color:#1e7e34" title="These subjects were searched recently enough that the answer still stands, so no search was bought. Each result below says what was concluded and when it is due to be asked again.">' + Number(summary.skipped_recently_searched || 0) + '</strong>' : '') +
+                    ' | Not searched, answered recently: <strong style="color:#1e7e34" title="These subjects were searched in the last 30 days and no source was found, so no new search was made. Each result below says what was concluded and when it is due to be asked again. Deleting a source reopens the subjects it covered. Tick \'Also search subjects that already have a source, or that were searched in the last 30 days\' to search them anyway.">' + Number(summary.skipped_recently_searched || 0) + '</strong>' : '') +
                 '</div>' +
                 '<div class="text-muted" style="font-size:0.84em;margin-top:3px">A source is added automatically when the page actually displays the cited section and its address is secure (HTTPS). Official sources are tried first; a commercial publisher is used only when no official page shows the section, and is then recorded as a secondary source.</div>';
 
@@ -13218,7 +13341,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     const statusTitle = isRejected ?
                         'Reviewer rejected this proposed source. Use applicable fallback language unless a better official source is added manually.' :
                         (isSkippedReliable ?
-                            'Already covered by a source whose origin this app has checked, so it was not searched again this run. Tick \'Also re-search topics that already have a verified source\' to override.' :
+                            'Already covered by a source whose origin this app has checked, so it was not searched again this run. Tick \'Also search subjects that already have a source, or that were searched in the last 30 days\' to override.' :
                             (alreadyRegistered ? (registeredReliable ?
                                     'This topic already has a source on record whose origin this app has checked (added automatically or by a reviewer), matched independent of this search\'s own result.' :
                                     'This topic has a source on record, but it predates the methods this app now uses to check a citation\'s origin before admitting it. It was searched again anyway, and the result of that fresh attempt is shown here — the existing source is kept either way.') :
@@ -14000,9 +14123,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         function _estateTopicsToGenerate() {
+            const onlyMissing = !!document.getElementById('estateTopicsOnlyMissing')?.checked;
             return _discoverySelection.jurisdictions.reduce((n, j) => {
                 const c = _reviewTopicCounts(j);
-                return n + (c ? c.gray + c.amber : 0);
+                if (!c) return n;
+                if (onlyMissing) return n + c.gray + c.amber;
+                const row = (_reviewRows || []).find(x => x.jurisdiction === j) || {};
+                return n + Math.max(0, Number(row.topic_count || 0) - Number(row.ready_inherited || 0));
             }, 0);
         }
 
@@ -14045,8 +14172,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     c.relevance && 'verifying source relevance',
                     c.autoFixes && 'checking sources and doing the automatic steps',
                     (c.autoFixes && c.searchMissing) && 'searching for missing sources',
-                    c.generateTopics && (c.topicsFresh ? 'redrafting every Adaptive Topic' : 'drafting Adaptive Topics'),
+                    c.generateTopics && ((c.topicsFresh ? 'redrafting ' : 'drafting ') + (c.topicsOnlyMissing === false || (c.topicsOnlyMissing === undefined && c.topicsFresh) ? 'every' : 'missing or out-of-date') + ' Adaptive Topics'),
                     c.acceptDrafts && 'accepting qualifying drafts',
+                    c.writeAccepted && 'writing accepted topics to file',
                 ].filter(Boolean);
                 const paid = !!(c.autoFixes || c.generateTopics);
                 wrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' + active.jurisdictions.length + ' jurisdiction' +
@@ -14184,19 +14312,26 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (String(data.run_status || '') === 'canceled' ? ' (stopped partway)' : '');
         }
 
-        // Drafts a settled state's missing or stale topics, as the Topics tab does with 'Only missing or out of date'.
+        // Drafts a settled jurisdiction's topics as the Topics tab's Language Synthesis does, with its Force regenerate
+        // and Only missing or out of date options. A run that sets neither option for it behaves as 'only missing'.
         async function _estateGenerateTopics(run, jKey, i, total, statusEl) {
+            // Steps before this one can change a jurisdiction's drafts, so the counts are read again, not taken from page load.
+            await _loadTopicReadiness([{
+                jurisdiction: jKey
+            }]);
             await _loadSourceReadiness([{
                 jurisdiction: jKey
             }]);
             const fresh = !!run.checks.topicsFresh;
+            const onlyMissing = run.checks.topicsOnlyMissing !== undefined ? !!run.checks.topicsOnlyMissing : !fresh;
             // A forced redraft replaces drafts still awaiting review, so they are no reason to wait.
             const blocking = (_nextStepsFor(jKey) || []).find(s => !s.optional && s.key !== 'topics' && !(fresh && s.key === 'topics_review'));
             if (blocking) return 'topics not drafted yet: first ' + blocking.text.charAt(0).toLowerCase() + blocking.text.slice(1);
             const c = _reviewTopicCounts(jKey);
-            if (!c || (!fresh && !(c.gray + c.amber))) return 'no topics to draft';
+            if (!c || (onlyMissing && !(c.gray + c.amber))) return 'no topics to draft';
             _estateBeginAction(run, 'topics');
-            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml((fresh ? 'Redrafting every Adaptive Topic' : 'Drafting ' + (c.gray + c.amber) + ' Adaptive Topic(s)') + '\u2026', i / total);
+            const what = onlyMissing ? (c.gray + c.amber) + ' missing or out-of-date Adaptive Topic(s)' : 'every Adaptive Topic';
+            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml((fresh ? 'Redrafting ' : 'Drafting ') + what + '\u2026', i / total);
             await _ecEnsureLanguageSynthesisScaffolding(jKey);
             run.synthesisJKey = jKey;
             // _runSynthesisPass polls per-topic progress into _srcAccordionState[jKey].checkRunProgress
@@ -14214,7 +14349,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }, 1000);
             let outcome;
             try {
-                outcome = await _runSynthesisPass(jKey, 'all', '', fresh, true, true, !fresh);
+                outcome = await _runSynthesisPass(jKey, 'all', '', fresh, true, true, onlyMissing);
             } finally {
                 clearInterval(progressTimer);
                 run.synthesisJKey = '';
@@ -14238,7 +14373,33 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 record_ids: ids
             });
             await _loadCheckResults(jKey, false);
+            _topicsProgressNote(run, jKey, 'accepted', ids.length);
             return 'accepted ' + ids.length + ' draft(s)';
+        }
+
+        // Writes a jurisdiction's accepted drafts to their Adaptive Topic files, as 'Apply accepted' does but without the
+        // per-file confirmation: ticking the option is the confirmation. Free.
+        async function _estateWriteAccepted(run, jKey, statusEl) {
+            _estateBeginAction(run, 'write');
+            if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Writing accepted topics to file\u2026', run.currentIndex / run.jurisdictions.length);
+            const r = await call('applyAcceptedDecisions', {
+                jurisdiction: jKey,
+                layer: run.layer,
+                dry_run: false
+            });
+            await _loadCheckResults(jKey, false);
+            // The Topics tab's content grid shows which topics have their own file.
+            if (String((_ecState && _ecState.jurisdiction) || '') === jKey) {
+                try {
+                    await ecLoadContentGrid(jKey);
+                } catch (_) {}
+            }
+            const wrote = Number(r.applied_count || 0);
+            _topicsProgressNote(run, jKey, 'written', wrote);
+            const errors = (r.errors || []).map(e => e.topic_key + ': ' + e.reason);
+            return (wrote ? 'wrote ' + wrote + ' topic file(s)' : 'no accepted topics to write') +
+                (Number(r.skipped_count || 0) ? ', ' + Number(r.skipped_count) + ' skipped' : '') +
+                (errors.length ? ', ' + errors.length + ' error(s): ' + errors.join('; ') : '');
         }
 
         async function _runEstateSourceChecks(options = {}) {
@@ -14257,11 +14418,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 searchMissing: !!document.getElementById('estateCheckSearchMissing')?.checked,
                 searchFillActs: !!document.getElementById('estateCheckSearchFillActs')?.checked,
                 generateTopics: !!document.getElementById('estateCheckGenerateTopics')?.checked,
+                topicsFresh: !!document.getElementById('estateTopicsForce')?.checked,
+                topicsOnlyMissing: !!document.getElementById('estateTopicsOnlyMissing')?.checked,
                 acceptDrafts: !!document.getElementById('estateCheckAcceptDrafts')?.checked,
+                writeAccepted: !!document.getElementById('estateCheckWriteAccepted')?.checked,
                 acceptMinConf: parseFloat(document.getElementById('estateAcceptMinConf')?.value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT,
                 acceptMaxDelta: parseInt(document.getElementById('estateAcceptMaxDelta')?.value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT,
             });
-            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes && !checks.generateTopics && !checks.acceptDrafts) {
+            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes && !checks.generateTopics && !checks.acceptDrafts && !checks.writeAccepted) {
                 alert('Choose at least one check to run.');
                 return;
             }
@@ -14284,6 +14448,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 actionIndex: 0,
                 actionFraction: 0,
                 itemText: '',
+                startedMs: Date.now(),
                 // In the order the loop does them; an action a state has nothing to do for is simply passed over.
                 actions: [
                     (checks.integrity && !checks.autoFixes) ? ['integrity', 'Structural check'] : null,
@@ -14293,6 +14458,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     (checks.autoFixes && checks.searchMissing) ? ['search', 'Searching for missing sources'] : null,
                     checks.generateTopics ? ['topics', 'Drafting Adaptive Topics'] : null,
                     checks.acceptDrafts ? ['accept', 'Accepting qualifying drafts'] : null,
+                    checks.writeAccepted ? ['write', 'Writing accepted topics to file'] : null,
                 ].filter(Boolean),
             };
             _estateHealthRun = run;
@@ -14503,12 +14669,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
                     if (checks.generateTopics && !_aiAccountBlocked && !run.pauseRequested) {
                         parts.push(await _estateGenerateTopics(run, jKey, i, total, statusEl));
-                     
+                        if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
+                    }
 
                     // Free, so it still runs when the AI service is refusing requests.
                     if (checks.acceptDrafts && !run.pauseRequested) {
                         parts.push(await _estateAcceptDrafts(run, jKey, statusEl));
-                    }   if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
+                    }
+
+                    // Also free. Last, so what was just accepted is written in the same pass.
+                    if (checks.writeAccepted && !run.pauseRequested) {
+                        parts.push(await _estateWriteAccepted(run, jKey, statusEl));
                     }
                 } catch (e) {
                     // A lost sign-in fails every later call too, so stop here and let 'Resume' continue this state.
@@ -14539,7 +14710,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }]);
                 // Topic counts first: the Next step cell _loadSourceReadiness renders right after
                 // reads them from _reviewRows, so drafted topics must land there first.
-                if (checks.generateTopics) {
+                if (checks.generateTopics || checks.acceptDrafts || checks.writeAccepted) {
                     await _loadTopicReadiness([{
                         jurisdiction: jKey
                     }]);
@@ -14966,7 +15137,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }));
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
-            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics', 'estateCheckAcceptDrafts'].forEach(id => {
+            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics', 'estateCheckAcceptDrafts', 'estateCheckWriteAccepted'].forEach(id => {
                 document.getElementById(id)?.addEventListener('change', _estateHealthRenderEstimate);
             });
             // The limits apply only while the option is ticked.
@@ -14984,6 +15155,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             };
             acceptBox?.addEventListener('change', syncAcceptLimits);
             syncAcceptLimits();
+            // The drafting options apply only while drafting is ticked.
+            const topicsBox = document.getElementById('estateCheckGenerateTopics');
+            const topicOptions = ['estateTopicsOnlyMissing', 'estateTopicsForce'].map(id => document.getElementById(id));
+            const syncTopicOptions = () => topicOptions.forEach(el => {
+                if (el) el.disabled = !(topicsBox && topicsBox.checked);
+            });
+            topicsBox?.addEventListener('change', syncTopicOptions);
+            topicOptions.forEach(el => el?.addEventListener('change', _estateHealthRenderEstimate));
+            syncTopicOptions();
             // Searching waits on the automatic steps, so each box keeps the other consistent.
             const autoBox = document.getElementById('estateCheckAutoFixes');
             const searchBox = document.getElementById('estateCheckSearchMissing');
