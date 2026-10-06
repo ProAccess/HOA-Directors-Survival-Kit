@@ -96,7 +96,7 @@
   + Bundle contents: index.csv, SUMMARY.md, excerpts/section_*.md
 * Source readiness survey (free, read-only; run before and after each round of source checks or searches to see what is still outstanding):
   + /Applications/MAMP/bin/php/php8.4.17/bin/php docs_factory/utilities/source_readiness_survey.php [--jurisdictions=us/va,us/az]
-  + Per jurisdiction: sources still to split or narrow, duplicates to merge, findings needing a look, whether the governing acts are confirmed, subjects with no source, and the paid searches New Search for Official Sources would make (same skip rules as its preview, neither extra option ticked).
+  + Per jurisdiction: sources still to split or narrow, duplicates to merge, findings needing a look, whether the governing acts are confirmed, subjects with no source, and the paid searches New Search for Official Sources would make (its skip rules with neither extra option ticked, except that the manual search also searches a subject whose only source the AI rated below 0.5; the survey counts that subject as covered, like every automatic count, see Technical Guide 12.33).
   + Same figures as the Review Status table's To tidy, Acts and Gaps columns; both come from `sourceReadinessSummary()` in source_integrity.php.
   + The last column is each state's next source step (the same list as the Review Status table's Next step column), marked "[needs a person]" when it is a decision the app cannot make.
 

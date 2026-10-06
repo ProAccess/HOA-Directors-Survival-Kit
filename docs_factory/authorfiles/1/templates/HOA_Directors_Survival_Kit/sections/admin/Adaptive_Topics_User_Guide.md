@@ -144,7 +144,7 @@ Almost every jurisdiction you will ever need is already registered — the count
 1. **Add the jurisdiction — only if it is not already registered.** Click **Add Jurisdiction** at the top right of the tab bar. Pick the country, then the state/province, or use the inline **+ Add new country** / **+ Add new region** fields if it genuinely does not exist in the list yet. This step only registers the jurisdiction; it adds no legal content.
 2. **Open the Jurisdiction Sources tab and expand the jurisdiction.** A jurisdiction with no sources yet opens with an empty source list and a **Setup** section above it. One that has no source file at all says **Not set up yet** at the top; the controls below it still work, and the file is created when the first source is saved.
 3. **Choose your scope.** In the Setup section, click **Select Jurisdictions…** and **Select Topic/Subtopics…** to pick which state(s) and which subjects you want sources for. Leaving topics blank means all of them.
-4. **Check the preview, then click "New Search for Official Sources."** Below the button, a preview says what the search will do before anything is spent: for each state, how many subjects already have a verified source or a recent answer (both are skipped), how many will be searched, and roughly how many paid searches that means. "Which subjects" lists them. Ticking "Also re-search…" updates the preview to show what re-checking everything would add. The search asks AI to find an official statute, regulation, or court decision for each subject still needing one. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit. While it runs, the second line of the progress box reports how the previous subject turned out and ends with **Saved so far**, the number of sources added to this jurisdiction during the run.
+4. **Check the preview, then click "New Search for Official Sources."** Below the button, a preview says what the search will do before anything is spent: for each state, how many subjects already have a verified source or a recent answer (both are skipped), how many will be searched, and roughly how many paid searches that means. "Which subjects" lists them. A subject whose only source the AI rated below 0.5 for it is searched here too, unless you have confirmed that source covers the subject (see "Choosing Which Topics A Source Covers" below). Ticking 'Also search subjects that already have a source, or that were searched in the last 30 days' updates the preview to show what re-checking everything would add. The search asks AI to find an official statute, regulation, or court decision for each subject still needing one. It costs money and can take several minutes for a full jurisdiction — the panel shows a running count and, for a longer run, an estimate before you commit. While it runs, the second line of the progress box reports how the previous subject turned out and ends with **Saved so far**, the number of sources added to this jurisdiction during the run.
 5. **Read the results.** Each row lands in one of a few states:
    * **Added** — a citation was found and its cited section was confirmed to actually appear on the linked page. Nothing more to do.
    * **Needs review** — a plausible source was found but a person should look at it before it counts as authority. Click **Review** to accept, edit, or reject it.
@@ -176,6 +176,10 @@ A source search remembers its answer for each subject, so you never pay twice fo
 - **No law governs the subject here**, or **a source was found but none of its sections addresses the subject:** offered again on the next **January 1 or July 1**. Only a change in the law can alter these answers, and most states' new laws take effect on one of those two dates.
 
 One exception: if a subject has never been searched under one of the state's acts, that search is still offered, because it is a new place to look. The two dates are a setting in the app's configuration and can be changed there.
+
+A second exception is deleting a source. If you delete a source, or reject it, or untick a topic it covers, any subject that source alone covered is offered again at once, whatever its date says, because removing a source is how you ask for a replacement. Subjects another source still covers are left as they are. Discarding a draft does not do this: a draft is text, not a source, and the search only ever looks at sources.
+
+In the search summary, "Not searched, source on file" counts subjects that already have a source, and "Not searched, answered recently" counts subjects answered inside the windows above. The checkbox 'Also search subjects that already have a source, or that were searched in the last 30 days' overrides both.
 
 A normal search skips any subject that already has a verified source, whichever act that source comes from. In a state with several acts, that can leave one act unrepresented for a subject, and the report says so ("none from the Cooperative Act", for example). To fill those gaps, tick **Also search each act with no source yet** in the search setup. The preview shows how many searches it adds before anything is spent.
 
@@ -231,6 +235,38 @@ When you decide a source is wrong — for example, it cites a business-corporati
 
 Delete a source only when it is clutter — an exact duplicate or a test entry — never because you judged its citation wrong.
 
+### Choosing Which Topics A Source Covers
+
+Click **Review** on a source card to open its panel. The box **Topics this source covers** lists each subject with a checkbox, and the checkboxes are the only control for what the source covers.
+
+* **The AI's topics come first**, under the heading 'Topics adopted by AI' at the top of the panel. Each row shows the AI's rating for that subject and, underneath, the reason the AI gave. A subject starts ticked when the AI rated it 0.5 or higher, or gave no rating. One rated lower starts unticked and says so.
+* **A ticked subject counts as covered by this source.** Drafting can use it, and 'New Search for Official Sources' does not search for that subject again. Tick a subject the AI rated low when you have read the source and it does cover it.
+* **Untick a subject the source does not really cover.** The source stops counting for it, and if no other source covers it, the next search looks again. The AI's original link stays on file, marked "unticked by you" with the date, so you can tick it back.
+* **'Other topics' lists every other subject the system manages**, in three groups: the same category as the AI's topics, subjects with no source yet in this jurisdiction (marked 'no source yet'), and everything else. Tick any the AI missed. Such a subject is marked "added by you" and has no AI rating; the app does not check that the page mentions it, so that judgment is yours.
+
+Nothing is saved until you click **Save Changes** at the bottom of the panel. **Done** leaves without saving.
+
+### What The Confidence Numbers Mean
+
+Three different things share the word "confidence".
+
+* **In the evidence list**, a record is either 0.9 (the source matched the subject) or 0.3 (it did not clearly match). That is a flag, not a rating, which is why you never see anything lower than 0.3 there. It is also not a reliable guide to whether a source is any good.
+* **On a draft topic**, it is the AI's rating of its own draft. It is capped at 0.3 when a source link cannot be reached and at 0.6 when the cited section could not be found on its page, so such a draft is never accepted in bulk on rating alone.
+* **On a source, for each subject** (shown in the Review panel), it is the AI's opinion of how well that source covers that subject. There is no lower limit, though values below 0.3 are rare.
+
+A low source rating does not mean the page is a landing or index page, and a high one does not mean it is not. The check that matters for that is 'Screen source pages', which confirms the cited section is displayed on the page.
+
+### Deleting, Rejecting, And Discarding: What Each Does
+
+| You click | What happens | Effect on searching |
+|---|---|---|
+| The red trash button on a source | The source is removed from the file for good. | Subjects it alone covered are searched again. |
+| **Reject Source** | The source stays on file, is treated as not in effect, and can be restored. | Same: its subjects are searched again, and the citation cannot be re-adopted. |
+| **Discard Draft** or **Discard Selected Drafts** | One AI draft is removed from the review list. Nothing about sources changes. | None. Sources are unchanged, so a new search skips the subject. To get a new draft, draft again; use **Force regenerate** if the topic already has text. |
+| **Reject Selected** or **Dismiss** on a draft | The draft is marked rejected and kept. | None. |
+
+Many of the sources under 'Show rejected' were rejected by the app itself while splitting or repairing citations, not by you; the reason recorded on a rejected source says which. Drafts and sources are separate records, so judging a draft unusable never removes the source behind it.
+
 ### Reading The Review Status Table's Health Column
 
 The Health column on the main jurisdiction table is a snapshot of what the checks above have already found — it does not run anything itself, and clicking on it does nothing. Three readings:
@@ -238,6 +274,14 @@ The Health column on the main jurisdiction table is a snapshot of what the check
 * **A green check** — checked, nothing wrong.
 * **A colored number** — the count of sources affected by the worst problem found; a trailing **+** means other, lesser findings also exist (hover for the full list).
 * **A grey dash** — this jurisdiction has no sources on file yet. This is not the same as "OK." It means nothing has been checked because there is nothing to check.
+
+### What The Governing Acts Are For
+
+Above a jurisdiction's sources, the **Governing acts** cards list the laws that govern associations in that state. Many states have more than one: Illinois has the Common Interest Community Association Act and the Condominium Property Act, and nonprofit corporation law often applies on top. Recording them lets the app answer questions that counting sources cannot, such as whether a state really has one unified act or whether you have only collected sources for one of several.
+
+* **How an act is found.** A paid AI step proposes each act and its range of section numbers (a card reading "Governs: PROPOSED BY BOOTSTRAP — requires review" is still that proposal). A targeted search then finds an official page and quotes the passage showing the act exists, and the app checks the quote word for word against the page. An act whose proof checks out is confirmed automatically. You can also confirm or remove an act yourself, or add one with 'Add an act…'. The state counts as confirmed once every act is.
+* **What it is used for.** Each source's citation is matched to an act, which is how the health check spots a citation that falls under no recorded act and how each card knows how many sources cite it. In a confirmed state with several acts, a search can run once per act, so a subject covered under one act and not another shows up as a gap. The act names also tell the AI which body of law to cite when it drafts.
+* **When it goes wrong.** The section-number rule is the weak point: a range that is too narrow makes good sources look like they fall outside the acts. If a source is rejected as "outside the acts" and you know it is right, check the act's range first. 'last section not verified' or 'none known' on a card means the proof is partial.
 
 ### "This State's Governing Acts Have Not Been Confirmed Yet"
 

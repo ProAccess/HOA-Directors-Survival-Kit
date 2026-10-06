@@ -897,6 +897,8 @@ A check run is a cache keyed to the source list that existed when it ran. Replac
 
 The general rule is worth stating plainly, because it generalises past this subsystem: **when invalidating cached data, invalidate the summary and header fields as well as the rows.** A header outlives the data it summarises and keeps asserting a conclusion the rows no longer support.
 
+**Discarding drafts changes the header too.** A check run's `completed_count` is the number of topics with a draft. Discarding drafts (single or bulk) therefore recomputes it with `checkRunRefreshCompletedCount()`; left alone, the next 'Generate' reuses the saved run and reports a stale figure as "ready for review". The reused-run responses also carry a live `distinct_topic_count`, which the client prefers over the saved figure. The rule: a count shown as "what is ready" is derived from the rows at the moment of display, and a saved counter is only a cache. Pinned by `check_run_completed_count_test.php`.
+
 A related invariant applies to jurisdiction metadata: the `last_verified` stamp in `rules.json` must not lag the newest `last_verified` among its own sources. A jurisdiction claiming to be verified earlier than the evidence it rests on will misreport review scheduling.
 
 ## Chapter 12: Source Health, Repair Boundaries, And Trust Provenance
@@ -1240,7 +1242,7 @@ Every source search records an answer per subject in `rules.json` under `topic_s
 
 The law-change dates are set in `docs_factory/config.php` as `law_change_recheck_dates` in `$source_discovery_policy`, default January 1 and July 1 (environment override `SOURCE_DISCOVERY_LAW_CHANGE_RECHECK_DATES`, comma-separated month-day values). Most states' new laws take effect on one of those two dates, so a subject settled in September becomes searchable again on January 1, the first day an amendment could be in force. Texas usually uses September 1, so a Texas change waits until January 1; adding April 1 and October 1 would catch it sooner but would also make every settled subject payable twice as often. `nextLawChangeRecheck()` computes the date.
 
-A settled answer covers only the acts already searched (`acts_searched`). An act never searched for a subject is a new place to look, so that pass is still offered whatever the date says. Answers recorded before this rule existed were re-dated on 2026-09-26: 82 of them moved from about September 2027 to January 1, 2027.
+A settled answer covers only the acts already searched (`acts_searched`). An act never searched for a subject is a new place to look, so that pass is still offered whatever the date says. Answers recorded before this rule existed were re-dated on 2026-09-26: 82 of them moved from about September 2027 to January 1, 2027. Removing a source reopens the subjects it alone covered, whatever their date says; see section 12.33.
 
 **Searching an act a subject has no source from.** A normal search skips a subject once any verified source covers it, whichever act it comes from, while the integrity report lists acts that cover no subject ("none from Virginia Real Estate Cooperative Act") and advised searching them, which the search could not do. The opt-in `fill_missing_acts` option ("Also search each act with no source yet") runs the pass for an act only where no source still in use covers the subject under that act (`sourceDiscoveryTopicHasActSource()`: the source's recorded act, or its citation matching the act) and no settled answer exists for it. The preview and the search apply the same test; the preview reports what the option would add. For Virginia on 2026-09-26 that was 36 searches: 21 Cooperative Act, 13 Condominium Act, 2 Property Owners' Association Act.
 
@@ -1374,6 +1376,38 @@ Three pieces other features rely on, added 2026-10-01:
 - **Rules writes.** A state's `rules.json` is written only through `saveRulesJson()` or, for a small change, `updateRulesJson()`, which loads the file as it is now, applies the change and saves, under a lock (`cache/locks`) and atomically, so a long search or check cannot overwrite what another wrote meanwhile. Fields the reader does not know are kept. Older import and backfill scripts still write directly. The section index (`section_index.php`) uses the same locking and atomic write for its own file.
 - **AI JSON replies.** [ai_json.php](../../utilities/ai_json.php): `aiResponseTextForJson()` joins a reply's text blocks with no separator (a web-search citation block can split a JSON string), `aiExtractJsonObject()` finds the object, and `aiJsonRepair()` makes one tool-free rewrite request. Every AI reply that must be JSON goes through these.
 - **The daily check.** [estate_check.php](../../utilities/estate_check.php) runs the free estate-wide checks (act-rule repairs, restored sources, the registry validator in plain words) and is run by the admin page itself when the last report is over 20 hours old; its report appears on the Review Status tab only when something changed or needs a person.
+
+### 12.33 What Counts As A Covered Subject, And Who Decides
+
+A subject is skipped by a source search, and left out of the "Gaps" count, when it is **covered**. `sourceDiscoveryExistingRegistration()` decides, and it takes a flag, `$requireAdequate`.
+
+| Caller | Rule |
+|---|---|
+| Automatic: `sourceReadinessSummary()`, the integrity report, the batch 'Search for missing sources' step, whole-document ingestion | A source tagged for the subject, not rejected, with a usable link (`link_status` empty, `ok` or `no_url`) and a record of how it was found (`sourceHasReliableProvenance()`). |
+| Manual 'New Search for Official Sources' (the live preview, the pre-run preview and the run all send `strict_coverage`) | The automatic rule, plus `sourceCoversTopicAdequately()`: the AI's rating for that subject on that source must reach `SOURCE_TOPIC_MIN_CONFIDENCE` (0.5, defined in `config.php` because the admin page reads it too), unless a person has confirmed the subject. A source with no per-subject rating keeps its tag, since subjects admitted from a whole-document read have none. |
+| A row's one-off 'Next step' search | The automatic rule. |
+
+**Why the strict rule is manual only.** Automatic counts feed the Next step column. Applying the rating test there turns every weakly rated subject in every state into a prompt for a paid search that nobody asked for. Keep any rule that feeds an automatic count stable; before tightening one, count its effect across every saved jurisdiction (the number of searchable gaps under the old and the new rule) and tighten it only if the change can be explained in a sentence. The manual search can be stricter because an operator chose to run it and sees the preview first.
+
+**Removing a source reopens its subjects.** The `saveRulesJson` admin action compares the active topic links before and after a save. `sourceDiscoveryReopenAfterRemoval()` sets `recheck_after` into the past for each subject that lost its last active link, so the next search asks again even inside a 30-day or law-change window. It fires for a deletion, a rejection, and a person unticking a topic in the Review panel; subjects another active source still links are left alone. System rejections (`auto_split`, `auto_repair`, `auto_exhausted`) do not pass through this action. Discarding a draft touches no source and reopens nothing.
+
+**A person's coverage decisions** are stored on the source's per-subject discovery record (`topic_discovery`), which the loader preserves.
+
+- `confirmed_by_person`: the person overrode a low rating for this subject.
+- `added_by_person`: the AI never linked this subject; the person did.
+- `removed_by_person`: the person unticked an AI link. The subject leaves `topic_keys`, but its record stays so the Review panel's 'Topics adopted by AI' line still shows what the AI linked.
+
+The Review panel's 'Other topics' list comes from `topic_catalog`, returned by `getRulesJson`, grouped by likelihood: the same category as the AI's topics, subjects with no source yet in the jurisdiction, then the rest.
+
+**The three kinds of confidence share a label and nothing else.**
+
+- *Evidence (relevance) records* carry a fixed 0.9 (the source matched the subject) or 0.3 (it did not clearly map). That is a flag, not a rating, and it is not a dependable coverage signal: a well-supported subject can carry the 0.3 flag. Do not build rules on it.
+- *Draft topics* carry the AI's rating of its draft, capped at 0.3 when a source link is unreachable and at 0.6 when the cited section could not be matched on its page, so an ungrounded draft cannot be bulk-accepted on rating alone.
+- *Source ratings per subject* (`topic_discovery`) are the AI's opinion of how well the source covers the subject, clamped to 0 to 1 with no floor. Admission depends on the cited section appearing on the page, not on the rating.
+
+**The rating does not identify landing or index pages.** Sources whose own notes say only a contents, index or chapter page was seen are mostly rated 0.5 or higher, and they pass the page check, because the notes describe what the search snippets showed, not the page the system fetched, and a chapter page often contains the section. The rating test catches the clear case, a chapter-level citation tagged for many subjects and rated low. A rule keyed on a citation naming no section was tried against the saved estate and changed no count, so none exists.
+
+**When reading these counts, say what is being counted.** The Sources header counts every record, rejected ones included ('Show rejected'); only the others are active. A "skipped" figure counts subjects, not sources, and one source can be tagged for a dozen subjects.
 
 ## Release Gate Checklist (Do Not Ship If Any Item Fails)
 
