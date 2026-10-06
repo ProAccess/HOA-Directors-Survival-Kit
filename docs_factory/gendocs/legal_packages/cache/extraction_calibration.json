@@ -8082,6 +8082,28 @@
                     "tokens_per_base_char": 0,
                     "duration_ms": 2,
                     "at": "2026-10-05T19:32:45-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": false,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 2,
+                    "at": "2026-10-06T15:33:20-07:00"
+                },
+                {
+                    "flow": "source_discovery",
+                    "attempt": 1,
+                    "ok": true,
+                    "truncated": false,
+                    "base_len": 187,
+                    "output_tokens": 0,
+                    "tokens_per_base_char": 0,
+                    "duration_ms": 2,
+                    "at": "2026-10-06T15:33:21-07:00"
                 }
             ]
         }

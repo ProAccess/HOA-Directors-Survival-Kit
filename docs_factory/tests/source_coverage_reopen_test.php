@@ -41,6 +41,20 @@ $check('the confirmation survives a read', !empty($back['sources'][0]['topic_dis
 @rmdir($dir);
 @rmdir(dirname($dir));
 
+echo "1b: only a manual search applies the AI-rating test\n";
+$jKey = 'test/coveragerule';
+$dir = systemBase() . '/jurisdictions/' . $jKey;
+@mkdir($dir, 0775, true);
+file_put_contents($dir . '/rules.json', json_encode(['jurisdiction_label' => 'T', 'sources' => [[
+    'citation' => 'c', 'url' => 'https://x', 'topic_keys' => ['a/b'], 'admission_status' => 'admitted', 'discovered_at' => date('c'),
+    'topic_discovery' => ['a/b' => ['confidence' => 0.2]],
+]]]));
+$check('automatic checks still count a weakly rated source as covering', !empty(sourceDiscoveryExistingRegistration($jKey, 'system', 'a/b')['registered_reliable']));
+$check('a manual search does not', empty(sourceDiscoveryExistingRegistration($jKey, 'system', 'a/b', true)['registered_reliable']));
+@unlink($dir . '/rules.json');
+@rmdir($dir);
+@rmdir(dirname($dir));
+
 echo "2: removing a source reopens subjects it alone covered\n";
 $src = static fn(string $c, array $topics, string $status = 'admitted'): array => ['citation' => $c, 'url' => 'https://x/' . $c, 'topic_keys' => $topics, 'admission_status' => $status];
 $future = date('c', time() + 20 * 86400);

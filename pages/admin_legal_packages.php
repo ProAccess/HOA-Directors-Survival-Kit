@@ -4526,7 +4526,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<th style="text-align:center" title="Most recent date \'Check Source Health\' or one of its sub-checks (Screen source pages, Verify All Source Relevance) actually ran for this jurisdiction.">Health Check</th>' +
                 _reviewSortHeader('to_tidy', 'To tidy', 'Sources the check would still split or narrow, plus duplicate records it would merge. Running \'Check Source Health\' for this jurisdiction clears these.') +
                 '<th style="text-align:center" title="Whether this jurisdiction\'s governing acts are confirmed. Confirmed acts are searched one at a time, so each subject costs one search per act.">Acts</th>' +
-                _reviewSortHeader('searches', 'Gaps', 'Subjects with no source of this jurisdiction\'s own, and the paid searches \'New Search for Official Sources\' would make for them, using the same rules as its preview.') +
+                _reviewSortHeader('searches', 'Gaps', 'Subjects with no source of this jurisdiction\'s own, and the paid searches \'New Search for Official Sources\' would make for them. The manual search also covers topics whose only source the AI rated below 0.5, which are not counted here.') +
                 _reviewSortHeader('next', 'Next step', 'What should happen next for this state, in the order the work has to be done. Steps marked \'needs a person\' are decisions the app cannot make; the others it does when you click them (paid searches stop at the cost preview). \'Up to date\' is the only state that means nothing is left to do. Sorting puts the states that need a person first.') +
                 '<th colspan="2" style="text-align:center" title="\'Stamp Author Reviewed\' and \'Stamp Attorney Reviewed\' stamps are provided as an administrative aid. Lack of a stamp does not imply that a jurisdiction is unverified and will not prevent generation of documents.&#10;&#10;\'Stamp Author Reviewed\' is intended for after an internal review and applies jurisdiction-wide. It does not indicate legal approval; it updates the last-verified date and bumps the package version.&#10;&#10;Use \'Stamp Attorney Reviewed\' after an external attorney review; this records an audit event but does not bump the version.">Verified By&hellip; <i class="fa fa-info-circle text-muted"></i></th></tr></thead><tbody>';
             for (const r of filteredRows) {
@@ -13055,7 +13055,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 let note = hasRating ? '<span style="color:' + (low ? '#a5231a' : '#1e7e34') + '">AI rating ' + pct + '%</span>' : '<span class="text-muted">no AI rating for this topic</span>';
                 if (e.removed_by_person) note += ' &middot; <span class="text-muted">unticked by you ' + escapeHtml(fmtDateText(e.removed_by_person)) + '</span>';
                 else if (e.confirmed_by_person) note += ' &middot; <span class="text-muted">confirmed by you ' + escapeHtml(fmtDateText(e.confirmed_by_person)) + '</span>';
-                else if (low) note += ' &middot; <span style="color:#a5231a">too low to count as coverage; tick it if the source does cover this topic</span>';
+                else if (low) note += ' &middot; <span style="color:#a5231a">low rating: \'New Search for Official Sources\' will search this topic again unless you tick it</span>';
                 const why = Array.isArray(e.reasons) && e.reasons.length ? '<div class="text-muted" style="font-size:0.9em;margin-left:20px">' + escapeHtml(e.reasons.join(' ')) + '</div>' : '';
                 return '<label class="d-block mb-1" style="font-weight:normal">' + box(t) + ' <code>' + escapeHtml(t) + '</code> &middot; ' + note + why + '</label>';
             };
@@ -13063,8 +13063,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const shown = new Set(aiTopics.concat(addedTopics));
             const others = (((_srcAccordionState[proposal.jurisdiction] || {}).topicCatalog) || []).filter(c => !shown.has(c.topic_key));
             const othersTicked = others.filter(c => cov[c.topic_key]).length;
-            const otherRows = others.map(c => '<label class="d-block mb-1" style="font-weight:normal">' + box(c.topic_key) + ' <code>' + escapeHtml(c.topic_key) + '</code>' +
-                (c.description ? ' <span class="text-muted">\u2014 ' + escapeHtml(c.description) + '</span>' : '') + '</label>').join('');
+            // Likeliest first: the AI's own categories, then topics no other active source in this jurisdiction links yet.
+            const category = t => String(t).split('/')[0];
+            const shownCategories = new Set(Array.from(shown).map(category));
+            const linkedElsewhere = new Set();
+            ((_srcAccordionState[proposal.jurisdiction] || {}).sources || []).forEach((src, i) => {
+                if (i === proposal.sourceIndex || !src || src.admission_status === 'rejected') return;
+                (src.topic_keys || []).forEach(t => linkedElsewhere.add(t));
+            });
+            const otherRow = c => '<label class="d-block mb-1" style="font-weight:normal">' + box(c.topic_key) + ' <code>' + escapeHtml(c.topic_key) + '</code>' +
+                (c.description ? ' <span class="text-muted">\u2014 ' + escapeHtml(c.description) + '</span>' : '') +
+                (linkedElsewhere.has(c.topic_key) ? '' : ' <span class="badge badge-warning">no source yet</span>') + '</label>';
+            const groupHtml = (title, rows) => rows.length ? '<div class="text-muted font-weight-bold mt-2 mb-1" style="font-size:0.9em">' + title + '</div>' + rows.map(otherRow).join('') : '';
+            const sameCategory = others.filter(c => shownCategories.has(category(c.topic_key)));
+            const noSourceYet = others.filter(c => !shownCategories.has(category(c.topic_key)) && !linkedElsewhere.has(c.topic_key));
+            const everythingElse = others.filter(c => !shownCategories.has(category(c.topic_key)) && linkedElsewhere.has(c.topic_key));
+            const otherRows = groupHtml('Same category as the topics above', sameCategory) +
+                groupHtml('Topics with no source yet in this jurisdiction', noSourceYet) +
+                groupHtml('All other topics', everythingElse);
             return '<div class="mt-3 p-2" style="background:#fff;border:1px solid #cfe3d6;border-radius:4px;font-size:0.85em">' +
                 '<strong>Topics this source covers</strong>' +
                 '<div class="text-muted mb-2">A ticked topic counts as covered by this source: drafting can use it, and \'New Search for Official Sources\' will not search for that topic again. Untick a topic the source does not really cover. Changes are saved with \'Save Changes\' below.</div>' +
@@ -13903,6 +13919,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         topic_keys: topics,
                         force_research: force ? 1 : 0,
                         fill_missing_acts: document.getElementById('sourceDiscoveryFillActs')?.checked ? 1 : 0,
+                        strict_coverage: 1,
                         layer: document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system'
                     });
                     if (seq !== _discoveryPreviewSeq) return;
@@ -15224,6 +15241,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     topic_keys: topicKeys,
                     force_research: forceResearch ? 1 : 0,
                     fill_missing_acts: fillMissingActs ? 1 : 0,
+                    strict_coverage: scoped ? 0 : 1,
                     layer
                 });
                 planned = Number(((preview || {}).totals || {}).searches || 0);
@@ -15288,6 +15306,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     progress_id: progressId,
                     force_research: forceResearch,
                     fill_missing_acts: fillMissingActs,
+                    strict_coverage: scoped ? 0 : 1,
                 });
                 _renderSourceDiscoveryResults(data);
                 // Awaited so a reload right after the search finishes cannot abort this

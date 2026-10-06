@@ -5026,7 +5026,12 @@ function sourceDiscoveryTopicHasActSource(string $jKey, string $layer, string $t
     return false;
 }
 
-function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string $topicKey): array
+/**
+ * $requireAdequate adds the AI-rating test (sourceCoversTopicAdequately). Only a search an operator starts by hand
+ * sets it: the automatic health counts and next steps must not offer paid searches for topics that have always
+ * had a weakly rated source.
+ */
+function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string $topicKey, bool $requireAdequate = false): array
 {
     $rules = loadRulesJson($jKey, $layer);
     $found = null;
@@ -5045,7 +5050,7 @@ function sourceDiscoveryExistingRegistration(string $jKey, string $layer, string
         $linkUsable = $linkStatus === '' || $linkStatus === 'ok' || $linkStatus === 'no_url';
         $entry = [
             'registered' => true,
-            'registered_reliable' => $linkUsable && sourceHasReliableProvenance($source) && sourceCoversTopicAdequately($source, $topicKey),
+            'registered_reliable' => $linkUsable && sourceHasReliableProvenance($source) && (!$requireAdequate || sourceCoversTopicAdequately($source, $topicKey)),
             'registered_citation' => (string)($source['citation'] ?? ''),
             'registered_url' => (string)($source['url'] ?? ''),
         ];
@@ -15221,6 +15226,7 @@ switch ($action) {
             require_once __DIR__ . '/regime_registry.php';
             $forceResearch = !empty($params['force_research']);
             $fillActs = !empty($params['fill_missing_acts']);
+            $strictCoverage = !empty($params['strict_coverage']);
             $known = array_flip(array_map(static fn($j): string => (string)($j['key'] ?? ''), allJurisdictions()));
             $topics = array_column(sourceDiscoveryTopicDefinitions(is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : []), 'topic_key');
 
@@ -15232,7 +15238,7 @@ switch ($action) {
                 $passes = discoveryRegimePasses($jKey);
                 $row = ['jurisdiction' => $jKey, 'subjects' => count($topics), 'passes' => count($passes), 'covered' => [], 'answered' => [], 'to_search' => [], 'searches' => 0];
                 foreach ($topics as $topicKey) {
-                    $covered = !empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey)['registered_reliable']);
+                    $covered = !empty(sourceDiscoveryExistingRegistration($jKey, $layer, $topicKey, $strictCoverage)['registered_reliable']);
                     $searchesHere = 0;
                     $fillHere = 0;
                     $answeredHere = false;
@@ -15283,6 +15289,8 @@ switch ($action) {
             $forceResearch = !empty($params['force_research']);
             // Also look in an act with no source yet for a subject another act already covers.
             $fillMissingActs = !empty($params['fill_missing_acts']);
+            // Set only by the manual search: topics whose sources the AI rated low are searched too.
+            $strictCoverage = !empty($params['strict_coverage']);
 
             $requestedJurisdictions = is_array($params['jurisdictions'] ?? null) ? $params['jurisdictions'] : [];
             $requestedTopics = is_array($params['topic_keys'] ?? null) ? $params['topic_keys'] : [];
@@ -15496,7 +15504,7 @@ switch ($action) {
                         $baseOutcome = [
                             'jurisdiction' => $jKey,
                             'topic_key' => $topicLabel,
-                        ] + sourceDiscoveryExistingRegistration($jKey, $layer, $topicLabel);
+                        ] + sourceDiscoveryExistingRegistration($jKey, $layer, $topicLabel, $strictCoverage);
 
                         // Names the act pass too: the overall count is subjects x acts, so "topic 18 of 35" alone did not match "36 of 70".
                         $position = 'Jurisdiction ' . $jurisdictionPosition . ' of ' . $jurisdictionTotal
