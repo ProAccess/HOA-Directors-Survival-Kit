@@ -1,0 +1,9 @@
+Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process. That means notice of what is alleged and proposed, a real chance to respond, and a decision made under a consistent written procedure.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Rhode Island law makes this mandatory for us. Under R.I. Gen. Laws § 34-36.1-3.20, the executive board must give an alleged violator notice and the opportunity for a hearing before imposing any fine. The hearing is held before the board or a person the board designates. Residential condominiums may fine up to $100 per day for continuing violations and up to $500 for other violations. Commercial condominiums may fine up to $500 per day and $1,000. Every fine becomes a lien on the unit. The hearing decision must include costs. If the prevailing party is represented by a Rhode Island attorney, it must also include reasonable attorney's fees. Those amounts are a lien on the unit as well.", "Rhode Island's Condominium Act (R.I. Gen. Laws § 34-36.1-3.20) requires notice and an opportunity for a hearing before a condominium board fines an owner. That statute governs condominiums, but following the same practice is sound policy for us.")}
+
+The notice should state the specific conduct alleged, the provision violated, and the action under consideration. It should also give the date, time, and place of the hearing. The statute sets no minimum notice period, so follow our governing documents and allow at least ten days as good practice.
+
+At the hearing, let the member attend, speak, and present evidence. Decide on what is actually before us, not on recollection or prior complaints. Give the member the decision in writing, and record it in the minutes while protecting the member's privacy.
+
+Consistency matters as much as procedure. Comparable violations should produce comparable outcomes, and we should document the reason for any departure.

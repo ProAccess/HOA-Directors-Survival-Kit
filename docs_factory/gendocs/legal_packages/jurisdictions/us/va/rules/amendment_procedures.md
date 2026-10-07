@@ -1,0 +1,15 @@
+Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Virginia's Property Owners' Association Act, Va. Code § 55.1-1819, sets the core framework. The same sequence applies whether we are creating a rule, revising one, or striking one from the books.{ifThen(hasText(assn_type, "Condo"), " Because ours is a condominium, confirm with counsel which Virginia statute governs our rulemaking before relying on this section.")}
+
+*Confirm authority first.* Under § 55.1-1819(A), the board may adopt and enforce rules on the use of the common areas and on other areas of responsibility the declaration assigns to the association. The board may not adopt rules on matters the declaration expressly reserves to the members. Those matters require an amendment with the owner approval our {docs_abbrev} specify, however the board vote goes.
+
+As best practice, every rule should also be consistent with our governing documents and applicable law, reasonably related to a legitimate association purpose, and applied uniformly to similarly situated owners. Any proposed rule touching signs, speech, or assembly deserves counsel's review before the vote.
+
+*Follow the adoption procedure.* The statute lets the board adopt rules by resolution and requires that rules be "reasonably published or distributed throughout the development." Good practice goes further. We should give owners advance notice of the proposed text and a genuine chance to comment, then vote at an open board meeting.
+
+*Plan for owner review.* Adoption is not necessarily final on the night of the vote. At a special meeting called under our bylaws, a majority of the votes cast may repeal or amend any rule the board adopted. Clear explanations and a real comment period make that outcome less likely.
+
+*Handle the corporate mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and record the resolution's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.
+
+*Think ahead to enforcement.* Under § 55.1-1819(B), the board may suspend privileges for assessments more than 60 days past due, or levy violation charges, only if the declaration or duly adopted rules expressly provide for it. Charges are capped at $50 per single offense or $10 per day for a continuing offense, for no more than 90 days. Before any charge or suspension, § 55.1-1819(C) requires written notice, an opportunity to correct the violation, and a hearing noticed at least 14 days in advance. If we want those remedies, the rule itself should say so.
+
+*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, the resolution, and proof of distribution.

@@ -1,0 +1,14 @@
+Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under Okla. Stat. tit. 60 § 512, each unit owner must contribute a pro rata share toward the costs of administering, maintaining, and repairing the common elements, and toward any other expense lawfully agreed upon. No owner can escape that share by giving up use of the common elements or by abandoning the unit. When an owner says, \"I never use the pool, so I shouldn't pay for it,\" the answer is that the law does not allow that exemption.", ifThenElse(hasText(lowerCase(assn_type), "coop"), "Each member's obligation to pay comes from our governing documents, so our notices should cite the specific provision that authorizes each charge.", "Under Okla. Stat. tit. 60 § 852, an owners association may enforce members' obligations through an assessment that can become a lien on a defaulting owner's lot. That lien may be foreclosed the same way a mortgage is. In a lien-enforcement action, the prevailing party recovers reasonable attorney's fees set by the court. However, no lien may be placed unless the owner was told in writing, upon joining the association, about our restrictions and rules and about the potential financial liability that comes with membership. The board should make sure every new owner receives this written disclosure at closing or move-in. We should also keep a signed acknowledgment or proof of delivery in that owner's file."))} {ifThenElse(yearsSince(yr_assn) > 2, "", ifThenElse(hasText(lowerCase(assn_type), "condo"), "While the developer still holds unbuilt units, we should check whether our declaration reserves the declarant's right under § 512(b) to pay a reduced share or no share for unconstructed units. Once a unit or building is completed, the full pro rata share applies.", ""))}
+
+Every assessment notice should answer four questions a member will ask:
+
+- How much is due?
+- For what period?
+- On what authority?
+- What happens if it is not paid on time?
+
+State the late fee, interest, and collection consequences plainly rather than burying them. These are the terms most often disputed later.
+
+Keep the paper trail. Tie each figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt. As a best practice, have our association's attorney review our notice and disclosure templates periodically.

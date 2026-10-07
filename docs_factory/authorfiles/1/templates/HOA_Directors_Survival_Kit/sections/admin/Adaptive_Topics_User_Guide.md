@@ -198,6 +198,10 @@ To make that judgment against today's law rather than an old check, the app firs
 
 Use **Force regenerate** instead when you want a fresh draft of topics whose text and sources are both unchanged — for example, after editing a topic's guidance.
 
+### What The Dialog After Generate Means
+
+The message after **Generate** says what this request drafted, not how many drafts the state holds. 'N topic draft(s) generated and ready for review' counts only drafts created just now; if earlier drafts were kept, it says how many. 'Nothing new was generated' means every topic in scope already had a current draft or text, or the earlier run was reused because its text and sources still match; the message then lists how many of the existing drafts are activated, accepted but not yet written, or awaiting your review. Tick **Force regenerate** to draft them again.
+
 ### Why Accepted Text Becomes Read-Only
 
 After you accept a recommendation, its **Accepted Text** box turns grey and the decision buttons are disabled. That is deliberate. The review is now settled: the decision, the text, and who made it are recorded in the audit trail, and the lock keeps that record from being changed by accident. It unlocks by itself when a newer check or regeneration produces a fresh recommendation for the same topic.
@@ -206,7 +210,7 @@ Acceptance does not lock the topic's actual text. To revise the wording, either 
 
 ### The Red Dot On A Topic Cell
 
-In the jurisdiction columns of the Topics table, a colored square means text exists for that topic at that level. A small **red dot** on the square's corner means the text exists but no source has been confirmed for that topic at that level. The text is not necessarily wrong, but it currently rests on general guidance or on nothing verified.
+In the jurisdiction columns of the Topics table, a colored square means text exists for that topic at that level. A small **red dot** on the square's corner means the text exists but no source has been confirmed for that topic at that level. The text is not necessarily wrong, but it currently rests on general guidance or on nothing verified. The same meaning applies to the red 'No source confirmed' tag beside a draft in the review list, and the green 'Source verified' tag is its opposite. A topic counts as having a confirmed source when an active (not rejected) source is on file for it, unless that source's own record says it does not govern the topic; a source's rating does not change this.
 
 To clear it, find and confirm a source for the topic in the Jurisdiction Sources tab, then regenerate or review the topic's text against it.
 
@@ -305,7 +309,14 @@ Once a search has already looked for every act and still could not confirm them,
 
 Occasionally a recommendation that reads as complete refuses to be accepted, reporting that it "appears truncated or incomplete." Generation appends a short confidence marker after the entry text; if it runs out of budget part-way through writing that marker, the leftover dashes stay attached to the entry and make finished prose look cut off.
 
-This now clears itself. The leftovers are stripped when the record is read, and any stale truncation warning attached to it is dropped once the text is confirmed complete, so no regeneration is needed. If the message persists after reloading the panel, the text really is cut short — it will stop mid-sentence or leave an emphasis marker unclosed — and that one does need regenerating.
+This now clears itself. The leftovers are stripped when the record is read, and any stale truncation warning attached to it is dropped once the text is confirmed complete, so no regeneration is needed. If the message persists after reloading the panel, the text really is cut short and needs regenerating.
+
+The app counts text as cut short in three cases: it stops mid-sentence, it leaves an emphasis marker (an asterisk) unclosed, or it ends inside a template expression. It does not count these as cut short:
+
+* **A list whose items carry no closing punctuation**, when the last item is written like the others. A bulleted or numbered list in which every earlier item ends without a full stop is taken as a style, not a cut-off. A list whose other items do end in full stops, and whose last item does not, is still flagged.
+* **Asterisk bullets.** A line that begins with an asterisk and a space is a list marker, not emphasis.
+
+Every record is checked this way each time it is read, so a draft flagged under an older, stricter check clears the next time you open it. If you find text the check wrongly accepts, or one it wrongly refuses, the check lives in one place (`looksTruncated()` in `AbstractAiClient.php`) and is covered by `truncation_check_test.php`.
 
 ### Checking Many Jurisdictions At Once
 
@@ -320,6 +331,14 @@ With states ticked, click 'Run Next Steps for Selected' above the table. A dialo
 1. Screens source pages that are due and checks and repairs the saved sources, confirming the governing acts where it can.
 2. Searches for missing sources, but only once the state's sources are settled.
 3. Drafts the state's Adaptive Topics that are not started or out of date, again only once its sources are settled. The drafts wait for your review in the Topics tab; nothing is written to file until you accept it.
+
+Finishing one step can reveal the next, so the app keeps going within a run. When a state's steps are done it looks again at what is still owed, and repeats whatever it can do itself within the options you ticked: checking the sources again, screening any pages left, writing accepted topics, and drafting topics that were missing. It makes up to four rounds and stops when nothing is left, when a round changes nothing, or at a step that needs you. A draft waiting for your review does not hold up drafting the other topics, unless drafting would replace that very draft (a topic with no text yet, or an out-of-date one); in that case the run drafts nothing for that state until you accept or discard the draft.
+
+What a state still lists afterward is therefore work for you, or a paid step you did not tick. The usual work for you is confirming a state's governing acts, approving proposed sources, and reviewing drafts that fell outside the acceptance limits ('Review N drafted Adaptive Topic(s)'). The run log's line for each state says what was done, including what it did in these extra rounds.
+
+A draft whose subject has lost its last source is not counted in either list, because it cannot be written until a new source is found. If you meet one in the Topics tab, discard it or find a source for the subject. A draft marked as truncated, or one whose rating is below the acceptance limit, stays on the list for you to read: the run will not accept it for you.
+
+On a single row, a Next step button works the same way for source work: after 'Run Check Source Health' it carries on to screening or searching if those become due. Topic steps do their work too, but each stops to ask first: 'Generate Adaptive Topics' says how many topics it will draft and that each uses AI, then drafts only topics that are missing or out of date and opens the Topics tab for your review; 'Write N accepted Adaptive Topic(s) to file' is free and replaces each topic's file with the accepted text. Neither carries on to a further step, so you decide when to continue.
 
 Steps that need a person, such as reviewing proposed sources or confirming acts the app could not settle, are skipped rather than waited on. When the run ends, a 'What's next' list shows what is left for each state, with the people-only steps first. Progress appears in 'Setup & Maintenance', where you can pause, stop, or later resume the run.
 

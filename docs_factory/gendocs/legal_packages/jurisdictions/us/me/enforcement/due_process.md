@@ -1,0 +1,9 @@
+Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process: notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+
+{ifThenElse(hasText(assn_type, "ondo"), "For us, this is also the law. Under the Maine Condominium Act, 33 M.R.S. § 1603-102(a)(11), and subject to our declaration, the association may levy reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard. Section 1603-102(a)(18) lets us suspend a right or privilege of an owner who fails to pay an assessment. However, we may not deny an owner or occupant access to the unit, or withhold a service if doing so would endanger anyone's health, safety, or property.", "The Maine Condominium Act, 33 M.R.S. § 1603-102, requires condominium associations to give notice and an opportunity to be heard before levying fines. That statute governs condominiums, but its standard is sound practice for us. So are its limits on suspensions: never block access to a home, and never withhold a service in a way that endangers health, safety, or property.")}
+
+The Act sets no notice period. Our notice should state the specific conduct alleged, the provision it violates, the action under consideration, and the date, time, and place of the hearing. At least ten days' notice is a sensible benchmark.
+
+At the hearing, let the member speak and present evidence. Decide based on what is actually before the board, not on recollection or prior complaints. Keep any fine reasonable and proportionate. Deliver the decision in writing, and record it while protecting the member's privacy.
+
+Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Read these requirements alongside our {docs_abbrev}, which may demand more.

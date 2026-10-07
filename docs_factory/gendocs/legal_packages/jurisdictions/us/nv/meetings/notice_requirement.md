@@ -1,13 +1,15 @@
-A board meeting counts only if notice went out the way Nevada law requires. Notice must state the date, time, and place — or the electronic access information — and be accompanied by an agenda identifying the items to be considered. In Nevada, meetings of the executive board are governed by NRS 116.31083, meetings of the units' owners by NRS 116.3108, and the limits on closed (executive) sessions by NRS 116.31085.
+A board meeting is properly noticed only if we follow NRS 116.31083. At least 10 days before each board meeting, or longer if our bylaws require, the secretary or other officer named in our bylaws must give notice to all owners. The notice goes out either in the manner set by NRS 116.31068 or in a newsletter or similar publication circulated to every owner.
 
-Two details cause most problems.
+The notice must state the time and place of the meeting. It must either include the agenda or say when and where owners can conveniently get a copy. It must also tell owners they have the right to:
 
-The first is delivery. Posting in designated locations or on our community website, mailing, and email each carry their own conditions, and the advance-notice period is not the same for board meetings and owner meetings. A method that is convenient for us is not automatically a method the statute accepts, and our {docs_abbrev} may require more than the statutory floor.
+- request the audio recording, minutes, or a summary of the minutes, free in electronic format, or on paper at no more than 25 cents per page for the first 10 pages and 10 cents per page after that; and
+- speak to the board, except during executive session.
 
-The second is the agenda. The agenda controls what the board can actually do at the meeting, so items should be described clearly enough that an owner reading it understands what is up for decision. Vague catch-all headings invite challenges to the action taken.
+The agenda must meet NRS 116.3108(4). It needs a clear and complete statement of topics and a list that clearly marks the items the board may act on. Vague catch-all headings invite challenges. Schedule owner comment periods at both the beginning and the end of every meeting. The opening comment period is limited to agenda items.
 
-Emergency meetings are the recognized exception and are narrower than boards assume. Under NRS 116.31083, an emergency is an unforeseeable occurrence that affects owner health, welfare, and safety, demands immediate board attention, and makes normal notice impracticable — not simply a decision we would prefer to make quickly. When we use that route, record the nature of the emergency in the minutes.
+Two exceptions change the rules.
 
-Keep proof. A dated copy of the notice and agenda, plus a record of how and when each was delivered or posted, resolves most later disputes.
+- *Executive-session-only meetings:* For a hearing under NRS 116.31085(3)(c) or (d), notice goes only to the person facing the hearing. For other executive-session-only meetings, post notice prominently in the common elements and send electronic notice to every owner who has given us an email address.
+- *Emergencies:* Send notice by prepaid U.S. mail to each unit if practicable. Otherwise, hand-deliver it to each unit or post it prominently in the common elements. The board may then act on items not listed on the agenda. Wanting a quick decision is not an emergency. As best practice, record the nature of the emergency in the minutes.
 
-Before scheduling, confirm the current notice period, agenda, and delivery requirements under {state} law, and follow our {docs_abbrev} where it demands more.
+Keep a dated copy of every notice and agenda, along with a record of how and when each was delivered or posted.

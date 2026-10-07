@@ -11202,6 +11202,1240 @@
                     }
                 }
             }
+        },
+        "https://counselourhoa.com/index.php/condominium-ownership-act/124-57-8-40-organization-of-an-association-of-unit-owners-under-other-law-reorganization": {
+            "designation": "Utah Code",
+            "read_at": "2026-10-06T22:51:26-07:00",
+            "sections": {
+                "57-8-40": {
+                    "heading": "57-8-40. Organization of an association of unit owners under other law -- Reorganization Featured (1) As used in this section, \"organization",
+                    "text_hash": "15a42ffe8e3d6c343a35b830203792db7050404b",
+                    "words": 667,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "Permits the management committee to organize the association as a nonprofit corporation or other entity under other law, and subjects the association and owners to that entity's rights and obligations upon formation.",
+                            "at": "2026-10-06T22:51:29-07:00"
+                        },
+                        "corp_structure/governing_hierarchy": {
+                            "verdict": "proposed",
+                            "reason": "Subsection (5) sets the order of priority among the chapter, the organizing statute, the plat and declaration, organizational documents, bylaws, and association rules.",
+                            "at": "2026-10-06T22:51:29-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T22:51:26-07:00"
+                    }
+                },
+                "16-6a-1505": {
+                    "heading": "16-6a-1505. Effect of filing an application for authority to conduct affairs",
+                    "text_hash": "861049d05edbe6bc16ad319e19a388630b737ebe",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "16-6a-1506": {
+                    "heading": "16-6a-1506. Corporate name and assumed corporate name of foreign nonprofit corporation",
+                    "text_hash": "81f9e294512bd9400fbff167ad72970136aded8c",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "16-6a-1512": {
+                    "heading": "16-6a-1512. Merger of foreign nonprofit corporations authorized to conduct affairs in this state",
+                    "text_hash": "a428776d87225cdd70ecbd1a4bfba849a1857ae3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-4.5": {
+                    "heading": "57-8-4.5. Removing or altering partition or creating aperture between adjoining units",
+                    "text_hash": "ebbcff7f7bb7c05c85f5ef1c54310f9f6f73c5fd",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-8": {
+                    "heading": "57-8-8. Compliance with covenants, bylaws and/or house rules and administrative provisions",
+                    "text_hash": "891ad36f543531b34cda8d27c90d308474d63370",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-10.5": {
+                    "heading": "57-8-10.5. Amending the declaration to make provisions of this chapter applicable",
+                    "text_hash": "812b2e05d4088d310d365708be6360004dcc6d5a",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-13.2": {
+                    "heading": "57-8-13.2. Conversion of convertible land -- Amendment to declaration -- Limitations",
+                    "text_hash": "b76eaeb41097410836f5658c7da47da4f407d349",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-13.4": {
+                    "heading": "57-8-13.4. Conversion of convertible space -- Amendment to declaration -- Limitations",
+                    "text_hash": "88401f8a4e4cd8658030e450da3684ed1b985c9a",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-13.10": {
+                    "heading": "57-8-13.10. Condominiums containing convertible land - Expandable condominiums - Allocation of interests in common areas and facilities",
+                    "text_hash": "c02151c042b9ec7181202f8f59b3193f947a3d31",
+                    "words": 18,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-13.12": {
+                    "heading": "57-8-13.12. Land to be withdrawn or added to project - Applicability of restrictions",
+                    "text_hash": "83d5bd76a5828f04c0e3108b5e12ab269d0ebc41",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:29-07:00"
+                    }
+                },
+                "57-8-13.14": {
+                    "heading": "57-8-13.14. Easement rights - Sales offices and model units - Damage to property",
+                    "text_hash": "965c8af6c9655d0ae26a87d03fd8e1cde5b5434e",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-16.5": {
+                    "heading": "57-8-16.5. Appointment and removal of committee members and association officers -- Renewal or ratification of contracts -- Failure to estab",
+                    "text_hash": "255f373413469b258f306b62baba221c9ca24bd8",
+                    "words": 24,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-18": {
+                    "heading": "57-8-18. Blanket mortgages and other blanket liens affecting unit at time of first conveyance",
+                    "text_hash": "b2fc19c05b612c2c688e2dbd4fff9706fe56836b",
+                    "words": 15,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-19": {
+                    "heading": "57-8-19. Liens against units - Removal from lien - Effect of part payment",
+                    "text_hash": "c23be70481448d30f93da255ec05b65c8187823e",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-24": {
+                    "heading": "57-8-24. Common profits, common expenses, and voting rights - Unit - Unconstructed Unit",
+                    "text_hash": "881b36a9239031bff70e71a5aa8102bd56edb92a",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-25": {
+                    "heading": "57-8-25. Joint and several liability of grantor and grantee for unpaid common expenses",
+                    "text_hash": "2645e1931219a8e6d1367fa9efdaa88a5ba75a45",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-26": {
+                    "heading": "57-8-26. Waiver of use of common areas and facilities -- Abandonment of unit",
+                    "text_hash": "9b1d78db59c14fcc36b9d79050a2735a4f2875f3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-32.5": {
+                    "heading": "57-8-32.5. Property taken by eminent domain - Allocation of award - Reallocation of interests",
+                    "text_hash": "d0c590e6f139bddb6efbbdada91acc7d00fb0da3",
+                    "words": 15,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-35": {
+                    "heading": "57-8-35. Effect of other laws - Compliance with ordinances and codes - Approval of projects by municipality or county",
+                    "text_hash": "7db7ebd53ded764f7431ebfea9aca11373144307",
+                    "words": 20,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-44": {
+                    "heading": "57-8-44. Lien in favor of association of unit owners for assessments and costs of collection",
+                    "text_hash": "c4be37ef005f23e2bfc011efef967b05275c90a7",
+                    "words": 16,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-46": {
+                    "heading": "57-8-46. Notice of nonjudicial foreclosure -- Nonjudicial foreclosure prohibited if unit owner demands judicial foreclosure",
+                    "text_hash": "deb7868848a3ad9d0f27bd183d365ba3159afb05",
+                    "words": 16,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-52": {
+                    "heading": "57-8-52. Termination of a delinquent owner's rights - Notice - Informal hearing",
+                    "text_hash": "4b8a5de2d053b2d525e5265c8e83fe41fc171093",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-53": {
+                    "heading": "57-8-53. Requiring tenant in residential condominium unit to pay rent to association of unit owners if owner fails to pay assessment",
+                    "text_hash": "9b6fa8e8f6889e9af83fb42aba0d5da651ef1c34",
+                    "words": 22,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-58": {
+                    "heading": "57-8-58. Liability of declarant or management committee -- Period of declarant control",
+                    "text_hash": "ce95d6475438053729f46aa57bd062b04b316b70",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                },
+                "57-8-10.3": {
+                    "heading": "57-8-10.3. Indemnification and limit of liability Park West Condo v. Deppe (which law governs, strict compliance) '06 Reedeker v. Salisbury ",
+                    "text_hash": "d907b321521e7fdc642cd1a3c0554fef7ba639ea",
+                    "words": 56,
+                    "first_seen": "2026-10-06T22:51:26-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T22:51:30-07:00"
+                    }
+                }
+            }
+        },
+        "https://counselourhoa.com/condo-act/488-57-8-59-management-committee": {
+            "designation": "Utah Code",
+            "read_at": "2026-10-06T22:51:36-07:00",
+            "sections": {
+                "57-8-59": {
+                    "heading": "57-8-59. Management committee - Counsel Our HOA Counsel Our HOA HOA resources and laws annotated Counsel Our HOA HOA resources and laws anno",
+                    "text_hash": "3de8864dad74ab95ef4e59e7ec99a9dea53f44e0",
+                    "words": 529,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T22:51:37-07:00"
+                    }
+                },
+                "16-6a-1505": {
+                    "heading": "16-6a-1505. Effect of filing an application for authority to conduct affairs",
+                    "text_hash": "861049d05edbe6bc16ad319e19a388630b737ebe",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "16-6a-1506": {
+                    "heading": "16-6a-1506. Corporate name and assumed corporate name of foreign nonprofit corporation",
+                    "text_hash": "81f9e294512bd9400fbff167ad72970136aded8c",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "16-6a-1512": {
+                    "heading": "16-6a-1512. Merger of foreign nonprofit corporations authorized to conduct affairs in this state",
+                    "text_hash": "a428776d87225cdd70ecbd1a4bfba849a1857ae3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-4.5": {
+                    "heading": "57-8-4.5. Removing or altering partition or creating aperture between adjoining units",
+                    "text_hash": "ebbcff7f7bb7c05c85f5ef1c54310f9f6f73c5fd",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-8": {
+                    "heading": "57-8-8. Compliance with covenants, bylaws and/or house rules and administrative provisions",
+                    "text_hash": "891ad36f543531b34cda8d27c90d308474d63370",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-10.5": {
+                    "heading": "57-8-10.5. Amending the declaration to make provisions of this chapter applicable",
+                    "text_hash": "812b2e05d4088d310d365708be6360004dcc6d5a",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-13.2": {
+                    "heading": "57-8-13.2. Conversion of convertible land -- Amendment to declaration -- Limitations",
+                    "text_hash": "b76eaeb41097410836f5658c7da47da4f407d349",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-13.4": {
+                    "heading": "57-8-13.4. Conversion of convertible space -- Amendment to declaration -- Limitations",
+                    "text_hash": "88401f8a4e4cd8658030e450da3684ed1b985c9a",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-13.10": {
+                    "heading": "57-8-13.10. Condominiums containing convertible land - Expandable condominiums - Allocation of interests in common areas and facilities",
+                    "text_hash": "c02151c042b9ec7181202f8f59b3193f947a3d31",
+                    "words": 18,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-13.12": {
+                    "heading": "57-8-13.12. Land to be withdrawn or added to project - Applicability of restrictions",
+                    "text_hash": "83d5bd76a5828f04c0e3108b5e12ab269d0ebc41",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-13.14": {
+                    "heading": "57-8-13.14. Easement rights - Sales offices and model units - Damage to property",
+                    "text_hash": "965c8af6c9655d0ae26a87d03fd8e1cde5b5434e",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-16.5": {
+                    "heading": "57-8-16.5. Appointment and removal of committee members and association officers -- Renewal or ratification of contracts -- Failure to estab",
+                    "text_hash": "255f373413469b258f306b62baba221c9ca24bd8",
+                    "words": 24,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-18": {
+                    "heading": "57-8-18. Blanket mortgages and other blanket liens affecting unit at time of first conveyance",
+                    "text_hash": "b2fc19c05b612c2c688e2dbd4fff9706fe56836b",
+                    "words": 15,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-19": {
+                    "heading": "57-8-19. Liens against units - Removal from lien - Effect of part payment",
+                    "text_hash": "c23be70481448d30f93da255ec05b65c8187823e",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-24": {
+                    "heading": "57-8-24. Common profits, common expenses, and voting rights - Unit - Unconstructed Unit",
+                    "text_hash": "881b36a9239031bff70e71a5aa8102bd56edb92a",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-25": {
+                    "heading": "57-8-25. Joint and several liability of grantor and grantee for unpaid common expenses",
+                    "text_hash": "2645e1931219a8e6d1367fa9efdaa88a5ba75a45",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-26": {
+                    "heading": "57-8-26. Waiver of use of common areas and facilities -- Abandonment of unit",
+                    "text_hash": "9b1d78db59c14fcc36b9d79050a2735a4f2875f3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-32.5": {
+                    "heading": "57-8-32.5. Property taken by eminent domain - Allocation of award - Reallocation of interests",
+                    "text_hash": "d0c590e6f139bddb6efbbdada91acc7d00fb0da3",
+                    "words": 15,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:39-07:00"
+                    }
+                },
+                "57-8-35": {
+                    "heading": "57-8-35. Effect of other laws - Compliance with ordinances and codes - Approval of projects by municipality or county",
+                    "text_hash": "7db7ebd53ded764f7431ebfea9aca11373144307",
+                    "words": 20,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-44": {
+                    "heading": "57-8-44. Lien in favor of association of unit owners for assessments and costs of collection",
+                    "text_hash": "c4be37ef005f23e2bfc011efef967b05275c90a7",
+                    "words": 16,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-46": {
+                    "heading": "57-8-46. Notice of nonjudicial foreclosure -- Nonjudicial foreclosure prohibited if unit owner demands judicial foreclosure",
+                    "text_hash": "deb7868848a3ad9d0f27bd183d365ba3159afb05",
+                    "words": 16,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-52": {
+                    "heading": "57-8-52. Termination of a delinquent owner's rights - Notice - Informal hearing",
+                    "text_hash": "4b8a5de2d053b2d525e5265c8e83fe41fc171093",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-53": {
+                    "heading": "57-8-53. Requiring tenant in residential condominium unit to pay rent to association of unit owners if owner fails to pay assessment",
+                    "text_hash": "9b6fa8e8f6889e9af83fb42aba0d5da651ef1c34",
+                    "words": 22,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-58": {
+                    "heading": "57-8-58. Liability of declarant or management committee -- Period of declarant control",
+                    "text_hash": "ce95d6475438053729f46aa57bd062b04b316b70",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-57": {
+                    "heading": "57-8-57. Management committee meetings -- Open meetings Brickyard HOA Management Committee v. Gibbons (standing to represent owners) '83",
+                    "text_hash": "38571779e06b950949f2712e95f2909630e03750",
+                    "words": 19,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T22:51:40-07:00"
+                    }
+                },
+                "57-8-13.1": {
+                    "heading": "57-8-13.1. Registration with Department of Commerce Terms and Conditions CounselOurHOA.com Privacy Policy HOA resources and laws annotated C",
+                    "text_hash": "a41705141ed2d042afa3f076261a6e9f7a0d558c",
+                    "words": 29,
+                    "first_seen": "2026-10-06T22:51:36-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:42-07:00"
+                    }
+                }
+            }
+        },
+        "https://counselourhoa.com/condo-act/43-57-8-16-contents-of-bylaws": {
+            "designation": "Utah Code",
+            "read_at": "2026-10-06T22:51:45-07:00",
+            "sections": {
+                "57-8-16": {
+                    "heading": "57-8-16. Contents of bylaws Condominium Ownership Act 57-8-16. Contents of bylaws The bylaws may provide for the following: (1) the establis",
+                    "text_hash": "f73d09ff8f2c731273e9812df7f6f308b2f6ac35",
+                    "words": 581,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "election/quorum": {
+                            "verdict": "proposed",
+                            "reason": "Allows bylaws to set the percentage of unit owners that constitutes a quorum authorized to transact business.",
+                            "at": "2026-10-06T22:51:49-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Allows bylaws to set the method of adopting and amending administrative rules and regulations.",
+                            "at": "2026-10-06T22:51:49-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T22:51:45-07:00"
+                    }
+                },
+                "16-6a-1505": {
+                    "heading": "16-6a-1505. Effect of filing an application for authority to conduct affairs",
+                    "text_hash": "861049d05edbe6bc16ad319e19a388630b737ebe",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "16-6a-1506": {
+                    "heading": "16-6a-1506. Corporate name and assumed corporate name of foreign nonprofit corporation",
+                    "text_hash": "81f9e294512bd9400fbff167ad72970136aded8c",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "16-6a-1512": {
+                    "heading": "16-6a-1512. Merger of foreign nonprofit corporations authorized to conduct affairs in this state",
+                    "text_hash": "a428776d87225cdd70ecbd1a4bfba849a1857ae3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-4.5": {
+                    "heading": "57-8-4.5. Removing or altering partition or creating aperture between adjoining units",
+                    "text_hash": "ebbcff7f7bb7c05c85f5ef1c54310f9f6f73c5fd",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-8": {
+                    "heading": "57-8-8. Compliance with covenants, bylaws and/or house rules and administrative provisions",
+                    "text_hash": "891ad36f543531b34cda8d27c90d308474d63370",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-10.5": {
+                    "heading": "57-8-10.5. Amending the declaration to make provisions of this chapter applicable",
+                    "text_hash": "812b2e05d4088d310d365708be6360004dcc6d5a",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-13.2": {
+                    "heading": "57-8-13.2. Conversion of convertible land -- Amendment to declaration -- Limitations",
+                    "text_hash": "b76eaeb41097410836f5658c7da47da4f407d349",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-13.4": {
+                    "heading": "57-8-13.4. Conversion of convertible space -- Amendment to declaration -- Limitations",
+                    "text_hash": "88401f8a4e4cd8658030e450da3684ed1b985c9a",
+                    "words": 12,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-13.10": {
+                    "heading": "57-8-13.10. Condominiums containing convertible land - Expandable condominiums - Allocation of interests in common areas and facilities",
+                    "text_hash": "c02151c042b9ec7181202f8f59b3193f947a3d31",
+                    "words": 18,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-13.12": {
+                    "heading": "57-8-13.12. Land to be withdrawn or added to project - Applicability of restrictions",
+                    "text_hash": "83d5bd76a5828f04c0e3108b5e12ab269d0ebc41",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-13.14": {
+                    "heading": "57-8-13.14. Easement rights - Sales offices and model units - Damage to property",
+                    "text_hash": "965c8af6c9655d0ae26a87d03fd8e1cde5b5434e",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-16.5": {
+                    "heading": "57-8-16.5. Appointment and removal of committee members and association officers -- Renewal or ratification of contracts -- Failure to estab",
+                    "text_hash": "255f373413469b258f306b62baba221c9ca24bd8",
+                    "words": 24,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-18": {
+                    "heading": "57-8-18. Blanket mortgages and other blanket liens affecting unit at time of first conveyance",
+                    "text_hash": "b2fc19c05b612c2c688e2dbd4fff9706fe56836b",
+                    "words": 15,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-19": {
+                    "heading": "57-8-19. Liens against units - Removal from lien - Effect of part payment",
+                    "text_hash": "c23be70481448d30f93da255ec05b65c8187823e",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-24": {
+                    "heading": "57-8-24. Common profits, common expenses, and voting rights - Unit - Unconstructed Unit",
+                    "text_hash": "881b36a9239031bff70e71a5aa8102bd56edb92a",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-25": {
+                    "heading": "57-8-25. Joint and several liability of grantor and grantee for unpaid common expenses",
+                    "text_hash": "2645e1931219a8e6d1367fa9efdaa88a5ba75a45",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-26": {
+                    "heading": "57-8-26. Waiver of use of common areas and facilities -- Abandonment of unit",
+                    "text_hash": "9b1d78db59c14fcc36b9d79050a2735a4f2875f3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-32.5": {
+                    "heading": "57-8-32.5. Property taken by eminent domain - Allocation of award - Reallocation of interests",
+                    "text_hash": "d0c590e6f139bddb6efbbdada91acc7d00fb0da3",
+                    "words": 15,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:49-07:00"
+                    }
+                },
+                "57-8-35": {
+                    "heading": "57-8-35. Effect of other laws - Compliance with ordinances and codes - Approval of projects by municipality or county",
+                    "text_hash": "7db7ebd53ded764f7431ebfea9aca11373144307",
+                    "words": 20,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:50-07:00"
+                    }
+                },
+                "57-8-44": {
+                    "heading": "57-8-44. Lien in favor of association of unit owners for assessments and costs of collection",
+                    "text_hash": "c4be37ef005f23e2bfc011efef967b05275c90a7",
+                    "words": 16,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:50-07:00"
+                    }
+                },
+                "57-8-46": {
+                    "heading": "57-8-46. Notice of nonjudicial foreclosure -- Nonjudicial foreclosure prohibited if unit owner demands judicial foreclosure",
+                    "text_hash": "deb7868848a3ad9d0f27bd183d365ba3159afb05",
+                    "words": 16,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:50-07:00"
+                    }
+                },
+                "57-8-52": {
+                    "heading": "57-8-52. Termination of a delinquent owner's rights - Notice - Informal hearing",
+                    "text_hash": "4b8a5de2d053b2d525e5265c8e83fe41fc171093",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:50-07:00"
+                    }
+                },
+                "57-8-53": {
+                    "heading": "57-8-53. Requiring tenant in residential condominium unit to pay rent to association of unit owners if owner fails to pay assessment",
+                    "text_hash": "9b6fa8e8f6889e9af83fb42aba0d5da651ef1c34",
+                    "words": 22,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:50-07:00"
+                    }
+                },
+                "57-8-58": {
+                    "heading": "57-8-58. Liability of declarant or management committee -- Period of declarant control",
+                    "text_hash": "ce95d6475438053729f46aa57bd062b04b316b70",
+                    "words": 13,
+                    "first_seen": "2026-10-06T22:51:45-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T22:51:50-07:00"
+                    }
+                }
+            }
         }
     }
 }

@@ -1,8 +1,8 @@
-Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. Our disclosures should rest on the reserve work Oregon law already requires.
+Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. Our disclosures should rest on the reserve study and maintenance plan Oregon law requires under {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.175", "ORS 94.595")}, which the board should review and update every year.
 
-Under {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.175", "ORS 94.595")}, the board must conduct a reserve study, or review and update the existing one, every year. The study must identify every item for which reserves are or will be established. For each item, it must include the estimated remaining useful life and the estimated cost of maintenance, repair, and replacement. The annual review must also account for the reserve account's starting balance for the fiscal year, the current rate of inflation, and returns on invested reserves.
+Start with the budget. {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.483 requires the board to adopt a budget at least annually and to include in it the money required to be allocated to the reserve account under ORS 100.175. Within 30 days after adopting the budget, the board must provide a summary of it to all owners. If the board fails to adopt a budget, the last adopted budget stays in effect, which may leave outdated reserve contributions in place. Adopting on schedule keeps our reserve numbers current.", "As best practice, the board should adopt a budget at least annually that shows our reserve contributions, and send all owners a summary within 30 days after adopting it.")}
 
-A useful disclosure draws directly on that work. It should cover:
+A useful disclosure draws directly on our reserve study. It should cover:
 
 - the major components
 - their remaining useful life and replacement cost
@@ -10,7 +10,7 @@ A useful disclosure draws directly on that work. It should cover:
 
 As best practice, it should also show the percentage funded and our plan for closing any gap.
 
-Disclose the board's decisions, not only the study's projections. After reviewing the study, the board may adjust reserve payments without a vote of the owners, within the limits the statute sets. Members deserve to know what we decided.
+Disclose the board's decisions, not only the study's projections. Members deserve to know what we decided after reviewing the study.
 
 - If we are contributing less than the study recommends, say so.
 - If we deferred a replacement, say so and explain why.
@@ -20,8 +20,8 @@ Members generally accept difficult facts disclosed early and rarely accept them 
 
 Reconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree. Members and buyers compare them, and inconsistencies invite challenge.
 
-Keep the record. {ifThenElse(hasText(assn_type, "ondo"), "", "ORS 94.670 requires us to keep our association records within Oregon for at least the period ORS 65.771 or other applicable law specifies. ")}Retain each reserve study, the minutes recording our reserve decisions, and every disclosure we distribute. That record lets us show later what members and buyers were told, and when.
+Keep the record. {ifThenElse(hasText(assn_type, "ondo"), "", "ORS 94.670 requires us to keep our association records within Oregon for at least the period ORS 65.771 or other applicable law specifies. ")}Retain each reserve study, each adopted budget and the summary we sent owners, the minutes recording our reserve decisions, and every disclosure we distribute. That record lets us show later what members and buyers were told, and when.
 
-Disclosure is not funding. Accurately reporting an underfunded reserve does not satisfy our obligation to maintain the property. The same statute that requires the reserve study also requires the board to prepare a maintenance plan with a schedule for maintenance, repair, and replacement. Where the study shows a shortfall, pair the disclosure with a recorded board decision, reflected in that plan, about how and when we will address it.
+Disclosure is not funding. Accurately reporting an underfunded reserve does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision, reflected in our maintenance plan and next budget, about how and when we will address it.
 
 Before distributing, confirm the required contents and timing for budget summaries, resale packages, and other reserve disclosures under ORS chapters 94 and 100 and our governing documents.

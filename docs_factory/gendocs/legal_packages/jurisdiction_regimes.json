@@ -462,7 +462,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:54:25-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:54:25-07:00"
                 },
                 {
                     "key": "legacy_hoa",
@@ -494,7 +500,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38&full=true&pdf=true"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:54:34-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:54:34-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:54:34-07:00"
                 },
                 {
                     "key": "legacy_condominium",
@@ -526,7 +539,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://app.leg.wa.gov/rcw/default.aspx?cite=64.34&full=true&pdf=true"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:54:45-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:54:45-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:54:45-07:00"
                 },
                 {
                     "key": "horizontal_property",
@@ -558,7 +578,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://app.leg.wa.gov/RCW/default.aspx?cite=64.32"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:54:47-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:54:47-07:00"
                 }
             ],
             "overlays": [
@@ -590,7 +616,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://app.leg.wa.gov/RCW/default.aspx?cite=24.03A"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:54:49-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:54:49-07:00"
                 }
             ],
             "notes": "Measured 2026-09-13: regime-qualified discovery returned 4/4 clean on each of WUCIOA and the legacy HOA Act. The UNQUALIFIED baseline silently flipped between 64.38 and 64.90 depending on the topic, so there is no single default to correct for.",
@@ -648,7 +680,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://texas.public.law/statutes/tex._prop._code_title_11_chapter_209"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:09:20-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:09:20-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:09:20-07:00"
                 },
                 {
                     "key": "condominium",
@@ -685,7 +724,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://texas.public.law/statutes/tex._prop._code_title_7_chapter_82"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:09:32-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:09:32-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:09:32-07:00"
                 },
                 {
                     "key": "legacy_condominium",
@@ -721,7 +767,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://texas.public.law/statutes/tex._prop._code_section_81.204"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:09:41-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:09:41-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:09:41-07:00"
                 }
             ],
             "overlays": [
@@ -758,7 +811,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T20:09:52-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:09:52-07:00"
                 },
                 {
                     "key": "poa_disclosure",
@@ -792,7 +847,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T22:49:50-07:00",
+                    "text_pages_probed_on": "2026-10-06T22:49:50-07:00"
                 },
                 {
                     "key": "nonprofit_corp",
@@ -826,7 +883,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T22:50:08-07:00",
+                    "text_pages_probed_on": "2026-10-06T22:50:08-07:00"
                 }
             ],
             "notes": "All 14 stored sources point at statutes.capitol.texas.gov and screen section_missing; the source_discovery block gates NEW discovery to texas.public.law but does not rehabilitate existing records.",
@@ -899,7 +958,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.lis.virginia.gov/vacode/title55.1/chapter18/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:41:20-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:41:20-07:00"
                 },
                 {
                     "key": "condominium",
@@ -931,7 +996,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.lis.virginia.gov/vacode/title55.1/chapter19/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:41:23-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:41:23-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -963,7 +1034,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.lis.virginia.gov/vacode/title55.1/chapter21/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:41:26-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:41:26-07:00"
                 }
             ],
             "overlays": [
@@ -995,7 +1072,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.lis.virginia.gov/vacode/title13.1/chapter10/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:41:31-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:41:31-07:00"
                 },
                 {
                     "key": "cic_board",
@@ -1021,7 +1104,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.lis.virginia.gov/vacodefull/title54.1/chapter23.3/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:41:43-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:41:43-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:41:43-07:00"
                 },
                 {
                     "key": "resale_disclosure",
@@ -1049,7 +1139,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://law.lis.virginia.gov/vacodefull/title55.1/chapter23.1/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:41:56-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:41:56-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:41:56-07:00"
                 }
             ],
             "notes": "PRIORITY FOR REVIEW. All Virginia acts share title 55.1, so chapter-level inference collapses them and the measured 6% multi-regime figure is an artefact. Virginia is almost certainly more ambiguous than the stored data suggests. This is the jurisdiction section_prefixes matching exists for.",
@@ -1085,7 +1182,14 @@
                             "checked_on": "2026-09-17",
                             "proposed_by": "bootstrap_jurisdiction_regimes.php"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.leg.state.nv.us/NRS/NRS-116.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:27:27-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:27:27-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:27:27-07:00"
                 },
                 {
                     "key": "condo_hotel",
@@ -1117,7 +1221,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.leg.state.nv.us/nrs/nrs-116b.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:30:10-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:30:10-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:30:10-07:00"
                 }
             ],
             "overlays": [
@@ -1149,7 +1260,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.leg.state.nv.us/nac/NAC-082.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:30:38-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:30:38-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:30:38-07:00"
                 },
                 {
                     "key": "residential_adr",
@@ -1170,7 +1288,14 @@
                             "proposed_by": "declare_nv_adr_overlay.php",
                             "authority_tier": "official"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.leg.state.nv.us/nrs/nrs-038.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:31:26-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:31:26-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:31:26-07:00"
                 }
             ],
             "known_thresholds": "NRS 116.1201 exempts certain small associations from parts of chapter 116. Confirm the thresholds and which topics they reach.",
@@ -1791,7 +1916,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47F.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:45:57-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:45:57-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:45:57-07:00"
                 },
                 {
                     "key": "condominium",
@@ -1818,7 +1950,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://house.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_47C.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:46:04-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:46:04-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:46:04-07:00"
                 },
                 {
                     "key": "unit_ownership",
@@ -1840,7 +1979,14 @@
                             "checked_on": "2026-09-24",
                             "proposed_by": "manual: quote copied from the official page, requires review"
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_47A.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:46:10-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:46:10-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:46:10-07:00"
                 }
             ],
             "overlays": [
@@ -1866,7 +2012,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_55A/Article_1.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:46:18-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:46:18-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:46:18-07:00"
                 }
             ],
             "notes": "All 9 stored sources are regime-spanning. Link health is good (9/9 ok), so the ambiguity is in the citations rather than the pages.",
@@ -3633,7 +3786,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-59-of-1978"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:02:02-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:02:02-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -3664,7 +3823,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-327-of-1931"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:02:15-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:02:15-07:00"
                 }
             ],
             "bootstrap": {
@@ -5986,7 +6151,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://communityassociations.law/kentucky-condominium-act/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:32:08-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:32:08-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:32:08-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -6020,7 +6192,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:32:23-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:32:23-07:00"
                 }
             ],
             "bootstrap": {
@@ -6192,7 +6366,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:32:38-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:32:38-07:00"
                 }
             ]
         },
@@ -6233,7 +6409,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:35:54-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:35:54-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -6264,7 +6442,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:36:09-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:36:09-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -6295,7 +6475,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:36:21-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:36:21-07:00"
                 }
             ],
             "bootstrap": {
@@ -6434,7 +6616,9 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T16:36:34-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:36:34-07:00"
                 },
                 {
                     "key": "louisiana_limitation_of_liability_of_dir",
@@ -6455,7 +6639,9 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T16:53:38-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:53:38-07:00"
                 }
             ]
         },
@@ -6496,7 +6682,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://legislature.maine.gov/legis/statutes/33/title33ch31.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:37:00-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:37:00-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:37:00-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -6530,7 +6723,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://legislature.maine.gov/statutes/13/title13ch85.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:37:17-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:37:17-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:37:17-07:00"
                 }
             ],
             "bootstrap": {
@@ -6661,7 +6861,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://legislature.maine.gov/statutes/13-b/title13-B.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:37:31-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:37:31-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:37:31-07:00"
                 },
                 {
                     "key": "maine_unit_ownership_act_title_33_chapte",
@@ -6682,7 +6889,9 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T00:33:48-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T16:37:47-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:37:47-07:00"
                 }
             ]
         },
@@ -6723,7 +6932,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:43:27-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:43:27-07:00"
                 },
                 {
                     "key": "condominium",
@@ -6758,7 +6969,14 @@
                             }
                         }
                     ],
-                    "added_by_bootstrap": "2026-10-01T13:38:46-07:00"
+                    "added_by_bootstrap": "2026-10-01T13:38:46-07:00",
+                    "text_pages": [
+                        "https://msa.maryland.gov/megafile/msa/speccol/sc5300/sc5339/000113/018000/018115/unrestricted/20132134e.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:43:49-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:43:49-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:43:49-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -6793,7 +7011,9 @@
                             }
                         }
                     ],
-                    "added_by_bootstrap": "2026-10-01T13:38:46-07:00"
+                    "added_by_bootstrap": "2026-10-01T13:38:46-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:44:03-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:44:03-07:00"
                 }
             ],
             "bootstrap": {
@@ -6940,7 +7160,14 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T00:46:13-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://mgaleg.maryland.gov/2023RS/Statute_Web/gca/gca.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:44:17-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:44:17-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:44:17-07:00"
                 }
             ]
         },
@@ -6987,7 +7214,9 @@
                         "transient": true,
                         "retries": 1,
                         "for_unreadable_proof": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T19:13:29-07:00",
+                    "text_pages_probed_on": "2026-10-06T19:13:29-07:00"
                 }
             ],
             "bootstrap": {
@@ -7098,15 +7327,17 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-10-02T15:29:48-07:00",
+                "at": "2026-10-06T19:12:59-07:00",
                 "transient": false,
                 "blockers_plain": [
                     "Condominium Act (Real Property Law Article 9-B) has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
-                    "Not-for-Profit Corporation Law (\"N-PCL\"), Consolidated Laws Chapter 35 has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
+                    "Not-for-Profit Corporation Law (\"N-PCL\"), Consolidated Laws Chapter 35 has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
+                    "Nothing has been recorded showing that New York Attorney General Offering Plan Regulations applies to associations in this state."
                 ],
                 "acts": {
                     "condominium": "unreadable",
-                    "nonprofit_corp": "unreadable"
+                    "nonprofit_corp": "unreadable",
+                    "new_york_attorney_general_offering_plan_": "no_evidence"
                 }
             },
             "overlays": [
@@ -7146,7 +7377,13 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_603"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T19:13:31-07:00",
+                    "text_pages_searched_on": "2026-10-06T19:13:31-07:00"
                 },
                 {
                     "key": "new_york_attorney_general_offering_plan_",
@@ -7162,7 +7399,18 @@
                     "bootstrap_status": "person_added",
                     "evidence": [],
                     "added_by": "person:auto-assistant",
-                    "added_on": "2026-10-04T10:55:49-07:00"
+                    "added_on": "2026-10-04T10:55:49-07:00",
+                    "evidence_search": {
+                        "attempted_on": "2026-10-06T19:13:21-07:00",
+                        "found": false,
+                        "reason": "I found 13 NYCRR § 20.1(a) (Applicability) but only on non-official sites, Cornell LII and Justia. The only official page I retrieved, the Attorney General's rules-and-regulations page at ag.ny.gov, lists Part 20 but does not display the section text. You asked for official government sources only, so I am not returning an unofficial URL. The unofficial copies show § 20.1(a) applying Part 20 to th No code publisher's page proved it either: The quote was not found on https://regulations.justia.com/states/new-york/title-13/chapter-ii/subchapter-b/part-20/section-20-1 (the site refuses automated reading (HTTP 403)).",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "text_pages_searched_on": "2026-10-06T19:13:43-07:00",
+                    "text_pages_probed_on": "2026-10-06T19:13:43-07:00"
                 }
             ]
         },
@@ -7201,7 +7449,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://communityassociations.law/tennessee-condominium-act/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:10:55-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:10:55-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:10:55-07:00"
                 }
             ],
             "bootstrap": {
@@ -7325,7 +7580,14 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": false
-                    }
+                    },
+                    "text_pages": [
+                        "https://channelpointehoa.org/phocadownload/tnca.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:11:09-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:11:09-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:11:09-07:00"
                 }
             ],
             "acceptance_withdrawn": [
@@ -7376,7 +7638,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://sdlegislature.gov/api/Statutes/43-15A.html?all=true"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:12:05-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:12:05-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:12:05-07:00"
                 }
             ],
             "bootstrap": {
@@ -7510,7 +7779,14 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T01:03:45-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://sdlegislature.gov/api/Statutes/47-22.html"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T20:12:11-07:00",
+                    "text_pages_searched_on": "2026-10-06T20:12:11-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:12:11-07:00"
                 },
                 {
                     "key": "south_dakota_additional_disclosure_for_r",
@@ -7531,14 +7807,16 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T01:03:45-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T20:12:24-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:12:24-07:00"
                 }
             ]
         },
         "us/vt": {
             "label": "us/vt",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "common_interest",
@@ -7575,7 +7853,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T20:21:58-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:21:58-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -7609,7 +7889,9 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T20:22:12-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:22:12-07:00"
                 }
             ],
             "bootstrap": {
@@ -7728,7 +8010,9 @@
                     "planned_community": "confirmed",
                     "cooperative": "confirmed"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-06T20:21:44-07:00"
         },
         "us/wv": {
             "label": "us/wv",
@@ -7766,7 +8050,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://code.wvlegislature.gov/36B-2/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:20:01-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:20:01-07:00"
                 }
             ],
             "bootstrap": {
@@ -7905,7 +8195,13 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T01:12:49-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://code.wvlegislature.gov/31E-8/"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:20:06-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:20:06-07:00"
                 }
             ]
         },
@@ -8044,7 +8340,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://sos.wyo.gov/Forms/WyoBiz/NPCA.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:22:20-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:22:20-07:00",
+                    "text_pages_probed_on": "2026-10-06T21:22:20-07:00"
                 }
             ],
             "verified_by": "auto:corroborated",
@@ -8549,7 +8852,7 @@
         "us/ok": {
             "label": "Oklahoma",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "unit_ownership_estate_act",
@@ -8584,6 +8887,10 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": false
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-07T13:35:00-07:00"
                     }
                 },
                 {
@@ -8856,8 +9163,8 @@
                     }
                 }
             ],
-            "verified_by": "auto:revoked",
-            "verified_on": "2026-10-04T14:12:32-07:00",
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-07T13:35:05-07:00",
             "citation_profile": {
                 "heading_prefixes": [
                     "§60-",
@@ -9089,7 +9396,13 @@
                         }
                     ],
                     "added_by": "person:1",
-                    "added_on": "2026-10-03T18:20:47-07:00"
+                    "added_on": "2026-10-03T18:20:47-07:00",
+                    "text_pages": [
+                        "https://codes.ohio.gov/ohio-revised-code/chapter-1702"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T19:13:58-07:00",
+                    "text_pages_searched_on": "2026-10-06T19:13:58-07:00"
                 }
             ]
         },
@@ -9137,7 +9450,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://ndlegis.gov/cencode/t47c04-1.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:36:31-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:36:31-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:36:31-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -9181,7 +9501,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://ndlegis.gov/cencode/t10c15.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:36:40-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:36:40-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:36:40-07:00"
                 }
             ],
             "bootstrap": {
@@ -9316,7 +9643,14 @@
                                 "detail": "quote present in PDF text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://ndlegis.gov/cencode/t10c33.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:36:51-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:36:51-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:36:51-07:00"
                 },
                 {
                     "key": "north_dakota_seller_disclosures_for_resi",
@@ -9337,7 +9671,9 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-10-01T00:17:43-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:37:07-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:37:07-07:00"
                 }
             ]
         },
@@ -9381,7 +9717,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T16:47:15-07:00",
+                    "text_pages_searched_on": "2026-10-06T16:47:15-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -9412,7 +9754,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T16:47:30-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:47:30-07:00"
                 }
             ],
             "bootstrap": {
@@ -9569,7 +9913,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.revisor.mn.gov/statutes/cite/515B"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:03:44-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:03:44-07:00"
                 }
             ],
             "bootstrap": {
@@ -9739,14 +10089,21 @@
                                 "detail": "section text retrieved but quote absent; the law or the page may have changed"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://www.revisor.mn.gov/statutes/cite/317A/full"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:03:59-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:03:59-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:03:59-07:00"
                 }
             ]
         },
         "us/ms": {
             "label": "us/ms",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -9789,6 +10146,17 @@
                         "transient": true,
                         "retries": 1,
                         "for_unreadable_proof": true
+                    },
+                    "text_pages": [
+                        "https://www.hopb.co/mississippi-condominium-law-title-89-chapter-9"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:10:25-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:10:25-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:10:25-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-07T11:55:08-07:00"
                     }
                 }
             ],
@@ -9891,14 +10259,13 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-10-02T15:29:49-07:00",
+                "at": "2026-10-07T11:55:09-07:00",
                 "transient": false,
                 "blockers_plain": [
-                    "Mississippi Condominium Law has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
                     "Mississippi Nonprofit Corporation Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "condominium": "unreadable",
+                    "condominium": "person_confirmed",
                     "nonprofit_corp": "unreadable"
                 }
             },
@@ -9937,9 +10304,17 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": true
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:10:32-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:10:32-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-07T11:58:33-07:00"
                     }
                 }
-            ]
+            ],
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-07T11:58:33-07:00"
         },
         "us/mo": {
             "label": "us/mo",
@@ -9978,7 +10353,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://revisor.mo.gov/main/PageSelect.aspx?chapter=448"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:11:11-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:11:11-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -10012,7 +10393,13 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://revisor.mo.gov/main/PageSelect.aspx?chapter=357"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:11:13-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:11:13-07:00"
                 }
             ],
             "bootstrap": {
@@ -10143,7 +10530,13 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T22:19:44-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://revisor.mo.gov/main/PageSelect.aspx?chapter=355"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:11:17-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:11:17-07:00"
                 },
                 {
                     "key": "missouri_liability_of_officers_and_membe",
@@ -10164,7 +10557,9 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T22:19:44-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:11:41-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:11:41-07:00"
                 }
             ]
         },
@@ -10205,7 +10600,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T18:18:39-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:18:39-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -10239,7 +10636,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T18:18:54-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:18:54-07:00"
                 }
             ],
             "bootstrap": {
@@ -10387,7 +10786,14 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://nebraskalegislature.gov/laws/display_html.php?begin_section=76-801&end_section=76-894"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T18:19:18-07:00",
+                    "text_pages_searched_on": "2026-10-06T18:19:18-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:19:18-07:00"
                 }
             ],
             "bootstrap": {
@@ -10526,7 +10932,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T18:19:54-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:19:54-07:00"
                 },
                 {
                     "key": "nebraska_homeowners_association_lien_and",
@@ -10547,7 +10955,9 @@
                         "by": "migration:state_was_confirmed",
                         "on": "2026-09-30T22:48:23-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:20:21-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:20:21-07:00"
                 }
             ]
         },
@@ -10585,7 +10995,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T18:32:41-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:32:41-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -10616,7 +11028,9 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-06T18:32:50-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:32:50-07:00"
                 }
             ],
             "bootstrap": {
@@ -10809,7 +11223,9 @@
                         "by": "person:1",
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:33:36-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:33:36-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -10871,7 +11287,9 @@
                         "by": "person:1",
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:34:06-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:34:06-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -10933,7 +11351,9 @@
                         "by": "person:1",
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:34:18-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:34:18-07:00"
                 }
             ],
             "bootstrap": {
@@ -11109,7 +11529,9 @@
                         "by": "person:1",
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-06T18:34:28-07:00",
+                    "text_pages_probed_on": "2026-10-06T18:34:28-07:00"
                 }
             ]
         },
@@ -11456,7 +11878,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://docs.legis.wisconsin.gov/statutes/statutes/703"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:20:33-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:20:33-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -11497,7 +11925,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://docs.legis.wisconsin.gov/statutes/statutes/710"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:20:35-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:20:35-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -11532,7 +11966,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://docs.legis.wisconsin.gov/statutes/statutes/185"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:20:37-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:20:37-07:00"
                 }
             ],
             "bootstrap": {
@@ -11691,7 +12131,13 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages": [
+                        "https://docs.legis.wisconsin.gov/statutes/statutes/181"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-06T21:20:39-07:00",
+                    "text_pages_searched_on": "2026-10-06T21:20:39-07:00"
                 }
             ],
             "ratify_last": {
@@ -11710,6 +12156,197 @@
             },
             "verified_by": "auto:corroborated",
             "verified_on": "2026-10-02T21:29:21-07:00"
+        },
+        "au/act": {
+            "label": "au/act",
+            "model": "parallel",
+            "verified": true,
+            "regimes": [
+                {
+                    "key": "condominium",
+                    "label": "Unit Titles (Management) Act 2011",
+                    "citation_prefix": "A2011-41, s 1 to s 176 (upper bound not verified as the last section; the Act also has schedules)",
+                    "match": [],
+                    "covers_association_types": [
+                        "condominium"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. None known. The Act commenced 30 March 2012, and the retrieved current republication (R25) is effective 26/06/26.",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.6,
+                    "evidence": [
+                        {
+                            "claim": "Condominium associations",
+                            "authority": "s 7 (Owners corporation)",
+                            "url": "https://www.legislation.act.gov.au/DownloadFile/a/2011-41/current/PDF/2011-41.PDF",
+                            "quote": "The owners corporation for a units plan is responsible for managing the units plan.",
+                            "checked_on": "2026-10-06",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "key": "cooperative",
+                    "label": "Co-operatives National Law (ACT) Act 2017",
+                    "citation_prefix": "Co-operatives National Law (ACT) Act 2017 (A2017-8), s 1 to s 35 and sch 1",
+                    "match": [],
+                    "covers_association_types": [
+                        "cooperative"
+                    ],
+                    "applies_when": "PROPOSED BY BOOTSTRAP — requires review. none known; Act in force from 1 May 2017, current republication R5 effective 6 December 2025",
+                    "qualifier": "",
+                    "bootstrap_status": "verified",
+                    "bootstrap_confidence": 0.55,
+                    "evidence": [
+                        {
+                            "claim": "Housing cooperatives",
+                            "authority": "s 7 (Application of Co-operatives National Law and Co-operatives National Regulations)",
+                            "url": "https://www.legislation.act.gov.au/a/2017-8/current/pdf/2017-8.pdf",
+                            "quote": "applies as a territory law, as modified by schedule 1",
+                            "checked_on": "2026-10-06",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "bootstrap": {
+                "generated_on": "2026-10-06T23:32:34-07:00",
+                "findings": [
+                    {
+                        "type": "condominium",
+                        "act_found": "yes",
+                        "act_name": "Unit Titles (Management) Act 2011",
+                        "citation_range": "A2011-41, s 1 to s 176 (upper bound not verified as the last section; the Act also has schedules)",
+                        "scope_section": "s 7 (Owners corporation)",
+                        "scope_url": "https://www.legislation.act.gov.au/DownloadFile/a/2011-41/current/PDF/2011-41.PDF",
+                        "claimed_quote": "The owners corporation for a units plan is responsible for managing the units plan.",
+                        "effective_date_note": "None known. The Act commenced 30 March 2012, and the retrieved current republication (R25) is effective 26/06/26.",
+                        "confidence": 0.6,
+                        "notes": "I found no standalone 'application of Act' section, so s 7 and the long title (an Act to provide for the management of units plans) serve as the scope. The companion Unit Titles Act 2001 (A2001-16) governs creating units plans and subdividing land, while this Act governs ongoing management by owners corporations.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Condominium associations",
+                            "authority": "s 7 (Owners corporation)",
+                            "url": "https://www.legislation.act.gov.au/DownloadFile/a/2011-41/current/PDF/2011-41.PDF",
+                            "quote": "The owners corporation for a units plan is responsible for managing the units plan.",
+                            "checked_on": "2026-10-06",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "planned_community",
+                        "act_found": "uncertain",
+                        "act_name": "Unit Titles Act 2001 (with the Unit Titles (Management) Act 2011 for management)",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.4,
+                        "notes": "ACT appears to have no separate planned-community or HOA act. Detached lots appear to be covered by the same unit titles regime as 'class B units', which are land lots in a units plan, but I did not retrieve a scope or applicability section with a verbatim quote or the act's last section number, so scope_section, scope_url, scope_quote and citation_range are missing.",
+                        "official_host": false,
+                        "status": "incomplete"
+                    },
+                    {
+                        "type": "cooperative",
+                        "act_found": "yes",
+                        "act_name": "Co-operatives National Law (ACT) Act 2017",
+                        "citation_range": "Co-operatives National Law (ACT) Act 2017 (A2017-8), s 1 to s 35 and sch 1",
+                        "scope_section": "s 7 (Application of Co-operatives National Law and Co-operatives National Regulations)",
+                        "scope_url": "https://www.legislation.act.gov.au/a/2017-8/current/pdf/2017-8.pdf",
+                        "claimed_quote": "applies as a territory law, as modified by schedule 1",
+                        "effective_date_note": "none known; Act in force from 1 May 2017, current republication R5 effective 6 December 2025",
+                        "confidence": 0.55,
+                        "notes": "The ACT has no housing-cooperative-specific act. Housing co-operatives would be formed under this general co-operatives regime (the national law set out in the NSW Co-operatives (Adoption of National Law) Act 2012 appendix, applied as the Co-operatives National Law (ACT)), which is separate from the condominium (unit titles) legislation, and I did not retrieve the National Law's own scope provisions or any text on housing co-operatives.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Housing cooperatives",
+                            "authority": "s 7 (Application of Co-operatives National Law and Co-operatives National Regulations)",
+                            "url": "https://www.legislation.act.gov.au/a/2017-8/current/pdf/2017-8.pdf",
+                            "quote": "applies as a territory law, as modified by schedule 1",
+                            "checked_on": "2026-10-06",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    },
+                    {
+                        "type": "corporate_import",
+                        "act_found": "no",
+                        "act_name": "",
+                        "citation_range": "",
+                        "scope_section": "",
+                        "scope_url": "",
+                        "claimed_quote": "",
+                        "effective_date_note": "none known",
+                        "confidence": 0.6,
+                        "notes": "No provision found applying nonprofit-corporation director duties to associations regardless of incorporation; the Associations Incorporation Act 1991 (Div 4.2, ss 66A-66D) sets officer duties for incorporated associations only, and under the Unit Titles (Management) Act 2011 an owners corporation is itself a corporation (s 9). I did not retrieve the scope section page, so this rests on limited retrieved contents and not a full read of the Act.",
+                        "official_host": false,
+                        "status": "reported_absent"
+                    },
+                    {
+                        "type": "nonprofit_corporation",
+                        "act_found": "yes",
+                        "act_name": "Associations Incorporation Act 1991",
+                        "citation_range": "A1991-46, s 1 to s 145 (last section number not confirmed from a retrieved page; s 145 is the highest section number I saw, cited as an expiry provision)",
+                        "scope_section": "s 14 Eligibility for incorporation",
+                        "scope_url": "https://www.legislation.act.gov.au/a/1991-46/current/pdf/1991-46.pdf",
+                        "claimed_quote": "An association is eligible for incorporation if it—",
+                        "effective_date_note": "none known; the current version retrieved is R41, effective 6 December 2025.",
+                        "confidence": 0.6,
+                        "notes": "The ACT has no act titled nonprofit or not-for-profit corporation act; this Act incorporates associations that are not formed or carried on to obtain pecuniary gain for members, and s 14(1)(a)-(c) lists the eligibility conditions. I did not retrieve any page on how ACT homeowners or unit-title bodies are governed, so whether a homeowners association would use this Act is unconfirmed.",
+                        "official_host": true,
+                        "verification": {
+                            "status": "ok",
+                            "detail": "quote present in PDF text"
+                        },
+                        "status": "verified",
+                        "evidence": {
+                            "claim": "Nonprofit corporation act",
+                            "authority": "s 14 Eligibility for incorporation",
+                            "url": "https://www.legislation.act.gov.au/a/1991-46/current/pdf/1991-46.pdf",
+                            "quote": "An association is eligible for incorporation if it—",
+                            "checked_on": "2026-10-06",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "authority_tier": "official",
+                            "verification": {
+                                "status": "ok",
+                                "detail": "quote present in PDF text"
+                            }
+                        }
+                    }
+                ]
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-06T23:32:54-07:00"
         }
     }
 }

@@ -199,6 +199,8 @@ abstract class AbstractAiClient implements AiClientInterface
             $before = $prose;
             $prose = (string)preg_replace('/\{[^{}]*\}/', '', $prose);
         } while ($prose !== $before);
+        // A bullet written with an asterisk ("* item") is a list marker, not an emphasis marker.
+        $prose = (string)preg_replace('/^[ \t]*\*[ \t]+/m', '', $prose);
         if (substr_count($prose, '*') % 2 !== 0) {
             return true;
         }
@@ -212,7 +214,30 @@ abstract class AbstractAiClient implements AiClientInterface
             return false;
         }
 
-        return !in_array($last, ['.', '!', '?', ')', ']', '"', '”', '’', ':', ';'], true);
+        if (in_array($last, ['.', '!', '?', ')', ']', '"', '”', '’', ':', ';'], true)) {
+            return false;
+        }
+
+        return !self::endsListInBareItemStyle($trimmed);
+    }
+
+    /**
+     * Whether the text ends in a list whose items carry no closing punctuation, so the last one lacking it is the
+     * list's style, not a cut-off. At least one earlier item must exist and none of them may be punctuated: a list
+     * whose other items end in full stops and whose last one does not is still treated as cut off.
+     */
+    private static function endsListInBareItemStyle(string $trimmed): bool
+    {
+        $items = [];
+        foreach (array_reverse(preg_split('/\R/', $trimmed) ?: []) as $line) {
+            if (!preg_match('/^\s*(?:[-*+]|\d+[.)])\s+\S/u', $line)) break;
+            $items[] = rtrim($line);
+        }
+        if (count($items) < 2) return false;
+        foreach (array_slice($items, 1) as $item) {
+            if (in_array(mb_substr($item, -1), ['.', '!', '?', ')', ']', '"', '”', '’', ':', ';', ','], true)) return false;
+        }
+        return true;
     }
 
     /**

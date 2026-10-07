@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated as a nonprofit corporation", "an unincorporated association")}, and our governing documents and Wisconsin law shape how we operate.{ifThen(hasText(lowerCase(assn_type), "condo"), " As a condominium association, we have only the powers listed in Wis. Stat. § 703.15(3). In Ritter v. Farrow (2021), the Wisconsin Supreme Court held that those powers do not include owning intangible property such as trademarks or trade names.")}
+
+Our {num_directors} directors act only as a board, in properly noticed meetings. As a matter of best practice, each director puts the association's interests ahead of personal preference.
+
+We keep our entity records in order: {ifThen(incorporated, "we file required state annual reports, keep our registered agent current, ")}keep minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.

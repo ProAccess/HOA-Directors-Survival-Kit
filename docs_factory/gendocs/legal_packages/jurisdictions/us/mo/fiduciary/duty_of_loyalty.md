@@ -1,0 +1,7 @@
+The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, however good their motives.
+
+Conflicts are common. A director whose company bids on our work, whose relative seeks a contract, who has a claim against the association, or who is delinquent while the board sets collection policy must disclose that interest.
+
+Disclose first, then abstain, and record both in the minutes. {ifThenElse(incorporated, "Under Mo. Rev. Stat. § 355.416, a transaction in which an unpaid director has a material interest is not voidable, and creates no liability for that director, if it was not unfair to the association when made. It is also protected if the material facts and interest were disclosed and either a majority of disinterested directors (never just one) or the members, excluding the interested director's votes, approved it.", "Although Mo. Rev. Stat. § 355.416 governs nonprofit corporations, its approach is sound practice for us. Disclose the material facts and the interest, then obtain approval from a majority of disinterested directors (never just one) or from the members, excluding the interested director's votes.")} Our governing documents or a board resolution may add stricter requirements, so check them first.
+
+Confidential information learned as a director, such as member finances, executive session discussion, and legal advice, is not ours to use or repeat. Association funds, property, and staff time serve association purposes only.

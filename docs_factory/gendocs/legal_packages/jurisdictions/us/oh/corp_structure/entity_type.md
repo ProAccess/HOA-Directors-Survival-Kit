@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. Ohio's Planned Community Law requires a planned community's owners association to be organized as a nonprofit corporation under Chapter 1702 (Ohio Rev. Code § 5312.03(B)). {ifThenElse(incorporated, "We are incorporated as a nonprofit corporation, so our governing documents and Ohio nonprofit corporation law shape how we operate.", "Our records do not show that we are incorporated, so the board should confirm our status with legal counsel.")}
+
+Under § 5312.03(A), our {num_directors} directors exercise the association's powers, subject to any owner vote required. The owners elect them from among the owners and their spouses. A majority of the board may not come from the same lot unless the board authorized it by resolution beforehand.
+
+As best practice, directors act together in properly noticed meetings and keep accurate minutes. They hold funds in association-titled accounts and sign contracts in the association's name{ifThen(incorporated, ", while keeping our state filings and statutory agent current")}.

@@ -1,0 +1,3 @@
+Our governing documents rank in this order: Louisiana law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, then our operating rules. A lower-ranked document cannot override a higher one. {ifThenElse(hasText(assn_type, "Condo"), "", "La. R.S. 9:1141.4(C) confirms that when our " + docs_name + " conflicts with any other community document, the " + docs_name + " prevails.")}
+
+This means we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, we need an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.

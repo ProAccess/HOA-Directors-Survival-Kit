@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. N.C. Gen. Stat. § 47F-3-101 requires a lot owners' association to be incorporated by the time the first lot is conveyed. It requires associations created after the Chapter took effect to be nonprofit corporations, and it limits membership exclusively to lot owners. {ifThenElse(incorporated, "We are incorporated accordingly.", "Because our records do not show us as incorporated, the board should confirm our status with the N.C. Secretary of State and consult counsel.")}
+
+Our {num_directors} directors act only as a board, in properly noticed meetings. They should act with care, loyalty, and good faith, putting the association's interests ahead of personal preferences.
+
+As best practice, we keep entity records current, {ifThen(incorporated, "maintain a registered agent and current Secretary of State filings, ")}record accurate minutes, hold funds in accounts titled to the association, and sign contracts in the association's name.

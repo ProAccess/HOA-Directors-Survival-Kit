@@ -1,0 +1,3 @@
+Our governing documents follow an order of precedence: South Dakota law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(incorporated, " S.D. Codified Laws § 47-22-63 bars bylaws inconsistent with our articles or state law.")}
+
+In practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.

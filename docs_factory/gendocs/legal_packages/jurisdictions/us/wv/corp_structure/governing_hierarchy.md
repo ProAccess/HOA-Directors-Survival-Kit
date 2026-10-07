@@ -1,0 +1,3 @@
+Our governing documents follow this order of precedence: applicable {state} law, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower provision cannot override a higher one. For example, W. Va. Code § 36B-2-103(c) makes our {docs_name} prevail over conflicting bylaws except where inconsistent with the Uniform Common Interest Ownership Act.
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.

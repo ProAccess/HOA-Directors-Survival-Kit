@@ -1402,6 +1402,360 @@
                     }
                 }
             }
+        },
+        "https://sdlegislature.gov/api/Statutes/43-15A.html?all=true": {
+            "designation": "S.D. Codified Laws",
+            "read_at": "2026-10-06T20:12:25-07:00",
+            "sections": {
+                "43-15A-27": {
+                    "heading": "43-15A-27. Repealed by SL 1980, ch 294, § 20 SDLRC - Codified Law 43-15A - CONDOMINIUMS span { white-space: pre-wrap; } p.s2065217Normal { m",
+                    "text_hash": "f3b2ce992863565439302487c8f87b88a96eaaeb",
+                    "words": 163,
+                    "first_seen": "2026-10-06T20:12:25-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (43-15A-27).",
+                        "checked_at": "2026-10-06T20:12:25-07:00"
+                    }
+                }
+            }
+        },
+        "https://sdlegislature.gov/api/Statutes/47-22.html": {
+            "designation": "S.D. Codified Laws",
+            "read_at": "2026-10-06T20:12:26-07:00",
+            "sections": {
+                "47-22-8.1": {
+                    "heading": "47-22-8.1 Use of same or similar name prohibited--Non-English name to be transliterated.",
+                    "text_hash": "bdb531570511b2a4c66f52e3654024c39360a4fd",
+                    "words": 13,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-12": {
+                    "heading": "47-22-12 Articles of incorporation--Endorsement and filing by secretary of state--Issuance of certificate of incorporation.",
+                    "text_hash": "4ff695a7662c13936b0417b0ee8ba5c11b0635c1",
+                    "words": 15,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-16": {
+                    "heading": "47-22-16 Resolution of amendment--Submission to members at meeting--Notice of meeting--Contents of notice--Written notice of adoption requir",
+                    "text_hash": "1acb47ae64842693dd24e7606a24883f720a021d",
+                    "words": 19,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-17": {
+                    "heading": "47-22-17 Procedure in absence of members entitled to vote--Adoption of amendment by board of directors.",
+                    "text_hash": "facea3e5f57c3451d5127533157677c0c7b3de7c",
+                    "words": 16,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-20": {
+                    "heading": "47-22-20 Delivery to secretary of state--Fees--Endorsement and filing--Issuance of certificate of amendment.",
+                    "text_hash": "170c80fc8c64ac5c6b97562e7bccd47068351297",
+                    "words": 13,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-27": {
+                    "heading": "47-22-27 Procedure in absence of members entitled to vote--Adoption of restatement by board of directors.",
+                    "text_hash": "6243a22035cd1d98d18e1b7f8e114a94a8ae4186",
+                    "words": 16,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-28": {
+                    "heading": "47-22-28 Approval of restated articles--Contents of articles--Delivery to secretary of state.",
+                    "text_hash": "1f99f34e89eb5980f69e218821ef43e80246f278",
+                    "words": 12,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-29": {
+                    "heading": "47-22-29 Approval by secretary of state--Fees--Endorsement and filing--Issuance of restated certificate of incorporation.",
+                    "text_hash": "660b818efa04fa8b635487b1c829e0b7432d282d",
+                    "words": 14,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-34": {
+                    "heading": "47-22-34 Changing number of board of directors--Bylaws controlling absent provision in articles.",
+                    "text_hash": "6f082a48522b67ec7531633da484965b815ff78f",
+                    "words": 13,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-41": {
+                    "heading": "47-22-41 Liability for actions during emergency--Willful misconduct. 47-22-42 to 47-22-51. Repealed.",
+                    "text_hash": "e3da6d8c28ac2858890d6c7708104364f5ef2249",
+                    "words": 14,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-65.4": {
+                    "heading": "47-22-65.4 Authorization of payment of expenses prior to final disposition of action--Receipt of undertaking--Terms and conditions.",
+                    "text_hash": "168a66047a1a866c9bd460cc5a98c72d2f7ad70a",
+                    "words": 17,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-65.5": {
+                    "heading": "47-22-65.5 Indemnification not exclusive of other rights--Continuation of benefits to former employees--Benefits to deceased employees.",
+                    "text_hash": "e1e212ff1a175ed577ab9e57886f10e483f566a1",
+                    "words": 16,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-68.2": {
+                    "heading": "47-22-68.2 Restrictive provisions as to income and property deemed incorporated in foundation charter.",
+                    "text_hash": "ba3a02abb548a9177ebca4c8c6a279275de0aaa4",
+                    "words": 14,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-68.8": {
+                    "heading": "47-22-68.8 Judicial determination that required restrictions would be contrary to charter.",
+                    "text_hash": "ca0bdae59fea2a4b08b95e7319fff696869d43b1",
+                    "words": 12,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows a table of contents listing section titles rather than statutory text.",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-70": {
+                    "heading": "47-22-70 Circumstances under which ultra vires may be asserted--Actions by members or directors--Injunctions.",
+                    "text_hash": "b99f12eb0dc1445ab3ec7b06b546a638d97e493a",
+                    "words": 14,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T20:12:27-07:00"
+                    }
+                },
+                "47-22-71": {
+                    "heading": "47-22-71 Circumstances under which ultra vires may be asserted--Actions by corporation against officers or directors.",
+                    "text_hash": "977f9110b677e2aad5dfe6c0b601a17f8039bd6f",
+                    "words": 16,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T20:12:28-07:00"
+                    }
+                },
+                "47-22-72": {
+                    "heading": "47-22-72 Circumstances under which ultra vires may be asserted--Actions by attorney general to dissolve or enjoin corporation.",
+                    "text_hash": "75c40242b33e58265ff88da1d15e375d634e8304",
+                    "words": 18,
+                    "first_seen": "2026-10-06T20:12:26-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T20:12:30-07:00"
+                    }
+                }
+            }
         }
     }
 }

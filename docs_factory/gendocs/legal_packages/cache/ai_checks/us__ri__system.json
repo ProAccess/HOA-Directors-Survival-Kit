@@ -37514,14 +37514,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory claims track the supplied \u00a7 34-36.1-2.11 excerpt; the remaining guidance is framed as best practice, and the unsupported UCIOA reference was removed.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:24:27-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -37530,14 +37530,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c281094fe0917b80b70d",
@@ -37598,14 +37603,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Statutory claims track \u00a7 34-36.1-3.15 directly, but notice-content and delivery guidance is best practice not covered by the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:24:54-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -37614,14 +37619,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_32bee6a799b95669d2f2",
@@ -37681,14 +37691,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports the annual budget, allocation, and declarant rules, but it does not address increase caps, ratification, or notice, so those are framed as items to verify.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:25:26-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -37697,14 +37707,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_449198dc20a2f838f4bb",
@@ -37765,14 +37780,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Allocation, interest, and tenant-demand points come directly from the excerpt, but owner-approval limits depend on documents and Condominium Act provisions not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:25:57-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -37781,14 +37796,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c0e019f171490a316c1c",
@@ -37846,14 +37866,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Condominium entity-form, membership, and recording claims come directly from the excerpt, but director duties and filing practices rest on general knowledge framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:26:26-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -37862,14 +37882,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_54b070cb4206642d4e0f",
@@ -37921,14 +37946,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpt directly supports declaration-over-bylaws and statute primacy for condominiums, but the placement of articles and rules in the order rests on general practice rather than the supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 34-36.1-1.04 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:26:47-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -37937,14 +37962,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f5b2931efa01e570d0e1",
@@ -37998,14 +38028,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpt directly supports the powers and the fine-hearing requirement, but it does not state which associations the Condominium Act covers, so the condo conditional relies on assn_type.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:27:08-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38014,14 +38044,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6ea112bc4716e93e3fbd",
@@ -38077,14 +38112,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Records-inspection duties track the supplied excerpt directly, but the description of \u00a7 34-36.1-4.09 as resale disclosures relies on general knowledge, and the annual package is framed as best practice rather than statute.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:27:30-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38093,14 +38128,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_aab8b72110b227050049",
@@ -38157,14 +38197,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied text of \u00a7 34-36.1-4.09, though the non-condominium branch is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:28:20-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38173,14 +38213,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6c0f49eb60ef05a31789",
@@ -38232,14 +38277,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the board's lack of power over qualifications and the majority-owner rule for condominiums; the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:28:39-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38248,14 +38293,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f5cbae1236ad9cff4ef3",
@@ -38321,14 +38371,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The 20% default and the in-person-or-by-proxy counting come directly from \u00a7 34-36.1-3.09(a), but the excerpt does not cover non-condominium associations, adjournment, or ballot counting, so those points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:29:00-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38337,14 +38387,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8755c459871cba5a4a51",
@@ -38398,14 +38453,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the notice window, delivery, content, and electronic-meeting rules, but its applicability to non-condominium associations and the nonprofit-act point rely on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:29:27-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38414,14 +38469,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_0e277bbece4abe40d5d4",
@@ -38474,14 +38534,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every statutory claim tracks the supplied \u00a7 34-36.1-3.20 excerpt, and the ten-day interval and written-decision steps are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:29:59-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38490,14 +38550,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1e88a2ddce0fca20160c",
@@ -38552,14 +38617,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Every statutory claim tracks the supplied \u00a7 34-36.1-3.20 excerpt, but the scope of the maximum-fine invalidation clause is unclear and non-condominium applicability is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:30:20-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38568,14 +38633,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_40d4364a1b8ac7722d6c",
@@ -38627,14 +38697,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The standard of care, reliance, and liability statements track \u00a7 7-6-22 directly, and the limits paragraph is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:30:57-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38643,14 +38713,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_95c69d7372ab4a144664",
@@ -38682,8 +38757,8 @@
             "previous_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
             "canonical_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
             "superseded_record_id": "",
-            "recommended_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and an opinion from someone qualified on technical or legal questions.\n\n{ifThenElse(incorporated, \"Under R.I. Gen. Laws \u00a7 7-6-22(c)\u2013(d), we may rely on officers, employees, and board committees we reasonably believe competent. We may also rely on counsel, accountants, and other professionals within their expertise, but not when we know something that makes that reliance unwarranted.\", \"Rhode Island's nonprofit corporation statute (R.I. Gen. Laws \u00a7 7-6-22) offers a sound model. We rely on officers, committees, and professionals we reasonably believe competent, but not when we know something that makes reliance unwarranted.\")} Frame each question clearly enough to get a usable answer.\n\nRecord the information before the board, the alternatives weighed, and the reasons for our choice. Confirm any bidding requirements in our {docs_abbrev}.\n--",
-            "accepted_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and an opinion from someone qualified on technical or legal questions.\n\n{ifThenElse(incorporated, \"Under R.I. Gen. Laws \u00a7 7-6-22(c)\u2013(d), we may rely on officers, employees, and board committees we reasonably believe competent. We may also rely on counsel, accountants, and other professionals within their expertise, but not when we know something that makes that reliance unwarranted.\", \"Rhode Island's nonprofit corporation statute (R.I. Gen. Laws \u00a7 7-6-22) offers a sound model. We rely on officers, committees, and professionals we reasonably believe competent, but not when we know something that makes reliance unwarranted.\")} Frame each question clearly enough to get a usable answer.\n\nRecord the information before the board, the alternatives weighed, and the reasons for our choice. Confirm any bidding requirements in our {docs_abbrev}.\n--",
+            "recommended_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and an opinion from someone qualified on technical or legal questions.\n\n{ifThenElse(incorporated, \"Under R.I. Gen. Laws \u00a7 7-6-22(c)\u2013(d), we may rely on officers, employees, and board committees we reasonably believe competent. We may also rely on counsel, accountants, and other professionals within their expertise, but not when we know something that makes that reliance unwarranted.\", \"Rhode Island's nonprofit corporation statute (R.I. Gen. Laws \u00a7 7-6-22) offers a sound model. We rely on officers, committees, and professionals we reasonably believe competent, but not when we know something that makes reliance unwarranted.\")} Frame each question clearly enough to get a usable answer.\n\nRecord the information before the board, the alternatives weighed, and the reasons for our choice. Confirm any bidding requirements in our {docs_abbrev}.",
+            "accepted_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and an opinion from someone qualified on technical or legal questions.\n\n{ifThenElse(incorporated, \"Under R.I. Gen. Laws \u00a7 7-6-22(c)\u2013(d), we may rely on officers, employees, and board committees we reasonably believe competent. We may also rely on counsel, accountants, and other professionals within their expertise, but not when we know something that makes that reliance unwarranted.\", \"Rhode Island's nonprofit corporation statute (R.I. Gen. Laws \u00a7 7-6-22) offers a sound model. We rely on officers, committees, and professionals we reasonably believe competent, but not when we know something that makes reliance unwarranted.\")} Frame each question clearly enough to get a usable answer.\n\nRecord the information before the board, the alternatives weighed, and the reasons for our choice. Confirm any bidding requirements in our {docs_abbrev}.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 150,
                 "search_terms_reference": [
@@ -38706,14 +38781,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The reliance and good-faith limits track \u00a7 7-6-22(c)\u2013(d) directly, and scaling, bidding, and minutes guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:31:31-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38722,14 +38797,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f8c12645b1993172c42a",
@@ -38784,14 +38864,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The statutory claims track the supplied \u00a7 7-6-26.1 excerpt closely, while the confidentiality and abstention points are framed as practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:32:09-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38800,14 +38880,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_217d88a4c26b92c46bef",
@@ -38870,14 +38955,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The supplied excerpts directly support the indemnification, D&O, care-standard, and claims-against-association points, while the exposure sources and protective steps are best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:32:43-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38886,14 +38971,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_08910ee1102fae878799",
@@ -38948,14 +39038,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The excerpt directly states the elected-versus-declarant-appointed care standards, and the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:33:18-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -38964,14 +39054,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_fb0d77ee95cf03f958fb",
@@ -39032,14 +39127,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports only the electronic-meeting requirements for condominiums; attendance and comment rights are framed as best practice and governing-document matters because the excerpt does not address them.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:33:37-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39048,14 +39143,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_27ab7981455fe34ef224",
@@ -39109,14 +39209,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports the 30-day records-access rule for condominiums, but it does not address minutes' content, drafts, or redaction, so those points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:33:51-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39125,14 +39225,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8ba2a4fbfd09655ab9fc",
@@ -39189,14 +39294,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports the timing, delivery, content, and electronic-meeting rules, but it does not clearly say whether the 10-to-60-day window covers board meetings as well as owner meetings.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:34:15-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39205,14 +39310,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_cfed36f987e9c634809d",
@@ -39243,8 +39353,8 @@
             "previous_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
             "canonical_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
             "superseded_record_id": "",
-            "recommended_text": "{ifThenElse(hasText(assn_type, \"ondo\"), \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings. Under R.I. Gen. Laws \u00a7 34-36.1-3.08(c), our board may hold board meetings and annual or special owner meetings fully or partially by telephone, video conference, or another interactive electronic process, even if our declaration or bylaws say otherwise. The board chooses the platform.\", \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings for condominiums (R.I. Gen. Laws \u00a7 34-36.1-3.08(c)\u2013(d)). That statute does not govern our association directly, but it is a sound model. Before adopting the format, confirm that our {docs_abbrev} and bylaws permit it.\")}\n\nThe statute's key requirements:\n\n- *Two-way communication.* All participants must be able to communicate with each other at the same time, so a view-only webcast does not qualify.\n- *Location.* Any meeting held in a physical location must be in the county where the condominium is located.\n- *Quorum.* Electronic attendance counts toward quorum and voting requirements.\n- *Notice.* In addition to the time, place, and agenda, the notice must identify the remote platform and give all owners the access information they need to participate. For a hybrid meeting, include both the physical location and the access details.\n- *Voting.* Once a quorum is established, directors may vote by email, teleconference, video, or an electronic voting platform. Owners may vote by teleconference, video, an electronic voting platform, or mail-in ballot, as the board determines. Where signatures are required for votes or proxies, owners may submit them electronically.\n\nPlan the mechanics before the meeting rather than during it. Decide how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails. Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nAs best practice, observe two cautions. First, hold executive session on a separate, secure channel that members cannot access. Second, recording creates retention and privacy obligations, so decide deliberately whether to record rather than doing so by default.\n\n--",
-            "accepted_text": "{ifThenElse(hasText(assn_type, \"ondo\"), \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings. Under R.I. Gen. Laws \u00a7 34-36.1-3.08(c), our board may hold board meetings and annual or special owner meetings fully or partially by telephone, video conference, or another interactive electronic process, even if our declaration or bylaws say otherwise. The board chooses the platform.\", \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings for condominiums (R.I. Gen. Laws \u00a7 34-36.1-3.08(c)\u2013(d)). That statute does not govern our association directly, but it is a sound model. Before adopting the format, confirm that our {docs_abbrev} and bylaws permit it.\")}\n\nThe statute's key requirements:\n\n- *Two-way communication.* All participants must be able to communicate with each other at the same time, so a view-only webcast does not qualify.\n- *Location.* Any meeting held in a physical location must be in the county where the condominium is located.\n- *Quorum.* Electronic attendance counts toward quorum and voting requirements.\n- *Notice.* In addition to the time, place, and agenda, the notice must identify the remote platform and give all owners the access information they need to participate. For a hybrid meeting, include both the physical location and the access details.\n- *Voting.* Once a quorum is established, directors may vote by email, teleconference, video, or an electronic voting platform. Owners may vote by teleconference, video, an electronic voting platform, or mail-in ballot, as the board determines. Where signatures are required for votes or proxies, owners may submit them electronically.\n\nPlan the mechanics before the meeting rather than during it. Decide how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails. Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nAs best practice, observe two cautions. First, hold executive session on a separate, secure channel that members cannot access. Second, recording creates retention and privacy obligations, so decide deliberately whether to record rather than doing so by default.\n\n--",
+            "recommended_text": "{ifThenElse(hasText(assn_type, \"ondo\"), \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings. Under R.I. Gen. Laws \u00a7 34-36.1-3.08(c), our board may hold board meetings and annual or special owner meetings fully or partially by telephone, video conference, or another interactive electronic process, even if our declaration or bylaws say otherwise. The board chooses the platform.\", \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings for condominiums (R.I. Gen. Laws \u00a7 34-36.1-3.08(c)\u2013(d)). That statute does not govern our association directly, but it is a sound model. Before adopting the format, confirm that our {docs_abbrev} and bylaws permit it.\")}\n\nThe statute's key requirements:\n\n- *Two-way communication.* All participants must be able to communicate with each other at the same time, so a view-only webcast does not qualify.\n- *Location.* Any meeting held in a physical location must be in the county where the condominium is located.\n- *Quorum.* Electronic attendance counts toward quorum and voting requirements.\n- *Notice.* In addition to the time, place, and agenda, the notice must identify the remote platform and give all owners the access information they need to participate. For a hybrid meeting, include both the physical location and the access details.\n- *Voting.* Once a quorum is established, directors may vote by email, teleconference, video, or an electronic voting platform. Owners may vote by teleconference, video, an electronic voting platform, or mail-in ballot, as the board determines. Where signatures are required for votes or proxies, owners may submit them electronically.\n\nPlan the mechanics before the meeting rather than during it. Decide how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails. Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nAs best practice, observe two cautions. First, hold executive session on a separate, secure channel that members cannot access. Second, recording creates retention and privacy obligations, so decide deliberately whether to record rather than doing so by default.",
+            "accepted_text": "{ifThenElse(hasText(assn_type, \"ondo\"), \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings. Under R.I. Gen. Laws \u00a7 34-36.1-3.08(c), our board may hold board meetings and annual or special owner meetings fully or partially by telephone, video conference, or another interactive electronic process, even if our declaration or bylaws say otherwise. The board chooses the platform.\", \"Rhode Island's Condominium Law expressly authorizes virtual and hybrid meetings for condominiums (R.I. Gen. Laws \u00a7 34-36.1-3.08(c)\u2013(d)). That statute does not govern our association directly, but it is a sound model. Before adopting the format, confirm that our {docs_abbrev} and bylaws permit it.\")}\n\nThe statute's key requirements:\n\n- *Two-way communication.* All participants must be able to communicate with each other at the same time, so a view-only webcast does not qualify.\n- *Location.* Any meeting held in a physical location must be in the county where the condominium is located.\n- *Quorum.* Electronic attendance counts toward quorum and voting requirements.\n- *Notice.* In addition to the time, place, and agenda, the notice must identify the remote platform and give all owners the access information they need to participate. For a hybrid meeting, include both the physical location and the access details.\n- *Voting.* Once a quorum is established, directors may vote by email, teleconference, video, or an electronic voting platform. Owners may vote by teleconference, video, an electronic voting platform, or mail-in ballot, as the board determines. Where signatures are required for votes or proxies, owners may submit them electronically.\n\nPlan the mechanics before the meeting rather than during it. Decide how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails. Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nAs best practice, observe two cautions. First, hold executive session on a separate, secure channel that members cannot access. Second, recording creates retention and privacy obligations, so decide deliberately whether to record rather than doing so by default.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
                 "target_length_words_max": 300,
@@ -39268,14 +39378,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied excerpt of \u00a7 34-36.1-3.08(c)\u2013(d) directly supports each statutory claim, and the planning and cautions are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:34:49-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39284,14 +39394,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_40ca37c758f480b8fa80",
@@ -39345,14 +39460,14 @@
             "ai_self_confidence": 0.82,
             "ai_self_confidence_reason": "Statutory claims track the supplied \u00a7 34-36.1-4.09 excerpt directly; component-level detail and the non-condominium treatment are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:35:10-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39361,14 +39476,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1a97daebce83d052b3e9",
@@ -39421,14 +39541,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports rulemaking authority subject to the declaration and the fine notice-and-hearing requirement, while procedural steps are framed as best practice since the excerpt does not cover them.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:35:32-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39437,14 +39557,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a87e0ea6a7b3682dc1c6",
@@ -39497,14 +39622,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The good-faith and judicial-enforcement statements are directly supported by the excerpt, but the waiver/defense point rests on general practice rather than supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T21:35:45-07:00",
+            "reviewed_at": "2026-10-06T20:12:46-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -39513,14 +39638,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:12:46-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-04T21:35:46-07:00",

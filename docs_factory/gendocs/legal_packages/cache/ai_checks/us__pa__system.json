@@ -93363,8 +93363,8 @@
             "previous_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
             "canonical_text": "Our authority to review exterior modifications comes from our {docs_abbrev} and the architectural rules the board adopts under them. That authority is real, but not unlimited.\n\nBest practice, consistent with CAI guidance and the Uniform Common Interest Ownership Act where adopted:\n\n- Adopt written standards before applying them, and make them available to owners.\n- Use a written application and review procedure with defined decision deadlines.\n- Decide in good faith on the adopted standards, treating similarly situated owners alike.\n- Put denials in writing, state the reasons, and give the owner a chance to be heard or appeal.\n- Record decisions in minutes or a review log so precedent is traceable.\n\nDecisions made without an adopted standard, or standards applied unevenly, invite challenge regardless of the authority our {docs_abbrev} grant. When a request raises a question our standards do not answer, amend the standards prospectively rather than improvise a one-off ruling.",
             "superseded_record_id": "",
-            "recommended_text": "Our authority to review exterior modifications rests on Pennsylvania law, our {docs_abbrev}, and the architectural standards the board adopts under them. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3213, and subject to our declaration, an owner may not change the exterior appearance of a unit, the common elements, or any other part of the condominium without the association's permission. Owners may alter their units in other ways if the work does not impair structural integrity or mechanical systems or lessen support.\", ifThenElse(hasText(assn_type, \"oop\"), \"Pennsylvania's condominium and planned community acts do not govern cooperatives, so our review authority rests entirely on our governing documents.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5213, and subject to our declaration, owners need association permission to change the appearance of common elements or controlled facilities, which are parts of the community the association maintains or regulates. Unless our declaration provides otherwise, owners may change other exterior features of their own units without permission. Our review of those changes therefore depends on our declaration.\"))}\n\nBest practice:\n\n- Adopt written standards before applying them, and share them with owners.\n- Use a written application with decision deadlines.\n- Apply standards consistently and in good faith.\n- Put denials in writing with reasons, and offer a chance to be heard.\n- Log decisions so precedent is traceable.\n\nImprovised or uneven decisions invite challenge. When our standards don't answer a question, amend them for future requests rather than ruling one-off.\n-",
-            "accepted_text": "Our authority to review exterior modifications rests on Pennsylvania law, our {docs_abbrev}, and the architectural standards the board adopts under them. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3213, and subject to our declaration, an owner may not change the exterior appearance of a unit, the common elements, or any other part of the condominium without the association's permission. Owners may alter their units in other ways if the work does not impair structural integrity or mechanical systems or lessen support.\", ifThenElse(hasText(assn_type, \"oop\"), \"Pennsylvania's condominium and planned community acts do not govern cooperatives, so our review authority rests entirely on our governing documents.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5213, and subject to our declaration, owners need association permission to change the appearance of common elements or controlled facilities, which are parts of the community the association maintains or regulates. Unless our declaration provides otherwise, owners may change other exterior features of their own units without permission. Our review of those changes therefore depends on our declaration.\"))}\n\nBest practice:\n\n- Adopt written standards before applying them, and share them with owners.\n- Use a written application with decision deadlines.\n- Apply standards consistently and in good faith.\n- Put denials in writing with reasons, and offer a chance to be heard.\n- Log decisions so precedent is traceable.\n\nImprovised or uneven decisions invite challenge. When our standards don't answer a question, amend them for future requests rather than ruling one-off.\n-",
+            "recommended_text": "Our authority to review exterior modifications rests on Pennsylvania law, our {docs_abbrev}, and the architectural standards the board adopts under them. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3213, and subject to our declaration, an owner may not change the exterior appearance of a unit, the common elements, or any other part of the condominium without the association's permission. Owners may alter their units in other ways if the work does not impair structural integrity or mechanical systems or lessen support.\", ifThenElse(hasText(assn_type, \"oop\"), \"Pennsylvania's condominium and planned community acts do not govern cooperatives, so our review authority rests entirely on our governing documents.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5213, and subject to our declaration, owners need association permission to change the appearance of common elements or controlled facilities, which are parts of the community the association maintains or regulates. Unless our declaration provides otherwise, owners may change other exterior features of their own units without permission. Our review of those changes therefore depends on our declaration.\"))}\n\nBest practice:\n\n- Adopt written standards before applying them, and share them with owners.\n- Use a written application with decision deadlines.\n- Apply standards consistently and in good faith.\n- Put denials in writing with reasons, and offer a chance to be heard.\n- Log decisions so precedent is traceable.\n\nImprovised or uneven decisions invite challenge. When our standards don't answer a question, amend them for future requests rather than ruling one-off.",
+            "accepted_text": "Our authority to review exterior modifications rests on Pennsylvania law, our {docs_abbrev}, and the architectural standards the board adopts under them. {ifThenElse(hasText(assn_type, \"ondo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3213, and subject to our declaration, an owner may not change the exterior appearance of a unit, the common elements, or any other part of the condominium without the association's permission. Owners may alter their units in other ways if the work does not impair structural integrity or mechanical systems or lessen support.\", ifThenElse(hasText(assn_type, \"oop\"), \"Pennsylvania's condominium and planned community acts do not govern cooperatives, so our review authority rests entirely on our governing documents.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5213, and subject to our declaration, owners need association permission to change the appearance of common elements or controlled facilities, which are parts of the community the association maintains or regulates. Unless our declaration provides otherwise, owners may change other exterior features of their own units without permission. Our review of those changes therefore depends on our declaration.\"))}\n\nBest practice:\n\n- Adopt written standards before applying them, and share them with owners.\n- Use a written application with decision deadlines.\n- Apply standards consistently and in good faith.\n- Put denials in writing with reasons, and offer a chance to be heard.\n- Log decisions so precedent is traceable.\n\nImprovised or uneven decisions invite challenge. When our standards don't answer a question, amend them for future requests rather than ruling one-off.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 150,
                 "search_terms_reference": [
@@ -93385,14 +93385,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Statutory claims track \u00a7\u00a7 3213 and 5213 directly, but the controlled-facility definition and the cooperative carve-out rely on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:22:42-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93401,14 +93401,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c4b1215f02869c8e872d",
@@ -93469,14 +93474,14 @@
             "ai_self_confidence": 0.68,
             "ai_self_confidence_reason": "Budget, allocation, and declarant points track the \u00a7 5314 excerpt directly, but the excerpt does not address notice delivery and applies only to planned communities, not condominiums.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:23:07-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93485,14 +93490,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_2c85d71fcb9175244dc4",
@@ -93561,8 +93571,8 @@
             "previous_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
             "canonical_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
             "superseded_record_id": "",
-            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.\n-",
-            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.\n-",
+            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
+            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
             "adaptive_topic_parameters": {
                 "must_include": [
                     "any regular dues increase limits, considering both statutes and governing documents"
@@ -93590,14 +93600,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "Excerpts support the planned-community and cooperative budget and allocation rules, but no condominium \u00a7 3314 or \u00a7 4303(c) text was supplied, and the absence of a statutory cap is inferred from the excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:23:35-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93606,14 +93616,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6195af166c18fe5ab9db",
@@ -93673,14 +93688,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "Allocation and interest rules come directly from the \u00a7 5314 excerpt, but the absence of a statutory cap is inferred from that single section, and the condominium-act parallel relies on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:23:59-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93689,14 +93704,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4857202adf45dae7d5cd",
@@ -93738,8 +93758,8 @@
             "previous_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
             "canonical_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
             "superseded_record_id": "",
-            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(hasText(assn_type, \"Cooperative\"), \"Pennsylvania's Real Estate Cooperative Act (68 Pa.C.S. \u00a7 4301) requires our association to be organized as a profit or nonprofit corporation, trust, trustee, or partnership. Its membership consists exclusively of all proprietary lessees.\", ifThenElse(hasText(assn_type, \"Condo\"), \"Our declaration and bylaws define how our association is organized and who its members are.\", \"Pennsylvania's Uniform Planned Community Act (68 Pa.C.S. \u00a7 5301) requires our association to be organized as a profit or nonprofit corporation or as an unincorporated association. Every unit owner is automatically a member, and only unit owners may be members.\"))} We are {ifThenElse(incorporated, \"incorporated, so Pennsylvania corporation law also shapes how we operate\", \"unincorporated, so our governing documents and applicable Pennsylvania law define how we operate\")}.\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. Each director should place the association's interests ahead of personal preferences.\n\nAs best practice, we {ifThen(incorporated, \"keep corporate filings current, \")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.\n-",
-            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(hasText(assn_type, \"Cooperative\"), \"Pennsylvania's Real Estate Cooperative Act (68 Pa.C.S. \u00a7 4301) requires our association to be organized as a profit or nonprofit corporation, trust, trustee, or partnership. Its membership consists exclusively of all proprietary lessees.\", ifThenElse(hasText(assn_type, \"Condo\"), \"Our declaration and bylaws define how our association is organized and who its members are.\", \"Pennsylvania's Uniform Planned Community Act (68 Pa.C.S. \u00a7 5301) requires our association to be organized as a profit or nonprofit corporation or as an unincorporated association. Every unit owner is automatically a member, and only unit owners may be members.\"))} We are {ifThenElse(incorporated, \"incorporated, so Pennsylvania corporation law also shapes how we operate\", \"unincorporated, so our governing documents and applicable Pennsylvania law define how we operate\")}.\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. Each director should place the association's interests ahead of personal preferences.\n\nAs best practice, we {ifThen(incorporated, \"keep corporate filings current, \")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.\n-",
+            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(hasText(assn_type, \"Cooperative\"), \"Pennsylvania's Real Estate Cooperative Act (68 Pa.C.S. \u00a7 4301) requires our association to be organized as a profit or nonprofit corporation, trust, trustee, or partnership. Its membership consists exclusively of all proprietary lessees.\", ifThenElse(hasText(assn_type, \"Condo\"), \"Our declaration and bylaws define how our association is organized and who its members are.\", \"Pennsylvania's Uniform Planned Community Act (68 Pa.C.S. \u00a7 5301) requires our association to be organized as a profit or nonprofit corporation or as an unincorporated association. Every unit owner is automatically a member, and only unit owners may be members.\"))} We are {ifThenElse(incorporated, \"incorporated, so Pennsylvania corporation law also shapes how we operate\", \"unincorporated, so our governing documents and applicable Pennsylvania law define how we operate\")}.\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. Each director should place the association's interests ahead of personal preferences.\n\nAs best practice, we {ifThen(incorporated, \"keep corporate filings current, \")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.",
+            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(hasText(assn_type, \"Cooperative\"), \"Pennsylvania's Real Estate Cooperative Act (68 Pa.C.S. \u00a7 4301) requires our association to be organized as a profit or nonprofit corporation, trust, trustee, or partnership. Its membership consists exclusively of all proprietary lessees.\", ifThenElse(hasText(assn_type, \"Condo\"), \"Our declaration and bylaws define how our association is organized and who its members are.\", \"Pennsylvania's Uniform Planned Community Act (68 Pa.C.S. \u00a7 5301) requires our association to be organized as a profit or nonprofit corporation or as an unincorporated association. Every unit owner is automatically a member, and only unit owners may be members.\"))} We are {ifThenElse(incorporated, \"incorporated, so Pennsylvania corporation law also shapes how we operate\", \"unincorporated, so our governing documents and applicable Pennsylvania law define how we operate\")}.\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. Each director should place the association's interests ahead of personal preferences.\n\nAs best practice, we {ifThen(incorporated, \"keep corporate filings current, \")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
                 "target_length_words_max": 150,
@@ -93765,14 +93785,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Cooperative and planned-community claims track \u00a7\u00a7 4301 and 5301 directly, but no condominium excerpt was supplied, so that branch stays general.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:24:34-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93781,14 +93801,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f57198be1c30d4b03364",
@@ -93862,14 +93887,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpts directly support declaration-over-bylaws precedence, but the placement of the articles of incorporation and operating rules comes from general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:25:04-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93878,14 +93903,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_de61c09c69c8c5617208",
@@ -93939,14 +93969,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The \u00a7 5302 excerpt directly supports the subject-to-declaration and notice-and-hearing claims, but the governing statute for non-planned-community types was not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:25:33-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -93955,14 +93985,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bb8e5efe3299ae556a5d",
@@ -94017,14 +94052,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "All mandatory claims track \u00a7 5316 directly. Other disclosures are framed as best practice, and applicability to non-planned-community association types is unconfirmed.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:26:00-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94033,14 +94068,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b38798f0cee5a67e7f6c",
@@ -94096,8 +94136,8 @@
             "previous_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
             "canonical_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
             "superseded_record_id": "",
-            "recommended_text": "When an owner sells, Pennsylvania law puts the disclosure duty on the seller, but the seller depends on us to meet it. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3407\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4409\", \"68 Pa.C.S. \u00a7 5407\"))}, the selling owner must give the buyer certain documents before the sales contract is signed, or otherwise before the sale closes. These are copies of our declaration (other than plats and plans), bylaws, and rules, plus a resale certificate. *Within ten days after the owner's request*, we must furnish the certificate and the documents the owner needs to comply.\n\nThe certificate must include, among other items:\n\n- The monthly common expense assessment, any unpaid common expense or special assessment currently due from the seller, and any surplus fund credits for the unit\n- Any other fees owners pay\n- Capital expenditures {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"anticipated\", \"proposed\")} for the current and next two fiscal years\n- Reserves for capital expenditures, including any portions designated for specific projects\n- The most recent balance sheet and income and expense statement, and the current operating budget\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Any unsatisfied judgments against us and the status of pending suits in which we are a defendant\", \"Any judgments against us and the status of pending suits to which we are a party\")}\n- Insurance coverage provided for owners' benefit\n- Whether the board knows of alterations or improvements to the unit or its limited common elements that violate the declaration\n- Whether the board knows of violations of governmental requirements or of hazardous conditions affecting the unit, its limited common elements, or the rest of the community\n- Any right of first refusal or other restraint on resale, the remaining term of any leasehold, whether the declaration provides for cumulative or class voting, any pending termination agreement, and our master-association status\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"The latest statement of cooperative real estate taxes and mortgage or other interest allocated to the interest being sold, and any declaration restrictions on what the seller may receive on sale, condemnation, casualty loss, or termination\", \"Which units, if any, may be owned in time-share estates, and the maximum number allowed\")}\n\nThe stakes are real. A buyer is not liable for any unpaid assessment or fee greater than the amount our certificate states, so an understated balance can cost us money we cannot later collect from the new owner. The seller is also not liable to the buyer for errors we supply or for our failure or delay in delivering the certificate. That leaves the responsibility with us.\n\nTo make the process repeatable:\n\n- Name one recipient for resale requests and date-stamp each request on arrival.\n- Keep a standing document set, and refresh it whenever the budget, rules, reserves, or insurance change.\n- Verify the assessment balance and any violation entries against current records before every release.\n- Log what was delivered, to whom, and when.\n\nAs a matter of good practice, set any preparation fee by board policy, disclose it in advance, and itemize it. Confirm with counsel what we may charge. Consult counsel before responding when litigation is pending or a violation affecting the unit is unresolved.\n\n-",
-            "accepted_text": "When an owner sells, Pennsylvania law puts the disclosure duty on the seller, but the seller depends on us to meet it. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3407\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4409\", \"68 Pa.C.S. \u00a7 5407\"))}, the selling owner must give the buyer certain documents before the sales contract is signed, or otherwise before the sale closes. These are copies of our declaration (other than plats and plans), bylaws, and rules, plus a resale certificate. *Within ten days after the owner's request*, we must furnish the certificate and the documents the owner needs to comply.\n\nThe certificate must include, among other items:\n\n- The monthly common expense assessment, any unpaid common expense or special assessment currently due from the seller, and any surplus fund credits for the unit\n- Any other fees owners pay\n- Capital expenditures {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"anticipated\", \"proposed\")} for the current and next two fiscal years\n- Reserves for capital expenditures, including any portions designated for specific projects\n- The most recent balance sheet and income and expense statement, and the current operating budget\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Any unsatisfied judgments against us and the status of pending suits in which we are a defendant\", \"Any judgments against us and the status of pending suits to which we are a party\")}\n- Insurance coverage provided for owners' benefit\n- Whether the board knows of alterations or improvements to the unit or its limited common elements that violate the declaration\n- Whether the board knows of violations of governmental requirements or of hazardous conditions affecting the unit, its limited common elements, or the rest of the community\n- Any right of first refusal or other restraint on resale, the remaining term of any leasehold, whether the declaration provides for cumulative or class voting, any pending termination agreement, and our master-association status\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"The latest statement of cooperative real estate taxes and mortgage or other interest allocated to the interest being sold, and any declaration restrictions on what the seller may receive on sale, condemnation, casualty loss, or termination\", \"Which units, if any, may be owned in time-share estates, and the maximum number allowed\")}\n\nThe stakes are real. A buyer is not liable for any unpaid assessment or fee greater than the amount our certificate states, so an understated balance can cost us money we cannot later collect from the new owner. The seller is also not liable to the buyer for errors we supply or for our failure or delay in delivering the certificate. That leaves the responsibility with us.\n\nTo make the process repeatable:\n\n- Name one recipient for resale requests and date-stamp each request on arrival.\n- Keep a standing document set, and refresh it whenever the budget, rules, reserves, or insurance change.\n- Verify the assessment balance and any violation entries against current records before every release.\n- Log what was delivered, to whom, and when.\n\nAs a matter of good practice, set any preparation fee by board policy, disclose it in advance, and itemize it. Confirm with counsel what we may charge. Consult counsel before responding when litigation is pending or a violation affecting the unit is unresolved.\n\n-",
+            "recommended_text": "When an owner sells, Pennsylvania law puts the disclosure duty on the seller, but the seller depends on us to meet it. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3407\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4409\", \"68 Pa.C.S. \u00a7 5407\"))}, the selling owner must give the buyer certain documents before the sales contract is signed, or otherwise before the sale closes. These are copies of our declaration (other than plats and plans), bylaws, and rules, plus a resale certificate. *Within ten days after the owner's request*, we must furnish the certificate and the documents the owner needs to comply.\n\nThe certificate must include, among other items:\n\n- The monthly common expense assessment, any unpaid common expense or special assessment currently due from the seller, and any surplus fund credits for the unit\n- Any other fees owners pay\n- Capital expenditures {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"anticipated\", \"proposed\")} for the current and next two fiscal years\n- Reserves for capital expenditures, including any portions designated for specific projects\n- The most recent balance sheet and income and expense statement, and the current operating budget\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Any unsatisfied judgments against us and the status of pending suits in which we are a defendant\", \"Any judgments against us and the status of pending suits to which we are a party\")}\n- Insurance coverage provided for owners' benefit\n- Whether the board knows of alterations or improvements to the unit or its limited common elements that violate the declaration\n- Whether the board knows of violations of governmental requirements or of hazardous conditions affecting the unit, its limited common elements, or the rest of the community\n- Any right of first refusal or other restraint on resale, the remaining term of any leasehold, whether the declaration provides for cumulative or class voting, any pending termination agreement, and our master-association status\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"The latest statement of cooperative real estate taxes and mortgage or other interest allocated to the interest being sold, and any declaration restrictions on what the seller may receive on sale, condemnation, casualty loss, or termination\", \"Which units, if any, may be owned in time-share estates, and the maximum number allowed\")}\n\nThe stakes are real. A buyer is not liable for any unpaid assessment or fee greater than the amount our certificate states, so an understated balance can cost us money we cannot later collect from the new owner. The seller is also not liable to the buyer for errors we supply or for our failure or delay in delivering the certificate. That leaves the responsibility with us.\n\nTo make the process repeatable:\n\n- Name one recipient for resale requests and date-stamp each request on arrival.\n- Keep a standing document set, and refresh it whenever the budget, rules, reserves, or insurance change.\n- Verify the assessment balance and any violation entries against current records before every release.\n- Log what was delivered, to whom, and when.\n\nAs a matter of good practice, set any preparation fee by board policy, disclose it in advance, and itemize it. Confirm with counsel what we may charge. Consult counsel before responding when litigation is pending or a violation affecting the unit is unresolved.",
+            "accepted_text": "When an owner sells, Pennsylvania law puts the disclosure duty on the seller, but the seller depends on us to meet it. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3407\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4409\", \"68 Pa.C.S. \u00a7 5407\"))}, the selling owner must give the buyer certain documents before the sales contract is signed, or otherwise before the sale closes. These are copies of our declaration (other than plats and plans), bylaws, and rules, plus a resale certificate. *Within ten days after the owner's request*, we must furnish the certificate and the documents the owner needs to comply.\n\nThe certificate must include, among other items:\n\n- The monthly common expense assessment, any unpaid common expense or special assessment currently due from the seller, and any surplus fund credits for the unit\n- Any other fees owners pay\n- Capital expenditures {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"anticipated\", \"proposed\")} for the current and next two fiscal years\n- Reserves for capital expenditures, including any portions designated for specific projects\n- The most recent balance sheet and income and expense statement, and the current operating budget\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Any unsatisfied judgments against us and the status of pending suits in which we are a defendant\", \"Any judgments against us and the status of pending suits to which we are a party\")}\n- Insurance coverage provided for owners' benefit\n- Whether the board knows of alterations or improvements to the unit or its limited common elements that violate the declaration\n- Whether the board knows of violations of governmental requirements or of hazardous conditions affecting the unit, its limited common elements, or the rest of the community\n- Any right of first refusal or other restraint on resale, the remaining term of any leasehold, whether the declaration provides for cumulative or class voting, any pending termination agreement, and our master-association status\n- {ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"The latest statement of cooperative real estate taxes and mortgage or other interest allocated to the interest being sold, and any declaration restrictions on what the seller may receive on sale, condemnation, casualty loss, or termination\", \"Which units, if any, may be owned in time-share estates, and the maximum number allowed\")}\n\nThe stakes are real. A buyer is not liable for any unpaid assessment or fee greater than the amount our certificate states, so an understated balance can cost us money we cannot later collect from the new owner. The seller is also not liable to the buyer for errors we supply or for our failure or delay in delivering the certificate. That leaves the responsibility with us.\n\nTo make the process repeatable:\n\n- Name one recipient for resale requests and date-stamp each request on arrival.\n- Keep a standing document set, and refresh it whenever the budget, rules, reserves, or insurance change.\n- Verify the assessment balance and any violation entries against current records before every release.\n- Log what was delivered, to whom, and when.\n\nAs a matter of good practice, set any preparation fee by board policy, disclose it in advance, and itemize it. Confirm with counsel what we may charge. Consult counsel before responding when litigation is pending or a violation affecting the unit is unresolved.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 500,
                 "search_terms_reference": [
@@ -94121,14 +94161,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Contents, ten-day deadline, and liability rules come directly from the supplied \u00a7\u00a7 3407, 4409, and 5407 excerpts; fee guidance is framed as best practice because the excerpts do not address fees.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:26:37-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94137,14 +94177,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_748d21fc94cb68fbecc5",
@@ -94197,14 +94242,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Methods, proxy, co-owner, lessee, and association-unit rules track the \u00a7 5310 excerpt directly, but the absentee-ballot attendance rule was truncated and the condominium and nonprofit-law references rely on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:27:11-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94213,14 +94258,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e15a5d61d0513c5b83b0",
@@ -94272,14 +94322,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "\u00a7 5306 directly supports the bylaw-content and amendment points, but condominium and cooperative branches rest on best practice rather than supplied excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:27:36-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94288,14 +94338,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c0f257f5883dd43dcc5e",
@@ -94348,14 +94403,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The supplied excerpt covers only master-association voting rights, not inspector qualifications or duties, so most guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:27:51-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94364,14 +94419,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_5b4d60237b7f472268ba",
@@ -94413,8 +94473,8 @@
             "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
             "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
             "superseded_record_id": "",
-            "recommended_text": "Quorum is the minimum share of voting power that must be represented before our members can act, whether they are electing directors or voting on any other owner matter. Without a quorum, actions taken at the meeting are open to challenge.\n\nUnder {ifThenElse(hasText(assn_type, \"oop\"), \"68 Pa.C.S. \u00a7 4309\", ifThenElse(hasText(assn_type, \"ondo\"), \"Pennsylvania's Uniform Condominium Act\", \"68 Pa.C.S. \u00a7 5309\"))}, a quorum is present at a meeting of our members when owners entitled to cast 20% of the votes for electing the board are present in person or by proxy *at the beginning* of the meeting. Our bylaws can change that percentage, either raising it or lowering it to no less than 10%. The bylaws figure controls if they set one.\n\nTwo practical points follow:\n\n- *Quorum is fixed at the opening.* Once we establish it, it holds for the whole meeting, even if owners leave before the director election or a later vote.\n- *Proxies count.* Collecting proxies before the meeting is the most dependable way to reach quorum.\n\nFor example, if each of our {num_homes} homes carries one vote, the 20% default would require {ceil(num_homes * 0.2)} votes represented when the meeting opens.\n\nAs a best practice, decide ahead of time whether absentee or electronic ballots count toward quorum under our {docs_abbrev} and voting procedures. Announce that decision in the meeting notice so owners know how to be counted.\n\nPlan for falling short. If we fail to reach a quorum at two subsequent meetings, the law allows us to use the alternative quorum provisions of 15 Pa.C.S. \u00a7 5756(b), part of the Nonprofit Corporation Law, unless our declaration or bylaws provide otherwise. Map out that path, including the notice owners will receive for any reconvened meeting, before calling the first meeting rather than improvising in front of the membership.\n\nFinally, record in the minutes how many votes were present in person and by proxy at the opening, the percentage that represents, and the threshold we applied. If an election or vote is later questioned, that entry is often what settles it.\n\n-",
-            "accepted_text": "Quorum is the minimum share of voting power that must be represented before our members can act, whether they are electing directors or voting on any other owner matter. Without a quorum, actions taken at the meeting are open to challenge.\n\nUnder {ifThenElse(hasText(assn_type, \"oop\"), \"68 Pa.C.S. \u00a7 4309\", ifThenElse(hasText(assn_type, \"ondo\"), \"Pennsylvania's Uniform Condominium Act\", \"68 Pa.C.S. \u00a7 5309\"))}, a quorum is present at a meeting of our members when owners entitled to cast 20% of the votes for electing the board are present in person or by proxy *at the beginning* of the meeting. Our bylaws can change that percentage, either raising it or lowering it to no less than 10%. The bylaws figure controls if they set one.\n\nTwo practical points follow:\n\n- *Quorum is fixed at the opening.* Once we establish it, it holds for the whole meeting, even if owners leave before the director election or a later vote.\n- *Proxies count.* Collecting proxies before the meeting is the most dependable way to reach quorum.\n\nFor example, if each of our {num_homes} homes carries one vote, the 20% default would require {ceil(num_homes * 0.2)} votes represented when the meeting opens.\n\nAs a best practice, decide ahead of time whether absentee or electronic ballots count toward quorum under our {docs_abbrev} and voting procedures. Announce that decision in the meeting notice so owners know how to be counted.\n\nPlan for falling short. If we fail to reach a quorum at two subsequent meetings, the law allows us to use the alternative quorum provisions of 15 Pa.C.S. \u00a7 5756(b), part of the Nonprofit Corporation Law, unless our declaration or bylaws provide otherwise. Map out that path, including the notice owners will receive for any reconvened meeting, before calling the first meeting rather than improvising in front of the membership.\n\nFinally, record in the minutes how many votes were present in person and by proxy at the opening, the percentage that represents, and the threshold we applied. If an election or vote is later questioned, that entry is often what settles it.\n\n-",
+            "recommended_text": "Quorum is the minimum share of voting power that must be represented before our members can act, whether they are electing directors or voting on any other owner matter. Without a quorum, actions taken at the meeting are open to challenge.\n\nUnder {ifThenElse(hasText(assn_type, \"oop\"), \"68 Pa.C.S. \u00a7 4309\", ifThenElse(hasText(assn_type, \"ondo\"), \"Pennsylvania's Uniform Condominium Act\", \"68 Pa.C.S. \u00a7 5309\"))}, a quorum is present at a meeting of our members when owners entitled to cast 20% of the votes for electing the board are present in person or by proxy *at the beginning* of the meeting. Our bylaws can change that percentage, either raising it or lowering it to no less than 10%. The bylaws figure controls if they set one.\n\nTwo practical points follow:\n\n- *Quorum is fixed at the opening.* Once we establish it, it holds for the whole meeting, even if owners leave before the director election or a later vote.\n- *Proxies count.* Collecting proxies before the meeting is the most dependable way to reach quorum.\n\nFor example, if each of our {num_homes} homes carries one vote, the 20% default would require {ceil(num_homes * 0.2)} votes represented when the meeting opens.\n\nAs a best practice, decide ahead of time whether absentee or electronic ballots count toward quorum under our {docs_abbrev} and voting procedures. Announce that decision in the meeting notice so owners know how to be counted.\n\nPlan for falling short. If we fail to reach a quorum at two subsequent meetings, the law allows us to use the alternative quorum provisions of 15 Pa.C.S. \u00a7 5756(b), part of the Nonprofit Corporation Law, unless our declaration or bylaws provide otherwise. Map out that path, including the notice owners will receive for any reconvened meeting, before calling the first meeting rather than improvising in front of the membership.\n\nFinally, record in the minutes how many votes were present in person and by proxy at the opening, the percentage that represents, and the threshold we applied. If an election or vote is later questioned, that entry is often what settles it.",
+            "accepted_text": "Quorum is the minimum share of voting power that must be represented before our members can act, whether they are electing directors or voting on any other owner matter. Without a quorum, actions taken at the meeting are open to challenge.\n\nUnder {ifThenElse(hasText(assn_type, \"oop\"), \"68 Pa.C.S. \u00a7 4309\", ifThenElse(hasText(assn_type, \"ondo\"), \"Pennsylvania's Uniform Condominium Act\", \"68 Pa.C.S. \u00a7 5309\"))}, a quorum is present at a meeting of our members when owners entitled to cast 20% of the votes for electing the board are present in person or by proxy *at the beginning* of the meeting. Our bylaws can change that percentage, either raising it or lowering it to no less than 10%. The bylaws figure controls if they set one.\n\nTwo practical points follow:\n\n- *Quorum is fixed at the opening.* Once we establish it, it holds for the whole meeting, even if owners leave before the director election or a later vote.\n- *Proxies count.* Collecting proxies before the meeting is the most dependable way to reach quorum.\n\nFor example, if each of our {num_homes} homes carries one vote, the 20% default would require {ceil(num_homes * 0.2)} votes represented when the meeting opens.\n\nAs a best practice, decide ahead of time whether absentee or electronic ballots count toward quorum under our {docs_abbrev} and voting procedures. Announce that decision in the meeting notice so owners know how to be counted.\n\nPlan for falling short. If we fail to reach a quorum at two subsequent meetings, the law allows us to use the alternative quorum provisions of 15 Pa.C.S. \u00a7 5756(b), part of the Nonprofit Corporation Law, unless our declaration or bylaws provide otherwise. Map out that path, including the notice owners will receive for any reconvened meeting, before calling the first meeting rather than improvising in front of the membership.\n\nFinally, record in the minutes how many votes were present in person and by proxy at the opening, the percentage that represents, and the threshold we applied. If an election or vote is later questioned, that entry is often what settles it.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
                 "must_include": [
@@ -94448,14 +94508,14 @@
             "ai_self_confidence": 0.68,
             "ai_self_confidence_reason": "The cooperative and planned-community rules are directly supported by \u00a7\u00a7 4309 and 5309, but the condominium branch and the ballot-counting guidance go beyond the supplied excerpts.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:28:27-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94464,14 +94524,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_0d0ffe566204f5049e28",
@@ -94529,8 +94594,8 @@
             "previous_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "canonical_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "superseded_record_id": "",
-            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from our annual meeting in {month_annual_meeting} and build a written timeline covering:\n\n- the call for candidates\n- the nomination deadline\n- candidate statements\n- any candidate forum\n- ballot preparation and distribution\n- the return deadline\n- the count\n- announcement of results\n- record retention\n\nSome dates are fixed by law or by our governing documents rather than by convenience. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3308\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4308\", \"68 Pa.C.S. \u00a7 5308\"))}, notice of every association meeting must go out *not less than 10 nor more than 60 days* before the meeting. The officer named in our bylaws is responsible for sending it.\n\nNotice may be hand delivered or sent by prepaid U.S. mail to the mailing address of each {dwelling_type}, or to another address the owner has designated in writing. Electronic notice is allowed only for owners who have agreed in writing to receive it, or where our bylaws permit it. The notice must state the time, place, and agenda items. That includes the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment changes, and any proposal to remove a director or officer where owner approval is required.\n\nContested races add another fixed date. If there are more candidates than open board seats and any candidate asks, we must hold a special session at least seven days before the election so owners can meet each candidate. Every candidate gets equal time to speak. Set the nomination deadline early enough to learn whether a session may be requested and to schedule and announce it.\n\nOur bylaws may add their own deadlines, such as a nomination period, a ballot return date, or a longer notice window. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm any meeting-notice rules under Pennsylvania nonprofit corporation law. \")}Where requirements differ, follow the more demanding one, and treat every mandatory date as immovable.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a defective notice can cast doubt on the whole election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list, mailing addresses, and written electronic-notice consents before anything is sent.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nRecheck the statute and our bylaws each cycle, since both can be amended. Keep the completed timeline, notices, and mailing records with our election records as evidence that each step happened on time. If we record the meeting, the presiding officer must announce the recording at the start, and we must keep the recording available to owners for at least six months.\n\n-",
-            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from our annual meeting in {month_annual_meeting} and build a written timeline covering:\n\n- the call for candidates\n- the nomination deadline\n- candidate statements\n- any candidate forum\n- ballot preparation and distribution\n- the return deadline\n- the count\n- announcement of results\n- record retention\n\nSome dates are fixed by law or by our governing documents rather than by convenience. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3308\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4308\", \"68 Pa.C.S. \u00a7 5308\"))}, notice of every association meeting must go out *not less than 10 nor more than 60 days* before the meeting. The officer named in our bylaws is responsible for sending it.\n\nNotice may be hand delivered or sent by prepaid U.S. mail to the mailing address of each {dwelling_type}, or to another address the owner has designated in writing. Electronic notice is allowed only for owners who have agreed in writing to receive it, or where our bylaws permit it. The notice must state the time, place, and agenda items. That includes the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment changes, and any proposal to remove a director or officer where owner approval is required.\n\nContested races add another fixed date. If there are more candidates than open board seats and any candidate asks, we must hold a special session at least seven days before the election so owners can meet each candidate. Every candidate gets equal time to speak. Set the nomination deadline early enough to learn whether a session may be requested and to schedule and announce it.\n\nOur bylaws may add their own deadlines, such as a nomination period, a ballot return date, or a longer notice window. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm any meeting-notice rules under Pennsylvania nonprofit corporation law. \")}Where requirements differ, follow the more demanding one, and treat every mandatory date as immovable.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a defective notice can cast doubt on the whole election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list, mailing addresses, and written electronic-notice consents before anything is sent.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nRecheck the statute and our bylaws each cycle, since both can be amended. Keep the completed timeline, notices, and mailing records with our election records as evidence that each step happened on time. If we record the meeting, the presiding officer must announce the recording at the start, and we must keep the recording available to owners for at least six months.\n\n-",
+            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from our annual meeting in {month_annual_meeting} and build a written timeline covering:\n\n- the call for candidates\n- the nomination deadline\n- candidate statements\n- any candidate forum\n- ballot preparation and distribution\n- the return deadline\n- the count\n- announcement of results\n- record retention\n\nSome dates are fixed by law or by our governing documents rather than by convenience. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3308\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4308\", \"68 Pa.C.S. \u00a7 5308\"))}, notice of every association meeting must go out *not less than 10 nor more than 60 days* before the meeting. The officer named in our bylaws is responsible for sending it.\n\nNotice may be hand delivered or sent by prepaid U.S. mail to the mailing address of each {dwelling_type}, or to another address the owner has designated in writing. Electronic notice is allowed only for owners who have agreed in writing to receive it, or where our bylaws permit it. The notice must state the time, place, and agenda items. That includes the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment changes, and any proposal to remove a director or officer where owner approval is required.\n\nContested races add another fixed date. If there are more candidates than open board seats and any candidate asks, we must hold a special session at least seven days before the election so owners can meet each candidate. Every candidate gets equal time to speak. Set the nomination deadline early enough to learn whether a session may be requested and to schedule and announce it.\n\nOur bylaws may add their own deadlines, such as a nomination period, a ballot return date, or a longer notice window. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm any meeting-notice rules under Pennsylvania nonprofit corporation law. \")}Where requirements differ, follow the more demanding one, and treat every mandatory date as immovable.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a defective notice can cast doubt on the whole election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list, mailing addresses, and written electronic-notice consents before anything is sent.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nRecheck the statute and our bylaws each cycle, since both can be amended. Keep the completed timeline, notices, and mailing records with our election records as evidence that each step happened on time. If we record the meeting, the presiding officer must announce the recording at the start, and we must keep the recording available to owners for at least six months.",
+            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from our annual meeting in {month_annual_meeting} and build a written timeline covering:\n\n- the call for candidates\n- the nomination deadline\n- candidate statements\n- any candidate forum\n- ballot preparation and distribution\n- the return deadline\n- the count\n- announcement of results\n- record retention\n\nSome dates are fixed by law or by our governing documents rather than by convenience. Under {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"68 Pa.C.S. \u00a7 3308\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"68 Pa.C.S. \u00a7 4308\", \"68 Pa.C.S. \u00a7 5308\"))}, notice of every association meeting must go out *not less than 10 nor more than 60 days* before the meeting. The officer named in our bylaws is responsible for sending it.\n\nNotice may be hand delivered or sent by prepaid U.S. mail to the mailing address of each {dwelling_type}, or to another address the owner has designated in writing. Electronic notice is allowed only for owners who have agreed in writing to receive it, or where our bylaws permit it. The notice must state the time, place, and agenda items. That includes the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment changes, and any proposal to remove a director or officer where owner approval is required.\n\nContested races add another fixed date. If there are more candidates than open board seats and any candidate asks, we must hold a special session at least seven days before the election so owners can meet each candidate. Every candidate gets equal time to speak. Set the nomination deadline early enough to learn whether a session may be requested and to schedule and announce it.\n\nOur bylaws may add their own deadlines, such as a nomination period, a ballot return date, or a longer notice window. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, also confirm any meeting-notice rules under Pennsylvania nonprofit corporation law. \")}Where requirements differ, follow the more demanding one, and treat every mandatory date as immovable.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a defective notice can cast doubt on the whole election. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list, mailing addresses, and written electronic-notice consents before anything is sent.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nRecheck the statute and our bylaws each cycle, since both can be amended. Keep the completed timeline, notices, and mailing records with our election records as evidence that each step happened on time. If we record the meeting, the presiding officer must announce the recording at the start, and we must keep the recording available to owners for at least six months.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "first notice of election",
@@ -94550,14 +94615,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Notice window, delivery methods, agenda contents, candidate session, and recording rules come directly from \u00a7\u00a7 3308/4308/5308; the nonprofit-law reference is framed only as a check.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:28:53-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94566,14 +94631,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6373ce8eff7f58956a46",
@@ -94680,14 +94750,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The supplied excerpts directly support the condominium and planned-community claims, but \u00a7 4322's cooperative text was only referenced and not provided.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:29:21-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94696,14 +94766,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7ad0954f3f88953de4f3",
@@ -94749,8 +94824,8 @@
             "previous_text": "Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process: notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\nThe notice should state the specific conduct alleged, the provision it violates, the action under consideration, and the date, time, and place of the hearing, delivered far enough in advance for the member to prepare. Many states set that interval by statute; where ours does, the statutory period is a floor rather than a target.\n\nAt the hearing, let the member speak and present evidence, and decide on what is actually before the board rather than on recollection or prior complaints. Communicate the decision in writing within whatever period applies, and record it while protecting the member's privacy.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Confirm the current notice, hearing, decision, and appeal requirements in {state}, and read them alongside our {docs_abbrev}, which may demand more.",
             "canonical_text": "Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process: notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.\n\nThe notice should state the specific conduct alleged, the provision it violates, the action under consideration, and the date, time, and place of the hearing, delivered far enough in advance for the member to prepare. Many states set that interval by statute; where ours does, the statutory period is a floor rather than a target.\n\nAt the hearing, let the member speak and present evidence, and decide on what is actually before the board rather than on recollection or prior complaints. Communicate the decision in writing within whatever period applies, and record it while protecting the member's privacy.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Confirm the current notice, hearing, decision, and appeal requirements in {state}, and read them alongside our {docs_abbrev}, which may demand more.",
             "superseded_record_id": "",
-            "recommended_text": "Pennsylvania law allows our association to levy fines and suspend owners' rights only after giving fair process. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Pennsylvania's condominium and planned community acts (68 Pa.C.S. \u00a7\u00a7 3302(a)(11) and 5302(a)(11)) permit reasonable fines and suspensions only after notice and an opportunity to be heard, and following that standard is sound practice for us.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\"))} Late charges on delinquent assessments do not require a hearing. Fines and suspensions do. It is good practice to use the same process before charging an owner for damage.\n\nA suspension may reach the right to vote, to serve on the board or committees, and to use common elements, recreational facilities, or amenities. It may last only while the delinquency or violation remains uncured, so restore rights promptly once the owner cures.\n\nThe statute does not prescribe the form of notice or a waiting period, so our {docs_abbrev} and written enforcement policy supply the details. As a best practice, the notice should state:\n\n- the specific conduct alleged\n- the provision violated\n- the action under consideration\n- the date, time, and place of the hearing\n\nSend it far enough in advance for the owner to prepare.\n\nAt the hearing, let the owner speak and present evidence. Decide on what is actually before the board rather than on recollection or old complaints. Send the decision in writing, and record it in a way that protects the owner's privacy.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable, *reasonable* outcomes, and any departure should have a documented reason.\n-",
-            "accepted_text": "Pennsylvania law allows our association to levy fines and suspend owners' rights only after giving fair process. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Pennsylvania's condominium and planned community acts (68 Pa.C.S. \u00a7\u00a7 3302(a)(11) and 5302(a)(11)) permit reasonable fines and suspensions only after notice and an opportunity to be heard, and following that standard is sound practice for us.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\"))} Late charges on delinquent assessments do not require a hearing. Fines and suspensions do. It is good practice to use the same process before charging an owner for damage.\n\nA suspension may reach the right to vote, to serve on the board or committees, and to use common elements, recreational facilities, or amenities. It may last only while the delinquency or violation remains uncured, so restore rights promptly once the owner cures.\n\nThe statute does not prescribe the form of notice or a waiting period, so our {docs_abbrev} and written enforcement policy supply the details. As a best practice, the notice should state:\n\n- the specific conduct alleged\n- the provision violated\n- the action under consideration\n- the date, time, and place of the hearing\n\nSend it far enough in advance for the owner to prepare.\n\nAt the hearing, let the owner speak and present evidence. Decide on what is actually before the board rather than on recollection or old complaints. Send the decision in writing, and record it in a way that protects the owner's privacy.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable, *reasonable* outcomes, and any departure should have a documented reason.\n-",
+            "recommended_text": "Pennsylvania law allows our association to levy fines and suspend owners' rights only after giving fair process. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Pennsylvania's condominium and planned community acts (68 Pa.C.S. \u00a7\u00a7 3302(a)(11) and 5302(a)(11)) permit reasonable fines and suspensions only after notice and an opportunity to be heard, and following that standard is sound practice for us.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\"))} Late charges on delinquent assessments do not require a hearing. Fines and suspensions do. It is good practice to use the same process before charging an owner for damage.\n\nA suspension may reach the right to vote, to serve on the board or committees, and to use common elements, recreational facilities, or amenities. It may last only while the delinquency or violation remains uncured, so restore rights promptly once the owner cures.\n\nThe statute does not prescribe the form of notice or a waiting period, so our {docs_abbrev} and written enforcement policy supply the details. As a best practice, the notice should state:\n\n- the specific conduct alleged\n- the provision violated\n- the action under consideration\n- the date, time, and place of the hearing\n\nSend it far enough in advance for the owner to prepare.\n\nAt the hearing, let the owner speak and present evidence. Decide on what is actually before the board rather than on recollection or old complaints. Send the decision in writing, and record it in a way that protects the owner's privacy.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable, *reasonable* outcomes, and any departure should have a documented reason.",
+            "accepted_text": "Pennsylvania law allows our association to levy fines and suspend owners' rights only after giving fair process. {ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Pennsylvania's condominium and planned community acts (68 Pa.C.S. \u00a7\u00a7 3302(a)(11) and 5302(a)(11)) permit reasonable fines and suspensions only after notice and an opportunity to be heard, and following that standard is sound practice for us.\", \"Under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5302(a)(11), we may levy reasonable fines for violations of the declaration, bylaws, or rules, or suspend an owner's rights, only after notice and an opportunity to be heard.\"))} Late charges on delinquent assessments do not require a hearing. Fines and suspensions do. It is good practice to use the same process before charging an owner for damage.\n\nA suspension may reach the right to vote, to serve on the board or committees, and to use common elements, recreational facilities, or amenities. It may last only while the delinquency or violation remains uncured, so restore rights promptly once the owner cures.\n\nThe statute does not prescribe the form of notice or a waiting period, so our {docs_abbrev} and written enforcement policy supply the details. As a best practice, the notice should state:\n\n- the specific conduct alleged\n- the provision violated\n- the action under consideration\n- the date, time, and place of the hearing\n\nSend it far enough in advance for the owner to prepare.\n\nAt the hearing, let the owner speak and present evidence. Decide on what is actually before the board rather than on recollection or old complaints. Send the decision in writing, and record it in a way that protects the owner's privacy.\n\nConsistency matters as much as procedure. Comparable violations should produce comparable, *reasonable* outcomes, and any departure should have a documented reason.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 275,
                 "search_terms_reference": [
@@ -94770,14 +94845,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The notice-and-hearing, reasonable-fine, and suspension rules come directly from the supplied \u00a7\u00a7 3302(a)(11) and 5302(a)(11), while the notice contents and damage-charge process are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:29:59-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94786,14 +94861,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_66e87e5e2d65ed94a093",
@@ -94862,14 +94942,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpts directly support the fining power, the reasonableness standard, notice-and-hearing, and suspension, but the schedule guidance is best practice and the cooperative branch is not covered by the supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:30:21-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94878,14 +94958,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_88bef6fd888eb012f920",
@@ -94949,14 +95034,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The excerpt directly supports the applicability, scope, voluntariness, cost-sharing, and rights-preservation points, but condominium applicability and the exact effective date were inferred rather than stated in the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:30:51-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -94965,14 +95050,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_79912b6be85d90f60fd8",
@@ -95023,14 +95113,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Legal claims track \u00a7 5712(a), (a.1), (b), (d), and (e) directly; remaining points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:31:12-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95039,14 +95129,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bfdf36893043256b99cb",
@@ -95101,14 +95196,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "The supplied \u00a7 5303(a) excerpt directly supports the care, reasonable-inquiry, and good-faith reliance statements, and the remaining guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:31:50-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95117,14 +95212,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_ff431d2b2bcb0df31175",
@@ -95190,14 +95290,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "The \u00a7 5728 statements track the supplied excerpt directly, while the abstention and confidentiality guidance is presented as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:32:20-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95206,14 +95306,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e25d44f9766604154f1d",
@@ -95265,14 +95370,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The \u00a7 3311 claims track the supplied excerpt, but the source is a 1978 commission report, and director-immunity and D&O points rest on best practice rather than supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:32:44-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95281,14 +95386,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_61e3bc07ee4d1eb89012",
@@ -95343,14 +95453,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Every legal claim tracks the supplied text of 68 Pa.C.S. \u00a7 5303(a), though its application to non-planned-community association types is framed only as a benchmark.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:33:17-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95359,14 +95469,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a79b9cd12216351df80e",
@@ -95397,8 +95512,8 @@
             "previous_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
             "canonical_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
             "superseded_record_id": "",
-            "recommended_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(hasText(assn_type, \"Homeowners\"), \"Pennsylvania's Uniform Planned Community Act requires that all of our financial and other records, which includes our minutes, be made reasonably available for examination by any owner and the owner's authorized agents (68 Pa.C.S. \u00a7 5316(a)). We may charge a fee for copies, but it may not exceed our cost of producing them (\u00a7 5316(b)).\", \"As a matter of best practice, we treat minutes as records that any owner, or an owner's authorized agent, may reasonably examine. We limit any copy fee to our actual cost of producing copies.\")}\n\nThe statute sets no specific deadline for minutes, so we set our own and follow it consistently. A sound practice is to:\n\n- circulate draft minutes, clearly marked \"draft,\" within 30 days of the meeting\n- approve them at the next board meeting\n- keep approved minutes permanently in the minute book\n\nBefore releasing any minutes, confirm they contain nothing from executive session and no protected personal or financial information. Adopt a consistent format and approve minutes promptly so the record never falls behind.\n\n-",
-            "accepted_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(hasText(assn_type, \"Homeowners\"), \"Pennsylvania's Uniform Planned Community Act requires that all of our financial and other records, which includes our minutes, be made reasonably available for examination by any owner and the owner's authorized agents (68 Pa.C.S. \u00a7 5316(a)). We may charge a fee for copies, but it may not exceed our cost of producing them (\u00a7 5316(b)).\", \"As a matter of best practice, we treat minutes as records that any owner, or an owner's authorized agent, may reasonably examine. We limit any copy fee to our actual cost of producing copies.\")}\n\nThe statute sets no specific deadline for minutes, so we set our own and follow it consistently. A sound practice is to:\n\n- circulate draft minutes, clearly marked \"draft,\" within 30 days of the meeting\n- approve them at the next board meeting\n- keep approved minutes permanently in the minute book\n\nBefore releasing any minutes, confirm they contain nothing from executive session and no protected personal or financial information. Adopt a consistent format and approve minutes promptly so the record never falls behind.\n\n-",
+            "recommended_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(hasText(assn_type, \"Homeowners\"), \"Pennsylvania's Uniform Planned Community Act requires that all of our financial and other records, which includes our minutes, be made reasonably available for examination by any owner and the owner's authorized agents (68 Pa.C.S. \u00a7 5316(a)). We may charge a fee for copies, but it may not exceed our cost of producing them (\u00a7 5316(b)).\", \"As a matter of best practice, we treat minutes as records that any owner, or an owner's authorized agent, may reasonably examine. We limit any copy fee to our actual cost of producing copies.\")}\n\nThe statute sets no specific deadline for minutes, so we set our own and follow it consistently. A sound practice is to:\n\n- circulate draft minutes, clearly marked \"draft,\" within 30 days of the meeting\n- approve them at the next board meeting\n- keep approved minutes permanently in the minute book\n\nBefore releasing any minutes, confirm they contain nothing from executive session and no protected personal or financial information. Adopt a consistent format and approve minutes promptly so the record never falls behind.",
+            "accepted_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n\n- the date, time, and place\n- who attended\n- that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(hasText(assn_type, \"Homeowners\"), \"Pennsylvania's Uniform Planned Community Act requires that all of our financial and other records, which includes our minutes, be made reasonably available for examination by any owner and the owner's authorized agents (68 Pa.C.S. \u00a7 5316(a)). We may charge a fee for copies, but it may not exceed our cost of producing them (\u00a7 5316(b)).\", \"As a matter of best practice, we treat minutes as records that any owner, or an owner's authorized agent, may reasonably examine. We limit any copy fee to our actual cost of producing copies.\")}\n\nThe statute sets no specific deadline for minutes, so we set our own and follow it consistently. A sound practice is to:\n\n- circulate draft minutes, clearly marked \"draft,\" within 30 days of the meeting\n- approve them at the next board meeting\n- keep approved minutes permanently in the minute book\n\nBefore releasing any minutes, confirm they contain nothing from executive session and no protected personal or financial information. Adopt a consistent format and approve minutes promptly so the record never falls behind.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "minutes of the meeting",
@@ -95419,14 +95534,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Section 5316(a)\u2013(b) directly supports the availability and copy-fee points, but it applies to planned communities and does not mention minutes or deadlines by name.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:33:38-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95435,14 +95550,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_261a21818911f1d80903",
@@ -95512,14 +95632,14 @@
             "ai_self_confidence": 0.62,
             "ai_self_confidence_reason": "The excerpts directly support the membership-meeting rules for condos and co-ops, but they do not address board-meeting notice or planned communities.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:34:05-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95528,14 +95648,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_621d089024c63d2be3fa",
@@ -95593,8 +95718,8 @@
             "previous_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
             "canonical_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
             "superseded_record_id": "",
-            "recommended_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.\n\n-",
-            "accepted_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.\n\n-",
+            "recommended_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.",
+            "accepted_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
                 "target_length_words_max": 300,
@@ -95618,14 +95743,14 @@
             "ai_self_confidence": 0.85,
             "ai_self_confidence_reason": "Remote participation, notice, and recording rules come directly from the supplied \u00a7\u00a7 3308, 4308, and 5308 excerpts; the executive session and logistics points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:34:24-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95634,14 +95759,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e20294aac00ecdd97db1",
@@ -95741,14 +95871,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Resale certificate contents and condo/planned-community timing are directly supported by the excerpts, but the cooperative excerpt was truncated before its timing and liability provisions, and the condominium public offering statement section was not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:35:07-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95757,14 +95887,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8bed23f3134892b692ff",
@@ -95817,14 +95952,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The supplied \u00a7 5113 excerpt directly supports the good-faith enforcement duty, but its scope for condominiums and cooperatives and the waiver-defense point rest on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T18:35:28-07:00",
+            "reviewed_at": "2026-10-06T20:09:07-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -95833,14 +95968,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T20:09:08-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-04T18:35:28-07:00",

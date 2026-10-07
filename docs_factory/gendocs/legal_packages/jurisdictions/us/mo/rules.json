@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/mo",
     "jurisdiction_label": "United States \u2014 Missouri",
-    "version": "0.1",
+    "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-09-30T23:27:12-07:00",
+    "last_verified": "2026-10-06T22:16:40-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-102 (Powers of unit owners' association)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
             "notes": "I found no Missouri statute that expressly sets up architectural review or approval authority for HOAs or planned communities. Section 442.404 covers homeowners' associations, but the page I retrieved showed only its definition of 'homeowners' association'. Secondary sources say Missouri has no umbrella HOA act and that HOA architectural control comes from the recorded declaration and nonprofit corporate law. Section 448.3-102 applies only to condominiums. It lets the association, subject to the declaration, adopt rules and regulations and regulate the 'use, maintenance, repair, replacement, and modification of common elements'. It also lets the association exercise powers conferred by the declaration or bylaws. That is the closest statutory hook. It does not mention architectural committees, plan approval, or unit exteriors. The Justia 2011 page is an older edition, and I did not check it against the current text. The revisor page shows the 1983 enactment with no later amendments.",
@@ -50,7 +50,7 @@
                         "excerpt_opening": "448.3-102. Powers of unit owners' association. - 1. Subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and terminate managing agents and other employees, agents, and",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 448.3-102 lists general association powers under the Missouri condominium act, including adopting rules and regulating the use, maintenance, repair, replacement, and modification of common elements. These powers could support architectural control over common elements, but the visible text n",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -89,7 +89,7 @@
                         "excerpt_opening": "448.3-102. Powers of unit owners' association. - 1. Subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and terminate managing agents and other employees, agents, and",
                         "topic_match": "yes",
                         "topic_match_reason": "The section lists the association's powers: business-like ones (contracts, hiring, property, budgets) and government-like ones (rulemaking, assessments, regulating common elements, imposing charges). These directly support the dual business and mini-government topic, though the statute does not use ",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -128,7 +128,7 @@
                         "excerpt_opening": "448.3-102. Powers of unit owners' association. - 1. Subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and terminate managing agents and other employees, agents, and",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 448.3-102(1) lets the association adopt and amend bylaws and rules and regulations, so it touches the topic's subject matter. However, it grants only the power and sets no procedural requirements (notice, voting, or approval thresholds) for adoption or amendment. It also covers condominiums ",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -143,13 +143,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:09-07:00"
+                    "checked_at": "2026-10-06T22:14:27-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -161,9 +161,15 @@
             "admission_restored_reason": "Rejected only because this state's recorded act match rules did not fit its own citations. The rules were corrected on 2026-10-01 and nothing replaced this source.",
             "baseline_rebased_at": "",
             "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
+            "consolidated_citations": [
+                "Mo. Rev. Stat. \u00a7 448.3-102 (Powers of unit owners' association)",
+                "Mo. Rev. Stat. \u00a7 448.3-102 (Powers of unit owners' association) \u2014 Missouri Uniform Condominium Act, Chapter 448"
+            ],
+            "consolidated_notes": [
+                "I found no Missouri statute that expressly sets up architectural review or approval authority for HOAs or planned communities. Section 442.404 covers homeowners' associations, but the page I retrieved showed only its definition of 'homeowners' association'. Secondary sources say Missouri has no umbrella HOA act and that HOA architectural control comes from the recorded declaration and nonprofit corporate law. Section 448.3-102 applies only to condominiums. It lets the association, subject to the declaration, adopt rules and regulations and regulate the 'use, maintenance, repair, replacement, and modification of common elements'. It also lets the association exercise powers conferred by the declaration or bylaws. That is the closest statutory hook. It does not mention architectural committees, plan approval, or unit exteriors. The Justia 2011 page is an older edition, and I did not check it against the current text. The revisor page shows the 1983 enactment with no later amendments.",
+                "The Revisor page lets a condominium association, even if unincorporated, adopt and amend bylaws and rules and regulations. It also lets the association levy reasonable fines for violations 'after notice and an opportunity to be heard', and exercise powers of similar legal entities and powers needed for governance. This is partial for three reasons. It applies only to condominiums, and the sources I found say Missouri has no comprehensive statute for non-condominium HOAs. It does not address uniform enforcement, open meetings, records examination, or sign restrictions. The suggested Chapter 357 (cooperative companies) was not retrieved and does not appear to be the governing chapter. Nonprofit-corporation law (Chapter 355) may also apply to incorporated HOAs, but I did not retrieve it."
+            ],
+            "consolidated_at": "2026-10-07T12:27:17-07:00",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
             "citation_corrections": [],
@@ -185,8 +191,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-115 (Assessments for common expenses)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-115",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "5005e865c16954b66675ba354a4dadc362fda34aff4fe2d989e1789f7f7edc55",
             "notes": "Section 448.3-115 is in Chapter 448 (Condominium Property), so it applies to condominium associations only. I found no general Missouri statute on assessments for non-condominium planned-community HOAs. The section says the declarant pays common expenses until the association makes an assessment. After that, assessments must be made at least annually and based on an annually adopted budget. Common expenses are assessed by the declaration's allocations, with exceptions for limited common elements, benefited units, insurance, utilities, judgments and owner misconduct. Past-due assessments bear interest at the association's rate, capped at 18% per year. The retrieved text has no notice-to-owners requirement, so the notice part of the topic is not covered. Related sections are 448.3-116 (lien for assessments) and 448.3-114 (surplus funds). I retrieved the revisor.mo.gov page only as a search-result excerpt, which was partial. The FindLaw page was also an excerpt.",
@@ -355,8 +361,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.2-103 (Construction and validity of declaration and bylaws), Missouri Uniform Condominium Act",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-103&bid=24898",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "f194da78053ad1dbb0a18461da50f7aacd3c3126957ba129eac732ca5cdf29ca",
             "notes": "Subsection 3 says that if the declaration and bylaws conflict, the declaration prevails, except to the extent the declaration is inconsistent with sections 448.1-101 to 448.4-120. Subsection 1 makes the provisions of the declaration and bylaws severable. The section does not rank rules, and it says nothing about articles of incorporation. It applies only to condominiums created under the Uniform Condominium Act. Missouri has no general planned-community or HOA act setting a statutes > CC&Rs > bylaws > rules order. For HOAs that are nonprofit corporations, \u00a7 355.116 (retrieved only through a Justia reproduction, not the official site) lets bylaws contain provisions not inconsistent with law or the articles of incorporation. Section 448.1-104 (official revisor page retrieved) bars varying the Act's provisions by agreement except where expressly allowed.",
@@ -394,7 +400,7 @@
                         "excerpt_opening": "448.2-103. Construction and validity of declaration and bylaws. - 1. All provisions of the declaration and bylaws are severable. 2. The rule against perpetuities shall not be applied to defeat any provision of the declaration, bylaws, or rules and regulations adopted pursuant to subdivision (1) of subsection 1 of section 448.3-102. 3. In the event of a conflict between the provisions of the declar",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection 3 sets a priority order: the declaration prevails over the bylaws, except where it conflicts with the Act's statutory provisions (\u00a7\u00a7 448.1-101 to 448.4-120). That covers the statutes > declaration (CC&Rs) > bylaws hierarchy. It does not mention rules, so the match is partial but substanti",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -409,13 +415,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "f194da78053ad1dbb0a18461da50f7aacd3c3126957ba129eac732ca5cdf29ca",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-103&bid=24898": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:09-07:00"
+                    "checked_at": "2026-10-06T22:14:27-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -449,8 +455,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.846 (Furnishing of financial statements), Missouri Nonprofit Corporation Law",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?bid=19309&hl=&section=355.846",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "6a65b830a0b758e58d1848bdfb90bed78ca477311fc6e85cc44310a2120647e4",
             "notes": "Missouri has no HOA act, so there is no general annual-disclosure or assessment-notice statute. Section 355.846 covers only part of the topic. On written demand, a nonprofit corporation (the form most HOAs take) must give a member or resident its latest annual financial statements. Those include a balance sheet and a statement of operations, and an accountant's report or an officer's statement must accompany them. It does not require an annual budget, reserve study, or insurance summary. For condominiums, \u00a7 448.3-118 requires that financial and other records be made reasonably available for examination by any unit owner and his authorized agents. I retrieved that section at https://revisor.mo.gov/main/OneSection.aspx?hl=&section=448.3-118. It is limited to condominiums, so I did not choose it as the primary citation. The records-inspection provisions in \u00a7\u00a7 355.821 and 355.826 appear in search snippets only, and I did not retrieve those pages in full.",
@@ -488,7 +494,7 @@
                         "excerpt_opening": "355.846. Furnishing of financial statements. - 1. Except as provided in the articles or bylaws of a public benefit corporation which is a church or convention or association of churches, a corporation upon written demand from a member or resident shall furnish that member or resident its latest annual financial statements, which may be consolidated or combined statements of the corporation and one",
                         "topic_match": "yes",
                         "topic_match_reason": "The section requires a nonprofit corporation, which includes an HOA, to furnish its latest annual financial statements to a member or resident on written demand. This is a required disclosure available on member request, and it is not a resale disclosure.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -503,13 +509,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "6a65b830a0b758e58d1848bdfb90bed78ca477311fc6e85cc44310a2120647e4",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?bid=19309&hl=&section=355.846": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:09-07:00"
+                    "checked_at": "2026-10-06T22:14:28-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -543,8 +549,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.4-109 (Resales of units)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.4-109",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "95f085fe4eda77eb368f1f1db9dd2ee1c49c471bfb32eadb2162525ec054f330",
             "notes": "Missouri's condominium statute (Chapter 448) requires a unit owner to give the purchaser a resale certificate before signing the sale contract, or otherwise before conveyance. The certificate must include the declaration (without plats and plans), the bylaws, and the association's rules. It must disclose the following: right of first refusal or other restraints on sale; the monthly assessment and any unpaid assessments; other fees; anticipated capital expenditures; reserves; the latest balance sheet and income and expense statement; the current budget; unsatisfied judgments and pending suits against the association; insurance coverage; and, from the search snippets, alteration violations and the remaining leasehold term. The retrieved text of subsection 2 says the association must furnish the certificate within ten days after the owner requests it. Subsection 3 makes the purchaser not liable for unpaid assessments beyond the certificate amount. It also makes the contract voidable by the purchaser until the certificate is provided and for five days after, or until conveyance if sooner. The revisor page's snippet showed only part of the text. The subsection 2 and 3 details come from the Justia and LawServer copies. Missouri's resale-certificate duty applies to condominiums under Chapter 448. I did not retrieve any statute covering planned communities or HOAs generally. I did not find a cap on the fee for preparing the certificate in the retrieved text.",
@@ -582,7 +588,7 @@
                         "excerpt_opening": "448.4-109. Resales of units. - 1. Except in the case of a sale where delivery of an original sale certificate is required, or unless exempt under subsection 2 of section 448.4-101, a unit owner shall furnish to a purchaser before execution of any contract for sale of a unit, or otherwise before conveyance, a resale certificate containing: a copy of the declaration, other than the plats and plans; ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, Mo. Rev. Stat. \u00a7 448.4-109 on resales of units, requires a unit owner to give the purchaser a resale certificate with the declaration, bylaws, rules, and specified financial disclosures. This is the set of documents required at resale.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -621,7 +627,7 @@
                         "excerpt_opening": "448.4-109. Resales of units. - 1. Except in the case of a sale where delivery of an original sale certificate is required, or unless exempt under subsection 2 of section 448.4-101, a unit owner shall furnish to a purchaser before execution of any contract for sale of a unit, or otherwise before conveyance, a resale certificate containing: a copy of the declaration, other than the plats and plans; ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section requires a resale certificate given to prospective buyers that discloses anticipated capital expenditures, the amount of reserves for capital expenditures and any portions designated for specific projects, and the association's financial statements. This directly addresses reserv",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -636,13 +642,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "95f085fe4eda77eb368f1f1db9dd2ee1c49c471bfb32eadb2162525ec054f330",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.4-109": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:10-07:00"
+                    "checked_at": "2026-10-06T22:14:28-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -678,101 +684,10 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Mo. Rev. Stat. \u00a7 355.266 (Action by written ballot), Nonprofit Corporation Law",
-            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.266",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "dbac8680a766c501a667a0b353efd2730a1ca925fb2fcdb5e4652490754fb3f4",
-            "notes": "Missouri has no HOA-specific statute on secret ballots, double envelopes, or mail ballots. Section 355.266 is the closest provision. It lets a nonprofit corporation, which many HOAs are, act without a meeting by delivering a written ballot to every voting member, unless the articles or bylaws prohibit or limit this. The ballot must set out each proposed action and allow votes for or against it. The vote is valid only if the votes cast at least equal the quorum. Solicitations must state the responses needed for quorum and the deadline for receipt, and a ballot generally cannot be revoked. The retrieved text does not require secret ballots or double envelopes, and does not set any mailing or identity-protection rules. I retrieved only a search excerpt of the page, so I did not see the full text of subsection 4 or any later subsections. The condominium voting section, \u00a7 448.3-110, deals only with proxies and has nothing on ballots. It applies only to condominiums.",
-            "topic_keys": [
-                "election/ballot_requirements"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-30T22:36:11-07:00",
-            "topic_discovery": {
-                "election/ballot_requirements": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:36:11-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:36:11-07:00",
-                        "verified_url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.266",
-                        "content_hash": "dbac8680a766c501a667a0b353efd2730a1ca925fb2fcdb5e4652490754fb3f4",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Mo. Rev. Stat. \u00a7 355.266 (Nonprofit Corporation Law \u2014 Action by written ballot)",
-                        "sections_observed": [
-                            "355.266"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 1343,
-                        "excerpt_opening": "355.266. Action by written ballot. - 1. Unless prohibited or limited by the articles or bylaws, any action which may be taken at any annual, regular or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. 2. A written ballot shall set forth each proposed action and shall provide an opportunity to vote",
-                        "topic_match": "yes",
-                        "topic_match_reason": "The section governs written (mail) ballots for member votes in nonprofit corporations, including ballot content, quorum, and solicitation and return requirements. This covers mail ballot rules, though it does not address secret ballots or double envelopes."
-                    },
-                    "candidates": [
-                        {
-                            "host": "revisor.mo.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:36:11-07:00",
-            "link_content_hash": "dbac8680a766c501a667a0b353efd2730a1ca925fb2fcdb5e4652490754fb3f4",
-            "link_url_status": {
-                "https://revisor.mo.gov/main/OneSection.aspx?section=355.266": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:36:11-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Mo. Rev. Stat. \u00a7 355.266 (Nonprofit Corporation Law \u2014 Action by written ballot).",
-            "admission_rejected_at": "2026-09-30T22:36:12-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "election/ballot_requirements": "2026-09-30T22:36:11-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
             "citation": "Mo. Rev. Stat. \u00a7 355.321 (Nonprofit Corporation Law) \u2013 Directors' qualifications",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?bid=19216&hl=&section=355.321",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "39aabb16bc55446f04da6fd3b709811ad1adf2b9f5ab0322b855a280eb3d9f11",
             "notes": "Missouri has no general HOA act for non-condominium associations. Most HOAs are nonprofit corporations under Chapter 355. Section 355.321 requires directors to be natural persons and lets the articles or bylaws prescribe other qualifications. It also sets a minimum board of three. It has no felony bar, self-nomination rule, co-owner rule or term-limit rule, so candidate eligibility is left to the governing documents. For condominiums, \u00a7 448.3-103 (Uniform Condominium Act) is a related provision. Under its subsection 6, the board must have at least three members, a majority of them unit owners. Subsection 2 bars the executive board from setting board member qualifications. I retrieved only snippets of \u00a7 448.3-103, not the full text. Chapter 357 (cooperative companies) was not retrieved and I did not verify it.",
@@ -810,7 +725,7 @@
                         "excerpt_opening": "355.321. Directors' qualifications. - 1. All directors must be natural persons. The articles or bylaws may prescribe other qualifications for directors. 2. A board of directors must consist of three or more persons, with the number specified in or fixed in accordance with the articles or bylaws. 3. The number of directors may be increased or decreased, but to no fewer than three, from time to time",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, titled 'Directors' qualifications,' requires directors to be natural persons and allows the articles or bylaws to set other qualifications. These are candidate eligibility rules, so it addresses the topic, though only in part and without detailed disqualification provisions.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -825,13 +740,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "39aabb16bc55446f04da6fd3b709811ad1adf2b9f5ab0322b855a280eb3d9f11",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?bid=19216&hl=&section=355.321": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:10-07:00"
+                    "checked_at": "2026-10-06T22:14:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -865,8 +780,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-109 (Quorums) \u2014 Uniform Condominium Act",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-109&bid=24925",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "8f0fba0e01cc6c4f57ad5ad2fb2be5441cb5990a20f9f0f19a70fce95ddac449",
             "notes": "The official Missouri Revisor page says that, unless the bylaws provide otherwise, a quorum of the association is persons entitled to cast 20% of the votes for electing the executive board, present in person or by proxy at the start of the meeting. Subsection 2 sets the executive board quorum at 50% unless the bylaws specify a larger percentage. Missouri has no general HOA or planned-community act, so this section covers condominium unit owners' associations only. Non-condominium HOAs, which are usually nonprofit corporations, fall under the Nonprofit Corporation Law, \u00a7 355.281. I found that section only on Justia (https://law.justia.com/codes/missouri/title-xxiii/chapter-355/section-355-281/), not on the official site. It sets a default quorum of 10% of the votes entitled to be cast on a matter, unless the articles or bylaws provide otherwise. It also limits voting to matters in the meeting notice unless one-third or more of the voting power is present. I did not retrieve any provision on adjourned-meeting quorum.",
@@ -904,7 +819,7 @@
                         "excerpt_opening": "448.3-109. Quorums. - 1. Unless the bylaws provide otherwise, a quorum is deemed present throughout any meeting of the association if persons entitled to cast twenty percent of the votes which may be cast for election of the executive board are present in person or by proxy at the beginning of the meeting. 2. Unless the bylaws specify a larger percentage, a quorum is deemed present throughout any ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section sets quorum thresholds for association meetings, covering votes cast for election of the executive board (20% default), and for board meetings (50%), which directly addresses quorum for director elections and owner votes.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -919,13 +834,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "8f0fba0e01cc6c4f57ad5ad2fb2be5441cb5990a20f9f0f19a70fce95ddac449",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-109&bid=24925": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:11-07:00"
+                    "checked_at": "2026-10-06T22:14:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -959,8 +874,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-108 (Meetings)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-108",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "cbebd45bf7d33b5d55ba4acc6d1e5f9d2219c83d48c0629a9abfc88084b363a2",
             "notes": "Missouri has no statute that sets an election-specific notice and preparation timeline. That means no two-notice sequence, no candidate nomination period, and no ballot-receipt deadline. The closest provision is \u00a7 448.3-108 for condominium associations. It requires an annual meeting. Notice must go out 10 to 60 days before any meeting, and it must state the time, place and agenda items. It covers meeting notice only, not election procedures. Non-condominium HOAs organized as nonprofit corporations fall under the general member-meeting notice rule in \u00a7 355.251 (https://revisor.mo.gov/main/OneSection.aspx?section=355.251). That rule requires notice 10 to 60 days before a meeting, or 30 to 60 days if the notice is not sent by first-class or registered mail. Otherwise, election timelines come from each association's bylaws.",
@@ -999,7 +914,7 @@
                         "excerpt_opening": "448.3-108. Meetings. - A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president or by twenty percent, or any lower percentage specified in the bylaws, of either the executive board or the unit owners. Not less than ten nor more than sixty days in advance of any meeting, the secretary or other officer specified in the byl",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets the notice timeline for association meetings (10 to 60 days in advance), delivery methods, and required contents, which covers the notice requirements for owner meetings where elections are typically held. It does not mention elections explicitly, but it addresses the required notic",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1038,7 +953,7 @@
                         "excerpt_opening": "448.3-108. Meetings. - A meeting of the association shall be held at least once each year. Special meetings of the association may be called by the president or by twenty percent, or any lower percentage specified in the bylaws, of either the executive board or the unit owners. Not less than ten nor more than sixty days in advance of any meeting, the secretary or other officer specified in the byl",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 448.3-108 sets the notice period (10 to 60 days in advance), the delivery methods (hand delivery or prepaid U.S. mail), and the required notice contents for association meetings. The topic asks about board meetings, and the section speaks mainly of association meetings, but it covers the sam",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1053,13 +968,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "cbebd45bf7d33b5d55ba4acc6d1e5f9d2219c83d48c0629a9abfc88084b363a2",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-108": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:11-07:00"
+                    "checked_at": "2026-10-06T22:14:29-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1097,8 +1012,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.211 (Expulsion, suspension, termination of member \u2014 procedure)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?bid=19194&hl=&section=355.211",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "a81cde87c96b3333f43d56ecc715b159af87174a55887e4a1500dba8f06da982",
             "notes": "Missouri has no general HOA statute requiring notice and a hearing before fines. I did not retrieve one in the Condominium Property chapter (448) or elsewhere. The closest provision is the Nonprofit Corporation Law, which applies only if the HOA is incorporated as a public benefit or mutual benefit nonprofit. It bars expelling or suspending a member except by a fair and reasonable procedure carried out in good faith. A procedure is fair and reasonable if the articles or bylaws give at least 15 days' written notice with reasons and a chance to be heard at least 5 days before the effective date. The alternative is that the procedure is fair and reasonable given all the facts and circumstances. The text I retrieved does not mention fines. It also says suspending a member's right to use amenities or recreational facilities is not treated as a suspension of the member. The statute therefore covers membership discipline, not fines or amenity suspensions. The search snippets showed only part of the text, so I did not see the full section.",
@@ -1136,7 +1051,7 @@
                         "excerpt_opening": "355.211. Expulsion, suspension, termination of member - procedure. - 1. No member of a public benefit corporation other than a church or convention or association of churches or mutual benefit corporation may be expelled or suspended, and no membership or memberships in such corporations may be terminated or suspended except pursuant to a procedure which is fair and reasonable and is carried out i",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 355.211 sets notice and hearing requirements (15 days' written notice, opportunity to be heard) for expelling, suspending, or terminating members of nonprofit corporations, which is closely related to due process. The text, however, does not mention fines, and it expressly excludes suspensio",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1151,13 +1066,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "a81cde87c96b3333f43d56ecc715b159af87174a55887e4a1500dba8f06da982",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?bid=19194&hl=&section=355.211": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:11-07:00"
+                    "checked_at": "2026-10-06T22:14:30-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1191,8 +1106,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.416 (Director's conflict of interest), Missouri Nonprofit Corporation Law",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.416",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "d207a639d6e319bda5a2202472095f0ede7a9e46ea0e6a23fdaeb1012d922829",
             "notes": "The search results show the revisor.mo.gov page for this section. It defines a conflict of interest transaction as a transaction with the corporation in which a director has a material interest. Such a transaction is not voidable, and does not create liability for a noncompensated director, if it was not unfair to the corporation when entered into or if it was approved under the statute. It sets approval routes for public benefit or religious corporations (board vote after disclosure, or attorney general or circuit court approval) and for mutual benefit corporations (board or member approval after disclosure). Approval needs a majority of disinterested directors, and a single director cannot approve alone. I judged this partial because it regulates only director transactions with the corporation. It is not a general duty-of-loyalty or self-dealing code. It also applies only to HOAs organized as Chapter 355 nonprofit corporations, and the search results did not show whether Missouri's planned-community or condominium statutes add a separate HOA-specific rule. I did not open the Justia page separately. It appeared only as a search result for the same section.",
@@ -1229,7 +1144,7 @@
                         "excerpt_opening": "355.416. Director's conflict of interest. - 1. A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a material interest. A conflict of interest transaction is not voidable or the basis for imposing liability on a noncompensated director if the transaction was not unfair to the corporation at the time it was entered into or is approved ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, Mo. Rev. Stat. \u00a7 355.416, covers director conflict-of-interest transactions. It sets out when self-dealing transactions are voidable or give rise to liability, and how they can be approved. This directly addresses conflict-of-interest avoidance and self-dealing.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1244,13 +1159,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "d207a639d6e319bda5a2202472095f0ede7a9e46ea0e6a23fdaeb1012d922829",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.416": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:12-07:00"
+                    "checked_at": "2026-10-06T22:14:30-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1284,8 +1199,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 537.117 (Officers or members of governing bodies of certain corporations, charities, organizations or clubs immune from personal liability for official acts, exceptions)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=537.117",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "8e1f8ebf561d0e1abf717c943efecce0cf8d6cbcebbb0e80ecfc7d42b241cf3a",
             "notes": "The retrieved page says an uncompensated officer or member of the governing body of an entity operating under IRC 501(c) is immune from personal civil liability for acts in his or her official capacity. The immunity covers only liability that exists solely because of the person's affiliation with the entity. It does not apply to intentional conduct, wanton or willful conduct, or gross negligence. It does not create or abolish immunity for the entity itself. Governs only part of the topic: it does not mention D&O insurance. It applies to an HOA board only if the HOA operates under 501(c) standards, and I did not confirm that. Missouri's general volunteer immunity statute, \u00a7 537.118, excludes people covered by \u00a7 537.117. I saw it only on a non-official site (lawserver.com), so I did not use it as the source. Indemnification of directors and officers is reportedly in \u00a7 355.841 of the Missouri Nonprofit Corporation Act. I saw that only in a secondary summary (independentsector.org) and did not retrieve the section.",
@@ -1323,7 +1238,7 @@
                         "excerpt_opening": "537.117. Officers or members of governing bodies of certain corporations, charities, organizations or clubs immune from personal liability for official acts, exceptions. - Any officer or member of the governing body of an entity which operates under the standards of section 501(c) of the Internal Revenue Code of 1986, who is not compensated for his services on a salary or prorated equivalent basis",
                         "topic_match": "yes",
                         "topic_match_reason": "The section addresses personal liability immunity for uncompensated officers/governing body members of 501(c) entities, with exceptions for intentional, willful, or grossly negligent conduct. This is directly relevant to personal liability exposure for HOA directors, though it applies only to 501(c)",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1338,13 +1253,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "8e1f8ebf561d0e1abf717c943efecce0cf8d6cbcebbb0e80ecfc7d42b241cf3a",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=537.117": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:12-07:00"
+                    "checked_at": "2026-10-06T22:14:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1376,101 +1291,10 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Mo. Rev. Stat. \u00a7 355.821 (Nonprofit Corporation Law, Corporate records)",
-            "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.821",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "191950d508d7b2b99cd6139b2d4e97096ed28d324986d15d12c50000e7fd4cdb",
-            "notes": "Subsection 1 requires a nonprofit corporation to keep minutes of all member and board meetings as permanent records. Subsection 5 requires it to keep the minutes of member meetings for the past three years at its principal office. This applies to an HOA only if it is incorporated as a Missouri nonprofit corporation. Members' right to inspect and copy the minutes is in \u00a7 355.826, which I saw only in a chapter index and an excerpt, not on its own page. Missouri has no general HOA act. For condominiums, \u00a7 448.3-118 requires only that financial and other records be reasonably available to unit owners for examination. It does not mention minutes specifically. The suggested Chapter 357 (cooperative companies) was not retrieved or relied on.",
-            "topic_keys": [
-                "meetings/minutes_requirement"
-            ],
-            "admission_status": "rejected",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-30T22:38:29-07:00",
-            "topic_discovery": {
-                "meetings/minutes_requirement": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:38:29-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:38:29-07:00",
-                        "verified_url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.821",
-                        "content_hash": "191950d508d7b2b99cd6139b2d4e97096ed28d324986d15d12c50000e7fd4cdb",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Mo. Rev. Stat. \u00a7 355.821 (Nonprofit Corporation Law \u2013 Corporate records)",
-                        "sections_observed": [
-                            "355.821"
-                        ],
-                        "sections_not_on_page": [],
-                        "page_age": "",
-                        "excerpt_chars": 2091,
-                        "excerpt_opening": "355.821. Corporate records. - 1. A corporation shall keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting, and a record of all actions taken by committees of the board of directors as authorized by subsection 4 of section 355.406. 2. A corporation shall maintain appropriate accounting re",
-                        "topic_match": "yes",
-                        "topic_match_reason": "Section 355.821(1) requires a nonprofit corporation to keep permanent minutes of all member and board meetings, and the section also covers record maintenance and availability, which fits the minutes recording topic."
-                    },
-                    "candidates": [
-                        {
-                            "host": "revisor.mo.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-09-30T22:38:29-07:00",
-            "link_content_hash": "191950d508d7b2b99cd6139b2d4e97096ed28d324986d15d12c50000e7fd4cdb",
-            "link_url_status": {
-                "https://revisor.mo.gov/main/OneSection.aspx?section=355.821": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-09-30T22:38:29-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. It was replaced by a source confirmed on an official page: Mo. Rev. Stat. \u00a7 355.821 (Nonprofit Corporation Law \u2013 Corporate records).",
-            "admission_rejected_at": "2026-09-30T22:38:30-07:00",
-            "admission_rejected_by": "auto_repair",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "searched": {
-                    "meetings/minutes_requirement": "2026-09-30T22:38:29-07:00"
-                }
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
             "citation": "Mo. Rev. Stat. \u00a7 355.376(3) (Nonprofit Corporation Law, board of directors meetings)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.376",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "820e289e3c455db9e025544b681c43f492e44793f83bb1edef98474e37cb4e25",
             "notes": "Section 355.376(3) lets a board, unless the articles or bylaws say otherwise, permit directors to take part in a regular or special meeting by any means of communication that lets all participating directors hear each other at the same time. A director who takes part this way is deemed present in person. This covers board meetings of Missouri nonprofit corporations, which is how most HOAs are organized. It does not cover member or unit-owner meetings. It sets no rules on hybrid platforms, identity verification, or voting. I did not retrieve any Missouri provision on remote participation in member meetings. The condominium meetings section, \u00a7 448.3-108, says nothing about virtual meetings; it requires notice to state the time and place of the meeting. I did not retrieve the full text of \u00a7 355.376 beyond subsection 3 and the surrounding subsections shown in the search excerpts. I also did not search for other statutes on remote member participation, so a separate provision may exist.",
@@ -1508,7 +1332,7 @@
                         "excerpt_opening": "355.376. Regular and special meetings. - 1. If the time and place of a directors' meeting are fixed by the bylaws, or the board meets at regular intervals, the meetings are regular meetings. All other meetings are special meetings. 2. A board of directors may hold regular or special meetings in or out of this state. 3. Unless the articles or bylaws provide otherwise, a board may permit any or all ",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection 3 of the fetched section lets a nonprofit board, unless the articles or bylaws provide otherwise, permit directors to participate in regular or special meetings by any communication means that lets all participants hear each other simultaneously, and treats them as present in person. This",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1523,13 +1347,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "820e289e3c455db9e025544b681c43f492e44793f83bb1edef98474e37cb4e25",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.376": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:13-07:00"
+                    "checked_at": "2026-10-06T22:14:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1563,8 +1387,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-102(1) (Powers of unit owners' association)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
             "notes": "Section 448.3-102(1) lets a condominium association, subject to its declaration, adopt and amend bylaws and rules and regulations. It sets no procedure for doing so. I found no notice period, open-meeting requirement, or member-petition right for rule changes in the pages I retrieved. Section 448.3-106 covers only how bylaws are amended, not rules. It requires a majority of unit owners, or 67% while the declarant still owns 10% or more of the units. It applies to condominiums created after 1983 under the Uniform Condominium Act. A secondary source says Missouri has no general HOA governance act for non-condominium associations. I did not verify that against official text. For those associations, rule-adoption procedure comes from the recorded declaration and bylaws. The page text was retrieved through search results rather than a full-page fetch. On 2026-10-01 its subject was moved to source [0], the same section on the same page, which was restored instead.",
@@ -1654,8 +1478,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.1-113 (Obligation of good faith)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?bid=24894&hl=&section=448.1-113",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "768978883106b30f190b433a464d77e048847e2e94df6709582028abdeb96f92",
             "notes": "I found no Missouri statute that directly requires uniform, non-arbitrary or non-capricious rule enforcement. Section 448.1-113 is the closest. It says every contract or duty governed by sections 448.1-101 to 448.4-120 carries an obligation of good faith in its performance or enforcement. It applies only to condominiums under the Uniform Condominium Act. It does not apply to non-condominium HOAs or to cooperatives under Chapter 357, and I did not retrieve any Chapter 357 text. Section 448.3-102(1)(11) lets a condominium association levy reasonable fines after notice and an opportunity to be heard. That is a related procedural limit, not a uniformity requirement. Secondary sources say non-condominium HOAs in Missouri are governed by their declarations and the Nonprofit Corporation Law (Chapter 355), with no general HOA statute. Any selective-enforcement limit for those HOAs appears to come from case law and the governing documents, not from a statute I retrieved.",
@@ -1693,7 +1517,7 @@
                         "excerpt_opening": "448.1-113. Obligation of good faith. - Every contract or duty governed by sections 448.1-101 to 448.4-120 imposes an obligation of good faith in its performance or enforcement. \u00ad\u00ad-------- (L. 1983 H.B. 177) ---- end of effective 28 Aug 1983 ---- use this link to bookmark section 448.1-113 Click here for the Reorganization Act of 1974 - or - Concurrent Resolutions Having Force & Effect of Law In ac",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section imposes a general obligation of good faith in performing or enforcing duties under the Missouri Uniform Condominium Act. That relates to fair enforcement, but it does not expressly require uniform, non-arbitrary, or non-capricious rule enforcement, and it may not cover HOAs outside the c",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -1708,13 +1532,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "768978883106b30f190b433a464d77e048847e2e94df6709582028abdeb96f92",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?bid=24894&hl=&section=448.1-113": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:13-07:00"
+                    "checked_at": "2026-10-06T22:14:32-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1742,8 +1566,8 @@
         {
             "citation": "Mo. Rev. Stat \u00a7 448.3-115",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-115",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "5005e865c16954b66675ba354a4dadc362fda34aff4fe2d989e1789f7f7edc55",
             "notes": "Narrowed on 2026-09-30 from: Mo. Rev. Stat. \u00a7 448.3-115 (Assessments for common expenses) \u2014 Section 448.3-115 is in Chapter 448 (Condominium Property), so it applies to condominium associations only. I found no general Missouri statute on assessments for non-condominium planned-community HOAs. The section says the declarant pays common expenses until the association makes an assessment. After that, assessments must be made at least annually and based on an annually adopted budget. Common expenses are assessed by the declaration's allocations, with exceptions for limited common elements, benefited units, insurance, utilities, judgments and owner misconduct. Past-due assessments bear interest at the association's rate, capped at 18% per year. The retrieved text has no notice-to-owners requirement, so the notice part of the topic is not covered. Related sections are 448.3-116 (lien for assessments) and 448.3-114 (surplus funds). I retrieved the revisor.mo.gov page only as a search-result excerpt, which was partial. The FindLaw page was also an excerpt.",
@@ -1865,135 +1689,10 @@
             "authority_tier": "official"
         },
         {
-            "citation": "Mo. Rev. Stat. \u00a7 448.3-102 (Powers of unit owners' association) \u2014 Missouri Uniform Condominium Act, Chapter 448",
-            "url": "https://revisor.mo.gov/main/Home.aspx",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
-            "last_verified_method": "ai",
-            "content_hash": "d545697cc880c6b6b8b929d65d584b6beb998ebbb995aa67be324808b5f5264c",
-            "notes": "The Revisor page lets a condominium association, even if unincorporated, adopt and amend bylaws and rules and regulations. It also lets the association levy reasonable fines for violations 'after notice and an opportunity to be heard', and exercise powers of similar legal entities and powers needed for governance. This is partial for three reasons. It applies only to condominiums, and the sources I found say Missouri has no comprehensive statute for non-condominium HOAs. It does not address uniform enforcement, open meetings, records examination, or sign restrictions. The suggested Chapter 357 (cooperative companies) was not retrieved and does not appear to be the governing chapter. Nonprofit-corporation law (Chapter 355) may also apply to incorporated HOAs, but I did not retrieve it.",
-            "topic_keys": [
-                "corp_structure/quasi_government"
-            ],
-            "admission_status": "admitted",
-            "discovery_confidence": 0.6,
-            "discovered_at": "2026-09-30T22:34:59-07:00",
-            "topic_discovery": {
-                "corp_structure/quasi_government": {
-                    "confidence": 0.6,
-                    "reasons": [
-                        "Cited section located on the retrieved official page.",
-                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
-                        "The section text on the page does not appear to address this topic: The fetched text is only a table of contents for Missouri chapters (Domestic Relations, Trusts, Courts, etc.) and does not contain \u00a7 448.3-102 or any language about association powers or dual business/quasi-governmental status."
-                    ],
-                    "admission_status": "admitted",
-                    "discovered_at": "2026-09-30T22:34:59-07:00",
-                    "coverage": "partial",
-                    "governs_topic": "partial",
-                    "regime": "",
-                    "verification": {
-                        "verified_at": "2026-09-30T22:34:59-07:00",
-                        "verified_url": "https://revisor.mo.gov/main/Home.aspx",
-                        "content_hash": "d545697cc880c6b6b8b929d65d584b6beb998ebbb995aa67be324808b5f5264c",
-                        "method": "section_containment",
-                        "authority_tier": "official",
-                        "citation_claimed": "Mo. Rev. Stat. \u00a7 448.3-102 (Powers of unit owners' association) \u2014 Missouri Uniform Condominium Act, Chapter 448",
-                        "sections_observed": [
-                            "448"
-                        ],
-                        "sections_not_on_page": [
-                            "448.3-102"
-                        ],
-                        "page_age": "",
-                        "excerpt_chars": 3999,
-                        "excerpt_opening": "448 Condominium Property Chs. 451-455 XXX DOMESTIC RELATIONS 451 Marriage, Marriage Contracts, and Rights of Married Women 452 Dissolution of Marriage, Divorce, Alimony and Separate Maintenance 453 Adoption and Foster Care 454 Enforcement of Support Law 455 Abuse - Adults and Children - Shelters and Protective Orders Chs. 456-475 XXXI TRUSTS AND ESTATES OF DECEDENTS AND PERSONS UNDER DISABILITY 45",
-                        "topic_match": "no",
-                        "topic_match_reason": "The fetched text is only a table of contents for Missouri chapters (Domestic Relations, Trusts, Courts, etc.) and does not contain \u00a7 448.3-102 or any language about association powers or dual business/quasi-governmental status.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
-                    },
-                    "candidates": [
-                        {
-                            "host": "revisor.mo.gov",
-                            "origin": "model_choice",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "This citation was already set aside for this jurisdiction, so it was not accep.."
-                        },
-                        {
-                            "host": "www.azleg.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "www.revisor.mo.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "Page shows the section heading but no statutory text, so there is nothing to r.."
-                        },
-                        {
-                            "host": "www.revisor.mo.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "host": "revisor.mo.gov",
-                            "origin": "search_result",
-                            "tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ]
-                }
-            },
-            "link_status": "ok",
-            "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
-            "link_content_hash": "d545697cc880c6b6b8b929d65d584b6beb998ebbb995aa67be324808b5f5264c",
-            "link_url_status": {
-                "https://revisor.mo.gov/main/Home.aspx": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:14-07:00"
-                }
-            },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
-            "admission_rejected_reason": "",
-            "admission_rejected_at": "",
-            "admission_rejected_by": "",
-            "admission_restored_at": "",
-            "admission_restored_reason": "",
-            "baseline_rebased_at": "",
-            "baseline_rebased_reason": "",
-            "consolidated_citations": [],
-            "consolidated_notes": [],
-            "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
-            "nonexistent_sections": [],
-            "split_checked": [],
-            "repair_checked": {
-                "at": "2026-09-30T22:34:59-07:00",
-                "outcome": "replacements_share_defect",
-                "found": [
-                    "Mo. Rev. Stat. \u00a7 448.3-102 (Powers of unit owners' association) \u2014 Missouri Uniform Condominium Act, Chapter 448"
-                ]
-            },
-            "admission_replaced": null,
-            "folded_into": null,
-            "authority_tier": "official"
-        },
-        {
             "citation": "Mo. Rev. Stat. \u00a7 448.2-103 (Construction and validity of declaration and bylaws) \u2013 Missouri Uniform Condominium Act",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-103",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "f194da78053ad1dbb0a18461da50f7aacd3c3126957ba129eac732ca5cdf29ca",
             "notes": "Subsection 3 says the declaration prevails over the bylaws if they conflict, except to the extent the declaration is inconsistent with sections 448.1-101 to 448.4-120. The statute therefore ranks above the declaration, and the declaration ranks above the bylaws. The section does not mention rules or regulations in the priority order, and it does not mention articles of incorporation. It applies only to condominiums created after Sept. 28, 1983, under Chapter 448. Search results indicate Missouri has no general HOA act for non-condominium planned communities, so no comparable statutory hierarchy was found for them. The text is from the revisor.mo.gov page as returned in search results. I did not fetch the page separately.",
@@ -2031,7 +1730,7 @@
                         "excerpt_opening": "448.2-103. Construction and validity of declaration and bylaws. - 1. All provisions of the declaration and bylaws are severable. 2. The rule against perpetuities shall not be applied to defeat any provision of the declaration, bylaws, or rules and regulations adopted pursuant to subdivision (1) of subsection 1 of section 448.3-102. 3. In the event of a conflict between the provisions of the declar",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection 3 sets a priority order: the declaration (CC&Rs) prevails over the bylaws, except where it conflicts with the statute (sections 448.1-101 to 448.4-120). This directly addresses the statutes > declaration > bylaws hierarchy, though it does not mention rules.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2046,13 +1745,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "f194da78053ad1dbb0a18461da50f7aacd3c3126957ba129eac732ca5cdf29ca",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-103": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:14-07:00"
+                    "checked_at": "2026-10-06T22:14:40-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2086,8 +1785,8 @@
         {
             "citation": "RSMo \u00a7 355.846 (Nonprofit Corporation Law) \u2013 Furnishing of financial statements",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.846",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "6a65b830a0b758e58d1848bdfb90bed78ca477311fc6e85cc44310a2120647e4",
             "notes": "Missouri has no general planned-community or HOA disclosure statute. Section 355.846 applies to HOAs organized as nonprofit corporations. On written demand from a member or resident, the corporation must furnish its latest annual financial statements. The statements must include a balance sheet and a statement of operations, and must be accompanied by a CPA report or an officer's statement. It does not require annual budgets, assessment-increase notices, reserve studies or insurance summaries. For condominiums, RSMo 448.3-118 (https://revisor.mo.gov/main/OneSection.aspx?hl=&section=448.3-118) requires financial records to be kept and made reasonably available for examination by any unit owner and the owner's agents. I did not retrieve the cross-referenced section 448.4-107 (not retrieved). Section 355.821 on corporate records and member inspection also exists (I retrieved it only via Justia).",
@@ -2125,7 +1824,7 @@
                         "excerpt_opening": "355.846. Furnishing of financial statements. - 1. Except as provided in the articles or bylaws of a public benefit corporation which is a church or convention or association of churches, a corporation upon written demand from a member or resident shall furnish that member or resident its latest annual financial statements, which may be consolidated or combined statements of the corporation and one",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 355.846 requires a nonprofit corporation, on written demand, to give a member or resident its latest annual financial statements, including accompanying accountant or officer statements. This is a required disclosure to members and is not a resale disclosure.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2140,13 +1839,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "6a65b830a0b758e58d1848bdfb90bed78ca477311fc6e85cc44310a2120647e4",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.846": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:14-07:00"
+                    "checked_at": "2026-10-06T22:14:40-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2180,8 +1879,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.321 (Missouri Nonprofit Corporation Law) \u2013 Directors' qualifications",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.321",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "39aabb16bc55446f04da6fd3b709811ad1adf2b9f5ab0322b855a280eb3d9f11",
             "notes": "Missouri has no general HOA act. Most HOAs are nonprofit corporations, so \u00a7 355.321 applies to them. It requires directors to be natural persons and lets the articles or bylaws set other qualifications. Beyond that, eligibility and disqualification (felony, co-owner, term limits, self-nomination) are left to the governing documents. For condominiums, \u00a7 448.3-103 says the executive board cannot determine board qualifications, and that at least a majority of the board must be unit owners once declarant control ends. That section also sets no detailed candidate eligibility or disqualification rules. I did not retrieve the full text of \u00a7 448.3-103 subsections 1\u20134. I only saw the revisor.mo.gov and Justia pages for \u00a7 355.321, and I did not open any other page. The revisor search result I retrieved for \u00a7 355.321 showed subsections 1\u20133.",
@@ -2219,7 +1918,7 @@
                         "excerpt_opening": "355.321. Directors' qualifications. - 1. All directors must be natural persons. The articles or bylaws may prescribe other qualifications for directors. 2. A board of directors must consist of three or more persons, with the number specified in or fixed in accordance with the articles or bylaws. 3. The number of directors may be increased or decreased, but to no fewer than three, from time to time",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, titled 'Directors' qualifications,' requires directors to be natural persons and allows the articles or bylaws to prescribe other qualifications. That directly addresses who is eligible to serve as a director, which is the core of candidate eligibility. It says nothing about dis",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2234,13 +1933,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "39aabb16bc55446f04da6fd3b709811ad1adf2b9f5ab0322b855a280eb3d9f11",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.321": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:15-07:00"
+                    "checked_at": "2026-10-06T22:14:40-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2274,8 +1973,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.281 (Nonprofit Corporation Law, quorum requirement for member meetings)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.281",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "0d35a6306fd7985457e0ee50cb954403e3b0331aadb85735486326bb685cf731",
             "notes": "Missouri has no general HOA act. A non-condominium HOA organized as a nonprofit corporation is governed by Chapter 355. Under \u00a7 355.281, unless the chapter, articles or bylaws set a higher or lower quorum, 10% of the votes entitled to be cast on a matter must be represented to make a quorum. That applies to any member vote, including director elections. The Justia copy shows that bylaws may lower the quorum by amendment, and that a bylaw amendment raising it needs member approval. Under subsection 4, unless one-third or more of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the meeting notice. The revisor.mo.gov excerpt I retrieved omits subsection 2 and does not state the effective date in full. Condominium associations are covered separately by RSMo \u00a7 448.3-109 (https://revisor.mo.gov/main/OneSection.aspx?section=448.3-109&bid=24925). Unless the bylaws provide otherwise, a 20% quorum of the votes that may be cast for electing the executive board suffices, counting persons present in person or by proxy at the start of the meeting. That section is a closer match on director elections but applies only to condominiums. Director (board) quorum is in \u00a7 355.401. I did not retrieve any provision on adjourned-meeting quorum.",
@@ -2312,7 +2011,7 @@
                         "excerpt_opening": "355.281. Quorum requirement. - 1. Unless this chapter or the articles or bylaws provide for a higher or lower quorum, ten percent of the votes entitled to be cast on a matter must be represented at a meeting of members to constitute a quorum on that matter. 2. A bylaw amendment to decrease the quorum for any member action may be approved by the members, or, unless prohibited by the bylaws, by the ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, Mo. Rev. Stat. \u00a7 355.281, sets the default quorum for member meetings at ten percent of votes entitled to be cast, allows bylaws to raise or lower it, and governs member action on matters. That covers quorum thresholds for director elections and owner votes.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2327,13 +2026,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "0d35a6306fd7985457e0ee50cb954403e3b0331aadb85735486326bb685cf731",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.281": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:15-07:00"
+                    "checked_at": "2026-10-06T22:14:41-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2367,8 +2066,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.251 (Nonprofit Corporation Law \u2013 Notice of meeting)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.251",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "c3b144c4760f25723d1d3070a2692760523385df6facada756d068b4dd750a02",
             "notes": "Missouri has no HOA-specific or statutory election-notice timeline (no nomination period, second notice, or ballot-deadline rules). For HOAs organized as nonprofit corporations, \u00a7 355.251 is the closest general rule. It requires notice of member meetings consistent with the bylaws and given in a fair and reasonable manner. Under the Justia text, notice is fair and reasonable if it gives the place, date and time of annual, regular and special meetings. It must go out no fewer than 10 days, or 30 days if mailed other than first-class or registered mail, and no more than 60 days before the meeting. Election timing, candidate nomination and ballot procedures are left to the bylaws and declaration. For condominium associations, \u00a7 448.3-108 separately requires notice 10 to 60 days before any meeting, stating the time, place and agenda items. I did not report \u00a7 448.3-108 as the main citation because it also contains no election-specific timeline. The revisor.mo.gov page snippet I retrieved was truncated. The 10/30/60-day detail comes from the Justia copy of the same section.",
@@ -2406,7 +2105,7 @@
                         "excerpt_opening": "355.251. Notice of meeting. - 1. A corporation shall give notice consistent with its bylaws of meetings of members in a fair and reasonable manner. 2. Any notice which conforms to the requirements of subsection 3 of this section is fair and reasonable, but other means of giving notice may also be fair and reasonable when all the circumstances are considered; provided, however, that notice of matte",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 355.251 sets the notice timeline for member meetings (10 to 60 days before the meeting, or 30 days if not sent by first-class or registered mail) and the required content of notices. Those rules apply to annual meetings, where HOA elections are usually held, so the section addresses required",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2421,13 +2120,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "c3b144c4760f25723d1d3070a2692760523385df6facada756d068b4dd750a02",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.251": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:16-07:00"
+                    "checked_at": "2026-10-06T22:14:41-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2461,8 +2160,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-102(11) (Powers of unit owners' association)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
             "notes": "Subdivision (11) lets a condominium association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules. It sets no procedural details: no minimum notice period, no hearing format, no written-decision requirement. It applies to condominiums under the Uniform Condominium Act (Ch. 448), not to non-condominium planned-community HOAs. I did not retrieve any provision from Chapter 355 (nonprofit corporations) or Chapter 357 (cooperatives) that sets fine notice-and-hearing procedures. I found no Missouri statute with the detailed notice and hearing steps described in the topic.",
@@ -2500,7 +2199,7 @@
                         "excerpt_opening": "448.3-102. Powers of unit owners' association. - 1. Subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and terminate managing agents and other employees, agents, and",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text of \u00a7 448.3-102 lists association powers, and the text is cut off at item (10) (imposing payments, fees, or charges). Item (11), the claimed subsection, is not visible. In the actual statute, (11) covers imposing charges for late payment and, after notice and an opportunity to be hea",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2515,13 +2214,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-102": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:16-07:00"
+                    "checked_at": "2026-10-06T22:14:41-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2555,8 +2254,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.376 (Nonprofit Corporation Law \u2013 Regular and special meetings), subsection 3",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.376",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "820e289e3c455db9e025544b681c43f492e44793f83bb1edef98474e37cb4e25",
             "notes": "Subsection 3 says that unless the articles or bylaws provide otherwise, a board may let directors take part in a meeting by any means of communication that lets all participating directors hear each other at the same time. A director who takes part this way is deemed present in person. This covers board meetings of Missouri nonprofit corporations only, which includes most HOAs. I did not retrieve any Chapter 355 provision on remote or virtual members' meetings, so I can't say whether one exists. I also did not find identity-verification or participation-opportunity requirements in Chapter 355. A similar remote-meeting provision with those requirements, \u00a7 351.1108, applies to cooperatives. Chapter 448 (condominiums) \u00a7 448.3-108 contains no virtual-meeting provision in the text I retrieved. Missouri has no HOA-specific act. Members' meetings therefore depend on the governing documents.",
@@ -2594,7 +2293,7 @@
                         "excerpt_opening": "355.376. Regular and special meetings. - 1. If the time and place of a directors' meeting are fixed by the bylaws, or the board meets at regular intervals, the meetings are regular meetings. All other meetings are special meetings. 2. A board of directors may hold regular or special meetings in or out of this state. 3. Unless the articles or bylaws provide otherwise, a board may permit any or all ",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection 3 of Mo. Rev. Stat. \u00a7 355.376 allows a board, unless the articles or bylaws say otherwise, to let directors participate in or conduct meetings by any means of communication that lets all participants hear each other simultaneously, and treats them as present in person. This directly cover",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2609,13 +2308,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "820e289e3c455db9e025544b681c43f492e44793f83bb1edef98474e37cb4e25",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.376": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:16-07:00"
+                    "checked_at": "2026-10-06T22:14:41-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2649,8 +2348,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.2-111(2) (Alterations of units)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "14cff622253013acd48d675a68dbdc21c90e83844edc93f0a3dd3f03c83d62ab",
             "notes": "Subdivision (2) says a condominium unit owner may not change the appearance of the common elements or the exterior appearance of a unit or other part of the condominium without the association's permission. The section is subject to the declaration. It covers condominiums only. It does not mention an architectural review committee, design guidelines, or approval procedures. The searches did not turn up a Missouri statute that creates architectural approval authority for planned-community HOAs. For those, the authority appears to come from recorded declarations and covenants. That second point is not confirmed by an official source I retrieved. I did not retrieve other pages that display this exact section.",
@@ -2688,7 +2387,7 @@
                         "excerpt_opening": "448.2-111. Alterations of units. - Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; (2) May not change the appearance of the common elements, or the exterior appearance of a unit or",
                         "topic_match": "yes",
                         "topic_match_reason": "Subdivision (2) of \u00a7 448.2-111 bars a unit owner from changing the exterior appearance of a unit or the common elements without the association's permission. This is the statutory basis for association architectural approval authority, though it applies to condominiums and not to all HOAs.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2703,13 +2402,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "14cff622253013acd48d675a68dbdc21c90e83844edc93f0a3dd3f03c83d62ab",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:16-07:00"
+                    "checked_at": "2026-10-06T22:14:42-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2743,8 +2442,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-101 (Organization of unit owners' association)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-101",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "f045cef5fbcb1e041cd64269ec50f5f784b2d7dfe48ac7d4c3c9db89777e4b96",
             "notes": "Missouri's Uniform Condominium Act says a condominium unit owners' association must be organized as a profit or not-for-profit corporation, or as an unincorporated association. The Justia page shows this full text. The revisor.mo.gov snippet I retrieved was truncated and showed only the first sentence, so the entity-type sentence is confirmed from Justia. The section covers condominium associations only. The search results showed no Missouri statute that sets an entity type for non-condominium HOAs or planned communities. One source says Missouri has no general HOA act comparable to its condominium acts. That source is a secondary, non-official guide, so treat the point with caution.",
@@ -2782,7 +2481,7 @@
                         "excerpt_opening": "448.3-101. Organization of unit owners' association. - A unit owners' association shall be organized no later than the date the first unit in the condominium is conveyed. The membership of the association at all times shall consist exclusively of all the unit owners or, following termination of the condominium, of all former unit owners entitled to distributions of proceeds under section 448.2-118",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 448.3-101 requires a unit owners' association to be organized as a profit or not-for-profit corporation or as an unincorporated association, which directly addresses the legal entity classification of the association.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2797,13 +2496,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "f045cef5fbcb1e041cd64269ec50f5f784b2d7dfe48ac7d4c3c9db89777e4b96",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-101": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:17-07:00"
+                    "checked_at": "2026-10-06T22:14:42-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2837,8 +2536,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.3-103 (Executive board members and officers), subsection 1 (standard of care)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-103",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "800a41f5d42c5f404c792eae2185ded71c5fa0854fdc9377cc9f348101984c1b",
             "notes": "Closest provision found, and it applies only to condominium associations. It requires officers and executive board members to use ordinary and reasonable care if unit owners elected them. If the declarant appointed them, it requires the care of a fiduciary. The page does not mention a duty of reasonable inquiry or informed decisions, and it does not mention reliance on reports or experts. The Missouri Nonprofit Corporation Act (ch. 355) has no general director-standards section. Section 355.416 covers only conflict-of-interest transactions, and a compliance matrix I found (not an official source) says director standards of conduct are not in the Missouri statute. I found no Missouri statute that sets this duty for non-condominium HOAs. The Justia copy is a 2011 version, so confirm it against the official page. I did not retrieve the full text of subsection 1 from the revisor page.",
@@ -2876,7 +2575,7 @@
                         "excerpt_opening": "448.3-103. Executive board members and officers. - 1. Except as provided in the declaration, the bylaws, subsection 2 of this section, or other provisions of sections 448.1-101 to 448.4-120, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (1) if appointed by the d",
                         "topic_match": "yes",
                         "topic_match_reason": "Subsection 1 sets the standard of care for board members and officers (fiduciary care if declarant-appointed, ordinary and reasonable care if elected), which is the basis for a duty of diligence and informed decision-making. It does not expressly say 'investigate' or 'informed decisions', and it app",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2891,13 +2590,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "800a41f5d42c5f404c792eae2185ded71c5fa0854fdc9377cc9f348101984c1b",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-103": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:17-07:00"
+                    "checked_at": "2026-10-06T22:14:43-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2931,8 +2630,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 448.2-111 (Alterations of units)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "14cff622253013acd48d675a68dbdc21c90e83844edc93f0a3dd3f03c83d62ab",
             "notes": "Under subdivision (2), a condominium unit owner may not change the appearance of the common elements, or the exterior appearance of a unit or any other part of the condominium, without the association's permission. This is the closest statutory basis for architectural approval authority. It applies only to condominiums under the Uniform Condominium Act in Chapter 448. It does not mention architectural review committees, design guidelines or approval procedures. The sources I found say Missouri has no general planned-community or HOA act. Approval authority for subdivision HOAs therefore comes from the recorded declaration and, where incorporated, the Nonprofit Corporation Law (Ch. 355). I did not retrieve Chapter 355 or the Missouri Revisor's pages for it.",
@@ -2970,7 +2669,7 @@
                         "excerpt_opening": "448.2-111. Alterations of units. - Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any improvements or alterations to his unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; (2) May not change the appearance of the common elements, or the exterior appearance of a unit or",
                         "topic_match": "yes",
                         "topic_match_reason": "Subdivision (2) bars a unit owner from changing the appearance of common elements or the exterior of a unit without the association's permission. This gives the association approval authority over exterior and architectural changes, though only in the condominium context.",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -2985,13 +2684,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "14cff622253013acd48d675a68dbdc21c90e83844edc93f0a3dd3f03c83d62ab",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:17-07:00"
+                    "checked_at": "2026-10-06T22:14:43-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3025,8 +2724,8 @@
         {
             "citation": "Mo. Rev. Stat. \u00a7 355.426 (Missouri Nonprofit Corporation Law, director liability for unlawful distributions; subsection 3 reliance on information, reports and experts)",
             "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.426&bid=19234&hl=director%25u2044rely",
-            "last_verified": "2026-10-02T20:33:09-07:00",
-            "last_change_check": "2026-10-02T20:33:09-07:00",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
             "last_verified_method": "ai",
             "content_hash": "a1c1ffbdd70988340d9f729790acd7e1fa0ec65e568437005df4ef86ed6bc622",
             "notes": "The retrieved page for \u00a7 355.426 says a director is entitled to rely on information, opinions, reports or statements. These include financial data prepared by officers or employees, legal counsel, CPAs, or board committees whom the director reasonably believes are reliable or competent. A director who votes for or assents to an unlawful distribution is personally liable unless the director relied on that information. This covers only the distribution-liability context. I did not find or retrieve a general Missouri nonprofit provision requiring directors to investigate and make informed decisions. The one I checked, \u00a7 355.416, covers only director conflict of interest. I searched for a general director standard-of-conduct section and did not find one, but I could not rule one out. The search snippet showed only part of \u00a7 355.426, so I did not confirm its title or full text. I did not retrieve any Missouri HOA-specific statute on this topic.",
@@ -3064,7 +2763,7 @@
                         "excerpt_opening": "355.426. Liability for unlawful distribution. - 1. Except in reliance on information described in subsection 3 of this section, a director who votes for or assents to a distribution made in violation of this chapter is personally liable to the corporation for the amount of the distribution that exceeds what could have been distributed without violating this chapter. 2. A director held liable for a",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The section's subsection 3 lets directors rely on information, reports and experts, which is related to informed decision-making. But the section is about liability for unlawful distributions. It does not clearly impose a general duty to investigate or make informed decisions, and the fetched text i",
-                        "last_change_check": "2026-10-02T20:25:07-07:00"
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
                     },
                     "candidates": [
                         {
@@ -3086,13 +2785,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:25:07-07:00",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
             "link_content_hash": "a1c1ffbdd70988340d9f729790acd7e1fa0ec65e568437005df4ef86ed6bc622",
             "link_url_status": {
                 "https://revisor.mo.gov/main/OneSection.aspx?section=355.426&bid=19234&hl=director%25u2044rely": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:25:18-07:00"
+                    "checked_at": "2026-10-06T22:14:43-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -3119,6 +2818,436 @@
                     "Mo. Rev. Stat. \u00a7 355.426 (Missouri Nonprofit Corporation Law, director liability for unlawful distributions; subsection 3 reliance on information, reports and experts)"
                 ]
             },
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mo. Rev. Stat. \u00a7 448.3-102",
+            "url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-102&bid=24918&hl=",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
+            "notes": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "topic_keys": [
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-06T18:12:49-07:00",
+            "topic_discovery": {
+                "enforcement/fine_schedule": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Subdivision (11) authorizes the association to levy 'reasonable fines' for violations after notice and an opportunity to be heard. This is a statutory limit and guidance on fines (reasonableness standard and notice/hearing), though it sets no specific fine amounts."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T18:12:49-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T18:12:49-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-102&bid=24918&hl=",
+                        "content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 448.3-102",
+                        "sections_observed": [
+                            "448.3-102"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2703,
+                        "excerpt_opening": "448.3-102. Powers of unit owners' association. - 1. Subject to the provisions of the declaration, the association, even if unincorporated, may: (1) Adopt and amend bylaws and rules and regulations; (2) Adopt and amend budgets for revenues, expenditures, and reserves and collect assessments for common expenses from unit owners; (3) Hire and terminate managing agents and other employees, agents, and",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subdivision (11) authorizes the association to levy 'reasonable fines' for violations after notice and an opportunity to be heard. This is a statutory limit and guidance on fines (reasonableness standard and notice/hearing), though it sets no specific fine amounts.",
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
+            "link_content_hash": "ef19d06076950a369dc1be0091fb3a993ec291f6deea810e3158a915436d71f7",
+            "link_url_status": {
+                "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-102&bid=24918&hl=": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-06T22:14:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mo. Rev. Stat. \u00a7 448.3-103",
+            "url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-103&bid=24919&hl=",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "800a41f5d42c5f404c792eae2185ded71c5fa0854fdc9377cc9f348101984c1b",
+            "notes": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-06T18:12:49-07:00",
+            "topic_discovery": {
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Subsection 1 of the fetched section expressly sets the standard of care for executive board members and officers: fiduciary care if appointed by the declarant, and ordinary and reasonable care if elected by unit owners. This is the director duty of care standard, though it applies to condominium associations."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T18:12:49-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T18:12:49-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-103&bid=24919&hl=",
+                        "content_hash": "800a41f5d42c5f404c792eae2185ded71c5fa0854fdc9377cc9f348101984c1b",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 448.3-103",
+                        "sections_observed": [
+                            "448.3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3954,
+                        "excerpt_opening": "448.3-103. Executive board members and officers. - 1. Except as provided in the declaration, the bylaws, subsection 2 of this section, or other provisions of sections 448.1-101 to 448.4-120, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (1) if appointed by the d",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection 1 of the fetched section expressly sets the standard of care for executive board members and officers: fiduciary care if appointed by the declarant, and ordinary and reasonable care if elected by unit owners. This is the director duty of care standard, though it applies to condominium ass",
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
+                    },
+                    "candidates": []
+                },
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Subsection 3 of the fetched section sets the annual budget process: the board adopts a budget, sends a summary to owners, and holds a ratification meeting where a majority can reject it. That is the budget and assessment approval process, with a member-vote trigger. The section does not set a percentage cap on dues increases, and it concerns condominiums rather than HOAs generally."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T18:12:49-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T18:12:49-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-103&bid=24919&hl=",
+                        "content_hash": "800a41f5d42c5f404c792eae2185ded71c5fa0854fdc9377cc9f348101984c1b",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 448.3-103",
+                        "sections_observed": [
+                            "448.3-103"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3954,
+                        "excerpt_opening": "448.3-103. Executive board members and officers. - 1. Except as provided in the declaration, the bylaws, subsection 2 of this section, or other provisions of sections 448.1-101 to 448.4-120, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board are required to exercise (1) if appointed by the d",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection 3 of the fetched section sets the annual budget process: the board adopts a budget, sends a summary to owners, and holds a ratification meeting where a majority can reject it. That is the budget and assessment approval process, with a member-vote trigger. The section does not set a percen",
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
+            "link_content_hash": "800a41f5d42c5f404c792eae2185ded71c5fa0854fdc9377cc9f348101984c1b",
+            "link_url_status": {
+                "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-103&bid=24919&hl=": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-06T22:14:44-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-06T22:13:36-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mo. Rev. Stat. \u00a7 448.3-115",
+            "url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-115&bid=24931&hl=",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "5005e865c16954b66675ba354a4dadc362fda34aff4fe2d989e1789f7f7edc55",
+            "notes": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "topic_keys": [
+                "assessments/regular_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-06T18:12:49-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Section 448.3-115 covers common expense assessments: they must be made at least annually based on an annually adopted budget, with allocation rules and a cap on interest for late assessments. This addresses regular assessment authority and process, though it has no dues-increase percentage limit or member-vote trigger."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T18:12:49-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T18:12:49-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-115&bid=24931&hl=",
+                        "content_hash": "5005e865c16954b66675ba354a4dadc362fda34aff4fe2d989e1789f7f7edc55",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 448.3-115",
+                        "sections_observed": [
+                            "448.3-115"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1913,
+                        "excerpt_opening": "448.3-115. Assessments for common expenses. - 1. Until the association makes a common expense assessment, the declarant shall pay all the common expenses. After any assessment has been made by the association, assessments thereafter shall be made at least annually and shall be based on a budget adopted at least annually by the association. 2. Except for assessments under subsections 3 and 4 of thi",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 448.3-115 covers common expense assessments: they must be made at least annually based on an annually adopted budget, with allocation rules and a cap on interest for late assessments. This addresses regular assessment authority and process, though it has no dues-increase percentage limit or ",
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
+            "link_content_hash": "5005e865c16954b66675ba354a4dadc362fda34aff4fe2d989e1789f7f7edc55",
+            "link_url_status": {
+                "https://revisor.mo.gov/main/PageSelect.aspx?section=448.3-115&bid=24931&hl=": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-06T22:14:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mo. Rev. Stat. \u00a7 355.821",
+            "url": "https://revisor.mo.gov/main/PageSelect.aspx?section=355.821&bid=19304&hl=",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "191950d508d7b2b99cd6139b2d4e97096ed28d324986d15d12c50000e7fd4cdb",
+            "notes": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-06T18:13:25-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Section 355.821 requires a nonprofit corporation to keep permanent minutes of all member and board meetings and to keep member meeting minutes for the past three years at its principal office. This covers minutes recording and availability."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T18:13:25-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T18:13:25-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/PageSelect.aspx?section=355.821&bid=19304&hl=",
+                        "content_hash": "191950d508d7b2b99cd6139b2d4e97096ed28d324986d15d12c50000e7fd4cdb",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 355.821",
+                        "sections_observed": [
+                            "355.821"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2091,
+                        "excerpt_opening": "355.821. Corporate records. - 1. A corporation shall keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting, and a record of all actions taken by committees of the board of directors as authorized by subsection 4 of section 355.406. 2. A corporation shall maintain appropriate accounting re",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 355.821 requires a nonprofit corporation to keep permanent minutes of all member and board meetings and to keep member meeting minutes for the past three years at its principal office. This covers minutes recording and availability.",
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
+            "link_content_hash": "191950d508d7b2b99cd6139b2d4e97096ed28d324986d15d12c50000e7fd4cdb",
+            "link_url_status": {
+                "https://revisor.mo.gov/main/PageSelect.aspx?section=355.821&bid=19304&hl=": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-06T22:14:45-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official"
+        },
+        {
+            "citation": "Mo. Rev. Stat. \u00a7 355.266",
+            "url": "https://revisor.mo.gov/main/PageSelect.aspx?section=355.266&bid=19206&hl=",
+            "last_verified": "2026-10-06T22:47:10-07:00",
+            "last_change_check": "2026-10-06T22:47:10-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "dbac8680a766c501a667a0b353efd2730a1ca925fb2fcdb5e4652490754fb3f4",
+            "notes": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-06T22:14:13-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from its own page; the section's own text addresses the subject: Section 355.266 governs action by written ballot for nonprofit corporations (including HOAs), covering ballot content, quorum, solicitation, and deadline requirements. This addresses mail/written ballot rules, though it does not mention secret ballots or double envelopes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-06T22:14:13-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-06T22:14:13-07:00",
+                        "verified_url": "https://revisor.mo.gov/main/PageSelect.aspx?section=355.266&bid=19206&hl=",
+                        "content_hash": "dbac8680a766c501a667a0b353efd2730a1ca925fb2fcdb5e4652490754fb3f4",
+                        "method": "document_read",
+                        "authority_tier": "official",
+                        "citation_claimed": "Mo. Rev. Stat. \u00a7 355.266",
+                        "sections_observed": [
+                            "355.266"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1343,
+                        "excerpt_opening": "355.266. Action by written ballot. - 1. Unless prohibited or limited by the articles or bylaws, any action which may be taken at any annual, regular or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. 2. A written ballot shall set forth each proposed action and shall provide an opportunity to vote",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 355.266 governs action by written ballot for nonprofit corporations (including HOAs), covering ballot content, quorum, solicitation, and deadline requirements. This addresses mail/written ballot rules, though it does not mention secret ballots or double envelopes.",
+                        "last_change_check": "2026-10-06T22:14:26-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-06T22:14:26-07:00",
+            "link_content_hash": "dbac8680a766c501a667a0b353efd2730a1ca925fb2fcdb5e4652490754fb3f4",
+            "link_url_status": {
+                "https://revisor.mo.gov/main/PageSelect.aspx?section=355.266&bid=19206&hl=": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-06T22:14:46-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
@@ -3182,18 +3311,18 @@
             "attempts": 2
         },
         "assessments/regular_assessment_procedures": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mo. Rev. Stat. \u00a7 448.3-115 (Assessments for common expenses)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "citation_proposed": "Mo. Rev. Stat. \u00a7 448.3-115",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 9,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T23:25:01-07:00",
-            "recheck_after": "2026-10-30T23:25:01-07:00",
-            "attempts": 2
+            "checked_at": "2026-10-06T18:12:49-07:00",
+            "recheck_after": "2026-11-05T17:12:49-08:00",
+            "attempts": 4
         },
         "assessments/special_assessment_procedures": {
             "status": "no_authority_found",
@@ -3280,18 +3409,18 @@
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mo. Rev. Stat. \u00a7 355.266 (Action by written ballot), Nonprofit Corporation Law",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "citation_proposed": "Mo. Rev. Stat. \u00a7 355.266",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 11,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T23:25:33-07:00",
-            "recheck_after": "2026-10-30T23:25:33-07:00",
-            "attempts": 2
+            "checked_at": "2026-10-06T22:14:13-07:00",
+            "recheck_after": "2026-11-05T21:14:13-08:00",
+            "attempts": 3
         },
         "election/candidate_eligibility": {
             "status": "admitted",
@@ -3378,18 +3507,18 @@
             "attempts": 1
         },
         "enforcement/fine_schedule": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified. No code publisher carrying this state's code could be found either, so this was recorded and will not be retried.",
-            "citation_proposed": "Mo. Rev. Stat. \u00a7 448.3-102(1)(11) (Powers of unit owners' association; Uniform Condominium Act, Chapter 448)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "citation_proposed": "Mo. Rev. Stat. \u00a7 448.3-102",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 10,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:30:25-07:00",
-            "recheck_after": "2026-10-30T22:30:25-07:00",
-            "attempts": 1
+            "checked_at": "2026-10-06T18:12:49-07:00",
+            "recheck_after": "2026-11-05T17:12:49-08:00",
+            "attempts": 2
         },
         "enforcement/idrs": {
             "status": "no_authority_found",
@@ -3462,18 +3591,18 @@
             "attempts": 1
         },
         "fiduciary/standard_of_care": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no section of Missouri's Nonprofit Corporation Law (Chapter 355) that sets a general director duty-of-care standard, such as ordinarily prudent person, good faith or best interests of the corporation. I did not retrieve the full chapter text, so this rests on indirect evidence. The NAPA Legal Institute Missouri matrix says director standards of conduct are not included in the statute, and it lists only RSMo 355.416 under corporate governance. The closest related provision is RSMo 355.416 (Director's conflict of interest), at https://revisor.mo.gov/main/OneSection.aspx?section=355.416. That section covers only conflict-of-interest transactions, not a general duty of care. Any Missouri duty of care for HOA directors probably comes from common law, the association's governing documents, or other statutes, such as the condominium or planned community laws. I did not check those.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "citation_proposed": "Mo. Rev. Stat. \u00a7 448.3-103",
+            "authority_tier": "official",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:32:05-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-06T18:12:49-07:00",
+            "recheck_after": "2026-11-05T17:12:49-08:00",
+            "attempts": 2
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
@@ -3504,18 +3633,18 @@
             "attempts": 1
         },
         "meetings/minutes_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_verifiable_page",
-            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-            "citation_proposed": "Mo. Rev. Stat. \u00a7 355.821 (Nonprofit Corporation Law \u2013 Corporate records)",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found from the contents list at revisor.mo.gov, then the section's own page.",
+            "citation_proposed": "Mo. Rev. Stat. \u00a7 355.821",
+            "authority_tier": "official",
             "fallback_recommendation": "",
-            "candidates_tried": 8,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T23:26:04-07:00",
-            "recheck_after": "2026-10-30T23:26:04-07:00",
-            "attempts": 2
+            "checked_at": "2026-10-06T18:13:25-07:00",
+            "recheck_after": "2026-11-05T17:13:25-08:00",
+            "attempts": 3
         },
         "meetings/notice_requirement": {
             "status": "admitted",
@@ -3625,7 +3754,101 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T20:24:52-07:00",
+        "checked_at": "2026-10-07T12:27:17-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "cef7df3fdb62748ba426910333d72bef6bdcefa32cc78d1f16e8a50c90315ac0",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "f432b0dd62fa211c46a1cba02b466ebccb5e26fea3aa91bef038f3180f517433",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "29d55413ca103593a763af746da6b5eda39345ebaac062e0402ff21ea6e0a457",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "617b94ce49db2da19d15399684c98e396515a1a309183337c4ea9d97d7c74bab",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "912443f5efa8206ad07bcc0b41b5a1c97f196bf58dabf68bb71d65309f7eb6da",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "da89f054ef0b02396873a318007ff8395da9b648ded1a7e051337e8329a4a844",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "0fed10d0453ee55f41d4e67ab95b7cbbf79fcaff2b7cea6100b97340838ef05d",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "8ef3d757729693d2b48759b84ab7a9d67fc12d318b442cecf2f6bfef988a51c0",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "af3843e8bb8cb99fb9333474cab7cde59e391c4bd5f2b214a59a6b8dc4558a73",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "7ca7fa24adf9571673c4f1e270c04a6333346bff3113ca7480a568a21c9051f1",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "ac3b6542ef1afbc985bbbf88f4ac8e0177dcc8751e5ba3358af462f4c4c22993",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "8269a95d33ea8ff7c90eaf03d0786508ce2ffc9a3f1f0e32ebabb8d26a5c6068",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "0f585ae18424ad359fb7dd2c9bf41c1d459e2a875a23b55f3bcb252b1b266820",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "2d2833699081e53ed3f753a39c7be97c32756a2c84a356836a13c34879bb5171",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "e83010a4bb3af81e4fa97ec0fa9647ecf80d94236934b799009108f379583e0b",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "da89f054ef0b02396873a318007ff8395da9b648ded1a7e051337e8329a4a844",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "e7aaee62da3f8e2b1b501e2cb8e489a7b1315a462c8deaa84c6140cc42c159a2",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "rules/enforcement_consistency": {
+            "sources_signature": "76374065b5a228ed4f19661ccedc1f4c1100fc697ef72e9b3008069bc4e52fab",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "7de1dc608b7415bb729e744e26e7c29b41a0c2b9bd088620c38cc39133cd0247",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "ad0ef2c7e0587e9833874966553bc8edeaddf31037960085fd295d93447b2f82",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "fa90d61041e5da19feb3e14cc79ef6fe8c569bdea8eb09b27574c984947430a5",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "006a2bef6db74133e9bc1cd32b399598ba0b2ef0722feb5405d2b628b07b930e",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "d16e61bd38cd11b4db1b65efcf86ca98b25a2b5bdb5f6515b41e33189c6bfbe7",
+            "recorded_at": "2026-10-06T22:47:13-07:00"
+        }
     }
 }

@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(incorporated, "We are a not-for-profit corporation under the Oklahoma General Corporation Act, which requires at least three incorporators to file a certificate of incorporation with the Secretary of State (Okla. Stat. tit. 18 § 1005). That certificate, our other governing documents, and the Act shape how we operate.", "We are an unincorporated association, so our governing documents and applicable Oklahoma law shape how we operate.")}
+
+Our {num_directors} directors act only as a board, in properly noticed meetings. Each director owes the association duties of care, loyalty, and good faith, and personal preferences yield to the association's interests.
+
+As sound practice, we keep entity records current and orderly. We {ifThen(incorporated, "keep our registered office and registered agent current with the Secretary of State, ")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.

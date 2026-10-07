@@ -5960,6 +5960,26 @@ function manifestTopicKeys(): array
 }
 
 /**
+ * Subjects an active source is on file for, unless the source's own record says it does not govern the subject. This is
+ * what "has an authoritative source" means everywhere (the readiness counts and the Topics tab's badge); a relevance
+ * check flag alone is not, since it marks few sourced subjects relevant.
+ *
+ * @return array<string,true>
+ */
+function sourceLinkedTopics(array $rules): array
+{
+    $topics = [];
+    foreach ((array)($rules['sources'] ?? []) as $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($source['topic_keys'] ?? []) as $key) {
+            if (($source['topic_discovery'][$key]['governs_topic'] ?? '') === 'no') continue;
+            $topics[(string)$key] = true;
+        }
+    }
+    return $topics;
+}
+
+/**
  * Per-jurisdiction/layer readiness summary for the Sources & Review table.
  *
  * 'Authority' = how many manifest topics have at least one source the AI evidence
@@ -5992,6 +6012,7 @@ function manifestTopicKeys(): array
  * change-detection gate found nothing substantive to rewrite, leaving the file
  * untouched on disk).
  */
+
 function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicKeys, array $rules, string $effectiveLastVerified, string $reviewStatus): array
 {
     $total = count($topicKeys);
@@ -6027,8 +6048,6 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
 
     $run = loadCheckRun($jKey, $layer);
     $records = is_array($run['records'] ?? null) ? $run['records'] : [];
-    $sourceCount = is_array($rules['sources'] ?? null) ? count($rules['sources']) : 0;
-
     $authorityTopics = [];
     $acceptedNotApplied = [];
     $pendingReview = [];
@@ -6039,29 +6058,25 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         $topicKey = trim((string)($record['entity']['topic_key'] ?? ''));
         if ($topicKey === '') continue;
         $stage = strtolower(trim((string)($record['record_stage'] ?? 'synthesis')));
-        if ($stage === 'evidence') {
-            // Evidence tied to a source_index that no longer exists (source deleted since
-            // the check ran) must not keep counting toward authority.
-            $sourceIndex = isset($record['source_index']) && is_numeric($record['source_index']) ? (int)$record['source_index'] : null;
-            $sourceStillExists = $sourceIndex !== null && $sourceIndex >= 0 && $sourceIndex < $sourceCount;
-            if ($sourceStillExists && !empty($record['source_evidence']['is_relevant'])) {
-                $authorityTopics[$topicKey] = true;
-            }
-            continue;
-        }
+        // Evidence records never confer authority: a keyword match can flag a subject no source is filed under, and
+        // generation drafts only subjects with a tagged source, so counting the flag left subjects nothing could draft.
+        if ($stage === 'evidence') continue;
         $decision = (string)($record['decision'] ?? '');
+        // A draft for a subject that has lost its last source can never be written (applying it is refused), so it is
+        // no work for anyone: counting it left 'Write 1 accepted topic' and 'Review 1 drafted topic' on the table for good.
+        $unwritable = !str_ends_with($jKey, '/default') && jurisdictionTopicLostItsSource($rules, $topicKey);
         // Every draft the Topics review panel lists as pending, whether or not the topic already has a
         // written file (a regenerated topic does): that is the count a reviewer faces.
-        if ($decision === 'deferred') {
+        if ($decision === 'deferred' && !$unwritable) {
             $pendingAnyDraft[$topicKey] = true;
         }
         // A drafted-but-undecided record is generated work, not "not started" - distinct
         // from acceptedNotApplied below, which counts only decided-and-accepted drafts.
-        if ($decision === 'deferred' && trim((string)($record['recommended_text'] ?? '')) !== '') {
+        if ($decision === 'deferred' && !$unwritable && trim((string)($record['recommended_text'] ?? '')) !== '') {
             $pendingReview[$topicKey] = true;
         }
         if ($decision !== 'accepted' && $decision !== 'accepted_with_edits') continue;
-        if (empty($record['auto_applied'])) {
+        if (empty($record['auto_applied']) && !$unwritable) {
             $acceptedNotApplied[$topicKey] = true;
         }
         // Newest of when the AI checked and when the decision was recorded -
@@ -6076,14 +6091,9 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
 
     // A subject an admitted source is on file for has authority even if no check has run since: a whole-act reading
     // admits sources without one, and Indiana (12 sourced subjects) and Tennessee (16) read 0 until it was counted here.
-    foreach ((array)($rules['sources'] ?? []) as $source) {
-        if (!is_array($source) || (string)($source['admission_status'] ?? '') === 'rejected') continue;
-        foreach ((array)($source['topic_keys'] ?? []) as $key) {
-            if (($source['topic_discovery'][$key]['governs_topic'] ?? '') === 'no') continue;
-            $authorityTopics[(string)$key] = true;
-        }
-    }
+    $authorityTopics += sourceLinkedTopics($rules);
 
+    $owedTopics = [];
     $green = 0;
     $amber = 0;
     $blue = 0;
@@ -6111,6 +6121,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
             $confirmedAt = max($mtime, $topicConfirmedAt[$topicKey] ?? 0);
             if ($canFlagStale && $sourceWatermark > 0 && $confirmedAt > 0 && $confirmedAt < $sourceWatermark) {
                 $amber++;
+                $owedTopics[] = $topicKey;
             } else {
                 $green++;
             }
@@ -6133,6 +6144,7 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
                 $inherited++;
             } else {
                 $gray++;
+                $owedTopics[] = $topicKey;
             }
         }
     }
@@ -6146,6 +6158,8 @@ function jurisdictionReadinessSummary(string $jKey, string $layer, array $topicK
         'ready_blue' => $blue,
         'ready_inherited' => $inherited,
         'ready_gray' => $gray,
+        // The subjects behind 'not started' and 'stale', so a person can see what the step would draft.
+        'owed_topics' => $owedTopics,
         'ready_pending' => $pending,
     ];
 }
@@ -10058,6 +10072,44 @@ function checkRunMatchesCurrentEntryText(array $run, string $topicKeyFilter = ''
 }
 
 /**
+ * Subjects this jurisdiction has a source for but no text of its own and no draft in the run: sources admitted after
+ * the run was made (a whole-document read, a search) never reach it, and a replayed run drafts nothing new. Only
+ * subjects that general guidance already covers qualify, since those are the ones generation can draft.
+ *
+ * @return string[]
+ */
+function checkRunUndraftedTopics(string $jKey, string $layer, array $rules, array $run, string $topicKeyFilter = '', string $categoryFilter = ''): array
+{
+    $base = $layer === 'system' ? systemBase() : authorBase();
+    if ($base === '') return [];
+
+    $drafted = [];
+    foreach ((array)($run['records'] ?? []) as $record) {
+        if (!is_array($record) || strtolower(trim((string)($record['record_stage'] ?? 'synthesis'))) !== 'synthesis') continue;
+        $drafted[strtolower(trim((string)($record['entity']['topic_key'] ?? '')))] = true;
+    }
+
+    [$country, $region] = array_pad(explode('/', $jKey, 2), 2, 'default');
+    $general = [];
+    if ($region !== 'default') $general[] = $country . '/default';
+    if ($jKey !== 'global/default') $general[] = 'global/default';
+
+    $known = array_flip(array_column(sourceDiscoveryTopicDefinitions([]), 'topic_key'));
+    $awaiting = [];
+    foreach (array_keys(array_intersect_key(sourceLinkedTopics($rules), $known)) as $topicKey) {
+        if (!topicKeyMatchesScope($topicKey, $topicKeyFilter, $categoryFilter) || isset($drafted[strtolower($topicKey)])) continue;
+        if (resolveLegalFilePath($base, $jKey, $topicKey)['full'] !== null) continue;
+        foreach ($general as $parentKey) {
+            if (resolveLegalFilePath($base, $parentKey, $topicKey)['full'] !== null) {
+                $awaiting[] = $topicKey;
+                break;
+            }
+        }
+    }
+    return $awaiting;
+}
+
+/**
  * True if a topic key falls within the given scope filters (empty filters match
  * everything). Shared by the record-preservation logic in `runSourceValidityCheck`
  * and the progress-count helpers below, so "in scope" means the same thing in both
@@ -10115,6 +10167,27 @@ function checkRunRefreshCompletedCount(array &$run): void
     $run['completed_count'] = (string)($run['run_mode'] ?? '') === 'evidence_only'
         ? countDistinctTopicsWithEvidence($records, $topicKey, $category)
         : countDistinctSynthesizedTopics($records, $topicKey, $category);
+}
+
+/**
+ * Topics this request drafted: distinct topics with a synthesis record that was not in the run before it. Records kept
+ * from an earlier run (activated, accepted or awaiting review) are not new, however many the run now holds.
+ */
+function countNewlyDraftedTopics(array $records, array $previousRecords, string $topicKeyFilter = '', string $categoryFilter = ''): int
+{
+    $before = [];
+    foreach ($previousRecords as $r) {
+        if (is_array($r) && !empty($r['record_id'])) $before[(string)$r['record_id']] = true;
+    }
+    $topics = [];
+    foreach ($records as $r) {
+        if (!is_array($r) || strtolower(trim((string)($r['record_stage'] ?? 'synthesis'))) !== 'synthesis') continue;
+        if (isset($before[(string)($r['record_id'] ?? '')])) continue;
+        $topicKey = trim((string)($r['entity']['topic_key'] ?? ''));
+        if ($topicKey === '' || !topicKeyMatchesScope($topicKey, $topicKeyFilter, $categoryFilter)) continue;
+        $topics[$topicKey] = true;
+    }
+    return count($topics);
 }
 
 /**
@@ -11773,7 +11846,8 @@ switch ($action) {
                     'cached' => true,
                 ]);
             }
-            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && $sourcesUnchanged && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)) {
+            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && $sourcesUnchanged && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)
+                && !($onlyMissingOrStale && checkRunUndraftedTopics($jKey, $layer, $rules, $existingRun, $topicKey, $scopeCategory))) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
@@ -11789,6 +11863,7 @@ switch ($action) {
                     'record_count' => (int)($existingRun['record_count'] ?? 0),
                     'processed_count' => (int)($existingRun['completed_count'] ?? $existingRun['record_count'] ?? 0),
                     'distinct_topic_count' => $existingSynthesisCount,
+                    'generated_count' => 0,
                     'total_count' => (int)($existingRun['total_count'] ?? $existingRun['record_count'] ?? 0),
                     'resumed' => false,
                     'cached' => true,
@@ -11994,6 +12069,7 @@ switch ($action) {
                 'source_record_count' => $sourceRecordCount,
                 'processed_count' => $sourceRecordCount,
                 'distinct_topic_count' => $distinctTopicCount,
+                'generated_count' => $runMode === 'evidence_only' ? 0 : countNewlyDraftedTopics($records, (array)($previousRunSnapshot['records'] ?? []), $topicKey, $scopeCategory),
                 'total_count' => $sourceRecordCount,
                 'resumed' => $resuming,
                 'stamped_sources' => $stamped,
@@ -12103,13 +12179,10 @@ switch ($action) {
                 return strtolower(trim((string)($r['record_stage'] ?? 'synthesis'))) === 'evidence';
             }));
             $evidenceTotal = count($evidenceRecords);
-            // Computed before the cap: the badge needs one fact per topic, and capping hid it for three
-            // us/or topics whose confirming records fell past the first 1,000 (2026-09-25).
+            // One fact per topic for the Topics tab's badge: the same meaning as the readiness counts.
             $confirmedTopics = [];
-            foreach ($evidenceRecords as $er) {
-                if (!empty($er['source_evidence']['is_relevant']) && is_numeric($er['source_index'] ?? null)) {
-                    $confirmedTopics[trim((string)($er['entity']['topic_key'] ?? ''))] = true;
-                }
+            foreach (array_keys(sourceLinkedTopics(loadRulesJson($jKey, $layer))) as $linked) {
+                $confirmedTopics[trim((string)$linked)] = true;
             }
             $evidenceTruncated = $evidenceTotal > $limit;
             if ($evidenceTruncated) {
@@ -15698,6 +15771,7 @@ switch ($action) {
                 'topics_available' => count($availableTopics),
                 'topics_truncated' => max(0, count($availableTopics) - count($topics)),
                 'summary' => $summary,
+                'sources_saved' => $savedSources,
                 'outcomes' => $outcomes,
                 'url_patterns' => $urlPatterns,
             ]);

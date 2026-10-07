@@ -2,10 +2,11 @@
     "version": 1,
     "documents": {
         "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf": {
-            "read_at": "2026-10-02T20:45:13-07:00",
+            "read_at": "2026-10-06T18:32:54-07:00",
             "designation": "N.H. Rev. Stat. Ann.",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         }
     }
 }

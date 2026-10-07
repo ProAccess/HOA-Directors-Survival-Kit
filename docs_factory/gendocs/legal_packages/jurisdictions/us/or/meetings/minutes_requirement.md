@@ -3,27 +3,29 @@ Minutes are our association's official record of what the board decided. In a di
 Record the essentials:
 
 - The date, time, and place, including how owners could attend electronically, if applicable.
-- Who attended. Under Oregon law, directors participating electronically count as present.
+- Who attended, noting any directors who participated electronically.
 - That a quorum was present.
-- Each motion and the vote. Note who moved and seconded only if our documents require it.
+- Each motion and its outcome. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under ORS 100.419(2), the minutes must record the vote or abstention of each director present. A simple \"motion carried\" is not enough.", "As best practice, record how each director voted, including any abstentions.")} Note who moved and seconded only if our documents require it.
 
-For consequential decisions, briefly note what the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.
+{ifThen(hasText(lowerCase(assn_type), "condo"), "Accurate vote records protect individual directors, too. Under ORS 100.419, a director who is present when the board acts is presumed to have agreed with the action. That presumption does not apply if the director voted against it or abstained because of a claimed conflict of interest. Directors may not vote by proxy or by secret ballot, although officers may be elected by secret ballot.")}
 
-Executive sessions carry specific minutes requirements under ORS {ifThenElse(hasText(lowerCase(assn_type), "condo"), "100.420", "94.644")}. The board may close a meeting only to:
+For consequential decisions, briefly note what the board relied on, such as the bid, the study, or the opinion. That record is what later demonstrates diligence.
+
+Oregon law limits when the board may meet in executive session and sets minutes requirements for those sessions. Confirm the current rules with our attorney. Generally, the board may close a meeting only to:
 
 - consult legal counsel,
 - discuss personnel matters,
 - negotiate contracts with third parties, or
 - address collection of unpaid assessments.
 
-Except in an emergency, the board must vote in open session to go into executive session. The presiding officer must state two things:
+Except in an emergency, the board votes in open session to go into executive session. The presiding officer states two things:
 
 - the general nature of the action to be considered, and
 - as precisely as possible, when and under what circumstances the deliberations can be disclosed to owners.
 
-That statement, motion, or decision must appear in the minutes.
+That statement, motion, or decision belongs in the minutes.
 
-A contract or action considered in executive session is not effective until the board reconvenes in open session and votes to approve it. That vote must be included in the minutes{ifThen(hasText(lowerCase(assn_type), "condo"), ", and the contract or action must be reasonably identified in the open meeting")}. Skipping this step can leave a decision without legal effect.
+A contract or action considered in executive session takes effect only after the board reconvenes in open session and votes to approve it. Include that vote in the minutes{ifThen(hasText(lowerCase(assn_type), "condo"), ", and reasonably identify the contract or action in the open meeting")}. Skipping this step can leave a decision without legal effect.
 
 Leave out the transcript. Minutes are not a record of who said what. Verbatim accounts invite disputes over accuracy and expose candid discussion. Never record executive session deliberations, attorney-client advice, or members' personal and financial details in open-meeting minutes.
 

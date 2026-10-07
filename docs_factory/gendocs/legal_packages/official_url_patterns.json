@@ -13,24 +13,30 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 559.512 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-512)."
+                "The pattern did not build a page displaying 450.2412 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2412)."
             ],
             "tests": [
                 {
-                    "citation": "Mich. Admin. Code R. 559.512 (Condominium Rules promulgated under the Michigan Condominium Act, MCL 559.101 et seq.)",
-                    "section": "559.512",
-                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-512",
+                    "citation": "MCL \u00a7 559.244",
+                    "section": "559.244",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-244",
+                    "passed": true
+                },
+                {
+                    "citation": "MCL \u00a7 450.2412",
+                    "section": "450.2412",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2412",
                     "passed": false
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-09-24T18:44:04-07:00"
+            "checked_at": "2026-10-06T18:03:25-07:00"
         },
         "attempt": {
-            "on": "2026-09-24T18:45:13-07:00",
-            "evidence": 21,
+            "on": "2026-10-06T18:03:37-07:00",
+            "evidence": 27,
             "ai_used": true
         }
     },
@@ -90,7 +96,7 @@
     },
     "us/or": {
         "template": "https://www.oregonlegislature.gov/bills_laws/ors/ors{chapter_padded3}.html",
-        "support": 31,
+        "support": 50,
         "method": "inferred_from_stored_official_urls",
         "human_confirmed": false,
         "proof": {
@@ -98,29 +104,43 @@
             "reasons": [],
             "tests": [
                 {
-                    "citation": "ORS \u00a7 94.762",
-                    "section": "94.762",
+                    "citation": "ORS 94.635(15) (Association bylaws) \u2014 read with ORS 94.630(1)(a)",
+                    "section": "94.635",
                     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
                     "passed": true
                 },
                 {
-                    "citation": "ORS 100.405(11) (Oregon Condominium Act, ORS chapter 100)",
-                    "section": "100.405",
+                    "citation": "ORS 100.407(6)-(7) (Oregon Condominium Act; electronic meetings of the association of unit owners). Board meetings are covered separately by ORS 100.420(4)-(6), and \"electronic meeting\" is defined in ORS 100.005(17).",
+                    "section": "100.407",
                     "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
+                    "passed": true
+                },
+                {
+                    "citation": "ORS 62.135 (Bylaws), Oregon Cooperative Corporation Act, ORS chapter 62",
+                    "section": "62.135",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors062.html",
+                    "passed": true
+                },
+                {
+                    "citation": "ORS \u00a7 65.369",
+                    "section": "65.369",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors065.html",
                     "passed": true
                 }
             ],
             "proven_chapters": [
                 94,
-                100
+                100,
+                62,
+                65
             ],
             "chapter_wide": true,
             "index_passed": false,
-            "checked_at": "2026-10-03T21:30:33-07:00"
+            "checked_at": "2026-10-06T19:30:08-07:00"
         },
         "attempt": {
-            "on": "2026-10-03T21:31:16-07:00",
-            "evidence": 34,
+            "on": "2026-10-06T19:30:15-07:00",
+            "evidence": 56,
             "ai_used": false
         }
     },
@@ -505,11 +525,11 @@
             "reasons": [
                 "No consistent pattern could be inferred from the stored links."
             ],
-            "checked_at": "2026-09-30T18:32:08-07:00"
+            "checked_at": "2026-10-06T16:35:32-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T18:32:08-07:00",
-            "evidence": 13,
+            "on": "2026-10-06T16:35:32-07:00",
+            "evidence": 15,
             "ai_used": true
         }
     },
@@ -537,48 +557,54 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 1603-102 (https://legislature.maine.gov/statutes/33/title33sec1603-102.html)."
+                "No made-up section could be built to check the pattern against."
             ],
             "tests": [
+                {
+                    "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
+                    "section": "605",
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec605.html",
+                    "passed": true
+                },
                 {
                     "citation": "33 M.R.S. \u00a7 1603-102",
                     "section": "1603-102",
                     "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
-                    "passed": false
+                    "passed": true
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-02T17:40:48-07:00"
+            "checked_at": "2026-10-06T16:42:32-07:00"
         },
         "attempt": {
-            "on": "2026-10-02T17:41:13-07:00",
-            "evidence": 27,
+            "on": "2026-10-06T16:42:39-07:00",
+            "evidence": 29,
             "ai_used": true
         }
     },
     "us/mn": {
         "template": "https://www.revisor.mn.gov/statutes/cite/{section}",
-        "support": 22,
+        "support": 10,
         "method": "inferred_from_stored_official_urls",
-        "index_template": "https://www.revisor.mn.gov/statutes/cite/{chapter}",
-        "ai_notes": "I retrieved https://www.revisor.mn.gov/statutes/cite/515B. It is a table of sections for chapter 515B, and it lists every section from 515B.1-100 through 515B.4-118. I used {chapter} rather than {parent}, because {parent} for 515B.3-102 would be 515B.3, which is not a chapter page.",
+        "index_template": "https://www.revisor.mn.gov/statutes/cite/{chapter}/full",
+        "ai_notes": "The page https://www.revisor.mn.gov/statutes/cite/515B/full opens with a table of sections. It lists every section of chapter 515B, including the hyphenated ones such as 515B.3-1141, and is followed by the chapter's full text. I assumed that {chapter} for 515B.3-102 is 515B and for 317A.450 is 317A. I only retrieved the 515B page.",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Minn. Stat. \u00a7 515B.3-103(a) (Minnesota Common Interest Ownership Act)",
-                    "section": "515B.3-103",
-                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-103",
+                    "citation": "Minn. Stat. \u00a7 515B.3-108(a)-(c) (Minnesota Common Interest Ownership Act \u2013 Meetings)",
+                    "section": "515B.3-108",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.3-108",
                     "passed": true
                 },
                 {
-                    "citation": "Minn. Stat. \u00a7 317A.450 (Remote Communications for Member Meetings), Minnesota Nonprofit Corporation Act. Applies to HOAs incorporated as nonprofit corporations. MCIOA, Minn. Stat. ch. 515B, has no virtual-meeting provision.",
-                    "section": "317A.450",
-                    "url": "https://www.revisor.mn.gov/statutes/cite/317A.450",
+                    "citation": "Minn. Stat. \u00a7 317A.461",
+                    "section": "317A.461",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/317A.461",
                     "passed": true
                 }
             ],
@@ -588,34 +614,34 @@
             ],
             "chapter_wide": false,
             "index_passed": true,
-            "checked_at": "2026-09-30T21:43:41-07:00"
+            "checked_at": "2026-10-06T18:09:57-07:00"
         },
         "attempt": {
-            "on": "2026-09-30T21:43:42-07:00",
-            "evidence": 25,
+            "on": "2026-10-06T18:09:58-07:00",
+            "evidence": 33,
             "ai_used": true
         }
     },
     "us/mo": {
         "template": "https://revisor.mo.gov/main/OneSection.aspx?section={section}",
-        "support": 15,
+        "support": 16,
         "method": "inferred_from_stored_official_urls",
-        "ai_notes": "The section template is unchanged. The search only returned partial range pages (OneChapterRng.aspx?tb1=...), and each of those lists just part of a chapter. I did not retrieve a full-chapter page that lists every section, so index_template is empty.",
+        "ai_notes": "I only retrieved OneChapterRng pages, which cover a section range and list only part of a chapter. I did not retrieve a full-chapter page such as OneChapter.aspx?chapter={chapter}, so index_template is left empty.",
         "human_confirmed": false,
         "proof": {
             "passed": true,
             "reasons": [],
             "tests": [
                 {
-                    "citation": "Mo. Rev. Stat. \u00a7 448.2-111 (Alterations of units)",
-                    "section": "448.2-111",
-                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.2-111",
+                    "citation": "Mo. Rev. Stat. \u00a7 448.3-115",
+                    "section": "448.3-115",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-115",
                     "passed": true
                 },
                 {
-                    "citation": "Mo. Rev. Stat. \u00a7 355.426 (Missouri Nonprofit Corporation Law, director liability for unlawful distributions; subsection 3 reliance on information, reports and experts)",
-                    "section": "355.426",
-                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.426",
+                    "citation": "Mo. Rev. Stat. \u00a7 355.266",
+                    "section": "355.266",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.266",
                     "passed": true
                 },
                 {
@@ -632,11 +658,11 @@
             ],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-02T20:25:06-07:00"
+            "checked_at": "2026-10-06T22:14:24-07:00"
         },
         "attempt": {
-            "on": "2026-10-02T20:25:06-07:00",
-            "evidence": 25,
+            "on": "2026-10-06T22:14:24-07:00",
+            "evidence": 30,
             "ai_used": true
         }
     },
@@ -702,11 +728,11 @@
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-02T17:43:47-07:00"
+            "checked_at": "2026-10-06T18:41:52-07:00"
         },
         "attempt": {
-            "on": "2026-10-02T17:43:54-07:00",
-            "evidence": 23,
+            "on": "2026-10-06T18:42:06-07:00",
+            "evidence": 24,
             "ai_used": true
         }
     },
@@ -763,16 +789,40 @@
         }
     },
     "us/sd": {
+        "template": "https://sdlegislature.gov/api/Statutes/{section}.html",
+        "support": 3,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://sdlegislature.gov/api/Statutes/{parent}.html",
+        "ai_notes": "The chapter page https://sdlegislature.gov/api/Statutes/47-22.html lists every section of chapter 47-22, including decimal sections such as 47-22-2.1 and 47-22-65.8. {parent} is the chapter number (for example 47-22 or 43-4). The index URL follows the same pattern as the section URLs. I retrieved only the 47-22 page.",
+        "human_confirmed": false,
         "proof": {
-            "passed": false,
-            "reasons": [
-                "No consistent pattern could be inferred from the stored links."
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-12 (Nonprofit Corporations Act: bylaw provisions governing vote or quorum; quorum in absence of bylaw provision; majority vote required)",
+                    "section": "47-23-12",
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23-12.html",
+                    "passed": true
+                },
+                {
+                    "citation": "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+                    "section": "43-4-44.1",
+                    "url": "https://sdlegislature.gov/api/Statutes/43-4-44.1.html",
+                    "passed": true
+                }
             ],
-            "checked_at": "2026-10-02T21:12:04-07:00"
+            "proven_chapters": [
+                47,
+                43
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-10-06T20:12:40-07:00"
         },
         "attempt": {
-            "on": "2026-10-02T21:12:04-07:00",
-            "evidence": 9,
+            "on": "2026-10-06T20:12:40-07:00",
+            "evidence": 10,
             "ai_used": true
         }
     },
@@ -878,6 +928,49 @@
         "attempt": {
             "on": "2026-10-04T10:23:06-07:00",
             "evidence": 19,
+            "ai_used": true
+        }
+    },
+    "us/vt": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 5781."
+            ],
+            "tests": [
+                {
+                    "citation": "27 V.S.A. Appendix, Title 27A (Uniform Common Interest Ownership Act (1994)), \u00a7 2-103(c) (Construction and validity of declaration and bylaws)",
+                    "section": "2-103",
+                    "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/002",
+                    "passed": true
+                },
+                {
+                    "citation": "27A V.S.A. \u00a7 3-120(a)\u2013(b) (Vermont Uniform Common Interest Ownership Act (1994), Rules)",
+                    "section": "3-120",
+                    "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
+                    "passed": true
+                },
+                {
+                    "citation": "27A V.S.A. \u00a7 4-109 (Vermont Common Interest Ownership Act, Resales of units)",
+                    "section": "4-109",
+                    "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/004",
+                    "passed": true
+                },
+                {
+                    "citation": "12 V.S.A. \u00a7 5781 (Nonprofit organizations)",
+                    "section": "5781",
+                    "url": "",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-06T20:31:00-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-06T20:31:14-07:00",
+            "evidence": 23,
             "ai_used": true
         }
     }

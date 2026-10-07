@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/nh",
     "jurisdiction_label": "United States \u2014 New Hampshire",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-01T00:05:55-07:00",
+    "last_verified": "2026-10-06T18:33:12-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "N.H. Rev. Stat. Ann. \u00a7 356-B:45 (Liabilities for Common Expenses), New Hampshire Condominium Act",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
-            "last_verified": "2026-10-03T10:31:19-07:00",
-            "last_change_check": "2026-10-03T10:31:19-07:00",
+            "last_verified": "2026-10-06T22:47:37-07:00",
+            "last_change_check": "2026-10-06T22:47:37-07:00",
             "last_verified_method": "ai",
             "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
             "notes": "The retrieved page is a PDF of the whole NH Condominium Act (RSA ch. 356-B) on the squarespace domain, not a page for this one section. Section 356-B:45 says common expenses are assessed against units in proportion to their votes, less common profits. It also says the association makes assessments annually, or more often if the condominium instruments provide. It lets limited-common-area and other special expenses be specially assessed. The retrieved text has no notice or delivery requirement for assessments and no statement of purpose beyond common expenses. Section 356-B:46 (Lien for Assessments) is related but covers liens, not assessment notice. The search snippets did not show every part of the text, and the Act covers condominiums only. I did not check other association types, such as RSA 301-A cooperatives, so notice requirements may sit in the condominium instruments or elsewhere.",
@@ -772,8 +772,8 @@
         {
             "citation": "N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act)",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
-            "last_verified": "2026-10-03T10:31:19-07:00",
-            "last_change_check": "2026-10-03T10:31:19-07:00",
+            "last_verified": "2026-10-06T22:47:37-07:00",
+            "last_change_check": "2026-10-06T22:47:37-07:00",
             "last_verified_method": "ai",
             "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
             "notes": "The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
@@ -1218,8 +1218,8 @@
         {
             "citation": "N.H. Rev. Stat. Ann \u00a7 356",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/66c35d5800973f69caa54a8a/1724079448766/NH+Condo+Act-clean+8.24.pdf",
-            "last_verified": "2026-10-03T10:31:19-07:00",
-            "last_change_check": "2026-10-03T10:31:19-07:00",
+            "last_verified": "2026-10-06T22:47:37-07:00",
+            "last_change_check": "2026-10-06T22:47:37-07:00",
             "last_verified_method": "ai",
             "content_hash": "48cbce7ca62fc9e4927e5df3dbb44fa34a551f667632b407536de32d00badfad",
             "notes": "Narrowed on 2026-10-01 from: N.H. Rev. Stat. Ann. (RSA) 356-B:40-c \u2014 Adoption of Budgets and Special Assessments (New Hampshire Condominium Act) \u2014 The retrieved PDF is a compiled copy of the NH Condominium Act (RSA 356-B). The file name suggests an Aug. 2024 version. It is hosted on squarespace, not on the official General Court site. It is a multi-section document, not a page for the single section, so the text may not be the current codified version. Section 40-c says the board may propose a special assessment at any time. Except for emergencies, the assessment takes effect only if the board follows the budget-ratification procedures in paragraph I and the unit owners do not reject it. Paragraph III covers emergencies. If the board decides by a 2/3 vote that a special assessment is necessary to respond to an emergency, it takes effect immediately under the terms of the vote. Notice must go promptly to all unit owners, and the funds may be spent only for the purposes stated in the vote. The extract I retrieved omits the full text of paragraph I, which sets the notice, meeting and rejection-threshold details. I did not find RSA 356-B:40-c on a dedicated section page. This section applies to condominiums. I did not locate an equivalent special-assessment provision for non-condominium HOAs, and RSA 301-A (consumers' cooperative associations) was not checked.",
@@ -1401,6 +1401,8 @@
                     "checked_at": "2026-10-03T10:31:19-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1934,7 +1936,29 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-03T10:29:36-07:00",
+        "checked_at": "2026-10-06T22:47:37-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "election/timeline": {
+            "sources_signature": "89158a6618209f25915533424d03fa775b18412e23e08ddf4136f069bb28cb19",
+            "recorded_at": "2026-10-06T22:47:39-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "89158a6618209f25915533424d03fa775b18412e23e08ddf4136f069bb28cb19",
+            "recorded_at": "2026-10-06T22:47:39-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "89158a6618209f25915533424d03fa775b18412e23e08ddf4136f069bb28cb19",
+            "recorded_at": "2026-10-06T22:47:39-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "89158a6618209f25915533424d03fa775b18412e23e08ddf4136f069bb28cb19",
+            "recorded_at": "2026-10-06T22:47:39-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "89158a6618209f25915533424d03fa775b18412e23e08ddf4136f069bb28cb19",
+            "recorded_at": "2026-10-06T22:47:39-07:00"
+        }
     }
 }

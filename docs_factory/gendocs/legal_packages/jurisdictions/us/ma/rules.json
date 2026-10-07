@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/ma",
     "jurisdiction_label": "United States \u2014 Massachusetts",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-09-30T20:55:18-07:00",
+    "last_verified": "2026-10-06T16:47:48-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "M.G.L. c. 183A, \u00a7 12(d) (By-laws; additional provisions)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140/Section183A",
-            "last_verified": "2026-10-02T19:21:44-07:00",
-            "last_change_check": "2026-10-02T19:21:44-07:00",
+            "last_verified": "2026-10-06T16:47:06-07:00",
+            "last_change_check": "2026-10-06T16:47:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "e20867ef8573206789a1fddc92d9ec400a4a3144ceaae56477dc634d76bd424d",
             "notes": "Massachusetts has no single section that sets out the full priority order of statute, declaration, bylaws and rules. Section 12(d) lets condominium by-laws contain other management and regulation provisions only if they are \"not inconsistent with this chapter and the master deed\". That puts the statute and the master deed above the by-laws, but it does not address rules and regulations. Other sections of c. 183A say the statute controls over the master deed, trust or by-laws in specific areas. Section 5(c) and \u00a7 6(a) do this, and so does \u00a7 23, which I saw only through the 2014 session law, not the codified text. I did not retrieve the Justia page for \u00a7 12 in full. Only a fragment appeared in the search result, so the alternate URL is lower-confidence. c. 183A covers condominiums only. Other association types, such as planned communities, have no comparable statute.",
@@ -136,6 +136,8 @@
                     "checked_at": "2026-10-02T19:21:31-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "This citation does not fall under any act recorded for this state, so it may be the wrong body of law. A replacement search was run for this subject and confirmed nothing, so the source was rejected rather than left standing as authority.",
             "admission_rejected_at": "2026-09-30T20:58:59-07:00",
             "admission_rejected_by": "auto_repair",
@@ -163,8 +165,8 @@
         {
             "citation": "M.G.L. c. 180, \u00a7 6C (Directors, officers or incorporators; good faith performance of duties; liability)",
             "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleII/Chapter6/Section180",
-            "last_verified": "2026-10-02T19:21:44-07:00",
-            "last_change_check": "2026-10-02T19:21:44-07:00",
+            "last_verified": "2026-10-06T16:47:06-07:00",
+            "last_change_check": "2026-10-06T16:47:06-07:00",
             "last_verified_method": "ai",
             "content_hash": "4d514166f849aa8345635c87b77f52e549dbc7ba06e96364fd400a8184897a1b",
             "notes": "The retrieved page for \u00a7 6C sets the standard for directors, officers and incorporators of Chapter 180 nonprofit corporations. They must act in good faith, in a manner they reasonably believe is in the corporation's best interests, and with the care of an ordinarily prudent person in a like position. They may rely on information from officers, employees, counsel, accountants and board committees, subject to a limit on that reliance. The section also says a person who acts in compliance with it is not liable for performing those duties. The page text I retrieved was truncated in the reliance paragraph, so I did not see the full limit. The statute does not use the phrase 'business judgment rule.' It applies to an HOA only if the HOA is organized as a c. 180 corporation. Condominium associations are governed by c. 183A, which I did not retrieve. Associations organized under other laws, such as c. 156D business corporations or trusts, are not covered by this section.",
@@ -836,7 +838,13 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T19:21:27-07:00",
+        "checked_at": "2026-10-06T16:47:07-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "bf0ec8eaee1bc89872958a5e27c2988fe99fe4e4f7466be764af438772a0697c",
+            "recorded_at": "2026-10-06T16:47:48-07:00"
+        }
     }
 }

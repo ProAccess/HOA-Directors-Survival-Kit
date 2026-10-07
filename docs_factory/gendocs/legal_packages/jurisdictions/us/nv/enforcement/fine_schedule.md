@@ -1,9 +1,20 @@
-A fine sticks only if the groundwork is in place first. Under NRS 116.31031, our board may impose a fine for a violation of the governing documents only under a schedule of fines that has been adopted and furnished to each owner, and only after written notice of the violation, a reasonable opportunity to cure, and an opportunity for a hearing. A penalty imposed under a schedule owners never received is vulnerable from the outset.
+Under NRS 116.31031, our board may fine an owner, or an owner's tenant or invitee, for violating the governing documents only if those documents authorize fines.
 
-Build the schedule around the violations we actually enforce. State the amount or range for each, and say plainly how continuing or repeated violations are handled, including any additional fine for each period the violation remains uncured. Vague categories invite arguments about whether a particular fine was authorized; specific ones prevent them. Because NRS 116.31031 limits fine amounts and treats violations that threaten health, safety, or welfare differently from other violations, confirm the current statutory caps before setting or raising any amount.
+Before fining, send a written notice to cure to the owner and, if different, the person responsible for the cure. The notice must:
+- explain the governing-document provisions involved,
+- describe the violation and proposed cure in detail,
+- include a clear photograph when the violation can be photographed, and
+- allow a reasonable opportunity to cure before further action.
 
-Adopt and amend the schedule at a properly noticed board meeting under NRS 116.3108 and 116.31083, with the item on the agenda and the action recorded in the minutes, rather than adjusting amounts case by case. Then distribute the current schedule to every owner and keep proof of distribution. Violation hearings themselves are handled under NRS 116.31085, which governs when the board meets in executive session and the affected owner's right to attend.
+Give the affected person a fair opportunity to be heard before any fine is imposed.
 
-Two practical follow-through points: include the fine schedule with the annual budget distribution under NRS 116.31151 so owners get a yearly refresher, and make sure the resale package prepared under NRS 116.4109 reflects the schedule in force.
+Build our schedule of fines around the violations we actually enforce, stating the amount or range for each. The statute sets firm boundaries:
+- Every fine must be commensurate with the violation's severity and set by the board in accordance with the governing documents.
+- For a violation that does not pose an imminent threat of a substantial adverse effect on health, safety, or welfare, as defined in Commission regulations, the fine may not exceed $100 per violation or $1,000 total per hearing against each person.
+- No fine may be imposed for a violation already subject to a construction penalty under NRS 116.310305. No fine may be imposed for a vehicle violation by someone delivering goods or performing services for the owner, tenant, or invitee.
 
-Finally, confirm how unpaid fines may be collected before our collection policy treats them like assessments under NRS 116.3115, and read the schedule against our {docs_abbrev} so the two agree. NRS 116.4117 gives owners a private right of action when we fall short of these requirements.
+The caps do not limit the charges or costs we may collect once a fine is past due. State plainly how continuing violations are handled. Check the current statute and regulations before setting or raising any amount.
+
+Adopt and amend the schedule at a properly noticed board meeting, and record the action in the minutes. Do not adjust amounts case by case. Deliver the current schedule to every owner by hand or prepaid mail, and keep proof of delivery.
+
+As good practice, include the schedule with the annual budget mailing and in resale packages. Confirm how past-due fines may be collected before treating them like assessments. Read the schedule against our {docs_abbrev} so the two agree.

@@ -1,0 +1,15 @@
+Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.
+
+*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A valid rule must be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.
+
+A board vote cannot change our recorded {docs_abbrev} or bylaws. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Because ours is a condominium, MCL § 559.190 governs those changes. The master deed, bylaws, and condominium subdivision plan may be amended with the consent of at least two-thirds of the votes of co-owners and mortgagees, meaning two-thirds of all co-owners entitled to vote as of the record date. Our documents cannot require a higher percentage. Mortgagees vote by written ballot, and any mortgagee ballot not returned within 90 days of mailing counts as approval. Co-owners must be notified of a proposed amendment at least 10 days before it is recorded. Amendments that do not materially change co-owners' or mortgagees' rights may be made without their consent only if our documents reserve that right.", "Those changes require an amendment approved by owners in the manner our recorded documents specify.")}{ifThenElse(yearsSince(yr_assn) > 2, "", " Our documents may also reserve to the developer certain rights to amend them, and those reserved rights cannot be changed without the developer's consent.")}
+
+*Respect subject-matter limits.* Rules touching signs, flags, speech, assembly, or similar owner activities can run into state or federal protections. Any proposed rule in these areas deserves counsel's review before the board votes.
+
+*Follow the adoption procedure.* As best practice, the board gives owners advance written notice of the proposed rule and a genuine opportunity to comment. It then adopts the rule by vote at a board meeting open to owners and delivers the adopted rule to owners before enforcing it. Check our bylaws for any specific notice period or any right of owners to petition to reverse a board-adopted rule, and plan for that possibility.
+
+*Handle the corporate mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.
+
+*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.
+
+Confirm current notice and adoption requirements with counsel or management before the board votes.

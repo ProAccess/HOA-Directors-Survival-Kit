@@ -11,4 +11,4 @@ Virginia spreads our recurring disclosure duties across the year rather than bun
 
 For delivery, use the method our governing documents and the statute allow, and send electronic notices only to owners who have consented in writing; keep those consents with our records.
 
-Document every disclosure — what was sent, to whom, when, and how — so we can demonstrate compliance later. When a question arises about timing or content for a specific disclosure, confirm the current requirement with association counsel.
+Document every disclosure, including what was sent, to whom, when, and how, so we can demonstrate compliance later. When a question arises about timing or content for a specific disclosure, confirm the current requirement with association counsel.

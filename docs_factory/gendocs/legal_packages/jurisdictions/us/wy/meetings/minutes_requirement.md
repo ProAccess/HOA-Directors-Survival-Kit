@@ -1,0 +1,17 @@
+Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.
+
+Record the essentials:
+- The date, time, and place
+- Who attended, and that a quorum was present
+- Each motion, who moved and seconded it if our documents require that detail, and the vote
+- That an executive session occurred, with the general nature of the matter
+
+For consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.
+
+Leave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.
+
+{ifThenElse(incorporated, "As a Wyoming nonprofit corporation, we must keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting, and a record of actions taken by board committees (Wyo. Stat. § 17-19-1601(a)). These records may be paper or electronic, as long as they can be converted to written form within a reasonable time (§ 17-19-1601(d)). Minutes of member meetings, and records of actions members approved, for the past three years must also be kept at our principal office (§ 17-19-1601(e)).", "Although we are not incorporated, Wyoming's Nonprofit Corporation Act (Wyo. Stat. § 17-19-1601) sets a sound standard for us to follow. Keep minutes of all board and member meetings, along with records of actions taken without a meeting and by board committees, as permanent records. Keep them on paper or in an electronic form readily convertible to writing. Keep the last three years of member-meeting minutes at our principal office.")}
+
+{ifThenElse(incorporated, "A member who gives us written notice at least five business days in advance may inspect and copy those member-meeting minutes at a reasonable time and place we specify (§ 17-19-1602(a)). Members may also obtain excerpts of board minutes, but only if the request is made in good faith and for a proper purpose. The request must describe that purpose and the records sought with reasonable particularity, and the records must be directly connected to it (§ 17-19-1602(b)–(c)). These access rights do not override the confidentiality of records such as personnel matters, disciplinary files, and individual member files (§ 17-19-1602(f)).", "Following the Act's access approach is also sound practice. Let members inspect member-meeting minutes on reasonable written notice. Provide relevant excerpts of board minutes to members who state a good-faith, clearly described purpose. Protect personnel, disciplinary, and individual member information.")}
+
+The statute does not set a deadline for distributing minutes, so check our bylaws for any additional requirements. As a matter of good practice, use a consistent format, circulate drafts promptly, approve minutes at the next meeting, and file approved minutes where members can find them, so the record never falls behind.

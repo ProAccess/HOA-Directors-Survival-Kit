@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/wi",
     "jurisdiction_label": "United States \u2014 Wisconsin",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-02T23:32:36-07:00",
+    "last_verified": "2026-10-06T21:21:57-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Wis. Stat. \u00a7 703.13(5)(a) (Condominium Ownership Act, ch. 703): a unit owner may not change the exterior appearance of a unit or any other portion of the condominium without permission of the association's board of directors. Related: \u00a7 703.15(3)(a)7 gives the association power to grant or withhold approval of exterior changes.",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/13/7/bm",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "09958021bf2be73b941367e14a7e209a7fcbc6652ac805c70a664f8ff632c8ae",
             "notes": "This is a condominium-only rule. For non-condominium homeowners' associations, \u00a7 710.18 only defines 'covenants and restrictions' to include architectural standards. It does not itself create an approval authority, which comes from the recorded covenants. The official page I retrieved was a sub-paragraph URL that also displayed \u00a7 703.13(5)(a). I could not retrieve the \u00a7 703.15(3)(a)7 text from the official site, only from Justia (law.justia.com/codes/wisconsin/chapter-703/section-703-15/), so it is not listed as an alternate URL for the same section.",
@@ -76,6 +76,8 @@
                     "checked_at": "2026-10-02T23:32:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -99,8 +101,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.161 (Annual budget), sub. (2)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/161",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e10c7f008190e217111bc03932171f01eac9534b1e9827f3edd25bcb1d32b19",
             "notes": "Applies to condominiums with at least one residential unit (sub. (1)). Sub. (2) requires the association to adopt an annual budget and distribute it to all unit owners each year. The budget must state anticipated common expenses, reserve allocations, surpluses, and the aggregate amount of any assessment to be levied and its purpose (sub. (2)(f)). The related \u00a7 703.16(2)(a) says common-expense and reserve funds are obtained by assessments against unit owners in proportion to their percentage interests in the common elements, or as the declaration provides. I read that text in search-result snippets of the \u00a7 703.16 and \u00a7 703.161 pages. The text of \u00a7 703.161 itself came from the sub-section pages listed in alternate_urls. The main URL's snippet showed \u00a7 703.16 text, so I could not confirm that page displays \u00a7 703.161 in full. Wisconsin has no single general statute on assessment notice. For planned communities, \u00a7 710.18 defines 'assessment' and requires meeting notice (sub. (4)) and notice for certain fees (sub. (7)(c)). That section does not set a general assessment-notice rule, so I did not use it as the main citation.",
@@ -284,6 +286,8 @@
                     "checked_at": "2026-10-02T23:32:52-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -311,8 +315,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.15(2)(a) (Condominium Ownership Act, Association of unit owners; organization of association)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/15/2/a/2",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "b12f24e9bcc8715d056c5ec3d51c0f2ea11fbf2ba9beda5c120f851c7db70cc7",
             "notes": "This applies to condominium associations only. Under \u00a7 703.15(2)(a)1., a declarant may organize the association only as a for-profit corporation, a nonstock nonprofit corporation, or an unincorporated association. Under (2)(a)2.\u20133., beginning March 13, 2022, a declarant may not organize an association as a for-profit corporation, and an existing association may not reorganize as one. Under \u00a7 703.15(1), the association is a legal entity for all purposes even if unincorporated. For non-condominium homeowners' associations, \u00a7 710.18(1)(b) defines 'association' as an entity managing a residential planned community and excludes condominium associations. It does not require any particular entity type. I did not find a Wisconsin statute that mandates an entity type for planned-community HOAs. Such associations would organize under general law such as ch. 181 (nonstock corporations).",
@@ -375,6 +379,8 @@
                     "checked_at": "2026-10-02T23:32:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -398,8 +404,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.30(4) (Condominium Ownership Act, ch. 703 \u2013 Rules of construction: Conflicts in provisions)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/30/4",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "a9e65462b696cad403eaf1cefd0c9305ae31747720dee49f8749626735b0d0eb",
             "notes": "Applies to condominiums only. Per the Legislature page text retrieved, the declaration controls over the plat and the bylaws. Per a Legislature search-result snippet, condominium instruments control over the bylaws, and ch. 703 controls over both the instruments and the bylaws. The retrieved pages do not show a statutory rank for association rules. Wis. Stat. \u00a7 710.18 (HOA regulation) excludes condominium associations and contains no equivalent priority-order provision in the text I retrieved. Planned-community HOAs, which are typically nonstock corporations under ch. 181, have no dedicated hierarchy statute that I located. The 703.30(4) page I retrieved displays only the first sentence directly. The sentences on instruments over bylaws and chapter over instruments appear in a Legislature search-result snippet that was mislabeled under the 703.32(2) URL.",
@@ -464,6 +470,8 @@
                     "checked_at": "2026-10-02T23:32:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -487,8 +495,8 @@
         {
             "citation": "Wis. Stat. \u00a7 710.18 (Homeowners' associations; regulation)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/710/18",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "cd22d11256701f2c3764f2a83bfe0066843703c5285e0ca8ec5d216b6f4f64a4",
             "notes": "Wisconsin has no statute that addresses the business-versus-mini-government duality directly. Section 710.18 is the main HOA-specific regulation, and it covers residential planned communities. The search snippets show it defines 'assessment' to include fines an association may levy under its covenants (sub. (1)(a)). They also show it requires notice of association meetings, including posting notice in an improved area open to all lot owners (sub. (4)), and it sets conditions on payoff-statement fees (sub. (7)(c)). I did not retrieve the full text, so I can't confirm that it covers rulemaking, fines procedure, open meetings or records access. For condominiums, \u00a7 703.15 (association of unit owners) is the closest alternative. It makes the association a legal entity, vests policy decisions in the board, and lists association powers in sub. (3). I retrieved it only as search-result snippets from docs.legis.wisconsin.gov and did not open the full page. Under \u00a7 703.15(2)(a), a declarant may not organize a condominium association as a for-profit corporation from March 13, 2022. I saw that provision on a Justia page, so it is not a primary-source confirmation. Ch. 185 (cooperatives) was not retrieved.",
@@ -551,6 +559,8 @@
                     "checked_at": "2026-10-02T23:32:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -574,8 +584,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.33 (Disclosure requirements in connection with sale of unit)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/33",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "75279c3f32923cfac9faba5ff990765181a173b9206d2bf0adb60427c5313e34",
             "notes": "Under sub. (1), at least 15 days before closing on a unit sale to a member of the public, the seller must give the purchaser the declaration, bylaws and rules, the association's articles of incorporation, the contracts and leases, the budget, the floor plan, and an executive summary. Sub. (2) sets the form of the disclosure package. Sub. (4) lets the purchaser rescind within 5 business days of receiving all the documents. Sub. (6) bars waiving that right. Sub. (9) allows electronic delivery. The statute does not set an association-issued resale certificate, a unit assessment-payoff statement, or a preparation fee. A related provision, Wis. Stat. \u00a7 709.02(2), requires a condominium addendum to the seller's real estate condition report when a unit is transferred. I saw that section only as a Justia search snippet, not on the legislature's site. The 703.33 page on docs.legis.wisconsin.gov appeared in search results as snippets only, so I did not read the full text of every subsection. Wis. Stat. \u00a7 703.365(8) limits disclosure for small condominiums.",
@@ -677,6 +687,8 @@
                     "checked_at": "2026-10-02T23:32:54-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -704,8 +716,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0708 (Action by written ballot), Nonstock Corporations, ch. 181",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/VII/0708",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "76a37e5cca00a352106bcf21e27f5c06523a8a6e54a3c8c74f0fc673947f27ab",
             "notes": "The retrieved pages show that \u00a7 181.0708 lets a nonstock corporation act by written ballot, including electronic ballots, if its articles or bylaws allow it. The ballot must list each proposed action with a for/against option. Solicitations must state the quorum, the approval percentage and the receipt deadline. Ballots are irrevocable unless the articles or bylaws say otherwise. It applies to HOAs only if they are organized as nonstock corporations. The pages I retrieved contain no secret-ballot or double-envelope requirement. Wis. Stat. \u00a7 710.18 (homeowners' associations) covers recording covenants, public notices and meeting notice, and I found no ballot rules in it. Its excerpts exclude condominium associations. I did not retrieve ch. 703 (condominiums), so I cannot say whether it has a ballot rule.",
@@ -769,6 +781,8 @@
                     "checked_at": "2026-10-02T23:32:55-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -792,8 +806,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.10(2)(d) (Condominium bylaws; required particulars)",
             "url": "https://docs.legis.wisconsin.gov/document/statutes/703.10(3)",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "782ba783218bce3dbc1e1578e756e0c6ae7e6bdf858e8bb71e20d5c7c2569b4c",
             "notes": "This is the closest provision I found, and it covers only part of the topic. It applies to condominiums only. It requires the bylaws to provide for election of a board of directors, with at most one nonunit-owner director. It also requires that the terms of at least one-third of directors expire annually. It sets no general candidate qualification or disqualification rules, such as felony bars, delinquency bars, term limits or co-owner limits. The retrieved page for \u00a7 710.18 (homeowners' associations; regulation) covers definitions, meeting notice and payoff statements. The excerpts I retrieved from it contained no candidate-eligibility rule. Ch. 185 (cooperatives) was not checked. Other eligibility rules are left to the declaration, bylaws, or nonstock-corporation law, which I did not retrieve. The legislature URL is a section-level page for \u00a7 703.10, and the (2)(d) text appeared in the retrieved excerpt.",
@@ -856,6 +870,8 @@
                     "checked_at": "2026-10-02T23:32:56-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -879,8 +895,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0722 (Nonstock corporations \u2013 Quorum requirements)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/vii/0722",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "e4dbc1b1393f0690a88fe1aeb72f59c3560f8179cb2b93c3495f1ee1e068bd8d",
             "notes": "Wisconsin has no HOA-specific quorum statute. Section 181.0722(1) is the default for incorporated associations organized as nonstock corporations, which is how most HOAs are organized. Unless the statute, articles or bylaws set a higher or lower quorum, 10 percent of the votes entitled to be cast on a matter must be represented at a members' meeting. Sub. (4) adds that a meeting may take up matters not in the notice if one-third or more of the voting power is present in person or by proxy, or if the notice includes a general statement allowing other matters. The legislature.wisconsin.gov page I retrieved showed only the section heading and sub. (4) in the search excerpt, so the 10% text comes from the Justia reproduction. Condominium associations under ch. 703 have no statutory default quorum. Wis. Stat. \u00a7 703.10(2)(c) requires the bylaws to state the attendance needed for a quorum. Unincorporated associations are not covered by \u00a7 181.0722.",
@@ -942,6 +958,8 @@
                     "checked_at": "2026-10-02T23:32:57-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -965,8 +983,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.15(4)(c) (condominium associations: at least 10 days' written notice of any regular or special association meeting, delivered or mailed to every unit owner at the roster address, unless all unit owners sign waivers)",
             "url": "https://docs.legis.wisconsin.gov/document/statutes/703.15(4)(e)",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "b12f24e9bcc8715d056c5ec3d51c0f2ea11fbf2ba9beda5c120f851c7db70cc7",
             "notes": "Wisconsin appears to have no statute setting an election-specific notice and preparation timeline (first and second notices, nomination period, ballot deadlines, candidate lists) for condominium or homeowners' associations. Sec. 703.15(4)(c) sets a general 10-day meeting-notice minimum that covers election meetings, but only for condominium associations. For non-condominium homeowners' associations, Wis. Stat. \u00a7 710.18(4) requires only 48 hours' notice of any association meeting (confirmed in a Lawserver snippet; the official page I retrieved showed only the heading '(4) Notice of association meetings required'). Wis. Stat. \u00a7 703.15(2)(d) and (f) set when owners elect directors after declarant control (within 45 days after control expires). Timing for other elections is left to the bylaws under \u00a7 703.10(2)(c)-(d). I did not retrieve the nonstock corporation provisions in ch. 181, which may also apply to incorporated homeowners' associations. The cited URL is the retrieved Wisconsin Legislature page for \u00a7 703.15(4); its text includes sub. (4)(c).",
@@ -1029,6 +1047,8 @@
                     "checked_at": "2026-10-02T23:32:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1052,8 +1072,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.365(6)(c)-(e) (Small condominiums; arbitration of challenges to board decisions under ch. 788)",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/365/1",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "1d464364f0b2c0daecc70473a127f052d0715491ca1433f06a2044b56528fa4b",
             "notes": "I found no general Wisconsin requirement for HOAs, condominiums or cooperatives to use ADR before litigation. The retrieved \u00a7 710.18 pages (Homeowners' associations; regulation) showed definitions, meeting notice, fees and flag rules, and no ADR or pre-suit provision. The closest provision is \u00a7 703.365(6)(c)-(e). It applies only to a small condominium whose declaration opts in to those subsections. It says a unit owner may challenge a board decision, after the board reconsiders it, only through arbitration under ch. 788. Accepting a conveyance is deemed agreement to arbitrate, and the arbitration expense is shared equally. It has no certificate of compliance, tolling, service-of-request or refusal-to-participate provisions. I did not retrieve ch. 185 (cooperatives) or the rest of ch. 703, so a narrower provision elsewhere is possible.",
@@ -1117,6 +1137,8 @@
                     "checked_at": "2026-10-02T23:32:58-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1140,8 +1162,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.245 (Association-unit owner dispute; notice required)",
             "url": "https://docs.legis.wisconsin.gov/document/statutes/703.245(9)",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "3f8285175160d494874416ff488bd761b02bcec9a13b9ceb80cdba084a0a6286",
             "notes": "Wisconsin has no general internal dispute resolution (IDR) requirement for homeowners' associations. Wis. Stat. \u00a7 710.18 covers HOAs. The pages I retrieved for it cover recording and posting of covenants, public notices, and meeting notice, and none of them mention a dispute procedure. Section 703.245 applies only to condominium associations. Before filing in circuit court, a party must deliver a written notice of claim. The other party may then request a direct negotiation conference within 10 business days. The unit owner may, but is not required to, take part in that conference. The claim may be filed once the earliest of the listed events in sub. (6) occurs. One example is that no party timely requests a conference. Another is that the parties fail to resolve the dispute within 10 business days after the conference. Section 703.245 is a pre-suit negotiation step. It is not the informal association-run process described in the topic. That process would have a designated director or committee, no fee, a binding written agreement, either party free to refuse, and an annual disclosure. I did not find those features in Wisconsin law. I did not retrieve ch. 185 (Cooperatives), so I can't say whether it has a requirement. The listed URL is the page that displays \u00a7 703.245 in full. The URL's (9) suffix is just how the page was indexed. I did not retrieve sub. (9) separately.",
@@ -1203,6 +1225,8 @@
                     "checked_at": "2026-10-02T23:32:59-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1226,8 +1250,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0855 (Limited liability of directors and officers), Wisconsin Nonstock Corporations Law (ch. 181). Most Wisconsin HOAs are organized under this chapter.",
             "url": "https://docs.legis.wisconsin.gov/document/statutes/181.0855",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "54e696ed179a3280e0feca3b0981cc94ae4cb3c1c67504cc4ca0a4b7309c4313",
             "notes": "Under sub. (1), a director or officer has no monetary liability for breach of a duty arising solely from their status unless the claimant proves one of four exceptions. The retrieved text shows only (1)(a) and (1)(d) in full: (a) a willful failure to deal fairly in a matter involving a material conflict of interest, and (d) willful misconduct. By analogy with s. 181.0855's counterpart, s. 180.0828(1)(b)-(c), the other two are probably a criminal-law violation without reasonable cause to believe the conduct was lawful and a transaction yielding improper personal profit. A 2012 version of s. 181.0855 includes those two exceptions, but I did not confirm them in the current text. Sub. (2) lists limits, including that the immunity does not apply to certain governmental proceedings and that liability for unlawful distributions or loans under ss. 181.0832 and 181.0833 is preserved. Sub. (3) is a further limit on the sub. (2) carve-outs for governmental proceedings. The section is only partial because ch. 181 has no express codified 'business judgment rule'. The Wisconsin annotation I retrieved says the rule is codified in s. 180.0828, the business-corporation counterpart. That annotation is on a ch. 180 page, not ch. 181. The retrieved 181.0855 page was a search-result snippet rather than the full text, so I could not read the whole section, including all of sub. (2). I did not retrieve the ch. 181 general standards-of-conduct section (the 'ordinarily prudent person' standard).",
@@ -1333,6 +1357,8 @@
                     "checked_at": "2026-10-02T23:33:00-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1360,8 +1386,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0850 (Reliance by directors or officers), Wisconsin Nonstock Corporations Law",
             "url": "https://docs.legis.wisconsin.gov/document/statutes/181.0850(1)",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "591893733127ba3a48482c0fbd78d6ba5c1165504ee6c043a8e4e4e5fa3d198b",
             "notes": "Section 181.0850 lets a director or officer rely on information, opinions, reports or statements, including financial data. These may come from officers or employees believed in good faith to be reliable, from legal counsel, CPAs or other experts on matters within their competence, or from board committees. Reliance is not allowed if the director or officer has knowledge that makes it unwarranted. This is the informed-decision safe harbor. The pages I retrieved show no separate Chapter 181 section that expressly requires reasonable inquiry or investigation. The search results did not turn up any general standard-of-conduct section for nonstock directors, so I cannot say whether one exists. That is why governs_topic is partial. Chapter 181 applies to nonstock corporations, which include most Wisconsin HOAs. Condominium and other HOA-specific statutes were not checked. The alternate URL is a different page that reproduces the text of 181.0850 alongside other sections. Chapter 180 (business corporations) has a parallel section, 180.0826.",
@@ -1423,6 +1449,8 @@
                     "checked_at": "2026-10-02T23:33:01-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1446,8 +1474,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0831 (Director conflict of interest), Chapter 181, Nonstock corporations",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/VIII/0831/1",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "a701b90626459feac1444b5917d5e08f5c28c87e208a9020cfc4e8f19fb26133",
             "notes": "Section 181.0831 is a safe-harbor rule, not an outright ban on self-dealing. A transaction between the corporation and a director (or an entity in which the director is a director or officer or has a material financial interest) is not void or voidable if one of three conditions is met. First, the interest is disclosed or known to the board or committee, and enough disinterested votes approve it. Second, the interest is disclosed or known to the voting members, and they approve it. Third, the transaction is fair and reasonable to the corporation. Interested directors may be counted for quorum. The articles, bylaws, or a board resolution may add requirements. Related provisions are \u00a7 181.0832 (loans to directors and officers) and \u00a7 181.0855(1)(a) (limited-liability exception for a willful failure to deal fairly where the director has a material conflict). I found no HOA-specific conflict-of-interest statute in Wisconsin. Chapter 181 applies to an HOA only if it is organized as a nonstock corporation, which I did not confirm for this answer. The legislature page I cite for subsection (1) displays the section text. The Findlaw and Lawserver pages for ch. 180 (business corporations) are not relevant and are not listed as alternates.",
@@ -1511,6 +1539,8 @@
                     "checked_at": "2026-10-02T23:33:02-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1534,8 +1564,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0855 (Limited liability of directors and officers), Wisconsin Nonstock Corporations law, ch. 181",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181.pdf",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "d5ecaabf65bcfdd8a0b4ca6a5b9108a9be019a4ce2deb1c88ba72f8680267d4b",
             "notes": "My searches did not find a general duty-of-care standard in ch. 181 (nonstock corporations, which covers most Wisconsin HOAs). That means no 'ordinarily prudent person' or 'like position' provision turned up. The closest provision I found is 181.0855. It does not set a standard of care. It shields directors and officers from monetary liability unless the person asserting liability proves one of the listed exceptions, such as a willful failure to deal fairly in a conflict of interest. The retrieved 2011 PDF shows the text of 181.0855. The current chapter PDF (23-24 Wis. Stats.) only returned snippets, and none showed 181.0855 itself. The URL is therefore a whole-chapter document, not a page for the single section. The 'Wisconsin Legislature: 180.0828' pages I retrieved belong to ch. 180 (business corporations), not ch. 181. The business judgment rule annotation I saw appears there, so it is not authority for nonstock HOAs. Condominium associations may fall under ch. 703, which I did not check. Verify the current text of 181.0855 and look for any separate standard-of-conduct provision before relying on this.",
@@ -1599,6 +1629,8 @@
                     "checked_at": "2026-10-02T23:33:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1622,8 +1654,8 @@
         {
             "citation": "Wis. Stat. \u00a7 703.20(1)(a)1.\u20132. (Association records; inspection by unit owners; financial audits). A condominium association must keep minutes of association and board meetings for at least 6 years, and must keep records of actions taken without a meeting for at least 6 years. Owner inspection and copying of records is covered in sub. (1g).",
             "url": "https://docs.legis.wisconsin.gov/document/statutes/703.20",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "67b794eb0eec4e8d3d6c7bcf66b95f13d19943b28e3816b3e8751c02a69c43dd",
             "notes": "This duty applies to condominium associations under ch. 703 only. Wis. Stat. \u00a7 710.18, the planned-community HOA statute, excludes condominium associations from its definition of 'association'. In the pages I retrieved, \u00a7 710.18 covers meeting notice (sub. (4)), recording and posting of covenants, and payoff statements. It has no minutes-keeping requirement. For non-condominium HOAs, which are typically nonstock corporations under ch. 181, I did not retrieve any ch. 181 records provision. I did not retrieve ch. 185 (cooperatives). I did not retrieve the text of the sub. (1g) inspection provision, so its details are unconfirmed.",
@@ -1685,6 +1717,8 @@
                     "checked_at": "2026-10-02T23:33:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1708,8 +1742,8 @@
         {
             "citation": "Wis. Stat. \u00a7 710.18(4) (Homeowners' associations; regulation) \u2013 Notice of association meetings required",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/710/18/4",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "cd22d11256701f2c3764f2a83bfe0066843703c5285e0ca8ec5d216b6f4f64a4",
             "notes": "The retrieved pages show that an HOA for a residential planned community must give notice of any meeting of the association at least 48 hours before the meeting. Unless the covenants and restrictions provide otherwise, notice must go out in four ways: written notice to all lot owners, email to each owner's last-known address, first-class mail to each owner's last-known address, and posting on the association's website or app if it has one. It must also be posted in an improved area accessible to all owners, if there is one. The pages say \"meeting of the association\" and do not mention board meetings specifically, so the statute covers the topic only in part. Condominium associations are excluded from \u00a7 710.18. Their rule is in Wis. Stat. \u00a7 703.15(4)(c), which requires at least 10 days' written notice delivered or mailed to every unit owner for regular or special association meetings. I saw that only in a search snippet of the 2017 Justia version and the chapter 703 PDF, not on a retrieved current section page. Another provision, \u00a7 703.205(2)(a), requires 48 hours' notice before certain meetings. The wording of the 710.18(4) lead-in and the 48-hour period comes from separate search snippets of the same section, so the exact current text should be confirmed on the legislature page. I found no separate statute for board-meeting notice, and no provision on emergency meetings or affidavits of mailing.",
@@ -1772,6 +1806,8 @@
                     "checked_at": "2026-10-02T23:33:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1795,8 +1831,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.0820",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181.pdf",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "8dbf4b204d548d9fe36aaa33d4c94334fd7291c0c406b3b4a1872d5e7af448e7",
             "notes": "Found by reading the whole document at docs.legis.wisconsin.gov.",
@@ -1849,6 +1885,8 @@
                     "checked_at": "2026-10-02T23:33:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1872,8 +1910,8 @@
         {
             "citation": "Wis. Stat. \u00a7 181.1021",
             "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181.pdf",
-            "last_verified": "2026-10-02T23:43:12-07:00",
-            "last_change_check": "2026-10-02T23:43:12-07:00",
+            "last_verified": "2026-10-06T22:58:52-07:00",
+            "last_change_check": "2026-10-06T22:58:52-07:00",
             "last_verified_method": "ai",
             "content_hash": "c1fb00f01b7295ef5d14a00b5de955e1b7679fc319fb15e0573a3f23da889e72",
             "notes": "Found by reading the whole document at docs.legis.wisconsin.gov.",
@@ -1926,6 +1964,8 @@
                     "checked_at": "2026-10-02T23:33:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2440,7 +2480,109 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T23:25:12-07:00",
+        "checked_at": "2026-10-06T22:58:52-07:00",
         "healthy": true
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "bd142c67f72eb2449aae2f711a54918d7dc4cd1b7508369ebbab1757f8799fdb",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "dad62b5ff7b047c6f781d79b01fda45d79d75bcfcbc67b22f2e1029077de7133",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "dad62b5ff7b047c6f781d79b01fda45d79d75bcfcbc67b22f2e1029077de7133",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "dad62b5ff7b047c6f781d79b01fda45d79d75bcfcbc67b22f2e1029077de7133",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "0051d89f955faba741de3ae0a7ca376644ffa1cba8fa30ade78303f2e2239299",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "2b8acf8435af56240c2ab6c9ed81319dd0a353fdaba48d177f81711a9df62deb",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "efc8f8e520c1e32b372a6806504bd1e8c7ed4b47af909688a883f1e12afa8b9c",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "dad62b5ff7b047c6f781d79b01fda45d79d75bcfcbc67b22f2e1029077de7133",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "bbed41fe8d4422a8bba2258c1a188123ca3ab92b4ee6af4ccf365d76c8de5d88",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "34f3b04ac41ef7c28b4a57e12b6ab1a2ec4d7a4449b80b1186b40201b7e26492",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "595364a0d1098897fca149cddbd5d8d45f41cd3a738abe9782d1f2ac0cbae8c8",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "b02f10a5734091b6e5272adc45dbb0d5d1228bae80e0d369ff590b71138cc469",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "83a659d7abd3d665d7ab8992b4327b46bed18cefc37db740a4046394dd3a5f4a",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "enforcement/adrs": {
+            "sources_signature": "5d767fcde93452df2542fcf1297c515e22904c04b18cc85820b91ff712da58a9",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "enforcement/idrs": {
+            "sources_signature": "b650bc012633ae0154e071b4ed4be3d80f78fcb9aa61ab0e7983580109cb7bf4",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "a3ddc68e138a6458029d8b5e4e43fab8aa91f7743de84e8e704b160e4b75fcb3",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "7556ab33aa0a4cc46bfc0e3a407107aa32e038d5b669971360734e35171ed7f2",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "98ce9522657e12564262c8b4b4093a47bfe3209b73fa5fb4faef93eedcae3a28",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "a3ddc68e138a6458029d8b5e4e43fab8aa91f7743de84e8e704b160e4b75fcb3",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "f2ace853487398bfbafd91d9951a93e9252bae88c6c47a22b97db689cd13025f",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "f76f5890102477cf5bd09c2703bf9f97600dfd291b824b5ef10e2545c404346c",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "f187e21b87cf13da33c65a40c8c1783c5d0a6eee740eb8ebac92513f0ec2ec1c",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "97c73959075500dfabca1ae6d005b48b07e9163aeb060f14f43e9490da0a8a0c",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "bbed41fe8d4422a8bba2258c1a188123ca3ab92b4ee6af4ccf365d76c8de5d88",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "af76304c66f2622f6012891c0e60e535f5ab23b493a9c68edcb882800366afce",
+            "recorded_at": "2026-10-06T22:58:55-07:00"
+        }
     }
 }

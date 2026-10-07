@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not casually. Courts generally defer to board decisions made in good faith, after reasonable inquiry, and in what directors reasonably believe is the association's best interests, even when a decision later proves wrong.
+
+That deference rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway conversation has no record to point to.
+
+Wyoming adds a statutory shield. {ifThenElse(incorporated, "Because ours is a nonprofit corporation, Wyo. Stat. § 17-19-830(b) provides that board members are not individually liable for the corporation's actions, inactions, or omissions. The shield does not cover intentional torts or illegal acts, and it does not prevent court-ordered removal of a director under § 17-19-810.", "Wyo. Stat. § 17-19-830(b) shields nonprofit corporation board members from individual liability for the corporation's actions, inactions, or omissions. Because we are not incorporated, that shield may not reach us, making a careful decision record even more important.")}
+
+Conflicts need special care. Under Wyo. Stat. § 17-19-831, a transaction in which a director has a direct or indirect interest cannot be voided if it was fair when made or properly approved. Proper approval means disclosing the material facts and the director's interest, then obtaining a majority vote of the disinterested directors, never a single director alone.
+
+Best practice: stay within our authority and follow our {docs_abbrev}. Before any consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on.

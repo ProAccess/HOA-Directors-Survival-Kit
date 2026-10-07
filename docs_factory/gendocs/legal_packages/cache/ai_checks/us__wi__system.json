@@ -64,14 +64,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "Section 703.15(1) text was supplied directly, but \u00a7 703.13(5)(a) was supported only by a summary, not the statutory text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 703 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:33:35-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -80,14 +80,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bcd530df3642b195575e",
@@ -150,14 +155,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The budget content items come directly from the supplied \u00a7 703.161(2) excerpt, but the notice guidance is framed as best practice because the excerpt sets no notice requirements.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:33:53-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -166,14 +171,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4adcd7a124d2dfd576cc",
@@ -236,14 +246,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Budget-content claims track the supplied \u00a7 703.161(2) excerpt directly, but the excerpt doesn't address increase caps, vote triggers, or notice rules, so those remain verification steps.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:34:13-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -252,14 +262,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1a54d6c46fbf0e08ae11",
@@ -322,14 +337,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports only the budget-disclosure points; the excerpt does not cover statutory special-assessment caps or vote triggers, so those are framed as governing-document checks.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:34:33-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -338,14 +353,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_45956f08d7edd133132b",
@@ -376,8 +396,8 @@
             "previous_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
             "canonical_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
             "superseded_record_id": "",
-            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation\", \"an unincorporated association\")}, and our governing documents and Wisconsin law shape how we operate.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" As a condominium association, we have only the powers listed in Wis. Stat. \u00a7 703.15(3). In Ritter v. Farrow (2021), the Wisconsin Supreme Court held that those powers do not include owning intangible property such as trademarks or trade names.\")}\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. As a matter of best practice, each director puts the association's interests ahead of personal preference.\n\nWe keep our entity records in order: {ifThen(incorporated, \"we file required state annual reports, keep our registered agent current, \")}keep minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.\n\n-",
-            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation\", \"an unincorporated association\")}, and our governing documents and Wisconsin law shape how we operate.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" As a condominium association, we have only the powers listed in Wis. Stat. \u00a7 703.15(3). In Ritter v. Farrow (2021), the Wisconsin Supreme Court held that those powers do not include owning intangible property such as trademarks or trade names.\")}\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. As a matter of best practice, each director puts the association's interests ahead of personal preference.\n\nWe keep our entity records in order: {ifThen(incorporated, \"we file required state annual reports, keep our registered agent current, \")}keep minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.\n\n-",
+            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation\", \"an unincorporated association\")}, and our governing documents and Wisconsin law shape how we operate.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" As a condominium association, we have only the powers listed in Wis. Stat. \u00a7 703.15(3). In Ritter v. Farrow (2021), the Wisconsin Supreme Court held that those powers do not include owning intangible property such as trademarks or trade names.\")}\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. As a matter of best practice, each director puts the association's interests ahead of personal preference.\n\nWe keep our entity records in order: {ifThen(incorporated, \"we file required state annual reports, keep our registered agent current, \")}keep minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
+            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation\", \"an unincorporated association\")}, and our governing documents and Wisconsin law shape how we operate.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" As a condominium association, we have only the powers listed in Wis. Stat. \u00a7 703.15(3). In Ritter v. Farrow (2021), the Wisconsin Supreme Court held that those powers do not include owning intangible property such as trademarks or trade names.\")}\n\nOur {num_directors} directors act only as a board, in properly noticed meetings. As a matter of best practice, each director puts the association's interests ahead of personal preference.\n\nWe keep our entity records in order: {ifThen(incorporated, \"we file required state annual reports, keep our registered agent current, \")}keep minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
                 "target_length_words_max": 150,
@@ -403,14 +423,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the \u00a7 703.15(3) powers point and the Ritter v. Farrow holding, but it does not quote \u00a7 703.15(2)(a) itself, so the general framing of entity form rests on context rather than the supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:34:55-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -419,14 +439,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_725635adce48794948b3",
@@ -457,8 +482,8 @@
             "previous_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
             "canonical_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
             "superseded_record_id": "",
-            "recommended_text": "Our governing documents follow a hierarchy of authority, in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThis means we cannot solve a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.\n\n-",
-            "accepted_text": "Our governing documents follow a hierarchy of authority, in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThis means we cannot solve a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.\n\n-",
+            "recommended_text": "Our governing documents follow a hierarchy of authority, in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThis means we cannot solve a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.",
+            "accepted_text": "Our governing documents follow a hierarchy of authority, in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThis means we cannot solve a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 100,
                 "search_terms_reference": [
@@ -478,14 +503,14 @@
             "ai_self_confidence": 0.35,
             "ai_self_confidence_reason": "The supplied excerpt is \u00a7 703.30(2) on substantial conformity, not the cited \u00a7 703.30(4) on conflicts, so the hierarchy rests on general knowledge rather than the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 703 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 703 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:35:07-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -494,14 +519,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4190926b3a810772e379",
@@ -555,14 +585,14 @@
             "ai_self_confidence": 0.68,
             "ai_self_confidence_reason": "The \u00a7 710.18(6) notice rule is directly supported by the excerpt, but its scope for non-HOA association types and the general quasi-government framing rely on best-practice reasoning rather than supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:35:27-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -571,14 +601,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_76d63d5216bdca591be2",
@@ -636,14 +671,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The budget-content items track the supplied \u00a7 703.161(2) excerpt directly, but its condominium-only scope and the other disclosure items rest on general knowledge and best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:35:48-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -652,14 +687,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_2f6500546c29e34a3e76",
@@ -716,14 +756,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the cancellation-window claims, but not the package contents, deadlines, or fees, which are framed as best practice or deferred to counsel.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:36:08-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -732,14 +772,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4fb31aa6b26406ca12e7",
@@ -792,14 +837,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The \u00a7 181.0708(3) quorum and approval test is directly supported by the excerpt, but other procedures are framed as best practice without statutory support.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 181 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:36:28-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -808,14 +853,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_3e979f339a1a1b0b4adf",
@@ -867,14 +917,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt addresses bylaw use restrictions rather than candidate eligibility, so the guidance is framed mainly as best practice rather than authority-backed requirements.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:36:46-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -883,14 +933,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_2774d8d27316f7c4bdeb",
@@ -956,14 +1011,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The excerpt from \u00a7 181.0722 directly supports every statutory claim, though applicability depends on the incorporated variable and the adjournment guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:37:15-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -972,14 +1027,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_0dc333584949bba65545",
@@ -1031,14 +1091,14 @@
             "ai_self_confidence": 0.4,
             "ai_self_confidence_reason": "The supplied excerpt is an unrelated annotation rather than \u00a7 703.15(4)(c) text, so the 10-day notice claim rests on the citation description alone.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:37:31-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1047,14 +1107,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_87b348c0ccb06ff151b1",
@@ -1117,14 +1182,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supports the arbitrator-selection and cost-sharing rules, but the 12-unit applicability threshold and the ch. 788 linkage come from the section title and general knowledge rather than supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 788 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:38:01-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1133,14 +1198,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a68e5a07fd6e954b4daf",
@@ -1204,14 +1274,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The conference mechanics come directly from the \u00a7 703.245(4) excerpt, but the notice-of-claim details in sub. (3) and the no-fee point were not in the supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:38:44-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1220,14 +1290,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8769d7a6e41b022e7835",
@@ -1279,14 +1354,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the general liability shield and burden of proof but is truncated before the listed exceptions, and the common-law rule description relies on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 181 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:39:17-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1295,14 +1370,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_ac9a4d1333f3a1519539",
@@ -1333,8 +1413,8 @@
             "previous_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
             "canonical_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
             "superseded_record_id": "",
-            "recommended_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and, on technical or legal questions, a qualified opinion.\n\n{ifThenElse(incorporated, \"Wis. Stat. \u00a7 181.0850 lets directors and officers rely on legal counsel, certified public accountants, or other experts on matters they believe in good faith fall within that person's competence. Directors may also rely on a board committee they do not serve on if they believe in good faith it merits confidence.\", \"Wis. Stat. \u00a7 181.0850 covers incorporated associations, but its standard is sound practice for us. We may rely on counsel, accountants, or other experts within their competence, and on committees we believe in good faith merit confidence.\")}\n\nReliance is not a substitute for thinking. We should frame questions clearly and not ignore red flags.\n\nOur minutes should record the information before us, the alternatives weighed, and the reason for our choice. We should also confirm any bidding requirements in our governing documents.\n--",
-            "accepted_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and, on technical or legal questions, a qualified opinion.\n\n{ifThenElse(incorporated, \"Wis. Stat. \u00a7 181.0850 lets directors and officers rely on legal counsel, certified public accountants, or other experts on matters they believe in good faith fall within that person's competence. Directors may also rely on a board committee they do not serve on if they believe in good faith it merits confidence.\", \"Wis. Stat. \u00a7 181.0850 covers incorporated associations, but its standard is sound practice for us. We may rely on counsel, accountants, or other experts within their competence, and on committees we believe in good faith merit confidence.\")}\n\nReliance is not a substitute for thinking. We should frame questions clearly and not ignore red flags.\n\nOur minutes should record the information before us, the alternatives weighed, and the reason for our choice. We should also confirm any bidding requirements in our governing documents.\n--",
+            "recommended_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and, on technical or legal questions, a qualified opinion.\n\n{ifThenElse(incorporated, \"Wis. Stat. \u00a7 181.0850 lets directors and officers rely on legal counsel, certified public accountants, or other experts on matters they believe in good faith fall within that person's competence. Directors may also rely on a board committee they do not serve on if they believe in good faith it merits confidence.\", \"Wis. Stat. \u00a7 181.0850 covers incorporated associations, but its standard is sound practice for us. We may rely on counsel, accountants, or other experts within their competence, and on committees we believe in good faith merit confidence.\")}\n\nReliance is not a substitute for thinking. We should frame questions clearly and not ignore red flags.\n\nOur minutes should record the information before us, the alternatives weighed, and the reason for our choice. We should also confirm any bidding requirements in our governing documents.",
+            "accepted_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and, on technical or legal questions, a qualified opinion.\n\n{ifThenElse(incorporated, \"Wis. Stat. \u00a7 181.0850 lets directors and officers rely on legal counsel, certified public accountants, or other experts on matters they believe in good faith fall within that person's competence. Directors may also rely on a board committee they do not serve on if they believe in good faith it merits confidence.\", \"Wis. Stat. \u00a7 181.0850 covers incorporated associations, but its standard is sound practice for us. We may rely on counsel, accountants, or other experts within their competence, and on committees we believe in good faith merit confidence.\")}\n\nReliance is not a substitute for thinking. We should frame questions clearly and not ignore red flags.\n\nOur minutes should record the information before us, the alternatives weighed, and the reason for our choice. We should also confirm any bidding requirements in our governing documents.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 150,
                 "search_terms_reference": [
@@ -1357,14 +1437,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Reliance on experts and committees tracks the supplied \u00a7 181.0850(2)\u2013(3) excerpts, but scaling, red-flag, and documentation guidance is best practice, and subsection (1) was not excerpted.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:39:43-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1373,14 +1453,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_63f407d2abbd54ec4aff",
@@ -1435,14 +1520,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the not-void-or-voidable rule, but it is cut off before listing the qualifying conditions, and the other statements are best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 181 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:40:18-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1451,14 +1536,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7e276d591e4f7da4fe4a",
@@ -1490,8 +1580,8 @@
             "previous_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
             "canonical_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
             "superseded_record_id": "",
-            "recommended_text": "Volunteer directors and officers are generally well protected, and knowing the limits of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, and most Wisconsin associations are organized under the Nonstock Corporations Law, Wis. Stat. \u00a7 181.0855 likely shields our directors and officers from personal liability for damages, settlements, fees, fines, penalties, or other monetary claims. The shield covers breaches of, or failures to perform, a duty that exists solely because of their board role. It holds unless the person asserting liability proves the conduct falls within one of the statute's listed exceptions.\", \"Wis. Stat. \u00a7 181.0855 shields directors and officers of nonstock corporations from personal monetary liability for breaching a duty that exists solely because of their role, unless the claimant proves a listed exception. Because we are not incorporated, that shield may not reach our board, which makes insurance and indemnification especially important.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, profiting personally from a board decision, ignoring a known safety hazard, or enforcing rules selectively. Fair-housing claims and mishandled member records are also recurring sources.\n\nPractical protective steps:\n- Confirm each year that our D&O (directors-and-officers) insurance policy is in force, and understand its exclusions. The statute limits liability but does not prevent a lawsuit, and defense costs can be substantial.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. Indemnification means the association agrees to cover a director's legal costs.\n- Disclose conflicts and step aside from those votes.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions involving litigation, employment, or major construction.\n\n-",
-            "accepted_text": "Volunteer directors and officers are generally well protected, and knowing the limits of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, and most Wisconsin associations are organized under the Nonstock Corporations Law, Wis. Stat. \u00a7 181.0855 likely shields our directors and officers from personal liability for damages, settlements, fees, fines, penalties, or other monetary claims. The shield covers breaches of, or failures to perform, a duty that exists solely because of their board role. It holds unless the person asserting liability proves the conduct falls within one of the statute's listed exceptions.\", \"Wis. Stat. \u00a7 181.0855 shields directors and officers of nonstock corporations from personal monetary liability for breaching a duty that exists solely because of their role, unless the claimant proves a listed exception. Because we are not incorporated, that shield may not reach our board, which makes insurance and indemnification especially important.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, profiting personally from a board decision, ignoring a known safety hazard, or enforcing rules selectively. Fair-housing claims and mishandled member records are also recurring sources.\n\nPractical protective steps:\n- Confirm each year that our D&O (directors-and-officers) insurance policy is in force, and understand its exclusions. The statute limits liability but does not prevent a lawsuit, and defense costs can be substantial.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. Indemnification means the association agrees to cover a director's legal costs.\n- Disclose conflicts and step aside from those votes.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions involving litigation, employment, or major construction.\n\n-",
+            "recommended_text": "Volunteer directors and officers are generally well protected, and knowing the limits of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, and most Wisconsin associations are organized under the Nonstock Corporations Law, Wis. Stat. \u00a7 181.0855 likely shields our directors and officers from personal liability for damages, settlements, fees, fines, penalties, or other monetary claims. The shield covers breaches of, or failures to perform, a duty that exists solely because of their board role. It holds unless the person asserting liability proves the conduct falls within one of the statute's listed exceptions.\", \"Wis. Stat. \u00a7 181.0855 shields directors and officers of nonstock corporations from personal monetary liability for breaching a duty that exists solely because of their role, unless the claimant proves a listed exception. Because we are not incorporated, that shield may not reach our board, which makes insurance and indemnification especially important.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, profiting personally from a board decision, ignoring a known safety hazard, or enforcing rules selectively. Fair-housing claims and mishandled member records are also recurring sources.\n\nPractical protective steps:\n- Confirm each year that our D&O (directors-and-officers) insurance policy is in force, and understand its exclusions. The statute limits liability but does not prevent a lawsuit, and defense costs can be substantial.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. Indemnification means the association agrees to cover a director's legal costs.\n- Disclose conflicts and step aside from those votes.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions involving litigation, employment, or major construction.",
+            "accepted_text": "Volunteer directors and officers are generally well protected, and knowing the limits of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, and most Wisconsin associations are organized under the Nonstock Corporations Law, Wis. Stat. \u00a7 181.0855 likely shields our directors and officers from personal liability for damages, settlements, fees, fines, penalties, or other monetary claims. The shield covers breaches of, or failures to perform, a duty that exists solely because of their board role. It holds unless the person asserting liability proves the conduct falls within one of the statute's listed exceptions.\", \"Wis. Stat. \u00a7 181.0855 shields directors and officers of nonstock corporations from personal monetary liability for breaching a duty that exists solely because of their role, unless the claimant proves a listed exception. Because we are not incorporated, that shield may not reach our board, which makes insurance and indemnification especially important.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, profiting personally from a board decision, ignoring a known safety hazard, or enforcing rules selectively. Fair-housing claims and mishandled member records are also recurring sources.\n\nPractical protective steps:\n- Confirm each year that our D&O (directors-and-officers) insurance policy is in force, and understand its exclusions. The statute limits liability but does not prevent a lawsuit, and defense costs can be substantial.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. Indemnification means the association agrees to cover a director's legal costs.\n- Disclose conflicts and step aside from those votes.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions involving litigation, employment, or major construction.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 250,
                 "search_terms_reference": [
@@ -1511,14 +1601,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the core shield and burden of proof, but it is truncated before the listed exceptions and subsections (2)\u2013(3), so the exposure examples rest on best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 181 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 181 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:40:59-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1527,14 +1617,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7d75802dd04cda89c430",
@@ -1589,14 +1684,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supports the \u00a7 181.0855 liability statements but not the duty-of-care standard itself, which rests on general legal knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 181 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:41:28-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1605,14 +1700,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_183d417e19e1b5df6f97",
@@ -1665,14 +1765,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "Retention, records of action without a meeting, and declarant turnover come directly from the excerpt, but the content of the sub. (1g) inspection right was not supplied.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:41:45-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1681,14 +1781,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_fd624452666040db4ae6",
@@ -1719,8 +1824,8 @@
             "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
             "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
             "superseded_record_id": "",
-            "recommended_text": "Proper notice is the foundation of a sound board meeting. Wis. Stat. \u00a7 710.18(4) addresses notice of association meetings. Before scheduling, the board should confirm the statute's current requirements for timing, content, and delivery, and follow our {docs_abbrev} wherever it demands more.\n\nAs a best practice, every notice should state the date, time, and place of the meeting, or the electronic access information for a virtual meeting. It should also include an agenda identifying the items the board expects to consider.\n\nTwo details cause most problems:\n\n- *Delivery method.* Posting, mail, email, or a website notice may each be required or merely permitted, depending on the statute and our {docs_abbrev}. A convenient method is not necessarily a sufficient one.\n- *Deadline.* Notice periods are counted backward from the meeting date and do not bend for scheduling pressure. Count carefully and build in a day or two of cushion.\n\nEmergency meetings are narrower than many boards assume. Treat a situation as an emergency only when it requires immediate action and could not reasonably have been foreseen. A decision the board would simply prefer to make quickly does not qualify. Before relying on shortened notice, confirm that \u00a7 710.18(4) or our {docs_abbrev} permits it. Record the nature of the emergency in the minutes. As a best practice, ratify the action (formally re-approve it) at the next regularly noticed meeting.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. That record can be a simple signed statement, sometimes called an affidavit of mailing or posting. File it with the meeting minutes.\n-",
-            "accepted_text": "Proper notice is the foundation of a sound board meeting. Wis. Stat. \u00a7 710.18(4) addresses notice of association meetings. Before scheduling, the board should confirm the statute's current requirements for timing, content, and delivery, and follow our {docs_abbrev} wherever it demands more.\n\nAs a best practice, every notice should state the date, time, and place of the meeting, or the electronic access information for a virtual meeting. It should also include an agenda identifying the items the board expects to consider.\n\nTwo details cause most problems:\n\n- *Delivery method.* Posting, mail, email, or a website notice may each be required or merely permitted, depending on the statute and our {docs_abbrev}. A convenient method is not necessarily a sufficient one.\n- *Deadline.* Notice periods are counted backward from the meeting date and do not bend for scheduling pressure. Count carefully and build in a day or two of cushion.\n\nEmergency meetings are narrower than many boards assume. Treat a situation as an emergency only when it requires immediate action and could not reasonably have been foreseen. A decision the board would simply prefer to make quickly does not qualify. Before relying on shortened notice, confirm that \u00a7 710.18(4) or our {docs_abbrev} permits it. Record the nature of the emergency in the minutes. As a best practice, ratify the action (formally re-approve it) at the next regularly noticed meeting.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. That record can be a simple signed statement, sometimes called an affidavit of mailing or posting. File it with the meeting minutes.\n-",
+            "recommended_text": "Proper notice is the foundation of a sound board meeting. Wis. Stat. \u00a7 710.18(4) addresses notice of association meetings. Before scheduling, the board should confirm the statute's current requirements for timing, content, and delivery, and follow our {docs_abbrev} wherever it demands more.\n\nAs a best practice, every notice should state the date, time, and place of the meeting, or the electronic access information for a virtual meeting. It should also include an agenda identifying the items the board expects to consider.\n\nTwo details cause most problems:\n\n- *Delivery method.* Posting, mail, email, or a website notice may each be required or merely permitted, depending on the statute and our {docs_abbrev}. A convenient method is not necessarily a sufficient one.\n- *Deadline.* Notice periods are counted backward from the meeting date and do not bend for scheduling pressure. Count carefully and build in a day or two of cushion.\n\nEmergency meetings are narrower than many boards assume. Treat a situation as an emergency only when it requires immediate action and could not reasonably have been foreseen. A decision the board would simply prefer to make quickly does not qualify. Before relying on shortened notice, confirm that \u00a7 710.18(4) or our {docs_abbrev} permits it. Record the nature of the emergency in the minutes. As a best practice, ratify the action (formally re-approve it) at the next regularly noticed meeting.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. That record can be a simple signed statement, sometimes called an affidavit of mailing or posting. File it with the meeting minutes.",
+            "accepted_text": "Proper notice is the foundation of a sound board meeting. Wis. Stat. \u00a7 710.18(4) addresses notice of association meetings. Before scheduling, the board should confirm the statute's current requirements for timing, content, and delivery, and follow our {docs_abbrev} wherever it demands more.\n\nAs a best practice, every notice should state the date, time, and place of the meeting, or the electronic access information for a virtual meeting. It should also include an agenda identifying the items the board expects to consider.\n\nTwo details cause most problems:\n\n- *Delivery method.* Posting, mail, email, or a website notice may each be required or merely permitted, depending on the statute and our {docs_abbrev}. A convenient method is not necessarily a sufficient one.\n- *Deadline.* Notice periods are counted backward from the meeting date and do not bend for scheduling pressure. Count carefully and build in a day or two of cushion.\n\nEmergency meetings are narrower than many boards assume. Treat a situation as an emergency only when it requires immediate action and could not reasonably have been foreseen. A decision the board would simply prefer to make quickly does not qualify. Before relying on shortened notice, confirm that \u00a7 710.18(4) or our {docs_abbrev} permits it. Record the nature of the emergency in the minutes. As a best practice, ratify the action (formally re-approve it) at the next regularly noticed meeting.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. That record can be a simple signed statement, sometimes called an affidavit of mailing or posting. File it with the meeting minutes.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 300,
                 "search_terms_reference": [
@@ -1743,14 +1848,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt covers \u00a7 710.18(6) on suspension notices, not the cited \u00a7 710.18(4), so meeting-notice guidance is framed as best practice rather than grounded statutory requirements.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:42:03-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1759,14 +1864,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_44e1bb0af62a3a9e2628",
@@ -1822,14 +1932,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Director-meeting rules are directly supported by the \u00a7 181.0820 excerpt, but member-meeting points and the incorporation conditional rely on best practice and an assumed profile field.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:42:28-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1838,14 +1948,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9f3f34bf859949c9f306",
@@ -1899,14 +2014,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports only the buyer cancellation rights under \u00a7 703.33, not the specific reserve-disclosure contents, which are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:42:47-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1915,14 +2030,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7f0f556ba410d68aa955",
@@ -1953,8 +2073,8 @@
             "previous_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "canonical_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "superseded_record_id": "",
-            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. If a subject is reserved to the recorded {docs_abbrev}, a board vote cannot create a rule on it. That change requires an amendment with the owner approval our documents specify. As a matter of sound practice, every rule should be consistent with our governing documents and applicable law, reasonably related to a legitimate association purpose, and applied uniformly to similarly situated owners.\n\n*Know when a \"rule\" is really a bylaw change.* {ifThenElse(incorporated, \"If we are organized as a Wisconsin nonstock corporation, Wis. Stat. \u00a7 181.1021 lets the board amend or repeal bylaws or adopt new ones, with two exceptions. The first is when our articles of incorporation or Chapter 181 reserve that power exclusively to the members. The second is when the members adopted a particular bylaw that says the board may not change it. Members with voting rights may also amend or repeal bylaws, even where the board shares that power, so members can undo a bylaw change the board makes. Our articles may require a specified outside person to approve amendments in writing (\u00a7 181.1030). An amendment that affects one membership class differently from another may also require a separate class vote (\u00a7 181.1022).\", \"Because we are not incorporated, Wisconsin's nonstock corporation statute on bylaw amendments does not govern us. Our bylaws and {docs_abbrev} control who may amend our bylaws and how.\")} Before the board votes, decide whether a proposal is truly an operating rule or a bylaw change.\n\n*Respect owner expression.* As a best practice, avoid rules that unreasonably restrict political or religious signs, peaceful assembly, or owners talking with one another about association matters. Have counsel review any proposed rule touching speech, signage, or assembly before the board votes.\n\n*Follow a fair adoption procedure.* Good practice is to:\n- give owners advance written notice of the proposed rule (30 days is a common benchmark),\n- give owners a genuine opportunity to comment,\n- adopt the rule by vote at a board meeting open to owners, and\n- deliver the adopted rule to owners before enforcing it.\n\nExpect that owners may ask the board to reconsider a rule. Treat that as part of the process, not a challenge to the board's authority.\n\n*Handle the mechanics.* Confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that exists only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule only to future conduct, not past conduct. Publish one current, consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n\n-",
-            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. If a subject is reserved to the recorded {docs_abbrev}, a board vote cannot create a rule on it. That change requires an amendment with the owner approval our documents specify. As a matter of sound practice, every rule should be consistent with our governing documents and applicable law, reasonably related to a legitimate association purpose, and applied uniformly to similarly situated owners.\n\n*Know when a \"rule\" is really a bylaw change.* {ifThenElse(incorporated, \"If we are organized as a Wisconsin nonstock corporation, Wis. Stat. \u00a7 181.1021 lets the board amend or repeal bylaws or adopt new ones, with two exceptions. The first is when our articles of incorporation or Chapter 181 reserve that power exclusively to the members. The second is when the members adopted a particular bylaw that says the board may not change it. Members with voting rights may also amend or repeal bylaws, even where the board shares that power, so members can undo a bylaw change the board makes. Our articles may require a specified outside person to approve amendments in writing (\u00a7 181.1030). An amendment that affects one membership class differently from another may also require a separate class vote (\u00a7 181.1022).\", \"Because we are not incorporated, Wisconsin's nonstock corporation statute on bylaw amendments does not govern us. Our bylaws and {docs_abbrev} control who may amend our bylaws and how.\")} Before the board votes, decide whether a proposal is truly an operating rule or a bylaw change.\n\n*Respect owner expression.* As a best practice, avoid rules that unreasonably restrict political or religious signs, peaceful assembly, or owners talking with one another about association matters. Have counsel review any proposed rule touching speech, signage, or assembly before the board votes.\n\n*Follow a fair adoption procedure.* Good practice is to:\n- give owners advance written notice of the proposed rule (30 days is a common benchmark),\n- give owners a genuine opportunity to comment,\n- adopt the rule by vote at a board meeting open to owners, and\n- deliver the adopted rule to owners before enforcing it.\n\nExpect that owners may ask the board to reconsider a rule. Treat that as part of the process, not a challenge to the board's authority.\n\n*Handle the mechanics.* Confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that exists only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule only to future conduct, not past conduct. Publish one current, consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n\n-",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. If a subject is reserved to the recorded {docs_abbrev}, a board vote cannot create a rule on it. That change requires an amendment with the owner approval our documents specify. As a matter of sound practice, every rule should be consistent with our governing documents and applicable law, reasonably related to a legitimate association purpose, and applied uniformly to similarly situated owners.\n\n*Know when a \"rule\" is really a bylaw change.* {ifThenElse(incorporated, \"If we are organized as a Wisconsin nonstock corporation, Wis. Stat. \u00a7 181.1021 lets the board amend or repeal bylaws or adopt new ones, with two exceptions. The first is when our articles of incorporation or Chapter 181 reserve that power exclusively to the members. The second is when the members adopted a particular bylaw that says the board may not change it. Members with voting rights may also amend or repeal bylaws, even where the board shares that power, so members can undo a bylaw change the board makes. Our articles may require a specified outside person to approve amendments in writing (\u00a7 181.1030). An amendment that affects one membership class differently from another may also require a separate class vote (\u00a7 181.1022).\", \"Because we are not incorporated, Wisconsin's nonstock corporation statute on bylaw amendments does not govern us. Our bylaws and {docs_abbrev} control who may amend our bylaws and how.\")} Before the board votes, decide whether a proposal is truly an operating rule or a bylaw change.\n\n*Respect owner expression.* As a best practice, avoid rules that unreasonably restrict political or religious signs, peaceful assembly, or owners talking with one another about association matters. Have counsel review any proposed rule touching speech, signage, or assembly before the board votes.\n\n*Follow a fair adoption procedure.* Good practice is to:\n- give owners advance written notice of the proposed rule (30 days is a common benchmark),\n- give owners a genuine opportunity to comment,\n- adopt the rule by vote at a board meeting open to owners, and\n- deliver the adopted rule to owners before enforcing it.\n\nExpect that owners may ask the board to reconsider a rule. Treat that as part of the process, not a challenge to the board's authority.\n\n*Handle the mechanics.* Confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that exists only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule only to future conduct, not past conduct. Publish one current, consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process. Skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. If a subject is reserved to the recorded {docs_abbrev}, a board vote cannot create a rule on it. That change requires an amendment with the owner approval our documents specify. As a matter of sound practice, every rule should be consistent with our governing documents and applicable law, reasonably related to a legitimate association purpose, and applied uniformly to similarly situated owners.\n\n*Know when a \"rule\" is really a bylaw change.* {ifThenElse(incorporated, \"If we are organized as a Wisconsin nonstock corporation, Wis. Stat. \u00a7 181.1021 lets the board amend or repeal bylaws or adopt new ones, with two exceptions. The first is when our articles of incorporation or Chapter 181 reserve that power exclusively to the members. The second is when the members adopted a particular bylaw that says the board may not change it. Members with voting rights may also amend or repeal bylaws, even where the board shares that power, so members can undo a bylaw change the board makes. Our articles may require a specified outside person to approve amendments in writing (\u00a7 181.1030). An amendment that affects one membership class differently from another may also require a separate class vote (\u00a7 181.1022).\", \"Because we are not incorporated, Wisconsin's nonstock corporation statute on bylaw amendments does not govern us. Our bylaws and {docs_abbrev} control who may amend our bylaws and how.\")} Before the board votes, decide whether a proposal is truly an operating rule or a bylaw change.\n\n*Respect owner expression.* As a best practice, avoid rules that unreasonably restrict political or religious signs, peaceful assembly, or owners talking with one another about association matters. Have counsel review any proposed rule touching speech, signage, or assembly before the board votes.\n\n*Follow a fair adoption procedure.* Good practice is to:\n- give owners advance written notice of the proposed rule (30 days is a common benchmark),\n- give owners a genuine opportunity to comment,\n- adopt the rule by vote at a board meeting open to owners, and\n- deliver the adopted rule to owners before enforcing it.\n\nExpect that owners may ask the board to reconsider a rule. Treat that as part of the process, not a challenge to the board's authority.\n\n*Handle the mechanics.* Confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that exists only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule only to future conduct, not past conduct. Publish one current, consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "adopt amend or repeal rules",
@@ -1975,14 +2095,14 @@
             "ai_self_confidence": 0.65,
             "ai_self_confidence_reason": "Bylaw-amendment statements are directly supported by \u00a7\u00a7 181.1021, 181.1022, and 181.1030, but the operating-rule procedures are framed as best practice without a supplied Wisconsin authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T23:43:12-07:00",
+            "reviewed_at": "2026-10-06T21:21:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -1991,14 +2111,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:21:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-02T23:43:12-07:00",

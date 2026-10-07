@@ -1,4 +1,4 @@
-Oregon law opens our board meetings to owners. Its notice rules may not be sidestepped "by chance or social meetings or by any other means" (ORS {ifThenElse(hasText(assn_type, "ondo"), "100.420", "94.644")}). A "meeting" is any gathering of a quorum of directors where association business is discussed, except a gathering to take part in litigation, mediation, or arbitration. A quorum of directors discussing association business over dinner is holding a meeting.
+Oregon law opens our board meetings to owners. Its meeting and notice requirements may not be sidestepped "by chance or social meetings or by any other means" (ORS {ifThenElse(hasText(assn_type, "ondo"), "100.420", "94.644")}). A "meeting" is any gathering of a quorum of directors where association business is discussed, except a gathering to take part in litigation, mediation, or arbitration. A quorum of directors discussing association business over dinner is holding a meeting.
 
 *Timing and delivery.* Where a majority of our {ifThenElse(hasText(assn_type, "ondo"), "units", "lots")} are the occupants' principal residences, notice of every non-emergency board meeting must be either:
 

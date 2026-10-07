@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower-ranked provision cannot override a higher one. {ifThen(hasText(lowerCase(assn_type), "condo"), "Under Va. Code § 55.1-1913, our declaration controls conflicts among our condominium instruments, specific provisions control general ones, and a reading consistent with the statute always prevails. ")}
+
+We cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our {docs_name}, we must amend it, with the owner approval our documents require. Rules fill gaps; they do not rewrite recorded covenants.

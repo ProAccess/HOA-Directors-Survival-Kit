@@ -1,13 +1,13 @@
-Due diligence is the work that happens before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.
+Due diligence happens before the vote: identifying what we do not know, getting answers from a competent source, and weighing realistic alternatives.
 
-Scale the effort to the stakes. A roof replacement or construction-defect claim ordinarily calls for a written scope, competitive proposals, and a qualified technical or legal opinion. A routine landscaping contract does not.
+Scale the effort to the stakes. A roof replacement or construction-defect claim usually calls for a written scope, competitive proposals, and a qualified technical or legal opinion. A routine landscaping contract does not.
 
-{ifThenElse(incorporated, "Because we are incorporated, Michigan's Nonprofit Corporation Act entitles us", "Michigan's Nonprofit Corporation Act, which governs incorporated associations, entitles directors and officers")} to rely on reports and opinions from three sources:
+{ifThenElse(incorporated, "Because we are incorporated, Michigan's Nonprofit Corporation Act (MCL § 450.2541) entitles us to rely", "Michigan's Nonprofit Corporation Act (MCL § 450.2541) governs only incorporated associations, but it offers a sound model: directors may reasonably rely")} on information, reports, and opinions from:
 
-- officers or employees we reasonably believe are reliable and competent
-- professionals such as counsel, accountants, and engineers acting within their expertise
-- board committees that merit confidence
+- directors, officers, or employees we reasonably believe are reliable and competent on the matter
+- counsel, accountants, engineers, or other experts on matters we reasonably believe are within their competence
+- a board committee we do not sit on, if we reasonably believe it merits confidence
 
-That reliance is not protected if we know something that makes it unwarranted.
+That reliance is unwarranted if we know something that undercuts it.
 
-Record what we considered. Minutes showing the information before us, the alternatives weighed, and the reasons for our choice turn diligence into protection. Confirm any bidding requirements in our {docs_abbrev}.
+Record what we considered: the information before us, the alternatives weighed, and the reasons for our choice. Confirm any bidding requirements in our {docs_abbrev}.

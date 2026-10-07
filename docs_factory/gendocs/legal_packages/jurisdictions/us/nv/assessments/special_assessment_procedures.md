@@ -1,13 +1,28 @@
 A special assessment is a significant event for our members, and the board should treat it as one.
 
-*Start with the limits.* NRS Chapter 116 does not set a general percentage cap on special assessments, so the operative ceiling is usually in our own {docs_abbrev} — many declarations and bylaws require owner approval above a stated dollar amount or percentage of the annual budget. Identify that limit before announcing anything, and where both the statute and our documents speak to a requirement, follow the stricter one.
+*Start with the limits.* Our {docs_abbrev} usually set the practical ceiling. Many declarations and bylaws require owner approval above a stated dollar amount or percentage of the annual budget, so identify that limit before announcing anything.
 
-*Respect the allocation.* Under NRS 116.3115, common expenses are assessed against the units in accordance with the allocations set out in the declaration. We cannot reapportion a special assessment to suit a particular project or to spare a subset of owners. Under NRS 116.31151 the board distributes operating and reserve budget information to owners annually; before levying, confirm whether the assessment effectively amends our adopted budget and therefore triggers that distribution and ratification process.
+One statutory override matters. Under NRS 116.3115(2)(b), the board may impose necessary and reasonable assessments to establish adequate reserves or carry out a reserve funding plan without owner approval, even if our documents say otherwise. This applies only when the assessment is based on our reserve study under NRS 116.31152. For any other purpose, follow the vote requirements in our documents.
 
-*Act in the open.* NRS 116.31083 requires notice and an agenda for board meetings, and NRS 116.31085 gives owners the right to speak on agenda items. List the proposed assessment as its own agenda item, take comment, and record the motion and vote in the minutes.
+*Respect the allocation.* NRS 116.3115 requires common expenses to be assessed against all units according to the allocations in the declaration. We cannot reapportion a special assessment to suit a particular project.
 
-*Write a complete notice.* State the purpose, the total amount, each owner's share and how it was calculated, the payment schedule, the declaration or statutory provision authorizing the levy, and whether owner approval is required or was obtained.
+The statute's exceptions are narrow and apply unless our documents provide otherwise:
+- Costs for a limited common element (an area assigned to specific units, such as a shared balcony or carport) are assessed against the units it serves.
+- Expenses that benefit fewer than all units may be assessed only against those units.
 
-*Explain why reserves are not covering it.* Nevada expects us to maintain a reserve study and to review reserve adequacy on the schedule set by NRS 116.31152, so members will reasonably ask what changed. A clear answer — an unanticipated failure, an uninsured loss, or a funding shortfall the board has already begun correcting — preserves confidence better than procedural correctness alone.
+*Give proper meeting notice.* NRS 116.3115 requires written notice to each owner of any meeting at which the board will consider or act on an assessment for a capital improvement. The parallel condominium-hotel provision, NRS 116B.590, requires at least 21 calendar days' notice. Plan on at least that much lead time and confirm the current requirement.
 
-*Keep the file.* Retain bids, engineering reports, insurance correspondence, and the board's deliberations. NRS 116.3103 measures directors by good faith and ordinary prudence, and NRS 116.4117 lets owners sue for failure to comply with the chapter or our governing documents; that file is our defense. Also make sure the assessment and any unpaid balances are reported accurately in resale packages under NRS 116.4109, and confirm current notice, approval, and collection requirements before we proceed.
+At the meeting, list the assessment as its own agenda item, take owner comment, and record the motion and vote in the minutes.
+
+*Write a complete assessment notice.* State:
+- the purpose and total amount;
+- each owner's share and how it was calculated;
+- the payment schedule;
+- the authority for the levy; and
+- whether owner approval was required and obtained.
+
+Also note that any installment 60 days or more past due bears interest at the prime rate at Nevada's largest bank plus 2 percent, adjusted each January 1 and July 1.
+
+*Explain why reserves are not covering it.* Members will reasonably ask what changed. A clear answer preserves confidence better than procedural correctness alone. Examples include an unanticipated failure, an uninsured loss, or a shortfall the board is already correcting.
+
+*Keep the file.* Retain bids, engineering reports, the reserve study, insurance correspondence, and the board's deliberations. That record shows the assessment was necessary, reasonable, and properly allocated.

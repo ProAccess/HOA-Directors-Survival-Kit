@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/ri",
     "jurisdiction_label": "United States \u2014 Rhode Island",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-04T10:29:26-07:00",
+    "last_verified": "2026-10-06T20:12:46-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-2.11 (Alterations of units)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-II/34-36.1-2.11.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "79040b24d8e9179284b4a1065530c853b5ab992faa97f10982631b9eb460a7d0",
             "notes": "Under the Condominium Law, a unit owner, subject to the declaration, may not change the appearance of the common elements or the exterior appearance of a unit or any other part of the condominium without the association's permission. This gives the association statutory approval authority over exterior and appearance changes. It does not set up an architectural review committee, design guidelines, or approval procedures. Those are left to the declaration and bylaws. I did not retrieve a Planned Community Act (ch. 34-53) provision on architectural approval, so I could not confirm that any other RI section addresses the topic more directly. The Justia alternate is the 2021 version of the section.",
@@ -72,6 +72,8 @@
                     "checked_at": "2026-10-04T21:24:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -95,8 +97,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.15 (Assessments for common expenses), Rhode Island Condominium Law",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.15.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "b265c0603050c7e49771dd1605537039124c57ccf8d1c76c58932e3911064dee",
             "notes": "The retrieved text of the legislature page and FindLaw covers the purpose and mechanics of assessments. The declarant pays common expenses until the association makes an assessment. After that, assessments must be made at least annually based on an annually adopted budget. Common expenses are assessed by the allocations in the declaration. Past-due amounts bear interest at up to 21%. Subsections (c)-(e) cover limited common elements, expenses benefiting fewer than all units, and misconduct. The excerpts I retrieved did not show any specific notice-of-assessment delivery requirement, so the notice part of the topic may be unaddressed here. Related: \u00a7 34-36.1-3.16(b)(4) requires a delinquency notice by certified and first-class mail after 60 days, and \u00a7 34-36.1-3.16(h) requires a statement of unpaid assessments on request. I did not search cooperative housing statutes.",
@@ -198,6 +200,8 @@
                     "checked_at": "2026-10-04T21:24:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -225,8 +229,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.15(a) (Rhode Island Condominium Law, Assessments for common expenses)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.15.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "b265c0603050c7e49771dd1605537039124c57ccf8d1c76c58932e3911064dee",
             "notes": "Subsection (a) says that once an assessment has been made, assessments must be made at least annually, based on a budget the association adopts at least annually. That covers the annual regular assessment authority and process for condominiums. The pages I retrieved show no cap on the percentage of an annual increase and no owner-vote trigger for raising assessments. Budget summary and ratification meeting procedure is in \u00a7 34-36.1-3.03(c). That subsection requires the board to send owners a budget summary within 30 days of adopting a proposed budget, and to set an owner meeting to consider ratification 14 to 30 days after mailing. I saw that text only on FindLaw and LawServer, not on the rilegislature.gov page, and I did not retrieve its full text, so I don't know what happens if owners reject the budget. This answer covers condominiums only. I did not retrieve anything on planned communities or cooperatives.",
@@ -288,6 +292,8 @@
                     "checked_at": "2026-10-04T21:24:06-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -311,8 +317,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.01 (Organization of unit owners' association)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.01.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "0fd8fafc3ee5990af7fe3bc37f5093585894c3b5da8668ea0ba8bfd5c903d151",
             "notes": "Condominium associations must be organized as a profit or nonprofit corporation or as an unincorporated association. This sentence appears in the older rilin.state.ri.us page and in the LawServer reproduction. The snippet I retrieved from the current rilegislature.gov page showed the timing, membership and unincorporated-association recording sentences but not the entity-type sentence itself. The statute does not mention trusts, partnerships or LLCs, and the organizing sentence names no 'mutual benefit' corporation. I did not search for a Rhode Island provision on cooperative housing corporations (R.I. Gen. Laws Title 34, Chapter 36.1 is the condominium chapter only).",
@@ -373,6 +379,8 @@
                     "checked_at": "2026-10-04T21:24:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -396,8 +404,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-2.03(c) (Condominium Law, Construction and validity of declaration and bylaws), read with \u00a7 34-36.1-1.04 (Variation by agreement)",
             "url": "https://webserver.rilegislature.gov/PublicLaws/law06/law06464.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "4fb373b22c2b7c757f86ff5a8a4d62c7a7fbbd1b43457bdf7ea07525c9c3ba82",
             "notes": "The official legislature URL is the Article II section index. It lists \u00a7 34-36.1-2.03 but does not show the text. I could not retrieve the individual section page from rilegislature.gov. The text of subsection (c) comes from a law-firm PDF reproduction of the Act, which says that if the declaration and bylaws conflict, the declaration prevails except to the extent it is inconsistent with the chapter. Section 34-36.1-1.04 says the chapter's provisions cannot be varied by agreement except as the chapter expressly allows, so the statute outranks the declaration. The Act has no provision ranking rules below the declaration and bylaws. It also has no provision ranking articles of incorporation. The result is therefore only a partial hierarchy: statute, then declaration, then bylaws. I did not look at the cooperative housing chapter.",
@@ -475,6 +483,8 @@
                     "checked_at": "2026-10-04T21:24:07-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -498,8 +508,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.02 (Rhode Island Condominium Law, Powers of unit owners' association)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.02.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "67a6b9e22576dd117fad69401510d3c96a5b056a45f5103bd96eccdc21625d52",
             "notes": "The section lets a condominium association, even if unincorporated, adopt and amend bylaws and rules and regulations (a)(1) and regulate use of common elements (a)(6). It also lets the association, after notice and an opportunity to be heard, levy reasonable fines as provided in \u00a7 34-36.1-3.20 (a)(11). The retrieved text included subsections (a)(1)-(11) and, via secondary sources, (a)(16)-(17) on exercising other powers of comparable legal entities and powers necessary for governance. The rilegislature page was seen only as search-result excerpts, not as a full page. The findlaw copy is a code-publisher reproduction, last updated Jan 2024. Rhode Island has no single statute that frames the association's dual business and mini-government character. The provision covers only part of the topic: it applies to condominiums only. I did not retrieve anything for planned-community HOAs or cooperatives. Fine procedure details (hearing, daily and one-time caps) are in \u00a7 34-36.1-3.20, which I saw only in secondary sources. I did not retrieve provisions on meetings, records or signs.",
@@ -561,6 +571,8 @@
                     "checked_at": "2026-10-04T21:24:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -584,8 +596,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.18 (Condominium Law, Association records)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.18.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "62a8530e2e218d927bbc2a80a4061c7c0ac4a5f64b840afc8a15952d2cf120f9",
             "notes": "The retrieved official page says the association must keep financial records detailed enough to comply with \u00a7 34-36.1-4.09 (resale). It also says all financial and other records must be made reasonably available for examination within 30 days of a request by any unit owner or the owner's authorized agent. This covers only the member-request part of the topic. The chapter's proactive budget disclosure is in \u00a7 34-36.1-3.03(c). The bill texts I retrieved show that subsection requiring the executive board to give all unit owners a budget summary within 30 days after adopting a proposed budget, and to set a ratification meeting date. The official \u00a7 34-36.1-3.03 page I retrieved did not display subsection (c), so I could not verify it there. \u00a7 34-36.1-3.15 requires assessments at least annually, based on a budget adopted at least annually. I found no separate Rhode Island statute requiring annual financial statements, reserve study summaries or insurance summaries for condominiums, and I did not retrieve the cooperative housing chapter.",
@@ -687,6 +699,8 @@
                     "checked_at": "2026-10-04T21:24:08-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -714,8 +728,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-4.09 (Resale of units)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-IV/34-36.1-4.09.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "5165345f1a4e06116caf81b3187847b5bad493ff610e53f996a83b43a39aeecc",
             "notes": "Rhode Island Condominium Law. Before contract or conveyance, the unit owner must give the purchaser the declaration, bylaws, association rules and a certificate. The certificate covers the right of first refusal, assessments, other fees, the budget, judgments and suits against the association, insurance, and known violations. The association must furnish the certificate within 10 days of the owner's request. The fee is capped at $125 and there is a civil penalty of $100-$500 for late delivery. The purchaser is not liable for unpaid assessments or fees above the amount stated in the certificate. The purchase contract is voidable until the certificate is provided and for 5 days after, or until conveyance if sooner. This applies to condominiums only. I did not check whether Rhode Island has a separate resale disclosure requirement for cooperatives or planned communities.",
@@ -816,6 +830,8 @@
                     "checked_at": "2026-10-04T21:24:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -843,8 +859,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.08 (Condominium Law \u2013 Meetings and notice), subsection (d), which lets unit owners vote by mail-in ballot or electronic voting platforms at electronic meetings",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.08.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "7504ffd19bbd63e87718b6598d69f4397036a8dedb8f31503092ad067a59f0e9",
             "notes": "The retrieved text of \u00a7 34-36.1-3.08 says that once a quorum is established at an annual or special unit-owner meeting held fully or partially by electronic means, owners may vote by electronic means or by mail-in ballot, as the executive board determines. It also says owners may submit signatures electronically. The snippets I retrieved do not mention a secret ballot, a double-envelope procedure, or ballot-identity rules. I did not see any such requirement for condominiums. Related sections are \u00a7 34-36.1-3.09 (quorums) and \u00a7 34-36.1-3.10 (voting and proxies). I did not retrieve the cooperative or planned-community chapters. The CAI page is not an official source; it reproduces the same section and is listed only as an alternate. A 2026 bill (S 2899) proposes to amend this section, but it is not the codified law and I did not rely on it.",
@@ -1052,8 +1068,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.03 (Rhode Island Condominium Law), Executive board members and officers",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.03.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "2d1171e64fd1637c7195fd48836c84036567baaa8a8951e4d9733c140b0d4a78",
             "notes": "The retrieved text of subsection (f) requires an executive board of at least three members after declarant control ends, and at least a majority of them must be unit owners. This is the only statutory eligibility rule I found. Subsection (b) bars the executive board from determining the qualifications or terms of board members. The statute sets no felony disqualification, term limits, self-nomination rules, or co-owner-of-same-unit rules. Other qualifications are left to the declaration and bylaws. A bill-text excerpt (H7204) suggests the bylaws provision requiring bylaws to state board member qualifications and terms is a separate section, probably 34-36.1-3.06. I did not retrieve that section from an official page, so I did not cite it. The Justia and FindLaw pages are alternates, and the Justia page is the 2014 version. I did not check cooperative housing corporation law or the Planned Community Act (chapter 34-53).",
@@ -1115,6 +1131,8 @@
                     "checked_at": "2026-10-04T21:24:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1138,8 +1156,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.09 (Quorums)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.09.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "c6fe01896129f4d971b6d4a286d27aa5723d19d8a6386dfd35286d333bb45adf",
             "notes": "The official RI Legislature page was retrieved. Subsection (a) says that, unless the bylaws provide otherwise, a quorum for an association meeting exists if persons entitled to cast 20% of the votes for election of the executive board are present in person or by proxy at the beginning of the meeting. Subsection (b) says that, unless the bylaws specify a larger percentage, a quorum for an executive board meeting is 50% of the board's votes. This applies to condominiums under the Condominium Law (Chapter 36.1). The Justia copy is the 2014 version, so it may not reflect later amendments. I did not retrieve the statutes for HOAs or cooperatives, so I can't confirm whether they have different quorum rules.",
@@ -1200,6 +1218,8 @@
                     "checked_at": "2026-10-04T21:24:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1223,8 +1243,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.20 (Condominium Law, Enforcement of declaration, by-laws and rules)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.20.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "ea426a14792642e554c38cfcb083bf54c7916462bfa7d236cbe69a50266abbe5",
             "notes": "Subsection (a) says notice and the opportunity for a hearing must be provided to an alleged violator before a fine is imposed. Subsection (e) says hearings are held before the executive board or its designee. Subsection (f) covers costs and attorney's fees in the hearing decision. The statute sets no minimum notice period (such as ten days), no required notice contents, no written-decision requirement and no right-to-present-a-defense language. It also does not address suspension of membership rights. It applies only to condominiums formed under Chapter 34-36.1. Related authority is \u00a7 34-36.1-3.02(a)(11), which allows fines after notice and an opportunity to be heard. I found no Rhode Island planned-community HOA statute on this topic. I did not search for a cooperative-specific provision, and the older condominium chapter 34-36 was not checked.",
@@ -1325,6 +1345,8 @@
                     "checked_at": "2026-10-04T21:24:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1352,8 +1374,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 7-6-22 (Rhode Island Nonprofit Corporation Act, Board of directors)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6/7-6-22.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "650acf7896517c067af0c018b71b254e6b46c51547ac24ea5e4fd1ce76cbe4bb",
             "notes": "Subsection (b) requires a director to act in good faith, with the care an ordinarily prudent person in a similar position would use, and in a manner the director reasonably believes is in the corporation's best interests. Subsection (c) lets a director rely on information from officers, employees, counsel, accountants or a board committee. Subsection (d) removes good-faith status if the director knows something that makes that reliance unwarranted. Subsection (e) says a director is not liable for action or inaction if the director complied with the section. Together these work like a statutory business judgment rule and its limits. The statute never uses the phrase 'business judgment rule', so I rated governs_topic 'partial'. It applies to HOAs organized as Rhode Island nonprofit corporations. Condominium associations have a separate standard in \u00a7 34-36.1-3.03. That section requires officers and board members appointed by the declarant to exercise fiduciary care, and requires ordinary and reasonable care from those elected by unit owners. I did not retrieve a Rhode Island planned-community statute with a director-conduct standard.",
@@ -1455,6 +1477,8 @@
                     "checked_at": "2026-10-04T21:24:10-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1488,8 +1512,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 7-6-26.1 (Rhode Island Nonprofit Corporation Act, Director conflicts of interest)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6/7-6-26.1.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "27577239d1044a71ef10cfc438e98ea4dfb9482d40fd1b4788673d245f8500f5",
             "notes": "This is the Rhode Island nonprofit corporation conflict-of-interest provision, and it applies to HOAs only if they are incorporated as nonprofit corporations. It is a safe-harbor rule, not an outright prohibition. A contract between the corporation and a director or officer (or an entity in which they have a financial interest) is not void or voidable solely for that reason if one of three conditions is met. First, the material facts are disclosed or known to the board and a majority of disinterested directors approves. Second, the material facts are disclosed or known to the members and the members approve. Third, the transaction is fair and reasonable to the corporation. I did not retrieve the Planned Community Act, so I cannot say whether it has its own provision. The Condominium Act, \u00a7 34-36.1-3.03, sets a standard of care for executive board members and officers. Declarant-appointed members owe fiduciary care to unit owners, and elected members owe ordinary and reasonable care. It has no conflict-of-interest or self-dealing rule. The Justia copy is the 2012 version; the legislature page is the current text.",
@@ -1551,6 +1575,8 @@
                     "checked_at": "2026-10-04T21:24:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1577,8 +1603,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 7-6-9 (Exemption from liability), Rhode Island Nonprofit Corporation Act",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6/7-6-9.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "a13ffbc452a36dc8e7695343aaa033e923285ba44293c4042bec5ec8c268edb6",
             "notes": "The page is on the official RI Legislature site. It covers persons serving without compensation as a volunteer, director, officer or trustee of a nonprofit corporation, and it is titled 'Exemption from liability'. The retrieved text excerpt was truncated, so I did not see the exact scope of the immunity or its exceptions. It applies to an HOA only if the HOA is organized as a nonprofit corporation. It does not address D&O insurance. Related provisions: \u00a7 7-6-6 (indemnification of directors; https://law.justia.com/codes/rhode-island/title-7/chapter-7-6/section-7-6-6/, a Justia reproduction) and \u00a7 34-36.1-3.03(a) (condominium executive board standard of care: fiduciary care if declarant-appointed, ordinary and reasonable care if unit owner-elected; https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.03.htm). I did not retrieve a Planned Community Act section on director liability.",
@@ -1669,8 +1695,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 7-6-22(b) (Rhode Island Nonprofit Corporation Act, Board of directors)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6/7-6-22.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "650acf7896517c067af0c018b71b254e6b46c51547ac24ea5e4fd1ce76cbe4bb",
             "notes": "Subsection (b) requires a nonprofit corporation director to act in good faith, with the care an ordinarily prudent person in a similar position would exercise under similar circumstances, and in a manner the director reasonably believes to be in the corporation's best interests. Subsections (c) and (d) cover reliance on officers, counsel, and committees. This applies to HOAs organized as Rhode Island nonprofit corporations. Condominium associations have a separate standard in R.I. Gen. Laws \u00a7 34-36.1-3.03(a). That section requires fiduciary care from declarant-appointed board members and 'ordinary and reasonable care' from unit-owner-elected board members. I did not retrieve its exact text on the official site, so confidence in the choice of section is reduced for condominium associations.",
@@ -1799,8 +1825,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 7-6-30 (Rhode Island Nonprofit Corporation Act \u2013 Books and records)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6/7-6-30.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "e61e733e136f997e5b641841724269dd5d606f43485b556dc02ed69136de83fd",
             "notes": "The retrieved page says each nonprofit corporation must keep minutes of the proceedings of its members, board of directors, and committees with board authority. Any member or the member's agent or attorney may inspect books and records for a proper purpose at any reasonable time. This is a general nonprofit-corporation rule, not an HOA-specific one. It reaches an HOA only if the association is incorporated as a nonprofit. It sets no deadline for making minutes available, no retention period and no required minute contents. The Condominium Law (ch. 34-36.1) section on meetings, \u00a7 34-36.1-3.08, as retrieved from the official site, does not mention minutes. The records section, \u00a7 34-36.1-3.18, was retrieved only from Justia's 2019 edition. It requires 'financial and other records' to be reasonably available for owner examination within 30 days of a request, but it does not mention minutes. I did not find an official-site page for it, so I did not use it as the primary source. I found no separate Rhode Island planned-community act for non-condominium HOAs.",
@@ -1891,8 +1917,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.08(c)\u2013(d) (Meetings and notice), Rhode Island Condominium Law",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.08.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "7504ffd19bbd63e87718b6598d69f4397036a8dedb8f31503092ad067a59f0e9",
             "notes": "The page is on the official RI legislature site. Subsection (c) says an association may hold executive board and unit owner meetings by electronic means despite contrary declaration or bylaws. Meetings may be fully or partially telephonic or video, as the executive board decides, if all participants can communicate simultaneously. A search snippet (CAI) indicates that electronic presence satisfies quorum and voting requirements and \u00a7\u00a7 34-36.1-3.09 and 34-36.1-3.10. It also says owners may submit signatures electronically, and that notice may be sent by email with written consent. The retrieved statute text was truncated after the start of the paragraph on electronic participation, so I did not confirm those later provisions on the official page itself. Confidence is about the citation and page, not the missing text. The statute applies to condominiums. Pre-1982 condominiums were addressed by 2025 legislation (H5156 / P.L. ch. 136). I did not find a comparable provision for cooperatives or non-condominium HOAs.",
@@ -1953,6 +1979,8 @@
                     "checked_at": "2026-10-04T21:24:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1976,8 +2004,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.02(a)(1) (Powers of unit owners' association)",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.02.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "67a6b9e22576dd117fad69401510d3c96a5b056a45f5103bd96eccdc21625d52",
             "notes": "This is the closest provision I found. Subject to the declaration, the association may adopt and amend bylaws and rules and regulations. The snippets I retrieved show no notice period, comment period, open-meeting step or member-petition step for rule changes, and I did not read the full section text. Procedure is therefore left to the declaration and bylaws. This applies to condominiums only. I found no Rhode Island planned-community or HOA act. House Bill 8273 (2026), which would have created a Homeowner's Association Act, is only a bill, and a secondary source reports it died in committee. I did not retrieve any cooperative-housing provision.",
@@ -2039,6 +2067,8 @@
                     "checked_at": "2026-10-04T21:24:11-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2062,8 +2092,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-1.11 (Obligation of good faith), Condominium Law",
             "url": "https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/678eab109685d1670e72894b/1737403152579/RI+Condo+Act+10.24.pdf",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "69a4b535746ac89be9e588e547e27e6aa72117e9c1825206f36d306b273d9bbd",
             "notes": "The retrieved text of \u00a7 34-36.1-1.11 says every contract or duty governed by the chapter imposes an obligation of good faith in its performance or enforcement. This is the closest provision I found, but it does not say enforcement must be uniform, non-arbitrary or non-capricious, so it covers only part of the topic. The related \u00a7 34-36.1-3.20 (rilegislature.gov) requires notice and an opportunity for a hearing before a fine and caps fines, and also does not mention uniform enforcement. Commentary sites say rules must be applied uniformly, but I found no statutory text saying so. I found no planned-community act for non-condominium HOAs. I did not retrieve or check the older condominium chapter 34-36 or the cooperative chapter.",
@@ -2195,6 +2225,8 @@
                     "checked_at": "2026-10-04T21:24:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2222,8 +2254,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.08",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.08.htm",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "7504ffd19bbd63e87718b6598d69f4397036a8dedb8f31503092ad067a59f0e9",
             "notes": "Narrowed on 2026-10-04 from: R.I. Gen. Laws \u00a7 34-36.1-3.08 (Condominium Law \u2013 Meetings and notice), subsection (d), which lets unit owners vote by mail-in ballot or electronic voting platforms at electronic meetings \u2014 The retrieved text of \u00a7 34-36.1-3.08 says that once a quorum is established at an annual or special unit-owner meeting held fully or partially by electronic means, owners may vote by electronic means or by mail-in ballot, as the executive board determines. It also says owners may submit signatures electronically. The snippets I retrieved do not mention a secret ballot, a double-envelope procedure, or ballot-identity rules. I did not see any such requirement for condominiums. Related sections are \u00a7 34-36.1-3.09 (quorums) and \u00a7 34-36.1-3.10 (voting and proxies). I did not retrieve the cooperative or planned-community chapters. The CAI page is not an official source; it reproduces the same section and is listed only as an alternate. A 2026 bill (S 2899) proposes to amend this section, but it is not the codified law and I did not rely on it.",
@@ -2338,6 +2370,8 @@
                     "checked_at": "2026-10-04T21:24:12-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2365,8 +2399,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.02",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.02.htm|https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/678eab109685d1670e72894b/1737403152579/RI+Condo+Act+10.24.pdf",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "b13947dc355001e4b224c3e3e3833b0d0a41167bd4862c4ec4c2f7f2a7513237",
             "notes": "Found by reading the whole document at static1.squarespace.com.",
@@ -2425,6 +2459,8 @@
                     "checked_at": "2026-10-04T18:49:09-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2452,8 +2488,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.11",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.11.htm|https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/678eab109685d1670e72894b/1737403152579/RI+Condo+Act+10.24.pdf",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "2e914aaf91c2bf8e632aabd74c258a4ae35801e86d12168d139df36c4419754e",
             "notes": "Found by reading the whole document at static1.squarespace.com.",
@@ -2512,6 +2548,8 @@
                     "checked_at": "2026-10-04T18:49:17-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -2539,8 +2577,8 @@
         {
             "citation": "R.I. Gen. Laws \u00a7 34-36.1-3.03",
             "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-3.03.htm|https://static1.squarespace.com/static/5e8b98e786eff9497ca943d5/t/678eab109685d1670e72894b/1737403152579/RI+Condo+Act+10.24.pdf",
-            "last_verified": "2026-10-04T21:35:46-07:00",
-            "last_change_check": "2026-10-04T21:35:46-07:00",
+            "last_verified": "2026-10-06T22:51:15-07:00",
+            "last_change_check": "2026-10-06T22:51:15-07:00",
             "last_verified_method": "ai",
             "content_hash": "6ffdd3093a0500834a1e0fc7c9f8f9860f4cdc52c0f054071dd1218f5eea415d",
             "notes": "Found by reading the whole document at static1.squarespace.com.",
@@ -2599,6 +2637,8 @@
                     "checked_at": "2026-10-04T18:49:22-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -3117,7 +3157,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-04T21:24:04-07:00",
+        "checked_at": "2026-10-06T22:51:16-07:00",
         "healthy": true
     },
     "source_discovery": {
@@ -3126,6 +3166,112 @@
             "found": false,
             "host": "",
             "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "c6b71fdce5853a7bbe6021ce9158c6e0bc3f6a040028fdbaf99bd6211d56c4ba",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "fbdbc0337c2d77f4a3bd4d42309b28e3a9282ca383f6f43e76cfa08fab39ca75",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "8efbd75c37b4e3a9527dd8b2cbd2fe198051816f618be7d39bf955bc32d01f0a",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "fbdbc0337c2d77f4a3bd4d42309b28e3a9282ca383f6f43e76cfa08fab39ca75",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "580f48cddb588cf6e70e344771b0fba32eb3b5ae395974d48dbbaf5d31987762",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "6e25683967414cf86864fee314cd3f9e6bf658db87daac3ae0aef3ea585986ad",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "55173dcdd01ed33ed9c84551891e8be7a285c4d45655901db5739ee1992bce07",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "c76d89ef54f3671b9e8536ef3df8c2002afcc455cc3b59c8f2f09e4bf2f33a2c",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "d861c53e6217942862327e35b1a82b7aa09d03f18aac5491e70dec671a62f6da",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "16e530cc2f7a9dfc672a926f2a409185b186a23e6e6fe497388f215a053b54ac",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "d1088d0addcb035b629dd53e91512fbf22c706fc19d9a8e9f9aa638cb6fae1aa",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "de4e09c1dc1c05483ec72d8a0931c51690f606940785443666aab252c271adb8",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "f0f4651fbf47677931ba1938787eb5cd9fa4dee815df2fa52a591fbced542628",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "f0f4651fbf47677931ba1938787eb5cd9fa4dee815df2fa52a591fbced542628",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "5e3ca67cad2f408c46c7f950e243c534e9db3c90107e5fcc5985d1e1aab389d6",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "5e3ca67cad2f408c46c7f950e243c534e9db3c90107e5fcc5985d1e1aab389d6",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "0a39db0d740cdc9109e2f2c6e7d2d53ca8624d97842b97d99b815adacbb30add",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "6eefc89204a0193d16fafb1c634b0f11cad7a9b65ba16a08b30669cac11a2d0e",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "d7b9d490f7f1a799f4929719ef28bf58da28d3065da30e0dbaedadf7a4d4f96b",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "meetings/member_participation": {
+            "sources_signature": "de4e09c1dc1c05483ec72d8a0931c51690f606940785443666aab252c271adb8",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "c76d89ef54f3671b9e8536ef3df8c2002afcc455cc3b59c8f2f09e4bf2f33a2c",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "de4e09c1dc1c05483ec72d8a0931c51690f606940785443666aab252c271adb8",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "db84ab005b5208bdaf663b50d39f0ec00d764e1c414bfbb5e053bd7f8607189b",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "d861c53e6217942862327e35b1a82b7aa09d03f18aac5491e70dec671a62f6da",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "b0556f03013e7397073cb8925b58c15bab1ff451ec381db00161716dd4da9f84",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
+        },
+        "rules/enforcement_consistency": {
+            "sources_signature": "1c63be2516982d7a549fca8feeff82a3bf6b04f7e63024adc703c76392373dcb",
+            "recorded_at": "2026-10-06T22:51:18-07:00"
         }
     }
 }

@@ -34703,8 +34703,8 @@
             "previous_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} and state law require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nNotice periods, permitted fees, and lien rights differ substantially from state to state. Confirm the current requirements in {state}, and read them together with our {docs_abbrev}, which may impose stricter limits than the statute.",
             "canonical_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\nEvery assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} and state law require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.\n\nNotice periods, permitted fees, and lien rights differ substantially from state to state. Confirm the current requirements in {state}, and read them together with our {docs_abbrev}, which may impose stricter limits than the statute.",
             "superseded_record_id": "",
-            "recommended_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under Okla. Stat. tit. 60 \u00a7 512, each unit owner must contribute a pro rata share toward the costs of administering, maintaining, and repairing the common elements, and toward any other expense lawfully agreed upon. No owner can escape that share by giving up use of the common elements or by abandoning the unit. When an owner says, \\\"I never use the pool, so I shouldn't pay for it,\\\" the answer is that the law does not allow that exemption.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Each member's obligation to pay comes from our governing documents, so our notices should cite the specific provision that authorizes each charge.\", \"Under Okla. Stat. tit. 60 \u00a7 852, an owners association may enforce members' obligations through an assessment that can become a lien on a defaulting owner's lot. That lien may be foreclosed the same way a mortgage is. In a lien-enforcement action, the prevailing party recovers reasonable attorney's fees set by the court. However, no lien may be placed unless the owner was told in writing, upon joining the association, about our restrictions and rules and about the potential financial liability that comes with membership. The board should make sure every new owner receives this written disclosure at closing or move-in. We should also keep a signed acknowledgment or proof of delivery in that owner's file.\"))} {ifThenElse(yearsSince(yr_assn) > 2, \"\", ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"While the developer still holds unbuilt units, we should check whether our declaration reserves the declarant's right under \u00a7 512(b) to pay a reduced share or no share for unconstructed units. Once a unit or building is completed, the full pro rata share applies.\", \"\"))}\n\nEvery assessment notice should answer four questions a member will ask:\n\n- How much is due?\n- For what period?\n- On what authority?\n- What happens if it is not paid on time?\n\nState the late fee, interest, and collection consequences plainly rather than burying them. These are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt. As a best practice, have our association's attorney review our notice and disclosure templates periodically.\n\n--",
-            "accepted_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under Okla. Stat. tit. 60 \u00a7 512, each unit owner must contribute a pro rata share toward the costs of administering, maintaining, and repairing the common elements, and toward any other expense lawfully agreed upon. No owner can escape that share by giving up use of the common elements or by abandoning the unit. When an owner says, \\\"I never use the pool, so I shouldn't pay for it,\\\" the answer is that the law does not allow that exemption.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Each member's obligation to pay comes from our governing documents, so our notices should cite the specific provision that authorizes each charge.\", \"Under Okla. Stat. tit. 60 \u00a7 852, an owners association may enforce members' obligations through an assessment that can become a lien on a defaulting owner's lot. That lien may be foreclosed the same way a mortgage is. In a lien-enforcement action, the prevailing party recovers reasonable attorney's fees set by the court. However, no lien may be placed unless the owner was told in writing, upon joining the association, about our restrictions and rules and about the potential financial liability that comes with membership. The board should make sure every new owner receives this written disclosure at closing or move-in. We should also keep a signed acknowledgment or proof of delivery in that owner's file.\"))} {ifThenElse(yearsSince(yr_assn) > 2, \"\", ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"While the developer still holds unbuilt units, we should check whether our declaration reserves the declarant's right under \u00a7 512(b) to pay a reduced share or no share for unconstructed units. Once a unit or building is completed, the full pro rata share applies.\", \"\"))}\n\nEvery assessment notice should answer four questions a member will ask:\n\n- How much is due?\n- For what period?\n- On what authority?\n- What happens if it is not paid on time?\n\nState the late fee, interest, and collection consequences plainly rather than burying them. These are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt. As a best practice, have our association's attorney review our notice and disclosure templates periodically.\n\n--",
+            "recommended_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under Okla. Stat. tit. 60 \u00a7 512, each unit owner must contribute a pro rata share toward the costs of administering, maintaining, and repairing the common elements, and toward any other expense lawfully agreed upon. No owner can escape that share by giving up use of the common elements or by abandoning the unit. When an owner says, \\\"I never use the pool, so I shouldn't pay for it,\\\" the answer is that the law does not allow that exemption.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Each member's obligation to pay comes from our governing documents, so our notices should cite the specific provision that authorizes each charge.\", \"Under Okla. Stat. tit. 60 \u00a7 852, an owners association may enforce members' obligations through an assessment that can become a lien on a defaulting owner's lot. That lien may be foreclosed the same way a mortgage is. In a lien-enforcement action, the prevailing party recovers reasonable attorney's fees set by the court. However, no lien may be placed unless the owner was told in writing, upon joining the association, about our restrictions and rules and about the potential financial liability that comes with membership. The board should make sure every new owner receives this written disclosure at closing or move-in. We should also keep a signed acknowledgment or proof of delivery in that owner's file.\"))} {ifThenElse(yearsSince(yr_assn) > 2, \"\", ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"While the developer still holds unbuilt units, we should check whether our declaration reserves the declarant's right under \u00a7 512(b) to pay a reduced share or no share for unconstructed units. Once a unit or building is completed, the full pro rata share applies.\", \"\"))}\n\nEvery assessment notice should answer four questions a member will ask:\n\n- How much is due?\n- For what period?\n- On what authority?\n- What happens if it is not paid on time?\n\nState the late fee, interest, and collection consequences plainly rather than burying them. These are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt. As a best practice, have our association's attorney review our notice and disclosure templates periodically.",
+            "accepted_text": "Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.\n\n{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Under Okla. Stat. tit. 60 \u00a7 512, each unit owner must contribute a pro rata share toward the costs of administering, maintaining, and repairing the common elements, and toward any other expense lawfully agreed upon. No owner can escape that share by giving up use of the common elements or by abandoning the unit. When an owner says, \\\"I never use the pool, so I shouldn't pay for it,\\\" the answer is that the law does not allow that exemption.\", ifThenElse(hasText(lowerCase(assn_type), \"coop\"), \"Each member's obligation to pay comes from our governing documents, so our notices should cite the specific provision that authorizes each charge.\", \"Under Okla. Stat. tit. 60 \u00a7 852, an owners association may enforce members' obligations through an assessment that can become a lien on a defaulting owner's lot. That lien may be foreclosed the same way a mortgage is. In a lien-enforcement action, the prevailing party recovers reasonable attorney's fees set by the court. However, no lien may be placed unless the owner was told in writing, upon joining the association, about our restrictions and rules and about the potential financial liability that comes with membership. The board should make sure every new owner receives this written disclosure at closing or move-in. We should also keep a signed acknowledgment or proof of delivery in that owner's file.\"))} {ifThenElse(yearsSince(yr_assn) > 2, \"\", ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"While the developer still holds unbuilt units, we should check whether our declaration reserves the declarant's right under \u00a7 512(b) to pay a reduced share or no share for unconstructed units. Once a unit or building is completed, the full pro rata share applies.\", \"\"))}\n\nEvery assessment notice should answer four questions a member will ask:\n\n- How much is due?\n- For what period?\n- On what authority?\n- What happens if it is not paid on time?\n\nState the late fee, interest, and collection consequences plainly rather than burying them. These are the terms most often disputed later.\n\nKeep the paper trail. Tie each figure to the adopted budget. Deliver notices by the method our {docs_abbrev} require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt. As a best practice, have our association's attorney review our notice and disclosure templates periodically.",
             "adaptive_topic_parameters": {
                 "must_include": [
                     "purpose and required notice"
@@ -34732,14 +34732,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The \u00a7\u00a7 512 and 852 excerpts directly support the contribution, lien, attorney-fee, and written-disclosure statements, but notice-content guidance is best practice and \u00a7 852's applicability to a given HOA depends on how it was formed.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:01:56-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -34748,14 +34748,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_5bc8066f1e5e182d7119",
@@ -34813,14 +34818,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports the incorporation framing and the registered agent claim, but the director-duty and record-keeping guidance rests on general best practice, not the supplied text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:02:14-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -34829,14 +34834,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_45b35716486461570cd5",
@@ -34888,14 +34898,14 @@
             "ai_self_confidence": 0.5,
             "ai_self_confidence_reason": "Section 508 supports only strict compliance and board enforcement for condominiums, and the full precedence order is general best practice rather than text from the supplied excerpt.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:02:32-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -34904,14 +34914,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_eea04d1504110a60b4c4",
@@ -34966,14 +34981,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The \u00a7 521 excerpt directly supports the recordkeeping and inspection duties, but other Oklahoma disclosure statutes were not supplied, so those points are framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:02:54-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -34982,14 +34997,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_1d2f6c43847bc8bd2f29",
@@ -35045,14 +35065,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the title company duty, $25 cap, and delivery methods, but it comes from an introduced bill (HB2800), so enactment of the electronic-delivery amendment is uncertain.",
             "grounding_overridden": true,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:03:13-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35061,14 +35081,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_86fd6a4c0f4fc6e37452",
@@ -35121,14 +35146,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The excerpt directly supports the inspector duties and the subsection E applicability limit, but how Title 18 applies to HOAs and the stated best practices rest partly on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:03:33-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35137,14 +35162,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f4b5d6bdc16f8ad540d4",
@@ -35186,8 +35216,8 @@
             "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
             "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
             "superseded_record_id": "",
-            "recommended_text": "Quorum is the minimum number of members who must be present, in person or by proxy, before a member meeting can elect directors or decide any other matter put to an owner vote. Business conducted without a quorum is open to challenge, so the board should confirm quorum before any vote is taken.\n\nFor nonstock corporations, Okla. Stat. tit. 18 \u00a7 1060 lets the certificate of incorporation or bylaws set the quorum and the votes required to act. When those documents are silent, the statute supplies these defaults:\n\n- *Quorum:* one-third of the members.\n- *Director elections:* a plurality of the votes of members present in person or by proxy and entitled to vote. The candidates with the most votes win, even without a majority.\n- *Other owner votes:* a majority of the members present in person or by proxy and entitled to vote, unless the Oklahoma General Corporation Act, the certificate of incorporation, or the bylaws require more.\n- *Separate class or group votes:* a majority of that class or group, present in person or by proxy, is the quorum for that vote. Outside director elections, a majority of those present decides.\n\n{ifThenElse(incorporated, \"These rules apply to us alongside our {docs_abbrev} and bylaws.\", \"Because we are not incorporated, \u00a7 1060 does not govern us directly, but its defaults are a sound benchmark when our {docs_abbrev} and bylaws are silent.\")}{ifThen(hasText(assn_type, \"ooperative\"), \" If our cooperative is organized as a stock corporation, Okla. Stat. tit. 18 \u00a7 1061 applies instead. It sets the default quorum at a majority of the shares entitled to vote and bars any quorum below one-third of those shares.\")}\n\nProxies count toward quorum. Under \u00a7 1060, a proxy cannot be voted more than three years after its date unless it states a longer period. If the board authorizes it, an electronic ballot satisfies any written-ballot requirement.\n\nIf we fail to hold the director election on the date our bylaws set, the board must hold it as soon as convenient afterward. Missing the date does not dissolve the association. However, any member may ask the district court to order an election, and at a court-ordered election, the members present in person or by proxy make up the quorum, whatever our documents say.\n\nAs best practice, know the adjournment procedure in our bylaws before the meeting rather than improvising in front of the membership, and give whatever notice that procedure requires. In the minutes, record attendance, the proxies received, and the basis on which quorum was determined. When a decision is later challenged, that entry often settles it.\n\n-",
-            "accepted_text": "Quorum is the minimum number of members who must be present, in person or by proxy, before a member meeting can elect directors or decide any other matter put to an owner vote. Business conducted without a quorum is open to challenge, so the board should confirm quorum before any vote is taken.\n\nFor nonstock corporations, Okla. Stat. tit. 18 \u00a7 1060 lets the certificate of incorporation or bylaws set the quorum and the votes required to act. When those documents are silent, the statute supplies these defaults:\n\n- *Quorum:* one-third of the members.\n- *Director elections:* a plurality of the votes of members present in person or by proxy and entitled to vote. The candidates with the most votes win, even without a majority.\n- *Other owner votes:* a majority of the members present in person or by proxy and entitled to vote, unless the Oklahoma General Corporation Act, the certificate of incorporation, or the bylaws require more.\n- *Separate class or group votes:* a majority of that class or group, present in person or by proxy, is the quorum for that vote. Outside director elections, a majority of those present decides.\n\n{ifThenElse(incorporated, \"These rules apply to us alongside our {docs_abbrev} and bylaws.\", \"Because we are not incorporated, \u00a7 1060 does not govern us directly, but its defaults are a sound benchmark when our {docs_abbrev} and bylaws are silent.\")}{ifThen(hasText(assn_type, \"ooperative\"), \" If our cooperative is organized as a stock corporation, Okla. Stat. tit. 18 \u00a7 1061 applies instead. It sets the default quorum at a majority of the shares entitled to vote and bars any quorum below one-third of those shares.\")}\n\nProxies count toward quorum. Under \u00a7 1060, a proxy cannot be voted more than three years after its date unless it states a longer period. If the board authorizes it, an electronic ballot satisfies any written-ballot requirement.\n\nIf we fail to hold the director election on the date our bylaws set, the board must hold it as soon as convenient afterward. Missing the date does not dissolve the association. However, any member may ask the district court to order an election, and at a court-ordered election, the members present in person or by proxy make up the quorum, whatever our documents say.\n\nAs best practice, know the adjournment procedure in our bylaws before the meeting rather than improvising in front of the membership, and give whatever notice that procedure requires. In the minutes, record attendance, the proxies received, and the basis on which quorum was determined. When a decision is later challenged, that entry often settles it.\n\n-",
+            "recommended_text": "Quorum is the minimum number of members who must be present, in person or by proxy, before a member meeting can elect directors or decide any other matter put to an owner vote. Business conducted without a quorum is open to challenge, so the board should confirm quorum before any vote is taken.\n\nFor nonstock corporations, Okla. Stat. tit. 18 \u00a7 1060 lets the certificate of incorporation or bylaws set the quorum and the votes required to act. When those documents are silent, the statute supplies these defaults:\n\n- *Quorum:* one-third of the members.\n- *Director elections:* a plurality of the votes of members present in person or by proxy and entitled to vote. The candidates with the most votes win, even without a majority.\n- *Other owner votes:* a majority of the members present in person or by proxy and entitled to vote, unless the Oklahoma General Corporation Act, the certificate of incorporation, or the bylaws require more.\n- *Separate class or group votes:* a majority of that class or group, present in person or by proxy, is the quorum for that vote. Outside director elections, a majority of those present decides.\n\n{ifThenElse(incorporated, \"These rules apply to us alongside our {docs_abbrev} and bylaws.\", \"Because we are not incorporated, \u00a7 1060 does not govern us directly, but its defaults are a sound benchmark when our {docs_abbrev} and bylaws are silent.\")}{ifThen(hasText(assn_type, \"ooperative\"), \" If our cooperative is organized as a stock corporation, Okla. Stat. tit. 18 \u00a7 1061 applies instead. It sets the default quorum at a majority of the shares entitled to vote and bars any quorum below one-third of those shares.\")}\n\nProxies count toward quorum. Under \u00a7 1060, a proxy cannot be voted more than three years after its date unless it states a longer period. If the board authorizes it, an electronic ballot satisfies any written-ballot requirement.\n\nIf we fail to hold the director election on the date our bylaws set, the board must hold it as soon as convenient afterward. Missing the date does not dissolve the association. However, any member may ask the district court to order an election, and at a court-ordered election, the members present in person or by proxy make up the quorum, whatever our documents say.\n\nAs best practice, know the adjournment procedure in our bylaws before the meeting rather than improvising in front of the membership, and give whatever notice that procedure requires. In the minutes, record attendance, the proxies received, and the basis on which quorum was determined. When a decision is later challenged, that entry often settles it.",
+            "accepted_text": "Quorum is the minimum number of members who must be present, in person or by proxy, before a member meeting can elect directors or decide any other matter put to an owner vote. Business conducted without a quorum is open to challenge, so the board should confirm quorum before any vote is taken.\n\nFor nonstock corporations, Okla. Stat. tit. 18 \u00a7 1060 lets the certificate of incorporation or bylaws set the quorum and the votes required to act. When those documents are silent, the statute supplies these defaults:\n\n- *Quorum:* one-third of the members.\n- *Director elections:* a plurality of the votes of members present in person or by proxy and entitled to vote. The candidates with the most votes win, even without a majority.\n- *Other owner votes:* a majority of the members present in person or by proxy and entitled to vote, unless the Oklahoma General Corporation Act, the certificate of incorporation, or the bylaws require more.\n- *Separate class or group votes:* a majority of that class or group, present in person or by proxy, is the quorum for that vote. Outside director elections, a majority of those present decides.\n\n{ifThenElse(incorporated, \"These rules apply to us alongside our {docs_abbrev} and bylaws.\", \"Because we are not incorporated, \u00a7 1060 does not govern us directly, but its defaults are a sound benchmark when our {docs_abbrev} and bylaws are silent.\")}{ifThen(hasText(assn_type, \"ooperative\"), \" If our cooperative is organized as a stock corporation, Okla. Stat. tit. 18 \u00a7 1061 applies instead. It sets the default quorum at a majority of the shares entitled to vote and bars any quorum below one-third of those shares.\")}\n\nProxies count toward quorum. Under \u00a7 1060, a proxy cannot be voted more than three years after its date unless it states a longer period. If the board authorizes it, an electronic ballot satisfies any written-ballot requirement.\n\nIf we fail to hold the director election on the date our bylaws set, the board must hold it as soon as convenient afterward. Missing the date does not dissolve the association. However, any member may ask the district court to order an election, and at a court-ordered election, the members present in person or by proxy make up the quorum, whatever our documents say.\n\nAs best practice, know the adjournment procedure in our bylaws before the meeting rather than improvising in front of the membership, and give whatever notice that procedure requires. In the minutes, record attendance, the proxies received, and the basis on which quorum was determined. When a decision is later challenged, that entry often settles it.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
                 "must_include": [
@@ -35221,14 +35251,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Statutory claims track the supplied \u00a7 1060 and \u00a7 1061 excerpts directly, and the adjournment guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:03:59-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35237,14 +35267,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_65e4b9f09548b873e5ad",
@@ -35299,14 +35334,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "The \u00a7 1030 statements track the supplied excerpt directly, and the remaining guidance is framed as best practice rather than law.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:04:41-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35315,14 +35350,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_17206e3264935fce7bce",
@@ -35364,8 +35404,8 @@
             "previous_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
             "canonical_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
             "superseded_record_id": "",
-            "recommended_text": "Volunteer directors who act honestly and carefully are well protected. Knowing the conditions of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Oklahoma General Corporation Act provides two key protections. Under Okla. Stat. tit. 18 \u00a7 1031, our association may indemnify (reimburse) a director or officer for legal fees, judgments, fines, and settlements arising from board service. The condition is that the person acted in good faith and reasonably believed the conduct was in, or not opposed to, the association's best interests. In a suit brought by or on behalf of the association, indemnity covers only expenses. It is barred for any claim on which the director is found liable to the association unless the court approves. A director who succeeds on the merits or otherwise must be reimbursed for reasonable expenses. Separately, \u00a7 1124 bars suing a director for an association debt until a judgment against the association has been obtained and remains unpaid.\", \"Because we are not incorporated, the corporate indemnification and debt-shield provisions of Okla. Stat. tit. 18 \u00a7\u00a7 1031 and 1124 do not directly protect our directors. Our governing documents and insurance carry more of the load, so the board should ask counsel whether incorporating makes sense.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing selectively.\n\nAs best practice, we should take these steps:\n- Confirm each year that our directors-and-officers (D&O) policy is in force, and review its exclusions.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws.\n- Disclose conflicts and recuse.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions on litigation, employment, or major construction.\n\n-",
-            "accepted_text": "Volunteer directors who act honestly and carefully are well protected. Knowing the conditions of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Oklahoma General Corporation Act provides two key protections. Under Okla. Stat. tit. 18 \u00a7 1031, our association may indemnify (reimburse) a director or officer for legal fees, judgments, fines, and settlements arising from board service. The condition is that the person acted in good faith and reasonably believed the conduct was in, or not opposed to, the association's best interests. In a suit brought by or on behalf of the association, indemnity covers only expenses. It is barred for any claim on which the director is found liable to the association unless the court approves. A director who succeeds on the merits or otherwise must be reimbursed for reasonable expenses. Separately, \u00a7 1124 bars suing a director for an association debt until a judgment against the association has been obtained and remains unpaid.\", \"Because we are not incorporated, the corporate indemnification and debt-shield provisions of Okla. Stat. tit. 18 \u00a7\u00a7 1031 and 1124 do not directly protect our directors. Our governing documents and insurance carry more of the load, so the board should ask counsel whether incorporating makes sense.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing selectively.\n\nAs best practice, we should take these steps:\n- Confirm each year that our directors-and-officers (D&O) policy is in force, and review its exclusions.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws.\n- Disclose conflicts and recuse.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions on litigation, employment, or major construction.\n\n-",
+            "recommended_text": "Volunteer directors who act honestly and carefully are well protected. Knowing the conditions of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Oklahoma General Corporation Act provides two key protections. Under Okla. Stat. tit. 18 \u00a7 1031, our association may indemnify (reimburse) a director or officer for legal fees, judgments, fines, and settlements arising from board service. The condition is that the person acted in good faith and reasonably believed the conduct was in, or not opposed to, the association's best interests. In a suit brought by or on behalf of the association, indemnity covers only expenses. It is barred for any claim on which the director is found liable to the association unless the court approves. A director who succeeds on the merits or otherwise must be reimbursed for reasonable expenses. Separately, \u00a7 1124 bars suing a director for an association debt until a judgment against the association has been obtained and remains unpaid.\", \"Because we are not incorporated, the corporate indemnification and debt-shield provisions of Okla. Stat. tit. 18 \u00a7\u00a7 1031 and 1124 do not directly protect our directors. Our governing documents and insurance carry more of the load, so the board should ask counsel whether incorporating makes sense.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing selectively.\n\nAs best practice, we should take these steps:\n- Confirm each year that our directors-and-officers (D&O) policy is in force, and review its exclusions.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws.\n- Disclose conflicts and recuse.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions on litigation, employment, or major construction.",
+            "accepted_text": "Volunteer directors who act honestly and carefully are well protected. Knowing the conditions of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Oklahoma General Corporation Act provides two key protections. Under Okla. Stat. tit. 18 \u00a7 1031, our association may indemnify (reimburse) a director or officer for legal fees, judgments, fines, and settlements arising from board service. The condition is that the person acted in good faith and reasonably believed the conduct was in, or not opposed to, the association's best interests. In a suit brought by or on behalf of the association, indemnity covers only expenses. It is barred for any claim on which the director is found liable to the association unless the court approves. A director who succeeds on the merits or otherwise must be reimbursed for reasonable expenses. Separately, \u00a7 1124 bars suing a director for an association debt until a judgment against the association has been obtained and remains unpaid.\", \"Because we are not incorporated, the corporate indemnification and debt-shield provisions of Okla. Stat. tit. 18 \u00a7\u00a7 1031 and 1124 do not directly protect our directors. Our governing documents and insurance carry more of the load, so the board should ask counsel whether incorporating makes sense.\")}\n\nExposure rarely comes from an honest judgment call. It comes from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, ignoring a known safety hazard, letting insurance lapse, or enforcing selectively.\n\nAs best practice, we should take these steps:\n- Confirm each year that our directors-and-officers (D&O) policy is in force, and review its exclusions.\n- Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws.\n- Disclose conflicts and recuse.\n- Document the basis for consequential decisions.\n- Involve counsel before decisions on litigation, employment, or major construction.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 250,
                 "search_terms_reference": [
@@ -35385,14 +35425,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Indemnification and debt-shield claims track the supplied \u00a7\u00a7 1031 and 1124 excerpts directly, while D&O insurance guidance is framed as best practice because the insurance subsection was truncated.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:05:16-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35401,14 +35441,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_49479f27d0c0a441d1af",
@@ -35463,14 +35508,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt supports only the board-management statement in \u00a7 1027(A); the prudent-person standard is framed as best practice because the excerpt does not state it.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:05:47-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35479,14 +35524,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_4bd53772ba7cb5ca9b60",
@@ -35539,14 +35589,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "\u00a7 520(b) directly supports the condominium minute-book requirement, but the excerpt does not address minutes availability, so the rest is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:06:06-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35555,14 +35605,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_e66cb4b3aeb06094229f",
@@ -35618,14 +35673,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt comes from a 2001-02 introduced bill addressing shareholder meetings, so whether it is current and how it applies to association member meetings are not certain.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:06:34-07:00",
+            "reviewed_at": "2026-10-06T21:22:57-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -35634,14 +35689,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:57-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-04T14:06:35-07:00",

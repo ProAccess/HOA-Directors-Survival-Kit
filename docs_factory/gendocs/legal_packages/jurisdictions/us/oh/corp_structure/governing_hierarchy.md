@@ -1,0 +1,3 @@
+Our governing documents follow an order of precedence. Ohio's Planned Community Law (R.C. Chapter 5312) supplements our recorded {docs_name}. Under R.C. § 5312.15, if the statute and an express requirement in our {docs_name} specifically conflict, our {docs_name} control. Where our documents are silent, the statute controls. Below the {docs_name} come {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower document cannot override a higher one.
+
+This means we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require.

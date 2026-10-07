@@ -30169,14 +30169,14 @@
             "ai_self_confidence": 0.55,
             "ai_self_confidence_reason": "The excerpt directly supports the bylaw-amendment vote rule, but the cited \u00a7 17-19-202 text was not included, and the duty and filing guidance rests on general knowledge framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:48:18-07:00",
+            "reviewed_at": "2026-10-06T21:22:23-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30185,14 +30185,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_c7440f5e87914fe88ce8",
@@ -30247,14 +30252,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Statutory claims track the supplied excerpts closely, but the contents of \u00a7 17-19-1601(e) and (a) are not in the excerpt and the best-practice items lack Wyoming authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:48:55-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30263,14 +30268,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_9b8438de3fbfb3259b79",
@@ -30301,8 +30311,8 @@
             "previous_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\nMany states have adopted specific mechanics for association elections, and states that have adopted the Uniform Common Interest Ownership Act or similar legislation commonly address secret balloting, envelope procedures that separate the voter's identity from the ballot, counting in the presence of members, and minimum retention of election materials. Where those requirements apply they are not optional, and we cannot substitute a simpler method because it is more convenient or less expensive.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. {ifThen(incorporated, \"Because we are incorporated, the nonprofit corporation statutes of our state also supply default rules on quorum, written ballots, and proxy authority that fill gaps our documents leave open. \")}Read the statute and our documents together before printing a single ballot.\n\nSound practice, consistent with Community Associations Institute guidance, is to adopt the ballot procedure by board resolution well before the notice goes out; appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested; publish the deadline and delivery methods to members in the meeting notice; count in open session so any member may observe; and record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones: ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide the treatment of those cases in advance and apply it uniformly to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election requirements are amended frequently, confirm the current rules for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
             "canonical_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\nMany states have adopted specific mechanics for association elections, and states that have adopted the Uniform Common Interest Ownership Act or similar legislation commonly address secret balloting, envelope procedures that separate the voter's identity from the ballot, counting in the presence of members, and minimum retention of election materials. Where those requirements apply they are not optional, and we cannot substitute a simpler method because it is more convenient or less expensive.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. {ifThen(incorporated, \"Because we are incorporated, the nonprofit corporation statutes of our state also supply default rules on quorum, written ballots, and proxy authority that fill gaps our documents leave open. \")}Read the statute and our documents together before printing a single ballot.\n\nSound practice, consistent with Community Associations Institute guidance, is to adopt the ballot procedure by board resolution well before the notice goes out; appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested; publish the deadline and delivery methods to members in the meeting notice; count in open session so any member may observe; and record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones: ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide the treatment of those cases in advance and apply it uniformly to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election requirements are amended frequently, confirm the current rules for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
             "superseded_record_id": "",
-            "recommended_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act sets baseline rules for voting by written ballot.\", \"Because we are not incorporated, the Wyoming Nonprofit Corporation Act does not govern us directly, but its written-ballot rules are a sound model to follow.\")} Under Wyo. Stat. \u00a7 17-19-708, any action members could take at a meeting may instead be taken without a meeting by written ballot, unless our articles or bylaws prohibit or limit it. A ballot must be delivered to every member entitled to vote. Each ballot must set forth each proposed action and give the member a chance to vote for or against each one.\n\nEvery solicitation must state:\n- the number of responses needed to meet quorum,\n- the percentage of approvals needed for each matter other than director elections, and\n- the deadline by which the ballot must be received to be counted.\n\nThe vote is valid only if the number of ballots cast at least equals the quorum required at a meeting. The number of approvals must also at least equal what a meeting would require if the same number of votes were cast. Once cast, a written ballot cannot be revoked unless our articles or bylaws say otherwise.\n\nFor member meetings, Wyo. Stat. \u00a7 17-19-720 {ifThenElse(incorporated, \"requires us\", \"requires nonprofit corporations, and good practice calls for us,\")} to prepare an alphabetical list of members entitled to notice after the record date is fixed. The list must show each member's address and number of votes. That section opens the list to member inspection beginning two business days after notice is given and continuing through the meeting. The list must also be available at the meeting itself. If a member is refused, a court may order inspection at the association's expense, postpone the meeting, and award the member's costs and attorney fees.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern voter eligibility (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum applies. Read the statute and our documents together before printing a single ballot.\n\nSecret balloting is sound practice even where not required. A double-envelope method works well: the marked ballot goes in a plain inner envelope, and the voter signs the outer envelope for verification. Other good practices include the following:\n- Adopt the procedure by board resolution well before notice goes out.\n- Appoint neutral inspectors who are not candidates or their household members.\n- Count in open session.\n- Record the tally in the minutes.\n\nDecide in advance how late, unsigned, or disputed returns will be handled, and apply that rule uniformly. Retain ballots, envelopes, proxies, voter lists, and tally sheets for at least the period our documents and state law require, and longer if a challenge is pending. Confirm current rules with counsel or our manager before each annual meeting notice is mailed.\n\n-",
-            "accepted_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act sets baseline rules for voting by written ballot.\", \"Because we are not incorporated, the Wyoming Nonprofit Corporation Act does not govern us directly, but its written-ballot rules are a sound model to follow.\")} Under Wyo. Stat. \u00a7 17-19-708, any action members could take at a meeting may instead be taken without a meeting by written ballot, unless our articles or bylaws prohibit or limit it. A ballot must be delivered to every member entitled to vote. Each ballot must set forth each proposed action and give the member a chance to vote for or against each one.\n\nEvery solicitation must state:\n- the number of responses needed to meet quorum,\n- the percentage of approvals needed for each matter other than director elections, and\n- the deadline by which the ballot must be received to be counted.\n\nThe vote is valid only if the number of ballots cast at least equals the quorum required at a meeting. The number of approvals must also at least equal what a meeting would require if the same number of votes were cast. Once cast, a written ballot cannot be revoked unless our articles or bylaws say otherwise.\n\nFor member meetings, Wyo. Stat. \u00a7 17-19-720 {ifThenElse(incorporated, \"requires us\", \"requires nonprofit corporations, and good practice calls for us,\")} to prepare an alphabetical list of members entitled to notice after the record date is fixed. The list must show each member's address and number of votes. That section opens the list to member inspection beginning two business days after notice is given and continuing through the meeting. The list must also be available at the meeting itself. If a member is refused, a court may order inspection at the association's expense, postpone the meeting, and award the member's costs and attorney fees.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern voter eligibility (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum applies. Read the statute and our documents together before printing a single ballot.\n\nSecret balloting is sound practice even where not required. A double-envelope method works well: the marked ballot goes in a plain inner envelope, and the voter signs the outer envelope for verification. Other good practices include the following:\n- Adopt the procedure by board resolution well before notice goes out.\n- Appoint neutral inspectors who are not candidates or their household members.\n- Count in open session.\n- Record the tally in the minutes.\n\nDecide in advance how late, unsigned, or disputed returns will be handled, and apply that rule uniformly. Retain ballots, envelopes, proxies, voter lists, and tally sheets for at least the period our documents and state law require, and longer if a challenge is pending. Confirm current rules with counsel or our manager before each annual meeting notice is mailed.\n\n-",
+            "recommended_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act sets baseline rules for voting by written ballot.\", \"Because we are not incorporated, the Wyoming Nonprofit Corporation Act does not govern us directly, but its written-ballot rules are a sound model to follow.\")} Under Wyo. Stat. \u00a7 17-19-708, any action members could take at a meeting may instead be taken without a meeting by written ballot, unless our articles or bylaws prohibit or limit it. A ballot must be delivered to every member entitled to vote. Each ballot must set forth each proposed action and give the member a chance to vote for or against each one.\n\nEvery solicitation must state:\n- the number of responses needed to meet quorum,\n- the percentage of approvals needed for each matter other than director elections, and\n- the deadline by which the ballot must be received to be counted.\n\nThe vote is valid only if the number of ballots cast at least equals the quorum required at a meeting. The number of approvals must also at least equal what a meeting would require if the same number of votes were cast. Once cast, a written ballot cannot be revoked unless our articles or bylaws say otherwise.\n\nFor member meetings, Wyo. Stat. \u00a7 17-19-720 {ifThenElse(incorporated, \"requires us\", \"requires nonprofit corporations, and good practice calls for us,\")} to prepare an alphabetical list of members entitled to notice after the record date is fixed. The list must show each member's address and number of votes. That section opens the list to member inspection beginning two business days after notice is given and continuing through the meeting. The list must also be available at the meeting itself. If a member is refused, a court may order inspection at the association's expense, postpone the meeting, and award the member's costs and attorney fees.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern voter eligibility (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum applies. Read the statute and our documents together before printing a single ballot.\n\nSecret balloting is sound practice even where not required. A double-envelope method works well: the marked ballot goes in a plain inner envelope, and the voter signs the outer envelope for verification. Other good practices include the following:\n- Adopt the procedure by board resolution well before notice goes out.\n- Appoint neutral inspectors who are not candidates or their household members.\n- Count in open session.\n- Record the tally in the minutes.\n\nDecide in advance how late, unsigned, or disputed returns will be handled, and apply that rule uniformly. Retain ballots, envelopes, proxies, voter lists, and tally sheets for at least the period our documents and state law require, and longer if a challenge is pending. Confirm current rules with counsel or our manager before each annual meeting notice is mailed.",
+            "accepted_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act sets baseline rules for voting by written ballot.\", \"Because we are not incorporated, the Wyoming Nonprofit Corporation Act does not govern us directly, but its written-ballot rules are a sound model to follow.\")} Under Wyo. Stat. \u00a7 17-19-708, any action members could take at a meeting may instead be taken without a meeting by written ballot, unless our articles or bylaws prohibit or limit it. A ballot must be delivered to every member entitled to vote. Each ballot must set forth each proposed action and give the member a chance to vote for or against each one.\n\nEvery solicitation must state:\n- the number of responses needed to meet quorum,\n- the percentage of approvals needed for each matter other than director elections, and\n- the deadline by which the ballot must be received to be counted.\n\nThe vote is valid only if the number of ballots cast at least equals the quorum required at a meeting. The number of approvals must also at least equal what a meeting would require if the same number of votes were cast. Once cast, a written ballot cannot be revoked unless our articles or bylaws say otherwise.\n\nFor member meetings, Wyo. Stat. \u00a7 17-19-720 {ifThenElse(incorporated, \"requires us\", \"requires nonprofit corporations, and good practice calls for us,\")} to prepare an alphabetical list of members entitled to notice after the record date is fixed. The list must show each member's address and number of votes. That section opens the list to member inspection beginning two business days after notice is given and continuing through the meeting. The list must also be available at the meeting itself. If a member is refused, a court may order inspection at the association's expense, postpone the meeting, and award the member's costs and attorney fees.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern voter eligibility (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum applies. Read the statute and our documents together before printing a single ballot.\n\nSecret balloting is sound practice even where not required. A double-envelope method works well: the marked ballot goes in a plain inner envelope, and the voter signs the outer envelope for verification. Other good practices include the following:\n- Adopt the procedure by board resolution well before notice goes out.\n- Appoint neutral inspectors who are not candidates or their household members.\n- Count in open session.\n- Record the tally in the minutes.\n\nDecide in advance how late, unsigned, or disputed returns will be handled, and apply that rule uniformly. Retain ballots, envelopes, proxies, voter lists, and tally sheets for at least the period our documents and state law require, and longer if a challenge is pending. Confirm current rules with counsel or our manager before each annual meeting notice is mailed.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "secret ballot",
@@ -30323,14 +30333,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Written-ballot and member-list rules come directly from the supplied excerpts of \u00a7\u00a7 17-19-708 and 17-19-720; secret-ballot and retention guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:49:23-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30339,14 +30349,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_174b2b98b9e1b9ea63e7",
@@ -30398,14 +30413,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "\u00a7 17-19-802 directly supports the individual and articles/bylaws qualification points, but the cure, notice, and documentation steps are best practice rather than excerpt-supported law.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:49:40-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30414,14 +30429,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_d0a7348829c80a096a11",
@@ -30452,8 +30472,8 @@
             "previous_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
             "canonical_text": "Quorum is the minimum participation required before a member meeting or election is valid. Determine three things in advance: the threshold, what counts toward it, and what happens if we fall short.\n\nThe threshold and counting rules come from our {docs_abbrev} and bylaws, read together with state law. Whether proxies, written ballots, and electronic votes count toward quorum varies, and getting it wrong can invalidate otherwise sound business. Note also that quorum for a member meeting and quorum for a board meeting are different questions with different answers.\n\nPlan for falling short. Many governing documents allow adjournment and reconvening at a reduced quorum, and some states supply a default. Know that procedure before the meeting rather than improvising in front of the membership, and follow whatever notice the adjournment procedure requires.\n\nRecord attendance and the basis on which quorum was determined in the minutes. When a decision is later challenged, that entry frequently resolves it. Verify the current quorum and reduced-quorum provisions in {state} before relying on them.",
             "superseded_record_id": "",
-            "recommended_text": "Quorum is the minimum share of voting power that must be represented before members can validly elect directors or vote on any other matter. Without it, the vote does not count, however lopsided the result.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act applies. \", \"Although we are not incorporated, the Wyoming Nonprofit Corporation Act offers a sound benchmark. \")}Under Wyo. Stat. \u00a7 17-19-722, the default member quorum is ten percent (10%) of the votes entitled to be cast on a matter. Our articles or bylaws may set a higher or lower figure, so confirm which number governs before each meeting.\n\nWhat counts toward quorum: votes \"represented\" at the meeting, including members present in person and those present by proxy. Members may appoint proxies unless our articles or bylaws prohibit or limit proxy voting (\u00a7 17-19-724). A proxy takes effect when the secretary or other authorized vote tabulator receives it. It is valid for eleven months unless the form states otherwise, and never for more than three years. A member who attends and votes in person revokes the proxy. Track proxies carefully at check-in.\n\nOnce quorum is present, members generally act by a majority of the votes represented and voting. Those yes votes must also equal a majority of the required quorum (\u00a7 17-19-723). Our articles or bylaws may require a greater vote.\n\nThe one-third rule matters. Unless at least one-third of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the meeting notice (\u00a7 17-19-722(d)). List every election and every item requiring a member vote in the notice so a modest turnout doesn't block our business.\n\nChanging the quorum: the members, or the board unless our bylaws prohibit it, may amend the bylaws to lower the member quorum. Only the members may raise it.\n\nIf we fall short, take no member votes. Follow the adjournment and renotice procedure in our bylaws.\n\nRecord attendance, proxies received, and how quorum was determined in the minutes. That entry often settles later challenges.\n-",
-            "accepted_text": "Quorum is the minimum share of voting power that must be represented before members can validly elect directors or vote on any other matter. Without it, the vote does not count, however lopsided the result.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act applies. \", \"Although we are not incorporated, the Wyoming Nonprofit Corporation Act offers a sound benchmark. \")}Under Wyo. Stat. \u00a7 17-19-722, the default member quorum is ten percent (10%) of the votes entitled to be cast on a matter. Our articles or bylaws may set a higher or lower figure, so confirm which number governs before each meeting.\n\nWhat counts toward quorum: votes \"represented\" at the meeting, including members present in person and those present by proxy. Members may appoint proxies unless our articles or bylaws prohibit or limit proxy voting (\u00a7 17-19-724). A proxy takes effect when the secretary or other authorized vote tabulator receives it. It is valid for eleven months unless the form states otherwise, and never for more than three years. A member who attends and votes in person revokes the proxy. Track proxies carefully at check-in.\n\nOnce quorum is present, members generally act by a majority of the votes represented and voting. Those yes votes must also equal a majority of the required quorum (\u00a7 17-19-723). Our articles or bylaws may require a greater vote.\n\nThe one-third rule matters. Unless at least one-third of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the meeting notice (\u00a7 17-19-722(d)). List every election and every item requiring a member vote in the notice so a modest turnout doesn't block our business.\n\nChanging the quorum: the members, or the board unless our bylaws prohibit it, may amend the bylaws to lower the member quorum. Only the members may raise it.\n\nIf we fall short, take no member votes. Follow the adjournment and renotice procedure in our bylaws.\n\nRecord attendance, proxies received, and how quorum was determined in the minutes. That entry often settles later challenges.\n-",
+            "recommended_text": "Quorum is the minimum share of voting power that must be represented before members can validly elect directors or vote on any other matter. Without it, the vote does not count, however lopsided the result.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act applies. \", \"Although we are not incorporated, the Wyoming Nonprofit Corporation Act offers a sound benchmark. \")}Under Wyo. Stat. \u00a7 17-19-722, the default member quorum is ten percent (10%) of the votes entitled to be cast on a matter. Our articles or bylaws may set a higher or lower figure, so confirm which number governs before each meeting.\n\nWhat counts toward quorum: votes \"represented\" at the meeting, including members present in person and those present by proxy. Members may appoint proxies unless our articles or bylaws prohibit or limit proxy voting (\u00a7 17-19-724). A proxy takes effect when the secretary or other authorized vote tabulator receives it. It is valid for eleven months unless the form states otherwise, and never for more than three years. A member who attends and votes in person revokes the proxy. Track proxies carefully at check-in.\n\nOnce quorum is present, members generally act by a majority of the votes represented and voting. Those yes votes must also equal a majority of the required quorum (\u00a7 17-19-723). Our articles or bylaws may require a greater vote.\n\nThe one-third rule matters. Unless at least one-third of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the meeting notice (\u00a7 17-19-722(d)). List every election and every item requiring a member vote in the notice so a modest turnout doesn't block our business.\n\nChanging the quorum: the members, or the board unless our bylaws prohibit it, may amend the bylaws to lower the member quorum. Only the members may raise it.\n\nIf we fall short, take no member votes. Follow the adjournment and renotice procedure in our bylaws.\n\nRecord attendance, proxies received, and how quorum was determined in the minutes. That entry often settles later challenges.",
+            "accepted_text": "Quorum is the minimum share of voting power that must be represented before members can validly elect directors or vote on any other matter. Without it, the vote does not count, however lopsided the result.\n\n{ifThenElse(incorporated, \"Because we are incorporated, the Wyoming Nonprofit Corporation Act applies. \", \"Although we are not incorporated, the Wyoming Nonprofit Corporation Act offers a sound benchmark. \")}Under Wyo. Stat. \u00a7 17-19-722, the default member quorum is ten percent (10%) of the votes entitled to be cast on a matter. Our articles or bylaws may set a higher or lower figure, so confirm which number governs before each meeting.\n\nWhat counts toward quorum: votes \"represented\" at the meeting, including members present in person and those present by proxy. Members may appoint proxies unless our articles or bylaws prohibit or limit proxy voting (\u00a7 17-19-724). A proxy takes effect when the secretary or other authorized vote tabulator receives it. It is valid for eleven months unless the form states otherwise, and never for more than three years. A member who attends and votes in person revokes the proxy. Track proxies carefully at check-in.\n\nOnce quorum is present, members generally act by a majority of the votes represented and voting. Those yes votes must also equal a majority of the required quorum (\u00a7 17-19-723). Our articles or bylaws may require a greater vote.\n\nThe one-third rule matters. Unless at least one-third of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the meeting notice (\u00a7 17-19-722(d)). List every election and every item requiring a member vote in the notice so a modest turnout doesn't block our business.\n\nChanging the quorum: the members, or the board unless our bylaws prohibit it, may amend the bylaws to lower the member quorum. Only the members may raise it.\n\nIf we fall short, take no member votes. Follow the adjournment and renotice procedure in our bylaws.\n\nRecord attendance, proxies received, and how quorum was determined in the minutes. That entry often settles later challenges.",
             "adaptive_topic_parameters": {
                 "entry_purpose": "To inform directors about members' quorum thresholds for elections and owner votes",
                 "must_include": [
@@ -30487,14 +30507,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Claims track the supplied \u00a7\u00a7 17-19-722 to -724 excerpts, though the voting-majority wording in the excerpt is partly garbled and the incorporated variable was not shown in the catalog.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:50:01-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30503,14 +30523,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_26b5c49b89e6abbe3b59",
@@ -30541,8 +30566,8 @@
             "previous_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "canonical_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "superseded_record_id": "",
-            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, the record date, and any nomination or ballot-return intervals our {docs_abbrev} or bylaws set. Identify which dates are mandatory and treat them as immovable.\n\n{ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the Wyoming Nonprofit Corporation Act applies. Wyo. Stat. \u00a7 17-19-705 requires notice of member meetings that is consistent with our bylaws and given in a fair and reasonable manner. Notice of the place, date, and time sent no fewer than 10 nor more than 60 days before the meeting satisfies that standard. Members entitled to notice are those of record on the date fixed by our bylaws or by the board. If no record date is fixed, they are the members at close of business on the business day before notice goes out (\u00a7 17-19-707). If a person entitled to call a special meeting asks in writing for a matter to be included in the notice, the secretary or president must receive the request at least 10 days before notice is given (\u00a7 17-19-705(e)). For that reason, the call for agenda items belongs early on our timeline. \")}Build the timeline so every notice satisfies both our governing documents and any applicable statute.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take days a tight schedule does not have. A defective notice can invite a challenge to the meeting and its results. {ifThen(incorporated, \"Members can waive notice in writing, and a member who attends without objecting waives the defect (\u00a7 17-19-706), but we should never rely on that. \")}A practical habit is to set internal working deadlines several days ahead of each legal deadline. Also confirm the membership list and mailing addresses as of the record date before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nConfirm the current election notice and timing requirements in {state_abbr} each cycle, since statutes and our adopted amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.\n-",
-            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, the record date, and any nomination or ballot-return intervals our {docs_abbrev} or bylaws set. Identify which dates are mandatory and treat them as immovable.\n\n{ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the Wyoming Nonprofit Corporation Act applies. Wyo. Stat. \u00a7 17-19-705 requires notice of member meetings that is consistent with our bylaws and given in a fair and reasonable manner. Notice of the place, date, and time sent no fewer than 10 nor more than 60 days before the meeting satisfies that standard. Members entitled to notice are those of record on the date fixed by our bylaws or by the board. If no record date is fixed, they are the members at close of business on the business day before notice goes out (\u00a7 17-19-707). If a person entitled to call a special meeting asks in writing for a matter to be included in the notice, the secretary or president must receive the request at least 10 days before notice is given (\u00a7 17-19-705(e)). For that reason, the call for agenda items belongs early on our timeline. \")}Build the timeline so every notice satisfies both our governing documents and any applicable statute.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take days a tight schedule does not have. A defective notice can invite a challenge to the meeting and its results. {ifThen(incorporated, \"Members can waive notice in writing, and a member who attends without objecting waives the defect (\u00a7 17-19-706), but we should never rely on that. \")}A practical habit is to set internal working deadlines several days ahead of each legal deadline. Also confirm the membership list and mailing addresses as of the record date before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nConfirm the current election notice and timing requirements in {state_abbr} each cycle, since statutes and our adopted amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.\n-",
+            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, the record date, and any nomination or ballot-return intervals our {docs_abbrev} or bylaws set. Identify which dates are mandatory and treat them as immovable.\n\n{ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the Wyoming Nonprofit Corporation Act applies. Wyo. Stat. \u00a7 17-19-705 requires notice of member meetings that is consistent with our bylaws and given in a fair and reasonable manner. Notice of the place, date, and time sent no fewer than 10 nor more than 60 days before the meeting satisfies that standard. Members entitled to notice are those of record on the date fixed by our bylaws or by the board. If no record date is fixed, they are the members at close of business on the business day before notice goes out (\u00a7 17-19-707). If a person entitled to call a special meeting asks in writing for a matter to be included in the notice, the secretary or president must receive the request at least 10 days before notice is given (\u00a7 17-19-705(e)). For that reason, the call for agenda items belongs early on our timeline. \")}Build the timeline so every notice satisfies both our governing documents and any applicable statute.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take days a tight schedule does not have. A defective notice can invite a challenge to the meeting and its results. {ifThen(incorporated, \"Members can waive notice in writing, and a member who attends without objecting waives the defect (\u00a7 17-19-706), but we should never rely on that. \")}A practical habit is to set internal working deadlines several days ahead of each legal deadline. Also confirm the membership list and mailing addresses as of the record date before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nConfirm the current election notice and timing requirements in {state_abbr} each cycle, since statutes and our adopted amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSome dates are fixed by law or by our own documents, not by convenience. These include the meeting notice window, the record date, and any nomination or ballot-return intervals our {docs_abbrev} or bylaws set. Identify which dates are mandatory and treat them as immovable.\n\n{ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the Wyoming Nonprofit Corporation Act applies. Wyo. Stat. \u00a7 17-19-705 requires notice of member meetings that is consistent with our bylaws and given in a fair and reasonable manner. Notice of the place, date, and time sent no fewer than 10 nor more than 60 days before the meeting satisfies that standard. Members entitled to notice are those of record on the date fixed by our bylaws or by the board. If no record date is fixed, they are the members at close of business on the business day before notice goes out (\u00a7 17-19-707). If a person entitled to call a special meeting asks in writing for a matter to be included in the notice, the secretary or president must receive the request at least 10 days before notice is given (\u00a7 17-19-705(e)). For that reason, the call for agenda items belongs early on our timeline. \")}Build the timeline so every notice satisfies both our governing documents and any applicable statute.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely take days a tight schedule does not have. A defective notice can invite a challenge to the meeting and its results. {ifThen(incorporated, \"Members can waive notice in writing, and a member who attends without objecting waives the defect (\u00a7 17-19-706), but we should never rely on that. \")}A practical habit is to set internal working deadlines several days ahead of each legal deadline. Also confirm the membership list and mailing addresses as of the record date before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as we go.\n\nConfirm the current election notice and timing requirements in {state_abbr} each cycle, since statutes and our adopted amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "first notice of election",
@@ -30562,14 +30587,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Notice window, record date, agenda-request, and waiver claims come directly from the supplied \u00a7\u00a7 17-19-705 to -707 excerpts, while nomination and ballot intervals are left to our documents.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:50:24-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30578,14 +30603,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_fac770db6aea3f8aecc7",
@@ -30637,14 +30667,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Statutory claims track the supplied \u00a7 17-19-621 excerpt directly, while extension to fines and damage charges is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:50:57-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30653,14 +30683,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_ec9adde9c4dfd032b8ba",
@@ -30711,14 +30746,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The statutory shield and conflict rules come directly from the excerpts, but the business judgment rule formulation relies on general legal knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:51:32-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30727,14 +30762,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_031f28979ac6a82df222",
@@ -30790,14 +30830,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The cited \u00a7 17-19-830 excerpt does not address inquiry or reliance, so the guidance is framed as best practice rather than grounded in the supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:51:48-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30806,14 +30846,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_6d865b78437ae6b0cf78",
@@ -30868,14 +30913,14 @@
             "ai_self_confidence": 0.78,
             "ai_self_confidence_reason": "The excerpt directly supports the statutory claims, but it is assumed rather than confirmed that an incorporated HOA is a mutual benefit corporation, and abstention and confidentiality are best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:52:23-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30884,14 +30929,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_b259fed66aa5c2c28274",
@@ -30944,14 +30994,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "Shield and conflict rules track the supplied excerpts, but applying the mutual-benefit approval path to our association and the unincorporated framing are inferences.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:53:01-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -30960,14 +31010,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f112feeaf9370f5eba85",
@@ -30998,8 +31053,8 @@
             "previous_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
             "canonical_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
             "superseded_record_id": "",
-            "recommended_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n- The date, time, and place\n- Who attended, and that a quorum was present\n- Each motion, who moved and seconded it if our documents require that detail, and the vote\n- That an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(incorporated, \"As a Wyoming nonprofit corporation, we must keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting, and a record of actions taken by board committees (Wyo. Stat. \u00a7 17-19-1601(a)). These records may be paper or electronic, as long as they can be converted to written form within a reasonable time (\u00a7 17-19-1601(d)). Minutes of member meetings, and records of actions members approved, for the past three years must also be kept at our principal office (\u00a7 17-19-1601(e)).\", \"Although we are not incorporated, Wyoming's Nonprofit Corporation Act (Wyo. Stat. \u00a7 17-19-1601) sets a sound standard for us to follow. Keep minutes of all board and member meetings, along with records of actions taken without a meeting and by board committees, as permanent records. Keep them on paper or in an electronic form readily convertible to writing. Keep the last three years of member-meeting minutes at our principal office.\")}\n\n{ifThenElse(incorporated, \"A member who gives us written notice at least five business days in advance may inspect and copy those member-meeting minutes at a reasonable time and place we specify (\u00a7 17-19-1602(a)). Members may also obtain excerpts of board minutes, but only if the request is made in good faith and for a proper purpose. The request must describe that purpose and the records sought with reasonable particularity, and the records must be directly connected to it (\u00a7 17-19-1602(b)\u2013(c)). These access rights do not override the confidentiality of records such as personnel matters, disciplinary files, and individual member files (\u00a7 17-19-1602(f)).\", \"Following the Act's access approach is also sound practice. Let members inspect member-meeting minutes on reasonable written notice. Provide relevant excerpts of board minutes to members who state a good-faith, clearly described purpose. Protect personnel, disciplinary, and individual member information.\")}\n\nThe statute does not set a deadline for distributing minutes, so check our bylaws for any additional requirements. As a matter of good practice, use a consistent format, circulate drafts promptly, approve minutes at the next meeting, and file approved minutes where members can find them, so the record never falls behind.\n\n---",
-            "accepted_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n- The date, time, and place\n- Who attended, and that a quorum was present\n- Each motion, who moved and seconded it if our documents require that detail, and the vote\n- That an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(incorporated, \"As a Wyoming nonprofit corporation, we must keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting, and a record of actions taken by board committees (Wyo. Stat. \u00a7 17-19-1601(a)). These records may be paper or electronic, as long as they can be converted to written form within a reasonable time (\u00a7 17-19-1601(d)). Minutes of member meetings, and records of actions members approved, for the past three years must also be kept at our principal office (\u00a7 17-19-1601(e)).\", \"Although we are not incorporated, Wyoming's Nonprofit Corporation Act (Wyo. Stat. \u00a7 17-19-1601) sets a sound standard for us to follow. Keep minutes of all board and member meetings, along with records of actions taken without a meeting and by board committees, as permanent records. Keep them on paper or in an electronic form readily convertible to writing. Keep the last three years of member-meeting minutes at our principal office.\")}\n\n{ifThenElse(incorporated, \"A member who gives us written notice at least five business days in advance may inspect and copy those member-meeting minutes at a reasonable time and place we specify (\u00a7 17-19-1602(a)). Members may also obtain excerpts of board minutes, but only if the request is made in good faith and for a proper purpose. The request must describe that purpose and the records sought with reasonable particularity, and the records must be directly connected to it (\u00a7 17-19-1602(b)\u2013(c)). These access rights do not override the confidentiality of records such as personnel matters, disciplinary files, and individual member files (\u00a7 17-19-1602(f)).\", \"Following the Act's access approach is also sound practice. Let members inspect member-meeting minutes on reasonable written notice. Provide relevant excerpts of board minutes to members who state a good-faith, clearly described purpose. Protect personnel, disciplinary, and individual member information.\")}\n\nThe statute does not set a deadline for distributing minutes, so check our bylaws for any additional requirements. As a matter of good practice, use a consistent format, circulate drafts promptly, approve minutes at the next meeting, and file approved minutes where members can find them, so the record never falls behind.\n\n---",
+            "recommended_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n- The date, time, and place\n- Who attended, and that a quorum was present\n- Each motion, who moved and seconded it if our documents require that detail, and the vote\n- That an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(incorporated, \"As a Wyoming nonprofit corporation, we must keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting, and a record of actions taken by board committees (Wyo. Stat. \u00a7 17-19-1601(a)). These records may be paper or electronic, as long as they can be converted to written form within a reasonable time (\u00a7 17-19-1601(d)). Minutes of member meetings, and records of actions members approved, for the past three years must also be kept at our principal office (\u00a7 17-19-1601(e)).\", \"Although we are not incorporated, Wyoming's Nonprofit Corporation Act (Wyo. Stat. \u00a7 17-19-1601) sets a sound standard for us to follow. Keep minutes of all board and member meetings, along with records of actions taken without a meeting and by board committees, as permanent records. Keep them on paper or in an electronic form readily convertible to writing. Keep the last three years of member-meeting minutes at our principal office.\")}\n\n{ifThenElse(incorporated, \"A member who gives us written notice at least five business days in advance may inspect and copy those member-meeting minutes at a reasonable time and place we specify (\u00a7 17-19-1602(a)). Members may also obtain excerpts of board minutes, but only if the request is made in good faith and for a proper purpose. The request must describe that purpose and the records sought with reasonable particularity, and the records must be directly connected to it (\u00a7 17-19-1602(b)\u2013(c)). These access rights do not override the confidentiality of records such as personnel matters, disciplinary files, and individual member files (\u00a7 17-19-1602(f)).\", \"Following the Act's access approach is also sound practice. Let members inspect member-meeting minutes on reasonable written notice. Provide relevant excerpts of board minutes to members who state a good-faith, clearly described purpose. Protect personnel, disciplinary, and individual member information.\")}\n\nThe statute does not set a deadline for distributing minutes, so check our bylaws for any additional requirements. As a matter of good practice, use a consistent format, circulate drafts promptly, approve minutes at the next meeting, and file approved minutes where members can find them, so the record never falls behind.",
+            "accepted_text": "Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials:\n- The date, time, and place\n- Who attended, and that a quorum was present\n- Each motion, who moved and seconded it if our documents require that detail, and the vote\n- That an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(incorporated, \"As a Wyoming nonprofit corporation, we must keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting, and a record of actions taken by board committees (Wyo. Stat. \u00a7 17-19-1601(a)). These records may be paper or electronic, as long as they can be converted to written form within a reasonable time (\u00a7 17-19-1601(d)). Minutes of member meetings, and records of actions members approved, for the past three years must also be kept at our principal office (\u00a7 17-19-1601(e)).\", \"Although we are not incorporated, Wyoming's Nonprofit Corporation Act (Wyo. Stat. \u00a7 17-19-1601) sets a sound standard for us to follow. Keep minutes of all board and member meetings, along with records of actions taken without a meeting and by board committees, as permanent records. Keep them on paper or in an electronic form readily convertible to writing. Keep the last three years of member-meeting minutes at our principal office.\")}\n\n{ifThenElse(incorporated, \"A member who gives us written notice at least five business days in advance may inspect and copy those member-meeting minutes at a reasonable time and place we specify (\u00a7 17-19-1602(a)). Members may also obtain excerpts of board minutes, but only if the request is made in good faith and for a proper purpose. The request must describe that purpose and the records sought with reasonable particularity, and the records must be directly connected to it (\u00a7 17-19-1602(b)\u2013(c)). These access rights do not override the confidentiality of records such as personnel matters, disciplinary files, and individual member files (\u00a7 17-19-1602(f)).\", \"Following the Act's access approach is also sound practice. Let members inspect member-meeting minutes on reasonable written notice. Provide relevant excerpts of board minutes to members who state a good-faith, clearly described purpose. Protect personnel, disciplinary, and individual member information.\")}\n\nThe statute does not set a deadline for distributing minutes, so check our bylaws for any additional requirements. As a matter of good practice, use a consistent format, circulate drafts promptly, approve minutes at the next meeting, and file approved minutes where members can find them, so the record never falls behind.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "minutes of the meeting",
@@ -31020,14 +31075,14 @@
             "ai_self_confidence": 0.8,
             "ai_self_confidence_reason": "Recordkeeping and inspection claims track the supplied \u00a7 17-19-1601 and \u00a7 17-19-1602 excerpt text, though \u00a7 1602(f) is truncated and \u00a7 1602 was not separately listed as a cited authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:53:25-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -31036,14 +31091,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_f55c47bba8219d2652c0",
@@ -31098,14 +31158,14 @@
             "ai_self_confidence": 0.35,
             "ai_self_confidence_reason": "The supplied excerpt covers dissolution provisions rather than \u00a7 17-19-822, so the board-notice rules stated here rely on general knowledge of that section.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:53:53-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -31114,14 +31174,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a5ac202cd0ab28c9a08d",
@@ -31177,14 +31242,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports the board remote-participation rule, but member-meeting rules and the procedural guidance rest on best practice rather than the supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-04T14:54:14-07:00",
+            "reviewed_at": "2026-10-06T21:22:24-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -31193,14 +31258,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T21:22:24-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-04T14:54:15-07:00",

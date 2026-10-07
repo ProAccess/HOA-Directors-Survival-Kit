@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated, so our governing documents and Nebraska corporation law shape how we operate", "an unincorporated association, so our governing documents and applicable Nebraska law shape how we operate")}. {ifThen(hasText(lowerCase(assn_type), "condo"), "The Nebraska Condominium Act (Neb. Rev. Stat. § 76-859) allows a unit owners association to be a profit or nonprofit corporation or an unincorporated association. It also limits membership to all unit owners and only unit owners. ")}
+
+As sound practice, our {num_directors} directors act only as a board, in properly noticed meetings. Each director puts the association's interests ahead of personal preferences.
+
+We also keep entity records current. We {ifThen(incorporated, "file required state reports, maintain a registered agent, ")}keep accurate minutes of every board and membership meeting, and hold association funds in accounts titled to the association. We also sign contracts in the association's name rather than any individual's.

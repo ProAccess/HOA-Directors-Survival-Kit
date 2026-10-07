@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy of authority, in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on the list cannot override one above it. Minn. Stat. § 515B.2-103(c) provides that when our declaration and bylaws conflict, the declaration prevails, unless the declaration is inconsistent with the statute.
+
+Rules fill gaps and add procedural detail. They cannot rewrite recorded covenants. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require, not a new rule.

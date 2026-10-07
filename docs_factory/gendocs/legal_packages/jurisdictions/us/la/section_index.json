@@ -8,28 +8,32 @@
             "too_few": 0
         },
         "https://legis.la.gov/Legis/Law.aspx?d=1387294": {
-            "read_at": "2026-10-02T20:14:02-07:00",
+            "read_at": "2026-10-06T16:36:36-07:00",
             "designation": "La. R.S. 9:",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://legis.la.gov/legis/Law.aspx?d=1387301": {
-            "read_at": "2026-10-02T20:14:03-07:00",
+            "read_at": "2026-10-06T16:36:35-07:00",
             "designation": "La. R.S. 9:",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://legis.la.gov/legis/Law.aspx?d=1387291": {
-            "read_at": "2026-10-02T20:14:04-07:00",
+            "read_at": "2026-10-06T16:36:39-07:00",
             "designation": "La. R.S. 9:",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://legis.la.gov/legis/Law.aspx?d=106586": {
-            "read_at": "2026-10-02T20:14:04-07:00",
+            "read_at": "2026-10-06T16:36:41-07:00",
             "designation": "La. R.S. 9:",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true
         },
         "https://legis.la.gov/Legis/Law.aspx?d=107225": {
             "read_at": "2026-10-02T20:14:04-07:00",
@@ -48,6 +52,69 @@
             "designation": "La. R.S. 9:",
             "sections": [],
             "too_few": 0
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=106630": {
+            "read_at": "2026-10-06T16:36:36-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/Legis/Law.aspx?d=1387320": {
+            "read_at": "2026-10-06T16:36:37-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=1387323": {
+            "read_at": "2026-10-06T16:36:37-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/Legis/Law.aspx?d=1387289": {
+            "read_at": "2026-10-06T16:36:38-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=106632": {
+            "read_at": "2026-10-06T16:36:39-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/legis/LawPrint.aspx?d=1387331": {
+            "read_at": "2026-10-06T16:36:40-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/Legis/Law.aspx?d=1387303": {
+            "read_at": "2026-10-06T16:36:40-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/legis/Law.aspx?d=1387302": {
+            "read_at": "2026-10-06T16:36:41-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
+        },
+        "https://legis.la.gov/legis/LawPrint.aspx?d=106586": {
+            "read_at": "2026-10-06T16:36:42-07:00",
+            "designation": "La. R.S. 9:",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true
         }
     }
 }

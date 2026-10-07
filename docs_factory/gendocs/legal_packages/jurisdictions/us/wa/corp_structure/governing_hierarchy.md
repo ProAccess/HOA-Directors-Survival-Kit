@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy of authority, in this order of precedence: applicable {state} law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, and finally our operating rules. Under RCW 64.90.215(3), the {docs_name} prevails over conflicting organizational documents such as our bylaws, except where the {docs_name} itself conflicts with state law.
+
+In practice, we cannot override our recorded {docs_name} by adopting a rule. If a restriction we want conflicts with it, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.

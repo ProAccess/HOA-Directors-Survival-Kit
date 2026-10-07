@@ -1,3 +1,3 @@
 Utah Code § 57-8a-228(5) sets our order of precedence: the Community Association Act first, then the law under which we are organized, then our plat and recorded {docs_name} (which control equally), then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally board-adopted rules and policies. Each lower source yields to a conflicting provision above it.
 
-The practical consequence: we cannot cure a {docs_abbrev} problem by adopting a rule, because a rule that conflicts with the {docs_abbrev} is unenforceable. The remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail.
+In practice, we cannot fix a {docs_abbrev} problem by adopting a rule, because a conflicting rule yields to the {docs_abbrev}. The remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail.

@@ -1,0 +1,7 @@
+Every architectural application at {ifThen(lengthOf(assn_name) > 2, assn_name, "our association")} deserves a timely written decision within the period our governing documents set. Missing a deadline can mean the request is deemed approved, so treat it as binding.
+
+*Timing.* {ifThenElse(hasText(lowerCase(assn_type), "condo"), "For an electric vehicle charging station, state law requires a written approval or denial within 60 days of receipt. Otherwise, the application is deemed approved, unless the delay resulted from our reasonable request for more information. We may not willfully avoid or delay processing.", "For an electric vehicle charging station, a written decision within 60 days of receipt is sound practice. It matches the rule state law sets for condominiums.")}
+
+*Process.* Date-stamp each submission and confirm receipt in writing. Request missing information promptly in one consolidated notice, and never use these requests to stretch the deadline. Decide by documented committee or board vote. Then deliver a written decision stating the outcome, any conditions, the reasons for a denial, and any appeal rights.
+
+Keep the application, correspondence, and decision in the {dwelling_type} file.

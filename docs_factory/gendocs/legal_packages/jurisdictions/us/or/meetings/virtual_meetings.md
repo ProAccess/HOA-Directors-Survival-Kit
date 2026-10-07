@@ -1,21 +1,15 @@
-Oregon law allows our board to meet electronically, either fully online or in hybrid form (ORS 94.644(4)). Anyone participating electronically is considered present for all purposes, including quorum (ORS 94.644(5)). We should confirm that our governing documents impose no additional limits.
+Oregon law lets our board meet electronically, fully online or in hybrid form. Anyone participating electronically is considered present for all purposes, including quorum ({ifThenElse(hasText(assn_type, "ondo"), "ORS 100.420(4)-(5)", "ORS 94.644(4)-(5)")}). We should confirm that our governing documents add no further limits.
 
-The statute sets two technical requirements:
+The statute requires that:
 
-- *Directors:* each participating director must be able to hear and talk with the others simultaneously. Each must also have access, before or during the meeting, to the materials needed to participate or vote.
-- *Attendees:* everyone attending must be able to simultaneously hear all participating directors.
+- each participating director can hear and communicate with the others simultaneously and can access, before or during the meeting, the materials needed to participate or vote
+- everyone attending can simultaneously hear all participating directors
+- the notice states whether the meeting may or must be attended electronically, the electronic means used, how owners may attend by telephone (and, if applicable, by internet or at a physical location), and any other information owners need, such as the link, dial-in number and passcode
 
-The notice must state:
+Telephone access for owners is required even when we offer video. Where most {ifThenElse(hasText(assn_type, "ondo"), "units", "lots")} are principal residences, notice of non-emergency board meetings must include this information. The notice must also be posted on the property at least three days ahead or provided by another method reasonably calculated to inform owners, such as electronic communication under {ifThenElse(hasText(assn_type, "ondo"), "ORS 100.423", "ORS 94.652")}.{ifThen(hasText(assn_type, "ondo"), " Owner meetings, including annual and special meetings, may also be electronic if owners can hear and communicate with each other, participants are verified as owners or otherwise authorized, and owners can access needed materials (ORS 100.407(6)-(7)).")}
 
-- whether the meeting may or must be attended electronically
-- the electronic means to be used
-- how owners may attend by telephone and, if applicable, by internet or at a physical location
-- any other information owners need, such as the link, dial-in number and passcode
+Plan how to confirm identities and quorum, record roll-call votes, and handle dropped connections. Owners may speak only as our governing documents or the board allow, so set comment procedures in advance.
 
-Telephone access for owners is required even when we offer video. In planned communities where most lots are principal residences, notice of non-emergency board meetings must include this information. It must also be posted on the property at least three days ahead or delivered by another method reasonably calculated to inform owners, including electronic communication under ORS 94.652.
+Except in emergencies, executive sessions still require an open vote. The chair must state the session's general nature and when its deliberations can be disclosed, and the minutes must record both. Use a separate channel owners cannot access, then reconvene openly to approve any resulting action. Email or chat among a quorum cannot substitute for a meeting.
 
-Plan the mechanics in advance: how to confirm identities and quorum, how to take roll-call votes and record them in the minutes, and what happens if the connection fails. Owners may attend but may speak only as our governing documents or the board allow, so set comment procedures ahead of time. Assign someone other than the chair to monitor the electronic channel.
-
-Except in emergencies, executive sessions still require an open vote and a statement of their general nature. Use a separate channel owners cannot access, and reconvene openly to approve any resulting action. Email or chat among a quorum cannot substitute for a proper meeting.
-
-Decide deliberately whether to record meetings, since recordings raise retention and privacy questions.
+Decide deliberately whether to record meetings, given retention and privacy questions.

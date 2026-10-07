@@ -48,5 +48,17 @@ $check('two emphasis markers', !$cut('*Quorum* is the *minimum* share.'));
 $check('ending in a balanced expression', !$cut('Notice must go out {ifThen(a, "10 days", "30 days")}'));
 $check('a trailing HTML comment is ignored', !$cut('Complete sentence. <!-- note -->'));
 
+echo "\nD: list styles that are complete\n";
+$check('asterisk bullets are not emphasis markers', !$cut("Steps:\n\n* Accept the appointment.\n* Record it.\n* Keep it on file."));
+$check('italic labels beside asterisk bullets', !$cut("*The threshold.* Count members.\n\n* Accept proxies.\n* Record them.\n\n*Documentation.* Note the count."));
+$check('a list of bare items ends complete', !$cut("We should:\n- adopt a consistent format\n- approve minutes promptly\n- keep approved minutes in a minute book"));
+$check('a numbered list of bare items ends complete', !$cut("Steps:\n1. Send notice\n2. Hold the meeting\n3. Record the vote"));
+
+echo "\nE: list endings that are still cut off\n";
+$check('a punctuated list whose last item is bare', $cut("We should:\n- adopt a consistent format.\n- approve minutes promptly.\n- keep approved minutes in a minute book"));
+$check('a single bare bullet', $cut("We should:\n- keep approved minutes in a minute"));
+$check('an unclosed emphasis marker after bullets', $cut("Steps:\n* Accept it.\n* Record it, *and"));
+$check('prose after a bare list that stops mid-sentence', $cut("We should:\n- adopt a format\n- approve minutes\n\nThe board should then"));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

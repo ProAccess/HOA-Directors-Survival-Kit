@@ -9970,14 +9970,14 @@
             "ai_self_confidence": 0.5,
             "ai_self_confidence_reason": "The excerpt supports CICAA's scope and exemptions, but it does not address IDR or the Ombudsperson law, so the absence of a mandate rests on general knowledge.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 160 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-05T16:01:29-07:00",
+            "reviewed_at": "2026-10-06T16:31:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -9986,14 +9986,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T16:31:39-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_3dcf78a95b476a8b978e",
@@ -10055,14 +10060,14 @@
             "ai_self_confidence": 0.4,
             "ai_self_confidence_reason": "The supplied CICAA excerpt does not address the business judgment rule, so the core standard rests on general legal knowledge, framed as general practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 160 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-05T16:01:42-07:00",
+            "reviewed_at": "2026-10-06T16:31:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10071,14 +10076,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T16:31:39-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_8ab5921d052e7e8e344d",
@@ -10144,14 +10154,14 @@
             "ai_self_confidence": 0.4,
             "ai_self_confidence_reason": "The supplied CICAA excerpt does not address due diligence, inquiry, or reliance on experts, so the guidance rests on general best practice rather than the cited text.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 160 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-05T16:01:52-07:00",
+            "reviewed_at": "2026-10-06T16:31:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10160,14 +10170,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T16:31:39-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_a77d9c59c5e923b841cb",
@@ -10233,14 +10248,14 @@
             "ai_self_confidence": 0.35,
             "ai_self_confidence_reason": "The supplied CICAA excerpt does not address the director duty of care, so the standard's wording rests on general legal knowledge rather than the cited authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 160 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-05T16:03:01-07:00",
+            "reviewed_at": "2026-10-06T16:31:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10249,14 +10264,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T16:31:39-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_60aeaad4249a4b99eeb0",
@@ -10323,14 +10343,14 @@
             "ai_self_confidence": 0.45,
             "ai_self_confidence_reason": "The excerpt supports CICAA's scope and the \u00a7 1-75(b) participation-notice duty, but it does not include the Act's specific electronic-meeting provisions.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the fetched source page(s) could not be matched to section(s) 160 \u2014 the excerpt sent to the AI may be generic page content rather than the cited provision(s); verify against the official source before accepting.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-05T16:05:31-07:00",
+            "reviewed_at": "2026-10-06T16:31:38-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -10339,14 +10359,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T16:31:39-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-05T16:11:13-07:00",

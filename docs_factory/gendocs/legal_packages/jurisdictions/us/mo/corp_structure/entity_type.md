@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated", "an unincorporated association")}. {ifThen(hasText(assn_type, "ondo"), "Missouri's Uniform Condominium Act (Mo. Rev. Stat. § 448.3-101) allows a condominium association to organize as a for-profit or not-for-profit corporation or as an unincorporated association. It also requires that membership consist exclusively of all unit owners. ")}Our governing documents and applicable state law shape how we operate.
+
+As best practice, our {num_directors} directors act only as a board, in properly noticed meetings. They exercise care, loyalty, and good faith, and they put the association's interests ahead of personal preferences.
+
+We keep entity records current: {ifThen(incorporated, "file any required state reports and maintain a registered agent, ")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.

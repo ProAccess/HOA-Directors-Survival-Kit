@@ -46,5 +46,11 @@ $run = ['category' => 'a', 'topic_key' => '', 'run_mode' => 'synthesis_only', 'r
 checkRunRefreshCompletedCount($run);
 $check('category-scoped run ignores other categories', $run['completed_count'] === 1, (string)$run['completed_count']);
 
+$before = [['record_id' => 'a', 'record_stage' => 'synthesis', 'entity' => ['topic_key' => 'a/one']], ['record_id' => 'b', 'record_stage' => 'evidence', 'entity' => ['topic_key' => 'a/two']]];
+$after = array_merge($before, [['record_id' => 'c', 'record_stage' => 'synthesis', 'entity' => ['topic_key' => 'a/two']], ['record_id' => 'd', 'record_stage' => 'synthesis', 'entity' => ['topic_key' => 'b/three']]]);
+$check('only drafts created by this request count as generated', countNewlyDraftedTopics($after, $before, '', 'all') === 2, (string)countNewlyDraftedTopics($after, $before, '', 'all'));
+$check('a reused run generated nothing', countNewlyDraftedTopics($before, $before, '', 'all') === 0);
+$check('generated drafts outside the request\'s category are not counted', countNewlyDraftedTopics($after, $before, '', 'a') === 1, (string)countNewlyDraftedTopics($after, $before, '', 'a'));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

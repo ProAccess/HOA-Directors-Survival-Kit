@@ -1,0 +1,5 @@
+Due diligence is the work that happens before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. Scale the effort to the stakes. A roof replacement or construction-defect claim calls for competitive proposals, a written scope, and a qualified technical or legal opinion. Routine landscaping does not.
+
+{ifThenElse(incorporated, "Under Neb. Rev. Stat. § 21-1986, our directors may rely", "Neb. Rev. Stat. § 21-1986 governs incorporated nonprofits, but its standard is sound practice for us: directors may rely")} on reports and opinions from three kinds of sources. The first is officers or employees we reasonably believe are reliable and competent. The second is counsel, accountants, or other experts acting within their professional competence. The third is board committees that merit confidence. Reliance is not in good faith when we know something that makes it unwarranted.
+
+Minutes should record the information before the board, the alternatives weighed, and the reason for the choice. Confirm any bidding requirements in our {docs_abbrev}.

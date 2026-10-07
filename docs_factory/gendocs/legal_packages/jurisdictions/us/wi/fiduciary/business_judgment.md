@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not directors who decide casually. Courts generally decline to second-guess a board decision made in good faith, after reasonable inquiry, and in the honest belief that it serves the association.
+
+Wisconsin adds a statutory shield. {ifThenElse(incorporated, "Because we are incorporated, Wis. Stat. § 181.0855 provides that a director or officer is not personally liable for monetary damages arising from a breach of a duty held solely because of that role, unless the person asserting liability proves the breach falls within one of the statute's narrow exceptions.", "Wis. Stat. § 181.0855 shields directors and officers of Wisconsin nonstock corporations from personal monetary liability for breaches of duty, except in narrow categories the statute lists. Because we are not incorporated, we should not assume that shield covers our directors and should ask counsel how we are protected.")}
+
+Notice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.
+
+Best practice is to assume no protection for acts outside our authority, votes cast despite an undisclosed conflict, disregard of our governing documents or a statute, or ignoring a known hazard. Counsel can explain how the statute's exceptions apply to a specific situation.
+
+Our working rule: before a consequential vote, we ask what a careful board would want to know, obtain it, and record in the minutes what we relied on.

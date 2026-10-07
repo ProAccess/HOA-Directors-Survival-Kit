@@ -71,14 +71,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpts directly support the condominium cost-allocation and no-exemption points, but they contain no notice requirements, so the notice guidance is framed as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T20:33:28-07:00",
+            "reviewed_at": "2026-10-06T18:18:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -87,14 +87,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T18:18:56-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_dac2b724d43e9fe34e0c",
@@ -154,14 +159,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpts support the bylaws-control rule and the no-waiver rule for condominiums, but they contain no Montana special assessment cap or vote statute, so limit guidance is framed as document-driven best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T20:33:49-07:00",
+            "reviewed_at": "2026-10-06T18:18:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -170,14 +175,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T18:18:56-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_eea3e6fa357d087bbb72",
@@ -232,14 +242,14 @@
             "ai_self_confidence": 0.72,
             "ai_self_confidence_reason": "The \u00a7 70-23-606 claims are directly supported by the excerpt, but the condominium applicability rests on the Act's title and the annual items are framed only as best practice.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T20:34:09-07:00",
+            "reviewed_at": "2026-10-06T18:18:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -248,14 +258,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T18:18:56-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_5520903b2e506d2625da",
@@ -286,8 +301,8 @@
             "previous_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
             "canonical_text": "When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it. A typical package includes our {docs_name}, bylaws, and rules; the current budget and financial statements; reserve information; an insurance summary; the regular assessment and any approved increase not yet effective; any special assessment; unpaid amounts and open violations on that unit; and disclosure of pending litigation.\n\nMost states set a deadline measured in days from a written request, and many cap what we may charge and require the fee to be itemized. Missing the deadline can expose us to penalties and can derail a closing, so treat resale requests as time-sensitive rather than as routine correspondence.\n\nAccuracy is the other half. A resale package that contradicts our annual budget or reserve report is difficult to defend once a buyer has relied on it. Verify the assessment balance and violation entries against current records before every release.\n\nMake it repeatable: one designated recipient for requests, a dated log of what was delivered and to whom, and a standing document set refreshed whenever the budget, rules, or insurance change. Confirm the current required contents, deadline, and permitted fee in {state}, and consult counsel before responding when litigation is pending or a violation is unresolved.",
             "superseded_record_id": "",
-            "recommended_text": "{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act sets the ground rules for what happens when an owner sells.\", \"Montana's Unit Ownership Act governs condominiums rather than associations like ours, but its resale provisions are a sound model for how we handle sales.\")} Two of its provisions shape our role.\n\n*Statement of unpaid charges.* The Act provides that a buyer is jointly and severally liable with the seller for the seller's unpaid share of common expenses up to the date of sale. \"Jointly and severally\" means we may collect the full amount from either party, and the buyer may then recover it from the seller. When a prospective purchaser asks, the manager must prepare and deliver a statement of the seller's unpaid charges (Mont. Code Ann. \u00a7 70-23-611).\n\nThat statement is binding. The buyer is not liable for more than the amount shown, and the unit cannot be subject to a lien for any unpaid charges beyond it. If we understate the balance, we lose the right to collect the difference from the buyer or the unit and can pursue only the seller. Before releasing any statement, reconcile it against the current ledger, including late fees and any special assessment installments.\n\n*Documents before the buy-sell agreement.* The duty to furnish documents falls on the seller, not on us. Even so, sellers will look to us for them. On request, the seller or the seller's agent must give the prospective buyer copies of the Unit Ownership Act, our bylaws, and any administrative regulations before the buy-sell agreement is signed. The agreement cannot take effect until 72 hours after the buyer receives them, and during that window the buyer may withdraw without penalty (\u00a7 70-23-613(2)\u2013(3)).\n\nWhen one person or entity, such as a developer, holds a majority of units, the seller must also give a specific notice. It must state that the majority owner adopted the bylaws and regulations and that changes require that owner's approval (\u00a7 70-23-613(1)).\n\nKeeping a current set of these documents ready helps sellers meet their obligations. It also helps keep the 72-hour clock from delaying closings.\n\n*Best-practice package.* Buyers and lenders usually want more than the Act requires. A useful package adds the following:\n\n- our declaration and rules\n- the current budget and financial statements\n- reserve information and an insurance summary\n- the regular assessment and any approved increase\n- any special assessment\n- open violations on the unit\n- any pending litigation\n\nThe excerpts above set no deadline for our response and no fee cap. We should therefore adopt a written turnaround standard and a reasonable preparation fee consistent with our governing documents.\n\n*Make it repeatable.*\n\n- Designate one recipient for resale requests.\n- Keep a dated log of what was delivered, to whom, and when.\n- Refresh the standing document set whenever the budget, rules, or insurance change.\n\nConsult counsel before responding when litigation is pending, a violation is unresolved, or the unpaid-charges figure is disputed.\n\n-",
-            "accepted_text": "{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act sets the ground rules for what happens when an owner sells.\", \"Montana's Unit Ownership Act governs condominiums rather than associations like ours, but its resale provisions are a sound model for how we handle sales.\")} Two of its provisions shape our role.\n\n*Statement of unpaid charges.* The Act provides that a buyer is jointly and severally liable with the seller for the seller's unpaid share of common expenses up to the date of sale. \"Jointly and severally\" means we may collect the full amount from either party, and the buyer may then recover it from the seller. When a prospective purchaser asks, the manager must prepare and deliver a statement of the seller's unpaid charges (Mont. Code Ann. \u00a7 70-23-611).\n\nThat statement is binding. The buyer is not liable for more than the amount shown, and the unit cannot be subject to a lien for any unpaid charges beyond it. If we understate the balance, we lose the right to collect the difference from the buyer or the unit and can pursue only the seller. Before releasing any statement, reconcile it against the current ledger, including late fees and any special assessment installments.\n\n*Documents before the buy-sell agreement.* The duty to furnish documents falls on the seller, not on us. Even so, sellers will look to us for them. On request, the seller or the seller's agent must give the prospective buyer copies of the Unit Ownership Act, our bylaws, and any administrative regulations before the buy-sell agreement is signed. The agreement cannot take effect until 72 hours after the buyer receives them, and during that window the buyer may withdraw without penalty (\u00a7 70-23-613(2)\u2013(3)).\n\nWhen one person or entity, such as a developer, holds a majority of units, the seller must also give a specific notice. It must state that the majority owner adopted the bylaws and regulations and that changes require that owner's approval (\u00a7 70-23-613(1)).\n\nKeeping a current set of these documents ready helps sellers meet their obligations. It also helps keep the 72-hour clock from delaying closings.\n\n*Best-practice package.* Buyers and lenders usually want more than the Act requires. A useful package adds the following:\n\n- our declaration and rules\n- the current budget and financial statements\n- reserve information and an insurance summary\n- the regular assessment and any approved increase\n- any special assessment\n- open violations on the unit\n- any pending litigation\n\nThe excerpts above set no deadline for our response and no fee cap. We should therefore adopt a written turnaround standard and a reasonable preparation fee consistent with our governing documents.\n\n*Make it repeatable.*\n\n- Designate one recipient for resale requests.\n- Keep a dated log of what was delivered, to whom, and when.\n- Refresh the standing document set whenever the budget, rules, or insurance change.\n\nConsult counsel before responding when litigation is pending, a violation is unresolved, or the unpaid-charges figure is disputed.\n\n-",
+            "recommended_text": "{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act sets the ground rules for what happens when an owner sells.\", \"Montana's Unit Ownership Act governs condominiums rather than associations like ours, but its resale provisions are a sound model for how we handle sales.\")} Two of its provisions shape our role.\n\n*Statement of unpaid charges.* The Act provides that a buyer is jointly and severally liable with the seller for the seller's unpaid share of common expenses up to the date of sale. \"Jointly and severally\" means we may collect the full amount from either party, and the buyer may then recover it from the seller. When a prospective purchaser asks, the manager must prepare and deliver a statement of the seller's unpaid charges (Mont. Code Ann. \u00a7 70-23-611).\n\nThat statement is binding. The buyer is not liable for more than the amount shown, and the unit cannot be subject to a lien for any unpaid charges beyond it. If we understate the balance, we lose the right to collect the difference from the buyer or the unit and can pursue only the seller. Before releasing any statement, reconcile it against the current ledger, including late fees and any special assessment installments.\n\n*Documents before the buy-sell agreement.* The duty to furnish documents falls on the seller, not on us. Even so, sellers will look to us for them. On request, the seller or the seller's agent must give the prospective buyer copies of the Unit Ownership Act, our bylaws, and any administrative regulations before the buy-sell agreement is signed. The agreement cannot take effect until 72 hours after the buyer receives them, and during that window the buyer may withdraw without penalty (\u00a7 70-23-613(2)\u2013(3)).\n\nWhen one person or entity, such as a developer, holds a majority of units, the seller must also give a specific notice. It must state that the majority owner adopted the bylaws and regulations and that changes require that owner's approval (\u00a7 70-23-613(1)).\n\nKeeping a current set of these documents ready helps sellers meet their obligations. It also helps keep the 72-hour clock from delaying closings.\n\n*Best-practice package.* Buyers and lenders usually want more than the Act requires. A useful package adds the following:\n\n- our declaration and rules\n- the current budget and financial statements\n- reserve information and an insurance summary\n- the regular assessment and any approved increase\n- any special assessment\n- open violations on the unit\n- any pending litigation\n\nThe excerpts above set no deadline for our response and no fee cap. We should therefore adopt a written turnaround standard and a reasonable preparation fee consistent with our governing documents.\n\n*Make it repeatable.*\n\n- Designate one recipient for resale requests.\n- Keep a dated log of what was delivered, to whom, and when.\n- Refresh the standing document set whenever the budget, rules, or insurance change.\n\nConsult counsel before responding when litigation is pending, a violation is unresolved, or the unpaid-charges figure is disputed.",
+            "accepted_text": "{ifThenElse(hasText(lowerCase(assn_type), \"condo\"), \"Because ours is a condominium, Montana's Unit Ownership Act sets the ground rules for what happens when an owner sells.\", \"Montana's Unit Ownership Act governs condominiums rather than associations like ours, but its resale provisions are a sound model for how we handle sales.\")} Two of its provisions shape our role.\n\n*Statement of unpaid charges.* The Act provides that a buyer is jointly and severally liable with the seller for the seller's unpaid share of common expenses up to the date of sale. \"Jointly and severally\" means we may collect the full amount from either party, and the buyer may then recover it from the seller. When a prospective purchaser asks, the manager must prepare and deliver a statement of the seller's unpaid charges (Mont. Code Ann. \u00a7 70-23-611).\n\nThat statement is binding. The buyer is not liable for more than the amount shown, and the unit cannot be subject to a lien for any unpaid charges beyond it. If we understate the balance, we lose the right to collect the difference from the buyer or the unit and can pursue only the seller. Before releasing any statement, reconcile it against the current ledger, including late fees and any special assessment installments.\n\n*Documents before the buy-sell agreement.* The duty to furnish documents falls on the seller, not on us. Even so, sellers will look to us for them. On request, the seller or the seller's agent must give the prospective buyer copies of the Unit Ownership Act, our bylaws, and any administrative regulations before the buy-sell agreement is signed. The agreement cannot take effect until 72 hours after the buyer receives them, and during that window the buyer may withdraw without penalty (\u00a7 70-23-613(2)\u2013(3)).\n\nWhen one person or entity, such as a developer, holds a majority of units, the seller must also give a specific notice. It must state that the majority owner adopted the bylaws and regulations and that changes require that owner's approval (\u00a7 70-23-613(1)).\n\nKeeping a current set of these documents ready helps sellers meet their obligations. It also helps keep the 72-hour clock from delaying closings.\n\n*Best-practice package.* Buyers and lenders usually want more than the Act requires. A useful package adds the following:\n\n- our declaration and rules\n- the current budget and financial statements\n- reserve information and an insurance summary\n- the regular assessment and any approved increase\n- any special assessment\n- open violations on the unit\n- any pending litigation\n\nThe excerpts above set no deadline for our response and no fee cap. We should therefore adopt a written turnaround standard and a reasonable preparation fee consistent with our governing documents.\n\n*Make it repeatable.*\n\n- Designate one recipient for resale requests.\n- Keep a dated log of what was delivered, to whom, and when.\n- Refresh the standing document set whenever the budget, rules, or insurance change.\n\nConsult counsel before responding when litigation is pending, a violation is unresolved, or the unpaid-charges figure is disputed.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 500,
                 "search_terms_reference": [
@@ -311,14 +326,14 @@
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "Statutory claims track \u00a7\u00a7 70-23-611 and 70-23-613 directly, but the excerpts may not capture every Montana resale requirement, and applicability depends on condominium status.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T20:34:33-07:00",
+            "reviewed_at": "2026-10-06T18:18:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -327,14 +342,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T18:18:56-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_bad68a9a37bf4b603a64",
@@ -400,14 +420,14 @@
             "ai_self_confidence": 0.6,
             "ai_self_confidence_reason": "The excerpt directly supports the condominium bylaw-content and default-majority quorum point, but the counting, adjournment, and minutes guidance is best practice not drawn from the supplied authority.",
             "grounding_overridden": false,
-            "decision": "deferred",
+            "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T20:34:53-07:00",
+            "reviewed_at": "2026-10-06T18:18:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -416,14 +436,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T18:18:56-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         },
         {
             "record_id": "chk_7a4d63e834e64aa33228",
@@ -454,8 +479,8 @@
             "previous_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "canonical_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.\n\n*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm our state's current notice and adoption requirements with counsel or management before the board votes.",
             "superseded_record_id": "",
-            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Use the same sequence of notice, comment, and vote whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule and the procedure for doing so.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" Montana's Unit Ownership Act requires our bylaws to set out the method for adopting and amending administrative rules that govern the operation and use of the common elements (Mont. Code Ann. \u00a7 70-23-308(7)). Our bylaws, not board preference, therefore set the procedure. Restrictions on the use of units and common elements that are not in the declaration belong in the bylaws themselves (\u00a7 70-23-308(8)). Changing one of those is a bylaw amendment. It takes effect only after 75% of unit owners approve it and a copy of the amended bylaws, certified by the presiding officer and secretary, is recorded (\u00a7 70-23-307(3)).\")}\n\nA rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board vote, however the vote goes. It requires an amendment with the owner approval our documents specify.\n\n*Keep rules reasonable.* A defensible rule is consistent with our governing documents and applicable law, is reasonably related to a legitimate association purpose, and is applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, flags, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Beyond what our documents require, good practice is to:\n\n- give owners written notice of the proposed rule, typically 30 days before the vote\n- offer a genuine opportunity to comment\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\nCheck whether our documents let owners petition to reconsider or reverse a board-adopted rule. Don't treat adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set rather than a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n-",
-            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Use the same sequence of notice, comment, and vote whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule and the procedure for doing so.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" Montana's Unit Ownership Act requires our bylaws to set out the method for adopting and amending administrative rules that govern the operation and use of the common elements (Mont. Code Ann. \u00a7 70-23-308(7)). Our bylaws, not board preference, therefore set the procedure. Restrictions on the use of units and common elements that are not in the declaration belong in the bylaws themselves (\u00a7 70-23-308(8)). Changing one of those is a bylaw amendment. It takes effect only after 75% of unit owners approve it and a copy of the amended bylaws, certified by the presiding officer and secretary, is recorded (\u00a7 70-23-307(3)).\")}\n\nA rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board vote, however the vote goes. It requires an amendment with the owner approval our documents specify.\n\n*Keep rules reasonable.* A defensible rule is consistent with our governing documents and applicable law, is reasonably related to a legitimate association purpose, and is applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, flags, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Beyond what our documents require, good practice is to:\n\n- give owners written notice of the proposed rule, typically 30 days before the vote\n- offer a genuine opportunity to comment\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\nCheck whether our documents let owners petition to reconsider or reverse a board-adopted rule. Don't treat adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set rather than a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.\n-",
+            "recommended_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Use the same sequence of notice, comment, and vote whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule and the procedure for doing so.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" Montana's Unit Ownership Act requires our bylaws to set out the method for adopting and amending administrative rules that govern the operation and use of the common elements (Mont. Code Ann. \u00a7 70-23-308(7)). Our bylaws, not board preference, therefore set the procedure. Restrictions on the use of units and common elements that are not in the declaration belong in the bylaws themselves (\u00a7 70-23-308(8)). Changing one of those is a bylaw amendment. It takes effect only after 75% of unit owners approve it and a copy of the amended bylaws, certified by the presiding officer and secretary, is recorded (\u00a7 70-23-307(3)).\")}\n\nA rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board vote, however the vote goes. It requires an amendment with the owner approval our documents specify.\n\n*Keep rules reasonable.* A defensible rule is consistent with our governing documents and applicable law, is reasonably related to a legitimate association purpose, and is applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, flags, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Beyond what our documents require, good practice is to:\n\n- give owners written notice of the proposed rule, typically 30 days before the vote\n- offer a genuine opportunity to comment\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\nCheck whether our documents let owners petition to reconsider or reverse a board-adopted rule. Don't treat adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set rather than a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.",
+            "accepted_text": "Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. Use the same sequence of notice, comment, and vote whether we are creating a rule, revising one, or removing one.\n\n*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule and the procedure for doing so.{ifThen(hasText(lowerCase(assn_type), \"condo\"), \" Montana's Unit Ownership Act requires our bylaws to set out the method for adopting and amending administrative rules that govern the operation and use of the common elements (Mont. Code Ann. \u00a7 70-23-308(7)). Our bylaws, not board preference, therefore set the procedure. Restrictions on the use of units and common elements that are not in the declaration belong in the bylaws themselves (\u00a7 70-23-308(8)). Changing one of those is a bylaw amendment. It takes effect only after 75% of unit owners approve it and a copy of the amended bylaws, certified by the presiding officer and secretary, is recorded (\u00a7 70-23-307(3)).\")}\n\nA rule on a subject reserved to the recorded {docs_abbrev} cannot be adopted by board vote, however the vote goes. It requires an amendment with the owner approval our documents specify.\n\n*Keep rules reasonable.* A defensible rule is consistent with our governing documents and applicable law, is reasonably related to a legitimate association purpose, and is applied uniformly to similarly situated owners. Any proposed rule touching speech, signage, flags, or assembly deserves counsel's review before the board votes.\n\n*Follow the adoption procedure.* Beyond what our documents require, good practice is to:\n\n- give owners written notice of the proposed rule, typically 30 days before the vote\n- offer a genuine opportunity to comment\n- adopt the rule by vote at a board meeting open to owners\n- deliver the adopted rule to owners before enforcing it\n\nCheck whether our documents let owners petition to reconsider or reverse a board-adopted rule. Don't treat adoption as final on the night of the vote.\n\n*Handle the corporate mechanics.* {ifThenElse(incorporated, \"As an incorporated association, we\", \"We\")} should confirm a quorum and take a recorded vote. The minutes should show the rule's exact text, the vote tally, and the effective date. A rule that lives only in an email blast or a newsletter is difficult to defend.\n\n*Then make the rule usable.* State the effective date and apply the rule to future conduct, not past conduct. Publish a current consolidated rule set rather than a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.\n\nConfirm current notice and adoption requirements with counsel or management before the board votes.",
             "adaptive_topic_parameters": {
                 "search_terms_reference": [
                     "adopt amend or repeal rules",
@@ -476,14 +501,14 @@
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The condominium bylaw and amendment claims come directly from the supplied \u00a7\u00a7 70-23-307 and -308 excerpts, but the notice and comment steps are framed as best practice without statutory support.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T20:35:14-07:00",
+            "reviewed_at": "2026-10-06T18:18:56-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -492,14 +517,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T18:18:56-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-02T20:35:14-07:00",

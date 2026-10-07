@@ -1,4 +1,4 @@
-Utah law calls this a *closed* board meeting rather than an executive session, and Utah Code § 57-8a-226(3) sets the complete list of subjects for which our board may close one:
+Utah law calls this a *closed* board meeting rather than an executive session. Under Utah Code § 57-8a-226(3), every board meeting is open to each owner, or to an owner's representative designated in writing. Our board may close a meeting only to:
 
 - consult with an attorney to obtain legal advice;
 - discuss ongoing or potential litigation, mediation, arbitration, or administrative proceedings;
@@ -7,10 +7,22 @@ Utah law calls this a *closed* board meeting rather than an executive session, a
 - discuss a matter involving an individual when the discussion is likely to cause that person undue embarrassment or violate a reasonable expectation of privacy; or
 - discuss a delinquent assessment or fine.
 
-Every other board meeting is open to each owner, or to an owner's representative designated in writing.
+That list is a limit, not a convenience. Closing a meeting because the conversation is easier without owners present is a common misuse, and it reliably damages a board's credibility. Directors may not avoid or obstruct these requirements.
 
-That list is a limit, not a convenience. Closing a meeting because the conversation is easier without owners present is the most common misuse and the one that most reliably damages a board's credibility. Directors may not avoid or obstruct these requirements. An owner who gives our association at least 90 days' notice of noncompliance and sees it go unremedied may sue for injunctive relief and the greater of $500 or actual damages, and the court may award costs and attorney fees to the prevailing party.
+If our association fails to comply and does not fix the problem within the 90-day period after an owner's notice, the owner may sue. The owner may seek an order requiring compliance, $500 or actual damages (whichever is greater), or any other relief the law provides. The court may also award costs and reasonable attorney fees to the prevailing party. A violation does not by itself invalidate a board action, but it still exposes us to that liability.
 
-Follow the mechanics. Give the required 48-hour email notice to owners who have requested it, convene in open session, state the general subject to be taken up without disclosing the confidential content, discuss only that subject, and return to open session to act and to give owners their reasonable opportunity to comment. Our board may act only at a meeting or without a meeting under Section 16-6a-813; a chain of director emails is not a substitute. As a best practice, note in the open minutes that the meeting was closed and the general nature of the matter considered.
+The notice and comment rules apply to every board meeting, including one that is partly closed. At least 48 hours ahead, we email written notice to each owner who has requested it. The notice must state the time, date, and location, plus any electronic participation details. We may skip that notice only if the meeting appeared on a schedule previously provided to the owner, or if it addresses an emergency and directors themselves received less than 48 hours' notice.
 
-Keep those discussions confidential. Matters discussed in a meeting closed for ongoing or potential litigation, mediation, arbitration, or administrative proceedings are not subject to discovery in a Utah state court civil action — protection a director forfeits for the association by repeating what was said. Read § 57-8a-226 together with our {docs_abbrev} and bylaws.{ifThen(hasText(assn_type, "Condo"), " Because ours is a condominium association, also confirm the parallel open-meeting provisions of the Utah Condominium Ownership Act.")}
+At each meeting, we give owners a reasonable opportunity to comment, and we may limit comments to one time period. Our board may act only at a meeting or without a meeting under Section 16-6a-813. A chain of director emails is not a substitute.{ifThenElse(yearsSince(yr_assn) > 2, "", " While the declarant (developer) retains administrative control, most of § 57-8a-226 does not apply. Even so, our association must hold a meeting that meets these requirements at least once a year and each time it increases a fee or raises an assessment.")}
+
+As a best practice, follow these steps for any closed portion:
+
+- convene in open session;
+- state the general subject without disclosing confidential content;
+- discuss only that subject;
+- return to open session to vote; and
+- note in the open minutes that the meeting was closed and the general nature of the matter considered.
+
+Matters discussed in a meeting closed for ongoing or potential litigation, mediation, arbitration, or administrative proceedings are not subject to discovery in a Utah state court civil action under the Utah Rules of Civil Procedure. "Not subject to discovery" means the other side in a lawsuit cannot demand them. Keep every closed discussion confidential. Repeating what was said puts that protection and individuals' privacy at risk.
+
+Read § 57-8a-226 together with our {docs_abbrev} and bylaws.{ifThen(hasText(assn_type, "Condo"), " Because ours is a condominium association, also confirm with counsel whether the Utah Condominium Ownership Act governs our board meetings instead of, or in addition to, § 57-8a-226.")}

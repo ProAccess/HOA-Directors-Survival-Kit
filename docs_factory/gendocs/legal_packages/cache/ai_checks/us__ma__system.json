@@ -42,8 +42,8 @@
             "previous_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
             "canonical_text": "Our governing framework is a hierarchy of authority, which govern in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nThe practical consequence is that we cannot solve a {docs_abbrev} problem by adopting a rule. If the restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail; they do not rewrite recorded covenants.",
             "superseded_record_id": "",
-            "recommended_text": "Our governing framework is a hierarchy, applied in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nIn practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.\n\n-",
-            "accepted_text": "Our governing framework is a hierarchy, applied in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nIn practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.\n\n-",
+            "recommended_text": "Our governing framework is a hierarchy, applied in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nIn practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.",
+            "accepted_text": "Our governing framework is a hierarchy, applied in this order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, \"our articles of incorporation, then \")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.\n\nIn practice, we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.",
             "adaptive_topic_parameters": {
                 "target_length_words_max": 100,
                 "search_terms_reference": [
@@ -63,14 +63,14 @@
             "ai_self_confidence": 0.3,
             "ai_self_confidence_reason": "The supplied excerpt is an unrelated entertainment-licensing statute (c. 140, \u00a7 183A), not c. 183A, \u00a7 12(d), so the hierarchy rests on general knowledge rather than the excerpt.",
             "grounding_overridden": false,
-            "decision": "deferred",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority. WARNING: the generated text still appears truncated and needs review before acceptance.",
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
             "reviewed_by": {
                 "uid": 1,
                 "email": "georgemarkle@icloud.com",
-                "role": "system"
+                "role": "author"
             },
-            "reviewed_at": "2026-10-02T19:21:44-07:00",
+            "reviewed_at": "2026-10-06T16:47:48-07:00",
             "provider": "anthropic",
             "model": "claude-opus-5",
             "prompt_version": "1.0",
@@ -79,14 +79,19 @@
                 "output_tokens": 0,
                 "estimated_cost_usd": 0
             },
-            "auto_applied": false,
+            "auto_applied": true,
             "evidence": [
                 {
                     "type": "other",
                     "path_or_url": "phase1-skeleton://placeholder",
                     "notes": "No external fetch performed in Phase 1 skeleton mode."
                 }
-            ]
+            ],
+            "applied_at": "2026-10-06T16:47:48-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
     "updated_at": "2026-10-02T19:21:44-07:00",

@@ -1,0 +1,9 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility comes from our {docs_abbrev} and bylaws. These may require, for example, that a candidate be an owner of record, be current on assessments, or not be a co-owner of a {dwelling_type} already represented on the board. The board's job is to apply these rules as written, not to create new ones.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under the Nebraska Condominium Act, Neb. Rev. Stat. § 76-861(b), our board may not elect board members or determine their qualifications, because those decisions belong to the unit owners. Section 76-861(f) also requires that at least a majority of the board be unit owners. A qualification that appears only in a board resolution or rule, rather than in documents the owners approved, is open to challenge.", "A qualification that appears only in a board resolution or rule, rather than in documents the owners approved, is open to challenge. Rely on the written provisions of our governing documents.")}
+
+Handle disqualification carefully. As a matter of best practice, notify the candidate in writing, cite the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis in the board's minutes.
+
+Before rejecting any nomination, confirm that the governing-document provision is current and clearly applies. Consult our association's attorney on close questions. A wrongly excluded candidate can taint the legitimacy of the entire election.

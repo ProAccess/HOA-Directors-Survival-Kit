@@ -1,6 +1,6 @@
 When an owner sells, the buyer needs an accurate picture of what they are joining, and we are the source for most of it.
 
-In Oklahoma, one piece is set by statute. Under Okla. Stat. tit. 60, § 857, the *title company* closing the sale must give the buyer a copy or certified copy of the development's recorded covenants and restrictions. The copy must be delivered before or at closing by a permitted method, such as mail to the buyer's last-known address or hand delivery. The buyer may be charged no more than $25 for it.
+In Oklahoma, one piece is set by statute. Under Okla. Stat. tit. 60, § 857, the *title company* closing the sale must give the buyer copies or certified copies of all the development's recorded covenants and restrictions, along with any addendums to them. The copies must be delivered before or at closing, either by mail to the buyer's last-known address or by hand delivery. An amendment effective November 1, 2025, {ifThenElse(yearsSince(2025) < 0, "will also allow", "also allows")} electronic delivery. The buyer may be charged no more than $25 for the copies.
 
 That duty belongs to the title company, not to us. Our job is to keep our recorded {docs_name} and every recorded amendment or addendum organized and easy to identify, so the buyer receives a complete and current set.
 

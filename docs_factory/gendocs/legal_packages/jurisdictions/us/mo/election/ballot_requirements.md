@@ -1,0 +1,18 @@
+An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.
+
+{ifThenElse(incorporated, "Because we are incorporated, Missouri law lets us take any action members could take at a meeting, including electing directors, by written ballot without a meeting, unless our articles or bylaws prohibit or limit it (Mo. Rev. Stat. § 355.266). The ballot must go to every member entitled to vote on the matter. It must list each proposed action and let members vote for or against each one. Every request for ballots must state how many responses are needed for a quorum and the deadline by which a ballot must be received to count. For every matter other than electing directors, it must also state the percentage of approvals needed. The result is valid only if enough ballots come back to meet the quorum required at a meeting, and only if the approvals equal what a meeting with the same turnout would require. Unless our articles or bylaws say otherwise, a member cannot take back a ballot once it is cast.", "Missouri's written-ballot statute, Mo. Rev. Stat. § 355.266, governs nonprofit corporations, and we are not incorporated. Even so, its checklist is sound practice for any mail ballot. Send the ballot to every eligible member, and list each proposed action with a for-or-against choice. State the number of responses needed for a quorum, the approval percentage for each matter other than director elections, and the deadline by which a ballot must be received. Treat a returned ballot as final unless our governing documents allow members to revoke it.")}
+
+Our {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote, including whether delinquent owners are suspended. They may also set how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. Read them together with state law before printing a single ballot.
+
+Protect the secrecy of each vote unless our documents provide otherwise. A double-envelope method is best practice. The voter seals an unmarked ballot inside an inner envelope, then places it in an outer envelope bearing the voter's name and signature. Inspectors check the outer envelope against the voter list, then separate the envelopes before any ballot is opened.
+
+Sound practice, consistent with Community Associations Institute guidance, follows a few steps:
+
+- Adopt the ballot procedure by board resolution well before notice goes out.
+- Appoint neutral inspectors of election who are not candidates or members of a candidate's household.
+- Count in open session so any member may observe.
+- Record the tally and the outcome in the minutes.
+
+Decide in advance how to handle late, unsigned, or disputed returns, and apply that rule uniformly to every ballot.
+
+Retain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election rules change, confirm current {state_abbr} requirements with counsel or our manager before each election notice is mailed.

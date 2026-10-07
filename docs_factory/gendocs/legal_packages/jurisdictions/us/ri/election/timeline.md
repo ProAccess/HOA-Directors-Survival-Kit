@@ -1,0 +1,15 @@
+Elections fail on the calendar more often than on the count. Work backward from the annual meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, the meeting notice, ballot preparation and distribution, the return deadline, the count, the announcement of results, and record retention.
+
+Anchor everything to the meeting notice window. {ifThenElse(hasText(assn_type, "ondo"), "R.I. Gen. Laws § 34-36.1-3.08 requires an association meeting at least once each year and places the general election of board members at the annual meeting. The secretary, or another officer named in our bylaws, must send notice of every unit owners' meeting not less than 10 nor more than 60 days before it.", "R.I. Gen. Laws § 34-36.1-3.08 governs condominiums, but its notice rule is a sound benchmark for us: send notice of every members' meeting not less than 10 nor more than 60 days before it.")}
+
+Under the statute, notice goes by hand delivery or prepaid U.S. mail. It is sent to each unit's address or to another mailing address the owner has designated in writing. Email notice is permitted only for owners who have designated an email address in writing *and* consented in writing to electronic notice.
+
+The notice must state the time, place, and agenda items. If owners may attend by phone or video, it must also name the remote platform and give access information. If the meeting will be held fully or partly by electronic means, the board decides how owners vote, such as through an electronic voting platform or by mail-in ballot. Settle that before the notice goes out.
+
+Our {docs_abbrev} and bylaws may fix other dates, such as nomination deadlines, candidate statement deadlines, or a ballot return deadline. Identify every mandatory date and treat it as immovable. {ifThen(incorporated, "Because " + assn_name + " is incorporated, also confirm any meeting notice requirements in Rhode Island's nonprofit corporation law. ")}Where requirements overlap, choose dates that satisfy all of them.
+
+Build in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed notice deadline generally cannot be cured after the fact. Set internal working deadlines several days ahead of each legal deadline. Confirm the membership list, mailing addresses, and email consents before anything is printed or sent.
+
+Assign each step to a named person, whether a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as each step is finished.
+
+Confirm the current requirements each cycle, since statutes and our own amendments change. Keep the completed timeline, the notices, and the mailing and email records with our election records as evidence that each step occurred when required.

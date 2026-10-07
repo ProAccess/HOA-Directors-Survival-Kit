@@ -4,14 +4,14 @@
     "version": "0.1",
     "effective_date": "",
     "last_verified": "2026-10-01T00:15:55-07:00",
-    "next_review_due": "",
+    "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
-            "last_verified": "2026-10-01T00:12:44-07:00",
-            "last_change_check": "2026-10-01T00:12:44-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-06T22:19:40-07:00",
+            "last_change_check": "2026-10-06T22:19:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
             "notes": "New York has no statute with a dedicated HOA election timeline. That means no first and second election notices, no candidate nomination period, and no ballot-return deadline. For an HOA incorporated under the N-PCL, \u00a7 605 is the general notice rule for member meetings, including annual meetings where directors are elected. Notice must state the place, date and hour. Under the Justia text, notice given personally, by first-class mail, fax or email must go out not less than 10 nor more than 50 days before the meeting. Notice sent by any other class of mail must go out not less than 30 nor more than 60 days before. The nysenate.gov search snippet was truncated, so I read the 10\u201350 and 30\u201360 day periods on the Justia pages (2014, 2019 and 2022 editions), not on the official page. Other timing and nomination procedures, such as ballot deadlines and candidate lists, come from the corporation's bylaws. N-PCL \u00a7 611 (record date) and \u00a7 610 (inspectors of election) also bear on election preparation. Condominiums (Real Property Law Art. 9-B) and cooperatives (Business Corporation Law) are governed by different statutes, which I did not retrieve.",
             "topic_keys": [
@@ -135,9 +135,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
-            "last_verified": "2026-10-01T00:14:12-07:00",
-            "last_change_check": "2026-10-01T00:14:12-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-06T22:19:40-07:00",
+            "last_change_check": "2026-10-06T22:19:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
             "notes": "Section 726 lets a not-for-profit corporation buy and maintain D&O insurance. That insurance can cover the corporation's indemnification obligations, directors and officers where the corporation may indemnify them, and (with a retention amount and co-insurance) cases where it may not. It also requires the corporation to mail members a statement about the insurance. This covers only the D&O insurance part of the topic. New York has no HOA-specific statute on director liability, so \u00a7 726 applies only if the HOA is incorporated under the N-PCL. The personal-liability side sits in N-PCL \u00a7\u00a7 719, 720 and 720-a. Search results describe \u00a7 720-a as limiting liability for unpaid directors and officers of 501(c)(3) organizations, mainly against third-party claims. Many HOAs would not qualify, and I did not retrieve the official \u00a7 720-a text. The nysenate.gov page appeared in search results with the \u00a7 726 text. The alternate URLs show the same section text.",
             "topic_keys": [
@@ -296,9 +296,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
-            "last_verified": "2026-10-01T00:14:57-07:00",
-            "last_change_check": "2026-10-01T00:14:57-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-06T22:19:40-07:00",
+            "last_change_check": "2026-10-06T22:19:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
             "notes": "Subdivision (a) requires every not-for-profit corporation to keep minutes of the proceedings of its members, board and executive committee at its office. The minutes may be kept in written form or in a form that can be converted to written form within a reasonable time. Subdivision (b) lets a member of record for at least six months examine the minutes of member proceedings and make extracts. The demand must be in writing, with at least five days' notice. The page I retrieved at nysenate.gov showed only subdivision (a). I took the text of (b) from the Justia copy. The Attorney General's HOA guidance says most HOAs are incorporated under this law. The section therefore applies to HOAs only if they are N-PCL corporations. The statutory inspection right covers member-meeting minutes, not board minutes. It sets no deadline for producing copies and no retention period. Condominiums and cooperatives are governed separately (Real Property Law Art. 9-B for condominiums, Business Corporation Law \u00a7 624 for cooperative corporations), and I did not retrieve those provisions.",
             "topic_keys": [
@@ -450,9 +450,9 @@
         {
             "citation": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
             "url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
-            "last_verified": "2026-10-01T00:15:55-07:00",
-            "last_change_check": "2026-10-01T00:15:55-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-06T22:19:40-07:00",
+            "last_change_check": "2026-10-06T22:19:40-07:00",
+            "last_verified_method": "ai",
             "content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
             "notes": "This is the closest authority I found. It requires a sponsor's condominium offering plan to state whether there are reserve or working-capital funds. If there are, the plan must give the amount, who contributes, any restrictions on use, and when the funds become available. It must also discuss whether the reserve will cover capital items likely to be needed in the first five years, and state that the Department of Law has not passed on the fund's adequacy. It covers only initial sponsor offerings, not resales or ongoing disclosure to members. The retrieved pages did not show a general New York statute requiring a reserve-study or reserve-balance disclosure to members or resale buyers. Related rules: 13 NYCRR 23.3(ac) for condominium conversions, 13 NYCRR 18.3(y) and 21.3(t) for cooperatives, and the NYC Reserve Fund Law (Admin. Code 26-701 et seq.), which applies to NYC conversions. I did not retrieve RPL Art. 9-B \u00a7 339-mm, which concerns reserve funds only for certain affordable-housing conversions. The AG PDF is on a zh.ag.ny.gov subdomain, which appears to mirror the AG's regulatory documents. The Cornell LII page reproduces the same section.",
             "topic_keys": [
@@ -1083,7 +1083,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T23:12:13-07:00",
+        "checked_at": "2026-10-06T22:48:55-07:00",
         "healthy": true
     }
 }

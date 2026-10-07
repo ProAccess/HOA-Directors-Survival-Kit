@@ -1,0 +1,27 @@
+62.803 Definitions for ORS 62.800 to 62.815. As used in ORS 62.800 to 62.815, unless the context requires otherwise:
+(1) “Lienholder” means the holder of a manufactured dwelling lien:
+(a) That is recorded in the deed records of the county in which the manufactured dwelling is located;
+(b) That is perfected with the Department of Consumer and Business Services pursuant to ORS 446.611; or
+(c) Of which a manufactured dwelling park nonprofit cooperative has actual knowledge.
+(2) “Manufactured dwelling” means:
+(a) A manufactured dwelling, as defined in ORS 446.003; or
+(b) A prefabricated structure, as defined in ORS 455.010, that is relocatable, more than eight and one-half feet wide and designed for use as a single-family dwelling.
+(3) “Manufactured dwelling park” has the meaning given that term in ORS 446.003.
+(4) “Manufactured dwelling park nonprofit cooperative” means a cooperative corporation that:
+(a) Is organized to acquire or develop, and to own, an interest in one or more manufactured dwelling parks that are primarily used for the siting of manufactured dwellings owned and occupied by members of the cooperative;
+(b) Limits the use of all income and earnings to use by the cooperative and not for the benefit or profit of any individual; and
+(c) Elects to be governed by ORS 62.800 to 62.815. [2007 c.607 §3; 2009 c.609 §4; 2022 c.54 §10]
+62.805 [1957 c.716 §62; 1963 c.492 §47; 1981 c.633 §67; 1985 c.351 §15; 1985 c.728 §74; repealed by 1987 c.94 §174]
+
+62.800 Short title; purpose; resolution of conflicts. (1) ORS 62.800 to 62.815 may be cited as the Manufactured Dwelling Park Nonprofit Cooperative Corporation Act.
+(2) The purpose of ORS 62.800 to 62.815 is to recognize the cooperative form of ownership by a nonprofit entity of an interest in real property consisting of a manufactured dwelling park.
+(3) In the event of any conflict between ORS 62.800 to 62.815 and other provisions of this chapter, ORS 62.800 to 62.815 control. [2007 c.607 §2]
+
+62.815 Prohibited actions. (1) As used in this section, “business entity” has the meaning given that term in ORS 62.605.
+(2) A manufactured dwelling park nonprofit cooperative may not:
+(a) Issue stock in the cooperative.
+(b) Apportion, distribute or pay net proceeds or savings to members.
+(c) Make payments in redemption or refund of capital credits or retains to an heir of a member.
+(d) Merge with a business entity other than another manufactured dwelling park nonprofit cooperative.
+(e) Convert to another type of business entity. [2007 c.607 §7; 2009 c.609 §7]
+MISCELLANEOUS PROVISIONS

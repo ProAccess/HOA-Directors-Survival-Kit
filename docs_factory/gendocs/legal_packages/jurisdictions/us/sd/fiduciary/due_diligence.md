@@ -1,0 +1,7 @@
+Due diligence is the work before the vote: identifying what we do not know, getting it from a competent source, and weighing realistic alternatives.
+
+Scale the effort to the stakes. A landscaping contract needs less than a roof replacement or a construction-defect claim. Significant decisions call for a written scope, competitive proposals, and, for technical or legal questions, a qualified opinion.
+
+Relying on professionals is part of diligence, not a substitute for it. Reliance is unreasonable if we ignore contrary information, go beyond the adviser's competence, or frame the question poorly. {ifThenElse(incorporated, "Under S.D. Codified Laws § 47-24-3.1, directors are not liable for a distribution made in good-faith reliance on financial statements or an accountant's report.", "S.D. Codified Laws § 47-24-3.1, which protects corporate directors who approve a distribution in good-faith reliance on financial statements or an accountant's report, offers a sound model for us.")}
+
+Our minutes should record the information considered, the alternatives weighed, and the reasons for the choice. That record turns diligence into protection. We should also confirm any inquiry or bidding requirements in our governing documents.

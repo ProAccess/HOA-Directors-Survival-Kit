@@ -1,0 +1,3 @@
+Our governing framework ranks in this order: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. Under N.C. Gen. Stat. § 47F-2-103, our documents are enforceable only to the extent they are consistent with the Planned Community Act, and our {docs_name} prevails over conflicting bylaws.
+
+In practice, we cannot fix a covenant problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite covenants.

@@ -1,21 +1,17 @@
-Volunteer directors are generally well protected when they act carefully and within their authority.
+Volunteer directors are well protected when they act carefully and within their authority.
 
-{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under ORS 100.417, our board may act for the association except as limited by our declaration or bylaws. Our directors and officers are governed by that statute and the applicable conduct standards of Oregon's nonprofit corporation law (ORS 65.357, 65.361, 65.367, 65.369 and 65.377), whether or not the association is incorporated.", "ORS 100.417 holds condominium directors and officers to the conduct standards of Oregon's nonprofit corporation law (ORS 65.357, 65.361, 65.367, 65.369 and 65.377), incorporated or not. As best practice, our directors should meet those same standards and ask counsel which statutes govern our board directly.")}
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under ORS 100.417, our board may act for the association except as limited by our declaration or bylaws. Our directors and officers are bound by Oregon's nonprofit-corporation conduct standards whether or not we are incorporated.", ifThenElse(hasText(lowerCase(assn_type), "coop"), "Oregon applies nonprofit-corporation conduct standards to condominium and planned-community boards (ORS 100.417 and 94.640). As best practice, our directors should meet those same standards.", "Under ORS 94.640, our board may act for the association except as limited by our declaration and bylaws. Our directors and officers are bound by Oregon's nonprofit-corporation conduct standards whether or not we are incorporated."))}
 
-Exposure rarely comes from an honest judgment call. It usually comes from:
+Under ORS 65.357, directors must act in good faith, with the care an ordinarily prudent person would use, and in what they reasonably believe is the association's best interest. A director who does so is not liable for the decision. Directors may rely on reports from officers, counsel, accountants, or committees they reasonably believe are competent.
 
-- acting outside the authority our declaration and bylaws give us
-- ignoring our {docs_abbrev} or a statute
-- deciding a matter under an undisclosed conflict of interest
-- ignoring a known safety hazard
-- letting insurance lapse
-- enforcing rules selectively
-- mishandling fair-housing issues or member records
+Under ORS 65.369, unpaid directors and officers of common-interest community associations are personally liable only for gross negligence or intentional misconduct. Expense reimbursement or an annual expense stipend is not pay. This protection does not shield the association itself.
+
+Exposure usually comes from acting outside our {docs_abbrev}, undisclosed conflicts, ignored hazards, selective enforcement, or mishandled fair-housing issues or member records.
 
 As best practice, our board should:
 
-- Confirm yearly that our directors-and-officers (D&O) policy is in force, and review its exclusions. Construction-defect, discrimination, and post-coverage claims are commonly excluded.
+- Confirm yearly that our directors-and-officers (D&O) policy is in force, and review its exclusions.
 - Review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws. Indemnification is the association's promise to cover a director's legal costs.
 - Disclose conflicts and step aside from those votes.
 - Document the basis for significant decisions.
-- Involve counsel before decisions on litigation, employment, or major construction, and ask how any Oregon volunteer-immunity protections apply to us.
+- Involve counsel before decisions on litigation, employment, or major construction.

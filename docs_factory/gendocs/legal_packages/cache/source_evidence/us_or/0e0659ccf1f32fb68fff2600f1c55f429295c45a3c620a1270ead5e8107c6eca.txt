@@ -1,0 +1,52 @@
+100.407 Annual and special meetings of association. (1) The association of unit owners shall conduct at least one meeting of the owners each calendar year.
+(2)(a) Special meetings of the association may be called by the chairperson or president of the board of directors, by a majority of the board of directors or by the chairperson, president or secretary upon receipt of a written request of a percentage of unit owners specified in the bylaws. However, the bylaws may not require a percentage greater than 50 percent or less than 10 percent of the unit owners for the purpose of calling a meeting.
+(b) If the bylaws do not specify a percentage of unit owners that may request the calling of a special meeting, a special meeting must be called if 30 percent or more of the unit owners make the request in writing. Notice of the special meeting must be given as specified in this section.
+(3) If the unit owners request a special meeting under subsection (2) of this section and the notice is not given within 30 days after the date the written request is delivered to the chairperson or president or the secretary, a unit owner who signed the request may set the date, time and place of the meeting and give notice as provided in subsection (4) of this section.
+(4)(a) Not less than 10 nor more than 50 days before any meeting called under this section, the secretary or other officer of the association specified in the bylaws shall cause the notice to be hand delivered or mailed to the mailing address of each unit owner or to the mailing address designated in writing by the unit owner, and to all mortgagees that have requested the notice.
+(b) The notice must state the date, time and place of the meeting and the items on the agenda, including the general nature of any proposed amendment to the declaration or bylaws, any budget changes or any proposal to remove a director or, if the officer is elected by the owners, to remove an officer of the association.
+(5) Mortgagees may designate a representative to attend a meeting called under this section.
+(6) A meeting of owners under this section, including special meetings, may be conducted as an electronic meeting if the electronic meeting:
+(a) Allows all owners participating to hear each other simultaneously and to be able to communicate during the meeting.
+(b) Provides for the verification that a person participating is an owner or is otherwise authorized to participate in the meeting.
+(c) Provides for owners to have access to material necessary to participate or vote during or before the meeting.
+(7) A person participating in an electronic meeting is considered present at the meeting for all purposes. [1999 c.677 §59; 2003 c.569 §30; 2007 c.409 §25; 2019 c.69 §35; 2021 c.40 §7]
+Note: 100.407 and 100.408 were added to and made a part of ORS chapter 100 by legislative action but were not added to any smaller series therein. See Preface to Oregon Revised Statutes for further explanation.
+
+100.420 Board meetings; executive sessions. (1) Except as provided in subsection (2) of this section, all meetings of the board of directors are open to unit owners’ attendance. An owner does not have any right to participate in a meeting except as may be provided by the governing documents or the board.
+(2)(a) The board may close the meeting to unit owners and meet in executive session to:
+(A) Consult with legal counsel.
+(B) Consider the following:
+(i) Personnel matters, including salary negotiations and employee discipline;
+(ii) Negotiation of contracts with third parties; or
+(iii) Collection of unpaid assessments.
+(b) Except in the case of an emergency, the board may not meet in executive session unless voted for by the board in an open meeting and the presiding officer of the board states the general nature of the action to be considered, as precisely as possible, when and under what circumstances the deliberations can be disclosed to owners. The statement, motion or decision to meet in executive session must be included in the minutes of the meeting.
+(c) A contract or an action considered in executive session is not effective unless the board, following the executive session, reconvenes in open meeting and votes to approve the contract or action, which must be reasonably identified in the open meeting and included in the minutes.
+(3) The meeting and notice requirements in this section may not be circumvented by chance or social meetings or by any other means.
+(4) A meeting may be conducted as an electronic meeting if:
+(a) The meeting allows all participating board members at the meeting to:
+(A) Hear and communicate to each other simultaneously; and
+(B) Have access to materials before or during the meeting necessary to participate or vote in the meeting.
+(b) The meeting allows all persons attending the meeting to simultaneously hear all participating board members.
+(c) Any notice of the electronic meeting to board members or unit owners states:
+(A) Whether the meeting may or must be attended by electronic means;
+(B) The electronic means to be used;
+(C) Subject to subsection (2) of this section, how unit owners may attend the electronic meeting by:
+(i) Telephone;
+(ii) If applicable, Internet connection; and
+(iii) If applicable, by meeting at a physical location; and
+(D) Any other information to enable a unit owner to attend the meeting.
+(5) A person attending or participating in an electronic meeting is considered to be attending or participating at the meeting for all purposes.
+(6) In condominiums where the majority of the units are the principal residences of the occupants, for meetings other than emergency meetings, notice of the meeting must include the information required under subsection (4)(c) of this section and must be:
+(a) Posted at a place or places on the property at least three days prior to the meeting; or
+(b) Provided by a method otherwise reasonably calculated to inform unit owners of the meetings, including by electronic communication under ORS 100.423.
+(7) As used in this section, “meeting” means a convening of a quorum of members of the board of directors at which association business is discussed, except a convening of a quorum of members of the board of directors for the purpose of participating in litigation, mediation or arbitration proceedings. [Formerly 94.164; 1999 c.677 §49; 2001 c.756 §43; 2003 c.569 §33; 2009 c.641 §28; 2011 c.532 §12; 2021 c.40 §6]
+
+100.005 Definitions. As used in this chapter, unless the context requires otherwise:
+(1) “Acknowledged” means, with respect to a signature on a document or a signed document, that the document is acknowledged in the form and manner provided for the acknowledgment of a deed.
+(2) “Assessment” means any charge imposed or levied by the association of unit owners on or against a unit owner or unit pursuant to provisions of the declaration or the bylaws of the condominium or provisions of this chapter.
+(3) “Association of unit owners” or “association” means the association provided for under ORS 100.405.
+(4) “Association property” means any real property or interest in real property acquired, held or possessed by the association provided for under ORS 100.405.
+(5) “Blanket encumbrance” means a trust deed or mortgage or any other lien or encumbrance, mechanic’s lien or otherwise, securing or evidencing the payment of money and affecting more than one unit in a condominium, or an agreement affecting more than one such unit by which the developer holds such condominium under an option, contract to sell or trust agreement.
+(6) “Building” means a multiple-unit building or single-unit buildings, or any combination thereof, comprising a part of the property. “Building” also includes a floating structure described in ORS 100.020 (3)(b)(D).
+(7) “Certified by the association” or “executed by the association” means signed by the secretary and the president or chairperson of the association.
+(8) “Commissioner” means the

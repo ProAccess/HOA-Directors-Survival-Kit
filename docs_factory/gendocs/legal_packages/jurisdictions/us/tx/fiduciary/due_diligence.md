@@ -1,7 +1,7 @@
-Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. It is how we show the ordinary care and reasonable, good-faith judgment {state} law expects of directors.
+Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. {ifThenElse(incorporated, "It is how we show the good faith and ordinary care that Tex. Bus. Orgs. Code § 22.221 requires of directors.", "It is how we show the careful, good-faith judgment expected of directors.")}{ifThen(hasText(lowerCase(assn_type), "condo"), " Tex. Prop. Code § 82.103 likewise requires board action to rest on good-faith judgment that the action is reasonable.")}
 
-Scale the effort to the stakes. A routine landscaping renewal needs little. A roof replacement, insurance placement, or construction-defect claim ordinarily calls for a written scope, competitive proposals, and, for technical or legal questions, an opinion from someone qualified to give one.
+Scale the effort to the stakes. A routine landscaping renewal needs little. A roof replacement, insurance placement, or construction-defect claim usually calls for a written scope, competitive proposals, and, for technical or legal questions, an opinion from someone qualified to give one.
 
-Relying on our manager, accountant, engineer, reserve analyst, or counsel is part of diligence, not a substitute for it. Reliance becomes unreasonable when we ignore contrary information, ask questions outside the adviser's expertise, or never frame the question clearly.
+Relying on our manager, accountant, engineer, reserve analyst, or counsel is part of diligence, not a substitute for it. Reliance is unwise when we ignore contrary information, ask questions outside the adviser's expertise, or never frame the question clearly.
 
 Minutes should note the information before the board, the alternatives considered, and the reason for the choice. Confirm any inquiry or bidding requirements in our {docs_abbrev}.

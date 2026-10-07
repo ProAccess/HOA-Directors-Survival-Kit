@@ -1,0 +1,1280 @@
+{
+    "version": 1,
+    "documents": {
+        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140": {
+            "designation": "M.G.L. c. 183A",
+            "read_at": "2026-10-06T16:47:32-07:00",
+            "sections": {
+                "1997": {
+                    "heading": "1997 Go to Session Law Massachusetts Constitution Senate Journals House Journals Rules Reports and Communications Drafting Manual Glossary C",
+                    "text_hash": "2f2fd5d35ef49d5e46535e0154a03ab527ba30f2",
+                    "words": 1534,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:32-07:00"
+                    }
+                },
+                "100": {
+                    "heading": "Section 100 ''Licensee'' defined; investigations by regulatory board; charges; prepayments; establishment of rates; effective date of order;",
+                    "text_hash": "f2e91842dfb877a265d02caa8f98474a23b04b6c",
+                    "words": 20,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:32-07:00"
+                    }
+                },
+                "104": {
+                    "heading": "Section 104 Applicant's statement; power of attorney; changes in names, addresses or personnel; revocation of license",
+                    "text_hash": "27bde0d4131cda8312d858e6a059d1378000abcd",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:32-07:00"
+                    }
+                },
+                "106": {
+                    "heading": "Section 106 Illegal interest; order of commissioner; recovery in action or suit; costs",
+                    "text_hash": "b9ffea733668a16a55cac01fac719f5619ba51c5",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:32-07:00"
+                    }
+                },
+                "107": {
+                    "heading": "Section 107 Security interest, pledge or wage assignment; discharge by payment or tender; future advances; damages for neglect or refusal",
+                    "text_hash": "b5ebc44d87851154724f2f2808bf293656fc5059",
+                    "words": 19,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:32-07:00"
+                    }
+                },
+                "114A": {
+                    "heading": "Section 114A Exceptions; restrictions; voidable loans; composite rates; determination of maximum rate",
+                    "text_hash": "4c2ca7af26b3dff85b7e48f61f042d10a70156ed",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:32-07:00"
+                    }
+                },
+                "114B": {
+                    "heading": "Section 114B Finance charges on open end credit accounts; maximum rates; computation",
+                    "text_hash": "a84b6f725b7cb7be2c379ebb8de2833cee8fb69c",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "115": {
+                    "heading": "Section 115 Necessity of license for furnaces or steam engines; contents; application; hearing; notice; fee",
+                    "text_hash": "17921fb64f0c936b34e57e93852e7fcc4c7e7cda",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "121A": {
+                    "heading": "Section 121A Identification of firearms; certificate by ballistics expert as prima facie evidence",
+                    "text_hash": "e7345e0165be08bb20824e03ba44d0f76871ab9b",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "121B": {
+                    "heading": "Section 121B Real time electronic firearms registration system; timing or registration; loss or theft of firearm; applicable firearms; failu",
+                    "text_hash": "a38662b88ce61667419173ac807412fc8f48aa2d",
+                    "words": 24,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "121C": {
+                    "heading": "Section 121C Serial numbers; possession of untraceable firearms; privately made firearms; serial number request system; requests for serial ",
+                    "text_hash": "b7b00cb6a177ba7be80a19a0c3614fb58abf28a6",
+                    "words": 27,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "121D": {
+                    "heading": "Section 121D 3-dimensional printers and computer numerical control milling machines; use; sale or transfer; application; violations",
+                    "text_hash": "d7c2bfd2d921219da4e9d9e694cd22c72746c347",
+                    "words": 16,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "121E": {
+                    "heading": "Section 121E Publication of information relating to the use of firearms; information included; promulgation of rules and regulations",
+                    "text_hash": "71c0be52da31bcb54a6b5bf97706c36eef8f1a0a",
+                    "words": 18,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "121F": {
+                    "heading": "Section 121F Process for obtaining permit, card or license; false information; form of application; prohibited persons; denial; renewals; ap",
+                    "text_hash": "c5f411b6be2e364fa302dd911a99f5e3715e53cf",
+                    "words": 22,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "122": {
+                    "heading": "Section 122 License to sell, rent, lease, purchase or transfer firearms and ammunition; contents",
+                    "text_hash": "45c4e91fbed759c4932a8e6c2be851198c92f87d",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "122A": {
+                    "heading": "Section 122A Record of licenses; notice to department of criminal justice information services; sales record books",
+                    "text_hash": "3a364aacfeafe63895cbcd91fc1931a7681ab64d",
+                    "words": 16,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "122B": {
+                    "heading": "Section 122B Sporting or shooting clubs; sale or supply of ammunition; storage and use of large capacity firearms; targets; removal of large",
+                    "text_hash": "f2507993c29546f07e426763b7053b116d753516",
+                    "words": 31,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "122C": {
+                    "heading": "Section 122C Illegal sale or possession of self-defense spray; penalty for violation",
+                    "text_hash": "4b3737bb84cfd46dc68579626ef12208bc4a53dd",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "122D": {
+                    "heading": "Section 122D Persons prohibited from purchase or possession of self-defense spray; permit; change of address",
+                    "text_hash": "529cfb1e62e55ed44a842a4b171e95c41d3eb120",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "128": {
+                    "heading": "Section 128 Penalty for violation of statute on selling, renting or leasing weapons; evidence on sale of machine gun",
+                    "text_hash": "2b05d42858aa9be8ee1566e7d9491fef502488c3",
+                    "words": 18,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "129C": {
+                    "heading": "Section 129C Application of Sec. 129B; ownership or possession of firearms or ammunition; transfers; report to commissioner; exemptions; exh",
+                    "text_hash": "1c806af93f4b690e9380f5b1c41f5db87dc6c702",
+                    "words": 25,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T16:47:33-07:00"
+                    }
+                },
+                "129D": {
+                    "heading": "Section 129D Surrender of firearms and ammunition to licensing authority upon denial of application for, or revocation of, identification ca",
+                    "text_hash": "2357931115c3bd8acb3e1eec8fdbf5bc6f551fec",
+                    "words": 66,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T16:47:35-07:00"
+                    }
+                },
+                "130": {
+                    "heading": "Section 130 Repealed, 2024, 135, Sec. 47 Section 130 1/2 Lawfully furnishing firearms to minors for hunting, recreation, instruction and par",
+                    "text_hash": "683b025a2d3aa98e4a719384899c9a3df6a261b2",
+                    "words": 18,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "The official page shows this section as repealed, so it is no longer the law (130).",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131": {
+                    "heading": "Section 131 Licenses to carry firearms; conditions and restrictions; rules and regulations Section 131 1/2 Firearm control advisory board; d",
+                    "text_hash": "1cc7b8cc48607c461493229f6089286c7fce6933",
+                    "words": 26,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131A": {
+                    "heading": "Section 131A Permits to purchase, rent or lease firearms, or to purchase ammunition; fee; penalties",
+                    "text_hash": "ffba41a4bed39a2866c07bca9ac9a6073c0b88b0",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131F": {
+                    "heading": "Section 131F Nonresidents or aliens; temporary license to carry firearms or ammunition Section 131F 1/2 Theatrical productions; carrying fir",
+                    "text_hash": "58dade3c1a5247a564c202470c11c2c10bc31ca4",
+                    "words": 21,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131L": {
+                    "heading": "Section 131L Weapons stored or kept by owner; inoperable by any person other than owner or lawfully authorized user; punishment",
+                    "text_hash": "e000219015ff5a0dbd1a7b4b2fe187ec36eb12d6",
+                    "words": 20,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131M": {
+                    "heading": "Section 131M Assault weapon or large capacity feeding device not lawfully possessed on August 1, 2024; sale, transfer or possession; punishm",
+                    "text_hash": "8fe224451fd84ed8c82bb2e628d83ed9d32f9914",
+                    "words": 20,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131Q": {
+                    "heading": "Section 131Q Tracing by licensing authority of firearm used to carry out criminal act; transmission of statistical data to federal electroni",
+                    "text_hash": "9685802e4f5c60e3ad27ec2555f539110dc03cd2",
+                    "words": 29,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131S": {
+                    "heading": "Section 131S Extreme risk protection orders; hearing; issuance of order; surrender of license, identification card and firearms; expiration ",
+                    "text_hash": "e1b8a7f88763a7d5e8e6025f98f79e65437c5d4e",
+                    "words": 40,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131T": {
+                    "heading": "Section 131T Extreme risk protection orders; failure to surrender any firearms or ammunition within 24 hours",
+                    "text_hash": "71c73a2e040e97b2dd227f6a20bec45d16cd7615",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131U": {
+                    "heading": "Section 131U Extreme risk protection orders; notice of order to state and federal authorities and systems",
+                    "text_hash": "5fd6fd4b479522407577f8661581987221efe73b",
+                    "words": 16,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131V": {
+                    "heading": "Section 131V Extreme risk protection orders; filing materially false information in petition or filing petition with intent to harass; penal",
+                    "text_hash": "599014d828438ebe04981dc26984cd45b30a5478",
+                    "words": 20,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:37-07:00"
+                    }
+                },
+                "131W": {
+                    "heading": "Section 131W Extreme risk protection orders; forms and instructions; regulations for administration and enforcement",
+                    "text_hash": "8857a68a15b2b2fb34270476f48769d68ba63ab5",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:38-07:00"
+                    }
+                },
+                "131X": {
+                    "heading": "Section 131X Extreme risk protection orders; effect of Secs. 131R to 131Y on ability of law enforcement officer or licensing authority to ac",
+                    "text_hash": "6e89f67760fa2ac6fdb19f91a994f3c1d105a300",
+                    "words": 36,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T16:47:38-07:00"
+                    }
+                },
+                "131Y": {
+                    "heading": "Section 131Y Extreme risk protection orders; annual reporting Section 132 to 136 Repealed, 1954, 672, Sec. 7",
+                    "text_hash": "7698236737c9f4892ade70bfb83be94599626533",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T16:47:39-07:00"
+                    }
+                },
+                "137B": {
+                    "heading": "Section 137B Sale or other delivery of unlicensed dog by kennel licensee",
+                    "text_hash": "97cae88e0aec7fd38f63a95e43c9730d55b1ebd9",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:41-07:00"
+                    }
+                },
+                "137C": {
+                    "heading": "Section 137C Inspection of kennels; revocation, suspension and reinstatement of licenses; nuisances; notice; review",
+                    "text_hash": "380482d4184023071af3e1e61ce20770319f8755",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:41-07:00"
+                    }
+                },
+                "138": {
+                    "heading": "Section 138 Change of owner or keeper of licensed dog; dog brought into commonwealth",
+                    "text_hash": "55cac8e48f31ccd58872918dca6b7c91fa860d9b",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:41-07:00"
+                    }
+                },
+                "139": {
+                    "heading": "Section 139 Fees; certificate or statement that dog has been spayed; service dogs defined by Americans with Disabilities Act; dogs owned by ",
+                    "text_hash": "52c867728610f0bfcd743402d7be8a705ca4519e",
+                    "words": 26,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:41-07:00"
+                    }
+                },
+                "139A": {
+                    "heading": "Section 139A Shelters; sale or gift of dog or cat not spayed or neutered",
+                    "text_hash": "3f530a2cc70b3c11f296a2eb8ecde8c16c8be7d1",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:41-07:00"
+                    }
+                },
+                "141C": {
+                    "heading": "Section 141C Sale, transfer, etc., of dog or cat less than 8 weeks of age prohibited; penalties; enforcement",
+                    "text_hash": "1784dc59f2b286d17b20b039fad373ca3ba117d7",
+                    "words": 17,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:42-07:00"
+                    }
+                },
+                "141D": {
+                    "heading": "Section 141D Sale, transfer, etc. of dog or cat on roadsides, rights-of-way, medians, markets and other certain areas prohibited; penalties;",
+                    "text_hash": "cb83d3642685b79bbc6a2c7c071307d6ab5688b0",
+                    "words": 25,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T16:47:42-07:00"
+                    }
+                },
+                "145": {
+                    "heading": "Section 145 Symptoms of rabies printed on license; description supplied by department of public health",
+                    "text_hash": "aa975ef66cf842f8d1fdc1b9d341b0efb6be8014",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "145B": {
+                    "heading": "Section 145B Vaccination against rabies; certificate; tag; proof of vaccination; exemption; penalty",
+                    "text_hash": "10c7fb400da959628dced92ac947b1e4a12043fd",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "146": {
+                    "heading": "Section 146 License valid throughout state; removal of dog into another town or city",
+                    "text_hash": "d3301691027030c4eac729a129fb6e99bde61399",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "150": {
+                    "heading": "Section 150 Lists of dogs; refusal to answer person listing dogs; false answers",
+                    "text_hash": "8c50b41bce85910396fce7fd1c3f66bc84f2ce77",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "151": {
+                    "heading": "Section 151 Animal control officers; reimbursement of cities and towns for services; contracts with corporation to perform duties of officer",
+                    "text_hash": "b75d79e2f308eab9c1d0605f898fb547e8327c38",
+                    "words": 26,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "151A": {
+                    "heading": "Section 151A Issuance of warrant to officers; duties; confinement of dogs; allowance for care; records",
+                    "text_hash": "bc681d1956138a728cc240474bc885bb18e5cf63",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "151B": {
+                    "heading": "Section 151B Emergency treatment of dogs or cats injured on ways; payment to veterinarians",
+                    "text_hash": "a533587d85ae82f99ba0bf31239937a9ff22cacf",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "155": {
+                    "heading": "Section 155 Liability for damage caused by dog; minors; presumption and burden of proof",
+                    "text_hash": "38150cb1b7a94036f2b455b7871ce74d2a27eb22",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "155A": {
+                    "heading": "Section 155A Indemnification of law enforcement officers; damages caused by dogs used in performance of official duties",
+                    "text_hash": "0f4cd76e8bfebaf058bdedc9271bd12e1740b86f",
+                    "words": 17,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "157": {
+                    "heading": "Section 157 Nuisance or dangerous dogs; orders for remedial action; appeal; violation of order",
+                    "text_hash": "186fb72fee95df575512405e675ec23240524e1d",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "157A": {
+                    "heading": "Section 157A Non-compliance of dog owner or keeper with order; transferring ownership or selling of dangerous dog",
+                    "text_hash": "548200998e12c5b67bc6c3f7aae2f96edf08034c",
+                    "words": 17,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:43-07:00"
+                    }
+                },
+                "159": {
+                    "heading": "Section 159 Treble damages for injuries caused by dogs ordered to be restrained",
+                    "text_hash": "2687d3381e9be3d54ca81f94457d0f5b25acb2cc",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "160": {
+                    "heading": "Section 160 Euthanizing dogs that have worried or killed stock or fowl; bond",
+                    "text_hash": "78255935a68cf72f7f6967442f8a900bfefda6cc",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "161": {
+                    "heading": "Section 161 Damages caused by dogs and paid by city or town; compensation for appraisers",
+                    "text_hash": "76ed2566835260a6c581e9fa02faec9932850baa",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "165": {
+                    "heading": "Section 165 Investigation of damages caused by dogs; settlement; action against owner or keeper; payments over to city or town treasurer",
+                    "text_hash": "1987009315afeb5c6a476a89b693a1042cda6705",
+                    "words": 20,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "169": {
+                    "heading": "Section 169 Penalty on officer; report of refusal or neglect of officer to perform duties",
+                    "text_hash": "0b006f96729ef56e6d72b5492fc0958c498395b3",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "171": {
+                    "heading": "Section 171 Liability to city or town of owner or keeper of dog",
+                    "text_hash": "7e6ac2ba071d35abb1a0c55ae7b3477a582c3db6",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "174D": {
+                    "heading": "Section 174D Research institutions; license to use dogs or cats; rules and regulations Section 174D 1/2 Reasonable effort to facilitate adop",
+                    "text_hash": "027f482d4e05a47fae03cc03551322c1d21bd7aa",
+                    "words": 36,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "174F": {
+                    "heading": "Section 174F Confinement of animal in a motor vehicle causing exposure to extreme heat or cold; protection of animal by animal control or la",
+                    "text_hash": "46f8788573598d15be34e4b9df113841c38cd1b4",
+                    "words": 30,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "177": {
+                    "heading": "Section 177 Licensing for billiards, pool or sippio table or bowling alley; public hearing",
+                    "text_hash": "87a9bac9e9d7983ce354ac580b57fc2657071d28",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "177A": {
+                    "heading": "Section 177A Amusement devices; license; definition; fee; view and inspection; gambling; nonapplicability of lottery statute",
+                    "text_hash": "5afa9a0e67cac8b1473b0d4be36f68d8ec11f91c",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "180": {
+                    "heading": "Section 180 Location of bowling alleys in places other than as ordered; restraint",
+                    "text_hash": "adf5459d36c1c3c675e984e1db35268da79a7614",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "180B": {
+                    "heading": "Section 180B Necessity of license for booking agent, personal agent or actor's manager; office of licensee; penalty",
+                    "text_hash": "f632d50bc0da0b4860ce206badb414400c4d7e11",
+                    "words": 17,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "181": {
+                    "heading": "Section 181 Theatrical exhibitions, etc.; licenses; fees; applications; suspension or revocation; workers' compensation coverage",
+                    "text_hash": "23d7e3a445acf1714e38e4e720e4e04fbe36b9f0",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "182A": {
+                    "heading": "Section 182A Price to appear on ticket; penalty; transferability; purchase considered a license; paperless tickets",
+                    "text_hash": "3dd9424662bea0112e3715909886e24e76d78702",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "183": {
+                    "heading": "Section 183 Darkened dance hall and places connected therewith; degree of light; regulations and statute posted; penalty",
+                    "text_hash": "0d70a0cbb8b7eb9efa3f37e290838b3dd6ccaa3d",
+                    "words": 16,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "183A": {
+                    "heading": "Section 183A Concerts, dances, exhibitions, public shows, etc.; license; application; suspension or revocation; rules and regulations",
+                    "text_hash": "9d0b10ac92832fe4d6c5603f37c1207b3191fc4c",
+                    "words": 16,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "183C": {
+                    "heading": "Section 183C Violation of statute; report of conviction; revocation of charter of corporation",
+                    "text_hash": "f7bab18cbc1ba2bbe6976ac5ca79dce75fc32f9d",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "185A": {
+                    "heading": "Section 185A Resale of tickets; necessity, term and transfer of license; information in application; definition of resale; restrictions",
+                    "text_hash": "8a0afbb93de3446dd3c277eb4b5827c9d7295d7e",
+                    "words": 18,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "185B": {
+                    "heading": "Section 185B Fees for, and for renewal of, licenses to resell tickets; bond",
+                    "text_hash": "e21a408ed53c8bbbd76d4dc7efeba616a9734024",
+                    "words": 13,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "185D": {
+                    "heading": "Section 185D Refunds and replacement tickets; display of service charge or fee; penalties; membership fees",
+                    "text_hash": "190a2f89e4d9b874b1e541bd98117efadf575f04",
+                    "words": 15,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:44-07:00"
+                    }
+                },
+                "185E": {
+                    "heading": "Section 185E Rules and regulations relative to reselling of tickets; investigations; record of licenses",
+                    "text_hash": "43b9084419af125f85883433a878096468084026",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                },
+                "185F": {
+                    "heading": "Section 185F Violation of statutes and regulations relative to reselling of tickets",
+                    "text_hash": "97f65f64da7af390e67cd290cebf1dd45a023d45",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                },
+                "185G": {
+                    "heading": "Section 185G Nonapplicability of statutes to tickets for entertainment of nonprofit organizations",
+                    "text_hash": "6cc87183e6bc9b07a2cb5f6c60cd0de862068879",
+                    "words": 12,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                },
+                "185H": {
+                    "heading": "Section 185H Dancing schools; grants, terms, revocation, suspension, contents coverage and expiration of license for dancing schools; fees; ",
+                    "text_hash": "627e14adddd13aa01662ce551276261b682c0bc5",
+                    "words": 22,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                },
+                "186": {
+                    "heading": "Section 186 Grant of license for roller skating, carousels, inclined railways, Ferris wheels and exhibitions of fire fighting; terms, condit",
+                    "text_hash": "5955dc24e25ba0600e87ac19459046a7c9aee5ae",
+                    "words": 21,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                },
+                "194": {
+                    "heading": "Section 194 Prohibition of business of renting of boats or bathing suits without a license",
+                    "text_hash": "36e3167ef57166148c93b99247d18e4822695230",
+                    "words": 14,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                },
+                "206": {
+                    "heading": "Section 206 Public and semipublic outdoor inground swimming pools; enclosures; safety equipment; inspection; violations; penalty Site Inform",
+                    "text_hash": "751671f11e51e798b7be8c9091684c2f5cae1c25",
+                    "words": 263,
+                    "first_seen": "2026-10-06T16:47:32-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-06T16:47:45-07:00"
+                    }
+                }
+            }
+        }
+    }
+}

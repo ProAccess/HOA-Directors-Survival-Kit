@@ -1,0 +1,16 @@
+Alternative dispute resolution (ADR) means resolving a dispute with help from a neutral outside the courtroom. The two usual forms are mediation, where a neutral helps the parties reach their own agreement, and arbitration, where a neutral decides the dispute. Before turning to ADR, the board should first use our internal steps: a conversation, a written request, or a hearing under our enforcement policy. Many disputes end there.
+
+{ifThenElse(hasText(assn_type, "ondo"), "Michigan's Condominium Act addresses arbitration directly. MCL § 559.154(8) requires condominium bylaws to provide that disputes, claims, and grievances about interpreting or applying the condominium documents, or among co-owners, go to arbitration. That happens only upon the election and written consent of the parties and upon written notice to the association. The American Arbitration Association's commercial arbitration rules apply, and the parties must accept the arbitrator's decision as final and binding.
+
+Without that written election, neither a co-owner nor the association is barred from going to court (§ 559.154(9)). Once the parties elect arbitration, neither may petition a court over that dispute (§ 559.154(10)). Under § 559.154(11), these subsections apply only to projects established on or after the effective date of the amendment that added that subsection. The board should confirm with counsel whether they govern ours.", "Michigan's Condominium Act arbitration provisions (MCL § 559.154(8)–(10)) apply to condominium projects, not to ours. Our governing documents control whether and how we use mediation or arbitration. The board should review them before any dispute escalates.")}
+
+Practical steps for the board:
+
+- Put any agreement to arbitrate in writing, signed by all parties{ifThen(hasText(assn_type, "ondo"), ", and confirm the association has received the written notice § 559.154(8) requires")}. Keep copies in our records.
+- Treat an election to arbitrate as a serious choice. A binding decision ends the matter, with no second try in court.
+- Send our representative with authority to settle within a range the board approved in advance.
+- Agree on how the neutral's fees will be shared before the session begins.
+
+{ifThenElse(yearsSince(yr_assn) > 2, "", ifThenElse(hasText(assn_type, "ondo"), "While the developer remains involved, MCL § 559.244 gives the association, at its exclusive option, the right to require the developer to sign a contract to arbitrate claims of $10,000 or less involving the common elements. Individual co-owners have a similar option for claims under $2,500 related to their purchase agreement, unit, or the project. The normal statute of limitations still applies. Costs are allocated by the arbitration association, and the award is binding. The board should identify possible common-element claims early so we don't lose this option.", ""))}
+
+Mediation by mutual agreement is often a quicker, less costly first step, even though these sections don't require it. The board should consult counsel before starting or responding to any arbitration or lawsuit.

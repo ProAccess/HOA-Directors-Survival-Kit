@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(incorporated, "We are incorporated as a nonprofit corporation, so our governing documents and the Wyoming Nonprofit Corporation Act shape how we operate. Because we have members, the Act requires member approval of bylaw amendments, by two-thirds of votes cast or a majority of the voting power, whichever is less, unless the Act or our documents require more (W.S. 17-19-1021).", "We are an unincorporated association, so our recorded governing documents and applicable Wyoming law shape how we operate.")}
+
+Our {num_directors} directors act only as a board, in properly noticed meetings. Each should exercise care, loyalty, and good faith, putting the association's interests ahead of personal preferences.
+
+Sound practice is to keep entity records current: {ifThen(incorporated, "file required state annual reports and maintain a registered agent, ")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.

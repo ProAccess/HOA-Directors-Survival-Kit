@@ -3745,7 +3745,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     amber,
                     blue,
                     gray,
-                    review
+                    review,
+                    owed
                 } = _reviewTopicCounts(jKey);
                 if (blue) steps.unshift({
                     key: 'topics',
@@ -3764,7 +3765,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (gray || amber) steps.push({
                     key: 'topics',
                     text: 'Generate Adaptive Topics (' + [gray ? gray + ' not started' : '', amber ? amber + ' stale' : ''].filter(Boolean).join(', ') + ')',
-                    why: 'The sources are settled, so this state\'s topics can now be written from them. In the Topics tab, generate with \'Only missing or out of date\' ticked, then review.',
+                    why: 'The sources are settled, so this state\'s topics can now be written from them' + (owed.length ? ' (' + owed.slice(0, 6).join(', ') + (owed.length > 6 ? ', \u2026' : '') + ')' : '') + '. Click to draft them now (one confirmation, uses AI); the drafts then wait for your review in the Topics tab.',
                     needs_person: false,
                     optional: false
                 });
@@ -3785,6 +3786,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 pending,
                 // Every draft awaiting a decision, including topics that already have a written file.
                 review: Number(row.review_pending || 0),
+                owed: Array.isArray(row.owed_topics) ? row.owed_topics : [],
                 gray: Math.max(0, Number(row.topic_count || 0) - Number(row.ready_green || 0) - amber - blue - pending - Number(row.ready_inherited || 0))
             };
         }
@@ -3933,11 +3935,73 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return;
             }
             if (key === 'topics') {
+                const step = (_nextStepsFor(jKey) || []).find(st => st.key === 'topics');
                 _goToTopicsToReview(jKey, false);
+                if (step && step.text.startsWith('Write')) return await _writeAcceptedFromNextStep(jKey);
+                if (step && step.text.startsWith('Generate')) return await _generateTopicsFromNextStep(jKey);
             }
             if (key === 'topics_review') {
                 _goToTopicsToReview(jKey, true);
             }
+        }
+
+        // The 'Generate Adaptive Topics' step does the drafting itself, after one confirmation, as the batch run does:
+        // only topics that are missing or out of date, with the drafts left for review.
+        async function _generateTopicsFromNextStep(jKey) {
+            await _loadTopicReadiness([{
+                jurisdiction: jKey
+            }]);
+            await _loadSourceReadiness([{
+                jurisdiction: jKey
+            }]);
+            const c = _reviewTopicCounts(jKey);
+            const owed = c ? c.gray + c.amber : 0;
+            if (!owed) return;
+            const names = c.owed.length ? '\n\n' + c.owed.slice(0, 10).map(t => '  \u2022 ' + t).join('\n') + (c.owed.length > 10 ? '\n  \u2022 \u2026 and ' + (c.owed.length - 10) + ' more' : '') : '';
+            if (!confirm('Draft ' + owed + ' Adaptive Topic(s) for ' + jKey + '?' + names + '\n\nThis uses AI once for each topic drafted, so it costs money. Only topics that are missing or out of date are drafted. The drafts wait for your review in the Topics tab; nothing is written to file until you accept them.')) return false;
+            // The Topics tab is where this reports its progress, and it needs a moment to load the state.
+            await new Promise(r => setTimeout(r, 600));
+            await _ecEnsureLanguageSynthesisScaffolding(jKey);
+            const outcome = await _runSynthesisPass(jKey, 'all', '', false, true, false, true);
+            await _loadTopicReadiness([{
+                jurisdiction: jKey
+            }]);
+            await _loadSourceReadiness([{
+                jurisdiction: jKey
+            }]);
+            if (outcome && outcome.ok) {
+                // Already on this state in the Topics tab, so the drafts open as 'View Language Review' would show them;
+                // the tab's arrival handler only fires on a switch, so a tab already open needs the review opened directly.
+                if (document.querySelector('#tab-edit-content.active') && _ecCurrentSynthesisJurisdiction() === jKey) {
+                    await _ecShowAllReviewLevels(true, null, 'review');
+                } else {
+                    _goToTopicsToReview(jKey, true);
+                }
+            }
+        }
+
+        // Accepted drafts are not in use until written; this writes them, as 'Apply accepted' does, after one confirmation.
+        async function _writeAcceptedFromNextStep(jKey) {
+            const c = _reviewTopicCounts(jKey);
+            if (!confirm('Write ' + (c ? c.blue : 'the') + ' accepted Adaptive Topic(s) for ' + jKey + ' to file?\n\nThis is free. Each topic\'s file is replaced with the accepted text.')) return false;
+            const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
+            try {
+                const r = await call('applyAcceptedDecisions', {
+                    jurisdiction: jKey,
+                    layer,
+                    dry_run: false
+                });
+                const errors = (r.errors || []).map(e => e.topic_key + ': ' + e.reason);
+                if (errors.length) alert('Wrote ' + Number(r.applied_count || 0) + ' topic file(s). Not written:\n' + errors.join('\n'));
+            } catch (e) {
+                alert(_friendlyActionError('check_review', e.message));
+            }
+            await _loadTopicReadiness([{
+                jurisdiction: jKey
+            }]);
+            await _loadSourceReadiness([{
+                jurisdiction: jKey
+            }]);
         }
 
         function _reviewReadinessCells(r) {
@@ -6453,6 +6517,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     ((a.text_pages || []).length && a.text_pages_by === 'auto' ? '<div class="text-success"><i class="fa fa-check-circle"></i> Found automatically.</div>' : '') +
                     '<div class="d-flex align-items-start" style="gap:8px"><textarea class="form-control form-control-sm" rows="2" placeholder="https://\u2026" style="flex:1" id="acts-addr-' + id + '-' + a.key + '" oninput="_srcActDraft(' + J + ',' + K + ',this.value)">' + escapeHtml(addr) + '</textarea>' +
                     '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="_srcActSaveAddress(' + J + ',' + K + ')">Save Address</button></div>' +
+                    '<div class="mt-1" style="font-size:0.9em" id="acts-addr-links-' + id + '-' + a.key + '">' + _srcActAddrLinksHtml(addr) + '</div>' +
                     '<small class="text-muted">A page that lists or contains this act\'s sections, such as a chapter or title page, one address per line. Searches read it once to find sources for many subjects at once. The site looks for this page on its own, so fill it in only if none has been found.</small> ' +
                     '<span id="acts-addr-status-' + id + '-' + a.key + '"></span></div>' +
                     '<div class="mt-2 d-flex flex-wrap" style="gap:6px">' +
@@ -6539,6 +6604,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         function _srcActDraft(jKey, actKey, value) {
             _srcActState(jKey).actsDraft[actKey] = value;
+            const links = document.getElementById('acts-addr-links-' + _safeId(jKey) + '-' + actKey);
+            if (links) links.innerHTML = _srcActAddrLinksHtml(value);
+        }
+
+        // One 'Open' link per web address in the box, so a pasted address can be checked in a new tab; only http(s) is linked.
+        function _srcActAddrLinksHtml(text) {
+            const urls = String(text || '').split(/[\s,]+/).filter(u => /^https?:\/\/\S+$/i.test(u));
+            return urls.map(u => '<a class="mr-3" href="' + escapeHtml(u) + '" target="_blank" rel="noopener noreferrer" title="' + escapeHtml(u) + '"><i class="fa fa-external-link-alt"></i> Open ' + (urls.length > 1 ? escapeHtml(_srcTruncate(u.replace(/^https?:\/\//i, ''), 40)) : 'this address') + '</a>').join('');
         }
 
         // Re-reads one act's passage on its official page, once, when its card is opened.
@@ -11691,8 +11764,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const noAuthorityTopics = skippedTopics.filter(t => t && (t.reason_code === 'no_authority_found' || t.reason_code === 'topic_not_governed'));
                 const noSourceTopics = skippedTopics.filter(t => t && t.reason_code === 'no_local_source');
                 const notStaleTopics = skippedTopics.filter(t => t && t.reason_code === 'not_missing_or_stale');
-                if (count > 0) {
-                    postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + count + ' topic-level synthesis record(s) ready for review.';
+                // What this request drafted, apart from drafts it kept: a run that reuses earlier drafts is not "N ready for review".
+                const generatedNow = (r && r.generated_count !== undefined && r.generated_count !== null) ? Number(r.generated_count) : null;
+                const heldDrafts = ((((_srcAccordionState[jKey] || {}).checkRun || {}).records) || []).filter(x => String(x && x.record_stage || 'synthesis') !== 'evidence');
+                const heldWhere = d => heldDrafts.filter(x => d(x)).length;
+                const heldActivated = heldWhere(x => !!x.auto_applied && (x.decision === 'accepted' || x.decision === 'accepted_with_edits'));
+                const heldAccepted = heldWhere(x => !x.auto_applied && (x.decision === 'accepted' || x.decision === 'accepted_with_edits'));
+                const heldPending = heldWhere(x => x.decision === 'deferred');
+                const heldSummary = [heldActivated ? heldActivated + ' already activated' : '', heldAccepted ? heldAccepted + ' accepted but not yet written to file' : '', heldPending ? heldPending + ' awaiting your review' : ''].filter(Boolean).join(', ');
+                if (count > 0 && generatedNow === 0) {
+                    postRunMessage = 'Nothing new was generated for ' + scopeSummary + '. ' + (r && r.cached ? 'Its existing drafts still match its current text and sources, so the earlier run was reused.' : 'Every topic in scope already has a current draft or text.') +
+                        (heldSummary ? ' Existing drafts: ' + heldSummary + '.' : '') + ' Tick "Force regenerate" to draft them again.';
+                } else if (count > 0) {
+                    postRunMessage = 'Synthesis pass complete for ' + scopeSummary + '. ' + (generatedNow !== null ? generatedNow + ' topic draft(s) generated and ready for review.' + (count > generatedNow ? ' ' + (count - generatedNow) + ' earlier draft(s) were kept.' : '') : count + ' topic-level synthesis record(s) ready for review.');
                 } else if (noAuthorityTopics.length > 0 || noSourceTopics.length > 0 || notStaleTopics.length > 0) {
                     const parts = [];
                     if (noAuthorityTopics.length > 0) {
@@ -11713,8 +11797,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
                 _ecSetSynthesisOutcome(jKey, {
                     ok: count > 0,
-                    generatedCount: count,
-                    reasonCode: r && r.cached ? 'cached_result' : (count === 0 ? 'no_records_created' : 'generated'),
+                    generatedCount: generatedNow !== null ? generatedNow : count,
+                    reasonCode: r && r.cached ? 'cached_result' : (count === 0 ? 'no_records_created' : (generatedNow === 0 ? 'nothing_new' : 'generated')),
                     severity: count === 0 ? 'warning' : 'info',
                     message: postRunMessage,
                 });
@@ -14319,14 +14403,62 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             // Saved after every state, so a reload or Stop cannot lose results already paid for.
             await _saveSourceDiscoveryResult(run.searchResults, run.searchedJurisdictions, []);
 
-            // New sources can be filed under several subjects, so they get one check, not a loop.
-            if (!_aiAccountBlocked && Number(s.admitted || 0) > 0) {
+            // New sources can be filed under several subjects, so they get one check, not a loop. A source read from a
+            // document already on file is saved without counting as 'admitted', so the saved total decides.
+            if (!_aiAccountBlocked && (Number(s.admitted || 0) > 0 || Number(data.sources_saved || 0) > 0)) {
                 if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Checking the new sources\u2026', i / total);
                 await _runSourceIntegrityCheck(jKey);
                 await _srcRunAutomaticFixes(jKey);
             }
             return 'searched ' + Number(data.processed || 0) + ': ' + Number(s.admitted || 0) + ' added, ' + Number(s.needs_review || 0) + ' to review' +
                 (String(data.run_status || '') === 'canceled' ? ' (stopped partway)' : '');
+        }
+
+        // Repeats the steps the app can do itself, within what the run's ticked options allow, until none is left, nothing
+        // changes between rounds, or the round limit is reached. Steps that need a person end it, as do paid steps whose
+        // option is not ticked. Returns what it did, for the run log.
+        async function _estateSettle(run, jKey, i, total, statusEl) {
+            const checks = run.checks;
+            const did = [];
+            const tried = {};
+            let lastSignature = '';
+            for (let round = 0; round < 4 && !_aiAccountBlocked && !run.pauseRequested; round++) {
+                await _loadTopicReadiness([{
+                    jurisdiction: jKey
+                }]);
+                await _loadSourceReadiness([{
+                    jurisdiction: jKey
+                }]);
+                const next = (_nextStepsFor(jKey) || []).find(st => !st.needs_person && !st.optional);
+                if (!next) break;
+                const signature = next.key + '|' + next.text;
+                if (signature === lastSignature) break;
+                lastSignature = signature;
+                const writes = next.key === 'topics' && next.text.startsWith('Write');
+                if (next.key === 'check' && checks.autoFixes) {
+                    _estateBeginAction(run, 'autoFixes');
+                    if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Checking what the earlier steps added\u2026', i / total);
+                    await _runSourceIntegrityCheck(jKey);
+                    await _srcRunAutomaticFixes(jKey);
+                    did.push('checked again');
+                } else if (next.key === 'screen' && checks.links) {
+                    await _screenUnscreenedPages(jKey, next.indexes || []);
+                    did.push('screened the remaining pages');
+                } else if (next.key === 'search' && checks.autoFixes && checks.searchMissing && !tried.search) {
+                    tried.search = true;
+                    did.push('then ' + await _estateSearchMissing(run, jKey, i, total, statusEl));
+                } else if (writes && checks.writeAccepted) {
+                    did.push(await _estateWriteAccepted(run, jKey, statusEl));
+                } else if (next.key === 'topics' && !writes && checks.generateTopics && !tried.generate) {
+                    tried.generate = true;
+                    did.push('then ' + await _estateGenerateTopics(run, jKey, i, total, statusEl));
+                    if (checks.acceptDrafts) did.push(await _estateAcceptDrafts(run, jKey, statusEl));
+                    if (checks.writeAccepted) did.push(await _estateWriteAccepted(run, jKey, statusEl));
+                } else {
+                    break;
+                }
+            }
+            return did;
         }
 
         // Drafts a settled jurisdiction's topics as the Topics tab's Language Synthesis does, with its Force regenerate
@@ -14341,10 +14473,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }]);
             const fresh = !!run.checks.topicsFresh;
             const onlyMissing = run.checks.topicsOnlyMissing !== undefined ? !!run.checks.topicsOnlyMissing : !fresh;
-            // A forced redraft replaces drafts still awaiting review, so they are no reason to wait.
-            const blocking = (_nextStepsFor(jKey) || []).find(s => !s.optional && s.key !== 'topics' && !(fresh && s.key === 'topics_review'));
-            if (blocking) return 'topics not drafted yet: first ' + blocking.text.charAt(0).toLowerCase() + blocking.text.slice(1);
             const c = _reviewTopicCounts(jKey);
+            // Drafts awaiting review are only in the way when drafting would replace them: a topic with no file yet, or
+            // a stale one (a draft for a topic whose text is current is kept). A forced redraft replaces them all.
+            const replacesDrafts = !!c && (c.pending > 0 || (c.amber > 0 && c.review > 0));
+            const blocking = (_nextStepsFor(jKey) || []).find(s => !s.optional && s.key !== 'topics' && !(s.key === 'topics_review' && (fresh || !replacesDrafts)));
+            if (blocking) return 'topics not drafted yet: first ' + blocking.text.charAt(0).toLowerCase() + blocking.text.slice(1);
             if (!c || (onlyMissing && !(c.gray + c.amber))) return 'no topics to draft';
             _estateBeginAction(run, 'topics');
             const what = onlyMissing ? (c.gray + c.amber) + ' missing or out-of-date Adaptive Topic(s)' : 'every Adaptive Topic';
@@ -14371,7 +14505,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 clearInterval(progressTimer);
                 run.synthesisJKey = '';
             }
-            if (outcome && outcome.ok) return Number(outcome.generatedCount || 0) + ' topic draft(s) ready for review in the Topics tab';
+            if (outcome && outcome.ok) return Number(outcome.generatedCount || 0) ? Number(outcome.generatedCount) + ' topic draft(s) generated, ready for review in the Topics tab' : 'no new topic drafts were needed';
             return 'topics: ' + String((outcome && outcome.message) || 'nothing drafted').split('\n')[0];
         }
 
@@ -14698,6 +14832,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (checks.writeAccepted && !run.pauseRequested) {
                         parts.push(await _estateWriteAccepted(run, jKey, statusEl));
                     }
+
+                    // Finishing one step can surface the next (drafting re-reads every source and finds changes to compare; a
+                    // search files a source under several subjects; clearing drafts frees drafting). So what is still owed is
+                    // read again and the app's own steps are repeated, a few rounds at most, stopping when nothing the ticked
+                    // options allow is left or a round changes nothing.
+                    parts.push(...await _estateSettle(run, jKey, i, total, statusEl));
                 } catch (e) {
                     // A lost sign-in fails every later call too, so stop here and let 'Resume' continue this state.
                     if (String(e && e.name || '') === 'AbortError' || String(e && e.name || '') === 'SessionExpired') {
@@ -18084,6 +18224,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ai_status_check_failed: 'No review item generated: AI configuration could not be verified',
                 operator_cancelled: 'Generation cancelled',
                 cached_result: 'No new AI request: existing result reused',
+                nothing_new: 'Nothing new generated: existing drafts kept',
                 no_records_created: 'No review item generated',
                 idle_timeout: 'Generation paused: no progress detected',
                 absolute_timeout: 'Generation paused: time limit reached',

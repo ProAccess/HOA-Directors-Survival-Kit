@@ -1,0 +1,11 @@
+{ifThenElse(hasText(assn_type, "condo"), "Ohio Rev. Code § 5311.081(B)(12) authorizes our board to impose reasonable enforcement assessments (Ohio's term for fines) for violations of the declaration, the bylaws, and our rules. It also authorizes reasonable charges for damage to the common elements or other property. That power applies unless our declaration provides otherwise, and the statute ties it to the procedures in division (C) of the same section. Before imposing any enforcement assessment, the board should confirm and follow those steps.", "Ohio Rev. Code § 5311.081 governs condominium associations, but its approach is a sound model for ours. Fines should be reasonable, tied to specific violations of our declaration, bylaws, or rules, and imposed only through a fair, documented process. Our {docs_abbrev} define the board's actual authority to fine.")}
+
+A fine holds up best when the groundwork exists first. As a matter of best practice, we adopt a written schedule of fines by board resolution, distribute it to all members before enforcing under it, and keep it current. Members who never received the schedule have an easy argument that a fine was unfair.
+
+Build the schedule around violations we actually enforce. State the amount or range for each and say plainly whether amounts increase for continuing or repeated violations. Reasonableness is the test, so tie amounts to the seriousness of the violation rather than to how frustrated the board feels. Vague categories produce arguments about whether a particular fine was authorized. Specific categories prevent them.
+
+Apply the process consistently. Before imposing a fine, give the owner written notice of the violation and the proposed amount, along with a chance to be heard. Record the board's decision in the minutes.
+
+Our collection policy should also state how unpaid fines are handled. Before treating a fine like a regular assessment for lien or foreclosure purposes, confirm with counsel that the law and our {docs_abbrev} allow it.
+
+Revise the schedule deliberately, giving members notice before changes take effect, rather than adjusting amounts case by case.

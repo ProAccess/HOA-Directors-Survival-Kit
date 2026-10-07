@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/tn",
     "jurisdiction_label": "United States \u2014 Tennessee",
-    "version": "0.1",
+    "version": "0.2",
     "effective_date": "",
-    "last_verified": "2026-10-02T17:45:13-07:00",
+    "last_verified": "2026-10-06T20:11:53-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-311(2) (Tennessee Condominium Act of 2008, Alterations of units)",
             "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "f6a52a9d029ad3aee302fd11f259f30108e039a46a3c07f751141d7fe4f129a8",
             "notes": "Subdivision (2) says that, subject to the declaration and other law, a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or other part of the condominium without the association's permission. That is the only statutory basis I found for association approval of exterior or architectural changes. It covers condominiums only, and it does not create an architectural review committee, design guidelines, or a review process. Tennessee has no general statute on architectural control for single-family HOAs or planned communities, so that authority comes from the recorded declaration or covenants. A secondary source says the same thing, and a Tennessee Homeowners Association Act bill (SB 405) was reported as not enacted. I could not retrieve the official Tennessee legislature or Tennessee Code Annotated (LexisNexis) page for this section. The pages I did retrieve are Justia, which is a code publisher, and a law-firm reproduction of the Act. I did not retrieve a page showing the Horizontal Property Act provisions that apply to pre-2009 condominiums.",
@@ -133,8 +133,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-303(c) (Tennessee Condominium Act of 2008)",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d04cf3f4d40772cedf5a91f1436d38fa381fc59eb84cf4fb11c82dba639fe08",
             "notes": "I retrieved this from Justia, a code publisher. I did not retrieve the official Tennessee site. Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails, except to the extent the declaration is inconsistent with the Condominium Act (parts 2-5 of ch. 27). This gives only part of the hierarchy: statute over declaration over bylaws. It says nothing about the rank of rules, and I found no Tennessee statute that does. Section 66-27-202 makes \u00a7 66-27-303 apply to condominiums created before 2009, but only for events after January 1, 2009. It does not override their existing documents. I found no general Tennessee statute setting this order for non-condominium HOAs. Those associations rely mainly on their own documents and the nonprofit corporation law.",
@@ -295,8 +295,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-402 (Tennessee Condominium Act of 2008 \u2013 Powers of unit owners' association)",
             "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
             "notes": "I could not retrieve an official Tennessee government or legislative page for this section. The URLs are code publishers (Justia, FindLaw) that reproduce it. The section lets a condominium association adopt and amend bylaws and rules, regulate use of the common elements, and levy reasonable fines for violations after notice and an opportunity to be heard. It also grants general powers: it can do anything legal entities of the same type may do, and anything necessary and proper for the governance and operation of the association. It applies only to condominiums. The search results suggest that single-family or planned-community HOAs and pre-2009 condominiums (the Horizontal Property Act) have no comparable statute, though I did not check that against official sources. I did not retrieve the text on uniform enforcement, open meetings, records access, or sign restrictions. Records access for condominiums appears to be in \u00a7 66-27-417, based on a secondary source.",
@@ -405,8 +405,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-502 (Tennessee Condominium Act of 2008), Responsibility to provide information. The section works with \u00a7 66-27-503, which lists the information to be provided.",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d50aca0f0bab26ef68e03f181b18c07b5b594717ac2d5b999eb2c97299cc623",
             "notes": "Justia and FindLaw are code publishers. I did not retrieve the official Tennessee site. Under \u00a7 66-27-502(a), on request from a unit owner, purchaser, or their lender, the condominium association must provide the \u00a7 66-27-503 information within 10 business days. The association may charge a reasonable fee, and the fee may be assessed against the unit if unpaid. \u00a7 66-27-503 lists the contents, including declaration documents, financial information, and declarant-control status. Related provision: \u00a7 66-27-415(h) requires a statement of unpaid assessments within 7 days of a written request. The scope is partial for three reasons. It covers condominiums only. It is request-triggered, not an automatic delivery before closing. I found no purchaser right-to-cancel provision in the pages I retrieved. I found no comparable statute for non-condominium HOAs. I did not retrieve \u00a7 66-27-503 in full, only its opening lines.",
@@ -547,8 +547,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-403 (Tennessee Condominium Act of 2008 \u2013 Board of directors and officers)",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "3e4394d5def1d0c83d4cca6e76668fba3fafbd7ca00268fca54162a16c283988",
             "notes": "This section applies only to condominium associations. Subsection (e) requires an elected board of at least three members, and a majority of them must be unit owners. Subsection (b) bars the board from determining director qualifications or terms on its own. That power sits with the unit owners, who exercise it through the bylaws (the search snippet of \u00a7 66-27-406 says the bylaws must provide for director qualifications and terms). The statute sets no felony bar, self-nomination rule, or term limit. I found no Tennessee statute on candidate eligibility for non-condominium HOAs. Those associations rely on their governing documents and the Nonprofit Corporation Act (Title 48, e.g., \u00a7 48-58-102 on director qualifications), which I did not retrieve in full.",
@@ -716,8 +716,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, association powers)",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "472e230fa42fffde600ee2a76aa7ef7b496bc7fb7ef2be960eb63f6bf037e72e",
             "notes": "The retrieved page is FindLaw's reproduction of the section. I did not retrieve a tn.gov or other official legislative page. Subsection (a)(11) lets the association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules. It sets no minimum notice period, hearing format, or written-decision requirement, so it covers only part of the topic. It applies to condominiums under the 2008 Act, and I did not find an equivalent statute for non-condominium HOAs. The Nonprofit Corporation Act, Tenn. Code Ann. \u00a7 48-56-302, requires fair procedures, including 15 days' written notice, before a member is expelled or suspended. It does not address fines, so I did not use it as the primary cite.",
@@ -843,8 +843,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, powers of unit owners' association). After notice and an opportunity to be heard, the association may levy reasonable fines for violations of the declaration, bylaws, and rules and regulations.",
             "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
             "notes": "I could not retrieve an official Tennessee legislative or government page, so the URLs are code publishers (Justia, FindLaw, LAWS.com). The pages I retrieved show only a 'reasonable' fines standard plus notice and hearing. They set no dollar cap, no per-day limit, and no required fine schedule. This applies only to condominiums, and the secondary sources I saw say it covers condos created on or after Jan. 1, 2009. I found no statute on fine amounts for single-family HOAs or planned communities. Section 66-27-415(a) makes fines enforceable as assessments with a lien. I read that only in a FindLaw snippet, not on a full page.",
@@ -939,8 +939,8 @@
         {
             "citation": "Tenn. Code Ann \u00a7 66-27-401",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "4c2d71d3aa2bed3e6d1f1a4acd841b5c0f30f129cf33a710a6a21003fe333f96",
             "notes": "Found by reading the whole document at communityassociations.law.",
@@ -1022,8 +1022,8 @@
         {
             "citation": "Tenn. Code Ann \u00a7 66-27-402",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "472e230fa42fffde600ee2a76aa7ef7b496bc7fb7ef2be960eb63f6bf037e72e",
             "notes": "Found by reading the whole document at communityassociations.law.",
@@ -1105,8 +1105,8 @@
         {
             "citation": "Tenn. Code Ann \u00a7 66-27-409",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "d0a9fd674dc3a2c9e4edf08c0ef8148843d491f8b66793dede80be0077763967",
             "notes": "Found by reading the whole document at communityassociations.law.",
@@ -1184,8 +1184,8 @@
         {
             "citation": "Tenn. Code Ann \u00a7 66-27-414",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "54cd60ad3bd1ce9992c65a0c8ae223c5472adb781bb261c4b00f24f1782686e4",
             "notes": "Found by reading the whole document at communityassociations.law.",
@@ -1329,8 +1329,8 @@
         {
             "citation": "Tenn. Code Ann \u00a7 66-27-417",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "fc430512bad3e70dd4a1c7df8147e5d05f2ec782e1b609a91b20091946807a2c",
             "notes": "Found by reading the whole document at communityassociations.law.",
@@ -1408,8 +1408,8 @@
         {
             "citation": "Tenn. Code Ann \u00a7 66-27-503",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "ec0c8e79d92b979909b6717e9854ab0eb46ee3486038d6b793c35116421aa457",
             "notes": "Found by reading the whole document at communityassociations.law.",
@@ -1487,8 +1487,8 @@
         {
             "citation": "Tenn. Code Ann. \u00a7 66-27-408 (Tennessee Condominium Act of 2008 \u2013 Meetings)",
             "url": "https://communityassociations.law/tennessee-condominium-act/",
-            "last_verified": "2026-10-02T21:21:42-07:00",
-            "last_change_check": "2026-10-02T21:21:42-07:00",
+            "last_verified": "2026-10-06T22:50:18-07:00",
+            "last_change_check": "2026-10-06T22:50:18-07:00",
             "last_verified_method": "ai",
             "content_hash": "9baccc2d68c44dec74c04cc2d7fc7afaeccdef8667bc3d5db81b3f0036fa8d8a",
             "notes": "I retrieved this section from Justia, a code publisher, because I did not retrieve the official Tennessee site. The section requires an association meeting at least once a year. It requires notice not less than 10 and not more than 60 days before any meeting, delivered by hand, mail, fax, electronically, or another means the declaration authorizes. The notice must state the time, place, method of attendance and agenda items. It does not set a separate election notice, a candidate nomination period, a ballot deadline or a candidate-list timeline. Any such steps would come from the bylaws or the Tennessee Nonprofit Corporation Act, which I did not retrieve. Section 66-27-403 covers board elections after declarant control ends but sets no notice timeline. The Condominium Act applies to condominiums, not to single-family HOAs. Secondary sources say such HOAs are not subject to a statutory election timeline, but I did not retrieve an official source for that.",
@@ -2108,7 +2108,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-02T21:14:29-07:00",
+        "checked_at": "2026-10-06T22:50:19-07:00",
         "healthy": true
     },
     "source_discovery": {
@@ -2117,6 +2117,76 @@
             "found": false,
             "host": "",
             "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "topic_basis": {
+        "architectural/approval_authority": {
+            "sources_signature": "dd9de1815580108eb617ffeaa6c341813077d1cd895d323ecb93fd044274f18c",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "1d32c717ae760c4c1a473d3c760cd21d40a4b1c3ed0623e91d23de4ceb6e1ca9",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "1d32c717ae760c4c1a473d3c760cd21d40a4b1c3ed0623e91d23de4ceb6e1ca9",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "1d32c717ae760c4c1a473d3c760cd21d40a4b1c3ed0623e91d23de4ceb6e1ca9",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "5e0732ccadbbfe9eab1140a8fb5dac10c0b176f33797d9f96f1b11e4b82e8d54",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "052fb9f467e806c8aeaa5b06b045e37ea8a9e3fa36f34b4ebb6bcc12f2ad80b8",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "corp_structure/quasi_government": {
+            "sources_signature": "74f8424f711b7c2f4e03709f66c4df2718ef22bb5c58acfa8029a9d873e38e19",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "5cf47f4bc2c2663c44901f64de78c92a05b49928b992b68ac136ffb493a32863",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "26ea371a82084667c8f59c1746c28e242ac2946f3305410e7b663ad1491bb42c",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "8a14e4fe0ff056b202a827872f114bf99c22a74262fe22260e6e2ec24539ae81",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "39f0476a5eae2a9f92caad4a7a5a692e4b8bc628f88694acc5940b2a17a9c252",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "795bf79d81268dba3e5b473f368e03164cfb23552fc7f28efd04bd4c1ca31451",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "32c5ebf938fd241ffe6648845c8afd86d6f6de3bab870aaaa4f650815389aa83",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "b29b0c01c0884a9aff362ace5b3435f9c7ce13c26b95f6736d368d8127615cb1",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "6f6716ce5460d310bda626c3b6bd516b70a5fced79a6a1c2e7bd1e9e080115cc",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "8a14e4fe0ff056b202a827872f114bf99c22a74262fe22260e6e2ec24539ae81",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "c666bdb14d41f70601d9f04051d91d207c9634acefb335577948555f21a009a3",
+            "recorded_at": "2026-10-06T22:50:21-07:00"
         }
     }
 }

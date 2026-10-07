@@ -1,18 +1,18 @@
 {
     "value": {
-        "saved_at": "2026-10-06T18:14:02.105Z",
-        "jurisdiction_count": 1,
+        "saved_at": "2026-10-07T05:58:58.737Z",
+        "jurisdiction_count": 23,
         "topic_count": 0,
         "summary": {
-            "requested": 35,
-            "admitted": 1,
+            "requested": 805,
+            "admitted": 0,
             "needs_review": 0,
             "blocked": 0,
-            "no_authority_found": 0,
+            "no_authority_found": 1,
             "request_errors": 0,
-            "skipped_already_reliable": 4,
-            "skipped_recently_searched": 30
+            "skipped_already_reliable": 701,
+            "skipped_recently_searched": 558
         }
     },
-    "updated_at": "2026-10-06T11:14:02-07:00"
+    "updated_at": "2026-10-06T22:58:58-07:00"
 }

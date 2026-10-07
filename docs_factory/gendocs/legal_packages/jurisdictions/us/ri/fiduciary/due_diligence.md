@@ -1,0 +1,7 @@
+Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives.
+
+Scale the effort to the stakes. A routine landscaping contract needs less than a roof replacement, an insurance placement, or a construction-defect claim. Significant decisions ordinarily call for competitive proposals, a written scope, and an opinion from someone qualified on technical or legal questions.
+
+{ifThenElse(incorporated, "Under R.I. Gen. Laws § 7-6-22(c)–(d), we may rely on officers, employees, and board committees we reasonably believe competent. We may also rely on counsel, accountants, and other professionals within their expertise, but not when we know something that makes that reliance unwarranted.", "Rhode Island's nonprofit corporation statute (R.I. Gen. Laws § 7-6-22) offers a sound model. We rely on officers, committees, and professionals we reasonably believe competent, but not when we know something that makes reliance unwarranted.")} Frame each question clearly enough to get a usable answer.
+
+Record the information before the board, the alternatives weighed, and the reasons for our choice. Confirm any bidding requirements in our {docs_abbrev}.

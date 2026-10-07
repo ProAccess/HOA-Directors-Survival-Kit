@@ -1,0 +1,9 @@
+The duty of loyalty means putting the association's interests ahead of our own. It applies to every director, including those whose motives are beyond question.
+
+Conflicts arise often. Examples include a director whose company bids on our work, whose relative seeks a contract, who has a claim against the association, or whose own {dwelling_type} is affected differently by a proposed rule. Interests can also be indirect, as when the other party is an entity in which the director has a material interest, is a general partner, or serves as a director, officer, or trustee.
+
+{ifThenElse(incorporated, "Under Wyo. Stat. § 17-19-831, a conflict-of-interest transaction is not voidable if it was fair when made or was properly approved. For a mutual benefit corporation, approval requires disclosing the material facts and the director's interest either to the board, which approves by a majority of disinterested directors, or to the members, who approve it. A single director can never approve such a transaction.", "Although Wyo. Stat. § 17-19-831 governs only nonprofit corporations, its approach is sound practice for us. Disclose the material facts and the director's interest, then approve only by a majority of disinterested directors, never by a single director.")}
+
+The interested director should abstain, and the minutes should record the disclosure, abstention, and vote. We also follow any added requirements in our governing documents or board resolutions.
+
+Confidential information learned as a director is not ours to use or repeat. Association funds and property serve association purposes only.

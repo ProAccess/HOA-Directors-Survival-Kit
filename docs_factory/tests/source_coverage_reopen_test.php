@@ -81,5 +81,15 @@ $reopened = sourceDiscoveryReopenAfterRemoval([$src('one', ['a/b', 'c/d'])], [$s
 $check('unticking a topic on a source that stays reopens that topic', $reopened === ['a/b'], json_encode($reopened));
 $check('the topic still ticked stays settled', strtotime($status['c/d']['recheck_after']) > time());
 
+echo "3: what counts as a subject with a source\n";
+$linked = sourceLinkedTopics(['sources' => [
+    ['topic_keys' => ['a/b', 'c/d'], 'admission_status' => 'admitted', 'topic_discovery' => ['c/d' => ['governs_topic' => 'no']]],
+    ['topic_keys' => ['e/f'], 'admission_status' => 'rejected'],
+    ['topic_keys' => ['g/h'], 'admission_status' => ''],
+]]);
+$check('an active source links its subject', isset($linked['a/b']) && isset($linked['g/h']));
+$check('a rejected source does not', !isset($linked['e/f']));
+$check('a source that says it does not govern the subject does not', !isset($linked['c/d']));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

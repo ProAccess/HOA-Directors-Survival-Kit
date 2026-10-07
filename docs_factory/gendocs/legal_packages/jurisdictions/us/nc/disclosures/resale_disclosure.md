@@ -1,13 +1,25 @@
-When one of our owners sells, the buyer and the closing attorney will look to us for an accurate picture of the financial obligations that come with the {dwelling_type}. North Carolina law sets firm rules for the most important piece, the statement of unpaid assessments. Everything else we provide should be just as reliable.
+When one of our owners sells, the buyer and the closing attorney will look to us for an accurate picture of the financial obligations that come with the {dwelling_type}. Every figure and document we provide should be reliable, timely, and consistent with our records.
 
-*The required statement.* When an owner or the owner's authorized agent, such as a closing attorney, makes a written request, we must provide a statement of the unpaid assessments and other charges against that {dwelling_type}. We must deliver it within 10 business days after we receive the request (G.S. {ifThenElse(hasText(assn_type, "condo"), "47C-3-118(b)", "47F-3-118(b)")}).
+{ifThen(hasText(assn_type, "condo"), "*Seller's disclosure.* Because ours is a condominium, North Carolina law requires the selling owner to give the prospective buyer, before conveyance, a statement of the monthly common expense assessment and any other fees payable by unit owners. This rule does not apply when the sale requires a public offering statement or is otherwise exempt under G.S. 47C-4-101(b) (G.S. 47C-4-109). The duty belongs to the seller, but sellers usually get these figures from us, so we keep current assessment and fee information ready to share. ")}*Statement of unpaid assessments.* Closing attorneys routinely ask for a written statement of the unpaid assessments and other charges against the {dwelling_type}. North Carolina law addresses these statements, including delivery deadlines and limits on the fees we or our manager may charge. Before we set a response time or fee, we confirm the current requirements with counsel.
 
-The statement is *binding* on our association, our board, and every owner. That means we are held to the figures we state, even if we later find an error. Treat every request as a deadline item, not routine correspondence.
+As best practice, we treat every request as a deadline item rather than routine correspondence, and we aim to respond within 10 business days or sooner. Buyers, lenders, and title insurers rely on the figures we state, and an error can be difficult or impossible to correct after closing. Any fee our management company charges on our behalf should match what the law allows and what our management contract states.
 
-*Fees.* We, our manager, or our agents may charge a reasonable fee for the statement. The fee may not exceed $200 per statement or request. We may add an expedite fee of up to $100 only if the request arrives within 48 hours of closing. Any fee our management company charges on our behalf must stay within these caps, so confirm that the management contract reflects them.
+*Other documents.* Buyers and closing attorneys commonly ask for more than the assessment statement. Typical requests include:
 
-{ifThen(hasText(assn_type, "condo"), "*Seller's disclosure.* Because ours is a condominium, the selling owner must give the prospective buyer, before conveyance, a statement of the monthly common expense assessment and any other fees owners pay. This applies unless the sale requires a public offering statement or is otherwise exempt (G.S. 47C-4-109). The duty belongs to the seller, but sellers usually get these figures from us, so keep current assessment and fee information ready to share. ")}*Other documents.* Buyers and closing attorneys commonly ask for more than the required statement. Typical requests include our {docs_name}, bylaws, and rules; the current budget; the most recent annual income and expense statement and balance sheet; reserve information; an insurance summary; any approved assessment increase or special assessment; open violations on the {dwelling_type}; and pending litigation. Providing these promptly is good practice. Before responding, confirm with counsel which items our {docs_name} or the purchase contract actually require.
+- Our {docs_name}, bylaws, and rules
+- The current budget and most recent annual financial statements
+- Reserve information and an insurance summary
+- Any approved assessment increase or special assessment
+- Open violations on the {dwelling_type}
+- Pending litigation
 
-*Accuracy.* The law already requires us to make an annual income and expense statement and balance sheet available to all owners at no charge within 75 days after the fiscal year ends. Anything we release at resale should match those records. Before each release, verify the assessment balance, late charges, and violation entries against current records.
+Providing these promptly is good practice. Before responding, we confirm with counsel which items our {docs_name} or the purchase contract actually require.
 
-*Make it repeatable.* Name one designated recipient for requests and date-stamp each request on arrival. Keep a log of what was delivered, to whom, and when. Maintain a standing document set, and refresh it whenever the budget, rules, fees, or insurance change. Consult counsel before responding when litigation is pending or a violation is unresolved.
+*Accuracy.* Anything we release at resale should match our annual financial statements and current ledger. Before each release, we verify the assessment balance, late charges, and violation entries against current records.
+
+*Make it repeatable.*
+
+- Name one designated recipient for requests, and date-stamp each request on arrival.
+- Keep a log of what was delivered, to whom, and when.
+- Maintain a standing document set, and refresh it whenever the budget, rules, fees, or insurance change.
+- Consult counsel before responding when litigation is pending or a violation is unresolved.

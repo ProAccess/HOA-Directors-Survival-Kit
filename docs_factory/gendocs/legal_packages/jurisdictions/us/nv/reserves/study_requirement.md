@@ -1,11 +1,33 @@
-A reserve study inventories the major components of the common elements ours is obligated to repair, replace, and restore, estimates their remaining useful life and cost, and models the contributions needed to fund them. Under NRS Chapter 116 it is not optional paperwork — it is the analytical foundation for both our budget and our owner disclosures.
+A reserve study inventories the major components ours must maintain, repair, replace, or restore. It estimates their remaining useful life and cost, and models the contributions needed to fund them. Under NRS 116.31152 it is not optional paperwork. It is the analytical foundation for our reserve budget.
 
-Nevada sets the cycle. Our executive board must cause a study of the reserves to be conducted at least once every five years, review the results of that study at least annually to determine whether reserves are sufficient, and make the adjustments it considers necessary to maintain adequate funding (NRS 116.31152). The annual budget itself must provide funding for the reserves required to repair, replace, and restore major components (NRS 116.3115). Because reserve money is set aside for those obligations, any proposal to spend it on ordinary operating costs should be run past counsel before it reaches a vote.
+Nevada sets the cycle. Our executive board must:
+- cause a study of the reserves to be conducted at least once every five years;
+- review the study's results at least annually to determine whether our reserves are sufficient; and
+- at least annually, make any adjustments to our funding plan the board deems necessary to provide adequate funding.
 
-Content and preparer both matter. The study should rest on an inspection of the major components and should state remaining useful life, estimated replacement cost, the reserves needed, and a plan for funding them — including the funding goal it assumes. Whether we target baseline funding (keeping the balance above zero), threshold funding (holding a set floor), or full funding (matching accumulated deterioration), that choice drives the contribution figure and belongs in our budget discussion along with the percent-funded measure. Engage a preparer qualified by training and experience to assess both condition and cost.
+The study must cover the major components of the common elements and any other portion of the community we are obligated to maintain, repair, replace, or restore. Scope should track what {docs_abbrev} actually make us responsible for, which is not always what members assume.
 
-Scope should track what {docs_abbrev} and NRS 116 make us responsible for, which is not always what members assume. Refresh the assumptions after a major repair, a casualty loss, a significant cost shift, or the discovery of an unanticipated component condition, rather than waiting out the five-year clock.
+The statute also sets the minimum contents. The study must include:
+- a summary of an inspection of those components;
+- an identification of components with a remaining useful life of less than 30 years;
+- an estimate of the remaining useful life of each of those components;
+- an estimate of each component's cost of maintenance, repair, replacement, or restoration during and at the end of its useful life; and
+- an estimate of the total annual assessment needed to cover those costs after subtracting our reserves as of the study date, plus an estimate of the funding plan needed for adequate reserves.
 
-Then close the loop with owners. Our annual budget summary must include the reserve information NRS 116.31151 requires, including current replacement cost and remaining useful life of major components, accumulated and required reserves, the budgeted contribution, the results of the most recent study, and whether we anticipate a special assessment. The same figures flow into resale disclosures under NRS 116.4109, so the budget, the study, and what a buyer receives should all say the same thing.
+As a best practice, ask the preparer to state the funding goal the plan assumes. The options are baseline (keeping the balance above zero), threshold (holding a set floor), or full funding (matching accumulated deterioration). That choice drives the contribution figure and belongs in our budget discussion.
 
-Review reserve account reconciliations at our regular board reviews (NRS 116.31083), and record in the minutes the study we received, who prepared it, and the funding decision we based on it.
+The preparer matters. {ifThenElse(num_homes <= 20, "Because we have 20 or fewer units, NRS 116.31152 lets the board use any person it deems qualified if our community is also located in a county with a population under 55,000. Otherwise, the study must be conducted by a person holding a permit issued under NRS chapter 116A, so confirm which rule applies before engaging anyone.", "NRS 116.31152 requires the study to be conducted by a person holding a permit issued under NRS chapter 116A, so verify the preparer's permit before signing the engagement.")}
+
+Once the board adopts the study's results, calendar the next deadline. We must submit a summary of the study to the Division no later than 45 days after adoption.
+
+Reserve funds are for maintaining major components, not day-to-day upkeep. Any proposal to spend them on ordinary operating costs should be run past counsel before it reaches a vote.
+
+Don't wait out the five-year clock when circumstances change. As a best practice, refresh the study's assumptions after any of these events:
+- a major repair
+- a casualty loss
+- a significant cost shift
+- the discovery of an unexpected component condition
+
+Then carry the results into the budget. Our reserve budget should estimate the reserve funds needed in the coming fiscal year to complete scheduled maintenance, repairs, replacements, and restorations. If the projected year-end balance falls short of adequate funding, the budget should explain why and how the board proposes to close the gap. Keep the study, the budget, and the reserve information owners and buyers receive consistent with one another.
+
+Finally, record in the minutes the study we received, who prepared it, the date we adopted its results, when we filed the summary with the Division, and the funding decision we based on it.

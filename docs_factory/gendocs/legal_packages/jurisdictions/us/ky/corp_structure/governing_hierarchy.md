@@ -1,0 +1,3 @@
+Authority runs in this order of precedence: applicable {state} law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, and our operating rules. A lower provision cannot override a higher one.{ifThen(hasText(assn_type, "ondo"), " The Kentucky Condominium Act cannot be varied by agreement except where it expressly allows (KRS 381.9107), and the declaration prevails over conflicting bylaws unless it is inconsistent with the Act (KRS 381.9129(3)).")}
+
+We cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our {docs_name}, we need an amendment approved by the owner vote our documents require. Rules fill gaps and add procedure. They cannot rewrite covenants.

@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/ok",
     "jurisdiction_label": "United States \u2014 Oklahoma",
-    "version": "0.2",
+    "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-04T13:52:56-07:00",
+    "last_verified": "2026-10-06T21:22:58-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Okla. Stat. tit. 60, \u00a7 508 (Unit Ownership Estate Act) \u2013 Strict Compliance With Rules and Bylaws by Unit Owners",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
             "notes": "Oklahoma has no codified provision setting a full priority order of statutes, declaration, bylaws and rules. Section 508 applies to condominiums only. It requires each unit owner to comply strictly with the bylaws, the administrative rules adopted under them, and the covenants, conditions and restrictions in the declaration or deed. It does not say which document controls in a conflict. The search snippet shows that \u00a760-520(g) requires bylaw amendments to be set out in a recorded amended declaration. Searches also turned up bills from 2002 and 2004 (HB2407, HB1668) with a 'declaration prevails over bylaws' rule. Those are only bills, and I did not find them in the codified Real Estate Development Act (60 O.S. \u00a7\u00a7851-858). I did not retrieve the text of the REDA sections. This is based on search snippets, not a full read of the OSCN page.",
@@ -48,7 +48,16 @@
                         "excerpt_chars": 3996,
                         "excerpt_opening": "508(e) of the Code by executing a written amendment to the trust and Oklahoma Statutes - Title 60. Property Page 47 filing a duplicate original of such amendment with the Secretary of State of the State of Oklahoma. C. The trustee of any trust described in subsection A hereof, with the consent of the trustor, if then living and competent to give consent, may, without judicial proceedings, amend su",
                         "topic_match": "no",
-                        "topic_match_reason": "The fetched text concerns trust amendments and articles of incorporation (Okla. Stat. tit. 60, \u00a7\u00a7 174.1-174.2, referencing federal Code section 508(e)). It says nothing about the Unit Ownership Estate Act or a priority order among statutes, CC&Rs, bylaws and rules."
+                        "topic_match_reason": "The fetched text concerns trust amendments and articles of incorporation (Okla. Stat. tit. 60, \u00a7\u00a7 174.1-174.2, referencing federal Code section 508(e)). It says nothing about the Unit Ownership Estate Act or a priority order among statutes, CC&Rs, bylaws and rules.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00",
+                        "change": {
+                            "detected_at": "2026-10-07T13:38:48-07:00",
+                            "baseline_content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+                            "current_content_hash": "e9a588a5bf04a8b6f080a74993742890b2a55aa51a94cf471e7e125ca1a5859a",
+                            "words_added": 406,
+                            "words_removed": 410,
+                            "current_excerpt_opening": "\u00a760-508. Strict compliance with rules and bylaws by unit owners. Each unit owner shall comply strictly with the bylaws and with the administrative rules and regulations adopted pursuant thereto, Oklahoma Statutes - Title 60. Property Page 185 as either of the same may be lawfully amended from time to time, and with the covenants, conditions and restrictions set forth in the declaration or in the d"
+                        }
                     },
                     "candidates": [
                         {
@@ -133,17 +142,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-03T15:28:43-07:00",
-            "link_content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
+            "link_content_hash": "e9a588a5bf04a8b6f080a74993742890b2a55aa51a94cf471e7e125ca1a5859a",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:28:43-07:00"
+                    "checked_at": "2026-10-07T13:38:49-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -167,8 +174,8 @@
         {
             "citation": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
             "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
             "notes": "I found no Oklahoma statute requiring an association resale certificate, statement of unpaid assessments, or purchaser cancellation right on resale. The closest provision is \u00a7 60-857 in the Real Estate Development Act. It makes the title company closing a sale give the buyer a copy of the development's recorded covenants and restrictions. The retrieved search result for the official Title 60 PDF only showed the \u00a7 857 index entry and heading, not the full text. Secondary sources, which I did not cite as the source, describe the requirement as at or before closing. An Oklahoma Bar Association page says a 2018 amendment capped the fee at $25. Oklahoma Condominium (Unit Ownership Estate Act) \u00a7 60-524 only covers assessment liens being paid from sale proceeds. HB2800 (2025) would add a good-standing letter and document timing rules, but I did not confirm it was enacted, and it is not law of record.",
@@ -205,7 +212,8 @@
                         "excerpt_chars": 765,
                         "excerpt_opening": "Section 857. A copy Copies or a certified copy copies of all 2 the recorded covenants and restrictions of a real estate development 3 along with any addendums to these documents shall be provided by the 4 title company closing the sale to the buyer of property in the real 5 estate development as a part of the closing of the real estate sale. 6 The buyer may be charged no more than Twenty-five Doll",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section requires the closing title company to give the buyer copies of the recorded covenants and restrictions, with any addendums, as part of the closing of a sale in a real estate development. That is a document required at resale, so it fits the topic."
+                        "topic_match_reason": "The fetched section requires the closing title company to give the buyer copies of the recorded covenants and restrictions, with any addendums, as part of the closing of a sale in a real estate development. That is a document required at resale, so it fits the topic.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": [
                         {
@@ -255,17 +263,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-03T15:29:30-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
             "link_url_status": {
                 "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-03T15:29:30-07:00"
+                    "checked_at": "2026-10-07T13:38:50-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -289,8 +295,8 @@
         {
             "citation": "Okla. Stat. tit. 18, \u00a7 1027(E) (Oklahoma General Corporation Act, which governs incorporated HOAs)",
             "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696",
             "notes": "The pages I retrieved show no Oklahoma statute that sets an express 'ordinarily prudent person' duty-of-care standard for nonprofit or HOA directors. The closest provision is \u00a7 1027(E). It says a director or committee member is fully protected when relying in good faith on corporate records and on information or reports from officers, employees, committees or others. That covers the reliance part of a standard of care only. A search result from the Independent Sector state profile says Oklahoma directors have a duty of loyalty. It does not state a codified duty-of-care formulation. The ordinarily-prudent-person language I found is in 18 O.S. \u00a7 2016, which applies to LLC managers, and in North Carolina's statute, so neither applies here. The oscn.net page is the Oklahoma Supreme Court Network's codification, and the OSCN snippet shows 'OSCN 2026'. The Justia 2025 page is a code-publisher copy. I did not retrieve the official oklegislature.gov section page. I only saw its full Title 18 PDF and bills, so I did not cite them as the law of record. Any broader duty-of-care standard would be common law or come from the association's governing documents. I could not verify that from the pages retrieved.",
@@ -327,7 +333,8 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Section 1027. BOARD OF DIRECTORS; POWERS; NUMBER; QUALIFICATIONS; TERMS AND QUORUM; COMMITTEES; CLASSES OF DIRECTORS; NOT FOR PROFIT CORPORATIONS; RELIANCE UPON BOOKS; ACTION WITHOUT MEETING; ETC. A. The business and affairs of every corporation organized in accordance with the provisions of the Oklahoma General Corporation Act shall be managed by or under the direction of a board of Req. No. 713 ",
                         "topic_match": "uncertain",
-                        "topic_match_reason": ""
+                        "topic_match_reason": "",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": [
                         {
@@ -384,17 +391,15 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T11:33:01-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696",
             "link_url_status": {
                 "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T11:33:01-07:00"
+                    "checked_at": "2026-10-07T13:38:51-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -418,8 +423,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1056",
             "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8",
             "notes": "Found by reading the whole document at oklegislature.gov.",
@@ -455,24 +460,23 @@
                         "excerpt_chars": 4000,
                         "excerpt_opening": "Section 1056. MEETINGS OF SHAREHOLDERS Req. No. 713 Page 28 A. 1. Meetings of shareholders may be held at such place, either within or without this state, as may be designated by or in the manner provided for in the certificate of incorporation or bylaws or, if not so designated, at the registered office of the corporation in this state as determined by the board of directors. If, pursuant to this",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section (18 O.S. \u00a7 1056) expressly authorizes shareholder meetings held solely by remote communication and remote participation and voting, with verification and participation safeguards. This addresses virtual/hybrid meeting authority, though it is the general corporation act, not an HO"
+                        "topic_match_reason": "The fetched section (18 O.S. \u00a7 1056) expressly authorizes shareholder meetings held solely by remote communication and remote participation and voting, with verification and participation safeguards. This addresses virtual/hybrid meeting authority, though it is the general corporation act, not an HO",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:38:52-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8",
             "link_url_status": {
                 "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:38:52-07:00"
+                    "checked_at": "2026-10-07T13:38:51-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -496,8 +500,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1060",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "047d8491c74465dc95bb7abe6bf88befc00968d1d8736aa59406bf2b61f1f8e9",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -533,24 +537,23 @@
                         "excerpt_chars": 3998,
                         "excerpt_opening": "\u00a718-1060. Voting rights of members of nonstock corporations Quorum - Proxies. VOTING RIGHTS OF MEMBERS OF NONSTOCK CORPORATIONS; QUORUM; PROXIES A. The provisions of Sections 1056 through 1059 and 1061 of this title shall not apply to nonstock corporations, except that subsections A and D of Section 1056 and subsections C, D and E of Section 1057 of this title shall apply to nonstock corporations,",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 1060 sets quorum (default one-third of members) and voting thresholds for member meetings and elections of the governing body in nonstock corporations, which covers HOAs organized as such, and directly addresses quorum for director elections and owner votes."
+                        "topic_match_reason": "Section 1060 sets quorum (default one-third of members) and voting thresholds for member meetings and elections of the governing body in nonstock corporations, which covers HOAs organized as such, and directly addresses quorum for director elections and owner votes.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:53-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "047d8491c74465dc95bb7abe6bf88befc00968d1d8736aa59406bf2b61f1f8e9",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:53-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -574,8 +577,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1061",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "a94b7ae1754b960624e811adadf0b72193bb30e37cf3c5bd9e5bc6f3d40ae617",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -611,24 +614,23 @@
                         "excerpt_chars": 3995,
                         "excerpt_opening": "\u00a718-1061. Quorum and required vote for stock corporations. QUORUM AND REQUIRED VOTE FOR STOCK CORPORATIONS Subject to the provisions of the Oklahoma General Corporation Act, in respect of the vote that shall be required for a specified action, the certificate of incorporation or bylaws of any corporation authorized to issue stock may specify the number of shares and/or the amount of other securiti",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section sets quorum (default majority, minimum one-third) and required vote rules for shareholder meetings, including director elections by plurality. This directly addresses quorum thresholds for director elections and owner votes, though it applies to stock corporations rather than HOA"
+                        "topic_match_reason": "The fetched section sets quorum (default majority, minimum one-third) and required vote rules for shareholder meetings, including director elections by plurality. This directly addresses quorum thresholds for director elections and owner votes, though it applies to stock corporations rather than HOA",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:53-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "a94b7ae1754b960624e811adadf0b72193bb30e37cf3c5bd9e5bc6f3d40ae617",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:53-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -652,8 +654,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1031",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "767150b273971f43f41327a27ec4d337db93a14f9ed26be957280299f9f4ec66",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -689,24 +691,23 @@
                         "excerpt_chars": 3999,
                         "excerpt_opening": "\u00a718-1031. Indemnification of officers, directors, employees and agents - Insurance. INDEMNIFICATION OF OFFICERS, DIRECTORS, EMPLOYEES AND AGENTS; INSURANCE A. A corporation shall have power to indemnify any person who was or is a party or is threatened to be made a party to any threatened, pending, or completed action, suit, or proceeding, whether civil, criminal, administrative, or investigative,",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section covers corporate indemnification of directors and officers and the authority to purchase insurance. Both bear on personal liability exposure and D&O insurance context for HOA governance, although it is the general corporation statute and not HOA-specific."
+                        "topic_match_reason": "The section covers corporate indemnification of directors and officers and the authority to purchase insurance. Both bear on personal liability exposure and D&O insurance context for HOA governance, although it is the general corporation statute and not HOA-specific.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:53-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "767150b273971f43f41327a27ec4d337db93a14f9ed26be957280299f9f4ec66",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:53-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -730,8 +731,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1124",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "fe3927f90f786a29f84830fc616a5fb4676a6218ee5cb0dfc6e485cab9dc7045",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -767,24 +768,23 @@
                         "excerpt_chars": 3990,
                         "excerpt_opening": "\u00a718-1124. Actions Against Officers, Directors or Shareholders to Enforce Liability of Corporation - Unsatisfied Judgment Against Corporation. ACTIONS AGAINST OFFICERS, DIRECTORS OR SHAREHOLDERS TO ENFORCE LIABILITY OF CORPORATION; UNSATISFIED JUDGMENT AGAINST CORPORATION A. When the officers, directors or shareholders of any corporation shall be liable by the provisions of the Oklahoma General Cor",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section covers when officers, directors, or shareholders can be held personally liable for corporate debts and the procedural prerequisite of an unsatisfied judgment. This addresses personal liability exposure, though it does not mention D&O insurance."
+                        "topic_match_reason": "The section covers when officers, directors, or shareholders can be held personally liable for corporate debts and the procedural prerequisite of an unsatisfied judgment. This addresses personal liability exposure, though it does not mention D&O insurance.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:54-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "fe3927f90f786a29f84830fc616a5fb4676a6218ee5cb0dfc6e485cab9dc7045",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:54-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -808,8 +808,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1005",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "dfae4006758240dcf370090b6770f1e74c0036caa8eab35c2f7723838901a632",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -845,24 +845,23 @@
                         "excerpt_chars": 3941,
                         "excerpt_opening": "\u00a718-1005. Incorporators - How Corporation Formed - Purposes. INCORPORATORS; HOW CORPORATION FORMED; PURPOSES A. Any person, partnership, association or corporation, singly or jointly with others, and without regard to his or their residence, domicile or state of incorporation, may incorporate or organize a corporation pursuant to the provisions of the Oklahoma General Corporation Act by filing wit",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 1005 of the Oklahoma General Corporation Act covers how a corporation is formed and its permitted purposes. It also requires at least three incorporators to form a not for profit corporation. That bears directly on entity type classification, though it does not address HOA-specific or mutual"
+                        "topic_match_reason": "Section 1005 of the Oklahoma General Corporation Act covers how a corporation is formed and its permitted purposes. It also requires at least three incorporators to form a not for profit corporation. That bears directly on entity type classification, though it does not address HOA-specific or mutual",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:54-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "dfae4006758240dcf370090b6770f1e74c0036caa8eab35c2f7723838901a632",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:54-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -886,8 +885,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1030",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "a89fde28d7a0c4a6f807a12fcf5468e994c28ba379fb2da18ce88c610e862c67",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -923,24 +922,23 @@
                         "excerpt_chars": 3997,
                         "excerpt_opening": "\u00a718-1030. Interested Directors - Quorum. INTERESTED DIRECTORS; QUORUM A. No contract or transaction between a corporation and one or more of its directors or officers, or between a corporation and any other corporation, partnership, association, or other organization Oklahoma Statutes - Title 18. Corporations Page 341 in which one or more of its directors or officers are directors or officers, or ",
                         "topic_match": "yes",
-                        "topic_match_reason": "Okla. Stat. tit. 18 \u00a7 1030 governs interested-director contracts and transactions, including disclosure, disinterested approval, and fairness requirements. This is the conflict-of-interest and self-dealing framework that the duty of loyalty topic covers."
+                        "topic_match_reason": "Okla. Stat. tit. 18 \u00a7 1030 governs interested-director contracts and transactions, including disclosure, disinterested approval, and fairness requirements. This is the conflict-of-interest and self-dealing framework that the duty of loyalty topic covers.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:54-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "a89fde28d7a0c4a6f807a12fcf5468e994c28ba379fb2da18ce88c610e862c67",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:54-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -964,8 +962,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1075.1",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "cdec4cb0a77d2b307bab16aaa774030ab1a324f042e411e4a9650a738b8520c5",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1001,24 +999,23 @@
                         "excerpt_chars": 3992,
                         "excerpt_opening": "\u00a718-1075.1. Voting procedures and inspectors of elections. VOTING PROCEDURES AND INSPECTORS OF ELECTIONS A. The corporation shall, in advance of any meeting of shareholders, appoint one or more inspectors to act at the meeting and make a written report thereof. The corporation may designate one or more persons as alternate inspectors to replace any inspector who fails to act. If no inspector or al",
                         "topic_match": "yes",
-                        "topic_match_reason": "The fetched section covers appointment, oath, qualifications, and duties of inspectors of elections at shareholder meetings, which directly addresses the inspector of elections role. It is the general corporation statute rather than HOA-specific, and subsection E limits its application for some corp"
+                        "topic_match_reason": "The fetched section covers appointment, oath, qualifications, and duties of inspectors of elections at shareholder meetings, which directly addresses the inspector of elections role. It is the general corporation statute rather than HOA-specific, and subsection E limits its application for some corp",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:50:54-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "cdec4cb0a77d2b307bab16aaa774030ab1a324f042e411e4a9650a738b8520c5",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:50:54-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1042,8 +1039,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 512",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "3fba6428afacce325c972cfb9add9bddd08651534c9dd87c4259599b81c74b4e",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1079,24 +1076,23 @@
                         "excerpt_chars": 3995,
                         "excerpt_opening": "\u00a760-512. Expense of administration and repair of common elements Pro rata share - Exemptions. (a) Except as provided in subsection (b) of this section the unit owners are bound to contribute pro rata, in the percentages computed according to Section 505 of this title, toward the expenses of administration and of maintenance and repair of the general commom elements and, in proper cases, of the lim",
                         "topic_match": "yes",
-                        "topic_match_reason": "The section sets out unit owners' obligation to pay pro rata shares of common expenses (assessments), their purpose, and exemptions. It does not address notice requirements, but it does cover the general purpose and basis of assessments."
+                        "topic_match_reason": "The section sets out unit owners' obligation to pay pro rata shares of common expenses (assessments), their purpose, and exemptions. It does not address notice requirements, but it does cover the general purpose and basis of assessments.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:52:56-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "3fba6428afacce325c972cfb9add9bddd08651534c9dd87c4259599b81c74b4e",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:52:56-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1120,8 +1116,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 852",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "668bbdef4d7902495533c3fbeea07fb614bb0eb59eb60b2d321d64a490b329cb",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1157,24 +1153,23 @@
                         "excerpt_chars": 3988,
                         "excerpt_opening": "\u00a760-852. Owners association. A. An \"owners association\" may be formed by the owner or owners of real estate development for the purpose of: 1. providing management, maintenance, preservation and control of commonly owned areas or any portion of or interest in them, and/or 2. enforcing all mutual, common or reciprocal interests in or restrictions upon all or portions of such separately owned lots, ",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 852 authorizes an owners association to levy assessments that can become liens, and it requires written notice to homeowners about restrictions, rules and financial liability before a lien or foreclosure. This covers the purpose of assessments and a notice requirement, though it is not a det"
+                        "topic_match_reason": "Section 852 authorizes an owners association to levy assessments that can become liens, and it requires written notice to homeowners about restrictions, rules and financial liability before a lien or foreclosure. This covers the purpose of assessments and a notice requirement, though it is not a det",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:52:56-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "668bbdef4d7902495533c3fbeea07fb614bb0eb59eb60b2d321d64a490b329cb",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:52:56-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1198,8 +1193,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 520",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "8848edc8fb88b28fd8dbec962d53344048589a2754c3b9b096727adf4e820e2f",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1235,24 +1230,23 @@
                         "excerpt_chars": 3991,
                         "excerpt_opening": "\u00a760-520. Necessary contents of bylaws. The bylaws must necessarily provide for at least the following:(a) Form o manner of removal and, where proper, the compensation therefor. (b) Method calling or summoning the unit owners to assemble; that a majority of unit owners, as defined in Section 3(n) of this act, is required to adopt decisions; who is to preside over the meeting and who will keep the m",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 520 requires bylaws to specify who will keep the minute book in which meeting resolutions are recorded. This addresses minutes recording, though it does not address owner access or availability of the minutes."
+                        "topic_match_reason": "Section 520 requires bylaws to specify who will keep the minute book in which meeting resolutions are recorded. This addresses minutes recording, though it does not address owner access or availability of the minutes.",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:52:56-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "8848edc8fb88b28fd8dbec962d53344048589a2754c3b9b096727adf4e820e2f",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:52:56-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1276,8 +1270,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 521",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-04T17:49:21-07:00",
-            "last_change_check": "2026-10-04T17:49:21-07:00",
+            "last_verified": "2026-10-07T13:38:53-07:00",
+            "last_change_check": "2026-10-07T13:38:53-07:00",
             "last_verified_method": "ai",
             "content_hash": "0e4cff6bec1551874e89df4595299fd1d09b75f3e42d4123eebd9c00e27cd6b9",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1313,24 +1307,23 @@
                         "excerpt_chars": 3993,
                         "excerpt_opening": "\u00a760-521. Maintenance and examination of books and receipts of expenditures. The administrator, or the board of administration, or other form of administration specified in the bylaws, shall keep a book with a detailed account, in chronological order, of the receipts and expenditures affecting the common elements specifying and itemizing the maintenance and repair expenses of the common elements an",
                         "topic_match": "yes",
-                        "topic_match_reason": "Section 521 of the Oklahoma Unit Ownership Estate Act requires the administrator or board to keep an itemized record of receipts and expenditures for the common elements. It also requires that the book and its vouchers be available for unit owners to examine at set, announced times. That is a member"
+                        "topic_match_reason": "Section 521 of the Oklahoma Unit Ownership Estate Act requires the administrator or board to keep an itemized record of receipts and expenditures for the common elements. It also requires that the book and its vouchers be available for unit owners to examine at set, announced times. That is a member",
+                        "last_change_check": "2026-10-07T13:38:48-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-04T13:52:56-07:00",
+            "link_checked_at": "2026-10-07T13:38:48-07:00",
             "link_content_hash": "0e4cff6bec1551874e89df4595299fd1d09b75f3e42d4123eebd9c00e27cd6b9",
             "link_url_status": {
                 "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T13:52:56-07:00"
+                    "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
-            "link_unanswered_count": 0,
-            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1853,17 +1846,57 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-04T17:51:16-07:00",
+        "checked_at": "2026-10-07T13:35:30-07:00",
         "healthy": true
     },
     "topic_basis": {
         "corp_structure/governing_hierarchy": {
             "sources_signature": "79a140397b73234bcb950ab80b857f506a0f675fd9dfa6bb808497415c14791c",
-            "recorded_at": "2026-10-03T18:00:30-07:00"
+            "recorded_at": "2026-10-06T22:59:11-07:00"
         },
         "disclosures/resale_disclosure": {
             "sources_signature": "741afab987d02d2c78b6016340ec36adf93c5a8a1bd631c57c58730b6d573ec7",
-            "recorded_at": "2026-10-03T18:00:30-07:00"
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "280a4bb42a85024ef4e32d74fa176d2f0327872e4010473c2b156ef3a2c80639",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "6828386de6d385d7d26b8b884d044efabe30f91a207aea17bd633e32b2fadf47",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "3c5d64abf14d006ea28b6bb57d519ba1483646216c59efa6c65c991f71e86ab6",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "election/inspector": {
+            "sources_signature": "43f195987b96dc2b2dd005e6e6123ef73d6474734d1f75c147bcb53126c5516f",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "8abfe647d66d36455df78aae8c88c39dd544f44a654daf12b3c6bb796827b06c",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "404d2a4d5731ca12130c03028037937d003d37c7cbc1a094326f745269bca114",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "47fba5c322ae49bbf287fba6bf84f6fb808516b5a88ede622e8861fca3bbed91",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "a587cf23429065e4ab3ab7fc43e73ce4c215de1f1d76eff7ea4a5c4430b2a1fb",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "d1eb094c7ca633346dee9c198a319b53ddbf6f866f7f8598969bb8ea67034913",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "01cba489ce171978761ae42fd5fbf006140d62c7da953b3fb290a65f2b299ba6",
+            "recorded_at": "2026-10-06T22:59:11-07:00"
         }
     }
 }

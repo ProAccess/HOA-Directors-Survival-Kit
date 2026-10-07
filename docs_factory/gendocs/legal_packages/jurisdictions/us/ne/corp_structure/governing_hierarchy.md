@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy, in this order of precedence: applicable Nebraska law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower-ranked provision cannot override a higher one. Neb. Rev. Stat. § 52-2001(9) confirms that our {docs_name} prevails over conflicting bylaws, rules, or other association agreements.
+
+So we cannot fix a {docs_name} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, we need an amendment approved by the owner vote our documents require. Rules fill gaps; they do not rewrite recorded covenants.
