@@ -820,6 +820,9 @@ function sourceExtractPrimarySectionToken(string $citation): string
     $normalized = normalizeSourceCitation($citation);
     if ($normalized === '') return '';
     $primary = preg_split('/;\s*see also/i', $normalized)[0] ?? $normalized;
+    // A chapter-scoped state's section is how its own pages head it ("5", "356-B:45"), not the chapter before it.
+    $scoped = citationChapterSections($primary);
+    if ($scoped) return $scoped[0]['token'];
     if (preg_match('/§\s*([0-9][0-9A-Za-z.\-]*)/u', $primary, $m)) {
         return trim($m[1]);
     }
@@ -986,6 +989,25 @@ function sourceOfficialUrlBuilders(): array
                 && !preg_match('/\btit(?:le|\.)?\s*(\d{1,3}[A-Z]?)\b/i', $citation, $m)
             ) return '';
             return 'https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os' . strtoupper($m[1]) . '.pdf';
+        },
+        // Massachusetts — per-section page; the site fills in the part and title from the chapter. Read 2026-10-08:
+        // c. 183A § 5 and c. 157B § 5 each answered with their own section text.
+        'us/ma' => static function (string $citation, string $section): string {
+            $scoped = citationChapterSections($citation, 'us/ma');
+            foreach ($scoped as $pair) {
+                if (strcasecmp($pair['token'], $section) === 0) return 'https://malegislature.gov/Laws/GeneralLaws/Chapter' . $pair['chapter'] . '/Section' . $pair['section'];
+            }
+            return '';
+        },
+        // New Hampshire — per-section page, which needs the chapter's title numeral. Read 2026-10-08: 356-B:45 and 356-B:40-c
+        // (title XXXI) and 301-A:5, 292:6 (title XXVII) answered with their own text; a wrong title is a 404.
+        'us/nh' => static function (string $citation, string $section): string {
+            $titles = ['356-B' => 'XXXI', '301-A' => 'XXVII', '292' => 'XXVII'];
+            foreach (citationChapterSections($citation, 'us/nh') as $pair) {
+                $title = $titles[strtoupper($pair['chapter'])] ?? '';
+                if ($title !== '' && strcasecmp($pair['token'], $section) === 0) return 'https://gc.nh.gov/rsa/html/' . $title . '/' . $pair['chapter'] . '/' . $pair['chapter'] . '-' . $pair['section'] . '.htm';
+            }
+            return '';
         },
         // Ohio — per-section page. The chapter page holds the whole chapter (210 KB for ch. 1702) and opens at its
         // contents, so a reader is left to scroll for the section. Read 2026-10-03: §§ 5311.05 and 1702.30 shown with
@@ -2774,6 +2796,8 @@ function looksLikeBillOrSessionLaw(string $url, string $text): bool
     // Ohio's section pages name the enacting bill under the heading ("Latest Legislation:") and, on short sections, in a footer.
     $head = (string)preg_replace('/(?:Latest Legislation|Available versions of this section):?\s*[^\n]*/i', ' ', mb_substr(ltrim($text), 0, 2000));
     $head = strtoupper($head);
+    // A site's menu ("HOUSE BILLS / SENATE BILLS", Vermont's) is not a bill; a bill's own heading is singular.
+    $head = (string)preg_replace('/\b(HOUSE|SENATE|ASSEMBLY) BILLS\b/', '$1 MEASURES', $head);
     foreach (
         [
             'HOUSE BILL',
@@ -2804,7 +2828,7 @@ function verifyCandidateContainsSection(string $url, string $citation, int $time
     $policy = sourceValidationPolicy();
     if ($timeoutSecs <= 0) $timeoutSecs = $policy['fetch_timeout_secs'];
 
-    $tokens = extractCitedSectionTokens($citation);
+    $tokens = citationVerificationTokens($citation);
     $source = ['citation' => $citation, 'url' => $url];
 
     $unreachable = [];
@@ -7622,6 +7646,17 @@ function extractCitedSectionTokens(string $citation): array
     return array_values(array_unique($tokens));
 }
 
+/**
+ * The section numbers a page must show for a citation to be verified. Normally the cited sections; for a chapter-scoped
+ * state (Massachusetts "c. 157B, § 5") the section is the small number, since the number extractCitedSectionTokens() finds
+ * there is the chapter, and a chapter's page would pass for any section of it.
+ */
+function citationVerificationTokens(string $citation): array
+{
+    $scoped = citationChapterSections($citation);
+    return $scoped ? array_values(array_unique(array_column($scoped, 'token'))) : extractCitedSectionTokens($citation);
+}
+
 /** True when a citation names a whole chapter, title, article, part or act rather than a section. */
 function citationNamesWholeAct(string $citation): bool
 {
@@ -8927,7 +8962,7 @@ function fetchSourceExcerptForRecommendation(array $source, int $maxCharsPerUrl 
         return '';
     }
 
-    $sectionTokens = extractCitedSectionTokens((string)($source['citation'] ?? ''));
+    $sectionTokens = citationVerificationTokens((string)($source['citation'] ?? ''));
     $maxCharsPerUrl = max(200, $maxCharsPerUrl);
     $maxTotalChars = max($maxCharsPerUrl, $maxTotalChars);
 
@@ -11846,8 +11881,10 @@ switch ($action) {
                     'cached' => true,
                 ]);
             }
-            if (!$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && $sourcesUnchanged && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)
-                && !($onlyMissingOrStale && checkRunUndraftedTopics($jKey, $layer, $rules, $existingRun, $topicKey, $scopeCategory))) {
+            if (
+                !$forceRun && $sameRunScope && ($existingRun['status'] ?? '') === 'completed' && $existingSynthesisCount > 0 && $sourcesUnchanged && checkRunMatchesCurrentEntryText($existingRun, $topicKey, $scopeCategory)
+                && !($onlyMissingOrStale && checkRunUndraftedTopics($jKey, $layer, $rules, $existingRun, $topicKey, $scopeCategory))
+            ) {
                 $stamped = stampRulesSourceVerificationDates($jKey, $layer, $sourceIndex, $verifyAll);
                 jsonExit([
                     'ok' => true,
@@ -15340,6 +15377,15 @@ switch ($action) {
                     $totals['searches_if_fill'] += $fillActs ? 0 : $fillHere;
                 }
                 $totals['searches'] += $row['searches'];
+                // Whole documents on file still owing a reading are work a run does before any search.
+                require_once __DIR__ . '/document_ingest.php';
+                $docIndex = sectionIndexLoad($jKey, $layer);
+                $docWanted = array_values(array_filter($topics, static fn(string $t): bool => empty(sourceDiscoveryExistingRegistration($jKey, $layer, $t)['registered_reliable'])));
+                $row['documents'] = 0;
+                foreach (documentIngestCandidates($jKey, $layer) as $candidate) {
+                    if (sectionIndexOwesWork((array)($docIndex['documents'][$candidate['url']] ?? []), $topics, $docWanted)) $row['documents']++;
+                }
+                $totals['documents'] = ($totals['documents'] ?? 0) + $row['documents'];
                 $totals['searches_if_forced'] += count($topics) * count($passes);
                 $totals['skipped_covered'] += count($row['covered']);
                 $totals['skipped_answered'] += count($row['answered']);
@@ -15540,6 +15586,8 @@ switch ($action) {
                 require_once __DIR__ . '/document_ingest.php';
                 // Reading stops for the rest of the run once its own spend reaches the ceiling; what is left stays owed for the next run.
                 if ($ingestSpentUsd < DOCUMENT_INGEST_RUN_BUDGET_USD) {
+                    // Reading a large chapter takes minutes, so Stop is checked inside it, not only between subjects.
+                    documentIngestStopRequested(static fn(): bool => sourceDiscoveryCancelRequested($progressId) || (function_exists('connection_aborted') && connection_aborted()));
                     foreach (
                         documentIngestReadPending($client, $jKey, $layer, static function (string $activity) use ($reportDiscoveryProgress): void {
                             $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity);
@@ -15552,6 +15600,7 @@ switch ($action) {
                         $ingestSpentUsd += estimateAiSpendUsd((int)($docReport['usage']['input_tokens'] ?? 0), (int)($docReport['usage']['output_tokens'] ?? 0), (int)($docReport['usage']['search_requests'] ?? 0), (string)$client->resolveEffectiveModel());
                         if (!empty($docReport['admitted'])) $reportDiscoveryProgress((string)$docReport['message']);
                     }
+                    documentIngestStopRequested(null, true);
                 }
 
                 foreach ($topics as $topicIndex => $topic) {

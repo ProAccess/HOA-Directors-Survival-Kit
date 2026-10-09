@@ -122,10 +122,11 @@ $failedOld = $first['doc'];
 $failedOld['sections']['32-25.5-3-2']['topics']['meetings/notice_requirement']['admission'] = ['ok' => false, 'at' => date('c', time() - 40 * 86400), 'reason' => 'x'];
 $check('and is tried again after the wait', count(sectionIndexAdmissionOwed($failedOld, $wanted)) === 1);
 
-$small = ['read_at' => date('c'), 'designation' => 'RCW', 'sections' => [], 'too_few' => 1, 'contents_checked' => true];
+$small = ['read_at' => date('c'), 'designation' => 'RCW', 'sections' => [], 'too_few' => 1, 'contents_checked' => true, 'reader' => SECTION_INDEX_READER_VERSION];
 $check('a contents page with too few sections owes nothing at first', sectionIndexOwesWork($small, ['a/b'], ['a/b']) === false);
 $check('and is looked at again after a year', sectionIndexOwesWork(['read_at' => date('c', time() - 400 * 86400)] + $small, ['a/b'], ['a/b']) === true);
 $check('one recorded before contents lists could be read is looked at once more', sectionIndexOwesWork(['contents_checked' => null] + $small, ['a/b'], ['a/b']) === true);
+$check('one judged by an older reader is looked at once more', sectionIndexOwesWork(['reader' => 1] + $small, ['a/b'], ['a/b']) === true);
 
 echo "\nF2: a section already judged in another document is not judged again\n";
 $mirror = sectionIndexMergeDocument([], $sections, 'Ind. Code', '2026-10-01T00:00:00-07:00');

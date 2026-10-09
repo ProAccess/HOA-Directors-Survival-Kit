@@ -113,5 +113,12 @@ $check('range parser: "317A.001 to 317A.909" is not the range 1 to 317', regimeP
 $check('range parser: "765 ILCS 605/1 to 605/35" is not the range 1 to 605', regimeParseCitationRange('765 ILCS 605/1 to 605/35') === null, json_encode(regimeParseCitationRange('765 ILCS 605/1 to 605/35')));
 $check('range parser: a plain range still parses', regimeParseCitationRange('RSMo 357.010 to 357.190') === ['min' => 357.01, 'max' => 357.19], json_encode(regimeParseCitationRange('RSMo 357.010 to 357.190')));
 
+echo "\nA person's new act must not claim another act's sections\n";
+$entry = ['regimes' => [['key' => 'condominium', 'label' => 'Chapter 183A: CONDOMINIUMS', 'match' => ['section_prefixes' => ['183A']]]], 'overlays' => []];
+$short = regimeBuildActNode(['label' => 'Cooperative Housing Act', 'citation' => 'General Laws Chapter 157B Section 1-13', 'prefixes' => '1'], $entry, 'person:1', date('c'));
+$check('a start that also opens another act\'s sections is refused', empty($short['ok']) && str_contains((string)($short['message'] ?? ''), '183A'), json_encode($short));
+$long = regimeBuildActNode(['label' => 'Cooperative Housing Act', 'citation' => 'General Laws Chapter 157B Section 1-13', 'prefixes' => '157B'], $entry, 'person:1', date('c'));
+$check('a start only this act\'s sections begin with is accepted', !empty($long['ok']), json_encode($long));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

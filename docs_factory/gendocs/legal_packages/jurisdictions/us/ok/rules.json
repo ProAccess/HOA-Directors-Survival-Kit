@@ -9,8 +9,8 @@
         {
             "citation": "Okla. Stat. tit. 60, \u00a7 508 (Unit Ownership Estate Act) \u2013 Strict Compliance With Rules and Bylaws by Unit Owners",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
             "notes": "Oklahoma has no codified provision setting a full priority order of statutes, declaration, bylaws and rules. Section 508 applies to condominiums only. It requires each unit owner to comply strictly with the bylaws, the administrative rules adopted under them, and the covenants, conditions and restrictions in the declaration or deed. It does not say which document controls in a conflict. The search snippet shows that \u00a760-520(g) requires bylaw amendments to be set out in a recorded amended declaration. Searches also turned up bills from 2002 and 2004 (HB2407, HB1668) with a 'declaration prevails over bylaws' rule. Those are only bills, and I did not find them in the codified Real Estate Development Act (60 O.S. \u00a7\u00a7851-858). I did not retrieve the text of the REDA sections. This is based on search snippets, not a full read of the OSCN page.",
@@ -36,7 +36,7 @@
                     "verification": {
                         "verified_at": "2026-10-03T15:28:43-07:00",
                         "verified_url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-                        "content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+                        "content_hash": "e9a588a5bf04a8b6f080a74993742890b2a55aa51a94cf471e7e125ca1a5859a",
                         "method": "section_containment",
                         "authority_tier": "official",
                         "citation_claimed": "Okla. Stat. tit. 60, \u00a7 508 (Unit Ownership Estate Act) \u2013 Strict Compliance With Rules and Bylaws by Unit Owners",
@@ -49,14 +49,12 @@
                         "excerpt_opening": "508(e) of the Code by executing a written amendment to the trust and Oklahoma Statutes - Title 60. Property Page 47 filing a duplicate original of such amendment with the Secretary of State of the State of Oklahoma. C. The trustee of any trust described in subsection A hereof, with the consent of the trustor, if then living and competent to give consent, may, without judicial proceedings, amend su",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text concerns trust amendments and articles of incorporation (Okla. Stat. tit. 60, \u00a7\u00a7 174.1-174.2, referencing federal Code section 508(e)). It says nothing about the Unit Ownership Estate Act or a priority order among statutes, CC&Rs, bylaws and rules.",
-                        "last_change_check": "2026-10-07T13:38:48-07:00",
-                        "change": {
-                            "detected_at": "2026-10-07T13:38:48-07:00",
-                            "baseline_content_hash": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
-                            "current_content_hash": "e9a588a5bf04a8b6f080a74993742890b2a55aa51a94cf471e7e125ca1a5859a",
-                            "words_added": 406,
-                            "words_removed": 410,
-                            "current_excerpt_opening": "\u00a760-508. Strict compliance with rules and bylaws by unit owners. Each unit owner shall comply strictly with the bylaws and with the administrative rules and regulations adopted pursuant thereto, Oklahoma Statutes - Title 60. Property Page 185 as either of the same may be lawfully amended from time to time, and with the covenants, conditions and restrictions set forth in the declaration or in the d"
+                        "last_change_check": "2026-10-08T12:57:18-07:00",
+                        "baseline_accepted_from": "6d1008c4bc2e9e71e75710639a6e670e41173548577e749259c478ef9797ef56",
+                        "baseline_auto_accepted": {
+                            "at": "2026-10-08T12:57:18-07:00",
+                            "by": "ai_comparison",
+                            "reason": "The earlier reading holds only text from other sections (\u00a7\u00a760-174.1, 174.2 and 175, trusts and foundations), not \u00a760-508. The later reading contains the actual text of \u00a760-508, so it is the first good capture and there is nothing to compare."
                         }
                     },
                     "candidates": [
@@ -151,6 +149,8 @@
                     "checked_at": "2026-10-07T13:38:49-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -174,8 +174,8 @@
         {
             "citation": "Okla. Stat. tit. 60, \u00a7 857 (Copies of recorded covenants and restrictions)",
             "url": "https://www.oklegislature.gov/cf_pdf/2025-26%20int/hb/HB2800%20int.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "b0d36e974079ea48f8fee565ea02b2dfcdf48a87902ca4696e1eaaca01032ebb",
             "notes": "I found no Oklahoma statute requiring an association resale certificate, statement of unpaid assessments, or purchaser cancellation right on resale. The closest provision is \u00a7 60-857 in the Real Estate Development Act. It makes the title company closing a sale give the buyer a copy of the development's recorded covenants and restrictions. The retrieved search result for the official Title 60 PDF only showed the \u00a7 857 index entry and heading, not the full text. Secondary sources, which I did not cite as the source, describe the requirement as at or before closing. An Oklahoma Bar Association page says a 2018 amendment capped the fee at $25. Oklahoma Condominium (Unit Ownership Estate Act) \u00a7 60-524 only covers assessment liens being paid from sale proceeds. HB2800 (2025) would add a good-standing letter and document timing rules, but I did not confirm it was enacted, and it is not law of record.",
@@ -272,6 +272,8 @@
                     "checked_at": "2026-10-07T13:38:50-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -295,8 +297,8 @@
         {
             "citation": "Okla. Stat. tit. 18, \u00a7 1027(E) (Oklahoma General Corporation Act, which governs incorporated HOAs)",
             "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "0ad23b96dfab8cc73e270071b70b666ab13e231f3472d0aa222b477466648696",
             "notes": "The pages I retrieved show no Oklahoma statute that sets an express 'ordinarily prudent person' duty-of-care standard for nonprofit or HOA directors. The closest provision is \u00a7 1027(E). It says a director or committee member is fully protected when relying in good faith on corporate records and on information or reports from officers, employees, committees or others. That covers the reliance part of a standard of care only. A search result from the Independent Sector state profile says Oklahoma directors have a duty of loyalty. It does not state a codified duty-of-care formulation. The ordinarily-prudent-person language I found is in 18 O.S. \u00a7 2016, which applies to LLC managers, and in North Carolina's statute, so neither applies here. The oscn.net page is the Oklahoma Supreme Court Network's codification, and the OSCN snippet shows 'OSCN 2026'. The Justia 2025 page is a code-publisher copy. I did not retrieve the official oklegislature.gov section page. I only saw its full Title 18 PDF and bills, so I did not cite them as the law of record. Any broader duty-of-care standard would be common law or come from the association's governing documents. I could not verify that from the pages retrieved.",
@@ -400,6 +402,8 @@
                     "checked_at": "2026-10-07T13:38:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -423,8 +427,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1056",
             "url": "https://oklegislature.gov/cf_pdf/2001-02%20INT/sb/sb610%20int.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "ebfe1a1a0ce08200110f89c933eb943ed470435348ee62d80d929f8024a748e8",
             "notes": "Found by reading the whole document at oklegislature.gov.",
@@ -477,6 +481,8 @@
                     "checked_at": "2026-10-07T13:38:51-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -500,8 +506,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1060",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "047d8491c74465dc95bb7abe6bf88befc00968d1d8736aa59406bf2b61f1f8e9",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -554,6 +560,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -577,8 +585,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1061",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "a94b7ae1754b960624e811adadf0b72193bb30e37cf3c5bd9e5bc6f3d40ae617",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -631,6 +639,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -654,8 +664,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1031",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "767150b273971f43f41327a27ec4d337db93a14f9ed26be957280299f9f4ec66",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -708,6 +718,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -731,8 +743,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1124",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "fe3927f90f786a29f84830fc616a5fb4676a6218ee5cb0dfc6e485cab9dc7045",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -785,6 +797,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -808,8 +822,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1005",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "dfae4006758240dcf370090b6770f1e74c0036caa8eab35c2f7723838901a632",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -862,6 +876,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -885,8 +901,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1030",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "a89fde28d7a0c4a6f807a12fcf5468e994c28ba379fb2da18ce88c610e862c67",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -939,6 +955,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -962,8 +980,8 @@
         {
             "citation": "Okla. Stat. tit. 18 \u00a7 1075.1",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os18.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "cdec4cb0a77d2b307bab16aaa774030ab1a324f042e411e4a9650a738b8520c5",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1016,6 +1034,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1039,8 +1059,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 512",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "3fba6428afacce325c972cfb9add9bddd08651534c9dd87c4259599b81c74b4e",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1093,6 +1113,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1116,8 +1138,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 852",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "668bbdef4d7902495533c3fbeea07fb614bb0eb59eb60b2d321d64a490b329cb",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1170,6 +1192,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1193,8 +1217,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 520",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "8848edc8fb88b28fd8dbec962d53344048589a2754c3b9b096727adf4e820e2f",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1247,6 +1271,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1270,8 +1296,8 @@
         {
             "citation": "Okla. Stat. tit. 60 \u00a7 521",
             "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os60.pdf",
-            "last_verified": "2026-10-07T13:38:53-07:00",
-            "last_change_check": "2026-10-07T13:38:53-07:00",
+            "last_verified": "2026-10-08T12:57:17-07:00",
+            "last_change_check": "2026-10-08T12:57:17-07:00",
             "last_verified_method": "ai",
             "content_hash": "0e4cff6bec1551874e89df4595299fd1d09b75f3e42d4123eebd9c00e27cd6b9",
             "notes": "Found by reading the whole document at www.oklegislature.gov.",
@@ -1324,6 +1350,8 @@
                     "checked_at": "2026-10-07T13:38:53-07:00"
                 }
             },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
             "admission_rejected_reason": "",
             "admission_rejected_at": "",
             "admission_rejected_by": "",
@@ -1846,7 +1874,7 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-07T13:35:30-07:00",
+        "checked_at": "2026-10-08T12:57:22-07:00",
         "healthy": true
     },
     "topic_basis": {

@@ -1,0 +1,5 @@
+{ifThenElse(incorporated, "Under M.G.L. c. 180, § 6C, each director, including when serving on a board committee, must act", "M.G.L. c. 180, § 6C governs Massachusetts nonprofit corporations. Although we are not incorporated, its standard is sound practice for our board. Each director should act")} in good faith, in a manner the director reasonably believes to be in our association's best interests, and with the care an ordinarily prudent person in a like position would use under similar circumstances.
+
+The test is objective but does not demand expertise. Directors may rely on reports, opinions, and financial statements from officers or employees they reasonably believe are competent. They may also rely on attorneys, accountants, or other professionals within their expertise, and on board committees they do not serve on. Reliance is not in good faith if a director knows something that makes it unwarranted.
+
+In practice, read materials before meetings, ask questions until issues are clear, understand our budget and reserves, and attend consistently.{ifThen(incorporated, " A director who complies with § 6C is not liable for performing those duties.")}

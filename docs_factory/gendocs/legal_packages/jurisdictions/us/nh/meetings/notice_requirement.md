@@ -1,16 +1,17 @@
-Notice is what makes a meeting valid, and the rules differ for owner meetings and board meetings.
+Notice is what makes a meeting valid, and the rules differ for board meetings and owner meetings.
 
-For owner meetings, {ifThenElse(hasText(lowerCase(assn_type), "condo"), "the New Hampshire Condominium Act (RSA 356-B:37) sets firm minimums and is strictly construed to protect owners' rights", "the New Hampshire Condominium Act (RSA 356-B:37) does not govern us, but its rules are a sound benchmark")}:
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "For board meetings, the New Hampshire Condominium Act (RSA 356-B:37-c) sets these rules for us", "The New Hampshire Condominium Act does not govern us, but its board-meeting rules in RSA 356-B:37-c are a sound benchmark")}:
 
-- Give at least 21 days' notice for an annual or regularly scheduled meeting and at least 7 days' notice for any other meeting.
-- Send every owner notice of the time, place, and purpose or purposes, delivered in the manner set by RSA 356-B:37-a.
-- List any proposed budget change, or any proposal to remove an officer or director, as a purpose.
-- At a special meeting, consider only the matters described in the notice.
+- Our secretary, or the officer named in the bylaws, notifies every board member and every owner.
+- Notice goes out at least 10 days ahead, or 5 days if at least 70 percent of owners are full-time residents.
+- The notice states the time, date, place, and agenda.
+- No separate notice is needed for a meeting on a schedule already given to owners, or for one called to deal with an emergency.
+- Board materials sent before a meeting go to owners at the same time, except unapproved minutes and executive-session matters.
 
-{ifThen(hasText(lowerCase(assn_type), "condo"), "RSA 356-B:37, VII sets separate procedures for small condominiums, so confirm which rules apply to us. ")}
+{ifThen(hasText(lowerCase(assn_type), "condo"), "These board rules do not apply to small condominiums governed by RSA 356-B:37, VII, so confirm whether that section covers us. ")}
 
-The minimum notice period may be shortened or waived for a meeting called to deal with an emergency. As best practice, use this only when something truly cannot wait, and record the nature of the emergency in the minutes.
+For owner meetings, {ifThenElse(hasText(lowerCase(assn_type), "condo"), "RSA 356-B:37 requires", "RSA 356-B:37 offers a useful benchmark of")} at least 21 days' notice for an annual or regularly scheduled meeting and 7 days for any other meeting. The notice states the time, place, and purposes, including any budget change or proposal to remove an officer or director. It is delivered as RSA 356-B:37-a directs. A special meeting may consider only the matters in its notice. Owner-meeting notice periods may be shortened or waived for an emergency.
 
-Keep proof. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "The Act requires an affidavit", "As best practice, prepare an affidavit")} signed by our secretary or another authorized officer who also serves on the board. The affidavit attests that notice went to every owner on our current address list, and the list should be attached. Make both available at the meeting, keep them with the minutes, and keep them open to owner inspection for at least 3 years.
+As best practice, use emergency exceptions only when something truly cannot wait, and record the reason in the minutes.
 
-Board meetings follow a separate track. RSA 356-B:37 addresses owner meetings, so board-meeting notice comes from our bylaws. Before scheduling, confirm the bylaws' notice period and delivery method. Keep a dated copy of each notice and agenda, with a record of how and when it was sent.
+Keep proof. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "For owner meetings, the Act requires", "As best practice for owner meetings, prepare")} an affidavit signed by our secretary or another authorized officer who also serves on the board. The affidavit confirms that notice reached every owner on our current address list, with the list attached. Keep it with the minutes for at least 3 years. For board meetings, keep a dated copy of each notice and agenda, with a record of how and when it was sent.

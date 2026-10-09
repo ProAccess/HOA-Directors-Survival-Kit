@@ -812,7 +812,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T20:09:52-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:06-07:00",
                     "text_pages_probed_on": "2026-10-06T20:09:52-07:00"
                 },
                 {
@@ -848,7 +848,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T22:49:50-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:09-07:00",
                     "text_pages_probed_on": "2026-10-06T22:49:50-07:00"
                 },
                 {
@@ -884,7 +884,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T22:50:08-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:12-07:00",
                     "text_pages_probed_on": "2026-10-06T22:50:08-07:00"
                 }
             ],
@@ -1712,8 +1712,13 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-03T21:00:31-07:00",
-                    "text_pages_probed_on": "2026-10-03T21:00:31-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:48:32-07:00",
+                    "text_pages_probed_on": "2026-10-03T21:00:31-07:00",
+                    "text_pages": [
+                        "https://colorado.public.law/statutes/crs_title_38_article_33.3"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:48:32-07:00"
                 },
                 {
                     "key": "legacy_condominium",
@@ -2270,7 +2275,7 @@
                         }
                     ],
                     "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery.",
-                    "text_pages_searched_on": "2026-10-03T14:33:53-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:44:19-07:00",
                     "text_pages_probed_on": "2026-10-03T14:33:53-07:00"
                 }
             ],
@@ -2304,7 +2309,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-03T14:46:30-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:44:26-07:00",
                     "text_pages_probed_on": "2026-10-03T14:46:30-07:00"
                 }
             ],
@@ -2516,8 +2521,13 @@
                         "reason": "",
                         "version": 2
                     },
-                    "text_pages_searched_on": "2026-10-03T20:55:13-07:00",
-                    "text_pages_probed_on": "2026-10-03T20:55:13-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:48:36-07:00",
+                    "text_pages_probed_on": "2026-10-03T20:55:13-07:00",
+                    "text_pages": [
+                        "https://www.hopb.co/alaska-uniform-common-interest-ownership-act-title-34-chapter-08"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:48:36-07:00"
                 },
                 {
                     "key": "horizontal_property",
@@ -2550,7 +2560,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-03T20:55:24-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:37-07:00",
                     "text_pages_probed_on": "2026-10-03T20:55:24-07:00"
                 }
             ],
@@ -2904,7 +2914,8 @@
                         "by": "person:1",
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-08T20:44:27-07:00"
                 }
             ],
             "bootstrap": {
@@ -3047,7 +3058,8 @@
                         "by": "person:1",
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-08T20:44:27-07:00"
                 },
                 {
                     "key": "nonprofit_corp_general_duties",
@@ -3064,7 +3076,8 @@
                         "by": "person:1",
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-08T20:44:28-07:00"
                 }
             ],
             "verified_by": "person:1",
@@ -3217,7 +3230,7 @@
                         "on": "2026-09-27T14:31:47-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-05T13:54:24-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:44:26-07:00",
                     "text_pages_probed_on": "2026-10-05T13:54:24-07:00"
                 }
             ],
@@ -3275,7 +3288,8 @@
                                 "detail": "quote present on page"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-08T20:47:47-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -3309,7 +3323,8 @@
                                 "detail": "quote present in section text"
                             }
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-08T20:47:49-07:00"
                 }
             ],
             "bootstrap": {
@@ -3454,7 +3469,8 @@
                         "transient": true,
                         "retries": 1,
                         "for_unreadable_proof": false
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-08T20:47:51-07:00"
                 }
             ],
             "ratify_last": {
@@ -4621,7 +4637,7 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-05T14:44:27-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:56-07:00",
                     "text_pages_probed_on": "2026-10-05T14:44:27-07:00"
                 },
                 {
@@ -4750,7 +4766,7 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-05T14:44:53-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:56-07:00",
                     "text_pages_probed_on": "2026-10-05T14:44:53-07:00"
                 }
             ],
@@ -4950,7 +4966,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-05T14:45:01-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:56-07:00",
                     "text_pages_probed_on": "2026-10-05T14:45:01-07:00"
                 }
             ]
@@ -5519,7 +5535,7 @@
                         "on": "2026-10-01T10:16:38-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-05T14:58:50-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:46:08-07:00",
                     "text_pages_probed_on": "2026-10-05T14:58:50-07:00"
                 },
                 {
@@ -5957,7 +5973,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-05T15:02:36-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:41-07:00",
                     "text_pages_probed_on": "2026-10-05T15:02:36-07:00"
                 }
             ],
@@ -6193,7 +6209,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T16:32:23-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:46:15-07:00",
                     "text_pages_probed_on": "2026-10-06T16:32:23-07:00"
                 }
             ],
@@ -6367,7 +6383,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T16:32:38-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:46:17-07:00",
                     "text_pages_probed_on": "2026-10-06T16:32:38-07:00"
                 }
             ]
@@ -6410,7 +6426,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T16:35:54-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:43-07:00",
                     "text_pages_probed_on": "2026-10-06T16:35:54-07:00"
                 },
                 {
@@ -6443,7 +6459,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T16:36:09-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:47-07:00",
                     "text_pages_probed_on": "2026-10-06T16:36:09-07:00"
                 },
                 {
@@ -6476,7 +6492,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T16:36:21-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:48-07:00",
                     "text_pages_probed_on": "2026-10-06T16:36:21-07:00"
                 }
             ],
@@ -6617,7 +6633,7 @@
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T16:36:34-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:50-07:00",
                     "text_pages_probed_on": "2026-10-06T16:36:34-07:00"
                 },
                 {
@@ -6640,7 +6656,7 @@
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T16:53:38-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:52-07:00",
                     "text_pages_probed_on": "2026-10-06T16:53:38-07:00"
                 }
             ]
@@ -6890,7 +6906,7 @@
                         "on": "2026-09-30T00:33:48-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T16:37:47-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:46:42-07:00",
                     "text_pages_probed_on": "2026-10-06T16:37:47-07:00"
                 }
             ]
@@ -6933,8 +6949,13 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T16:43:27-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:43:27-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:46:36-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:43:27-07:00",
+                    "text_pages": [
+                        "https://www.hopb.co/maryland-cooperative-housing-corporation-act-article-corporations-and-associations-title-5-special-types-of-corporations-subtitle-6b"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:46:36-07:00"
                 },
                 {
                     "key": "condominium",
@@ -7012,8 +7033,13 @@
                         }
                     ],
                     "added_by_bootstrap": "2026-10-01T13:38:46-07:00",
-                    "text_pages_searched_on": "2026-10-06T16:44:03-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:44:03-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:46:37-07:00",
+                    "text_pages_probed_on": "2026-10-06T16:44:03-07:00",
+                    "text_pages": [
+                        "https://www.hopb.co/maryland-homeowners-association-act-title-11b"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:46:37-07:00"
                 }
             ],
             "bootstrap": {
@@ -7215,7 +7241,7 @@
                         "retries": 1,
                         "for_unreadable_proof": true
                     },
-                    "text_pages_searched_on": "2026-10-06T19:13:29-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:47:40-07:00",
                     "text_pages_probed_on": "2026-10-06T19:13:29-07:00"
                 }
             ],
@@ -7409,8 +7435,13 @@
                         "retries": 0,
                         "for_unreadable_proof": false
                     },
-                    "text_pages_searched_on": "2026-10-06T19:13:43-07:00",
-                    "text_pages_probed_on": "2026-10-06T19:13:43-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:47:44-07:00",
+                    "text_pages_probed_on": "2026-10-06T19:13:43-07:00",
+                    "text_pages": [
+                        "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:47:44-07:00"
                 }
             ]
         },
@@ -7808,7 +7839,7 @@
                         "on": "2026-09-30T01:03:45-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T20:12:24-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:48:03-07:00",
                     "text_pages_probed_on": "2026-10-06T20:12:24-07:00"
                 }
             ]
@@ -7854,8 +7885,13 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T20:21:58-07:00",
-                    "text_pages_probed_on": "2026-10-06T20:21:58-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:48:15-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:21:58-07:00",
+                    "text_pages": [
+                        "https://legislature.vermont.gov/statutes/chapter/27A/001"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:48:15-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -7890,8 +7926,13 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T20:22:12-07:00",
-                    "text_pages_probed_on": "2026-10-06T20:22:12-07:00"
+                    "text_pages_searched_on": "2026-10-08T20:48:17-07:00",
+                    "text_pages_probed_on": "2026-10-06T20:22:12-07:00",
+                    "text_pages": [
+                        "https://legislature.vermont.gov/statutes/chapter/11/014"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:48:17-07:00"
                 }
             ],
             "bootstrap": {
@@ -8388,13 +8429,18 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-04T10:15:37-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:47:46-07:00",
                     "text_pages_probed_on": "2026-10-04T10:15:37-07:00",
                     "person_confirmed": {
                         "by": "person:1",
                         "on": "2026-10-04T10:06:54-07:00",
                         "carried_over": true
-                    }
+                    },
+                    "text_pages": [
+                        "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-I/INDEX.htm"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-08T20:47:46-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -9672,7 +9718,7 @@
                         "on": "2026-10-01T00:17:43-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:37:07-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:47:02-07:00",
                     "text_pages_probed_on": "2026-10-06T18:37:07-07:00"
                 }
             ]
@@ -9681,6 +9727,12 @@
             "label": "us/ma",
             "model": "parallel",
             "verified": true,
+            "citation_profile": {
+                "chapter_scoped": {
+                    "code": "M.G.L.",
+                    "url_pattern": "/Chapter(\\d+[A-Za-z]?)(?:/|$|#)"
+                }
+            },
             "regimes": [
                 {
                     "key": "condominium",
@@ -9719,10 +9771,10 @@
                         }
                     ],
                     "text_pages": [
-                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXX/Chapter140"
+                        "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter183A"
                     ],
-                    "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-06T16:47:15-07:00",
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T18:14:50-07:00",
                     "text_pages_searched_on": "2026-10-06T16:47:15-07:00"
                 },
                 {
@@ -9756,7 +9808,12 @@
                         }
                     ],
                     "text_pages_searched_on": "2026-10-06T16:47:30-07:00",
-                    "text_pages_probed_on": "2026-10-06T16:47:30-07:00"
+                    "text_pages_probed_on": "2026-10-06T16:47:30-07:00",
+                    "text_pages": [
+                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T18:43:37-07:00"
                 }
             ],
             "bootstrap": {
@@ -9873,8 +9930,97 @@
                     }
                 ]
             },
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Massachusetts Nonprofit Corporations (G.L. c. 180)",
+                    "citation_prefix": "M.G.L. c. 180",
+                    "match": {
+                        "section_prefixes": [
+                            "180"
+                        ]
+                    },
+                    "applies_when": "Associations incorporated as nonprofit corporations under chapter 180.",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [
+                        {
+                            "claim": "Corporations for Charitable and Certain Other Purposes (M.G.L. c. 180)",
+                            "authority": "M.G.L. c. 180, § 1 (Application of chapter)",
+                            "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180/Section1",
+                            "quote": "This chapter shall apply to all corporations whenever established, except so far as such application may be inconsistent with provisions still in force of any special acts of incorporation",
+                            "checked_on": "2026-10-08",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official"
+                        }
+                    ],
+                    "added_by": "assistant:requested-by-person:1",
+                    "added_on": "2026-10-08T20:00:00-07:00",
+                    "text_pages": [
+                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter180"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T20:00:00-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-08T19:34:02-07:00"
+                    }
+                }
+            ],
+            "ratify_last": {
+                "at": "2026-10-08T18:23:25-07:00",
+                "transient": false,
+                "blockers_plain": [
+                    "Nothing has been recorded showing that Cooperative Housing Act applies to associations in this state."
+                ],
+                "acts": {
+                    "condominium": "confirmed",
+                    "cooperative": "confirmed",
+                    "cooperative_housing_act": "no_evidence"
+                }
+            },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T20:50:11-07:00"
+            "verified_on": "2026-10-08T18:23:57-07:00",
+            "removed_acts": [
+                {
+                    "key": "cooperative_housing_act",
+                    "label": "Cooperative Housing Act",
+                    "citation_prefix": "General Laws Chapter 157B Section 1-13",
+                    "match": {
+                        "section_prefixes": [
+                            "1"
+                        ]
+                    },
+                    "applies_when": "Cooperative Housing Corporations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:1",
+                    "added_on": "2026-10-08T18:22:53-07:00",
+                    "evidence_search": {
+                        "attempted_on": "2026-10-08T18:23:43-07:00",
+                        "found": false,
+                        "reason": "The proposed section G.L. c. 157B, § 2 does not belong to this act. No code publisher's page proved it either: The applicability provision appears to be G.L. c. 157B, § 2 (Application of chapter), which says the chapter applies to all cooperative corporations organized under it. It also says a corporation organized under another chapter can become subject to it by amending its articles. The only page I retrieved that displays § 2 is malegislature.gov, which the task rules out. Justia pages for § 1 (purpose",
+                        "version": 4,
+                        "transient": false,
+                        "retries": 0,
+                        "for_unreadable_proof": false
+                    },
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-08T18:23:55-07:00"
+                    },
+                    "text_pages": [
+                        "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T18:24:47-07:00",
+                    "removed_from": "overlays",
+                    "removed_by": "person:1",
+                    "removed_on": "2026-10-08T18:44:00-07:00"
+                }
+            ]
         },
         "us/mn": {
             "label": "us/mn",
@@ -10305,7 +10451,7 @@
                         "retries": 0,
                         "for_unreadable_proof": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:10:32-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:46:51-07:00",
                     "text_pages_probed_on": "2026-10-06T18:10:32-07:00",
                     "person_confirmed": {
                         "by": "person:1",
@@ -10558,7 +10704,7 @@
                         "on": "2026-09-30T22:19:44-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:11:41-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:46:46-07:00",
                     "text_pages_probed_on": "2026-10-06T18:11:41-07:00"
                 }
             ]
@@ -10601,7 +10747,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T18:18:39-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:49:01-07:00",
                     "text_pages_probed_on": "2026-10-06T18:18:39-07:00"
                 },
                 {
@@ -10637,7 +10783,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T18:18:54-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:49:05-07:00",
                     "text_pages_probed_on": "2026-10-06T18:18:54-07:00"
                 }
             ],
@@ -10933,7 +11079,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-06T18:19:54-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:47:16-07:00",
                     "text_pages_probed_on": "2026-10-06T18:19:54-07:00"
                 },
                 {
@@ -10956,7 +11102,7 @@
                         "on": "2026-09-30T22:48:23-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:20:21-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:47:29-07:00",
                     "text_pages_probed_on": "2026-10-06T18:20:21-07:00"
                 }
             ]
@@ -10965,6 +11111,15 @@
             "label": "us/nh",
             "model": "parallel",
             "verified": true,
+            "citation_profile": {
+                "chapter_scoped": {
+                    "code": "N.H. Rev. Stat. Ann.",
+                    "url_pattern": "/(?:NHTOC-[IVXL]+-|rsa\\/html\\/[IVXL]+\\/)(\\d+(?:-[A-Za-z])?)(?:\\.htm|\\/|$)",
+                    "citation_pattern": "\\b(?:RSA|Rev\\.\\s*Stat\\.\\s*Ann\\.?)\\s*(?:\\(RSA\\))?\\s*(?:§+\\s*)?(\\d+(?:-[A-Za-z])?):(\\d+[A-Za-z]?(?:-[A-Za-z]+)?)",
+                    "designation": "{code}",
+                    "token": "{chapter}:{section}"
+                }
+            },
             "regimes": [
                 {
                     "key": "condominium",
@@ -10997,7 +11152,12 @@
                         }
                     ],
                     "text_pages_searched_on": "2026-10-06T18:32:41-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:32:41-07:00"
+                    "text_pages_probed_on": "2026-10-06T18:32:41-07:00",
+                    "text_pages": [
+                        "https://www.gencourt.state.nh.us/rsa/html/NHTOC/NHTOC-XXXI-356-B.htm"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T21:00:00-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -11030,7 +11190,50 @@
                         }
                     ],
                     "text_pages_searched_on": "2026-10-06T18:32:50-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:32:50-07:00"
+                    "text_pages_probed_on": "2026-10-06T18:32:50-07:00",
+                    "text_pages": [
+                        "https://www.gencourt.state.nh.us/rsa/html/NHTOC/NHTOC-XXVII-301-A.htm"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T21:00:00-07:00"
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "New Hampshire Voluntary Corporations and Associations (RSA chapter 292)",
+                    "citation_prefix": "RSA 292",
+                    "match": {
+                        "section_prefixes": [
+                            "292"
+                        ]
+                    },
+                    "applies_when": "Associations incorporated as nonprofit corporations under RSA chapter 292.",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [
+                        {
+                            "claim": "Condominium Act",
+                            "authority": "RSA 356-B:40 Members of the Board of Directors and Officers",
+                            "url": "https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-40.htm",
+                            "quote": "The standards of care and loyalty described in this paragraph apply regardless of the form in which the association is organized.",
+                            "checked_on": "2026-10-08",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official"
+                        }
+                    ],
+                    "added_by": "assistant:requested-by-person:1",
+                    "added_on": "2026-10-08T21:30:00-07:00",
+                    "text_pages": [
+                        "https://www.gencourt.state.nh.us/rsa/html/NHTOC/NHTOC-XXVII-292.htm"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-08T21:30:00-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-08T19:58:15-07:00"
+                    }
                 }
             ],
             "bootstrap": {
@@ -11224,7 +11427,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:33:36-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:49:07-07:00",
                     "text_pages_probed_on": "2026-10-06T18:33:36-07:00"
                 },
                 {
@@ -11288,7 +11491,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:34:06-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:49:10-07:00",
                     "text_pages_probed_on": "2026-10-06T18:34:06-07:00"
                 },
                 {
@@ -11352,7 +11555,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:34:18-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:49:12-07:00",
                     "text_pages_probed_on": "2026-10-06T18:34:18-07:00"
                 }
             ],
@@ -11530,7 +11733,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-06T18:34:28-07:00",
+                    "text_pages_searched_on": "2026-10-08T20:49:13-07:00",
                     "text_pages_probed_on": "2026-10-06T18:34:28-07:00"
                 }
             ]
@@ -11581,7 +11784,8 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-08T20:47:38-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -11624,7 +11828,8 @@
                         "transient": false,
                         "retries": 0,
                         "for_unreadable_proof": true
-                    }
+                    },
+                    "text_pages_searched_on": "2026-10-08T20:47:38-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -11684,7 +11889,8 @@
                             "superseded_on": "2026-10-02",
                             "superseded_because": "its page could not be read"
                         }
-                    ]
+                    ],
+                    "text_pages_searched_on": "2026-10-08T20:47:39-07:00"
                 }
             ],
             "bootstrap": {

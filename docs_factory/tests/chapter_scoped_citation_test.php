@@ -1,0 +1,76 @@
+<?php
+
+/**
+ * Massachusetts cites by chapter and a small section number ("M.G.L. c. 157B, § 5"), which the section readers
+ * took for "section 157B". A state's citation profile now marks it chapter-scoped, so the section is the small
+ * number, a chapter page's "Section 1 ... Section 13" links are its sections, and its pages are built per section.
+ * Offline: no page is fetched.
+ */
+
+chdir(dirname(__DIR__, 2));
+require_once 'docs_factory/config.php';
+require_once 'docs_factory/utilities/document_ingest.php';
+
+$pass = 0;
+$fail = 0;
+$check = function (string $label, bool $ok, string $got = '') use (&$pass, &$fail) {
+    if ($ok) {
+        $pass++;
+        echo "  PASS  $label\n";
+    } else {
+        $fail++;
+        echo "  FAIL  $label  -> $got\n";
+    }
+};
+
+echo "A: the section is the number after the section sign\n";
+$check('c. 183A, § 12(d) is section 12 of chapter 183A', citationChapterSections('M.G.L. c. 183A, § 12(d) (By-laws)', 'us/ma') === [['chapter' => '183A', 'section' => '12', 'token' => '12']], json_encode(citationChapterSections('M.G.L. c. 183A, § 12(d)', 'us/ma')));
+$check('a lettered section keeps its letter', citationVerificationTokens('M.G.L. c. 180, § 6C (Directors)') === ['6C'], json_encode(citationVerificationTokens('M.G.L. c. 180, § 6C')));
+$check('the primary section is the small number', sourceExtractPrimarySectionToken('M.G.L. c. 157B, § 5') === '5', sourceExtractPrimarySectionToken('M.G.L. c. 157B, § 5'));
+$check('another state still verifies the number it cites', citationVerificationTokens('Fla. Stat. § 720.303') === ['720.303'], json_encode(citationVerificationTokens('Fla. Stat. § 720.303')));
+$check('a state that is not chapter-scoped reads no chapter and section', citationChapterSections('Ch. 718, § 303', 'us/fl') === []);
+$check('a citation of a whole chapter names no section', citationChapterSections('M.G.L. c. 157B', 'us/ma') === []);
+
+echo "\nB: the chapter still decides which act a citation belongs to\n";
+$check('c. 183A files under condominium', matchDeclaredRegimes('us/ma', 'M.G.L. c. 183A, § 5') === ['condominium'], json_encode(matchDeclaredRegimes('us/ma', 'M.G.L. c. 183A, § 5')));
+$check('c. 157B files under cooperative', matchDeclaredRegimes('us/ma', 'M.G.L. c. 157B, § 5') === ['cooperative'], json_encode(matchDeclaredRegimes('us/ma', 'M.G.L. c. 157B, § 5')));
+
+echo "\nC: a section's page is built from its chapter and section\n";
+$check('the section page', sourceOfficialUrlForCitation('us/ma', 'M.G.L. c. 183A, § 12(d)') === 'https://malegislature.gov/Laws/GeneralLaws/Chapter183A/Section12', sourceOfficialUrlForCitation('us/ma', 'M.G.L. c. 183A, § 12(d)'));
+$check('a section of another chapter in the same citation is not swapped in', sourceOfficialUrlForSection('us/ma', 'M.G.L. c. 183A, § 12', '99') === '');
+
+echo "\nD: a chapter page is read section by section\n";
+$url = 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B';
+$designation = documentIngestDesignation('us/ma', 'system', $url);
+$check('the page\'s own address names the chapter', $designation === 'M.G.L. c. 157B', $designation);
+$check('a section is cited with a comma', documentIngestCitation($designation, '5') === 'M.G.L. c. 157B, § 5', documentIngestCitation($designation, '5'));
+$check('a run of sections is cited as a range', documentIngestRunCitation($designation, '1', '3') === 'M.G.L. c. 157B, §§ 1 to 3', documentIngestRunCitation($designation, '1', '3'));
+$check('a contents label opens a section', documentIngestEntryParts('us/ma', "Section 1\nPurpose of chapter") === ['1', 'Purpose of chapter'], json_encode(documentIngestEntryParts('us/ma', "Section 1\nPurpose of chapter")));
+$check('a bare number is not a section', documentIngestEntryParts('us/ma', '13 Definitions') === ['', ''], json_encode(documentIngestEntryParts('us/ma', '13 Definitions')));
+$check('another state still refuses a bare small number', documentIngestEntryParts('us/fl', 'Section 5 Definitions') === ['', ''], json_encode(documentIngestEntryParts('us/fl', 'Section 5 Definitions')));
+
+$html = '<html><body><table>'
+    . '<tr><td><a href="/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section1">Section 1</a></td><td>Purpose of chapter</td></tr>'
+    . '<tr><td><a href="/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section2">Section 2</a></td><td>Application of chapter</td></tr>'
+    . '<tr><td><a href="/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section13">Section 13</a></td><td>Short title</td></tr>'
+    . '</table></body></html>';
+$entries = documentIngestContentsEntries('us/ma', $url, $html, $designation);
+$check('every listed section is an entry with its title and page', array_map('strval', array_keys($entries)) === ['1', '2', '13'] && $entries[2]['title'] === 'Application of chapter' && str_ends_with($entries[13]['url'], '/Chapter157B/Section13'), json_encode($entries));
+
+echo "\nE: New Hampshire cites 'RSA 356-B:45', and its pages head the section the same way\n";
+$check('the section token carries its chapter', citationVerificationTokens('N.H. Rev. Stat. Ann. § 356-B:45 (Liabilities)') === ['356-B:45'], json_encode(citationVerificationTokens('N.H. Rev. Stat. Ann. § 356-B:45')));
+$check('a lettered section keeps its letter', citationVerificationTokens('N.H. Rev. Stat. Ann. (RSA) 356-B:40-c') === ['356-B:40-c'], json_encode(citationVerificationTokens('N.H. Rev. Stat. Ann. (RSA) 356-B:40-c')));
+$check('a chapter with no letter is read too', citationVerificationTokens('RSA 292:6-a') === ['292:6-a']);
+$check('a whole-chapter cite names no section', citationChapterSections('N.H. Rev. Stat. Ann § 356', 'us/nh') === []);
+$check('Louisiana\'s colon form is not read as a chapter and section', citationVerificationTokens('La. R.S. 9:1141.2') === ['1141.2'], json_encode(citationVerificationTokens('La. R.S. 9:1141.2')));
+$check('the chapter still decides the act', matchDeclaredRegimes('us/nh', 'N.H. Rev. Stat. Ann. § 356-B:45') === ['condominium']);
+$check('the section page is built from its chapter\'s title', sourceOfficialUrlForCitation('us/nh', 'RSA 356-B:40-c') === 'https://gc.nh.gov/rsa/html/XXXI/356-B/356-B-40-c.htm', sourceOfficialUrlForCitation('us/nh', 'RSA 356-B:40-c'));
+$check('a chapter whose title is not known gets no built page', sourceOfficialUrlForCitation('us/nh', 'RSA 999:1') === '');
+$nhUrl = 'https://www.gencourt.state.nh.us/rsa/html/NHTOC/NHTOC-XXXI-356-B.htm';
+$nhDes = documentIngestDesignation('us/nh', 'system', $nhUrl);
+$check('a contents page is read as the state\'s code', $nhDes === 'N.H. Rev. Stat. Ann.', $nhDes);
+$check('a section is cited with its chapter', documentIngestCitation($nhDes, '356-B:45') === 'N.H. Rev. Stat. Ann. § 356-B:45', documentIngestCitation($nhDes, '356-B:45'));
+$check('a contents label carries its chapter', documentIngestEntryParts('us/nh', 'Section: 356-B:1 Short Title.') === ['356-B:1', 'Short Title'], json_encode(documentIngestEntryParts('us/nh', 'Section: 356-B:1 Short Title.')));
+
+echo "\n$pass passed, $fail failed\n";
+exit($fail === 0 ? 0 : 1);

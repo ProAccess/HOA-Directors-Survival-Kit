@@ -6200,7 +6200,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 return '<strong>' + escapeHtml(_jurisdictionName(jKey)) + '</strong>: ' + escapeHtml(e.message);
             }
             const state = _srcAccordionState[jKey] || {};
-            const p = state.checkRunProgress && state.checkRunProgress !== e.staleProgress ? state.checkRunProgress : null;
+            // Each poll builds a new object, so an earlier run's snapshot is recognised by its timestamps, not by identity.
+            const sp = e.staleProgress;
+            const isStale = !!(state.checkRunProgress && sp && state.checkRunProgress.updated_at === sp.updated_at && state.checkRunProgress.checked_at === sp.checked_at);
+            const p = state.checkRunProgress && !isStale ? state.checkRunProgress : null;
             const scopeMeta = state.synthesisScopeMeta || null;
             const processed = Number(p && p.processed_count || 0);
             const total = Number(p && p.total_count || 0);
@@ -15384,7 +15387,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     strict_coverage: scoped ? 0 : 1,
                     layer
                 });
-                planned = Number(((preview || {}).totals || {}).searches || 0);
+                planned = Number(((preview || {}).totals || {}).searches || 0) + Number(((preview || {}).totals || {}).documents || 0);
             } catch (_) {}
 
             if (planned === 0) {

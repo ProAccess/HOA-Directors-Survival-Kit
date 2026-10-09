@@ -23,6 +23,8 @@
 require_once __DIR__ . '/legal_maint.php';
 
 const SECTION_INDEX_VERSION = 1;
+// Bumped when document reading learns a page shape it could not read, so "too few sections" verdicts are revisited once.
+const SECTION_INDEX_READER_VERSION = 2;
 // A section the page check refused, or an admission that failed, is tried again only after this long.
 const SECTION_INDEX_RETRY_DAYS = 30;
 
@@ -224,6 +226,8 @@ function sectionIndexUnconfirmed(array $doc, array $wantedKeys): array
  */
 function sectionIndexOwesWork(array $doc, array $topicKeys, array $wantedKeys): bool
 {
+    // A page judged too small by an older reader is read again once: Massachusetts's chapter pages (bare section numbers) were.
+    if (!empty($doc['too_few']) && (int)($doc['reader'] ?? 0) < SECTION_INDEX_READER_VERSION) return true;
     // A page with too few sections to read whole is looked at again only after a while. One recorded before contents
     // lists could be read (no contents_checked) is looked at once more, since it may be one.
     if (!empty($doc['too_few'])) return empty($doc['contents_checked']) || !sectionIndexRecently((string)($doc['read_at'] ?? ''), 365);

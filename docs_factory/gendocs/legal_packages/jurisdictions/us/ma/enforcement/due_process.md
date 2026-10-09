@@ -1,0 +1,9 @@
+Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process. That means notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+
+{ifThenElse(hasText(assn_type, "condo"), "Massachusetts law makes this a condition of fining. Mass. Gen. Laws ch. 183A, § 10(b)(5) allows our organization of unit owners to levy reasonable fines for violations of the master deed, trust, bylaws, or rules only after notice and an opportunity to be heard.", "Massachusetts' condominium statute, Mass. Gen. Laws ch. 183A, § 10(b)(5), permits fines only after notice and an opportunity to be heard. That statute governs condominiums, but following the same standard is sound practice for us.")}
+
+The notice should state the specific conduct alleged, the provision it violates, the action under consideration, and the date, time, and place of the hearing. Our written procedure should set a minimum notice period. At least ten days is a sensible floor, and complex matters deserve more time.
+
+At the hearing, let the member attend, speak, and present evidence. Decide on what is actually before the board rather than on recollection or prior complaints. Communicate the decision to the member in writing, and record it in the minutes while protecting the member's privacy.
+
+Consistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Read these requirements alongside our {docs_abbrev}, which may demand more, and follow the stricter rule.

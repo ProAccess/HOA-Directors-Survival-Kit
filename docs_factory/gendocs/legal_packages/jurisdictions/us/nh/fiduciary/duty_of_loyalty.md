@@ -1,0 +1,9 @@
+The duty of loyalty means putting the association's interests ahead of our own. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under N.H. Rev. Stat. Ann. § 356-B:40, our owner-elected directors and officers owe the loyalty required of corporate directors under RSA 292 and are subject to its conflict-of-interest rules.", "As best practice, we hold our directors to the loyalty standard and conflict-of-interest rules New Hampshire applies to corporate directors under RSA 292.")}{ifThen(hasText(lowerCase(assn_type), "condo"), ifThenElse(yearsSince(yr_assn) > 2, "", " Directors appointed by the declarant (the developer) are held to a trustee's stricter standard."))}
+
+Conflicts are common. Examples include a director whose company bids on our work, whose relative seeks a contract, who has a claim against the association, or who is delinquent while the board sets collection policy.
+
+The director should disclose the interest first. Where impartiality could reasonably be questioned, the director should also abstain from discussion and the vote. Record both in the minutes.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "An officer may not be paid for board or officer service or otherwise benefit financially from it. The owners may waive this each year by a two-thirds vote of the voting interests present at a properly called meeting. Under § 356-B:40-a, any managing agent must disclose referral fees from our contract work to the board before the next regular board meeting, unless the agent's contract discloses the fee terms.", "As best practice, officers and directors should not be paid or otherwise benefit financially from board service. Any managing agent should disclose referral fees earned on our contract work.")}
+
+Confidential information learned as a director is not ours to use or repeat. Association funds, property, and staff time serve association purposes only.

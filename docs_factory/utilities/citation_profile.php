@@ -14,10 +14,15 @@
  *                             ("765 ILCS 160/"); the matched text, trimmed, is the act's identity
  *   act_prefix_replacement    what stands in for the act prefix when section numbers are read
  *   code_names                label => regex, to tell same-numbered chapters of different codes apart
+ *   chapter_scoped            {code, url_pattern} for a state that numbers sections within a chapter (Massachusetts
+ *                             "M.G.L. c. 157B, § 5"): the section is the small number, the chapter is its scope
  *
  * Functions take an optional jurisdiction key. Without one they use every state's profile together,
  * which is what callers that only hold a bare citation or a fetched page have always needed.
  */
+
+// Massachusetts's "M.G.L. c. 157B, § 5"; a state with another habit gives its own citation_pattern (chapter, then section).
+const CITATION_CHAPTER_SCOPED_DEFAULT_PATTERN = '\b(?:M\.?\s?G\.?\s?L\.?|G\.?\s?L\.?)\s*(?:c\.|ch\.|chapter)\s*(\d+[A-Za-z]?)\s*,?\s*(?:§+|sec(?:tion)?s?\.?)\s*(\d+[A-Za-z]?)(?![\d.\-A-Za-z])';
 
 /**
  * Normalized profiles by jurisdiction key. Re-read when the registry file changes, so a long
@@ -61,11 +66,25 @@ function citationNormalizeProfile(array $raw): array
         if ($valid((string)$pattern)) $codeNames[(string)$label] = (string)$pattern;
     }
 
+    $scoped = is_array($raw['chapter_scoped'] ?? null) ? $raw['chapter_scoped'] : [];
+    $scopedCode = trim((string)($scoped['code'] ?? ''));
+    $scopedUrl = trim((string)($scoped['url_pattern'] ?? ''));
+    $scopedCite = trim((string)($scoped['citation_pattern'] ?? ''));
+    if ($scopedCite === '') $scopedCite = CITATION_CHAPTER_SCOPED_DEFAULT_PATTERN;
+    $chapterScoped = ($scopedCode !== '' && $valid($scopedUrl) && $valid($scopedCite)) ? [
+        'code' => $scopedCode,
+        'url_pattern' => $scopedUrl,
+        'citation_pattern' => $scopedCite,
+        'designation' => trim((string)($scoped['designation'] ?? '')) ?: '{code} c. {chapter}',
+        'token' => trim((string)($scoped['token'] ?? '')) ?: '{section}',
+    ] : [];
+
     return [
         'heading_prefixes' => array_map('strval', array_keys($prefixes)),
         'act_prefix' => $valid($actPrefix) ? $actPrefix : '',
         'act_prefix_replacement' => (string)($raw['act_prefix_replacement'] ?? ' '),
         'code_names' => $codeNames,
+        'chapter_scoped' => $chapterScoped,
     ];
 }
 
@@ -180,4 +199,52 @@ function citationActs(string $citation, string $jKey = ''): array
     $acts = array_map('strval', array_keys($acts));
     sort($acts);
     return $acts;
+}
+
+/** True when the state (or, with no key, any state) numbers its sections within a chapter. */
+function citationIsChapterScoped(string $jKey = ''): bool
+{
+    foreach (citationApplicableProfiles($jKey) as $profile) {
+        if (!empty($profile['chapter_scoped'])) return true;
+    }
+    return false;
+}
+
+/**
+ * The chapter and section of each "c. 157B, § 5" (Massachusetts) or "356-B:45" (New Hampshire) in a citation, for a
+ * chapter-scoped state; [] elsewhere. `token` is how the state's own pages head the section: "5" or "356-B:45".
+ * Each state's pattern names its own code, so the union of states read without a key cannot misread another's cites.
+ *
+ * @return array<int,array{chapter:string,section:string,token:string}>
+ */
+function citationChapterSections(string $citation, string $jKey = ''): array
+{
+    $out = [];
+    foreach (citationApplicableProfiles($jKey) as $profile) {
+        $scoped = (array)($profile['chapter_scoped'] ?? []);
+        if (!$scoped || !preg_match_all(citationProfileDelimited((string)$scoped['citation_pattern']), $citation, $m, PREG_SET_ORDER)) continue;
+        foreach ($m as $row) {
+            $token = strtr((string)$scoped['token'], ['{chapter}' => $row[1], '{section}' => $row[2]]);
+            $out[strtolower($token)] = ['chapter' => (string)$row[1], 'section' => (string)$row[2], 'token' => $token];
+        }
+    }
+    return array_values($out);
+}
+
+/** The designation ("M.G.L. c. 157B", "N.H. Rev. Stat. Ann. § 356-B:") an address's chapter gives, or '' when it names none. */
+function citationChapterDesignation(string $url, string $jKey): string
+{
+    $scoped = citationChapterFromUrl($url, $jKey);
+    return $scoped ? strtr($scoped['designation'], ['{code}' => $scoped['code'], '{chapter}' => $scoped['chapter']]) : '';
+}
+
+/** The code and chapter an address names, for a chapter-scoped state ("M.G.L." and "157B"), or null. */
+function citationChapterFromUrl(string $url, string $jKey): ?array
+{
+    foreach (citationApplicableProfiles($jKey) as $profile) {
+        $scoped = (array)($profile['chapter_scoped'] ?? []);
+        if (!$scoped || !preg_match(citationProfileDelimited((string)$scoped['url_pattern']), $url, $m)) continue;
+        return ['code' => (string)$scoped['code'], 'chapter' => (string)$m[1], 'designation' => (string)$scoped['designation']];
+    }
+    return null;
 }

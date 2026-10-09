@@ -741,6 +741,17 @@ function regimeBuildActNode(array $input, array $entry, string $who, string $now
     }
 
     $existing = array_merge(is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [], is_array($entry['overlays'] ?? null) ? $entry['overlays'] : []);
+    // A start that is the beginning of another act's own start would file that act's sections here too ("1" for
+    // Massachusetts's chapter 157B also matches 183A, 180 and every other chapter beginning with 1).
+    foreach ((array)($match['section_prefixes'] ?? []) as $mine) {
+        foreach ($existing as $node) {
+            foreach ((array)($node['match']['section_prefixes'] ?? []) as $theirs) {
+                if ((string)$theirs !== (string)$mine && str_starts_with((string)$theirs, (string)$mine)) {
+                    return ['ok' => false, 'message' => 'The start "' . $mine . '" would also match sections of the ' . (string)($node['label'] ?? $node['key'] ?? 'act') . ', whose sections start "' . $theirs . '". Use a longer start that only this act\'s sections begin with.'];
+                }
+            }
+        }
+    }
     $normalized = static function (array $m): string {
         foreach ($m as &$list) if (is_array($list) && array_is_list($list) && !is_array($list[0] ?? null)) sort($list);
         unset($list);
@@ -1530,6 +1541,9 @@ function regimeRegistryProblems(): array
         }
         foreach ((array)($rawProfile['code_names'] ?? []) as $label => $pattern) {
             if (!isset($profile['code_names'][(string)$label])) $errors[] = "$where citation_profile code_names '$label' is not a valid regular expression";
+        }
+        if (!empty($rawProfile['chapter_scoped']) && !$profile['chapter_scoped']) {
+            $errors[] = "$where citation_profile chapter_scoped needs a 'code' and a valid 'url_pattern' regular expression";
         }
 
         $path = $base . '/jurisdictions/' . $jKey . '/rules.json';
