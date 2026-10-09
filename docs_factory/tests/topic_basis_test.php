@@ -37,8 +37,12 @@ $check('nor through the "nothing tagged" fallback', !in_array('Code § 1 (bundle
 echo "\nB: a topic's source basis\n";
 $now = topicSourceBasisSignature(normalizeSourcesForCheck($rules), 'election/quorum');
 $check('only sources tagged for the topic count', $now === topicSourceBasisSignature([['citation' => 'Code § 1', 'topic_keys' => ['election/quorum']]], 'election/quorum'), '');
-$withBundle = topicSourceBasisSignature([['citation' => 'Code § 1 (bundle)', 'topic_keys' => ['election/quorum']], ['citation' => 'Code § 1', 'topic_keys' => ['election/quorum']]], 'election/quorum');
+$withBundle = topicSourceBasisSignature([['citation' => 'Code § 12 (bundle)', 'topic_keys' => ['election/quorum']], ['citation' => 'Code § 1', 'topic_keys' => ['election/quorum']]], 'election/quorum');
 $check('text written with a since-rejected source has a different basis', $withBundle !== $now, '');
+$reworded = topicSourceBasisSignature([['citation' => 'Code § 1 (Powers of the board)', 'url' => 'https://example.gov/new', 'topic_keys' => ['election/quorum']], ['citation' => 'CODE § 1', 'topic_keys' => ['election/quorum']]], 'election/quorum');
+$check('a reworded or duplicated citation of the same section leaves the basis alone', $reworded === $now, $reworded . ' vs ' . $now);
+$check('a different section changes it', topicSourceBasisSignature([['citation' => 'Code § 2', 'topic_keys' => ['election/quorum']]], 'election/quorum') !== $now);
+$check('a basis recorded under the citation-text signature is still read', topicSourceBasisSignatureLegacy(normalizeSourcesForCheck($rules), 'election/quorum') !== '' && !str_starts_with(topicSourceBasisSignatureLegacy(normalizeSourcesForCheck($rules), 'election/quorum'), 'v2:'));
 $check('a topic with no tagged source has a stable basis', topicSourceBasisSignature([], 'meetings/minutes_requirement') === 'none', '');
 $check('an unrelated topic is unaffected', topicSourceBasisSignature(normalizeSourcesForCheck($rules), 'election/timeline') === topicSourceBasisSignature([['citation' => 'Code § 2', 'topic_keys' => ['election/timeline']]], 'election/timeline'), '');
 

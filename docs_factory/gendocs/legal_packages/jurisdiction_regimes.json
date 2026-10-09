@@ -3933,9 +3933,32 @@
                     "applies_when": "Associations incorporated as nonprofit corporations under the Nonprofit Corporation Act; the stored sources cite it as Act 162 of 1982.",
                     "qualifier": "",
                     "bootstrap_status": "person_added",
-                    "evidence": [],
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit Corporation Act, 1982 PA 162",
+                            "authority": "MCL 450.2121",
+                            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2121",
+                            "quote": "Every domestic corporation formed under this act or under a predecessor act, for a purpose or purposes for which a corporation might be formed under this act.",
+                            "checked_on": "2026-10-09",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official"
+                        }
+                    ],
                     "added_by": "assistant:requested-by-person:1",
-                    "added_on": "2026-10-09T15:00:00-07:00"
+                    "added_on": "2026-10-09T15:00:00-07:00",
+                    "text_pages": [
+                        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T13:46:02-07:00",
+                    "text_pages_searched_on": "2026-10-09T13:46:02-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages_probed_on": "2026-10-09T13:46:02-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T14:01:29-07:00"
+                    }
                 }
             ],
             "bootstrap": {

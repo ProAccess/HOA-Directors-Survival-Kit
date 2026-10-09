@@ -2,11 +2,12 @@
     "version": 1,
     "documents": {
         "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-169": {
-            "read_at": "2026-10-06T18:02:18-07:00",
+            "read_at": "2026-10-09T13:46:03-07:00",
             "designation": "MCL",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-450-2501": {
             "read_at": "2026-10-02T12:56:24-07:00",
@@ -19624,11 +19625,12 @@
             }
         },
         "https://legislature.mi.gov/documents/mcl/pdf/mcl-559-184a.pdf": {
-            "read_at": "2026-10-06T18:02:37-07:00",
+            "read_at": "2026-10-09T13:46:08-07:00",
             "designation": "MCL",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://law.onecle.com/michigan/chapter-559/statute-act-59-of-1978/index.html": {
             "designation": "MCL",
@@ -19780,32 +19782,36 @@
             }
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-147": {
-            "read_at": "2026-10-06T18:02:25-07:00",
+            "read_at": "2026-10-09T13:46:04-07:00",
             "designation": "MCL",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-154": {
-            "read_at": "2026-10-06T18:02:29-07:00",
+            "read_at": "2026-10-09T13:46:05-07:00",
             "designation": "MCL",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2408": {
-            "read_at": "2026-10-06T18:02:32-07:00",
+            "read_at": "2026-10-09T13:46:06-07:00",
             "designation": "MCL",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-165": {
-            "read_at": "2026-10-06T18:02:36-07:00",
+            "read_at": "2026-10-09T13:46:07-07:00",
             "designation": "MCL",
             "sections": [],
             "too_few": 1,
-            "contents_checked": true
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-Act-59-of-1978": {
             "designation": "MCL",

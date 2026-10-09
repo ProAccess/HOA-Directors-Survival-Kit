@@ -833,6 +833,9 @@ function sourceExtractPrimarySectionToken(string $citation): string
     // Alaska's client-rendered page can never satisfy (see sourceContentFetchers()). Same
     // numeric pattern extractCitedSectionTokens() already uses, so both agree on what a
     // "section number" looks like.
+    // "Michigan Condominium Act, 1978 PA 59, MCL 559.157" names a year before its section; the cited-section reader skips years.
+    $cited = extractCitedSectionTokens($primary);
+    if ($cited) return trim((string)$cited[0]);
     if (preg_match('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $primary, $m)) {
         return trim($m[0]);
     }
@@ -7509,11 +7512,27 @@ function filterSourcesConsultedForTopic(array $sourcesConsulted, string $topicKe
 }
 
 /**
- * Fingerprint of the sources a topic's text is based on: those tagged for the topic, by
- * citation. Recorded when accepted text is applied and compared by "Only missing or out of
- * date", so a split, narrowing, new or rejected source marks the topic out of date.
+ * Fingerprint of the sources a topic's text is based on: the sections its tagged sources cite. Recorded when accepted text is
+ * applied and compared by "Only missing or out of date", so a new, split, narrowed or rejected source marks the topic out of
+ * date. Wording does not: a citation reworded, a duplicate of the same section, or a link swapped for the official page cites
+ * the same law (Michigan, 2026-10-09: 19 of 30 topics were redrafted for such changes under the earlier citation-text signature).
  */
 function topicSourceBasisSignature(array $sourcesConsulted, string $topicKey): string
+{
+    $topicKey = strtolower(trim($topicKey));
+    $sections = [];
+    foreach ($sourcesConsulted as $source) {
+        if (!is_array($source) || !empty($source['rejected']) || !in_array($topicKey, sourceTopicKeysForSource($source), true)) continue;
+        $sig = sourceCitationSignature((string)($source['citation'] ?? ''));
+        if ($sig !== '') $sections[$sig] = true;
+    }
+    $sections = array_keys($sections);
+    sort($sections);
+    return $sections === [] ? 'none' : 'v2:' . hash('sha256', implode('|', $sections));
+}
+
+/** The earlier signature, over the citations' text, which bases recorded before 'v2:' were made with. */
+function topicSourceBasisSignatureLegacy(array $sourcesConsulted, string $topicKey): string
 {
     $topicKey = strtolower(trim($topicKey));
     $tagged = array_filter($sourcesConsulted, static fn($s): bool => is_array($s) && empty($s['rejected']) && in_array($topicKey, sourceTopicKeysForSource($s), true));
@@ -10652,7 +10671,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             // The sources this text was written from changed (added, split, narrowed or rejected),
             // or were never recorded, which is every topic accepted before bases were kept.
             $basis = (string)($rules['topic_basis'][$itemTopicKey]['sources_signature'] ?? '');
-            if ($basis === '' || $basis !== topicSourceBasisSignature(normalizeSourcesForCheck($rules), $itemTopicKey)) {
+            $sourcesNow = normalizeSourcesForCheck($rules);
+            if ($basis === '' || !in_array($basis, [topicSourceBasisSignature($sourcesNow, $itemTopicKey), topicSourceBasisSignatureLegacy($sourcesNow, $itemTopicKey)], true)) {
                 $isStale = true;
             }
             foreach ((array)($rules['sources'] ?? []) as $ruleSource) {

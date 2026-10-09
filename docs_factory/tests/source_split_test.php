@@ -146,5 +146,10 @@ $check('a rejected source is never offered as a duplicate', count($groups) === 1
 @rmdir($dir);
 @rmdir(dirname($dir));
 
+
+echo "\nMichigan's own section number is not a second section\n";
+$check('MCL 559.206 (Sec. 106) is one section', sourceSplitPieces('us/mi', 'Michigan Condominium Act, 1978 PA 59, MCL 559.206 (Sec. 106), Default by co-owner; relief') === []);
+$check('two real sections still split', count(sourceSplitPieces('us/mi', 'MCL 559.205; MCL 450.2541')) === 2);
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

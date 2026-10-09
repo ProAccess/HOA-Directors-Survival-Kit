@@ -82,7 +82,16 @@ function documentIngestDesignation(string $jKey, string $layer, string $url, ?st
             $counts[$acts[0] . '/'] = ($counts[$acts[0] . '/'] ?? 0) + $weight;
             continue;
         }
-        if (!str_contains($citation, '§') || !matchDeclaredRegimes($jKey, $citation)) continue;
+        if (!matchDeclaredRegimes($jKey, $citation)) continue;
+        // A citation with no section sign ("K.S.A. 58-3124") is designated by what precedes its first section number.
+        if (!str_contains($citation, '§') && preg_match('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $citation, $first, PREG_OFFSET_CAPTURE)) {
+            $bare = trim(substr($citation, 0, (int)$first[0][1]), " ,");
+            if ($bare !== '' && preg_match_all('/[A-Za-z]/', $bare) >= 2 && strlen($bare) <= 40) {
+                $counts[$bare] = ($counts[$bare] ?? 0) + $weight;
+                continue;
+            }
+        }
+        if (!str_contains($citation, '§')) continue;
         $designation = trim((string)strstr($citation, '§', true), " ,");
         if ($designation === '' || preg_match_all('/[A-Za-z]/', $designation) < 2) continue;
         $counts[$designation] = ($counts[$designation] ?? 0) + $weight;

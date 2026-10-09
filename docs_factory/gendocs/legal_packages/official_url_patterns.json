@@ -13,30 +13,24 @@
         "proof": {
             "passed": false,
             "reasons": [
-                "The pattern did not build a page displaying 450.2412 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2412)."
+                "The pattern did not build a page displaying 559.205 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-205)."
             ],
             "tests": [
                 {
-                    "citation": "MCL \u00a7 559.244",
-                    "section": "559.244",
-                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-244",
-                    "passed": true
-                },
-                {
-                    "citation": "MCL \u00a7 450.2412",
-                    "section": "450.2412",
-                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2412",
+                    "citation": "MCL \u00a7 559.205",
+                    "section": "559.205",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-205",
                     "passed": false
                 }
             ],
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-06T18:03:25-07:00"
+            "checked_at": "2026-10-09T13:54:41-07:00"
         },
         "attempt": {
-            "on": "2026-10-06T18:03:37-07:00",
-            "evidence": 27,
+            "on": "2026-10-09T13:54:46-07:00",
+            "evidence": 39,
             "ai_used": true
         }
     },
@@ -511,11 +505,11 @@
             "proven_chapters": [],
             "chapter_wide": false,
             "index_passed": false,
-            "checked_at": "2026-10-09T13:02:12-07:00"
+            "checked_at": "2026-10-09T13:54:30-07:00"
         },
         "attempt": {
-            "on": "2026-10-09T13:02:20-07:00",
-            "evidence": 26,
+            "on": "2026-10-09T13:54:41-07:00",
+            "evidence": 27,
             "ai_used": true
         }
     },

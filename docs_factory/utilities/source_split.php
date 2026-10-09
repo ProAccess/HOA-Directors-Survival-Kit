@@ -38,6 +38,9 @@ function sourceSplitPieces(string $jKey, string $citation, bool $allowSingle = f
 
     foreach (preg_split('/\s*;\s*/', $clean) ?: [] as $clause) {
         $clause = trim((string)preg_replace('/^(?:see\s+also|see|and|also|cf\.)\s+/i', '', trim($clause)));
+        // Michigan states a section twice, "MCL 559.206 (Sec. 106)": the second is the same section's number within its act, not another.
+        $withoutActNumber = (string)preg_replace('/[\s,(]*\bSec(?:tion)?s?\.\s*\d+[A-Za-z]?\b\)?/i', '', $clause);
+        if (extractCitedSectionTokens($withoutActNumber)) $clause = $withoutActNumber;
         $tokens = extractCitedSectionTokens($clause);
         if (!$tokens) continue;
 
