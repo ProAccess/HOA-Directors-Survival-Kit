@@ -5,8 +5,8 @@ The comparison has limits, and they matter. We are not a government. Our authori
 The statute also builds fairness into enforcement:
 
 - We may impose reasonable fines for violations of the declaration, bylaws, or rules only after giving the owner notice and a hearing.
-- We may suspend rights or privileges of an owner who fails to pay an assessment. We may not suspend that owner's vote, prevent the owner from seeking election as a director or officer, or deny access to the owner's unit except as § 3-116(q) allows. We also may not withhold services if doing so would endanger anyone's health, safety, or property.
+- We may suspend rights or privileges of an owner who fails to pay an assessment. We may not suspend that owner's vote or prevent the owner from seeking election as a director or officer. We also may not deny the owner or another occupant access to the unit, except as § 3-116(q) allows. Nor may we withhold services if doing so would endanger anyone's health, safety, or property.
 
 The broader takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them. Those habits include adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.
 
-Vermont law sets the floor, and our {docs_abbrev} may set a higher one.
+Vermont law sets the minimum protections owners receive, and our {docs_abbrev} may add more.

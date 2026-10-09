@@ -1,15 +1,18 @@
 Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain.
 
-*What Vermont law requires at resale.* Under 27A V.S.A. § 4-109, a selling owner must give the buyer copies of the declaration, bylaws, and rules, plus a certificate. The seller must deliver these before the conveyance or the buyer's possession of the property, whichever comes first. The certificate covers a number of items, including:
+*What Vermont law requires at resale.* Under 27A V.S.A. § 4-109, an owner reselling a unit must give the buyer copies of the declaration (without plats and plans), bylaws, and rules, plus a certificate. The seller must deliver these before the conveyance or the buyer's possession of the property, whichever comes first. The certificate covers a number of items, including:
 
 - the amount of any reserves for capital expenditures, and any portion of those reserves the association has designated for specific projects;
 - the most recent regularly prepared balance sheet and income and expense statement, if any;
 - the current operating budget;
-- the periodic assessment amount and any unpaid regular or special assessment currently due from the seller.
+- the periodic assessment amount, any unpaid regular or special assessment currently due and payable from the seller, and any other fees the owner must pay.
 
-Our association must furnish this certificate within 10 days after an owner requests it. The consequences of getting it wrong are real. A buyer is not liable for any unpaid assessment or fee greater than the amount stated in the certificate. The buyer may also void the purchase contract until the certificate is provided and for five days afterward.
+Our association must furnish this certificate within 10 days after an owner requests it. Both errors and delays have real consequences:
 
-The seller is not liable for errors in information we supply, so accuracy is our responsibility. Assign someone to handle certificate requests, log the date each request arrives, and have a second person verify the reserve figures before release.
+- A buyer is not liable for any unpaid assessment or fee greater than the amount stated in our certificate, so an understated balance may be uncollectible from the buyer.
+- If we are late, the buyer may void the purchase contract until the certificate is provided and for five days afterward.
+
+The seller is not liable to the buyer for errors in information we supply, so accuracy rests with us. Assign someone to handle certificate requests, log the date each request arrives, and have a second person verify the reserve figures before release.
 
 *Going beyond the minimum.* The statute requires us to state reserve amounts, not to give a full picture of reserve health. As best practice, our budget package and resale materials should also summarize:
 

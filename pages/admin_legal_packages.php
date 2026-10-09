@@ -6127,6 +6127,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const controller = _checkAbortControllers[jKey];
             if (controller) {
                 controller.abort();
+                // Aborting the request does not stop the server, which only notices a dropped connection when it next
+                // sends something; this tells it to stop between topics, so the state is free for the next run.
+                const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
+                call('cancelCheckRun', { jurisdiction: jKey, layer }).catch(() => {});
             }
         }
 
@@ -13386,7 +13390,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const outcomes = Array.isArray(data && data.outcomes ? data.outcomes : []) ? data.outcomes : [];
 
             const searchedKeys = Array.from(new Set(outcomes.map(o => String((o && o.jurisdiction) || '')).filter(Boolean)));
+            const caps = Array.isArray(data && data.caps_reached) ? data.caps_reached : [];
             let html = '<div class="border rounded p-2" style="background:#fff">' +
+                (caps.length ? '<div class="alert alert-danger mb-2" role="alert" style="font-size:0.92em"><strong><i class="fa fa-exclamation-triangle"></i> This search stopped early because it reached a safety limit.</strong> Work was left undone for want of room, not because no law was found. Run the search again to continue; if this keeps appearing, the limit needs raising.<ul class="mb-0 mt-1">' +
+                    caps.map(c => '<li><strong>' + escapeHtml(String(c.jurisdiction || '')) + '</strong>: ' + escapeHtml(String(c.detail || '')) + '</li>').join('') + '</ul></div>' : '') +
                 '<strong>Source Search Results</strong>' +
                 (searchedKeys.length ? '<div id="sourceDiscoveryScopeNote" class="text-muted" style="font-size:0.84em" data-searched="' + escapeHtml(searchedKeys.join(',')) + '"></div>' : '') +
                 '<div class="mt-1">Added automatically: <strong class="text-success" title="The cited section was found displayed on the retrieved page, so the source was saved or matched to an existing source.">' + Number(summary.admitted || 0) + '</strong>' +

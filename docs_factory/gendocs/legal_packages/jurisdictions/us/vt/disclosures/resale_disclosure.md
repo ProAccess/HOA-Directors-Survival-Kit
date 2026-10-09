@@ -1,4 +1,4 @@
-When an owner sells, Vermont law requires the seller to give the buyer our declaration (without plats and plans), bylaws, and rules, plus a resale certificate. The seller must deliver these before the deed is transferred or the buyer takes possession, whichever comes first. Because that information comes from us, 27A V.S.A. § 4-109 requires us to furnish the certificate *within 10 days after the selling owner asks for it*.
+When an owner resells, Vermont law requires the seller to give the buyer our declaration (without plats and plans), bylaws, and rules, plus a resale certificate. The seller must deliver these before the deed is transferred or the buyer takes possession, whichever comes first. Sales that require a public offering statement, or that are exempt under § 4-101(b), follow different rules. Because the certificate's information comes from us, 27A V.S.A. § 4-109 requires us to furnish it *within 10 days after the selling owner asks for it*.
 
 The certificate must disclose:
 
@@ -18,7 +18,7 @@ The certificate must disclose:
 The statute gives us strong reasons to get the certificate right and on time:
 
 - *Our figures bind us.* The buyer is not liable for unpaid assessments or fees beyond the amount in our certificate. If we understate a balance, we may be unable to collect the difference from the new owner.
-- *Errors are ours.* The seller is not liable to the buyer for erroneous information we provide.
+- *The seller is shielded from our errors.* The seller is not liable to the buyer for erroneous information we provide. Accuracy is on us.
 - *Delays can unravel the sale.* Until the buyer receives the certificate, and for five days afterward, the buyer may cancel the purchase contract. The seller is not liable to the buyer for our delay.
 
 Treat every request as a deadline, not routine correspondence. Before each release, verify the assessment balance, other fees, and known violations against current records. Confirm that the reserve, budget, and financial figures match what the board has adopted. A certificate that contradicts our own records is hard to defend.

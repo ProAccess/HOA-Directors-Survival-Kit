@@ -22211,7 +22211,7 @@
             }
         },
         "https://colorado.public.law/statutes/crs_38-33.3-302": {
-            "read_at": "2026-10-06T16:31:31-07:00",
+            "read_at": "2026-10-09T12:22:49-07:00",
             "designation": "C.R.S.",
             "sections": [],
             "too_few": 1
@@ -23914,6 +23914,11 @@
                     "candidates": []
                 }
             },
+            "sections": []
+        },
+        "https://colorado.public.law/statutes/crs_title_38_article_33.3": {
+            "designation": "Colo. Rev. Stat.",
+            "read_at": "2026-10-09T12:20:52-07:00",
             "sections": []
         }
     }

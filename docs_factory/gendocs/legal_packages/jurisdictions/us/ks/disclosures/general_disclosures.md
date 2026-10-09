@@ -1,10 +1,10 @@
-Kansas law (K.S.A. 58-4616) frames our core disclosure duty around retaining specified records and making them available to owners on written request. Resale disclosures are covered separately.
+Kansas law (K.S.A. 58-4616) sets our core disclosure duty: we must keep specified records and make them available when an owner gives written notice. Resale disclosures are covered separately.
 
 *Records we must keep*
 
-Unless another law says otherwise, we retain the following for five years:
+Unless otherwise provided, we, or our agents such as a management company, keep the following for five years:
 
-- Detailed records of receipts and expenditures, plus other appropriate accounting records
+- Detailed records of receipts and expenditures for operating and administering the association, plus other appropriate accounting records
 - Minutes of all owner and board meetings (other than executive sessions), records of actions taken without a meeting, and records of committee actions taken in place of the board
 - An owner roster from which we can produce an alphabetical list of owners' names, the addresses we use to communicate with them, and each owner's number of votes
 - Our organizational documents (if required by other law), bylaws and all amendments, and all rules currently in effect
@@ -15,26 +15,26 @@ Unless another law says otherwise, we retain the following for five years:
 - Copies of current contracts
 - Records of board or committee decisions approving or denying architectural requests
 
-Ballots, proxies, and other voting records are the exception. We keep them for one year after the election or vote.
+Ballots, proxies, and other voting records are the exception. We keep them for one year after the election, action, or vote.
 
 *Responding to owner requests*
 
-An owner, or the owner's authorized agent, may examine and copy our records during reasonable business hours or at a mutually convenient time and place. The owner must give 10 days' written notice that reasonably identifies the records requested.
+An owner, or the owner's authorized agent, may examine and copy our records. The owner must give 10 days' written notice that reasonably identifies the specific records requested. We then provide access during reasonable business hours or at a mutually convenient time and place.
 
-The board should log the date each request arrives and schedule access within that window. Owners may receive copies electronically if electronic delivery is available and they ask for it.
+The board should log the date each request arrives and schedule access promptly once the 10-day notice period has run. Owners may receive copies by photocopy or other means. If electronic delivery is available, they may receive copies electronically on request.
 
 We may withhold records to the extent they concern:
 
 - Personnel, salary, or medical records of specific individuals
 - Contracts, leases, or other commercial transactions currently being negotiated
 - Existing or potential litigation, mediation, arbitration, or administrative proceedings
-- Existing or potential enforcement proceedings before a government tribunal
+- Existing or potential proceedings before a government tribunal to enforce our declaration, bylaws, or rules
 - Communications with our attorney protected by attorney-client privilege or the work-product doctrine (the attorney's own case-preparation materials)
 - Information whose release would violate other law
 - Executive session records
 - Individual unit files other than the requesting owner's own
 
-When only part of a record is protected, release the rest and note what was withheld and why.
+Because the law permits withholding only "to the extent" a record falls into these categories, we release the unprotected portions of a partly protected record. As best practice, note what was withheld and why.
 
 *Fees and limits*
 

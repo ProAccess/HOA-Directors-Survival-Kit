@@ -1,10 +1,10 @@
-Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when it is untrue.
+Publish candidate qualifications before nominations open, and apply them uniformly. If qualifications are adopted or reinterpreted after the candidates' names are known, owners may suspect the board is managing the outcome. That suspicion is corrosive even when it is untrue.
 
-Kansas law requires our bylaws to "specify the qualifications" of board members and officers, along with their powers, duties, terms, and how they are elected, removed, and replaced (K.S.A. 58-4610(a)(3)). Our bylaws are therefore the starting point for any eligibility question. Typical requirements include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board.
+Kansas law requires our bylaws to "specify the qualifications" of board members and officers, along with their powers, duties, terms of office, and how they are elected, removed, and replaced (K.S.A. 58-4610(a)(3)). Our bylaws are therefore the starting point for any eligibility question. Typical requirements include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board.
 
-If our bylaws are silent or unclear on a qualification, the board should not improvise a rule mid-election. Instead, propose a bylaw amendment through the method our bylaws provide and apply it to future elections.
+If our bylaws are silent or unclear on a qualification, the board should not improvise a rule mid-election. Instead, the board should propose an amendment using the owner amendment method our bylaws must specify (K.S.A. 58-4610(a)(6)). Any new qualification should apply to future elections only.
 
-{ifThen(num_homes > 500, "One caution: § 58-4610 does not apply to a recreational lake development with more than 500 units where fewer than half of the units contain a residence (K.S.A. 58-4610(c)). If that describes our community, we look to our governing documents alone for candidate qualifications.")}
+{ifThen(num_homes > 500, "One caution: § 58-4610 does not apply to an association for a recreational lake development with more than 500 units where fewer than half of the units contain a residence (K.S.A. 58-4610(c)). If that describes our community, we look to our governing documents alone for candidate qualifications.")}
 
 Handle disqualification carefully. As a matter of best practice, the board should:
 

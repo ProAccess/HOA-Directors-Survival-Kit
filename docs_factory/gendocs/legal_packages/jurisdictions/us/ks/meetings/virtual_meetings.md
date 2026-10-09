@@ -1,14 +1,14 @@
-Kansas law allows our board to meet by telephone, video, or another conferencing process unless our declaration or bylaws provide otherwise (K.S.A. 58-4612(g)). Before scheduling a virtual or hybrid board meeting, check both documents for any prohibition or special procedure. After the period of declarant control ends, owners may amend the bylaws to change these procedures (K.S.A. 58-4612(h)).
+Kansas law allows our board to meet by telephone, video, or another conferencing process unless our declaration or bylaws provide otherwise (K.S.A. 58-4612(g)). Check both documents for any prohibition or special procedure before scheduling a virtual or hybrid board meeting. {ifThenElse(yearsSince(yr_assn) > 2, "Owners may amend the bylaws to change these procedures (K.S.A. 58-4612(h)).", "Once declarant control ends, owners may amend the bylaws to change these procedures (K.S.A. 58-4612(h)).")}
 
 The statute sets two conditions:
 
-- *Notice.* The meeting notice must state the conferencing process and explain how owners can participate. Owners may join directly or gather at a central location or conference connection. These details are in addition to the usual time, date, place, and agenda, which must be given at least five days ahead (K.S.A. 58-4612(e)). For a hybrid meeting, list both the physical location and the electronic access details.
-- *Participation.* The process must let every owner hear or otherwise perceive the discussion. Owners must also have the reasonable opportunity to comment that subsection (d) requires at every board meeting.
+- *Notice.* The notice must name the conferencing process and explain how owners can participate, either directly or by gathering at a central location or conference connection. This is in addition to the usual time, date, place, and agenda, normally given at least five days ahead (K.S.A. 58-4612(e)). For a hybrid meeting, list both the physical location and the electronic access details.
+- *Participation.* Every owner must be able to hear or otherwise perceive the discussion. Owners must also have the reasonable opportunity to comment that is required at every board meeting (K.S.A. 58-4612(d)).
 
-Owner meetings are governed separately by K.S.A. 58-4611(f). Confirm its requirements before holding a virtual or hybrid membership meeting.
+Owner meetings may be held by conferencing only if our declaration or bylaws allow it. The process must meet the same notice and participation conditions (K.S.A. 58-4611(f)). Without that authorization, hold owner meetings in person.
 
-As best practice, plan the mechanics in advance. Decide how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded, and how comment will be managed. Also decide what happens if the connection fails. If owners can no longer hear or comment, the meeting may no longer meet the statute's conditions, so pause until access is restored. Assign someone other than the chair to monitor the electronic channel so no one is overlooked.
+As best practice, plan in advance how we will identify participants, confirm quorum, take and record votes, and manage comment. Assign someone other than the chair to monitor the electronic channel so no one is overlooked. If owners can no longer hear or comment, pause until access is restored.
 
-Executive session must still occur during a regular or special meeting and only for a purpose the statute permits. Move to a separate secure channel that owners cannot access, and then return to the open session for any final vote, since none may be taken in executive session.
+Executive session must still occur during a regular or special meeting and only for a permitted purpose (K.S.A. 58-4612(a)). Use a separate secure channel that owners cannot access. Then return to open session for any final vote, because none may be taken in executive session.
 
-Finally, decide deliberately whether to record, because recordings raise retention and privacy questions.
+Finally, decide deliberately whether to record, since recordings raise retention and privacy questions.

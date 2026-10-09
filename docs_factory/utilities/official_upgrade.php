@@ -158,6 +158,29 @@ function officialUpgradeProbe($client, string $jurisdictionLabel, string $citati
 }
 
 /**
+ * The official page a state's own contents list gives for a cited section, or ''. Reading a contents page already pairs each
+ * section with its own page (Kentucky's statute.aspx?id=... has no pattern to build), so a source found earlier on a
+ * publisher's copy can be pointed at it for free. In a state that numbers sections within chapters the page must also name
+ * the citation's chapter, since "Section 5" is in every chapter.
+ *
+ * @param array $index a state's section index (sectionIndexLoad())
+ */
+function officialUpgradeIndexUrl(string $jKey, string $citation, array $index): string
+{
+    $token = sourceExtractPrimarySectionToken($citation);
+    if ($token === '') return '';
+    $chapters = array_column(citationChapterSections($citation, $jKey), 'chapter');
+    foreach ((array)($index['documents'] ?? []) as $doc) {
+        $entry = is_array($doc) ? ($doc['contents'][$token] ?? null) : null;
+        $url = is_array($entry) ? trim((string)($entry['url'] ?? '')) : '';
+        if ($url === '' || sourceAuthorityTierForUrl($url) !== 'official') continue;
+        if ($chapters && !array_filter($chapters, static fn(string $c): bool => str_contains(strtolower($url), strtolower('chapter' . $c)))) continue;
+        return $url;
+    }
+    return '';
+}
+
+/**
  * The source with its official page first and the old pages kept as alternates, re-screened, and its stored passage
  * re-recorded as a change of location. Fetches; touches no file.
  */
@@ -209,10 +232,26 @@ function officialUpgradeJurisdiction($client, string $jKey, string $layer, bool 
         $stamp = officialUpgradePatternStamp($jKey);
         $report['pattern'] = $stamp;
         $now = time();
+        $index = sectionIndexLoad($jKey, $layer);
         foreach (officialUpgradeCandidates((array)(loadRulesJson($jKey, $layer)['sources'] ?? []), true) as $source) {
-            if (!officialUpgradeFreeDue($source, $stamp, $now)) continue;
             $citation = (string)$source['citation'];
             $key = $citation . "\n" . (string)$source['url'];
+            // The state's own contents list, when it has one, names the page; it is tried before any pattern or search.
+            $listed = officialUpgradeIndexUrl($jKey, $citation, $index);
+            $indexMemory = (array)($source['official_upgrade'] ?? []);
+            if ($listed !== '' && !sectionIndexRecently((string)($indexMemory['index_checked_at'] ?? ''), 30) && !isset($pending[$key]['replacement'])) {
+                $note('Checking the official page for ' . $citation . ' from the state\'s contents list…');
+                $check = verifyCandidateContainsSection($listed, $citation, $timeout);
+                $memory = ['index_checked_at' => date('c')];
+                if (!empty($check['contains'])) {
+                    $report['upgraded'][] = ['citation' => $citation, 'url' => $listed, 'method' => 'contents_list'];
+                    $replacement = $apply ? officialUpgradeRepointed($source, $listed, $jKey, $layer, $timeout) : null;
+                    $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['free_result' => 'upgraded'], 'replacement' => $replacement];
+                    continue;
+                }
+                $pending[$key] = ['citation' => $citation, 'url' => (string)$source['url'], 'memory' => $memory + ['index_result' => 'official_page_failed: ' . (string)($check['reason'] ?? '')]];
+            }
+            if (!officialUpgradeFreeDue($source, $stamp, $now)) continue;
             if (isset($pending[$key]['replacement'])) continue;
             $official = sourceOfficialUrlForCitation($jKey, $citation);
             if ($official === '') continue;

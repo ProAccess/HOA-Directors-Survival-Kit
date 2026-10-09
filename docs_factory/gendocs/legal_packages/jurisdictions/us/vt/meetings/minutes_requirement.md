@@ -1,4 +1,4 @@
-Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so draft them with that audience in mind.
+Minutes are our association's official record of what the board and the owners decided. In a dispute, they are often the only evidence of how a decision was made, so draft them with that audience in mind.
 
 Vermont's Common Interest Ownership Act, at 27A V.S.A. § 3-118(a)(2), requires us to retain several kinds of records:
 

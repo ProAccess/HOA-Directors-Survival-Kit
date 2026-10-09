@@ -861,7 +861,7 @@ function regimeTextPages(string $jKey): array
  * @param string[] $urls
  * @return array{ok:bool,message:string}
  */
-function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $by, bool $probed = false): array
+function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $by, bool $probed = false, int $finder = 0): array
 {
     $path = regimeRegistryPath();
     $lock = @fopen(legalDataLockPath($path), 'c');
@@ -882,6 +882,7 @@ function regimeSetTextPages(string $jKey, string $actKey, array $urls, string $b
                     unset($ref['text_pages'], $ref['text_pages_by'], $ref['text_pages_on']);
                 }
                 if ($by === 'auto') $ref['text_pages_searched_on'] = date('c');
+                if ($by === 'auto' && $finder > 0) $ref['text_pages_finder'] = $finder;
                 if ($by === 'auto' && $probed) $ref['text_pages_probed_on'] = date('c');
                 unset($ref);
                 if (@file_put_contents($path, json_encode($document, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)) === false) return ['ok' => false, 'message' => 'The pages could not be saved.'];

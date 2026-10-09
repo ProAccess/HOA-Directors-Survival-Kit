@@ -2022,6 +2022,8 @@ function sourceDiscoveryPolicy(): array
         'max_searches_per_topic' => (int)$source_discovery_policy['max_searches_per_topic'],
         'max_candidates_per_topic' => (int)$source_discovery_policy['max_candidates_per_topic'],
         'publisher_fallback_enabled' => !empty($source_discovery_policy['publisher_fallback_enabled']),
+        'document_read_sections_per_state' => max(1, (int)($source_discovery_policy['document_read_sections_per_state'] ?? 2000)),
+        'document_read_run_budget_usd' => max(1.0, (float)($source_discovery_policy['document_read_run_budget_usd'] ?? 300)),
         'web_search_timeout_secs' => (int)$source_discovery_policy['web_search_timeout_secs'],
         'law_change_recheck_dates' => (array)($source_discovery_policy['law_change_recheck_dates'] ?? ['01-01', '07-01']),
     ];
@@ -8111,6 +8113,29 @@ function acquireJurisdictionRunLock(string $jKey, string $layer): array
     return ['ok' => true];
 }
 
+function checkRunCancelPath(string $jKey, string $layer): string
+{
+    $dir = __DIR__ . '/../gendocs/legal_packages/cache/locks';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    return $dir . '/' . preg_replace('/[^a-z0-9_\-]/', '_', strtolower($jKey . '__' . $layer)) . '.cancel';
+}
+
+function requestCheckRunCancel(string $jKey, string $layer): bool
+{
+    return @file_put_contents(checkRunCancelPath($jKey, $layer), date('c')) !== false;
+}
+
+function checkRunCancelRequested(string $jKey, string $layer): bool
+{
+    return is_file(checkRunCancelPath($jKey, $layer));
+}
+
+function clearCheckRunCancel(string $jKey, string $layer): void
+{
+    $path = checkRunCancelPath($jKey, $layer);
+    if (is_file($path)) @unlink($path);
+}
+
 // Every write-side action for one jurisdiction calls this right after auth/param validation.
 // $jKeys may be one key or several (runAiSourceDiscovery can search multiple jurisdictions in
 // one request); locking every requested key up front means a conflict is reported before any
@@ -10430,7 +10455,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             }
         }
 
-        if (function_exists('connection_aborted') && connection_aborted()) {
+        if ((function_exists('connection_aborted') && connection_aborted()) || checkRunCancelRequested($jKey, $layer)) {
             $aborted = true;
             break;
         }
@@ -11757,6 +11782,8 @@ switch ($action) {
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
             requireJurisdictionRunLock($jKey, $layer);
+            // A Stop pressed before this run started belongs to an earlier one.
+            clearCheckRunCancel($jKey, $layer);
             if ($requireAi && empty($ai_api_key)) {
                 jsonExit(['error' => 'Force regeneration requires AI_API_KEY to be configured for this web request.'], 503);
             }
@@ -12112,6 +12139,17 @@ switch ($action) {
                 'stamped_sources' => $stamped,
                 'skipped_topics' => $skippedTopicsAll,
             ]);
+        }
+
+    case 'cancelCheckRun': {
+            requireLegalMaint();
+            $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['jurisdiction'] ?? ''));
+            $layer = ($params['layer'] ?? 'system') === 'author' ? 'author' : 'system';
+            if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            if ($layer === 'system') requireSystemLegalMaint();
+            // The browser dropping the connection is not seen by a script that sends nothing back until it finishes,
+            // so Stop leaves this note, which the generating loop reads between topics.
+            jsonExit(['ok' => requestCheckRunCancel($jKey, $layer)]);
         }
 
     case 'getCheckResults': {
@@ -15522,6 +15560,8 @@ switch ($action) {
             $jurisdictionTotal = count($jurisdictionKeys);
             $jurisdictionPosition = 0;
             $ingestSpentUsd = 0.0;
+            // Every limit a run hit, so a person is told when work was left undone for want of room, not for want of law.
+            $capsReached = [];
             $topicIndex = 0;
             if ($progressId !== '' && session_status() === PHP_SESSION_ACTIVE) {
                 session_write_close();
@@ -15585,7 +15625,7 @@ switch ($action) {
                 // reading, and a subject it covers is then skipped below as already covered.
                 require_once __DIR__ . '/document_ingest.php';
                 // Reading stops for the rest of the run once its own spend reaches the ceiling; what is left stays owed for the next run.
-                if ($ingestSpentUsd < DOCUMENT_INGEST_RUN_BUDGET_USD) {
+                if ($ingestSpentUsd < (float)$policy['document_read_run_budget_usd']) {
                     // Reading a large chapter takes minutes, so Stop is checked inside it, not only between subjects.
                     documentIngestStopRequested(static fn(): bool => sourceDiscoveryCancelRequested($progressId) || (function_exists('connection_aborted') && connection_aborted()));
                     foreach (
@@ -15599,8 +15639,13 @@ switch ($action) {
                         $spentSearches += (int)($docReport['usage']['search_requests'] ?? 0);
                         $ingestSpentUsd += estimateAiSpendUsd((int)($docReport['usage']['input_tokens'] ?? 0), (int)($docReport['usage']['output_tokens'] ?? 0), (int)($docReport['usage']['search_requests'] ?? 0), (string)$client->resolveEffectiveModel());
                         if (!empty($docReport['admitted'])) $reportDiscoveryProgress((string)$docReport['message']);
+                        if ((int)($docReport['deferred'] ?? 0) > 0 || !empty($docReport['cap'])) {
+                            $capsReached[] = ['jurisdiction' => (string)$jKey, 'limit' => 'sections_per_state', 'detail' => !empty($docReport['cap']) ? (string)$docReport['cap'] : ((int)$docReport['deferred'] . ' section(s) of a document were left unread because this run reached its limit of ' . (int)$policy['document_read_sections_per_state'] . ' section readings for one state.')];
+                        }
                     }
                     documentIngestStopRequested(null, true);
+                } else {
+                    $capsReached[] = ['jurisdiction' => (string)$jKey, 'limit' => 'run_spending', 'detail' => 'Reading documents on file was skipped for this state because this run had already spent about $' . number_format($ingestSpentUsd, 2) . ' reading documents, which is its ceiling of $' . number_format((float)$policy['document_read_run_budget_usd'], 0) . '.'];
                 }
 
                 foreach ($topics as $topicIndex => $topic) {
@@ -15803,6 +15848,7 @@ switch ($action) {
                 'processed' => $processed,
                 'total_requested' => $totalRequested,
                 'summary' => $summary,
+                'caps_reached' => $capsReached,
                 'parse_retries' => $parseRetries,
                 'unreadable_responses' => $unreadableResponses,
                 'url_retries' => $urlRetries,
@@ -15821,6 +15867,7 @@ switch ($action) {
                 'topics_truncated' => max(0, count($availableTopics) - count($topics)),
                 'summary' => $summary,
                 'sources_saved' => $savedSources,
+                'caps_reached' => $capsReached,
                 'outcomes' => $outcomes,
                 'url_patterns' => $urlPatterns,
             ]);

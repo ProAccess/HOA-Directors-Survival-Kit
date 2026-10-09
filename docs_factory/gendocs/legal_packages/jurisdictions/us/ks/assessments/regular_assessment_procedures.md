@@ -5,10 +5,10 @@ That allocation formula matters more than boards sometimes realize. Our {docs_ab
 Kansas law requires the board to propose and adopt a budget at least once a year (K.S.A. 58-4620(a)). The statute also sets the process we must follow:
 
 - Give unit owners notice of any meeting where the board will consider the budget at least 10 days before the meeting.
-- Provide a copy of the proposed budget to any owner who requests it.
-- At the meeting, give owners a reasonable opportunity to comment before the board votes. The same rule applies to a mid-year budget amendment.
+- Make a copy of the proposed budget available to any owner who requests it.
+- At the meeting, give owners a reasonable opportunity to comment before the board votes. The same rule applies to a budget amendment.
 
-K.S.A. 58-4620 does not cap annual increases, and it does not require owners to ratify the budget. Any limit therefore has to come from our {docs_abbrev}. Before adopting an increase, check whether our {docs_abbrev} caps the increase, for example at a percentage over the prior year. Also check whether it requires a member vote above a set threshold. If a cap or vote requirement applies and we miss it, the increase is open to challenge even if the budget behind it is sound.
+K.S.A. 58-4620 does not cap annual increases, and it does not require owners to ratify the budget. As a practical matter, then, the limits we are most likely to face come from our {docs_abbrev}. Before adopting an increase, check whether our {docs_abbrev} caps the increase, for example at a percentage over the prior year. Also check whether it requires a member vote above a set threshold. If a cap or vote requirement applies and we miss it, the increase is open to challenge even if the budget behind it is sound. When in doubt, ask our association attorney to confirm that no other requirement applies.
 
 Then document the basis. Record in the minutes:
 

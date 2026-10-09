@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(incorporated, "As a Kansas nonstock corporation, we operate under our governing documents and the Kansas General Corporation Code. With listed exceptions, that code treats our owners as members and our board as the corporation's governing body (K.S.A. 17-6014).", "We are not incorporated, so our governing documents and applicable Kansas law shape how we operate.")}{ifThen(hasText(dwelling_type, "town"), " If our declaration submits our property to the Kansas Townhouse Ownership Act, our association must be a nonprofit corporation that owns the common areas, and every townhouse owner is a voting member (K.S.A. 58-3702(c)).")}
+
+As best practice, our {num_directors} directors act only as a board, in properly noticed meetings, and put the association's interests ahead of personal preferences.
+
+We {ifThen(incorporated, "keep state filings and our registered agent current, ")}record minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name.

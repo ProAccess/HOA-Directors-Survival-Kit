@@ -350,6 +350,15 @@ $source_discovery_policy = [
     // jurisdictions/topics within this many hours. 0 never shows them.
     'recent_search_reuse_window_hours' => (int)(getenv('SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS') ?: 24),
 
+    // Safety limits on reading whole documents (a state's chapters read section by section) during a source search.
+    // They are guards against a runaway, not budgets: set far above normal use (the largest state's whole backlog was
+    // 472 section readings on 2026-10-02), so reaching either is unusual. When a run does reach one, the results panel
+    // says so in a red box naming the state and what was left, and the audit log records it. Raise a limit if that appears.
+    // Section readings one run may make in one state; the rest waits for the next run.
+    'document_read_sections_per_state' => (int)(getenv('SOURCE_DISCOVERY_DOCUMENT_SECTIONS_PER_STATE') ?: 2000),
+    // Approximate dollars one run may spend reading documents across every state in it (estimated, not billed).
+    'document_read_run_budget_usd' => (float)(getenv('SOURCE_DISCOVERY_DOCUMENT_RUN_BUDGET_USD') ?: 300),
+
     // Retrieval-grounded discovery: the model runs a real web search and each proposed
     // page must pass the deterministic cited-section containment test before it can be
     // admitted. web_search_20250305 = basic; web_search_20260209+ filters results before

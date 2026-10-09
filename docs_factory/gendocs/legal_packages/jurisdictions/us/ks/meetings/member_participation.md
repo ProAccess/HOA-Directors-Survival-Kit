@@ -9,7 +9,7 @@ Because the statute calls for a *reasonable* opportunity, sensible ground rules 
 
 Announce the rules at the start so that enforcing them does not look personal. As a best practice, schedule the comment period before votes, so owners weigh in while their input can still matter.
 
-Know the limits on participation. Owners are entitled to attend and comment, but the board conducts the meeting. Owners may be excluded from an executive session, which the statute restricts to listed purposes. No final vote or action may be taken in executive session. If the board meets by telephone or video, the process must let all owners hear the discussion and comment.
+Know the limits on participation. Owners are entitled to attend and comment, but the board conducts the meeting. Owners may be excluded from an executive session, which the statute restricts to listed purposes. No final vote or action may be taken in executive session. Unless our declaration or bylaws provide otherwise, a board meeting held by telephone or video must use a process that lets all owners hear the discussion and comment.
 
 When a member raises something new from the floor, listen and then place it on a future agenda rather than acting on the spot. The meeting notice must state the agenda, and owners who stayed home relied on it.
 

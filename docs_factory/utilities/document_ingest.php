@@ -23,10 +23,7 @@ require_once __DIR__ . '/section_index.php';
 const DOCUMENT_INGEST_MAX_SECTIONS = 150;
 // Below this a document is a single section's page, which topic-first discovery already handles.
 const DOCUMENT_INGEST_MIN_SECTIONS = 5;
-// Sections one discovery run reads on its own in one state; above the largest state's whole backlog (472, 2026-10-02), so a state finishes in one run.
-const DOCUMENT_INGEST_PENDING_BUDGET = 500;
-// What reading documents may spend in one discovery run, across every state in it, before the rest waits for the next run.
-const DOCUMENT_INGEST_RUN_BUDGET_USD = 100.0;
+// The limits on reading documents in one run are in config.php ($source_discovery_policy), not here.
 // Adjacent sections confirmed for one subject are admitted as a single range citation from this many up.
 const DOCUMENT_INGEST_MIN_RUN = 3;
 // A whole chapter on one page can take over half a minute to arrive (Florida's chapter 718: 38 s measured 2026-10-03); the ordinary page timeout returned nothing.
@@ -235,6 +232,9 @@ function documentIngestContentsEntries(string $jKey, string $url, string $html, 
     if (!$loaded) return [];
 
     $self = (string)preg_replace('/#.*$/', '', $url);
+    // Some chapter pages list ".785 Definitions" under a heading naming the chapter (Kentucky: "Chapter 381"); the section is 381.785.
+    $pageChapter = preg_match('/<title[^>]*>[^<]*\bChapter\s+(\d+[A-Za-z]?)\b/i', $html, $cm) ? $cm[1] : '';
+    $withChapter = static fn(string $label): string => ($pageChapter !== '' && preg_match('/^\s*\.\d/', $label)) ? $pageChapter . ltrim($label) : $label;
     $xpath = new DOMXPath($dom);
     $out = [];
     foreach ($dom->getElementsByTagName('a') as $a) {
@@ -251,7 +251,16 @@ function documentIngestContentsEntries(string $jKey, string $url, string $html, 
         }
         if ($target === '' || $target === $self || strtolower((string)parse_url($target, PHP_URL_HOST)) !== $host) continue;
 
-        [$token, $title] = documentIngestEntryParts($jKey, domNodePlainText($a));
+        [$token, $title] = documentIngestEntryParts($jKey, $withChapter(domNodePlainText($a)));
+        // The number may sit beside the link rather than in it (Kansas: <li>58-4602 <a>Definitions.</a></li>); the link is then the title.
+        if ($token === '' && $a->parentNode instanceof DOMElement) {
+            $beside = (string)preg_replace('/\s+/', ' ', html_entity_decode((string)$a->parentNode->textContent, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            $label = trim((string)preg_replace('/\s+/', ' ', domNodePlainText($a)));
+            if ($label !== '' && strlen($beside) <= 300 && str_ends_with(rtrim($beside, " \t.|-:;"), rtrim($label, " \t.|-:;"))) {
+                [$besideToken] = documentIngestEntryParts($jKey, $beside);
+                if ($besideToken !== '') [$token, $title] = [$besideToken, trim($label, " \t.|-:;")];
+            }
+        }
         if ($token === '' || isset($out[$token])) continue;
         if (!matchDeclaredRegimes($jKey, documentIngestCitation($designation, $token))) continue;
         // The title may sit in a neighbouring cell or item: Arizona lists the number and the title in two <li> of one <ul>.
@@ -262,7 +271,7 @@ function documentIngestContentsEntries(string $jKey, string $url, string $html, 
             foreach ($xpath->query('.//text()', $row) ?: [] as $node) $cells[] = (string)$node->nodeValue;
             $rowText = (string)preg_replace('/\s+/', ' ', html_entity_decode(implode(' ', $cells), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
             if (strlen($rowText) > 300) break;
-            [$rowToken, $rowTitle] = documentIngestEntryParts($jKey, $rowText);
+            [$rowToken, $rowTitle] = documentIngestEntryParts($jKey, $withChapter($rowText));
             if ($rowToken === $token) $title = $rowTitle;
         }
         if ($title === '' || strlen($title) > 200 || str_word_count($title) < 1) continue;
@@ -687,7 +696,13 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     $report['sections_found'] = count($sections);
     // A page of section links with no section text (a chapter's contents list) is read through the pages it links to.
     $entries = [];
-    if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
+    // A contents list that quotes a few sections in running text (Kansas's chapter index) has more entries than section bodies.
+    $listed = trim((string)($document['html'] ?? '')) !== '' && count($sections) < 40 ? documentIngestContentsEntries($jKey, $url, (string)$document['html'], $designation) : [];
+    if (count($listed) >= DOCUMENT_INGEST_MIN_SECTIONS && count($listed) > count($sections) * 3) {
+        $entries = $listed;
+        $sections = [];
+        $report['sections_found'] = count($entries);
+    } elseif (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
         $entries = documentIngestContentsEntries($jKey, $url, (string)($document['html'] ?? ''), $designation);
         if (count($entries) < DOCUMENT_INGEST_MIN_SECTIONS) {
             // Recorded so a discovery run does not fetch the same page again; sectionIndexOwesWork() lets it expire.
@@ -886,7 +901,7 @@ function documentIngestIndexLinks(string $jKey, string $pageUrl, string $html, i
  * Whether the page lists or contains at least DOCUMENT_INGEST_MIN_SECTIONS sections under this act. Read from the page
  * itself, so a wrong guess is never recorded. Free: fetching only.
  */
-function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKey, string $url, callable $fetch): bool
+function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKey, string $url, callable $fetch, ?array &$tokensOut = null): bool
 {
     $document = $fetch($url);
     if (empty($document['ok'])) return false;
@@ -898,7 +913,13 @@ function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKe
         $tokens = array_keys(documentIngestSegment($jKey, documentIngestBlockText((string)$document['html']), $designation));
     }
     if (count($tokens) < DOCUMENT_INGEST_MIN_SECTIONS) $tokens = array_keys(documentIngestContentsEntries($jKey, $url, (string)($document['html'] ?? ''), $designation));
+    elseif (count($tokens) < 40 && trim((string)($document['html'] ?? '')) !== '') {
+        // Same rule as documentIngestRead(): a list that names far more sections than were found quoted is a contents list.
+        $listed = array_keys(documentIngestContentsEntries($jKey, $url, (string)$document['html'], $designation));
+        if (count($listed) >= DOCUMENT_INGEST_MIN_SECTIONS && count($listed) > count($tokens) * 3) $tokens = $listed;
+    }
     $ofThisAct = array_filter($tokens, static fn($token): bool => in_array($actKey, matchDeclaredRegimes($jKey, documentIngestCitation($designation, (string)$token)), true));
+    $tokensOut = array_map('strval', array_values($ofThisAct));
     return count($ofThisAct) >= DOCUMENT_INGEST_MIN_SECTIONS;
 }
 
@@ -906,6 +927,7 @@ function documentIngestPageCarriesAct(string $jKey, string $layer, string $actKe
 function documentIngestVerifiedTextPage(string $jKey, string $layer, string $actKey, array $urls, callable $fetch): string
 {
     foreach ($urls as $url) {
+        if (!documentIngestTextPageUrlAcceptable((string)$url)) continue;
         if (documentIngestPageCarriesAct($jKey, $layer, $actKey, (string)$url, $fetch)) return (string)$url;
     }
     return '';
@@ -913,6 +935,17 @@ function documentIngestVerifiedTextPage(string $jKey, string $layer, string $act
 
 // A search made before this date ran with a weaker finder, so it is repeated once whatever its age; raise it when the finder improves.
 const DOCUMENT_INGEST_TEXT_PAGE_FINDER_SINCE = '2026-10-09';
+// Pages recorded for one act: enough for a four-chapter act, few enough that a wrong sibling cannot flood the reading.
+const DOCUMENT_INGEST_TEXT_PAGES_PER_ACT = 6;
+
+// Bumped when the finder learns to find more (here: several pages per act), so pages it recorded earlier are looked for again once.
+const DOCUMENT_INGEST_TEXT_PAGE_FINDER_VERSION = 8;
+
+/** Whether a node's pages were found automatically by an older finder; a person's pages are never outdated. */
+function documentIngestTextPagesOutdated(array $node): bool
+{
+    return (string)($node['text_pages_by'] ?? '') === 'auto' && (int)($node['text_pages_finder'] ?? 0) < DOCUMENT_INGEST_TEXT_PAGE_FINDER_VERSION;
+}
 
 /** Whether an act's page search is due: never made, made by an older finder, or older than $days. */
 function documentIngestTextPageSearchDue(string $stamp, int $days): bool
@@ -930,38 +963,105 @@ function documentIngestTextPageSearchDue(string $stamp, int $days): bool
  */
 function documentIngestFindTextPage(string $jKey, string $layer, string $actKey, array $seedUrls, ?callable $fetch = null): string
 {
+    return documentIngestFindTextPages($jKey, $layer, $actKey, $seedUrls, $fetch, 1)[0] ?? '';
+}
+
+/**
+ * Whether an address may be recorded as an act's text page: a state's own site or a known code publisher (a law firm's page
+ * of statutes is neither), and not a bill, session law or public law, which are changes to the law rather than the code.
+ */
+function documentIngestTextPageUrlAcceptable(string $url): bool
+{
+    $host = strtolower((string)(parse_url($url, PHP_URL_HOST) ?: ''));
+    if ($host === '') return false;
+    $official = sourceDiscoveryIsLikelyOfficialHost($host) || preg_match('/\.state\.[a-z]{2}\.us$/', $host);
+    $publisher = (bool)preg_match('/(?:^|\.)(?:hopb\.co|onecle\.com|public\.law|justia\.com|findlaw\.com|cornell\.edu|casetext\.com)$/', $host);
+    if (!$official && !$publisher) return false;
+    if (sourceDiscoveryIsUncodifiedLawUrl($url)) return false;
+    return !preg_match('~/(?:PublicLaws|SessionLaws|lgi)/|/LI/US/|/laws/\d{4}/|/(?:ssb|hsb|sf|hf|hb|sb)\d{2,5}\b~i', $url);
+}
+
+/**
+ * Every page that carries this act's sections, up to $max, official sites before other publishers. An act can span
+ * several chapters (Vermont's 27A has four) or articles, each on a page of its own, so one page is not the act.
+ * Candidates are the links of a section's page, the folders' indexes above it, the seed pages themselves, and the
+ * sibling chapters of any page found (a link differing only in its numbers). Free: fetching only.
+ *
+ * @param string[] $seedUrls pages known to hold one of the act's sections
+ * @return string[]
+ */
+function documentIngestFindTextPages(string $jKey, string $layer, string $actKey, array $seedUrls, ?callable $fetch = null, int $max = DOCUMENT_INGEST_TEXT_PAGES_PER_ACT): array
+{
     $fetch ??= static fn(string $url): array => fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
     $tried = [];
-    $carries = function (string $url) use (&$tried, $jKey, $layer, $actKey, $fetch): bool {
-        if (isset($tried[$url])) return false;
-        $tried[$url] = true;
-        return documentIngestPageCarriesAct($jKey, $layer, $actKey, $url, $fetch);
+    $found = [];
+    $carries = function (string $url) use (&$tried, &$found, $jKey, $layer, $actKey, $fetch, $max): bool {
+        // The same page under another spelling (INDEX.htm / index.htm, chapter / fullchapter, 27A / 27a) is tried once.
+        $key = strtolower((string)preg_replace('~/fullchapter/~i', '/chapter/', $url));
+        if (count($found) >= $max || isset($tried[$key])) return false;
+        $tried[$key] = true;
+        if (!documentIngestTextPageUrlAcceptable($url)) return false;
+        $tokens = [];
+        if (!documentIngestPageCarriesAct($jKey, $layer, $actKey, $url, $fetch, $tokens)) return false;
+        // A page whose own address names one of the sections it lists is that section's page, with its neighbours in a menu.
+        $squash = static fn(string $s): string => strtolower((string)preg_replace('/[^a-z0-9]/i', '', $s));
+        $path = $squash((string)parse_url($url, PHP_URL_PATH));
+        foreach ($tokens as $token) {
+            if (strlen($squash($token)) >= 5 && str_contains($path, $squash($token))) return false;
+        }
+        // Or an address shaped like one section's own ("section_603", "crs_38-33-101") when the listed ones do not include it.
+        $last = basename((string)parse_url($url, PHP_URL_PATH));
+        if (preg_match('~(?:section|sec|sect)[_-]?\d~i', $last) || preg_match('~[_=]\d{1,3}[A-Za-z]?[-.]\d+(?:\.\d+)?[A-Za-z]?[-.]\d+(?:\.\w+)?$~', $last)) return false;
+        $found[$url] = true;
+        return true;
     };
-    foreach (array_slice($seedUrls, 0, 2) as $seed) {
+    $seeds = array_slice(array_values(array_unique(array_map('strval', $seedUrls))), 0, $max === 1 ? 2 : 4);
+
+    foreach ($seeds as $seed) {
         $page = $fetch($seed);
         if (empty($page['ok'])) continue;
         foreach (documentIngestIndexLinks($jKey, $seed, (string)($page['html'] ?? '')) as $candidate) {
-            if ($carries($candidate)) return $candidate;
+            if ($carries($candidate) && $max === 1) return array_keys($found);
         }
     }
     // A section's page may link nowhere (Rhode Island's), while its folders hold an index (.../34-36.1/INDEX.htm).
-    foreach (array_slice($seedUrls, 0, 2) as $seed) {
-        $parts = parse_url((string)$seed);
+    foreach ($seeds as $seed) {
+        $parts = parse_url($seed);
         $dirs = explode('/', trim((string)($parts['path'] ?? ''), '/'));
         if (empty($parts['host']) || preg_match('/\.pdf$/i', (string)end($dirs)) || count($dirs) < 3) continue;
         for ($up = 1; $up <= 2 && count($dirs) - $up >= 2; $up++) {
             foreach (['INDEX.htm', 'index.htm'] as $name) {
                 $guess = ($parts['scheme'] ?? 'https') . '://' . $parts['host'] . '/' . implode('/', array_slice($dirs, 0, count($dirs) - $up)) . '/' . $name;
-                if ($carries($guess)) return $guess;
+                if ($carries($guess)) {
+                    if ($max === 1) return array_keys($found);
+                    break;
+                }
             }
         }
     }
-    // A source may already cite the whole-chapter page itself (Vermont's fullchapter/27A/003).
-    foreach (array_slice($seedUrls, 0, 6) as $seed) {
-        if (preg_match('/\.pdf(?:$|[?#])/i', (string)$seed)) continue;
-        if ($carries((string)$seed)) return (string)$seed;
+    // A source may already cite the whole-chapter page itself (Vermont's fullchapter/27A/003); used only when nothing wider was found,
+    // since a section's page that lists its neighbours would otherwise be recorded as a text page.
+    if (!$found) {
+        foreach (array_slice($seedUrls, 0, 6) as $seed) {
+            if (preg_match('/\.pdf(?:$|[?#])/i', (string)$seed)) continue;
+            if ($carries((string)$seed) && $max === 1) return array_keys($found);
+        }
     }
-    return '';
+
+    // The act's other chapters: links from a page found that name the same place with other numbers.
+    foreach (array_keys($found) as $page) {
+        if (count($found) >= $max) break;
+        $document = $fetch($page);
+        if (empty($document['ok'])) continue;
+        $path = (string)parse_url($page, PHP_URL_PATH);
+        $shape = '~^' . preg_replace('/\d+/', '\d+', preg_quote($path, '~')) . '$~i';
+        foreach (documentIngestIndexLinks($jKey, $page, (string)($document['html'] ?? ''), 40) as $link) {
+            if (preg_match($shape, (string)parse_url($link, PHP_URL_PATH))) $carries($link);
+        }
+    }
+
+    $official = array_filter(array_keys($found), static fn(string $u): bool => sourceDiscoveryIsLikelyOfficialHost((string)(parse_url($u, PHP_URL_HOST) ?: '')));
+    return array_values($official ?: array_keys($found));
 }
 
 /** Pages a search returned, the state's own official sites first and any other publisher after them. @param string[] $urls @return string[] */
@@ -1048,9 +1148,9 @@ function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable 
     foreach (['regimes', 'overlays'] as $bucket) {
         foreach ((array)($entry[$bucket] ?? []) as $node) {
             $actKey = is_array($node) ? (string)($node['key'] ?? '') : '';
-            if ($actKey === '' || !empty($node['text_pages'])) continue;
+            if ($actKey === '' || (!empty($node['text_pages']) && !documentIngestTextPagesOutdated($node))) continue;
             $actLabel = (string)($node['label'] ?? $actKey);
-            $freeDue = documentIngestTextPageSearchDue((string)($node['text_pages_searched_on'] ?? ''), DOCUMENT_INGEST_TEXT_PAGE_RECHECK_DAYS);
+            $freeDue = documentIngestTextPagesOutdated($node) || documentIngestTextPageSearchDue((string)($node['text_pages_searched_on'] ?? ''), DOCUMENT_INGEST_TEXT_PAGE_RECHECK_DAYS);
             $probeDue = $client !== null && $report['probed'] < DOCUMENT_INGEST_TEXT_PAGE_PROBES_PER_STATE
                 && documentIngestTextPageSearchDue((string)($node['text_pages_probed_on'] ?? ''), 365);
             if (!$freeDue && !$probeDue) continue;
@@ -1071,26 +1171,27 @@ function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable 
                 }
             }
 
-            $page = '';
+            $pages = [];
             if ($freeDue && $seeds) {
                 if ($onProgress) $onProgress('Looking for the page that lists ' . $actLabel . '\'s sections…');
-                $page = documentIngestFindTextPage($jKey, $layer, $actKey, array_keys($seeds));
+                $pages = documentIngestFindTextPages($jKey, $layer, $actKey, array_keys($seeds));
             }
 
             $probed = false;
-            if ($page === '' && $probeDue) {
+            if ($pages === [] && $probeDue) {
                 if ($onProgress) $onProgress('Searching for the page that lists ' . $actLabel . '\'s sections…');
                 $probe = documentIngestTextPageProbe($client, $stateLabel, $actLabel, (string)($node['citation_prefix'] ?? ''), (string)array_key_first($seeds));
                 foreach ($probe['usage'] as $k => $v) $report['usage'][$k] += $v;
                 if ($probe['error'] !== '') break 2;
                 $probed = true;
                 $report['probed']++;
-                $page = documentIngestVerifiedTextPage($jKey, $layer, $actKey, $probe['urls'], static fn(string $url): array => fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS));
+                $verified = documentIngestVerifiedTextPage($jKey, $layer, $actKey, $probe['urls'], static fn(string $url): array => fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS));
+                if ($verified !== '') $pages = documentIngestFindTextPages($jKey, $layer, $actKey, [$verified]) ?: [$verified];
             }
 
             if (!$freeDue && !$probed) continue;
-            $saved = regimeSetTextPages($jKey, $actKey, $page !== '' ? [$page] : [], 'auto', $probed);
-            if ($page !== '' && !empty($saved['ok'])) $report['recorded'][$actKey] = $page;
+            $saved = regimeSetTextPages($jKey, $actKey, $pages, 'auto', $probed, DOCUMENT_INGEST_TEXT_PAGE_FINDER_VERSION);
+            if ($pages !== [] && !empty($saved['ok'])) $report['recorded'][$actKey] = implode(' ', $pages);
         }
     }
     return $report;
@@ -1103,8 +1204,10 @@ function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable 
  *
  * @return array<int,array> one documentIngestRead() report per document read
  */
-function documentIngestReadPending($client, string $jKey, string $layer, ?callable $onProgress = null, int $budget = DOCUMENT_INGEST_PENDING_BUDGET): array
+function documentIngestReadPending($client, string $jKey, string $layer, ?callable $onProgress = null, int $budget = 0): array
 {
+    if ($budget <= 0) $budget = (int)sourceDiscoveryPolicy()['document_read_sections_per_state'];
+    $limit = $budget;
     // An act's own text page makes its chapter readable at once; finding it is free except for one bounded search per act per year.
     $textPages = documentIngestDiscoverTextPages($jKey, $layer, $onProgress, $client);
     $reports = [];
@@ -1139,7 +1242,10 @@ function documentIngestReadPending($client, string $jKey, string $layer, ?callab
         $reports[] = $report;
         if (str_contains((string)$report['message'], 'AI service could not be reached')) break;
         $budget -= (int)$report['sections_read'];
-        if ($budget <= 0) break;
+        if ($budget <= 0) {
+            $reports[count($reports) - 1]['cap'] = 'Reading stopped for this state at its limit of ' . $limit . ' section readings in one run; documents still owing work were not started.';
+            break;
+        }
     }
     return $reports;
 }
@@ -1170,6 +1276,8 @@ function documentIngestPlan(string $jKey, string $layer): array
             if (count($byBlock) >= DOCUMENT_INGEST_MIN_SECTIONS) $sections = $byBlock;
         }
         $row['sections'] = count($sections);
+        $listedPlan = (count($sections) < 40 && trim((string)($document['html'] ?? '')) !== '') ? documentIngestContentsEntries($jKey, $candidate['url'], (string)$document['html'], $designation) : [];
+        if (count($listedPlan) >= DOCUMENT_INGEST_MIN_SECTIONS && count($listedPlan) > count($sections) * 3) $sections = [];
         if (count($sections) < DOCUMENT_INGEST_MIN_SECTIONS) {
             $entries = documentIngestContentsEntries($jKey, $candidate['url'], (string)($document['html'] ?? ''), $designation);
             if (count($entries) >= DOCUMENT_INGEST_MIN_SECTIONS) {
@@ -1271,7 +1379,7 @@ if (PHP_SAPI === 'cli' && isset($argv[0]) && realpath($argv[0]) === __FILE__) {
             $total += $row['unjudged'];
             printf("%4d section(s)  %4d to judge  %2d source(s)  %s%s\n", $row['sections'], $row['unjudged'], $row['sources'], $row['url'], $row['note'] !== '' ? '  [' . $row['note'] . ']' : '');
         }
-        printf("%d section reading(s) would be paid for, at most; a discovery run reads up to %d per state, and stops reading at about $%d for the whole run.\n", $total, DOCUMENT_INGEST_PENDING_BUDGET, DOCUMENT_INGEST_RUN_BUDGET_USD);
+        printf("%d section reading(s) would be paid for, at most; a discovery run reads up to %d per state, and stops reading at about $%d for the whole run.\n", $total, (int)sourceDiscoveryPolicy()['document_read_sections_per_state'], (int)sourceDiscoveryPolicy()['document_read_run_budget_usd']);
         exit(0);
     }
     if ($options['coverage']) {

@@ -72,5 +72,23 @@ $check('a contents page is read as the state\'s code', $nhDes === 'N.H. Rev. Sta
 $check('a section is cited with its chapter', documentIngestCitation($nhDes, '356-B:45') === 'N.H. Rev. Stat. Ann. § 356-B:45', documentIngestCitation($nhDes, '356-B:45'));
 $check('a contents label carries its chapter', documentIngestEntryParts('us/nh', 'Section: 356-B:1 Short Title.') === ['356-B:1', 'Short Title'], json_encode(documentIngestEntryParts('us/nh', 'Section: 356-B:1 Short Title.')));
 
+
+echo "\nF: a contents list that prints sections without their chapter (Kentucky's \".785\") takes it from the page\n";
+$kyHtml = '<html><head><title>Kentucky Revised Statutes - Chapter 381</title></head><body><ul>'
+    . '<li><a href="statute.aspx?id=1">.9101  Short title for KRS 381.9101 to 381.9207. </a></li>'
+    . '<li><a href="statute.aspx?id=2">.9103  Application and construction. </a></li>'
+    . '<li><a href="statute.aspx?id=3">.9105  Definitions. </a></li></ul></body></html>';
+$kyEntries = documentIngestContentsEntries('us/ky', 'https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=39147', $kyHtml, 'KRS');
+$check('each section is the chapter then the number', array_map('strval', array_keys($kyEntries)) === ['381.9101', '381.9103', '381.9105'], json_encode(array_keys($kyEntries)));
+
+
+echo "\nG: a source on a publisher's copy is pointed at the official page its state's contents list names\n";
+require_once 'docs_factory/utilities/official_upgrade.php';
+$kyIndex = ['documents' => ['https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=39147' => ['contents' => ['381.9107' => ['title' => 'x', 'url' => 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36818']]]]];
+$check('a listed section gives its official page', officialUpgradeIndexUrl('us/ky', 'KRS § 381.9107', $kyIndex) === 'https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=36818', officialUpgradeIndexUrl('us/ky', 'KRS § 381.9107', $kyIndex));
+$check('an unlisted section gives none', officialUpgradeIndexUrl('us/ky', 'KRS § 381.9999', $kyIndex) === '');
+$maIndex = ['documents' => ['https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B' => ['contents' => ['5' => ['title' => 'x', 'url' => 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section5']]]]];
+$check('a section number alone does not match another chapter\'s page', officialUpgradeIndexUrl('us/ma', 'M.G.L. c. 183A, § 5', $maIndex) === '' && officialUpgradeIndexUrl('us/ma', 'M.G.L. c. 157B, § 5', $maIndex) !== '');
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

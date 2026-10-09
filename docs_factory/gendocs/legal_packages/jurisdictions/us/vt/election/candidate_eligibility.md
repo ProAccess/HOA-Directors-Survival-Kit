@@ -2,7 +2,7 @@ Under Vermont's Common Interest Ownership Act, our executive board may not deter
 
 Publish the qualifications from our governing documents before nominations open, and quote the provision. Common examples include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board.
 
-Never adopt or reinterpret a qualification once candidates are known. Doing so exceeds the board's authority. It also invites the accusation that the board is managing the outcome, which is corrosive even when untrue. If a requirement is unclear or outdated, the owners can fix it with a bylaw amendment. A board ruling cannot.
+Never create a qualification by board resolution, and never reinterpret one once candidates are known. Creating one exceeds the board's authority. Reinterpreting one invites the accusation that the board is managing the outcome, which is corrosive even when untrue. If a requirement is unclear or outdated, the owners can fix it with a bylaw amendment. A board ruling cannot.
 
 Handle disqualification carefully. As best practice, take these steps:
 
