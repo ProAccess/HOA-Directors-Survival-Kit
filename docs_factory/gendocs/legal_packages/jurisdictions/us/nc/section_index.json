@@ -7798,5 +7798,56 @@
             "too_few": 1,
             "contents_checked": true
         }
+    },
+    "parallels": {
+        "disclosures/resale_disclosure|planned_community|47F-4-109": {
+            "from": "N.C. Gen. Stat § 47C-4-109",
+            "same": "absent",
+            "admitted": false,
+            "reason": "The sibling act has no section 47F-4-109.",
+            "at": "2026-10-10T12:28:29-07:00"
+        },
+        "enforcement/idrs|condominium|47C-3-107.1": {
+            "from": "N.C. Gen. Stat § 47F-3-107.1",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section B's text sets out the same hearing, adjudicatory panel, notice and opportunity to be heard, $100 daily fine, suspension, and appeal-to-executive-board rules, adapted to units and condominiums.",
+            "at": "2026-10-10T12:28:32-07:00"
+        },
+        "enforcement/fine_schedule|planned_community|47F-3-102": {
+            "from": "N.C. Gen. Stat § 47C-3-102",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section B authorizes only 'reasonable fines' after notice and an opportunity to be heard, with no $100 cap on fines, whereas A caps fines at $100.",
+            "at": "2026-10-10T12:28:34-07:00"
+        },
+        "election/candidate_eligibility|condominium|47C-3-106": {
+            "from": "N.C. Gen. Stat. § 47F-3-103(e) (Executive board members and officers), read with § 47F-3-103(b) and § 47F-3-106",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3).",
+            "at": "2026-10-10T12:28:36-07:00"
+        },
+        "reserves/disclosures|planned_community|47F-4-103": {
+            "from": "N.C. Gen. Stat. § 47C-4-103(a)(5)(a) (Public offering statement; general provisions)",
+            "same": "absent",
+            "admitted": false,
+            "reason": "The sibling act has no section 47F-4-103.",
+            "at": "2026-10-10T12:28:36-07:00"
+        },
+        "architectural/approval_authority|planned_community|47F-2-111": {
+            "from": "N.C. Gen. Stat. § 47C-2-111 (Alterations of units), subdivision (2)",
+            "same": "absent",
+            "admitted": false,
+            "reason": "The sibling act has no section 47F-2-111.",
+            "at": "2026-10-10T12:28:36-07:00"
+        },
+        "meetings/member_participation|planned_community|47F-1-102": {
+            "from": "N.C. Gen. Stat. § 47C-3-108(b) (North Carolina Condominium Act, Meetings). Under § 47C-1-102(a), this section applies to condominiums created on or before Oct. 1, 1986, including those governed by the Unit Ownership Act, Chapter 47A.",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section B (§ 47F-1-102) is only an applicability provision; it lists § 47F-3-108 (Meetings) as applying to pre-1999 planned communities but states no rule that members may attend and speak at board meetings, and the rule sits in a different section.",
+            "at": "2026-10-10T12:28:38-07:00"
+        }
     }
 }

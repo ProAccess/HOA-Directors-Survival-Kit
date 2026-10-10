@@ -1930,6 +1930,15 @@
         "us/nc": {
             "label": "North Carolina",
             "model": "parallel",
+            "section_parallels": [
+                {
+                    "acts": {
+                        "condominium": "47C-",
+                        "planned_community": "47F-"
+                    },
+                    "note": "The Planned Community Act (Chapter 47F) was modeled on the Condominium Act (Chapter 47C) and keeps its article and section numbers: § 47C-3-103 and § 47F-3-103 are each act's executive board section."
+                }
+            ],
             "axes": [
                 "association_type",
                 "vintage",
@@ -2000,11 +2009,12 @@
                         }
                     ],
                     "text_pages": [
-                        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_1.html"
+                        "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_1.html",
+                        "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf"
                     ],
                     "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:09:03-07:00",
-                    "text_pages_searched_on": "2026-10-08T22:09:03-07:00",
+                    "text_pages_on": "2026-10-10T12:25:24-07:00",
+                    "text_pages_searched_on": "2026-10-10T12:25:24-07:00",
                     "text_pages_probed_on": "2026-10-06T18:46:04-07:00",
                     "text_pages_finder": 8
                 },
@@ -8987,6 +8997,16 @@
             "label": "us/pa",
             "model": "parallel",
             "verified": true,
+            "section_parallels": [
+                {
+                    "acts": {
+                        "condominium": 3000,
+                        "cooperative": 4000,
+                        "planned_community": 5000
+                    },
+                    "note": "The three Title 68 uniform acts carry the same provision under the same last digits: § 3303, § 4303 and § 5303 are each act's executive board section."
+                }
+            ],
             "regimes": [
                 {
                     "key": "condominium",

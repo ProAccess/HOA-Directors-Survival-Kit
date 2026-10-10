@@ -341,5 +341,19 @@ $check('of the pages a search returned, the first that carries the act is kept, 
 $check('a search that returned nothing that carries the act records nothing', documentIngestVerifiedTextPage('us/oh', 'system', 'condominium', ['https://codes.example.gov/gone'], $stub) === '');
 $check('an act that a paid search has found nothing for is not searched again for a year', sectionIndexRecently(date('c', time() - 200 * 86400), 365) === true && sectionIndexRecently(date('c', time() - 400 * 86400), 365) === false);
 
+echo "\nZ: a reading cut short is no answer\n";
+$unreadable = documentIngestJudge($fresh, $sections, $definitions, $wanted, 'Ind. Code', static fn(): array => ['topics' => [], 'failed' => true, 'unreadable' => true], $confirm, $contains);
+$check('an unreadable reply is not taken for an unreachable AI', $unreadable['unavailable'] === false && $unreadable['ai_failures'] === 2 && $unreadable['sections_read'] === 0);
+$check('and leaves the section unread, to be read again', count(sectionIndexUnexamined($unreadable['doc'], $wanted)) === 2);
+$check('a reading now is stamped with the reader version', ($first['doc']['sections']['32-25.5-3-1']['read_by'] ?? 0) === SECTION_INDEX_JUDGE_VERSION);
+$stale = ['sections' => [
+    'long' => ['words' => 1172, 'examined' => $wanted, 'topics' => []],
+    'short' => ['words' => 40, 'examined' => $wanted, 'topics' => []],
+    'found' => ['words' => 1172, 'examined' => $wanted, 'topics' => ['records/member_access' => ['verdict' => 'no']]],
+    'new' => ['words' => 1172, 'examined' => $wanted, 'topics' => [], 'read_by' => SECTION_INDEX_JUDGE_VERSION],
+]];
+$check('an older empty reading of a long section is read again; a short, a fruitful or a current one is not', array_keys(sectionIndexUnexamined($stale, $wanted)) === ['long'], json_encode(array_keys(sectionIndexUnexamined($stale, $wanted))));
+$check('nor does it stand in for the same section in another document', array_keys(sectionIndexJudgedElsewhere(['documents' => ['a' => $stale]], 'b', $wanted)) === ['short', 'found', 'new']);
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

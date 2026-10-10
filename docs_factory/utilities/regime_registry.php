@@ -1585,6 +1585,17 @@ function regimeRegistryProblems(): array
         $regimes = is_array($entry['regimes'] ?? null) ? $entry['regimes'] : [];
         if (!$regimes) $errors[] = "$where declares no regimes" . (!empty($entry['overlays']) ? ' (only additional acts)' : '');
 
+        $regimeKeys = array_flip(array_map(static fn($r): string => (string)($r['key'] ?? ''), array_filter($regimes, 'is_array')));
+        foreach ((array)($entry['section_parallels'] ?? []) as $n => $group) {
+            $acts = (array)($group['acts'] ?? []);
+            if (count($acts) < 2) $errors[] = "$where section_parallels[$n] names fewer than two acts";
+            foreach ($acts as $act => $spec) {
+                if (!isset($regimeKeys[(string)$act])) $errors[] = "$where section_parallels[$n] names '$act', which is not a recorded act";
+                if (!is_int($spec) && !(is_string($spec) && $spec !== '')) $errors[] = "$where section_parallels[$n] entry for '$act' is neither a number offset nor a section prefix";
+            }
+            if (count(array_unique(array_map('gettype', $acts))) > 1) $errors[] = "$where section_parallels[$n] mixes number offsets and section prefixes";
+        }
+
         foreach ($regimes as $regime) {
             $key = (string)($regime['key'] ?? '');
             if ($key === '') {

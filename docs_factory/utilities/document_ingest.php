@@ -489,20 +489,23 @@ function documentIngestClassify($client, string $citation, string $text, array $
     ]);
     $messages = documentIngestClassifyMessages($citation, $text, $topics);
 
-    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('source_discovery', $client->resolveEffectiveModel());
+    // The reply names each subject the section addresses, so its size follows the subject count, not the section's
+    // length; a ratio learned from the section would cut a section addressing many subjects short.
+    $calibrator = \HOAKit\AI\AiCallCalibrator::forFlow('section_classify', $client->resolveEffectiveModel());
     $baseChars = mb_strlen((string)$messages[0]['content'][0]['text']) + mb_strlen((string)$messages[0]['content'][1]['text']);
     $startedAt = microtime(true);
     try {
-        $result = $client->createMessage($messages, $system, $calibrator->maxTokens($baseChars, 1.0, 300, 1200));
+        $result = $client->createMessage($messages, $system, $calibrator->maxTokens($baseChars, 1.0, 200 + 60 * count($topics), 4000));
     } catch (Throwable $e) {
         return ['topics' => [], 'failed' => true];
     }
     $calibrator->record($baseChars, $result, $startedAt, 1);
     if (empty($result['ok'])) return ['topics' => [], 'failed' => true];
 
+    // A reply cut short or unreadable is no answer, not "addresses nothing": the section stays unread and is read again.
     $reply = \HOAKit\AI\AbstractAiClient::extractTextFromResponse($result['response'] ?? null);
-    $decoded = aiExtractJsonObject($reply, ['topics']);
-    if (!is_array($decoded)) return ['topics' => [], 'failed' => false, 'usage' => aiResultUsage($result)];
+    $decoded = \HOAKit\AI\AiCallCalibrator::wasTruncated(is_array($result['response'] ?? null) ? $result['response'] : null) ? null : aiExtractJsonObject($reply, ['topics']);
+    if (!is_array($decoded)) return ['topics' => [], 'failed' => true, 'unreadable' => true, 'usage' => aiResultUsage($result)];
 
     $known = array_flip(array_map(static fn(array $t): string => (string)$t['topic_key'], $topics));
     $out = [];
@@ -640,8 +643,9 @@ function documentIngestJudge(array $doc, array $sections, array $definitions, ar
             $proposed = $classify($citation, $text, array_values(array_intersect_key($definitions, array_flip($need[$token]))));
             if (!empty($proposed['failed'])) {
                 $out['ai_failures']++;
-                // A refusal on the first reading means the service is down; every later one would fail too.
-                if ($attempts === 1) {
+                foreach (['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'] as $k) $out['usage'][$k] += (int)($proposed['usage'][$k] ?? 0);
+                // A refusal on the first reading means the service is down; every later one would fail too. An unreadable reply does not.
+                if ($attempts === 1 && empty($proposed['unreadable'])) {
                     $out['unavailable'] = true;
                     return $out;
                 }
@@ -650,6 +654,7 @@ function documentIngestJudge(array $doc, array $sections, array $definitions, ar
             $out['sections_read']++;
             foreach (['input_tokens', 'output_tokens', 'cache_read_tokens', 'cache_write_tokens'] as $k) $out['usage'][$k] += (int)($proposed['usage'][$k] ?? 0);
             $record['examined'] = array_values(array_unique(array_merge((array)($record['examined'] ?? []), $need[$token])));
+            $record['read_by'] = SECTION_INDEX_JUDGE_VERSION;
             foreach ((array)($proposed['topics'] ?? []) as $topicKey => $reason) {
                 // Only subjects this reading was asked about; an answer already on file is not overwritten.
                 if (!in_array($topicKey, $need[$token], true)) continue;
@@ -866,6 +871,11 @@ function documentIngestRead($client, string $jKey, string $layer, string $url, b
     }
     if ($apply) {
         documentIngestSaveIndex($jKey, $layer, $url, $doc);
+        if ($report['admitted']) {
+            require_once __DIR__ . '/section_parallels.php';
+            $parallels = sectionParallelSweep($client, $jKey, $layer, array_values(array_unique(array_column($report['admitted'], 'topic_key'))), static fn(string $activity) => $progress($activity, 0, 1));
+            $report['parallels_admitted'] = $parallels['admitted'];
+        }
     }
 
     $subjects = count(array_unique(array_column($report['admitted'], 'topic_key')));

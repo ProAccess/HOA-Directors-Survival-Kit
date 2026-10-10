@@ -25,6 +25,10 @@ require_once __DIR__ . '/legal_maint.php';
 const SECTION_INDEX_VERSION = 1;
 // Bumped when document reading learns a page shape it could not read, so "too few sections" verdicts are revisited once.
 const SECTION_INDEX_READER_VERSION = 2;
+// Stamped on each section reading. Below 2, a reply cut short by its token limit was filed as "addresses nothing"
+// (Pennsylvania's 68 Pa.C.S. § 5303, 2026-10-04), so such an empty reading of a section of any length is not trusted.
+const SECTION_INDEX_JUDGE_VERSION = 2;
+const SECTION_INDEX_RECHECK_MIN_WORDS = 100;
 // A section the page check refused, or an admission that failed, is tried again only after this long.
 const SECTION_INDEX_RETRY_DAYS = 30;
 
@@ -46,7 +50,10 @@ function sectionIndexLoad(string $jKey, string $layer = 'system'): array
     $path = sectionIndexPath($jKey, $layer);
     $data = $path !== '' && is_file($path) ? json_decode((string)file_get_contents($path), true) : null;
     $documents = is_array($data['documents'] ?? null) ? $data['documents'] : [];
-    return ['version' => SECTION_INDEX_VERSION, 'documents' => $documents];
+    $out = ['version' => SECTION_INDEX_VERSION, 'documents' => $documents];
+    // Parallel-section comparisons (section_parallels.php), keyed "topic|act|token".
+    if (is_array($data['parallels'] ?? null) && $data['parallels']) $out['parallels'] = $data['parallels'];
+    return $out;
 }
 
 /**
@@ -143,6 +150,14 @@ function sectionIndexLiveSections(array $doc): array
     return array_filter((array)($doc['sections'] ?? []), static fn($s): bool => is_array($s) && empty($s['missing_since']));
 }
 
+/** Subjects a section has been judged against, less an empty reading by an older reader that may have been cut short. */
+function sectionIndexExamined(array $section): array
+{
+    if (empty($section['topics']) && (int)($section['read_by'] ?? 0) < SECTION_INDEX_JUDGE_VERSION
+        && (int)($section['words'] ?? 0) >= SECTION_INDEX_RECHECK_MIN_WORDS) return [];
+    return (array)($section['examined'] ?? []);
+}
+
 /**
  * Subjects each live section has not yet been judged against.
  *
@@ -155,7 +170,7 @@ function sectionIndexUnexamined(array $doc, array $topicKeys): array
     foreach (sectionIndexLiveSections($doc) as $token => $section) {
         // Refused by the page check (repealed, heading only, not locatable): nothing to judge until the text changes or the refusal ages.
         if (($section['page']['contains'] ?? null) === false && sectionIndexRecently((string)($section['page']['checked_at'] ?? ''))) continue;
-        $need = array_values(array_diff($topicKeys, (array)($section['examined'] ?? [])));
+        $need = array_values(array_diff($topicKeys, sectionIndexExamined($section)));
         if ($need) $out[(string)$token] = $need;
     }
     return $out;
@@ -194,7 +209,7 @@ function sectionIndexJudgedElsewhere(array $index, string $exceptUrl, array $top
     foreach ((array)($index['documents'] ?? []) as $url => $doc) {
         if ((string)$url === $exceptUrl) continue;
         foreach (sectionIndexLiveSections((array)$doc) as $token => $section) {
-            if (!array_diff($topicKeys, (array)($section['examined'] ?? []))) $out[(string)$token] = true;
+            if (!array_diff($topicKeys, sectionIndexExamined($section))) $out[(string)$token] = true;
         }
     }
     return $out;
@@ -315,7 +330,7 @@ function sectionIndexCoverage(array $index, array $topicKeys): array
             $partial = (($doc['kind'] ?? '') === 'contents');
             foreach (sectionIndexLiveSections((array)$doc) as $section) {
                 if (!$partial) $states['any'] = true;
-                if (!$partial && !in_array($topicKey, (array)($section['examined'] ?? []), true)) $states['unexamined'] = true;
+                if (!$partial && !in_array($topicKey, sectionIndexExamined($section), true)) $states['unexamined'] = true;
                 $verdict = (string)($section['topics'][$topicKey]['verdict'] ?? '');
                 if ($verdict === 'yes') $states['covered'] = true;
                 if ($verdict === 'proposed') $states['pending'] = true;

@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 Pennsylvania",
     "version": "0.4",
     "effective_date": "",
-    "last_verified": "2026-10-10T11:51:59-07:00",
+    "last_verified": "2026-10-10T12:15:43-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -6419,6 +6419,62 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "68 Pa.C.S. \u00a7 5303(b) (Uniform Planned Community Act)",
+            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
+            "last_verified": "2026-10-10T12:15:43-07:00",
+            "last_change_check": "2026-10-10T12:15:43-07:00",
+            "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+            "notes": "The same provision as 68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days, in the sibling act. Section 5303(b) likewise requires the board to deliver approved budgets and notice of capital expenditures, and lets unit owners, by majority or any larger declaration-specified vote, reject any budget or capital expenditure within 30 days after approval.",
+            "topic_keys": [
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.35,
+            "discovered_at": "2026-10-10T12:15:43-07:00",
+            "authority_tier": "official",
+            "topic_discovery": {
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.35,
+                    "reasons": [
+                        "Parallel of 68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days, admitted for this subject; read from the act's own text page, it states the same rule: Section 5303(b) likewise requires the board to deliver approved budgets and notice of capital expenditures, and lets unit owners, by majority or any larger declaration-specified vote, reject any budget or capital expenditure within 30 days after approval."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-10T12:15:43-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "planned_community",
+                    "verification": {
+                        "verified_at": "2026-10-10T12:15:43-07:00",
+                        "verified_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
+                        "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                        "method": "section_parallel",
+                        "authority_tier": "official",
+                        "citation_claimed": "68 Pa.C.S. \u00a7 5303(b) (Uniform Planned Community Act)",
+                        "sections_observed": [
+                            "5303"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3998,
+                        "excerpt_opening": "\u00a7 5303. Executive board members and officers. (a) Powers and fiduciary status.--Except as provided in the declaration, in the bylaws, in subsection (b) or in other provisions of this subpart, the executive board may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the executive board shall stand in a fiduciary relation to the associ",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "Section 5303(b) likewise requires the board to deliver approved budgets and notice of capital expenditures, and lets unit owners, by majority or any larger declaration-specified vote, reject any budget or capital expenditure within 30 days after approval."
+                    }
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-10T12:15:43-07:00",
+            "link_url_status": {
+                "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-10T12:15:43-07:00"
+                }
+            },
+            "link_content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c"
         }
     ],
     "topic_status": {

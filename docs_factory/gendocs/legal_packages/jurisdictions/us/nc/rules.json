@@ -3,7 +3,7 @@
     "jurisdiction_label": "United States \u2014 North Carolina",
     "version": "0.5",
     "effective_date": "2026-05-30",
-    "last_verified": "2026-10-06T22:48:50-07:00",
+    "last_verified": "2026-10-10T12:28:36-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
@@ -4209,17 +4209,18 @@
             "citation": "N.C. Gen. Stat. \u00a7 47C-3-107.1 (Procedures for fines and suspension of condominium privileges or services)",
             "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-107.1.html",
             "last_verified": "2026-10-06T22:19:22-07:00",
-            "last_change_check": "2026-10-06T22:19:22-07:00",
+            "last_change_check": "2026-10-10T12:28:32-07:00",
             "last_verified_method": "ai",
             "content_hash": "3b7d812614626ce970790be9be4f7042cdfb000a60a21a1f007ca2a7e04ab744",
             "notes": "Unless the declaration sets a specific procedure, a hearing must be held before the executive board or an adjudicatory panel. The panel must be made up of association members who are not officers or board members. The unit owner must get notice of the charge, an opportunity to be heard and to present evidence, and notice of the decision. A fine of up to $100 per day may be imposed for each day more than five days after the decision that the violation continues, without a further hearing. The unit owner may appeal a panel decision to the full executive board within 15 days. The statute does not set a minimum notice period such as ten days or require a written decision. It gives no specific content requirements for the notice beyond 'notice of the charge'.",
             "topic_keys": [
                 "enforcement/due_process",
-                "enforcement/fine_schedule"
+                "enforcement/fine_schedule",
+                "enforcement/idrs"
             ],
             "admission_status": "admitted",
-            "discovery_confidence": 0.85,
-            "discovered_at": "2026-10-06T19:07:28-07:00",
+            "discovery_confidence": 0.5,
+            "discovered_at": "2026-10-10T12:28:32-07:00",
             "topic_discovery": {
                 "enforcement/due_process": {
                     "confidence": 0.85,
@@ -4298,17 +4299,46 @@
                             "reason": ""
                         }
                     ]
+                },
+                "enforcement/idrs": {
+                    "confidence": 0.5,
+                    "reasons": [
+                        "Parallel of N.C. Gen. Stat \u00a7 47F-3-107.1, admitted for this subject; read from the act's own text page, it states the same rule: Section B's text sets out the same hearing, adjudicatory panel, notice and opportunity to be heard, $100 daily fine, suspension, and appeal-to-executive-board rules, adapted to units and condominiums."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-10T12:28:32-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-10T12:28:32-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-107.1.html",
+                        "content_hash": "3b7d812614626ce970790be9be4f7042cdfb000a60a21a1f007ca2a7e04ab744",
+                        "method": "section_parallel",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-3-107.1 (Procedures for fines and suspension of condominium privileges or services)",
+                        "sections_observed": [
+                            "47C-3-107.1"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1710,
+                        "excerpt_opening": "\u00a7 47C-3-107.1. Procedures for fines and suspension of condominium privileges or services. Unless a specific procedure for the imposition of fines or suspension of condominium privileges or services is provided for in the declaration, a hearing shall be held before the executive board or an adjudicatory panel appointed by the executive board to determine if any unit owner should be fined or if cond",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section B's text sets out the same hearing, adjudicatory panel, notice and opportunity to be heard, $100 daily fine, suspension, and appeal-to-executive-board rules, adapted to units and condominiums."
+                    },
+                    "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-06T19:07:28-07:00",
+            "link_checked_at": "2026-10-10T12:28:32-07:00",
             "link_content_hash": "3b7d812614626ce970790be9be4f7042cdfb000a60a21a1f007ca2a7e04ab744",
             "link_url_status": {
                 "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_47C/GS_47C-3-107.1.html": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-06T19:07:28-07:00"
+                    "checked_at": "2026-10-10T12:28:32-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -5277,6 +5307,62 @@
             "admission_replaced": null,
             "folded_into": null,
             "authority_tier": "official"
+        },
+        {
+            "citation": "N.C. Gen. Stat. \u00a7 47C-3-106(a)(3) (North Carolina Condominium Act)",
+            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf",
+            "last_verified": "2026-10-10T12:28:36-07:00",
+            "last_change_check": "2026-10-10T12:28:36-07:00",
+            "content_hash": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1",
+            "notes": "The same provision as N.C. Gen. Stat. \u00a7 47F-3-103(e) (Executive board members and officers), read with \u00a7 47F-3-103(b) and \u00a7 47F-3-106, in the sibling act. Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3).",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-10T12:28:36-07:00",
+            "authority_tier": "official",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Parallel of N.C. Gen. Stat. \u00a7 47F-3-103(e) (Executive board members and officers), read with \u00a7 47F-3-103(b) and \u00a7 47F-3-106, admitted for this subject; read from the act's own text page, it states the same rule: Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3)."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-10T12:28:36-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "condominium",
+                    "verification": {
+                        "verified_at": "2026-10-10T12:28:36-07:00",
+                        "verified_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf",
+                        "content_hash": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1",
+                        "method": "section_parallel",
+                        "authority_tier": "official",
+                        "citation_claimed": "N.C. Gen. Stat. \u00a7 47C-3-106(a)(3) (North Carolina Condominium Act)",
+                        "sections_observed": [
+                            "47C-3-106"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3997,
+                        "excerpt_opening": "\u00a7 47C-3-106. Bylaws. (a) The bylaws of the association shall provide for: (1) The number of members of the executive board and the titles of the officers of the association; (2) Election by the executive board of the officers of the association; (3) The qualifications, powers and duties, terms of office, and manner of electing and removing executive board members and officers and filling vacancies",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "Section 47C-3-106(a)(3) likewise requires the bylaws to set the qualifications, terms, and manner of electing and removing executive board members and officers, matching 47F-3-106(a)(3)."
+                    }
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-10T12:28:36-07:00",
+            "link_url_status": {
+                "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/ByChapter/Chapter_47C.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-10T12:28:36-07:00"
+                }
+            },
+            "link_content_hash": "b23b3143b3519af6ac237be95d1cd2c51d65f764ef5f15009d0a8769e830f6a1"
         }
     ],
     "integrity_last_check": {

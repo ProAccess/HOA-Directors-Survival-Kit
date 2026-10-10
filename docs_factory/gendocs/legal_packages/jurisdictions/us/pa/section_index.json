@@ -15359,5 +15359,21 @@
             "contents_checked": true,
             "reader": 2
         }
+    },
+    "parallels": {
+        "assessments/special_assessment_procedures|planned_community|5303": {
+            "from": "68 Pa.C.S. § 3303 (Uniform Condominium Act), Executive board members and officers — unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 5303(b) likewise requires the board to deliver approved budgets and notice of capital expenditures, and lets unit owners, by majority or any larger declaration-specified vote, reject any budget or capital expenditure within 30 days after approval.",
+            "at": "2026-10-10T12:15:43-07:00"
+        },
+        "assessments/special_assessment_procedures|cooperative|4303": {
+            "from": "68 Pa.C.S. § 3303 (Uniform Condominium Act), Executive board members and officers — unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4303 has no rule letting owners reject a board-approved budget or capital expenditure within 30 days after approval; its subsection (c) only provides for ratification of the budget at a meeting held 14 to 30 days after the budget is mailed, with no capital expenditure rejection right and no delivery duty for capital expenditure notices.",
+            "at": "2026-10-10T12:28:50-07:00"
+        }
     }
 }

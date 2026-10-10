@@ -4472,6 +4472,10 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             }
         }
 
+        // The same provision in a sibling act with parallel numbering (68 Pa.C.S. § 3303 and § 5303) is admitted with it.
+        require_once __DIR__ . '/section_parallels.php';
+        $parallels = $client !== null ? sectionParallelSweep($client, $jKey, $layer, [$topicKey]) : ['admitted' => []];
+
         return $base + [
             'status' => 'admitted',
             'reason_code' => 'admitted',
@@ -4486,6 +4490,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             'content_hash' => (string)($check['content_hash'] ?? ''),
             'notes' => (string)($proposal['notes'] ?? ''),
             'reasons' => $topicMismatch ? array_slice($reasons, -1) : [],
+            'parallels_admitted' => array_column($parallels['admitted'], 'citation'),
         ];
     }
 
