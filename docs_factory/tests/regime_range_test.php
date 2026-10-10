@@ -56,6 +56,17 @@ $check('CT nonstock citation matches the overlay', matchDeclaredRegimes('us/ct',
 $check('CT stock-corporation section matches nothing', matchDeclaredRegimes('us/ct', 'Conn. Gen. Stat. § 33-600') === []);
 $check('SC condominium citation matches its act', matchDeclaredRegimes('us/sc', 'S.C. Code Ann. § 27-31-100') === ['condominium']);
 
+echo "\nD2: codes that reuse section numbers\n";
+$check('CA Civil Code section in the Davis-Stirling range is Davis-Stirling', matchDeclaredRegimes('us/ca', 'Cal. Civ. Code § 5002') === ['common_interest']);
+$check('CA Corporations Code section with the same number is not', matchDeclaredRegimes('us/ca', 'Cal. Corp. Code § 5002') === []);
+$check('a section citing no code is still read by its number', matchDeclaredRegimes('us/ca', '§ 4775') === ['common_interest']);
+$check('CA Corporations Code 7231 is the standard-of-care overlay', matchDeclaredRegimes('us/ca', 'Cal. Corp. Code § 7231(a)') === ['nonprofit_corp_general_duties']);
+$check('a section takes the code named nearest before it', matchDeclaredRegimes('us/ca', 'Cal. Civ. Code § 5350; Cal. Corp. Code §§ 7233, 7234') === ['common_interest', 'nonprofit_corp']);
+$check('a Civil Code 7233 is not the Corporations Code overlay', matchDeclaredRegimes('us/ca', 'Cal. Civ. Code § 7233') === []);
+$caEntry = ['regimes' => [['key' => 'a', 'match' => ['code' => 'Civ', 'section_ranges' => [['min' => 4000, 'max' => 6150]]]]], 'overlays' => []];
+$check('the code rule also governs an entry not yet saved', matchRegimesInEntry($caEntry, 'Cal. Corp. Code § 5047', 'us/ca') === [] && matchRegimesInEntry($caEntry, 'Cal. Civ. Code § 4100', 'us/ca') === ['a']);
+$check('chapter keys take the code named nearest before each section', citationRegimeKeys('Tex. Prop. Code § 82.102; Tex. Bus. Orgs. Code § 22.221', 'us/tx') === ['BusOrgs|22', 'Prop|82']);
+
 echo "\nE: search passes per act\n";
 $condo = ['key' => 'condominium', 'qualifier' => 'This association is a CONDOMINIUM.'];
 $hoa = ['key' => 'planned_community', 'qualifier' => 'This association is a PLANNED COMMUNITY.'];

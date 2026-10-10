@@ -124,6 +124,21 @@ function citationCodeNameFor(string $text, string $jKey = ''): string
     return '';
 }
 
+/** Code-name label of the code named last in $text, so the one nearest whatever follows it, or '' for none. */
+function citationLastCodeNameIn(string $text, string $jKey = ''): string
+{
+    $best = '';
+    $at = -1;
+    foreach (citationApplicableProfiles($jKey) as $profile) {
+        foreach ($profile['code_names'] as $label => $pattern) {
+            if (!preg_match_all(citationProfileDelimited($pattern), $text, $m, PREG_OFFSET_CAPTURE)) continue;
+            $offset = (int)end($m[0])[1];
+            if ($offset > $at) [$best, $at] = [(string)$label, $offset];
+        }
+    }
+    return $best;
+}
+
 /**
  * Every act prefix in a citation, in order: its text, its identity and where it sits.
  *

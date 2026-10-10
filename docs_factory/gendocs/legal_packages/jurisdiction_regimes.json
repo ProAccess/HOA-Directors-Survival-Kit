@@ -13,7 +13,8 @@
         "default_regime": "Which regime an unqualified search has historically drifted to. Recorded so silent default bias is visible rather than invisible.",
         "verified": "false until a qualified reviewer confirms the acts, dates and boundaries.",
         "citation_profile": "How this state cites, read by citation_profile.php. heading_prefixes: what its pages print before a section number (IC, NRS). act_prefix: regex for the act a section sits under (765 ILCS 160/), with act_prefix_replacement standing in for it when section numbers are read. code_names: label => regex, to tell same-numbered chapters of different codes apart.",
-        "match.acts": "Act identities as the state's act_prefix reads them (e.g. '765 ILCS 160'); needs citation_profile.act_prefix."
+        "match.acts": "Act identities as the state's act_prefix reads them (e.g. '765 ILCS 160'); needs citation_profile.act_prefix.",
+        "match.code": "A citation_profile code_names label (e.g. 'Civ'). Where a state's codes reuse section numbers (California's Civil and Corporations Codes), section_ranges and section_prefixes then count only sections cited in that code, or in no named code."
     },
     "jurisdictions": {
         "us/or": {
@@ -2949,6 +2950,7 @@
                     "label": "Davis-Stirling Common Interest Development Act",
                     "citation_prefix": "California Civil Code §§ 4000–6150",
                     "match": {
+                        "code": "Civ",
                         "section_ranges": [
                             {
                                 "min": 4000,
@@ -3106,6 +3108,7 @@
                     "key": "nonprofit_corp",
                     "label": "Corporations Code interested-director provisions (Sections 7233, 7234)",
                     "match": {
+                        "code": "Corp",
                         "section_prefixes": [
                             "7233",
                             "7234"
@@ -3138,6 +3141,7 @@
                     "key": "nonprofit_corp_general_duties",
                     "label": "Corporations Code general director standard of care (Section 7231) for incorporated associations",
                     "match": {
+                        "code": "Corp",
                         "section_prefixes": [
                             "7231"
                         ]

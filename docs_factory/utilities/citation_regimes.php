@@ -87,7 +87,7 @@ function citationRegimeKeys(string $citation, string $jKey = ''): array
         // each token to the nearest code name appearing before it in the citation string.
         $pos = strpos($citation, $token);
         $before = $pos === false ? $citation : substr($citation, 0, $pos);
-        $codeName = citationCodeName($before, $jKey) ?: $codeNameGlobal;
+        $codeName = citationLastCodeNameIn($before, $jKey) ?: $codeNameGlobal;
         $regimes[citationRegimeKey($token, $codeName)] = true;
     }
 
@@ -156,6 +156,29 @@ function citationSectionSignature(string $citation, string $jKey = ''): array
 
     $out = array_map('strval', array_keys($out));
     sort($out);
+    return $out;
+}
+
+/**
+ * The code each of citationSectionSignature()'s sections is cited in: the nearest code name before it, else
+ * the one the citation names anywhere, else ''. "Cal. Civ. Code § 4100; Cal. Corp. Code § 5047" gives
+ * 4100 => Civ, 5047 => Corp.
+ *
+ * @return array<string,string> section signature => code-name label
+ */
+function citationSectionCodes(string $citation, string $jKey = ''): array
+{
+    $clean = citationStripNonSectionNumbers($citation, $jKey);
+    $global = citationCodeName($clean, $jKey);
+    $out = [];
+    foreach (citationSectionSignature($citation, $jKey) as $section) {
+        $bare = (string)preg_replace('/\(.*$/', '', $section);
+        $code = '';
+        if ($bare !== '' && preg_match('/(?<![\d.\-A-Za-z])' . preg_quote($bare, '/') . '(?![\d.\-A-Za-z])/', $clean, $m, PREG_OFFSET_CAPTURE)) {
+            $code = citationLastCodeNameIn(substr($clean, 0, (int)$m[0][1]), $jKey);
+        }
+        $out[$section] = $code !== '' ? $code : $global;
+    }
     return $out;
 }
 

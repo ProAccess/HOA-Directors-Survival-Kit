@@ -334,6 +334,18 @@ function regimeSectionInRange(string $section, array $range): bool
     return $value >= (float)($range['min'] ?? 0) && $value <= (float)($range['max'] ?? 0);
 }
 
+/**
+ * Whether an act's section numbers can be read in the code a section was cited in. An act that names its code
+ * (match.code, a citation_profile code_names label) refuses a section cited in another code: California's
+ * Corporations Code numbers sections inside the Civil Code's Davis-Stirling range. A citation naming no code
+ * is not refused, as there is nothing to tell the two apart.
+ */
+function regimeCodeAdmits(array $regime, string $code): bool
+{
+    $own = trim((string)($regime['match']['code'] ?? ''));
+    return $own === '' || $code === '' || strcasecmp($own, $code) === 0;
+}
+
 function matchDeclaredRegimes(string $jKey, string $citation): array
 {
     return matchRegimesInEntry(loadRegimeRegistry()[$jKey] ?? [], $citation, $jKey);
@@ -355,23 +367,27 @@ function matchRegimesInEntry(array $entry, string $citation, string $jKey = ''):
     $prefixMap = [];
     foreach ($regimes as $regime) {
         foreach ((array)($regime['match']['section_prefixes'] ?? []) as $prefix) {
-            $prefixMap[(string)$prefix] = (string)$regime['key'];
+            $prefixMap[(string)$prefix][] = $regime;
         }
     }
-    uksort($prefixMap, static fn($a, $b) => strlen($b) <=> strlen($a));
+    uksort($prefixMap, static fn($a, $b) => strlen((string)$b) <=> strlen((string)$a));
 
     $hits = [];
+    $codes = citationSectionCodes($citation, $jKey);
     foreach (citationSectionSignature($citation, $jKey) as $section) {
-        foreach ($prefixMap as $prefix => $key) {
-            if (str_starts_with($section, $prefix)) {
-                $hits[$key] = true;
-                break;
-            }
+        $code = $codes[$section] ?? '';
+        foreach ($prefixMap as $prefix => $owners) {
+            if (!str_starts_with($section, (string)$prefix)) continue;
+            $owners = array_filter($owners, static fn(array $r): bool => regimeCodeAdmits($r, $code));
+            if (!$owners) continue;
+            foreach ($owners as $owner) $hits[(string)$owner['key']] = true;
+            break;
         }
 
         // Flat-numbered codes have no shared prefix: California's Davis-Stirling Act spans
         // Civil Code 4000-6150, where 4200 and 6150 have no common leading string.
         foreach ($regimes as $regime) {
+            if (!regimeCodeAdmits($regime, $code)) continue;
             foreach ((array)($regime['match']['section_ranges'] ?? []) as $range) {
                 if (regimeSectionInRange($section, (array)$range)) $hits[(string)$regime['key']] = true;
             }
@@ -583,6 +599,7 @@ function regimeRepairEntry(array $entry, array $stored): array
 
             $label = (string)($act['label'] ?? $key);
             $candidate = regimeRuleFromSpan((string)($act['citation_prefix'] ?? ''));
+            if ($candidate && trim((string)($act['match']['code'] ?? '')) !== '') $candidate = ['code' => (string)$act['match']['code']] + $candidate;
             if (!$candidate || $candidate == array_filter((array)($act['match'] ?? []))) {
                 $unresolved[] = $label . ': its rule does not match its own ' . $missed[0][0] . ' (' . $missed[0][1] . '), and no better rule can be derived from its recorded span.';
                 continue;
@@ -1599,6 +1616,10 @@ function regimeRegistryProblems(): array
             }
             if ($actIds && citationNormalizeProfile((array)($entry['citation_profile'] ?? []))['act_prefix'] === '') {
                 $errors[] = "$where/$key matches by acts, but the state's citation_profile has no usable act_prefix to read them with";
+            }
+            $actCode = trim((string)($regime['match']['code'] ?? ''));
+            if ($actCode !== '' && !isset($profile['code_names'][$actCode])) {
+                $errors[] = "$where/$key match code '$actCode' is not one of the state's citation_profile code_names";
             }
             foreach ($patterns as $pattern) {
                 if (@preg_match('/' . str_replace('/', '\/', (string)$pattern) . '/iu', '') === false) $errors[] = "$where/$key citation_pattern '$pattern' is not a valid regular expression";
