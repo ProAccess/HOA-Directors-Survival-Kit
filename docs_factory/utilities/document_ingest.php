@@ -956,7 +956,40 @@ function documentIngestVerifiedTextPage(string $jKey, string $layer, string $act
 }
 
 // A search made before this date ran with a weaker finder, so it is repeated once whatever its age; raise it when the finder improves.
-const DOCUMENT_INGEST_TEXT_PAGE_FINDER_SINCE = '2026-10-09';
+const DOCUMENT_INGEST_TEXT_PAGE_FINDER_SINCE = '2026-10-09T20:55:00-07:00';
+// Code publishers that list every state page they carry, read once a week: hopb.co puts a state's HOA statutes, act by act, on pages named for the state.
+const DOCUMENT_INGEST_PUBLISHER_SITEMAPS = ['https://www.hopb.co/sitemap.xml'];
+
+/**
+ * A publisher's pages for one state, from its sitemap: the addresses whose path starts with the state's name. Guides and
+ * the state's own index are left out; whether a page carries an act is still read from the page itself.
+ *
+ * @return string[]
+ */
+function documentIngestPublisherPages(string $jKey): array
+{
+    $region = strtolower(trim((string)(jurisdictionDisplayParts($jKey)[1] ?? '')));
+    if ($region === '' || $region === 'general') return [];
+    $slug = (string)preg_replace('/[^a-z0-9]+/', '-', $region);
+    $dir = systemBase() . '/cache/publisher_sitemaps';
+    if (!is_dir($dir)) @mkdir($dir, 0775, true);
+    $out = [];
+    foreach (DOCUMENT_INGEST_PUBLISHER_SITEMAPS as $sitemap) {
+        $path = $dir . '/' . sha1($sitemap) . '.xml';
+        if (!is_file($path) || filemtime($path) < time() - 7 * 86400) {
+            $doc = fetchUrlDocument($sitemap, 30);
+            $xml = (string)($doc['html'] ?? '') !== '' ? (string)$doc['html'] : (string)($doc['text'] ?? '');
+            if (str_contains($xml, '<loc>')) @file_put_contents($path, $xml);
+        }
+        if (!preg_match_all('~<loc>\s*([^<\s]+)\s*</loc>~i', (string)@file_get_contents($path), $m)) continue;
+        foreach ($m[1] as $loc) {
+            $p = strtolower((string)parse_url($loc, PHP_URL_PATH));
+            if (!str_starts_with($p, '/' . $slug . '-') || preg_match('~-(?:hoa-law-guide|law-guide)$~', $p)) continue;
+            $out[] = html_entity_decode($loc);
+        }
+    }
+    return array_values(array_unique($out));
+}
 // Pages recorded for one act: enough for a four-chapter act, few enough that a wrong sibling cannot flood the reading.
 const DOCUMENT_INGEST_TEXT_PAGES_PER_ACT = 6;
 
@@ -1000,6 +1033,8 @@ function documentIngestTextPageUrlAcceptable(string $url): bool
     $publisher = (bool)preg_match('/(?:^|\.)(?:hopb\.co|onecle\.com|public\.law|justia\.com|findlaw\.com|cornell\.edu|casetext\.com)$/', $host);
     if (!$official && !$publisher) return false;
     if (sourceDiscoveryIsUncodifiedLawUrl($url)) return false;
+    // An archived edition is not the law now: Kansas keeps whole past bienniums online ("/li_2016/b2015_16/").
+    if (preg_match('~/li_20\d\d/~i', $url) || (preg_match('~/b20\d\d_(\d\d)/~i', $url, $b) && 2000 + (int)$b[1] < (int)date('Y') - 1)) return false;
     return !preg_match('~/(?:PublicLaws|SessionLaws|lgi)/|/LI/US/|/laws/\d{4}/|/(?:ssb|hsb|sf|hf|hb|sb)\d{2,5}\b~i', $url);
 }
 
@@ -1167,6 +1202,11 @@ function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable 
     $entry = loadRegimeRegistry()[$jKey] ?? [];
     $stateLabel = (string)($entry['label'] ?? $jKey);
     $sources = null;
+    // Each publisher page is fetched once for all of the state's acts.
+    $fetched = [];
+    $publisherFetch = static function (string $url) use (&$fetched): array {
+        return $fetched[$url] ??= fetchUrlDocument($url, DOCUMENT_INGEST_FETCH_TIMEOUT_SECS);
+    };
     foreach (['regimes', 'overlays'] as $bucket) {
         foreach ((array)($entry[$bucket] ?? []) as $node) {
             $actKey = is_array($node) ? (string)($node['key'] ?? '') : '';
@@ -1197,6 +1237,16 @@ function documentIngestDiscoverTextPages(string $jKey, string $layer, ?callable 
             if ($freeDue && $seeds) {
                 if ($onProgress) $onProgress('Looking for the page that lists ' . $actLabel . '\'s sections…');
                 $pages = documentIngestFindTextPages($jKey, $layer, $actKey, array_keys($seeds));
+            }
+            // A code publisher lists its state pages; one that carries this act's sections serves when the state's own does not.
+            if ($pages === [] && $freeDue) {
+                if ($onProgress) $onProgress('Looking for ' . $actLabel . ' on a code publisher\'s pages…');
+                foreach (documentIngestPublisherPages($jKey) as $candidate) {
+                    if (documentIngestTextPageUrlAcceptable($candidate) && documentIngestPageCarriesAct($jKey, $layer, $actKey, $candidate, $publisherFetch)) {
+                        $pages[] = $candidate;
+                        if (count($pages) >= DOCUMENT_INGEST_TEXT_PAGES_PER_ACT) break;
+                    }
+                }
             }
 
             $probed = false;

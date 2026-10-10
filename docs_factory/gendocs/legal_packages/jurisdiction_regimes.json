@@ -830,7 +830,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T20:35:54-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:11:39-07:00",
                     "text_pages_probed_on": "2026-10-09T20:35:54-07:00",
                     "text_pages_finder": 8
                 },
@@ -867,7 +867,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T20:36:05-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:11:47-07:00",
                     "text_pages_probed_on": "2026-10-09T20:36:05-07:00",
                     "text_pages_finder": 8
                 },
@@ -904,7 +904,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T20:36:18-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:11:55-07:00",
                     "text_pages_probed_on": "2026-10-09T20:36:18-07:00",
                     "text_pages_finder": 8
                 }
@@ -2322,7 +2322,7 @@
                         }
                     ],
                     "verify_note": "Chapter identified from the official section text on 2026-09-13, not from the stored citation, which mislabelled it. Confirm whether districts of this kind are in scope for this product before using this regime for discovery.",
-                    "text_pages_searched_on": "2026-10-08T22:09:24-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:48-07:00",
                     "text_pages_probed_on": "2026-10-03T14:33:53-07:00",
                     "text_pages_finder": 8
                 }
@@ -2357,9 +2357,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:09:31-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:10:00-07:00",
                     "text_pages_probed_on": "2026-10-03T14:46:30-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/alabama-nonprofit-corporation-law-title-10a-chapter-3"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:10:00-07:00"
                 }
             ],
             "notes": "Only 15 of 35 topics covered. Note 35-8 and 35-8A are distinct acts whose keys differ by one character; the matcher separates them by longest-prefix-first. SOURCE DEFECT FOUND 2026-09-13: the stored source for meetings/minutes_requirement cites 'Ala. Code 35-8B-2 (Alabama Homeowners' Association Act, records)', but 35-8B-2 is 'Establishment of District' in the Community Development District chapter and the Homeowners' Association Act is 35-20. Real section, verified page, wrong act and wrong topic. Needs review.",
@@ -2610,9 +2615,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:09:42-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:31-07:00",
                     "text_pages_probed_on": "2026-10-03T20:55:24-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/alaska-horizontal-property-regimes-act-title-34-chapter-34-07"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:09:31-07:00"
                 }
             ],
             "overlays": [
@@ -2971,8 +2981,13 @@
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:09:55-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-09T21:06:47-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/california-davis-stirling-common-interest-development-act"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T21:13:32-07:00"
                 }
             ],
             "bootstrap": {
@@ -3116,7 +3131,7 @@
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:09:55-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:06:55-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -3135,7 +3150,7 @@
                         "on": "2026-10-04T15:26:21-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:09:58-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:06-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -3355,8 +3370,13 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:10:10-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-09T21:09:01-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/south-carolina-horizontal-property-act-title-27-chapter-31"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:09:01-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -3391,7 +3411,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:10:12-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:03-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -3538,7 +3558,7 @@
                         "retries": 1,
                         "for_unreadable_proof": false
                     },
-                    "text_pages_searched_on": "2026-10-08T22:10:14-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:05-07:00",
                     "text_pages_finder": 8
                 }
             ],
@@ -4766,9 +4786,14 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:11:51-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:10-07:00",
                     "text_pages_probed_on": "2026-10-05T14:44:27-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/hawaii-condominium-property-act-title-28-chapter-514b"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:08:10-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -4897,7 +4922,7 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:11:54-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:17-07:00",
                     "text_pages_probed_on": "2026-10-05T14:44:53-07:00",
                     "text_pages_finder": 8
                 }
@@ -5098,9 +5123,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:11:54-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:24-07:00",
                     "text_pages_probed_on": "2026-10-05T14:45:01-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/hawaii-nonprofit-corporations-act-title-23-chapter-414d"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:08:24-07:00"
                 }
             ]
         },
@@ -5674,9 +5704,14 @@
                         "on": "2026-10-01T10:16:38-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T11:41:22-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:33-07:00",
                     "text_pages_probed_on": "2026-10-09T11:41:22-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/indiana-condominium-act-title-32-article-25"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:08:33-07:00"
                 },
                 {
                     "key": "planned_community",
@@ -5722,9 +5757,14 @@
                         "on": "2026-10-01T10:16:38-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T11:41:33-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:39-07:00",
                     "text_pages_probed_on": "2026-10-09T11:41:33-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/indiana-homeowners-associations-act-title-32-article-255"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:08:39-07:00"
                 }
             ],
             "bootstrap": {
@@ -6066,7 +6106,7 @@
                         "on": "2026-09-30T00:08:02-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-09T11:41:42-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:38-07:00",
                     "text_pages_probed_on": "2026-10-09T11:41:42-07:00",
                     "text_pages_finder": 8
                 }
@@ -6107,9 +6147,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T12:54:34-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:11:26-07:00",
                     "text_pages_probed_on": "2026-10-09T12:54:34-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.ksrevisor.gov/statutes/ksa_ch58.html"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T21:13:32-07:00"
                 },
                 {
                     "key": "common_interest",
@@ -6314,13 +6359,10 @@
                         }
                     ],
                     "text_pages": [
-                        "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article",
-                        "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article/",
-                        "https://www.kslegislature.gov/li_2022/b2021_22/statute/017_000_0000_chapter/017_063_0000_article",
-                        "https://www.kslegislature.gov/li_2022/b2021_22/statute/017_000_0000_chapter/017_063_0000_article/"
+                        "https://www.ksrevisor.gov/statutes/ksa_ch17.html"
                     ],
-                    "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:12:53-07:00",
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T21:13:32-07:00",
                     "text_pages_searched_on": "2026-10-08T22:12:53-07:00",
                     "text_pages_finder": 8
                 }
@@ -6635,7 +6677,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:13:11-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:28-07:00",
                     "text_pages_probed_on": "2026-10-06T16:35:54-07:00",
                     "text_pages_finder": 8
                 },
@@ -6669,7 +6711,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:13:16-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:35-07:00",
                     "text_pages_probed_on": "2026-10-06T16:36:09-07:00",
                     "text_pages_finder": 8
                 },
@@ -6703,7 +6745,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:13:17-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:36-07:00",
                     "text_pages_probed_on": "2026-10-06T16:36:21-07:00",
                     "text_pages_finder": 8
                 }
@@ -6845,7 +6887,7 @@
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:13:19-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:40-07:00",
                     "text_pages_probed_on": "2026-10-06T16:36:34-07:00",
                     "text_pages_finder": 8
                 },
@@ -6869,7 +6911,7 @@
                         "on": "2026-09-30T00:27:00-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:13:21-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:42-07:00",
                     "text_pages_probed_on": "2026-10-06T16:53:38-07:00",
                     "text_pages_finder": 8
                 }
@@ -7123,7 +7165,7 @@
                         "on": "2026-09-30T00:33:48-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:13:55-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:12:20-07:00",
                     "text_pages_probed_on": "2026-10-06T16:37:47-07:00",
                     "text_pages_finder": 8
                 }
@@ -7725,9 +7767,16 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T11:41:01-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:51-07:00",
                     "text_pages_probed_on": "2026-10-09T11:41:01-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1",
+                        "https://www.hopb.co/tennessee-condominium-act-of-2008-title-66-chapter-27-parts-2-to-5",
+                        "https://www.hopb.co/tennessee-hoa-laws-title-66-chapter-27-parts-6-to-10"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:07:51-07:00"
                 }
             ],
             "bootstrap": {
@@ -7852,9 +7901,14 @@
                         "retries": 0,
                         "for_unreadable_proof": false
                     },
-                    "text_pages_searched_on": "2026-10-09T11:41:12-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:57-07:00",
                     "text_pages_probed_on": "2026-10-09T11:41:12-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/tennessee-nonprofit-corporation-act-title-48"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:07:57-07:00"
                 }
             ],
             "acceptance_withdrawn": [
@@ -8078,7 +8132,7 @@
                         "on": "2026-09-30T01:03:45-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:14:34-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:11:14-07:00",
                     "text_pages_probed_on": "2026-10-06T20:12:24-07:00",
                     "text_pages_finder": 8
                 }
@@ -10051,7 +10105,7 @@
                         "on": "2026-10-01T00:17:43-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:17:20-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:11:18-07:00",
                     "text_pages_probed_on": "2026-10-06T18:37:07-07:00",
                     "text_pages_finder": 8
                 }
@@ -10788,13 +10842,19 @@
                         "retries": 0,
                         "for_unreadable_proof": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:17:48-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:07:22-07:00",
                     "text_pages_probed_on": "2026-10-06T18:10:32-07:00",
                     "person_confirmed": {
                         "by": "person:1",
                         "on": "2026-10-07T11:58:33-07:00"
                     },
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/mississippi-hoa-managing-agents-and-association-funds",
+                        "https://www.hopb.co/mississippi-nonprofit-corporation-act-title-79-chapter-11"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:07:22-07:00"
                 }
             ],
             "verified_by": "auto:corroborated",
@@ -11045,7 +11105,7 @@
                         "on": "2026-09-30T22:19:44-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:18:06-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:12:06-07:00",
                     "text_pages_probed_on": "2026-10-06T18:11:41-07:00",
                     "text_pages_finder": 8
                 }
@@ -11089,9 +11149,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T15:31:55-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:15-07:00",
                     "text_pages_probed_on": "2026-10-09T15:31:55-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/montana-unit-ownership-act-condominiums-title-70-chapter-23"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:09:15-07:00"
                 },
                 {
                     "key": "cooperative",
@@ -11126,7 +11191,7 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T15:32:05-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:09:22-07:00",
                     "text_pages_probed_on": "2026-10-09T15:32:05-07:00",
                     "text_pages_finder": 8
                 }
@@ -11462,9 +11527,14 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:18:50-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:10:37-07:00",
                     "text_pages_probed_on": "2026-10-06T18:19:54-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/nebraska-nonprofit-corporation-act-chapter-21-article-19"
+                    ],
+                    "text_pages_by": "auto",
+                    "text_pages_on": "2026-10-09T21:10:37-07:00"
                 },
                 {
                     "key": "nebraska_homeowners_association_lien_and",
@@ -11486,7 +11556,7 @@
                         "on": "2026-09-30T22:48:23-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:19:03-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:10:56-07:00",
                     "text_pages_probed_on": "2026-10-06T18:20:21-07:00",
                     "text_pages_finder": 8
                 }
@@ -11812,7 +11882,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:19:05-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:50-07:00",
                     "text_pages_probed_on": "2026-10-06T18:33:36-07:00",
                     "text_pages_finder": 8
                 },
@@ -11877,7 +11947,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:19:06-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:54-07:00",
                     "text_pages_probed_on": "2026-10-06T18:34:06-07:00",
                     "text_pages_finder": 8
                 },
@@ -11942,7 +12012,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:19:07-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:55-07:00",
                     "text_pages_probed_on": "2026-10-06T18:34:18-07:00",
                     "text_pages_finder": 8
                 }
@@ -12121,7 +12191,7 @@
                         "on": "2026-10-02T15:35:59-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:19:08-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:08:57-07:00",
                     "text_pages_probed_on": "2026-10-06T18:34:28-07:00",
                     "text_pages_finder": 8
                 }
@@ -12299,7 +12369,7 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-09T18:51:24-07:00",
+                    "text_pages_searched_on": "2026-10-09T21:12:32-07:00",
                     "text_pages_finder": 8,
                     "text_pages_probed_on": "2026-10-09T18:51:24-07:00"
                 }
