@@ -9173,10 +9173,11 @@
                     "added_by": "assistant:requested-by-person:1",
                     "added_on": "2026-10-09T17:00:00-07:00",
                     "text_pages": [
-                        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM"
+                        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
+                        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.055..HTM"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-09T17:00:00-07:00",
+                    "text_pages_on": "2026-10-10T16:06:26-07:00",
                     "confirmation_withdrawn": [
                         {
                             "by": "person:1",

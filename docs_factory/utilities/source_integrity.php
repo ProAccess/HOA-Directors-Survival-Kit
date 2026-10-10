@@ -575,34 +575,120 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
 
             // The one finding here that means the LAW may have moved rather than the record
             // being incomplete. Cosmetic differences never reach this point; screening
-            // rebaselines those silently.
+            // rebaselines those silently. What is known is that the recorded text differs; whether
+            // the law changed is the AI comparison's judgment (sourceReviewTextChanges), and a
+            // difference not yet compared may still be how the page was read.
             $change = (array)($entry['verification']['change'] ?? []);
             if ($change) {
                 $review = (array)($change['ai_review'] ?? []);
+                $verdict = (string)($review['verdict'] ?? '');
+                $summary = trim((string)($review['summary'] ?? ''));
+                $measured = ' (' . (int)($change['words_added'] ?? 0) . ' word(s) added, '
+                    . (int)($change['words_removed'] ?? 0) . ' removed, first noticed '
+                    . substr((string)($change['detected_at'] ?? ''), 0, 10) . ').';
                 $add(
                     'changed',
                     'source_text_changed',
                     $topicKey,
-                    'The law itself has moved on: this section reads differently now than when the source was accepted ('
-                        . (int)($change['words_added'] ?? 0) . ' word(s) added, '
-                        . (int)($change['words_removed'] ?? 0) . ' removed, first noticed '
-                        . substr((string)($change['detected_at'] ?? ''), 0, 10)
-                        . ').'
-                        . (trim((string)($review['summary'] ?? '')) !== ''
-                            ? ' Comparing both readings: ' . trim((string)$review['summary'])
-                            : '')
-                        . ' Nothing here is broken - this is the watch working - but guidance written against the old wording may need revisiting.',
-                    'Read the current section, then accept it as the new baseline. Until you do, this stays listed so the change is not silently forgotten.'
+                    'The text recorded for this section now differs from the reading accepted earlier' . $measured
+                        . match ($verdict) {
+                            'law_changed' => ' An AI comparison of both readings judged this a change in the law\'s wording, not in how the page was read'
+                                . ($summary !== '' ? ': ' . $summary : '.'),
+                            'uncertain' => ' An AI comparison of both readings could not tell whether the law changed or only how the page was read'
+                                . ($summary !== '' ? ': ' . $summary : '.'),
+                            default => ' The two readings have not been compared yet, so this may be an amendment or only a difference in how the page was read. The next \'Check Source Health\' compares them.',
+                        }
+                        . ' Nothing on file is broken, but guidance written against the earlier wording may need revisiting.',
+                    'Open \'Show me\' and compare both readings. If the guidance still holds against the current text, click \'Accept new text\' to make it the baseline. Until then this stays listed so the difference is not forgotten.'
                 );
             }
         }
     }
 
-    foreach (sourceIntegrityCoverageGaps($jKey, $rules, $isParallel) as $gap) {
+    foreach (sourceIntegrityCoverageGaps($jKey, $rules, $isParallel, $isParallel ? sourceIntegrityReadingOwed($jKey, $layer, $rules) : []) as $gap) {
         $findings[] = $gap;
     }
 
     return $findings;
+}
+
+/**
+ * Reading still owed toward each act and subject, which keeps a "searched, nothing found" from being called settled:
+ *   sections  a section of the act on file not yet judged against the subject, including a reading
+ *             sectionIndexExamined() no longer trusts (a cut-off reply once filed as "addresses nothing"),
+ *             or one proposed for the subject and not yet confirmed; under '*' when the act's own text page
+ *             was never read, which owes every subject
+ *   parallels the matching section of a sibling act, whose twin is already admitted for the subject, not yet compared
+ *
+ * @return array{sections:array<string,array<string,int>>,parallels:array<string,array<string,int>>} act => subject => count
+ */
+function sourceIntegrityReadingOwed(string $jKey, string $layer, array $rules): array
+{
+    require_once __DIR__ . '/section_parallels.php';
+    $out = ['sections' => [], 'parallels' => []];
+    $topicKeys = array_column(sourceDiscoveryTopicDefinitions(), 'topic_key');
+    $index = sectionIndexLoad($jKey, $layer);
+    $documents = (array)($index['documents'] ?? []);
+
+    foreach ($documents as $doc) {
+        if (!is_array($doc)) continue;
+        $designation = trim((string)($doc['designation'] ?? ''));
+        if ($designation === '') continue;
+        $actOf = [];
+        $owe = static function (string $token, string $topicKey) use ($jKey, $designation, &$actOf, &$out): void {
+            if (!isset($actOf[$token])) {
+                $acts = matchDeclaredRegimes($jKey, $designation . ' § ' . $token);
+                $actOf[$token] = count($acts) === 1 ? (string)$acts[0] : '';
+            }
+            if ($actOf[$token] === '') return;
+            $out['sections'][$actOf[$token]][$topicKey] = ($out['sections'][$actOf[$token]][$topicKey] ?? 0) + 1;
+        };
+        foreach (sectionIndexUnexamined($doc, $topicKeys) as $token => $need) {
+            foreach ($need as $topicKey) $owe((string)$token, (string)$topicKey);
+        }
+        foreach (sectionIndexUnconfirmed($doc, $topicKeys) as $pending) $owe($pending['section'], $pending['topic_key']);
+    }
+
+    foreach (regimeTextPages($jKey) as $act => $urls) {
+        foreach ($urls as $url) {
+            $doc = (array)($documents[(string)preg_replace('/#.*$/', '', trim((string)$url))] ?? []);
+            if (!sectionIndexLiveSections($doc) && sectionIndexOwesWork($doc, $topicKeys, [])) {
+                $out['sections'][(string)$act]['*'] = ($out['sections'][(string)$act]['*'] ?? 0) + 1;
+            }
+        }
+    }
+
+    foreach (sectionParallelPlan($jKey, $rules, [], (array)($index['parallels'] ?? [])) as $pair) {
+        $out['parallels'][$pair['act']][$pair['topic_key']] = ($out['parallels'][$pair['act']][$pair['topic_key']] ?? 0) + 1;
+    }
+    return $out;
+}
+
+/** Reading owed toward $act for $topicKey ('' for any subject), as [sections, parallels]. */
+function sourceIntegrityOwedFor(array $readingOwed, string $act, string $topicKey = ''): array
+{
+    $sections = (array)($readingOwed['sections'][$act] ?? []);
+    $parallels = (array)($readingOwed['parallels'][$act] ?? []);
+    if ($topicKey === '') return [array_sum($sections), array_sum($parallels)];
+    return [(int)($sections[$topicKey] ?? 0) + (int)($sections['*'] ?? 0), (int)($parallels[$topicKey] ?? 0)];
+}
+
+/** One sentence naming reading still owed; '' when none. */
+function sourceIntegrityOwedSentence(int $sections, int $parallels, string $actLabel): string
+{
+    $parts = [];
+    if ($sections) $parts[] = $sections . ' section reading(s) of the ' . $actLabel . ' already on file';
+    if ($parallels) $parts[] = $parallels . ' comparison(s) with a matching section of the ' . $actLabel . ' whose twin in a sibling act is already on file';
+    return $parts ? 'Not settled yet: ' . implode(' and ', $parts) . ' are still owed' . (count($parts) > 1 ? ', and either' : ' and') . ' may supply this.' : '';
+}
+
+/** What to do about owed reading: the next search does both before it searches, far more cheaply than a search. */
+function sourceIntegrityOwedRepair(int $sections, int $parallels): string
+{
+    $parts = [];
+    if ($sections) $parts[] = 'reads the sections already on file';
+    if ($parallels) $parts[] = 'compares the matching sections (one small AI check each)';
+    return $parts ? 'Run \'New Search for Official Sources\' for this state: before searching, it ' . implode(' and ', $parts) . ', which costs far less than a search.' : '';
 }
 
 /**
@@ -623,9 +709,13 @@ function sourceIntegrityFindings(string $jKey, string $layer = 'system'): array
  *
  * That single statement is split by whether the act has ever been searched, because the two
  * cases need opposite handling and neither is a fault in the stored sources: unsearched is
- * work not started, and searched-with-nothing-found is settled and must not be re-offered.
+ * work not started, and searched-with-nothing-found is settled and must not be re-offered -
+ * unless reading of that act already on file is still owed ($readingOwed, from
+ * sourceIntegrityReadingOwed()): a search that found nothing settles nothing while sections it
+ * did not read, or read with a since-distrusted reader, may hold the provision. Pennsylvania's
+ * § 5303(b) was such a case (2026-10-10).
  */
-function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParallel): array
+function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParallel, array $readingOwed = []): array
 {
     if (!$isParallel) return [];
 
@@ -664,6 +754,8 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
         // kind of false alarm that teaches people to ignore the whole report.
         $searched = count($searchMap[$regimeKey] ?? []);
         $subjects = count($covered);
+        [$owedSections, $owedParallels] = sourceIntegrityOwedFor($readingOwed, $regimeKey);
+        $owedSentence = sourceIntegrityOwedSentence($owedSections, $owedParallels, $acts[$regimeKey]);
 
         if ($searched === 0) {
             $findings[] = [
@@ -673,9 +765,11 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
                 'citation' => '',
                 'url' => '',
                 'detail' => 'Nothing cites the ' . $acts[$regimeKey] . ' because no search has been aimed at it yet. '
-                    . 'Nothing on file is wrong; the work has not been started. Until it is, an association governed by '
-                    . 'that act is shown the other act\'s rule or nothing.',
-                'repair' => 'Search this act on its own when you are ready to spend on it: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.',
+                    . 'Nothing on file is wrong; the work has not been started. Until it is, guidance for an association governed by '
+                    . 'that act rests on the other acts\' provisions or on general guidance.'
+                    . ($owedSentence !== '' ? ' ' . $owedSentence : ''),
+                'repair' => ($owedSentence !== '' ? sourceIntegrityOwedRepair($owedSections, $owedParallels) . ' Then, if still needed, s' : 'S')
+                    . 'earch this act on its own when you are ready to spend on it: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.',
                 'source_index' => -1,
                 'acts' => [$acts[$regimeKey]],
             ];
@@ -683,6 +777,7 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
         }
 
         $exhausted = $searched >= $subjects && $subjects > 0;
+        $settled = $exhausted && $owedSentence === '';
         $findings[] = [
             'severity' => 'info',
             'code' => 'act_searched_nothing_found',
@@ -691,10 +786,13 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
             'url' => '',
             'detail' => $searched . ' subject(s) have already been searched against the ' . $acts[$regimeKey]
                 . ' and none produced a citable provision'
-                . ($exhausted ? ', which covers every subject on file. This is settled, not outstanding.' : '.'),
-            'repair' => $exhausted
-                ? 'No action. Search again only if the act itself has been amended since then.'
-                : 'Search the remaining ' . max(0, $subjects - $searched) . ' subject(s) against this act if you want full coverage.',
+                . ($settled ? ', which covers every subject on file. This is settled, not outstanding.' : '.')
+                . ($owedSentence !== '' ? ' ' . $owedSentence : ''),
+            'repair' => $owedSentence !== ''
+                ? sourceIntegrityOwedRepair($owedSections, $owedParallels)
+                : ($exhausted
+                    ? 'No action. Search again only if the act itself has been amended since then.'
+                    : 'Search the remaining ' . max(0, $subjects - $searched) . ' subject(s) against this act if you want full coverage.'),
             'source_index' => -1,
             'acts' => [$acts[$regimeKey]],
         ];
@@ -711,24 +809,38 @@ function sourceIntegrityCoverageGaps(string $jKey, array $rules, bool $isParalle
         // as "someone should look at this" put 53 such lines in front of the operator
         // with no defect behind any of them.
         $unsearched = [];
+        $owedSections = 0;
+        $owedParallels = 0;
+        $owedSentences = [];
         foreach ($missing as $actKey => $label) {
             if (!isset($searchMap[$actKey][$topicKey])) $unsearched[$actKey] = $label;
+            [$s, $p] = sourceIntegrityOwedFor($readingOwed, (string)$actKey, (string)$topicKey);
+            $owedSections += $s;
+            $owedParallels += $p;
+            $sentence = sourceIntegrityOwedSentence($s, $p, $label);
+            if ($sentence !== '') $owedSentences[] = $sentence;
         }
+        $owed = $owedSentences !== [];
 
         $findings[] = [
             'severity' => 'info',
-            'code' => $unsearched ? 'subject_act_not_searched_yet' : 'subject_act_searched_nothing_found',
+            'code' => $unsearched ? 'subject_act_not_searched_yet' : ($owed ? 'subject_act_reading_owed' : 'subject_act_searched_nothing_found'),
             'topic_key' => (string)$topicKey,
             'citation' => '',
             'url' => '',
             'detail' => 'This subject has authority from ' . implode(' and ', array_map(static fn($k) => $acts[$k], array_keys($present)))
                 . ', but none from ' . implode(' or ', array_values($missing)) . '. '
                 . ($unsearched
-                    ? 'No search has been aimed at ' . implode(' or ', array_values($unsearched)) . ' for this subject yet, so an association governed by it is shown the other act\'s rule or nothing.'
-                    : 'That act was already searched for this subject and held no provision, so the other act\'s rule is the best answer available.'),
-            'repair' => $unsearched
-                ? 'Search this subject in the missing act when you are ready to spend on it: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.'
-                : 'No action. Search again only if the act itself has been amended since then.',
+                    ? 'No search has been aimed at ' . implode(' or ', array_values($unsearched)) . ' for this subject yet, so guidance for an association governed by it rests on the other act\'s provision or on general guidance.'
+                    : ($owed
+                        ? 'A search of that act for this subject found no provision.'
+                        : 'A search of that act for this subject found no provision, so guidance for an association governed by it rests on the other act\'s provision or on general guidance.'))
+                . ($owed ? ' ' . implode(' ', $owedSentences) : ''),
+            'repair' => $owed
+                ? sourceIntegrityOwedRepair($owedSections, $owedParallels) . ($unsearched ? ' Then, if still needed, search this subject in the missing act: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.' : '')
+                : ($unsearched
+                    ? 'Search this subject in the missing act when you are ready to spend on it: in the search setup, tick \'Also search each act with no source yet\' and check the cost in the preview.'
+                    : 'No action. Search again only if the act itself has been amended since then.'),
             'source_index' => -1,
             'acts' => array_values($missing),
         ];
@@ -949,7 +1061,7 @@ function sourceIntegritySeverityLabel(string $severity): string
 {
     return match ($severity) {
         'blocking' => 'Do not rely on this yet',
-        'changed' => 'The law changed - confirm your guidance',
+        'changed' => 'Cited text changed - check your guidance',
         'review' => 'Someone should look at this',
         default => 'For information',
     };
@@ -1482,7 +1594,7 @@ function sourceReadinessSummary(string $jKey, string $layer = 'system'): array
             $steps[] = ['key' => 'look', 'text' => 'Look at ' . $actions . ' finding(s) in the check report', 'why' => 'The check found problems it cannot fix on its own.', 'needs_person' => true, 'optional' => false];
         }
         if ($changesToConfirm) {
-            $steps[] = ['key' => 'look', 'text' => 'Confirm ' . $changesToConfirm . ' change(s) in the law', 'why' => 'The wording of a cited section changed. The report says what changed; read it, check the guidance still holds, then click \'Accept new text\'.', 'needs_person' => true, 'optional' => false];
+            $steps[] = ['key' => 'look', 'text' => 'Review ' . $changesToConfirm . ' change(s) in cited text', 'why' => 'The recorded wording of a cited section changed. The report says what differs and whether it looks like an amendment; compare both readings with \'Show me\', check the guidance still holds, then click \'Accept new text\'.', 'needs_person' => true, 'optional' => false];
         }
         $blocker = sourceIntegritySearchBlocker($jKey, $layer, $rawCounts, $actsConfirmed === true);
         if ($blocker === '' && $searches) {
@@ -1606,6 +1718,6 @@ foreach ($keys as $jKey) {
 }
 
 echo "\n" . str_repeat('-', 78) . "\n";
-printf("%d do not rely on yet, %d needing a look, %d law change(s) to confirm, %d for information.\n", $totals['blocking'], $totals['review'], $totals['changed'], $totals['info']);
+printf("%d do not rely on yet, %d needing a look, %d change(s) in cited text to review, %d for information.\n", $totals['blocking'], $totals['review'], $totals['changed'], $totals['info']);
 echo "Nothing was changed. Sources are never deleted automatically: an empty topic is silent,\n";
 echo "while a flagged source is visible. Replace a source by searching again for its topic.\n";

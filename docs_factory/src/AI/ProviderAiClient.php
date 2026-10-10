@@ -172,8 +172,21 @@ class ProviderAiClient extends AbstractAiClient
 
     private function postJsonWithModelFallback(string $path, array $payload): array
     {
+        // A batch run past its spending limit sends nothing. Not an account problem: the site-wide notice is not set.
+        if (AiSpendLedger::exhausted()) {
+            return [
+                'http_status' => 0,
+                'error' => AiSpendLedger::REFUSAL,
+                'request_id' => '',
+                'json' => null,
+                'model' => $this->model,
+                'account_problem' => '',
+                'spend_limit' => true,
+            ];
+        }
         $result = $this->postJsonTryingModels($path, $payload);
         $ok = $result['http_status'] >= 200 && $result['http_status'] < 300;
+        if ($ok) AiSpendLedger::record((string)($result['model'] ?? $this->model), is_array($result['json'] ?? null) ? $result['json'] : null);
         $result['account_problem'] = AiAccountStatus::observe(
             $ok,
             (int)$result['http_status'],

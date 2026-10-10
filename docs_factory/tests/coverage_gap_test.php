@@ -86,6 +86,30 @@ $check('subject-level settled finding', in_array('subject_act_searched_nothing_f
 $sub = $f[array_search('subject_act_searched_nothing_found', $codes, true)];
 $check('no further search offered', str_starts_with((string)$sub['repair'], 'No action.'), (string)$sub['repair']);
 $check('severity info', ($sub['severity'] ?? '') === 'info', (string)($sub['severity'] ?? ''));
+$check('does not claim the other act\'s rule applies', !str_contains((string)$sub['detail'], 'best answer'), (string)$sub['detail']);
+
+echo "case 8: searched and empty, but sections of that act on file are still unread for it -> not settled\n";
+$owed = ['sections' => ['condominium' => ['election/quorum' => 3]], 'parallels' => []];
+$f = sourceIntegrityCoverageGaps($jKey, $settled, true, $owed);
+$codes = array_column($f, 'code');
+$check('subject-level reading-owed finding', in_array('subject_act_reading_owed', $codes, true), implode(',', $codes));
+$sub = $f[array_search('subject_act_reading_owed', $codes, true)] ?? [];
+$check('says not settled and counts the readings', str_contains((string)($sub['detail'] ?? ''), 'Not settled yet: 3 section reading(s)'), (string)($sub['detail'] ?? ''));
+$check('points at the search, which reads them first', str_contains((string)($sub['repair'] ?? ''), 'New Search for Official Sources'), (string)($sub['repair'] ?? ''));
+
+echo "case 9: an unread text page owes every subject; a parallel comparison owes its own\n";
+$f = sourceIntegrityCoverageGaps($jKey, $settled, true, ['sections' => ['condominium' => ['*' => 1]], 'parallels' => []]);
+$check('whole-act reading counts for the subject', in_array('subject_act_reading_owed', array_column($f, 'code'), true), implode(',', array_column($f, 'code')));
+$f = sourceIntegrityCoverageGaps($jKey, $settled, true, ['sections' => [], 'parallels' => ['condominium' => ['election/quorum' => 1]]]);
+$sub = $f[array_search('subject_act_reading_owed', array_column($f, 'code'), true)] ?? [];
+$check('names the owed comparison', str_contains((string)($sub['detail'] ?? ''), '1 comparison(s) with a matching section'), (string)($sub['detail'] ?? ''));
+$check('the search is offered for the comparison', str_contains((string)($sub['repair'] ?? ''), 'compares the matching sections'), (string)($sub['repair'] ?? ''));
+
+echo "case 10: an act searched for every subject is not called settled while its reading is owed\n";
+$f = sourceIntegrityCoverageGaps($jKey, $done, true, ['sections' => ['condominium' => ['meetings/notice_requirement' => 2]], 'parallels' => []]);
+$check('still act_searched_nothing_found', ($f[0]['code'] ?? '') === 'act_searched_nothing_found', (string)($f[0]['code'] ?? ''));
+$check('not called settled', !str_contains((string)$f[0]['detail'], 'settled, not outstanding'), (string)$f[0]['detail']);
+$check('reading offered, not "No action"', !str_starts_with((string)$f[0]['repair'], 'No action.'), (string)$f[0]['repair']);
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

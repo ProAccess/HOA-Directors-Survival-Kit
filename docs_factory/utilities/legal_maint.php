@@ -115,6 +115,11 @@ function jsonExit(array $data, int $status = 200): never
         $problem = \HOAKit\AI\AiAccountStatus::current((float)($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true)));
         if ($problem !== null) $data['ai_account_problem'] = $problem;
     }
+    // A batch run's requests also say how much of its spending limit is used, so the page can pause it at the limit.
+    if (class_exists(\HOAKit\AI\AiSpendLedger::class)) {
+        $spend = \HOAKit\AI\AiSpendLedger::summary();
+        if ($spend !== null) $data['spend_ledger'] = $spend;
+    }
     http_response_code($status);
     echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
     exit;
@@ -4058,22 +4063,17 @@ function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKe
  */
 function estimateAiSpendUsd(int $inputTokens, int $outputTokens, int $webSearches, string $model = ''): float
 {
-    global $ai_cost_estimates;
+    // One estimate for the whole app: the batch spending limit (AiSpendLedger) must cost calls exactly as reports do.
+    return \HOAKit\AI\AiSpendLedger::estimateUsd($inputTokens, $outputTokens, $webSearches, $model);
+}
 
-    $config = is_array($ai_cost_estimates ?? null) ? $ai_cost_estimates : [];
-    $rates = is_array($config['default'] ?? null) ? $config['default'] : [];
-
-    $modelKey = strtolower(trim($model));
-    foreach ((array)($config['tiers'] ?? []) as $tier => $tierRates) {
-        if ($modelKey !== '' && is_array($tierRates) && str_contains($modelKey, strtolower((string)$tier))) {
-            $rates = $tierRates;
-            break;
-        }
-    }
-
-    return ($inputTokens / 1_000_000) * (float)($rates['per_million_input_usd'] ?? 0)
-        + ($outputTokens / 1_000_000) * (float)($rates['per_million_output_usd'] ?? 0)
-        + $webSearches * (float)($config['per_web_search_usd'] ?? 0);
+/**
+ * Whether this request belongs to a batch run that has reached its spending limit. Long loops check it beside their
+ * Cancel checks, so they stop cleanly: a refused AI call recorded as an answer would read as "nothing found".
+ */
+function aiSpendLimitReached(): bool
+{
+    return \HOAKit\AI\AiSpendLedger::exhausted();
 }
 
 /**
@@ -10736,7 +10736,8 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             }
         }
 
-        if ((function_exists('connection_aborted') && connection_aborted()) || checkRunCancelRequested($jKey, $layer)) {
+        // A batch run at its spending limit stops here too: drafting on would record a refused call as a placeholder draft.
+        if ((function_exists('connection_aborted') && connection_aborted()) || checkRunCancelRequested($jKey, $layer) || aiSpendLimitReached()) {
             $aborted = true;
             break;
         }
@@ -11832,6 +11833,9 @@ $params = array_merge($_GET, $_POST, $params);
 
 $action = $params['action'] ?? '';
 
+// A request made for a batch run counts its AI calls against that run's spending ledger (AiSpendLedger).
+\HOAKit\AI\AiSpendLedger::useScope((string)($params['spend_scope'] ?? ''));
+
 // The session file lock serializes every request from this browser, so one state's long run
 // would stall another's. Only listJurisdictions persists session data (ownJurisdiction()).
 if ($action !== 'listJurisdictions' && session_status() === PHP_SESSION_ACTIVE) {
@@ -11840,6 +11844,33 @@ if ($action !== 'listJurisdictions' && session_status() === PHP_SESSION_ACTIVE) 
 
 switch ($action) {
 
+    // ── BATCH SPENDING LIMIT ($max_batch_dollar_limit, config.php) ──────────
+
+    case 'openSpendLedger': {
+            requireLegalMaint();
+            $ledger = \HOAKit\AI\AiSpendLedger::open((float)($GLOBALS['max_batch_dollar_limit'] ?? 0), mb_substr(trim((string)($params['label'] ?? '')), 0, 200));
+            jsonExit(['ok' => true, 'ledger' => $ledger, 'step_usd' => (float)($GLOBALS['max_batch_dollar_limit'] ?? 0)]);
+        }
+
+    case 'getSpendLedger': {
+            requireLegalMaint();
+            $ledger = \HOAKit\AI\AiSpendLedger::get((string)($params['scope'] ?? ''));
+            jsonExit(['ok' => $ledger !== null, 'ledger' => $ledger, 'step_usd' => (float)($GLOBALS['max_batch_dollar_limit'] ?? 0)]);
+        }
+
+    // Continuing past the limit adds the amount the admin entered (the page offers the configured step as the default).
+    // A typo must not authorise a fortune, so one step is capped at BATCH_SPEND_STEP_MAX_USD.
+    case 'raiseSpendLedger': {
+            requireLegalMaint();
+            $scope = (string)($params['scope'] ?? '');
+            $add = (float)($params['add_usd'] ?? ($GLOBALS['max_batch_dollar_limit'] ?? 0));
+            if (!is_finite($add) || $add <= 0) jsonExit(['error' => 'Enter a dollar amount above zero.'], 400);
+            if ($add > BATCH_SPEND_STEP_MAX_USD) jsonExit(['error' => 'At most $' . number_format(BATCH_SPEND_STEP_MAX_USD) . ' can be added at a time. Enter a smaller amount; you will be asked again if the run reaches the new limit.'], 400);
+            $ledger = \HOAKit\AI\AiSpendLedger::raise($scope, round($add, 2));
+            if ($ledger === null) jsonExit(['error' => 'That run\'s spending record was not found.'], 404);
+            appendAuditLog('batchSpendLimitRaised', ['scope' => $scope, 'added_usd' => round($add, 2), 'limit_usd' => $ledger['limit_usd'], 'spent_usd' => $ledger['spent_usd']]);
+            jsonExit(['ok' => true, 'ledger' => $ledger, 'step_usd' => (float)($GLOBALS['max_batch_dollar_limit'] ?? 0)]);
+        }
     // ── READ ACTIONS (require legal_maint) ───────────────────────────────────
 
     case 'listJurisdictions':
@@ -15683,6 +15714,10 @@ switch ($action) {
                     if (sectionIndexOwesWork((array)($docIndex['documents'][$candidate['url']] ?? []), $topics, $docWanted)) $row['documents']++;
                 }
                 $totals['documents'] = ($totals['documents'] ?? 0) + $row['documents'];
+                // Matching sections of sibling acts owed a comparison, each one small AI check done before any search.
+                require_once __DIR__ . '/section_parallels.php';
+                $row['parallels'] = count(sectionParallelPlan($jKey, loadRulesJson($jKey, $layer), [], (array)($docIndex['parallels'] ?? [])));
+                $totals['parallels'] = ($totals['parallels'] ?? 0) + $row['parallels'];
                 $totals['searches_if_forced'] += count($topics) * count($passes);
                 $totals['skipped_covered'] += count($row['covered']);
                 $totals['skipped_answered'] += count($row['answered']);
@@ -15886,7 +15921,7 @@ switch ($action) {
                 // Reading stops for the rest of the run once its own spend reaches the ceiling; what is left stays owed for the next run.
                 if ($ingestSpentUsd < (float)$policy['document_read_run_budget_usd']) {
                     // Reading a large chapter takes minutes, so Stop is checked inside it, not only between subjects.
-                    documentIngestStopRequested(static fn(): bool => sourceDiscoveryCancelRequested($progressId) || (function_exists('connection_aborted') && connection_aborted()));
+                    documentIngestStopRequested(static fn(): bool => sourceDiscoveryCancelRequested($progressId) || (function_exists('connection_aborted') && connection_aborted()) || aiSpendLimitReached());
                     foreach (
                         documentIngestReadPending($client, $jKey, $layer, static function (string $activity) use ($reportDiscoveryProgress): void {
                             $reportDiscoveryProgress('Reading a document already on file before searching: ' . $activity);
@@ -15902,16 +15937,34 @@ switch ($action) {
                             $capsReached[] = ['jurisdiction' => (string)$jKey, 'limit' => 'sections_per_state', 'detail' => !empty($docReport['cap']) ? (string)$docReport['cap'] : ((int)$docReport['deferred'] . ' section(s) of a document were left unread because this run reached its limit of ' . (int)$policy['document_read_sections_per_state'] . ' section readings for one state.')];
                         }
                     }
+                    // The same provision in a sibling act (Pennsylvania's § 3311 / § 4311 / § 5311): a counterpart of a
+                    // source already on file not yet compared is owed, and one small check is far cheaper than a search
+                    // that often misses it. Shares the reading ceiling and Stop; what is not reached stays owed.
+                    require_once __DIR__ . '/section_parallels.php';
+                    if (sectionParallelGroups($jKey) && !documentIngestStopRequested() && $ingestSpentUsd < (float)$policy['document_read_run_budget_usd']) {
+                        $parallels = sectionParallelSweep($client, $jKey, $layer, [], static function (string $activity) use ($reportDiscoveryProgress): void {
+                            $reportDiscoveryProgress('Comparing a matching section of a sibling act already on file: ' . $activity);
+                        });
+                        $savedSources += count($parallels['admitted']);
+                        $spentInputTokens += (int)$parallels['usage']['input_tokens'];
+                        $spentOutputTokens += (int)$parallels['usage']['output_tokens'];
+                        $ingestSpentUsd += estimateAiSpendUsd((int)$parallels['usage']['input_tokens'], (int)$parallels['usage']['output_tokens'], 0, (string)$client->resolveEffectiveModel());
+                        if ($parallels['admitted']) {
+                            $reportDiscoveryProgress(count($parallels['admitted']) . ' matching section(s) of a sibling act admitted: ' . implode(', ', array_map(static fn(array $a): string => $a['citation'] . ' (' . $a['topic_key'] . ')', $parallels['admitted'])) . '.');
+                        }
+                    }
                     documentIngestStopRequested(null, true);
                 } else {
                     $capsReached[] = ['jurisdiction' => (string)$jKey, 'limit' => 'run_spending', 'detail' => 'Reading documents on file was skipped for this state because this run had already spent about $' . number_format($ingestSpentUsd, 2) . ' reading documents, which is its ceiling of $' . number_format((float)$policy['document_read_run_budget_usd'], 0) . '.'];
                 }
 
                 foreach ($topics as $topicIndex => $topic) {
-                    // Sources admitted so far are already saved, so stopping here loses no work.
+                    // Sources admitted so far are already saved, so stopping here loses no work. A batch run at its
+                    // spending limit stops the same way; its searches would only be refused and filed as failures.
                     if (
                         sourceDiscoveryCancelRequested($progressId) ||
-                        (function_exists('connection_aborted') && connection_aborted())
+                        (function_exists('connection_aborted') && connection_aborted()) ||
+                        aiSpendLimitReached()
                     ) {
                         $canceled = true;
                         break 2;

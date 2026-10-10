@@ -150,13 +150,16 @@ function sectionParallelPlan(string $jKey, array $rules, array $topicKeys, array
     }
 
     $out = [];
+    // Counterparts depend only on the citation, which recurs once per subject; computed once each.
+    $counterparts = [];
     foreach ($sources as $index => $source) {
         if ((string)($source['admission_status'] ?? '') !== 'admitted') continue;
         $citation = (string)($source['citation'] ?? '');
         foreach ((array)($source['topic_keys'] ?? []) as $topicKey) {
             $topicKey = (string)$topicKey;
             if ($topicKeys && !in_array($topicKey, $topicKeys, true)) continue;
-            foreach (sectionParallelCounterparts($jKey, $citation) as $twin) {
+            $counterparts[$citation] ??= sectionParallelCounterparts($jKey, $citation);
+            foreach ($counterparts[$citation] as $twin) {
                 if (isset($held[$topicKey][$twin['act']][$twin['token']])) continue;
                 $key = $topicKey . '|' . $twin['act'] . '|' . $twin['token'];
                 // Two records of one section (two printings, two subsections) owe one check.
@@ -261,7 +264,7 @@ function sectionParallelAdmittedBecause(array $source, string $topicKey): string
  */
 function sectionParallelSweep($client, string $jKey, string $layer, array $topicKeys = [], ?callable $progress = null, bool $apply = true): array
 {
-    $out = ['checked' => 0, 'admitted' => [], 'refused' => [], 'planned' => []];
+    $out = ['checked' => 0, 'admitted' => [], 'refused' => [], 'planned' => [], 'usage' => ['input_tokens' => 0, 'output_tokens' => 0], 'stopped' => ''];
     if (!sectionParallelGroups($jKey)) return $out;
     $rules = loadRulesJson($jKey, $layer);
     $ledger = (array)(sectionIndexLoad($jKey, $layer)['parallels'] ?? []);
@@ -272,7 +275,18 @@ function sectionParallelSweep($client, string $jKey, string $layer, array $topic
     $definitions = [];
     foreach (sourceDiscoveryTopicDefinitions() as $topic) $definitions[$topic['topic_key']] = $topic;
 
+    $failedInARow = 0;
     foreach ($plan as $n => $pair) {
+        // A search run's Stop is honoured between comparisons; what is left stays owed, since nothing is ledgered for it.
+        if (documentIngestStopRequested()) {
+            $out['stopped'] = 'stopped';
+            break;
+        }
+        // An unreachable AI service would fail every remaining comparison the same way.
+        if ($failedInARow >= 3) {
+            $out['stopped'] = 'ai_unavailable';
+            break;
+        }
         if (!isset($definitions[$pair['topic_key']])) continue;
         if ($progress) $progress('Checking ' . $pair['citation'] . ', the parallel of ' . $pair['from_token'] . ' (' . ($n + 1) . ' of ' . count($plan) . ')…');
         $from = sectionParallelSectionText($jKey, $pair['from_act'], $pair['from_token']);
@@ -293,7 +307,12 @@ function sectionParallelSweep($client, string $jKey, string $layer, array $topic
 
         $source = (array)($rules['sources'][$pair['from_index']] ?? []);
         $verdict = sectionParallelSameProvision($client, $definitions[$pair['topic_key']], $pair['from_citation'], $from['text'], sectionParallelAdmittedBecause($source, $pair['topic_key']), $pair['citation'], $to['text']);
-        if (!empty($verdict['failed'])) continue;
+        foreach (['input_tokens', 'output_tokens'] as $k) $out['usage'][$k] += (int)($verdict['usage'][$k] ?? 0);
+        if (!empty($verdict['failed'])) {
+            $failedInARow++;
+            continue;
+        }
+        $failedInARow = 0;
         $out['checked']++;
         $citation = $verdict['subsection'] !== '' ? (string)preg_replace('/(§\s*' . preg_quote($pair['token'], '/') . ')/u', '$1' . $verdict['subsection'], $pair['citation'], 1) : $pair['citation'];
         // A record of the twin kept for other subjects gains this one, rather than a second record of the section.

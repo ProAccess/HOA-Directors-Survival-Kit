@@ -1808,6 +1808,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                         <span class="text-muted"> — free, no AI, but the slowest of the three (roughly 30 seconds to 2 minutes per jurisdiction).</span>
                                     </label>
                                     <label class="d-block mb-0" style="cursor:pointer">
+                                        <input type="checkbox" id="estateCheckSearchFirst">
+                                        <strong>Search for official sources</strong>
+                                        <span class="text-muted"> — the same as clicking 'New Search for Official Sources' for each jurisdiction in turn, for the Topic/Subtopics selected above and with the two options below: reads the documents already on file, compares matching sections of sibling acts, then searches each subject still without a verified source, with the same skip rules. Runs whether or not a jurisdiction's sources are settled, so use it to recover or extend coverage; if the automatic fixes below are ticked, they then tidy what it adds. Paid; the figure below is the most it could search.</span>
+                                    </label>
+                                    <div class="ml-4 mb-1">
+                                        <label class="d-block mb-0" style="cursor:pointer">
+                                            <input type="checkbox" id="estateSearchFirstFillActs" disabled>
+                                            Also search each act with no source yet
+                                            <span class="text-muted"> — for a subject another act already covers, also look in the others (as in the search setup).</span>
+                                        </label>
+                                        <label class="d-block mb-0" style="cursor:pointer">
+                                            <input type="checkbox" id="estateSearchFirstForce" disabled>
+                                            Also re-search subjects already covered or searched in the last 30 days
+                                            <span class="text-muted"> — as the search setup's re-search option. The costliest choice; for replacing sources you deleted.</span>
+                                        </label>
+                                    </div>
+                                    <label class="d-block mb-0" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckAutoFixes">
                                         <strong>Also run the automatic fixes from each jurisdiction's 'Check Source Health': confirm acts, rebuild links, split and narrow sources, and repair flagged ones</strong>
                                         <span class="text-muted"> — the same automatic steps the Jurisdiction Sources tab's 'Check Source Health' runs. Uses AI: one search per jurisdiction whose acts are not yet confirmed, small AI checks for each source to split or narrow, and a search for each flagged subject never searched before. Each step runs once and is not repeated for unchanged sources. If the AI service refuses requests, the run stops and says why.</span>
@@ -1815,7 +1832,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                                     <label class="d-block mb-0 mt-1 ml-3" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchMissing">
                                         <strong>Then search for missing sources</strong>
-                                        <span class="text-muted"> — once a jurisdiction's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' for that jurisdiction, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems.</span>
+                                        <span class="text-muted"> — once a jurisdiction's sources are settled (nothing left to split, merge or look at, and its acts confirmed), runs 'New Search for Official Sources' for that jurisdiction, with the same skip rules, then checks the new sources once more. Results appear in the usual search results for review. The largest spend of these options: leave it off until the checks stop turning up new problems. Not repeated for a jurisdiction 'Search for official sources' above already searched in this run.</span>
                                     </label>
                                     <label class="d-block mb-0 ml-5" style="cursor:pointer">
                                         <input type="checkbox" id="estateCheckSearchFillActs" disabled>
@@ -3154,6 +3171,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         const CURRENT_USER_STATE_ABBR = <?php echo json_encode($current_user_state_abbr); ?>;
         const DEP_PATH_ROOTS = <?php echo json_encode($depPathRoots, JSON_UNESCAPED_SLASHES); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT = <?php echo json_encode((float)($legal_check_auto_apply['min_confidence_default'] ?? 0.7)); ?>;
+        // Spending limit for one batch run (config.php), shown in its estimate; the server enforces it.
+        const MAX_BATCH_DOLLAR_LIMIT = <?php echo json_encode((float)($max_batch_dollar_limit ?? 0)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_default'] ?? 2000)); ?>;
         const LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_LIMIT = <?php echo json_encode((int)($legal_check_auto_apply['max_change_chars_limit'] ?? 5000)); ?>;
         const SOURCE_TOPIC_MIN_CONFIDENCE = <?php echo json_encode(SOURCE_TOPIC_MIN_CONFIDENCE); ?>;
@@ -3184,6 +3203,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = Object.assign({
                 action
             }, params);
+            // While a batch run is going, every request is counted against its spending limit (AiSpendLedger).
+            if (_spendScope && body.spend_scope === undefined) body.spend_scope = _spendScope;
             const lockedHere = _runLockKeysFor(action, params);
             if (lockedHere.length) _runLockLocalStart(lockedHere, action);
             let resp;
@@ -3216,6 +3237,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 throw new Error('Bad JSON from server: ' + text.substring(0, 200));
             }
             _aiAccountNote(data);
+            _spendLedgerNote(data);
             if (data && data.code === 'jurisdiction_locked') _refreshRunLocks();
             if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
             return data;
@@ -3412,6 +3434,23 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
         // Set when a request in progress was refused for an account reason; automatic steps stop on it.
         let _aiAccountBlocked = false;
+
+        // The spending ledger of the batch run in progress ('' when none); call() sends it with every request.
+        let _spendScope = '';
+
+        // Every response to a batch request reports the run's spending. At the limit the run pauses at the end of the
+        // step in hand (the server has already stopped that step's AI work) and then asks whether to continue.
+        function _spendLedgerNote(data) {
+            const s = data && data.spend_ledger;
+            if (!s || typeof _estateHealthRun === 'undefined' || !_estateHealthRun || !_estateHealthRun.running) return;
+            if (s.scope !== _estateHealthRun.spendScope) return;
+            _estateHealthRun.spend = s;
+            if (s.reached && !_estateHealthRun.spendLimitHit) {
+                _estateHealthRun.spendLimitHit = true;
+                _estateHealthRun.pauseRequested = true;
+            }
+            _estateHealthRenderEstimate();
+        }
 
         // True while something long is working: a group run, a source search, topic drafting, or a check.
         function _longRunActive() {
@@ -7168,7 +7207,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 (fullCheckRunning ? '<i class="fa fa-spinner fa-spin verify-spinner"></i> <span class="lp-full-check-step">' + escapeHtml(fullCheckStepLabel) + '</span>' : '<i class="fas fa-briefcase-medical"></i> Check Source Health') + '</button>' +
                 (!fullCheckRunning ? '<span style="font-size:0.82em">' + (sources.length === 0 ?
                         '<span class="text-muted" title="No sources are on file for this jurisdiction yet, so health cannot be assessed. This is not the same as Healthy."><strong>&ndash;</strong> Nothing to check yet</span>' :
-                        integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred) :
+                        integrityResult ? _srcHealthBadge(integrityActionable === 0, integrityDeferred, Number(integrityCounts.changed || 0)) :
                         (rules.integrity_last_check && rules.integrity_last_check.checked_at ?
                             _srcHealthBadge(!!rules.integrity_last_check.healthy) :
                             '<span class="text-muted">not checked yet</span>')) +
@@ -10157,11 +10196,17 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         // Three states, not two: "nothing wrong", "something wrong you can act on", and
         // "something unresolved with no step available". Collapsing the third into either of
         // the others either nags about the unfixable or claims soundness that is not there.
-        function _srcHealthBadge(healthy, unresolved = 0) {
+        // A change in cited text is none of these: nothing on file is wrong, but a person still has to look, so
+        // "Healthy" alone would read as "nothing to do".
+        function _srcHealthBadge(healthy, unresolved = 0, textChanges = 0) {
             if (!healthy) return '<span class="text-danger"><strong>&#10007;</strong> Not Healthy</span>';
             if (unresolved > 0) {
                 return '<span class="text-warning" title="' + unresolved + ' finding(s) are still unresolved, but no automated step is available for them right now. Open Details to see them.">' +
                     '<strong>!</strong> ' + unresolved + ' unresolved</span>';
+            }
+            if (textChanges > 0) {
+                return '<span class="text-success" title="Nothing on file is wrong, but the recorded wording of ' + textChanges + ' cited section(s) changed. Open Details to compare both readings and check the guidance still holds.">' +
+                    '<strong>&#10003;</strong> Sources healthy</span> <span class="text-info">\u00b7 ' + textChanges + ' text change' + (textChanges === 1 ? '' : 's') + ' to review</span>';
             }
             return '<span class="text-success"><strong>&#10003;</strong> Healthy</span>';
         }
@@ -10448,7 +10493,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                             '<strong class="text-success">\u2713 No problems found in the saved sources.</strong> '))) +
                 ((counts.blocking || 0) > 0 ? '<span class="text-danger">' + counts.blocking + ' should not be relied on yet.</span> ' : '') +
                 ((counts.review || 0) > 0 ? '<span class="text-warning">' + counts.review + ' need a look.</span> ' : '') +
-                ((counts.changed || 0) > 0 ? '<span class="text-info">' + counts.changed + ' law change(s) to confirm.</span> ' : '') +
+                ((counts.changed || 0) > 0 ? '<span class="text-info">' + counts.changed + ' change(s) in cited text to review.</span> ' : '') +
                 ((counts.info || 0) > 0 ? '<span class="text-muted">' + counts.info + ' noted for information.</span>' : '') +
                 '</div>' + rejectedHtml + _srcAutoSettleHtml(result);
 
@@ -11344,7 +11389,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     if (settled || real) {
                         done.push('<div><strong>Changed sections compared.</strong> ' +
                             (settled ? settled + ' differed only in how the page was read (a shorter or longer passage, reordered paragraphs, or a page footer), so the new reading was kept as the baseline. ' : '') +
-                            (real ? real + ' may be a real change in the law and ' + (real === 1 ? 'is' : 'are') + ' listed below with what changed, for you to confirm.' : '') +
+                            (real ? real + ' may be a real change in the law and ' + (real === 1 ? 'is' : 'are') + ' listed below with what changed, for you to review.' : '') +
                             '</div>');
                     }
                     if (Number(r.failed || 0) > 0) {
@@ -13963,6 +14008,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         }
 
         let _sourceDiscoveryActiveProgressId = '';
+        // Who started the search in progress ('panel' or 'batch'), so the one refused can say what it is waiting for.
+        let _sourceSearchOwner = '';
         let _sourceDiscoveryStopRequested = false;
 
         async function _stopSourceDiscovery() {
@@ -14002,7 +14049,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     fraction: processed / total
                 } :
                 (reading ? {
-                    text: reading[1] + ' of ' + reading[2] + ' sections of a document on file',
+                    text: reading[1] + ' of ' + reading[2] + (/matching section/i.test(activity) ? ' matching sections compared' : ' sections of a document on file'),
                     fraction: Number(reading[1]) / Number(reading[2])
                 } : null);
             const parseRetries = Number(progress && progress.parse_retries || 0);
@@ -14299,8 +14346,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const rows = r.jurisdictions || [];
             const t = r.totals || {};
             const searches = Number(t.searches || 0);
+            const docs = Number(t.documents || 0);
+            const parallels = Number(t.parallels || 0);
+            // Done first, before any search, and far cheaper than one.
+            const firstParts = [];
+            if (docs) firstParts.push('read ' + docs + ' document(s) already on file that still owe a reading');
+            if (parallels) firstParts.push('compare ' + parallels + ' matching section(s) of sibling acts (one small AI check each)');
             let html = '<div class="border rounded px-2 py-1" style="background:#f8f9fb">' +
-                '<div><strong>' + (searches ? 'This search would make about ' + searches + ' paid search(es).' : 'Nothing to search: every selected subject is already covered or answered.') + '</strong>' +
+                '<div><strong>' + (searches ? 'This search would make about ' + searches + ' paid search(es).' : (firstParts.length ? 'No new searches needed.' : 'Nothing to search: every selected subject is already covered or answered.')) + '</strong>' +
+                (firstParts.length ? ' First it would ' + escapeHtml(firstParts.join(' and ')) + '.' : '') +
                 (!force && Number(t.searches_if_forced || 0) > searches ?
                     ' <span class="text-muted">Ticking "Also re-search" would raise it to about ' + Number(t.searches_if_forced) + '.</span>' : '') +
                 (Number(t.searches_if_fill || 0) > 0 ?
@@ -14427,9 +14481,38 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 checks: run.checks,
                 index: run.index,
                 total: run.jurisdictions.length,
+                // Resuming continues the same spending record, so the limit covers the whole run, not each sitting.
+                spendScope: run.spendScope || '',
                 savedAt: new Date().toISOString(),
             };
             _estateHealthSaveRegistry(_estateHealthStorageKey(), registry);
+        }
+
+        // Asks how much more a batch run at its spending limit may spend, offering the configured amount; the admin may
+        // type another. True once the server has raised the limit; false (Cancel) leaves the run paused.
+        async function _askSpendExtension(scope, spent, limit, step, where) {
+            let offer = String(Math.round(Number(step) || MAX_BATCH_DOLLAR_LIMIT || 200));
+            for (;;) {
+                const answer = prompt('This batch run has spent about $' + Number(spent).toFixed(2) + ', reaching its spending limit of $' +
+                    Number(limit).toFixed(2) + ' (an estimate, not a bill).\n\n' + where + ' Everything found so far is kept.\n\n' +
+                    'How many more dollars may it spend? Change the amount if you like.\nCancel leaves the run paused; \'Resume\' asks again.', offer);
+                if (answer === null) return false;
+                const add = Number(String(answer).replace(/[$,\s]/g, ''));
+                if (!isFinite(add) || add <= 0) {
+                    alert('Enter a dollar amount above zero, such as ' + offer + '.');
+                    continue;
+                }
+                try {
+                    await call('raiseSpendLedger', {
+                        scope,
+                        add_usd: add
+                    });
+                    return true;
+                } catch (e) {
+                    alert(e && e.message ? e.message : String(e));
+                    offer = String(answer);
+                }
+            }
         }
 
         function _estateHealthClearProgress(jurisdictions, layer) {
@@ -14552,17 +14635,20 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const does = [
                     c.links && 'screening source pages',
                     c.relevance && 'verifying source relevance',
+                    c.searchFirst && 'searching for official sources',
                     c.autoFixes && 'checking sources and doing the automatic steps',
                     (c.autoFixes && c.searchMissing) && 'searching for missing sources',
                     c.generateTopics && ((c.topicsFresh ? 'redrafting ' : 'drafting ') + (c.topicsOnlyMissing === false || (c.topicsOnlyMissing === undefined && c.topicsFresh) ? 'every' : 'missing or out-of-date') + ' Adaptive Topics'),
                     c.acceptDrafts && 'accepting qualifying drafts',
                     c.writeAccepted && 'writing accepted topics to file',
                 ].filter(Boolean);
-                const paid = !!(c.autoFixes || c.generateTopics);
+                const paid = !!(c.searchFirst || c.autoFixes || c.generateTopics);
+                const spentNote = paid && active.spend ? ' <i class="fa fa-coins ml-1"></i> Spent so far: about $' + Number(active.spend.spent_usd || 0).toFixed(2) +
+                    (Number(active.spend.limit_usd || 0) > 0 ? ' of its $' + Number(active.spend.limit_usd).toFixed(0) + ' limit' : '') + '.' : '';
                 wrap.innerHTML = '<span style="color:#6c757d"><i class="fa fa-calculator"></i> ' + active.jurisdictions.length + ' jurisdiction' +
                     (active.jurisdictions.length === 1 ? '' : 's') + ' \u2014 this run: ' + escapeHtml(does.join(', ')) + '. ' +
-                    (paid ? '<i class="fa fa-coins ml-1"></i> Includes paid AI work. Jurisdictions whose sources are not settled are skipped for searching and drafting.' :
-                        '<i class="fa fa-shield-alt ml-1"></i> No AI used.') +
+                    (paid ? '<i class="fa fa-coins ml-1"></i> Includes paid AI work.' + ((c.autoFixes && c.searchMissing) || c.generateTopics ? ' Jurisdictions whose sources are not settled are skipped for ' + [(c.autoFixes && c.searchMissing) && 'the settled-state search', c.generateTopics && 'drafting'].filter(Boolean).join(' and ') + '.' : '') :
+                        '<i class="fa fa-shield-alt ml-1"></i> No AI used.') + spentNote +
                     ' You can pause or stop partway and keep what was found.</span>';
                 return;
             }
@@ -14575,9 +14661,19 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const mins = Math.max(1, Math.round(seconds / 60));
             const heavy = seconds > 600;
             let costText = '. <i class="fa fa-shield-alt ml-1"></i> No AI used — all three checks are free.';
+            if (document.getElementById('estateCheckSearchFirst')?.checked) {
+                const w = _estateAutoFixWork({
+                    searching: true,
+                    fill: !!document.getElementById('estateSearchFirstFillActs')?.checked
+                });
+                const force = !!document.getElementById('estateSearchFirstForce')?.checked;
+                costText = '. <i class="fa fa-coins ml-1"></i> Search for official sources: reads documents on file and compares matching sections first (small AI checks), then ' +
+                    (force ? 're-searches every selected subject in each act (the most it costs)' : 'up to <strong>' + w.missingSearches + '</strong> search' + (w.missingSearches === 1 ? '' : 'es') + ' across all subjects (fewer when Topic/Subtopics are narrowed)') +
+                    (w.unknown ? '; ' + w.unknown + ' jurisdiction' + (w.unknown === 1 ? '' : 's') + ' not yet counted' : '') + '.';
+            }
             if (document.getElementById('estateCheckAutoFixes')?.checked) {
                 const w = _estateAutoFixWork();
-                costText = '. <i class="fa fa-coins ml-1"></i> Automatic steps use AI: <strong>' + w.actSearches + '</strong> act search' + (w.actSearches === 1 ? '' : 'es') +
+                costText = (costText.includes('fa-coins') ? costText + ' ' : '. ') + '<i class="fa fa-coins ml-1"></i> Automatic steps use AI: <strong>' + w.actSearches + '</strong> act search' + (w.actSearches === 1 ? '' : 'es') +
                     ', <strong>' + w.toSplit + '</strong> source' + (w.toSplit === 1 ? '' : 's') + ' to split or narrow (small AI checks each)' +
                     ' and up to <strong>' + w.repairSearches + '</strong> repair search' + (w.repairSearches === 1 ? '' : 'es') +
                     (document.getElementById('estateCheckSearchMissing')?.checked ?
@@ -14587,6 +14683,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (document.getElementById('estateCheckGenerateTopics')?.checked) {
                 const t = _estateTopicsToGenerate();
                 costText += ' <i class="fa fa-coins ml-1"></i> Then drafting up to <strong>' + t + '</strong> Adaptive Topic' + (t === 1 ? '' : 's') + ' with AI, only in jurisdictions whose sources are settled.';
+            }
+            if (costText.includes('fa-coins') && MAX_BATCH_DOLLAR_LIMIT > 0) {
+                costText += ' Spending limit for the run: about <strong>$' + MAX_BATCH_DOLLAR_LIMIT.toFixed(0) + '</strong> (config.php); at the limit it pauses and asks how much more to allow.';
             }
             wrap.innerHTML = '<span style="' + (heavy ? 'color:#725b00;font-weight:600' : 'color:#6c757d') + '">' +
                 '<i class="fa fa-calculator"></i> ' + jCount + ' jurisdiction' + (jCount === 1 ? '' : 's') +
@@ -14638,19 +14737,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             });
         }
 
-        // New Search for Official Sources for one settled state, then one more check of what it added.
-        async function _estateSearchMissing(run, jKey, i, total, statusEl) {
-            const progressId = 'bs_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-            run.searchProgressId = progressId;
-            _estateBeginAction(run, 'search');
-            const label = 'Searching official sites for subjects with no source';
+        // One state's search, through the shared routine the search setup's button uses (_sourceSearchRun). With no
+        // opts it is the settled-state step ('Then search for missing sources'): every subject, the batch's fill option,
+        // then the automatic fixes. opts mirror the search setup instead ('Search for official sources'): its topics and
+        // both of its options, and paid fixes only when that option is ticked, as the button does.
+        async function _estateSearchMissing(run, jKey, i, total, statusEl, opts = null) {
+            const asButton = !!opts;
+            _estateBeginAction(run, asButton ? 'searchFirst' : 'search');
+            const label = asButton ? 'Searching for official sources' : 'Searching official sites for subjects with no source';
             if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml(label + '\u2026', i / total);
-            const poll = setInterval(async () => {
-                try {
-                    const p = ((await call('getSourceDiscoveryProgress', {
-                        progress_id: progressId
-                    })) || {}).progress || {};
-                    if (run.searchProgressId !== progressId || !statusEl || !p.total) return;
+            const outcome = await _sourceSearchRun({
+                owner: 'batch',
+                layer: run.layer,
+                jurisdictions: [jKey],
+                topics: asButton ? (opts.topics || []) : [],
+                force: asButton && !!opts.force,
+                fill: asButton ? !!opts.fill : !!run.checks.searchFillActs,
+                strict: asButton,
+                // The batch's own results, carried across states, so the panel shows every state searched so far.
+                mergeInto: run.searchResults,
+                resultJurisdictions: run.searchedJurisdictions.includes(jKey) ? run.searchedJurisdictions : run.searchedJurisdictions.concat([jKey]),
+                // The settled-state step runs the fixes itself; the button-like step is followed by the batch's own
+                // automatic-fixes step when that is ticked, so running them here too would do them twice.
+                autoFixes: !asButton,
+                onStart: progressId => {
+                    run.searchProgressId = progressId;
+                },
+                onProgress: p => {
+                    if (run.searchProgressId === '' || !statusEl) return;
+                    // Reading documents and comparing sections comes before the first subject, with no subject count yet.
+                    if (!p.total) {
+                        if (p.activity) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(String(p.activity)), i / total);
+                        return;
+                    }
                     run.actionFraction = Number(p.processed || 0) / Number(p.total);
                     run.itemText = Number(p.processed || 0) + ' of ' + Number(p.total) + ' subjects';
                     const found = Number(p.saved_so_far || 0);
@@ -14659,39 +14778,24 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         ' \u00b7 <strong>' + found + ' subject' + (found === 1 ? '' : 's') + ' newly covered</strong>' +
                         (p.sources_on_file !== undefined ? ' (' + Number(p.sources_on_file) + ' source' + (Number(p.sources_on_file) === 1 ? '' : 's') + ' on file)' : '') +
                         (p.approx_cost ? ' <span class="text-muted">\u00b7 ' + escapeHtml(String(p.approx_cost)) + ' so far</span>' : '') + '\u2026', i / total);
-                } catch (_) {}
-            }, 1500);
-            let data;
-            try {
-                data = await call('runAiSourceDiscovery', {
-                    layer: run.layer,
-                    jurisdictions: [jKey],
-                    topic_keys: [],
-                    progress_id: progressId,
-                    force_research: false,
-                    fill_missing_acts: !!run.checks.searchFillActs,
-                });
-            } finally {
-                clearInterval(poll);
-                run.searchProgressId = '';
-            }
-
-            const s = data.summary || {};
-            if (!Number(data.processed || 0)) return 'nothing left to search';
-            run.searchResults = _mergeDiscoveryResults(run.searchResults, data);
+                },
+                onChecking: () => {
+                    if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Checking the new sources\u2026', i / total);
+                },
+            });
+            run.searchProgressId = '';
+            if (outcome.busy) return 'search not run: ' + outcome.busy;
+            run.searchedThisRun = run.searchedThisRun || {};
+            run.searchedThisRun[jKey] = true;
+            if (!outcome.didWork) return 'nothing left to search';
+            run.searchResults = outcome.results;
             if (!run.searchedJurisdictions.includes(jKey)) run.searchedJurisdictions.push(jKey);
-            _renderSourceDiscoveryResults(run.searchResults);
-            // Saved after every state, so a reload or Stop cannot lose results already paid for.
-            await _saveSourceDiscoveryResult(run.searchResults, run.searchedJurisdictions, []);
 
-            // New sources can be filed under several subjects, so they get one check, not a loop. A source read from a
-            // document already on file is saved without counting as 'admitted', so the saved total decides.
-            if (!_aiAccountBlocked && (Number(s.admitted || 0) > 0 || Number(data.sources_saved || 0) > 0)) {
-                if (statusEl) statusEl.innerHTML = _estateHealthStatusHtml('Checking the new sources\u2026', i / total);
-                await _runSourceIntegrityCheck(jKey);
-                await _srcRunAutomaticFixes(jKey);
-            }
+            const data = outcome.data;
+            const s = data.summary || {};
             return 'searched ' + Number(data.processed || 0) + ': ' + Number(s.admitted || 0) + ' added, ' + Number(s.needs_review || 0) + ' to review' +
+                (outcome.saved > Number(s.admitted || 0) ? ', ' + (outcome.saved - Number(s.admitted || 0)) + ' more from documents on file' : '') +
+                (outcome.health.needsLook ? ', ' + outcome.health.needsLook + ' item(s) in the records check need a look' : '') +
                 (String(data.run_status || '') === 'canceled' ? ' (stopped partway)' : '');
         }
 
@@ -14725,7 +14829,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 } else if (next.key === 'screen' && checks.links) {
                     await _screenUnscreenedPages(jKey, next.indexes || []);
                     did.push('screened the remaining pages');
-                } else if (next.key === 'search' && checks.autoFixes && checks.searchMissing && !tried.search) {
+                } else if (next.key === 'search' && checks.autoFixes && checks.searchMissing && !tried.search && !(run.searchedThisRun || {})[jKey]) {
                     tried.search = true;
                     did.push('then ' + await _estateSearchMissing(run, jKey, i, total, statusEl));
                 } else if (writes && checks.writeAccepted) {
@@ -14852,6 +14956,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 integrity: !!document.getElementById('estateCheckIntegrity')?.checked,
                 links: !!document.getElementById('estateCheckLinks')?.checked,
                 relevance: !!document.getElementById('estateCheckRelevance')?.checked,
+                searchFirst: !!document.getElementById('estateCheckSearchFirst')?.checked,
+                searchFirstFill: !!document.getElementById('estateSearchFirstFillActs')?.checked,
+                searchFirstForce: !!document.getElementById('estateSearchFirstForce')?.checked,
+                // Taken at the start, as the search setup's own button does, so changing the selection mid-run changes nothing.
+                searchTopics: _discoverySelection.topics.slice(),
                 autoFixes: !!document.getElementById('estateCheckAutoFixes')?.checked,
                 searchMissing: !!document.getElementById('estateCheckSearchMissing')?.checked,
                 searchFillActs: !!document.getElementById('estateCheckSearchFillActs')?.checked,
@@ -14863,9 +14972,39 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 acceptMinConf: parseFloat(document.getElementById('estateAcceptMinConf')?.value) || LEGAL_CHECK_AUTO_APPLY_MIN_CONFIDENCE_DEFAULT,
                 acceptMaxDelta: parseInt(document.getElementById('estateAcceptMaxDelta')?.value, 10) || LEGAL_CHECK_AUTO_APPLY_MAX_CHANGE_CHARS_DEFAULT,
             });
-            if (!checks.integrity && !checks.links && !checks.relevance && !checks.autoFixes && !checks.generateTopics && !checks.acceptDrafts && !checks.writeAccepted) {
+            if (!checks.integrity && !checks.links && !checks.relevance && !checks.searchFirst && !checks.autoFixes && !checks.generateTopics && !checks.acceptDrafts && !checks.writeAccepted) {
                 alert('Choose at least one check to run.');
                 return;
+            }
+
+            // Every AI call of a run with paid steps counts against one spending limit (config.php $max_batch_dollar_limit).
+            // A resumed run keeps its record, so the limit covers the whole run; one already at it asks for more first.
+            let spendScope = '';
+            if (checks.searchFirst || checks.autoFixes || checks.generateTopics) {
+                let held = null;
+                if (resume && resume.spendScope) {
+                    try {
+                        held = await call('getSpendLedger', {
+                            scope: resume.spendScope
+                        });
+                    } catch (_) {}
+                }
+                if (held && held.ok && held.ledger) {
+                    const l = held.ledger;
+                    if (Number(l.limit_usd) > 0 && Number(l.spent_usd) >= Number(l.limit_usd) &&
+                        !await _askSpendExtension(l.scope, l.spent_usd, l.limit_usd, held.step_usd, 'It is paused at jurisdiction ' + (resume.index + 1) + ' of ' + resume.jurisdictions.length + '.')) return;
+                    spendScope = l.scope;
+                } else {
+                    try {
+                        spendScope = String(((await call('openSpendLedger', {
+                            label: (options.origin || 'Process Selected Jurisdictions') + ': ' + jurisdictions.join(', ')
+                        })) || {}).ledger?.scope || '');
+                    } catch (e) {
+                        alert('The run could not start its spending record, so it was not started: ' + (e && e.message ? e.message : String(e)));
+                        return;
+                    }
+                }
+                if (_estateHealthRun && _estateHealthRun.running) return;
             }
 
             const run = {
@@ -14878,6 +15017,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 stopped: false,
                 controller: new AbortController(),
                 searchProgressId: '',
+                spendScope,
+                spend: null,
+                spendLimitHit: false,
                 searchResults: null,
                 searchedJurisdictions: [],
                 synthesisJKey: '',
@@ -14892,6 +15034,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     (checks.integrity && !checks.autoFixes) ? ['integrity', 'Structural check'] : null,
                     checks.links ? ['links', 'Screening source pages'] : null,
                     checks.relevance ? ['relevance', 'Verifying source relevance'] : null,
+                    checks.searchFirst ? ['searchFirst', 'Searching for official sources'] : null,
                     checks.autoFixes ? ['autoFixes', 'Checking sources and automatic steps'] : null,
                     (checks.autoFixes && checks.searchMissing) ? ['search', 'Searching for missing sources'] : null,
                     checks.generateTopics ? ['topics', 'Drafting Adaptive Topics'] : null,
@@ -14900,6 +15043,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 ].filter(Boolean),
             };
             _estateHealthRun = run;
+            _spendScope = run.spendScope;
             _reviewSyncSelectionUi();
             _estateHealthRenderEstimate();
 
@@ -15066,6 +15210,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         parts.push('relevance checked (' + (r.record_count || 0) + ' record(s))');
                     }
 
+                    // The search setup's button, run for this state: before the automatic fixes, so they tidy what it adds.
+                    if (checks.searchFirst && !_aiAccountBlocked && !run.pauseRequested) {
+                        parts.push(await _estateSearchMissing(run, jKey, i, total, statusEl, {
+                            topics: checks.searchTopics || [],
+                            fill: !!checks.searchFirstFill,
+                            force: !!checks.searchFirstForce,
+                        }));
+                        if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
+                    }
+
                     if (checks.autoFixes && !run.pauseRequested) {
                         _estateBeginAction(run, 'autoFixes');
                         if (statusEl) {
@@ -15095,7 +15249,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         if (_aiAccountBlocked) parts.push('stopped: the AI service refused requests');
                     }
 
-                    if (checks.autoFixes && checks.searchMissing && !_aiAccountBlocked && !run.pauseRequested) {
+                    if (checks.autoFixes && checks.searchMissing && !_aiAccountBlocked && !run.pauseRequested && !(run.searchedThisRun || {})[jKey]) {
                         const blocker = String((((_srcAccordionState[jKey] || {}).integrityResult) || {}).search_blocker || '');
                         if (blocker) {
                             parts.push('search not run yet: ' + blocker);
@@ -15163,7 +15317,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: jKey
                 }]);
 
-                run.index = i + 1;
+                // A state the spending limit interrupted is done again from its start when the run continues.
+                run.index = run.spendLimitHit ? i : i + 1;
                 // Every later state would fail the same way; Resume continues from here once the account works.
                 if ((checks.autoFixes || checks.generateTopics) && _aiAccountBlocked) {
                     run.stoppedForAccount = true;
@@ -15173,6 +15328,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const finishedAll = run.index >= total && !run.pauseRequested && !run.stoppedForAccount;
             run.running = false;
+            _spendScope = '';
             _estateHealthRenderEstimate();
             _reviewSyncSelectionUi();
             if (run.searchedJurisdictions.length) {
@@ -15186,9 +15342,12 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (pauseBtn) pauseBtn.style.display = 'none';
             if (stopBtn) stopBtn.style.display = 'none';
             if (statusEl) {
+                const spent = run.spend ? Number(run.spend.spent_usd || 0) : 0;
                 statusEl.innerHTML = finishedAll ? '' : (run.stoppedForAccount ?
                     ('<span class="text-danger"><i class="fa fa-exclamation-triangle"></i> Stopped after ' + run.index + ' of ' + total + ' because the AI service refused requests. See the notice at the top of the page; once the account works again, \'Resume\' to continue.</span>') :
-                    ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. \'Resume\' to continue.</span>'));
+                    (run.spendLimitHit && !run.stopped ?
+                        ('<span class="text-warning"><i class="fa fa-coins"></i> Paused at jurisdiction ' + (run.index + 1) + ' of ' + total + ': this run reached its spending limit (about $' + spent.toFixed(2) + ' of $' + Number(run.spend.limit_usd || 0).toFixed(2) + '). Everything found so far is kept. \'Resume\' asks how much more it may spend.</span>') :
+                        ('<span class="text-warning"><i class="fa fa-pause-circle"></i> Stopped after ' + run.index + ' of ' + total + '. \'Resume\' to continue.</span>')));
             }
             if (finishedAll) {
                 _estateHealthClearProgress(jurisdictions, layer);
@@ -15211,6 +15370,18 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     jurisdiction: j
                 })));
                 logEl.insertAdjacentHTML('afterbegin', _estateNextStepsSummaryHtml(done));
+            }
+            // Asked last, once the page shows where the run stopped. 'Continue' resumes the saved run under the same
+            // spending record, with its limit raised by the amount entered.
+            if (run.spendLimitHit && !run.stopped && run.spend) {
+                const saved = _estateHealthLoadSavedProgress(jurisdictions, layer);
+                if (saved && await _askSpendExtension(run.spendScope, run.spend.spent_usd, run.spend.limit_usd, MAX_BATCH_DOLLAR_LIMIT,
+                        'It paused at jurisdiction ' + (run.index + 1) + ' of ' + total + ' (' + jurisdictions[run.index] + '), which it will start again.')) {
+                    await _runEstateSourceChecks({
+                        origin: 'Continue after the spending limit',
+                        resumeFrom: saved
+                    });
+                }
             }
         }
 
@@ -15581,7 +15752,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }));
             document.getElementById('btnEstateHealthPause')?.addEventListener('click', _pauseEstateHealthRun);
             document.getElementById('btnEstateHealthStop')?.addEventListener('click', _stopEstateHealthRun);
-            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics', 'estateCheckAcceptDrafts', 'estateCheckWriteAccepted'].forEach(id => {
+            ['estateCheckIntegrity', 'estateCheckLinks', 'estateCheckRelevance', 'estateCheckSearchFirst', 'estateSearchFirstFillActs', 'estateSearchFirstForce', 'estateCheckAutoFixes', 'estateCheckSearchMissing', 'estateCheckSearchFillActs', 'estateCheckGenerateTopics', 'estateCheckAcceptDrafts', 'estateCheckWriteAccepted'].forEach(id => {
                 document.getElementById(id)?.addEventListener('change', _estateHealthRenderEstimate);
             });
             // The limits apply only while the option is ticked.
@@ -15627,6 +15798,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 _estateHealthRenderEstimate();
             });
             syncSearchBoxes();
+            // The search's own options apply only while it is ticked.
+            const searchFirstBox = document.getElementById('estateCheckSearchFirst');
+            const searchFirstOptions = ['estateSearchFirstFillActs', 'estateSearchFirstForce'].map(id => document.getElementById(id));
+            const syncSearchFirstOptions = () => searchFirstOptions.forEach(el => {
+                if (!el) return;
+                el.disabled = !(searchFirstBox && searchFirstBox.checked);
+                if (el.disabled) el.checked = false;
+            });
+            searchFirstBox?.addEventListener('change', syncSearchFirstOptions);
+            syncSearchFirstOptions();
             _estateHealthRenderEstimate();
             _estateHealthShowResumeBanner();
         }
@@ -15636,12 +15817,132 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             btnFindProposedSources.addEventListener('click', () => _runSourceDiscoverySearch());
         }
 
-        // Shared by 'New Search for Official Sources' and the 'Search for missing sources' step.
-        // Whether a repeat is worth paying for is decided by the preview's count, which skips every
-        // subject already covered or answered. Matching an earlier run's selection proves nothing: a
-        // run that was stopped, or an act added since, leaves real searches owed.
+        // THE source search. 'New Search for Official Sources' (the search setup's button and a row's Next step) and both
+        // search steps of 'Process Selected Jurisdictions' all run through here, so what a search does around the server
+        // call cannot drift between them: one search at a time, progress, the results panel and its saved copy, the free
+        // records check of what was saved, the optional paid fixes, and the duplicate screen. Callers decide only what to
+        // ask (spec) and how to report it. Throws if the search request fails, after cleaning up.
+        //
+        // spec: owner ('panel'|'batch'), layer, jurisdictions, topics, force, fill, strict; mergeInto (results to add this
+        // search's to, for a batch carrying several states) and resultJurisdictions (what those results cover);
+        // autoFixes (run the paid automatic fixes on what was saved); onStart(progressId), onProgress(progress), onChecking().
+        async function _sourceSearchRun(spec) {
+            const out = {
+                busy: '',
+                data: null,
+                results: null,
+                didWork: false,
+                saved: 0,
+                resultsSaved: true,
+                health: {
+                    checked: 0,
+                    needsLook: 0
+                }
+            };
+            // Two searches would write the same states' sources and the one results panel at once.
+            if (_sourceDiscoveryActiveProgressId) {
+                out.busy = _sourceSearchOwner === 'batch' ?
+                    'a search started by \'Process Selected Jurisdictions\' is running' :
+                    'a search started from the search setup is still running';
+                return out;
+            }
+            const progressId = (spec.owner === 'batch' ? 'bs_' : 'sd_') + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+            _sourceDiscoveryActiveProgressId = progressId;
+            _sourceSearchOwner = spec.owner || 'panel';
+            _sourceDiscoveryStopRequested = false;
+            const btn = btnFindProposedSources;
+            const originalHtml = btn ? btn.innerHTML : '';
+            if (btn) btn.disabled = true;
+            if (spec.onStart) spec.onStart(progressId);
+            const poll = setInterval(async () => {
+                try {
+                    const progressData = await call('getSourceDiscoveryProgress', {
+                        progress_id: progressId
+                    });
+                    // A poll still in flight when the search ends must not repaint over its result.
+                    if (_sourceDiscoveryActiveProgressId !== progressId) return;
+                    if (spec.onProgress) spec.onProgress((progressData && progressData.progress) || {});
+                } catch (_) {}
+            }, 1200);
+
+            const jurisdictions = spec.jurisdictions || [];
+            const resultJurisdictions = spec.resultJurisdictions || jurisdictions;
+            try {
+                let data;
+                try {
+                    data = await call('runAiSourceDiscovery', {
+                        layer: spec.layer,
+                        jurisdictions,
+                        topic_keys: spec.topics || [],
+                        progress_id: progressId,
+                        force_research: !!spec.force,
+                        fill_missing_acts: !!spec.fill,
+                        strict_coverage: spec.strict ? 1 : 0,
+                    });
+                } finally {
+                    clearInterval(poll);
+                }
+                out.data = data;
+                out.saved = Number(data.sources_saved || 0);
+                const admitted = Number((data.summary || {}).admitted || 0);
+                // Reading documents on file and comparing sections can save sources with no subject searched at all.
+                out.didWork = Number(data.processed || 0) > 0 || out.saved > 0;
+
+                // A batch state that did nothing leaves the panel as it was; a search the admin started always shows its answer.
+                if (out.didWork || !spec.mergeInto) {
+                    out.results = spec.mergeInto ? _mergeDiscoveryResults(spec.mergeInto, data) : data;
+                    _renderSourceDiscoveryResults(out.results);
+                    // Awaited so a reload right after the search cannot abort the save: results already paid for are
+                    // durable before the search is reported done.
+                    out.resultsSaved = await _saveSourceDiscoveryResult(out.results, resultJurisdictions, spec.topics || []);
+                }
+
+                if (out.didWork) {
+                    if (spec.onChecking) spec.onChecking();
+                    // Free and read-only, so what was saved never waits for a manual check. Only the stored records:
+                    // pages and subject relevance are 'Check Source Health', which callers say.
+                    for (const j of jurisdictions) {
+                        const health = await _runSourceIntegrityCheck(j);
+                        if (!health) continue;
+                        out.health.checked++;
+                        out.health.needsLook += Number((health.counts || {}).blocking || 0) + Number((health.counts || {}).review || 0);
+                    }
+                    // New sources can be filed under several subjects, so they get one round of fixes, not a loop. A source
+                    // read from a document on file is saved without counting as 'admitted', so the saved total decides.
+                    if (spec.autoFixes && !_aiAccountBlocked && (admitted > 0 || out.saved > 0)) {
+                        for (const j of jurisdictions) await _srcRunAutomaticFixes(j);
+                    }
+                }
+                // After the records check, which merges duplicates itself; screening earlier offered already-merged records.
+                if (out.results) await _screenSourceDiscoveryDuplicates(resultJurisdictions, data.layer || spec.layer || 'system');
+                return out;
+            } finally {
+                _sourceDiscoveryActiveProgressId = '';
+                _sourceSearchOwner = '';
+                _sourceDiscoveryStopRequested = false;
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = originalHtml;
+                }
+                _discoveryLoadPresets(true); // Coverage changed, so the gap counts are now stale.
+                _discoveryRefreshPreview();
+            }
+        }
+
+        // 'New Search for Official Sources': the search setup's button, or a row's own Next step (opts.jurisdictions).
+        // Whether a repeat is worth paying for is decided by the preview's count, which skips every subject already
+        // covered or answered. Matching an earlier run's selection proves nothing: a run that was stopped, or an act
+        // added since, leaves real searches owed.
         async function _runSourceDiscoverySearch(opts = {}) {
             if (!btnFindProposedSources || btnFindProposedSources.disabled) return;
+            const status = document.getElementById('sourceDiscoveryStatus');
+            if (_sourceDiscoveryActiveProgressId) {
+                if (status) {
+                    status.className = 'text-warning-readable';
+                    status.textContent = 'Not started: ' + (_sourceSearchOwner === 'batch' ? 'a search started by \'Process Selected Jurisdictions\' is running' : 'another search is still running') + '. Wait for it to finish, then search again.';
+                }
+                return false;
+            }
             // A one-off scope (a row's own Next step) searches just those states and ignores the panel's
             // group, topics and options, so the group stays exactly as the admin chose it.
             const scoped = Array.isArray(opts.jurisdictions);
@@ -15653,13 +15954,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const scopeNote = scoped ?
                 ' This was a one-off search for ' + jurisdictions.join(', ') + ' only' +
                 (groupSize ? '; the other ' + groupSize + ' selected jurisdiction(s) were not searched.' : '.') : '';
-            const status = document.getElementById('sourceDiscoveryStatus');
             const resultWrap = document.getElementById('sourceDiscoveryResultWrap');
-            const progressId = 'sd_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
             const layer = document.getElementById('sourcesLayer')?.value === 'author' ? 'author' : 'system';
             const forceResearch = scoped ? false : !!document.getElementById('sourceDiscoveryForceResearch')?.checked;
             const fillMissingActs = scoped ? !!opts.fillActs : !!document.getElementById('sourceDiscoveryFillActs')?.checked;
-            let progressTimer = null;
 
             let planned = null;
             try {
@@ -15671,7 +15969,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     strict_coverage: scoped ? 0 : 1,
                     layer
                 });
-                planned = Number(((preview || {}).totals || {}).searches || 0) + Number(((preview || {}).totals || {}).documents || 0);
+                const pt = (preview || {}).totals || {};
+                planned = Number(pt.searches || 0) + Number(pt.documents || 0) + Number(pt.parallels || 0);
             } catch (_) {}
 
             if (planned === 0) {
@@ -15701,56 +16000,36 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 if (opts.approval && planned !== null) opts.approval.searches = Math.max(opts.approval.searches, planned);
             }
 
-            _sourceDiscoveryActiveProgressId = progressId;
-            _sourceDiscoveryStopRequested = false;
-            const originalHtml = btnFindProposedSources.innerHTML;
-            btnFindProposedSources.disabled = true;
             if (status) {
                 status.className = 'text-info';
                 status.innerHTML = _sourceDiscoveryProgressHtml(null);
             }
             if (resultWrap) resultWrap.style.display = 'none';
-            progressTimer = setInterval(async () => {
-                try {
-                    const progressData = await call('getSourceDiscoveryProgress', {
-                        progress_id: progressId
-                    });
-                    // Same in-flight-poll race as the confirm-acts status above: without
-                    // this the last progress frame repaints over the finished result.
-                    if (_sourceDiscoveryActiveProgressId !== progressId) return;
-                    const progress = progressData && progressData.progress ? progressData.progress : {};
-                    if (!status || !progress.topic_key) return;
-                    status.className = 'text-info';
-                    _sourceDiscoveryProgressPaint(status, progress);
-                } catch (_) {}
-            }, 1200);
-
             try {
-                const data = await call('runAiSourceDiscovery', {
+                const outcome = await _sourceSearchRun({
+                    owner: 'panel',
                     layer,
                     jurisdictions,
-                    topic_keys: topicKeys,
-                    progress_id: progressId,
-                    force_research: forceResearch,
-                    fill_missing_acts: fillMissingActs,
-                    strict_coverage: scoped ? 0 : 1,
+                    topics: topicKeys,
+                    force: forceResearch,
+                    fill: fillMissingActs,
+                    strict: !scoped,
+                    onProgress: progress => {
+                        // Before the first subject, reading documents on file and comparing sections report an activity only.
+                        if (!status || !(progress.topic_key || progress.activity)) return;
+                        status.className = 'text-info';
+                        _sourceDiscoveryProgressPaint(status, progress);
+                    },
                 });
-                _renderSourceDiscoveryResults(data);
-                // Awaited so a reload right after the search finishes cannot abort this
-                // save mid-flight; results must be durable before the run is reported done.
-                const resultsSaved = await _saveSourceDiscoveryResult(data, jurisdictions, topicKeys);
-                // Free and read-only, so newly saved sources never need a separate manual health check.
-                let healthNeedsLook = 0;
-                let healthChecked = 0;
-                for (const j of jurisdictions) {
-                    const health = await _runSourceIntegrityCheck(j);
-                    if (!health) continue;
-                    healthChecked++;
-                    healthNeedsLook += Number((health.counts || {}).blocking || 0) + Number((health.counts || {}).review || 0);
+                if (outcome.busy) {
+                    if (status) {
+                        status.className = 'text-warning-readable';
+                        status.textContent = 'Not started: ' + outcome.busy + '. Wait for it to finish, then search again.';
+                    }
+                    return false;
                 }
-                // After the health check, which merges duplicates itself; screening earlier offered already-merged records.
-                await _screenSourceDiscoveryDuplicates(jurisdictions, data.layer || 'system');
                 if (status) {
+                    const data = outcome.data;
                     const wasCanceled = String(data.run_status || '') === 'canceled';
                     const truncated = Number(data.topics_truncated || 0);
                     let msg = wasCanceled ?
@@ -15760,15 +16039,16 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         msg += ' Note: ' + truncated + ' of ' + Number(data.topics_available || 0) +
                             ' Topic/Subtopics were not searched because of the per-run topic limit.';
                     }
-                    if (healthChecked > 0) {
-                        msg += healthNeedsLook > 0 ?
-                            ' Saved sources were checked automatically: ' + healthNeedsLook + ' item(s) need a look. See \'Check Source Health\' in the Jurisdiction Sources tab.' :
-                            ' Saved sources were checked automatically: no problems found.';
+                    if (outcome.health.checked > 0) {
+                        // Only the stored records were checked here, not the pages or their relevance.
+                        msg += outcome.health.needsLook > 0 ?
+                            ' The saved source records were checked automatically: ' + outcome.health.needsLook + ' item(s) need a look. See \'Check Source Health\' in the Jurisdiction Sources tab.' :
+                            ' The saved source records were checked automatically and no problems were found. Their pages and subject relevance were not; run \'Check Source Health\' in the Jurisdiction Sources tab for that.';
                     }
-                    if (!resultsSaved) {
+                    if (!outcome.resultsSaved) {
                         msg += ' Warning: these results could not be saved for later restore — reloading this page now will lose them.';
                     }
-                    status.className = (!resultsSaved || wasCanceled || truncated > 0 || healthNeedsLook > 0) ? 'text-warning-readable' : 'text-success';
+                    status.className = (!outcome.resultsSaved || wasCanceled || truncated > 0 || outcome.health.needsLook > 0) ? 'text-warning-readable' : 'text-success';
                     status.textContent = msg + scopeNote;
                 }
                 await loadReviewStatus();
@@ -15777,14 +16057,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     status.className = 'text-danger';
                     status.textContent = 'Source search failed: ' + (e.message || String(e));
                 }
-            } finally {
-                if (progressTimer) clearInterval(progressTimer);
-                _sourceDiscoveryActiveProgressId = '';
-                _sourceDiscoveryStopRequested = false;
-                btnFindProposedSources.disabled = false;
-                btnFindProposedSources.innerHTML = originalHtml;
-                _discoveryLoadPresets(true); // Coverage changed, so the gap counts are now stale.
-                _discoveryRefreshPreview();
             }
         }
 

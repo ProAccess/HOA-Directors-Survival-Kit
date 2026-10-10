@@ -12056,7 +12056,7 @@
             "sections": []
         },
         "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM": {
-            "read_at": "2026-10-10T14:32:33-07:00",
+            "read_at": "2026-10-10T14:46:59-07:00",
             "designation": "15 Pa.C.S.",
             "sections": {
                 "5703": {
@@ -15868,6 +15868,363 @@
             "admitted": false,
             "reason": "Section 4303 has no rule letting owners reject a board-approved budget or capital expenditure within 30 days after approval; its subsection (c) only provides for ratification of the budget at a meeting held 14 to 30 days after the budget is mailed, with no capital expenditure rejection right and no delivery duty for capital expenditure notices.",
             "at": "2026-10-10T12:28:50-07:00"
+        },
+        "architectural/approval_authority|cooperative|4213": {
+            "from": "68 Pa.C.S. § 3213",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4213 only creates an easement for encroachments between units and common elements and says nothing about requiring association permission to change exterior appearance.",
+            "at": "2026-10-10T14:47:43-07:00"
+        },
+        "architectural/approval_authority|condominium|3106": {
+            "from": "68 Pa.C.S. § 5106 (Uniform Planned Community Act), applicability of local ordinances, regulations and building codes. It preserves an association's ability, where the declaration or bylaws/rules authorize it, to provide for architectural review of units, landscaping, building exteriors and aesthetics.",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 3106 has no counterpart to the § 5106(d) language preserving an association's authority, where authorized by the declaration or bylaws, to provide for architectural review of exteriors, landscaping and aesthetics, and it also lacks the building-code preemption provision.",
+            "at": "2026-10-10T14:47:47-07:00"
+        },
+        "architectural/approval_authority|cooperative|4106": {
+            "from": "68 Pa.C.S. § 5106 (Uniform Planned Community Act), applicability of local ordinances, regulations and building codes. It preserves an association's ability, where the declaration or bylaws/rules authorize it, to provide for architectural review of units, landscaping, building exteriors and aesthetics.",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4106 only bars local laws from discriminating against cooperatives and preserves existing laws; it has no building-code preemption of associations and no provision preserving association architectural review of exteriors, landscaping or aesthetics.",
+            "at": "2026-10-10T14:47:49-07:00"
+        },
+        "assessments/general_and_notices|condominium|3314": {
+            "from": "68 Pa.C.S. § 5314",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3314 repeats section 5314 nearly word for word (declarant pays until assessment, annual budget-based assessments, allocation by common expense liability, 15% interest cap, special allocations, reallocation), with only act-specific wording differences.",
+            "at": "2026-10-10T14:48:17-07:00"
+        },
+        "assessments/general_and_notices|cooperative|4314": {
+            "from": "68 Pa.C.S. § 5314",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4314(a) likewise makes the declarant pay expenses until the association assesses, then requires assessments at least annually based on an annual budget, and (b) covers allocation and interest on late assessments, though the 15% interest cap is not visible in the truncated text.",
+            "at": "2026-10-10T14:48:20-07:00"
+        },
+        "assessments/general_and_notices|condominium|3303": {
+            "from": "68 Pa.C.S. § 5303(b) (Uniform Planned Community Act), Executive board members and officers",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3303(b) likewise requires the executive board to deliver each approved budget and notice of any approved capital expenditure to all unit owners promptly after approval, and lets owners reject them by majority or larger declaration vote within 30 days.",
+            "at": "2026-10-10T14:48:23-07:00"
+        },
+        "assessments/general_and_notices|cooperative|4303": {
+            "from": "68 Pa.C.S. § 5303(b) (Uniform Planned Community Act), Executive board members and officers",
+            "same": "no",
+            "admitted": false,
+            "reason": "B's § 4303(c) covers only budgets, using a 30-day delivery deadline and a ratification meeting, and has no notice or rejection right for capital expenditures as in A's § 5303(b).",
+            "at": "2026-10-10T14:48:27-07:00"
+        },
+        "corp_structure/entity_type|condominium|3301": {
+            "from": "68 Pa.C.S. § 4301",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3301 likewise requires the association to be organized as a profit or nonprofit corporation or an unincorporated association, so it states an entity-type rule, though the permitted forms differ slightly (unincorporated association instead of trust, trustee or partnership).",
+            "at": "2026-10-10T14:49:21-07:00"
+        },
+        "corp_structure/quasi_government|condominium|3302": {
+            "from": "68 Pa.C.S. § 5302 (Uniform Planned Community Act, Power of unit owners' association)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3302(a) gives the condominium association the same powers as § 5302(a), including adopting rules, levying assessments, regulating common elements, litigating, contracting, and levying fines or suspending rights only after notice and an opportunity to be heard in (a)(11).",
+            "at": "2026-10-10T14:50:01-07:00"
+        },
+        "disclosures/general_disclosures|condominium|3316": {
+            "from": "68 Pa.C.S. § 5316",
+            "same": "uncertain",
+            "admitted": false,
+            "reason": "The text of section B provided is truncated and only shows a declarant-control-period financial records requirement, with no visible annual financial statement, owner access, or 30-day request deadline provisions.",
+            "at": "2026-10-10T14:50:23-07:00"
+        },
+        "disclosures/general_disclosures|cooperative|4316": {
+            "from": "68 Pa.C.S. § 5316",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4316 covers liens affecting a cooperative and notice of foreclosure, with no provisions on association records, annual financial statements, or owner access to records.",
+            "at": "2026-10-10T14:50:25-07:00"
+        },
+        "disclosures/resale_disclosure|cooperative|4407": {
+            "from": "68 Pa.C.S. § 3407",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4407 only addresses a declarant's public offering statement for SEC-registered cooperative interests and securities-law exemptions, and says nothing about resale disclosures by an owner.",
+            "at": "2026-10-10T14:50:38-07:00"
+        },
+        "disclosures/resale_disclosure|condominium|3409": {
+            "from": "68 Pa.C.S. § 4409",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section B (§ 3409) addresses declarant release of liens before conveying units or real estate to the association and has no resale disclosure rule requiring the declaration, bylaws, rules and a certificate.",
+            "at": "2026-10-10T14:50:40-07:00"
+        },
+        "disclosures/resale_disclosure|planned_community|5409": {
+            "from": "68 Pa.C.S. § 4409",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 5409 addresses a declarant's duty to release liens before conveying units or common elements and says nothing about documents or certificates a selling owner must give a purchaser on resale.",
+            "at": "2026-10-10T14:50:42-07:00"
+        },
+        "election/candidate_eligibility|condominium|3306": {
+            "from": "68 Pa.C.S. § 5306",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3306(a)(3) likewise requires the bylaws to specify the qualifications, terms of office, and manner of electing and removing executive board members and officers, delegating candidate eligibility criteria to the bylaws just as § 5306(a)(3) does.",
+            "at": "2026-10-10T14:51:06-07:00"
+        },
+        "election/candidate_eligibility|cooperative|4306": {
+            "from": "68 Pa.C.S. § 5306",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4306(a)(3) likewise requires the bylaws to specify the qualifications, terms of office, and manner of electing and removing executive board members and officers, delegating the criteria to the bylaws just as § 5306(a)(3) does.",
+            "at": "2026-10-10T14:51:09-07:00"
+        },
+        "election/candidate_eligibility|condominium|3303": {
+            "from": "68 Pa.C.S. § 5303(e) (Uniform Planned Community Act, Executive board members and officers)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3303(e)(1) likewise requires an elected board of at least three members, a majority of them unit owners (two members, both owners, for a two-unit condominium), and (b) leaves qualifications and terms to be set outside the board.",
+            "at": "2026-10-10T14:51:11-07:00"
+        },
+        "election/candidate_eligibility|cooperative|4303": {
+            "from": "68 Pa.C.S. § 5303(e) (Uniform Planned Community Act, Executive board members and officers)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4303(f)(1) requires an elected board of at least three members, a majority of them proprietary lessees (the cooperative counterpart of unit owners), and § 4303(b) likewise bars the board from setting its own members' qualifications; it omits only the two-member exception for a two-unit community.",
+            "at": "2026-10-10T14:51:15-07:00"
+        },
+        "election/quorum|condominium|3309": {
+            "from": "68 Pa.C.S. § 4309",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3309(a)(1) matches § 4309(a)(1): a 20% quorum for association meetings, which the bylaws may raise or lower to no less than 10%, with the same two-failed-meetings fallback in (a)(2).",
+            "at": "2026-10-10T14:52:01-07:00"
+        },
+        "enforcement/adrs|cooperative|4321": {
+            "from": "68 Pa.C.S. § 3321",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4321 covers only limited equity cooperatives (property classification, alterations, termination distributions, upkeep, security interests, insurance) and has no alternative dispute resolution provision.",
+            "at": "2026-10-10T14:52:31-07:00"
+        },
+        "enforcement/adrs|cooperative|4322": {
+            "from": "68 Pa.C.S. § 3322",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4322 requires cooperative bylaws to set up voluntary ADR procedures and preserves private causes of action, but it has no condition barring a Bureau of Consumer Protection complaint until ADR is exhausted or 100 days pass, and no immediate-filing exceptions.",
+            "at": "2026-10-10T14:52:33-07:00"
+        },
+        "enforcement/adrs|condominium|3323": {
+            "from": "68 Pa.C.S. § 4323",
+            "same": "absent",
+            "admitted": false,
+            "reason": "The sibling act has no section 3323.",
+            "at": "2026-10-10T14:52:33-07:00"
+        },
+        "enforcement/adrs|planned_community|5323": {
+            "from": "68 Pa.C.S. § 4323",
+            "same": "absent",
+            "admitted": false,
+            "reason": "The sibling act has no section 5323.",
+            "at": "2026-10-10T14:52:33-07:00"
+        },
+        "enforcement/due_process|cooperative|4302": {
+            "from": "68 Pa.C.S. § 3302",
+            "same": "uncertain",
+            "admitted": false,
+            "reason": "The supplied text of § 4302 cuts off in subsection (a)(2), so it does not show whether the fines provision with notice and an opportunity to be heard appears.",
+            "at": "2026-10-10T14:52:53-07:00"
+        },
+        "enforcement/idrs|condominium|3321": {
+            "from": "68 Pa.C.S. § 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3321(b) likewise requires bylaws of condominiums established after the effective date to set up voluntary ADR procedures for owner-owner and owner-association disputes, with non-attorney costs split equally, and (c) preserves private causes of action.",
+            "at": "2026-10-10T14:53:19-07:00"
+        },
+        "enforcement/idrs|cooperative|4321": {
+            "from": "68 Pa.C.S. § 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4321 of the Cooperative Act covers limited equity cooperatives (property classification, alterations, termination distributions, upkeep) and says nothing about bylaws establishing alternative dispute resolution procedures.",
+            "at": "2026-10-10T14:53:22-07:00"
+        },
+        "fiduciary/due_diligence|condominium|3303": {
+            "from": "68 Pa.C.S. § 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3303(a) likewise makes board members and officers fiduciaries who must act with care, including reasonable inquiry, skill and diligence as an ordinarily prudent person would, and permits good-faith reliance on information from others.",
+            "at": "2026-10-10T14:53:52-07:00"
+        },
+        "fiduciary/due_diligence|cooperative|4303": {
+            "from": "68 Pa.C.S. § 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4303(a) likewise makes board members and officers fiduciaries who must act with care, including reasonable inquiry, skill and diligence as a person of ordinary prudence would, and it allows good-faith reliance on others' information.",
+            "at": "2026-10-10T14:53:54-07:00"
+        },
+        "fiduciary/duty_of_loyalty|condominium|3303": {
+            "from": "68 Pa.C.S. § 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3303(a) contains the same fiduciary-relation rule as § 5303(a), requiring officers and board members to act in good faith, in the association's best interests, and with ordinary prudent care, with the same reliance and liability provisions.",
+            "at": "2026-10-10T14:54:13-07:00"
+        },
+        "fiduciary/duty_of_loyalty|cooperative|4303": {
+            "from": "68 Pa.C.S. § 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4303(a) contains the same fiduciary relation, good faith, best interests, and ordinary prudence care standard, with the same reliance and liability provisions as § 5303(a), and it likewise has no express conflict-of-interest provision.",
+            "at": "2026-10-10T14:54:16-07:00"
+        },
+        "fiduciary/liability_exposure|cooperative|4311": {
+            "from": "68 Pa.C.S. § 3311",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section B shares the core rule that tort and contract actions go against the association rather than the individual owner, but it lacks A's express lien-of-judgment rule (pro rata lien against each unit, no other owner property reachable) and instead defers to section 4316.",
+            "at": "2026-10-10T14:54:31-07:00"
+        },
+        "fiduciary/liability_exposure|planned_community|5311": {
+            "from": "68 Pa.C.S. § 3311",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 5311 mirrors § 3311: owners are not personally liable for association acts (a)(2)(ii), declarant liability is preserved, and creditors reach only a pro rata lien on units (b), with no other owner property exposed.",
+            "at": "2026-10-10T14:54:33-07:00"
+        },
+        "fiduciary/standard_of_care|condominium|3303": {
+            "from": "68 Pa.C.S. § 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3303(a) likewise makes executive board members and officers fiduciaries who must act in good faith, in a manner they reasonably believe to be in the association's best interests, and with the care, inquiry, skill and diligence of an ordinarily prudent person, with the same good-faith reliance provisions.",
+            "at": "2026-10-10T14:54:50-07:00"
+        },
+        "fiduciary/standard_of_care|cooperative|4303": {
+            "from": "68 Pa.C.S. § 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4303(a) imposes the same fiduciary relation and the same good-faith, best-interests, and ordinary-prudence care standard on executive board members and officers, with the same reliance and no-liability provisions.",
+            "at": "2026-10-10T14:54:52-07:00"
+        },
+        "meetings/member_participation|condominium|3308": {
+            "from": "68 Pa.C.S. § 5308 (Uniform Planned Community Act – Meetings)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3308 closely tracks § 5308 in every subsection (timing and notice, delivery of notice, remote participation deemed in-person attendance, pre-election candidate sessions, recorded meetings), differing only in wording adapted to condominiums.",
+            "at": "2026-10-10T14:55:25-07:00"
+        },
+        "meetings/member_participation|cooperative|4308": {
+            "from": "68 Pa.C.S. § 5308 (Uniform Planned Community Act – Meetings)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "B's § 4308(c) and (d) match A's remote-participation and pre-election candidate session rules, with only 'proprietary lessees' substituted for 'unit owners'.",
+            "at": "2026-10-10T14:55:29-07:00"
+        },
+        "meetings/minutes_requirement|condominium|3316": {
+            "from": "68 Pa.C.S. § 5316 (Uniform Planned Community Act, Association records)",
+            "same": "no",
+            "admitted": false,
+            "reason": "The retrieved text of § 3316 covers only the declarant-control period's financial records, and it does not state the § 5316(a) rule that all financial and other records be reasonably available for owner examination (the text is also truncated).",
+            "at": "2026-10-10T14:55:51-07:00"
+        },
+        "meetings/minutes_requirement|cooperative|4316": {
+            "from": "68 Pa.C.S. § 5316 (Uniform Planned Community Act, Association records)",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4316 of the Real Estate Cooperative Act deals with liens, creditor claims and foreclosure notice, and says nothing about association records, owner examination of records, or minutes.",
+            "at": "2026-10-10T14:55:53-07:00"
+        },
+        "reserves/disclosures|cooperative|4407": {
+            "from": "68 Pa.C.S. § 3407",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4407 only addresses SEC-registered cooperative interests satisfying public offering statement requirements and securities-law exemptions, and says nothing about resale certificates or disclosure of reserves for capital expenditures.",
+            "at": "2026-10-10T14:56:35-07:00"
+        },
+        "reserves/disclosures|condominium|3409": {
+            "from": "68 Pa.C.S. § 4409",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 3409 deals only with a declarant's release of liens before conveying units or real estate and contains no resale disclosure of reserves to purchasers.",
+            "at": "2026-10-10T14:56:37-07:00"
+        },
+        "reserves/disclosures|planned_community|5409": {
+            "from": "68 Pa.C.S. § 4409",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 5409 deals only with release of liens by a declarant before conveying units or real estate and says nothing about resale disclosures of reserves to purchasers.",
+            "at": "2026-10-10T14:56:39-07:00"
+        },
+        "reserves/disclosures|condominium|3403": {
+            "from": "68 Pa.C.S. § 4403",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 3403 covers only additional time-share disclosures (assessments, services, liability, cancellation) and says nothing about reserves; the reserve budget disclosure sits in the general section 3402, which is not the section being compared.",
+            "at": "2026-10-10T14:56:42-07:00"
+        },
+        "reserves/disclosures|planned_community|5403": {
+            "from": "68 Pa.C.S. § 4403",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 5403 covers only additional time-share disclosures and has no budget or reserve disclosure; the reserve rule appears in the general provisions of section 5402, which is not the section provided.",
+            "at": "2026-10-10T14:56:44-07:00"
+        },
+        "reserves/disclosures|condominium|3402": {
+            "from": "68 Pa.C.S. § 5402",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3402(a)(6)(i)-(ii) requires the public offering statement's projected budget to state the reserve amount (or none) for repairs and replacement and any provisions for reserves for anticipated material capital expenditures, matching § 5402(a)(7).",
+            "at": "2026-10-10T14:56:47-07:00"
+        },
+        "reserves/disclosures|cooperative|4402": {
+            "from": "68 Pa.C.S. § 5402",
+            "same": "uncertain",
+            "admitted": false,
+            "reason": "The text supplied under the § 4402 citation is actually purchaser delivery and cancellation language (marked as § 4408) and contains no budget or reserve disclosure, so § 4402's own reserve rule cannot be confirmed from it.",
+            "at": "2026-10-10T14:56:51-07:00"
+        },
+        "rules/amendment_procedures|condominium|3302": {
+            "from": "68 Pa.C.S. § 5302(a)(1) (Uniform Planned Community Act, Power of unit owners' association)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3302(a)(1) likewise empowers the association to adopt and amend bylaws and rules and regulations, subject to the declaration, and, like § 5302(a)(1), sets no procedural requirements.",
+            "at": "2026-10-10T14:57:34-07:00"
+        },
+        "rules/amendment_procedures|cooperative|4302": {
+            "from": "68 Pa.C.S. § 5302(a)(1) (Uniform Planned Community Act, Power of unit owners' association)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 4302(a)(1) likewise empowers the association, subject to the declaration, to adopt and amend bylaws and rules and regulations, with no procedural requirements, matching § 5302(a)(1).",
+            "at": "2026-10-10T14:57:37-07:00"
+        },
+        "rules/enforcement_consistency|condominium|3113": {
+            "from": "68 Pa.C.S. § 5113 (Uniform Planned Community Act) — Obligation of good faith",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section B (§ 3113) governs liberal administration of remedies and judicial enforcement, and contains no obligation of good faith in performing or enforcing duties, which appears in the condominium act at § 3112 instead.",
+            "at": "2026-10-10T14:57:54-07:00"
+        },
+        "rules/enforcement_consistency|cooperative|4113": {
+            "from": "68 Pa.C.S. § 5113 (Uniform Planned Community Act) — Obligation of good faith",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section 4113 covers liberal administration of remedies and judicial enforcement, not an obligation of good faith; the cooperative good-faith duty is in § 4112, which is not the section provided.",
+            "at": "2026-10-10T14:57:57-07:00"
+        },
+        "rules/enforcement_consistency|condominium|3302": {
+            "from": "68 Pa.C.S. § 5302(a)(1) (Uniform Planned Community Act, Power of unit owners' association)",
+            "same": "yes",
+            "admitted": true,
+            "reason": "Section 3302(a)(1) grants the same power to adopt and amend bylaws and rules and regulations as section 5302(a)(1), and neither section requires uniform, non-arbitrary enforcement, so the two match.",
+            "at": "2026-10-10T14:57:59-07:00"
+        },
+        "rules/enforcement_consistency|cooperative|4302": {
+            "from": "68 Pa.C.S. § 5302(a)(1) (Uniform Planned Community Act, Power of unit owners' association)",
+            "same": "no",
+            "admitted": false,
+            "reason": "Section A's accepted rule is only a general power to adopt rules, and B's visible text (truncated after (a)(2)) shows no uniform, non-arbitrary or non-capricious enforcement requirement, so it cannot be confirmed as stating that rule.",
+            "at": "2026-10-10T14:58:01-07:00"
         }
     }
 }

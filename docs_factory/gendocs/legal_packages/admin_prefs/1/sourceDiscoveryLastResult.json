@@ -1,6 +1,6 @@
 {
     "value": {
-        "saved_at": "2026-10-10T21:32:35.280Z",
+        "saved_at": "2026-10-10T21:58:08.893Z",
         "data": {
             "ok": true,
             "layer": "system",
@@ -12,15 +12,15 @@
             "topics_truncated": 0,
             "summary": {
                 "requested": 35,
-                "admitted": 0,
+                "admitted": 26,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 0,
+                "no_authority_found": 9,
                 "request_errors": 0,
-                "skipped_already_reliable": 30,
-                "skipped_recently_searched": 5
+                "skipped_already_reliable": 0,
+                "skipped_recently_searched": 0
             },
-            "sources_saved": 0,
+            "sources_saved": 26,
             "caps_reached": [],
             "outcomes": [
                 {
@@ -28,16 +28,24 @@
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 10, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21879,
+                    "output_tokens": 1024,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act architectural review design review committee denial of application appeal hearing before the board written decision reconsideration right to appeal notice of disapproval appeal procedure",
+                    "search_queries": [
+                        "Pennsylvania Uniform Planned Community Act architectural review committee denial appeal 68 Pa.C.S.",
+                        "68 Pa.C.S. 5302 planned community powers of executive board unit owners association"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "No Pennsylvania provision found that gives a member a right to appeal a denied architectural or design review application. In the Uniform Planned Community Act text I retrieved (attorneygeneral.gov PDF), a provision says an association may provide for architectural review of units, landscaping, building exteriors and aesthetics, but only if and to the extent the declaration, bylaws, or rules authorize it. That provision creates no appeal, hearing, or reconsideration procedure. I could not confirm the section number of that provision from the pages retrieved. The only notice-and-hearing language I found is in 68 Pa.C.S. 5302(a)(11), and it covers fines for violations. It does not cover review denials. Any appeal right for a denied application would come from the community's own declaration, bylaws, or rules. I did not retrieve the Condominium Act or Cooperative Act sections on architectural review, and I did not search those Acts' full text for an appeal provision."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -46,32 +54,75 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3213",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.attorneygeneral.gov/wp-content/uploads/2019/05/UniformPlannedCommunityAct.pdf",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 47072,
+                    "output_tokens": 2020,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act architectural control architectural review committee design guidelines design criteria approval of plans prior written approval exterior modification improvement to a unit alteration",
+                    "search_queries": [
+                        "68 Pa.C.S. 5302 Uniform Planned Community Act powers of unit owners' association",
+                        "Pennsylvania planned community act declaration architectural control improvements approval 68 Pa.C.S. 5223 OR 5205 OR 5302",
+                        "68 Pa.C.S. \"Alterations within units\" planned community unit owner may not change the appearance of the common elements without the permission of the association"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5213 (Uniform Planned Community Act, Alteration of units)",
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.7,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5213"
+                    ],
+                    "content_hash": "33ad522a864ed82c93d2fde25262271f6b87bb072aea28cbc0f484d01cbbe30c",
+                    "notes": "Section 5213(2) says a unit owner may not change the appearance of the common elements, or any other part of the planned community other than non-controlled-facility portions of units, without the association's permission. The next sentence, which was cut off in my search result, appears to let an owner change a unit's exterior appearance without permission, except for controlled-facility portions. All of this is subject to the declaration. The Act has no provision on architectural review committees, design guidelines or approval procedures, so architectural approval authority generally comes from the declaration. The URL is the Pennsylvania Attorney General's PDF of the Act, a government-hosted compilation, not the legislature's own section page. I did not retrieve the palegis.us or legis.state.pa.us page for \u00a7 5213. For condominiums, the same topic is covered by 68 Pa.C.S. \u00a7 3213(2) at https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.032..HTM. That provision requires association permission to change the exterior appearance of a unit. I did not choose it as the main citation because it covers condominiums, not planned communities.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 10, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21468,
+                    "output_tokens": 751,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act architectural review days after receipt of application deemed approved failure to act written notice of decision time for approval expeditious procedure approve or disapprove within response deadline",
+                    "search_queries": [
+                        "Pennsylvania Uniform Planned Community Act architectural review application deemed approved failure to act within days",
+                        "68 Pa.C.S. 5302 planned community association powers improvements approval time"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "No Pennsylvania HOA statute that I retrieved sets a decision deadline for architectural review. 68 Pa.C.S. \u00a7 5302 (UPCA) only says an association may provide for architectural review if the declaration, bylaws or rules authorize it. The text I retrieved sets no response period, deemed-approval rule or written-decision requirement. The only 'deemed approved' provisions I found were unrelated: a secured-lender 45-day rule in the UPCA, and municipal and Uniform Construction Code permit deadlines (34 Pa. Code \u00a7 403.63; 35 P.S. \u00a7 7210.502). The timeline therefore comes from each community's governing documents. I did not retrieve the Condominium Act or Cooperative Act text in full, so a provision there is not ruled out. The Planned Community Act is the one most relevant to HOAs."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -80,16 +131,50 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5314",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 45516,
+                    "output_tokens": 1408,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be common expense assessment notice of assessment assessments levied allocated interests",
+                    "search_queries": [
+                        "68 Pa.C.S. \u00a7 3314 Assessments for common expenses condominium",
+                        "68 Pa.C.S. \u00a7 5303 Uniform Planned Community Act notice assessments budget unit owners",
+                        "68 Pa.C.S. \u00a7 5303 Executive board members and officers; executive board shall deliver to all unit owners copies of each budget"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5303(b) (Uniform Planned Community Act), Executive board members and officers",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.55,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5303"
+                    ],
+                    "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                    "notes": "The retrieved text of \u00a7 5303 requires the executive board to deliver copies of each approved budget, and notice of any approved capital expenditure, to all unit owners promptly after approval. It also lets unit owners reject a budget or capital expenditure within 30 days after approval. This covers only the notice and approval side of assessments. It does not address the purpose of assessments or how they are levied, which is in \u00a7 5314, already set aside. Meeting notices under \u00a7 5308 also have to list budget or assessment changes, but I did not retrieve that section's own page. The official URL is a chapter-level page for Chapter 53 that includes \u00a7 5303. The Chapter 53 page is the Pennsylvania General Assembly site, and the section-level FindLaw page is a code-publisher copy. The condominium counterpart is 68 Pa.C.S. \u00a7 3303 and \u00a7 3314.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 5303 covers executive board powers and the fiduciary duties of board members and officers. It does not address the purpose of assessments or assessment notice requirements. The visible portion of subsection (b) does not appear, so nothing suggests it covers assessments either."
+                    ],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3314 (Pennsylvania Uniform Condominium Act)",
+                        "68 Pa.C.S. \u00a7 4314",
+                        "68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -98,34 +183,129 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3302",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.014.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        },
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        },
+                        {
+                            "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        },
+                        {
+                            "url": "https://www.attorneygeneral.gov/wp-content/uploads/2019/05/UniformPlannedCommunityAct.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.033..HTM",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "url": "https://law.justia.com/codes/pennsylvania/title-68/chapter-53/section-5314/",
+                            "origin": "model_alternate",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://codes.findlaw.com/pa/title-68-pacsa-real-and-personal-property/pa-csa-sect-68-5103/",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.gardenviewhoa.org/wp-content/uploads/2024/08/uniformplannedcommunityact.pdf",
+                            "origin": "search_result",
+                            "authority_tier": "secondary",
+                            "passed": false,
+                            "reason": "This citation was already set aside for this jurisdiction, so it was not accepted again."
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20056,
+                    "output_tokens": 1370,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act adopt annual budget summary of the budget budget ratification meeting annual assessment increase limit percentage increase over previous fiscal year fiscal year assessment levied budget rejected by owners reserve study budget regular assessment ratify the budget assessment increase",
+                    "search_queries": [
+                        "68 Pa.C.S. 5314 common expenses and assessments planned community budget",
+                        "68 Pa.C.S. 3314 common expenses assessments condominium budget palegislature.gov"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "citation_set_aside",
+                    "citation": "68 Pa.C.S. \u00a7 5314 (Uniform Planned Community Act), Assessments for common expenses",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The search proposed 68 Pa.C.S. \u00a7 5314 (Uniform Planned Community Act), Assessments for common expenses, which was set aside earlier for this jurisdiction, so it was not accepted again. No other section was proposed."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "assessments/special_assessment_procedures",
                     "registered": true,
-                    "registered_reliable": true,
+                    "registered_reliable": false,
                     "registered_citation": "68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.033..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_alternate",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 46409,
+                    "output_tokens": 2153,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting special assessment levy a special assessment unbudgeted expense",
+                    "search_queries": [
+                        "68 Pa.C.S. 3314 Assessments for common expenses condominium",
+                        "Pennsylvania Uniform Condominium Act 3303 powers of unit owners' association capital expenditures assessment",
+                        "68 Pa.C.S. 5303 executive board unit owners may reject any budget or capital expenditure within 30 days"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5303(b) (Uniform Planned Community Act), Executive board members and officers: owner rejection of budgets and capital expenditures",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.45,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5303"
+                    ],
+                    "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                    "notes": "I found no Pennsylvania provision on special assessment procedure for planned communities beyond this one. Section 5303 requires the executive board to deliver each approved budget and notice of any approved capital expenditure to all unit owners promptly after approval. It also lets unit owners reject any approved budget or capital expenditure within 30 days of approval, by a majority vote or any larger vote the declaration specifies. That is the only member-vote trigger I found that bears on large or unbudgeted assessments. It does not set out special assessment authority, notice, meeting or cap requirements, and those are left to the declaration and bylaws. The condominium counterpart is 68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), which has the same 30-day rejection right. The official palegis.us link is a chapter-level page, so I used the Justia page, which displays \u00a7 5303 on its own. The Justia snippet does not show the subsection letter (b). Hoaweekly.com, which is not an official source, cites the rejection right as \u00a7 5303(b). The set-aside \u00a7 5314 was not reported.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -134,16 +314,45 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 4301",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21085,
+                    "output_tokens": 1213,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act mutual benefit corporation articles of incorporation shall nonstock corporation membership corporation corporate existence of the association profit or nonprofit corporation trust or limited liability company status as a corporation does not affect",
+                    "search_queries": [
+                        "68 Pa.C.S. 5301 organization of unit owners' association planned community incorporated",
+                        "68 Pa.C.S. 3301 organization of unit owners' association condominium"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5301 (Uniform Planned Community Act) \u2013 Organization of unit owners' association",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5301"
+                    ],
+                    "content_hash": "13b2ee590de65743c1746d0227928efb9d89c1b45aebe5d02bbf7eb5d3cb21d7",
+                    "notes": "The retrieved text says the association must be organized no later than the first conveyance to a non-successor-declarant purchaser. Its membership must consist exclusively of the unit owners. Its entity form is stated as: the association 'shall be organized as a profit or nonprofit corporation or as an unincorporated association.' Pennsylvania therefore does not mandate one entity type, such as a nonprofit or mutual benefit corporation. The owners choose among a profit corporation, a nonprofit corporation, or an unincorporated association. The URL is the official Chapter 53 page, which displays \u00a7 5301 at the top of the chapter. The parallel condominium provision is 68 Pa.C.S. \u00a7 3301, which has identical entity language. I retrieved it at https://www.palegis.us/statutes/consolidated/view-statute&txtType=PDF&ttl=68&div=00.&chpt=033. Planned communities, which cover most HOAs, are governed by \u00a7 5301. I did not retrieve a cooperative provision.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3301 (Pennsylvania Uniform Condominium Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -152,16 +361,51 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3203",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.attorneygeneral.gov/wp-content/uploads/2019/05/UniformPlannedCommunityAct.pdf",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                            "origin": "search_result",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49754,
+                    "output_tokens": 1471,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act order of priority void to the extent inconsistent with this chapter provisions of this chapter prevail declaration, bylaws, and rules articles of incorporation control over the bylaws amendment inconsistent with this chapter rule that conflicts with the declaration is void bylaws may not conflict",
+                    "search_queries": [
+                        "68 Pa.C.S. 5105 variation by agreement planned community inconsistent declaration bylaws legis.state.pa.us",
+                        "Pennsylvania Uniform Planned Community Act 5306 bylaws conflict with declaration",
+                        "Chapter 52 Title 68 Creation, Alteration and Termination of Planned Communities 5203 Construction and validity of declaration and bylaws"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5203(c) (Uniform Planned Community Act), Construction and validity of declaration and bylaws",
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5203"
+                    ],
+                    "content_hash": "117ded59c139dc559575e1d40ae0fdedb480dbe8d5f5be8d2ca07d0a6ff573a1",
+                    "notes": "Section 5203(c) says that if the declaration and the bylaws conflict, the declaration prevails except to the extent the declaration is inconsistent with the Act. Section 5104 separately bars varying the Act by agreement. Together these put the statute above the declaration, and the declaration above the bylaws. Neither section ranks association rules and regulations, so the full order (statute, declaration, bylaws, rules) is only partly covered. The condominium equivalent is 68 Pa.C.S. \u00a7 3203(c), and the cooperative equivalent is \u00a7 4203. I did not retrieve the cooperative text. The official legis.state.pa.us page for Chapter 52 was not retrieved. The URL given is the Attorney General's PDF of the Act, which is labeled current through June 2019 and covers \u00a7\u00a7 5101-5414. The Justia page shows the 2021 text of \u00a7 5203 and is the section-specific alternate.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -170,16 +414,45 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5302 (Uniform Planned Community Act, Power of unit owners' association)",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20468,
+                    "output_tokens": 1094,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions powers of the association general powers",
+                    "search_queries": [
+                        "68 Pa.C.S. 5302 powers of unit owners' association planned community legis.state.pa.us",
+                        "68 Pa.C.S. 5302 Uniform Planned Community Act powers of association fines notice opportunity to be heard"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5302 (Uniform Planned Community Act, Power of unit owners' association)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5302"
+                    ],
+                    "content_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
+                    "notes": "Section 5302(a) lists what a planned-community association may do, even if unincorporated. This includes adopting and amending bylaws, rules and regulations, and budgets, and collecting assessments. It also includes regulating use of common elements. Under 5302(a)(11), after notice and an opportunity to be heard, the association may levy reasonable fines for violations of the declaration, bylaws and rules. This is the closest single provision to the 'business that also acts as a mini-government' topic, because it pairs corporate-style powers with due-process limits. Pennsylvania has no single section that covers the whole topic. Related provisions are in the Condominium Act (68 Pa.C.S. \u00a7 3302) and the Cooperative Act. Section 5301 requires the association to be organized as a profit or nonprofit corporation or an unincorporated association. The Condominium Act text I retrieved for \u00a7 3301 states this. I did not retrieve the Condominium Act's fine provision. The Uniform Planned Community Act applies mainly to communities created after Feb 1997, apart from some retroactive sections. That date comes from a non-official source (hoalendingservices.com).",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3302"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -188,16 +461,43 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5316",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 22339,
+                    "output_tokens": 1461,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act annual budget delivered to members financial statement made available to members notice of increase in periodic assessment reserve study summary provided annually insurance coverage summary furnished to members inspection of books and records upon written request annual report of receipts and expenditures written notice within thirty days of adoption annual disclosure financial disclosure annual report to members",
+                    "search_queries": [
+                        "68 Pa.C.S. 5316 association records planned community budget financial statement unit owners",
+                        "68 Pa.C.S. 3316 association records condominium budget annual financial statement legis.state.pa.us"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5316 (Uniform Planned Community Act \u2013 Association records)",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.65,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5316"
+                    ],
+                    "content_hash": "637c0f9fc3a5531a3216405c0096d8afcdecab32ec3a7ba2df346930f54bb7b5",
+                    "notes": "The official palegis.us page is the whole Chapter 53 text. It includes the full \u00a7 5316. The page is not a stand-alone section page. Under \u00a7 5316(b), a planned community with more than 12 units, or one subject to certain \u00a7\u00a7 5211/5215 rights, must prepare annual financial statements within 180 days after fiscal year end. They must include at least a balance sheet and a statement of revenues and expenses. Under \u00a7 5316(a) and (c), any unit owner may request a copy of the annual financial statements, and any independent accountant's report, in writing. The association must supply it within 30 days. Financial records must also be reasonably available for examination. If the association does not comply, the owner may complain to the Attorney General's Bureau of Consumer Protection. The same pages show related provisions: \u00a7 5314 (budget adopted at least annually) and \u00a7 5315(h) (statement of unpaid assessments within 10 business days of request). The condominium counterpart is \u00a7 3316. The \u00a7 3316 text I retrieved covers financial records and owner examination but not the annual financial statement provision. Pennsylvania has no single general-disclosure section, so this covers only part of the topic. Resale disclosures (\u00a7\u00a7 3407/5407) are excluded. Page content came from search snippets, so I could not fully verify the current text of subsections (a) and (c).",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -206,16 +506,43 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3407",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.054.007.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21423,
+                    "output_tokens": 784,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act resale certificate furnished by association documents delivered before closing of sale certificate of unpaid assessments for the unit purchaser right to cancel contract after receipt fee for preparation of resale documents association shall furnish within ten days of written request statement of pending litigation and violations transfer of title to prospective purchaser resale certificate resale disclosure package information required before sale seller disclosure",
+                    "search_queries": [
+                        "68 Pa.C.S. 5407 resales of units planned community certificate",
+                        "68 Pa.C.S. 3407 resales of units condominium certificate palegis.us"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5407 (Uniform Planned Community Act, Resales of units)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.054.007.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5407"
+                    ],
+                    "content_hash": "7eee6ae6a1d9f971fb50d5eda17ecc461b8f87827b055ae1a5ce50f7845ab93f",
+                    "notes": "Under \u00a7 5407(a), on a resale by a non-declarant owner the owner must give the purchaser the declaration (without plats and plans), the bylaws, the association rules and a certificate. This must happen before the sales contract is signed or otherwise before conveyance. The certificate covers the monthly assessment, unpaid assessments, other fees, proposed capital expenditures, reserves, financial statements, the budget and similar items. Under \u00a7 5407(b), the association must furnish the certificate within 10 days after the owner requests it. Under \u00a7 5407(d), the purchaser can void the contract until the certificate has been provided and for five days after that, or until conveyance if that comes first. Parallel provisions cover condominiums (68 Pa.C.S. \u00a7 3407) and cooperatives (\u00a7 4409). I chose \u00a7 5407 because it covers planned communities, which is the usual HOA form. Section 5302(a)(12) lets the association charge for preparing the resale certificate.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -224,16 +551,24 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S \u00a7 5310",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 23784,
+                    "output_tokens": 939,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act secret ballot double envelope written ballot voting by absentee ballot ballot shall be mailed to each member identity of the voter ballots shall not be identifiable to the voter sealed ballot deposited ballot without a meeting voting by electronic ballot",
+                    "search_queries": [
+                        "68 Pa.C.S. 5310 voting proxies planned community ballot secret election of executive board",
+                        "Pennsylvania Uniform Planned Community Act \u00a7 5308 meetings of association ballot without meeting"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Pennsylvania section outside the set-aside provisions that requires secret ballots, double envelopes or specific mail-ballot procedures for association elections. The pages I retrieved put voting methods (in person, proxy, absentee or electronic ballot, or another method in the bylaws) and absentee/electronic ballot rules in \u00a7\u00a7 3310, 4310 and 5310. Those are the sections already set aside. The other sections that came up cover meetings, notice, quorums and a pre-election candidate session (\u00a7 5308, with parallels in \u00a7\u00a7 3308 and 4308). They do not address ballot secrecy or envelopes. I did not retrieve and read the text of those other sections, so I'm relying on search snippets and secondary summaries for that point. Confidence in the 'no' is moderate."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -242,34 +577,86 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5306",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20792,
+                    "output_tokens": 1077,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act disqualified from serving eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
+                    "search_queries": [
+                        "68 Pa.C.S. 5303 executive board members officers planned community",
+                        "68 Pa.C.S. 3303 executive board members and officers condominium"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5303 (Uniform Planned Community Act), Executive board members and officers, subsections (b) and (e)",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.55,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5303"
+                    ],
+                    "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                    "notes": "The page is the official chapter 53 text, which includes the full \u00a7 5303. Subsection (e) requires unit owners to elect an executive board of at least three members, and at least a majority must be unit owners. The exception is a two-unit community, where both members must be unit owners. Subsection (b) bars the executive board from determining board members' qualifications, powers, duties or terms of office under (e). It also lets the board fill vacancies for the unexpired term. I did not retrieve any provision setting felony disqualification, term limits, self-nomination rules or a one-per-unit limit. Any such qualifications would come from the declaration or bylaws (see \u00a7 5306). The parallel condominium provision is 68 Pa.C.S. \u00a7 3303(b) and (e), which I saw only in search excerpts on the official chapter 33 page and on Onecle. The cooperative provision (\u00a7 4303) was not retrieved. The Justia copy is the 2016 version, so it may not reflect later amendments.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: The fetched text of \u00a7 5303 only covers subsection (a), which addresses the board's powers and fiduciary duties. It is truncated and does not reach subsections (b) or (e), and nothing shown sets candidate qualification or disqualification rules."
+                    ],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3306(a)(3) (Pennsylvania Uniform Condominium Act)",
+                        "68 Pa.C.S. \u00a7 4306(a)(3) (Real Estate Cooperative Act)",
+                        "68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
+                        "68 Pa.C.S. \u00a7 4303(f)(1) (Real Estate Cooperative Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "election/inspector",
                     "registered": true,
-                    "registered_reliable": true,
+                    "registered_reliable": false,
                     "registered_citation": "68 Pa.C.S. \u00a7 5222(d) (Uniform Planned Community Act, master associations: independent reviewer for unit owner votes)",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.052.022.000..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 51097,
+                    "output_tokens": 2173,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act duties of the inspector sign the certification of results custody of the ballots verify eligibility to vote impartial third party retention of election materials count and tabulate inspector of elections independent third party neutral third party",
+                    "search_queries": [
+                        "Pennsylvania Uniform Planned Community Act inspector of elections 68 Pa.C.S. 5310",
+                        "Pennsylvania Uniform Condominium Act 3310 voting proxies inspector of election",
+                        "68 Pa.C.S. 5303 executive board members and officers independent reviewer 500 units certified public accountant vote management system"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "no_authority_found",
+                    "reason_code": "no_relevant_section",
+                    "citation": "68 Pa.C.S. \u00a7 3303(e)(3) (Uniform Condominium Act, executive board members and officers; independent reviewer of election votes). The planned-community counterpart, as I understand it, is the master-association provision at \u00a7 5222(e.1). The definitions are in \u00a7\u00a7 3103 and 5103.",
+                    "reasons": [
+                        "The citation found bundled several acts, and none of its sections, read on its own page, addresses this subject."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -278,16 +665,45 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 4309",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.009.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 23178,
+                    "output_tokens": 1039,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act quorum quorum requirement present in person or by proxy members entitled to vote percentage of the voting power quorum shall consist of no quorum is required to elect directors one-third of the voting interests adjourned meeting quorum",
+                    "search_queries": [
+                        "68 Pa.C.S. 5310 planned community meetings quorum present in person or by proxy",
+                        "68 Pa.C.S. 3310 condominium association meetings quorum"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5309 (Quorums), Uniform Planned Community Act",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.009.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.9,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5309"
+                    ],
+                    "content_hash": "ce3234070e20866c4c48baa543161bb548908c4d73680bd61263c37e8a61ad34",
+                    "notes": "Under \u00a7 5309(a)(1), unless the bylaws provide otherwise, a quorum is present throughout an association meeting if persons entitled to cast 20% of the votes for electing the executive board are present in person or by proxy at the start of the meeting. The bylaws may require a larger percentage or a smaller one not below 10%. The same quorum rule applies to owner votes and director elections, with no separate election quorum. The retrieved Chapter 33 text also has a fallback in (a)(2) for repeated quorum failures, which refers to 15 Pa.C.S. \u00a7 5756(b). I did not retrieve the planned-community version of that paragraph. Subsection (b) sets a 50% quorum for executive board meetings. Pennsylvania has parallel identical provisions for condominiums (68 Pa.C.S. \u00a7 3309) and cooperatives (\u00a7 4309). I chose \u00a7 5309 because it covers planned communities, which is where most HOAs fall.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3309(a) (Pennsylvania Uniform Condominium Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -296,16 +712,43 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3308",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 22528,
+                    "output_tokens": 834,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act first notice of election second notice of election not less than thirty days prior candidate nomination period date time and place of the election deadline for receipt of ballots list of candidates delivered to members notice of election days before the election",
+                    "search_queries": [
+                        "68 Pa.C.S. 5308 meetings of association notice of meetings planned community",
+                        "68 Pa.C.S. 3308 meetings of association condominium notice of meetings"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5308 (Uniform Planned Community Act, Meetings)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5308"
+                    ],
+                    "content_hash": "d9abdede0824026bbb90c1e4364447b9415902147f2403b58d232d400cb053f0",
+                    "notes": "Section 5308(a) says the bylaws must name the officer who sends notice of any association meeting, including one held to elect directors. Notice must go out not less than 10 nor more than 60 days before the meeting, by hand delivery or prepaid U.S. mail to each unit's mailing address or another address the owner designates in writing. The official page's search snippet also says the notice must state the time and place and the agenda items. I found no Pennsylvania provision requiring a two-notice process, a candidate nomination period, a ballot-receipt deadline, or delivery of a candidate list. This section is general meeting notice, not an election-specific timeline. For condominiums the parallel section is 68 Pa.C.S. \u00a7 3308. The Justia copy is the 2014 version and may predate later amendments. Only the official legis.state.pa.us snippet reflects current text, and I did not see that page in full.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -314,16 +757,43 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3321",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 22923,
+                    "output_tokens": 1439,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act alternative dispute resolution certificate of compliance with prefiling requirements acceptance of the request for resolution tolling of the applicable statute of limitations costs and fees of the dispute resolution proceeding service of the request on the other party refusal to participate considered by the court",
+                    "search_queries": [
+                        "68 Pa.C.S. planned community alternative dispute resolution declarant association civil action prefiling",
+                        "legis.state.pa.us Title 68 Uniform Planned Community Act 5412 5302 dispute resolution"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act. The parallel sections are \u00a7 3321 for condominiums and \u00a7 4322 for cooperatives.",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5321"
+                    ],
+                    "content_hash": "d03dcfbc747ae10c4f21762f2fe6075585d4761b59c203f24112a5e6ab2d3a90",
+                    "notes": "The retrieved page is the full Chapter 53 text, which includes \u00a7 5321, not a page for that section alone. Section 5321 requires planned communities created after its effective date to adopt bylaws with ADR procedures for disputes between unit owners, or between a unit owner and the association. It makes ADR available only where all parties agree, and it assesses ADR costs and fees, excluding attorney fees, equally among the parties. It does not impair the right to bring a private cause of action. I found no Pennsylvania HOA provision that requires ADR or a certificate of compliance before filing suit. I also found no provision on tolling limitations periods or on a court weighing a party's refusal to participate. The section is therefore only a partial match for the topic. \u00a7 5321 is cross-referenced in \u00a7 5322, which delays a complaint to the Bureau of Consumer Protection until ADR has been tried or refused. I did not retrieve the text of \u00a7\u00a7 3321 and 4322 itself, only references to them.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -332,16 +802,44 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3302",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49663,
+                    "output_tokens": 1005,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act notice and hearing at least ten days prior to the hearing date time and place of the hearing nature of the alleged violation and the provision violated decision in writing provided to the member disciplinary action against a member suspension of rights or privileges of membership right to attend and present a defense",
+                    "search_queries": [
+                        "68 Pa.C.S. 5302 planned community powers of association fines notice opportunity to be heard",
+                        "68 Pa.C.S. 3302 condominium association powers fines notice opportunity to be heard legis.state.pa.us",
+                        "legis.state.pa.us Section 5302 Title 68 Power of unit owners' association planned community"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S \u00a7 5302",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5302"
+                    ],
+                    "content_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
+                    "notes": "The statute requires only 'notice and an opportunity to be heard' before fines. The pages I retrieved show no minimum notice period, hearing procedure, written-decision requirement or right to counsel. The official page snippet also shows the same condition applies to suspending owners' rights while assessments are delinquent or violations remain uncured (Justia 2025 text, (a)(11)(ii)). The detailed procedures in the suggested query are not in the statute text I retrieved. The condominium equivalent, \u00a7 3302(a)(11), is at https://legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.033.002.000..HTM.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -350,16 +848,24 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3302",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21867,
+                    "output_tokens": 1023,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act may not exceed per violation levy reasonable fines for violations fine for each day the violation continues aggregate amount of the fines adopted and distributed schedule of fines fine may not constitute a lien increase in the amount of the fine schedule of fines monetary penalty continuing violation",
+                    "search_queries": [
+                        "68 Pa.C.S. 5302 planned community fines reasonable notice opportunity to be heard legis.state.pa.us",
+                        "Pennsylvania 68 Pa.C.S. 5314 planned community fines lien unpaid fines assessments"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Pennsylvania provision, other than the set-aside \u00a7 5302(a)(11) and its condominium counterpart \u00a7 3302(a)(11), that sets limits or guidance on fine amounts. The planned community statute only lets the association levy 'reasonable fines' after notice and an opportunity to be heard. Secondary sources say it sets no dollar cap, no per-day limit, and no required fine schedule. The only other provision I found that mentions fines is 68 Pa.C.S. \u00a7 5315(a), and it makes fines lienable without limiting their amount. Its text appeared in search snippets from Justia and FindLaw, and I did not retrieve it from the official legislative site. I did not retrieve the Uniform Condominium Act or Real Estate Cooperative Act text beyond the set-aside reference, so a condominium or cooperative fine-limit provision cannot be fully ruled out."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -368,16 +874,45 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act",
                     "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 23809,
+                    "output_tokens": 1175,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act internal dispute resolution informal procedure to resolve a dispute written agreement reached by the parties is binding no fee charged for participation in the procedure director or committee designated to meet with the member either party may refuse to participate deemed to have satisfied the procedure explanation of the internal procedure in the annual disclosure",
+                    "search_queries": [
+                        "Pennsylvania Uniform Planned Community Act 68 Pa.C.S. dispute resolution procedure association members complaint",
+                        "legis.state.pa.us 68 Pa.C.S. 5302 planned community association powers alternative dispute resolution"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5321 (Alternative dispute resolution in planned communities)",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5321"
+                    ],
+                    "content_hash": "d03dcfbc747ae10c4f21762f2fe6075585d4761b59c203f24112a5e6ab2d3a90",
+                    "notes": "The URL is the Chapter 53 page on the PA General Assembly site, which displays \u00a7 5321 along with the rest of the chapter. Under \u00a7 5321, a planned community created after the section's effective date must adopt bylaws establishing alternative dispute resolution procedures for disputes between unit owners, or between a unit owner and the association. Communities created before that date may adopt such bylaws but are not required to. The section also says it does not impair anyone's right to bring a private cause of action. The retrieved text does not set the specific features in the topic description: binding written agreements, no fee, a designated director or committee, either party's right to refuse, or disclosure in an annual statement. The section only requires the bylaws to establish procedures. Related provisions: \u00a7 5322 says a unit owner cannot file a Bureau of Consumer Protection complaint until the owner has exhausted ADR or 100 days have passed. It also allows immediate filing if no ADR is available or the association refuses it. The parallel provisions for condominiums are \u00a7 3321 and for cooperatives \u00a7 4322. I retrieved only the chapter-level page, not a page for \u00a7 5321 alone.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3321"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -386,16 +921,43 @@
                     "registered_reliable": true,
                     "registered_citation": "15 Pa.C.S. \u00a7 5712 (Nonprofit Corporation Law) \u2014 Standard of care, justifiable reliance and business judgment rule",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.012.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20449,
+                    "output_tokens": 1232,
+                    "query": "Pennsylvania nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors discharging the duties of a director reasonably believes to be in the best interests",
+                    "search_queries": [
+                        "15 Pa.C.S. 5712 standards of conduct for directors nonprofit corporation",
+                        "68 Pa.C.S. 5303 executive board members officers standard of care planned community"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "15 Pa.C.S. \u00a7 5712 (Standard of care, justifiable reliance and business judgment rule)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.012.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5712"
+                    ],
+                    "content_hash": "3f208b5af5b256b8f33564c154f99998b422eb102bd76f361df54d374325bea2",
+                    "notes": "This is the Nonprofit Corporation Law section. It makes a director a fiduciary who must act in good faith, in a manner reasonably believed to be in the corporation's best interests, and with the care of a person of ordinary prudence. The retrieved search excerpts show the section is titled as the business judgment rule and that the findlaw copy includes a self-dealing condition. They did not show the full text of the subsection setting out the rule's presumption and limits, so check the page for that. 15 Pa.C.S. \u00a7 5717 limits standing: the duty runs to the corporation, not to individual members. It applies to HOAs organized as nonprofit corporations. For planned communities, 68 Pa.C.S. \u00a7 5303(a) separately imposes a fiduciary standard on executive board members and officers, using the same good-faith and ordinary-prudence wording. It does not use the business judgment rule label in the excerpts I retrieved.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -404,16 +966,46 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
                     "registered_url": "https://palrb.gov/getfile.cfm?file=resources%2Fpreservation-project%2Fpltiftopdf%2F20002099%2F2004%2F0%2Fact%2F0189.pdf&view=true",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 19784,
+                    "output_tokens": 1335,
+                    "query": "Pennsylvania nonprofit corporation act reasonable inquiry informed decision reliance on reports reliance on experts officers and directors entitled to rely on information opinions reports or statements professional or expert competence",
+                    "search_queries": [
+                        "15 Pa.C.S. 5712 standard of care and justifiable reliance directors nonprofit",
+                        "68 Pa.C.S. 5303 planned community executive board standard of care fiduciary"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Executive board members and officers)",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.88,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5303"
+                    ],
+                    "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                    "notes": "Section 5303(a) says planned-community officers and executive board members stand in a fiduciary relation to the association. They must act in good faith, in a manner they reasonably believe is in the association's best interests, and with care, including reasonable inquiry, skill and diligence, as a person of ordinary prudence would use. The same subsection lets them rely in good faith on information, opinions, reports or financial statements from the following: other officers or employees they reasonably believe are reliable and competent; counsel, accountants or other experts; and board committees they do not serve on. The official palegis.us URL is a Chapter 53 page, and the snippet I retrieved from it showed \u00a7 5303, so it is not a section-only page. The FindLaw and CommunityPay pages show \u00a7 5303 itself. For HOAs that are nonprofit corporations but not planned communities under the UPCA, the parallel provision is 15 Pa.C.S. \u00a7 5712(a). It has a similar standard, including reasonable inquiry, and its current version is titled 'Standard of care, justifiable reliance and business judgment rule.' A Carbon County court opinion describes the two standards as substantially the same.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
+                        "68 Pa.C.S. \u00a7 4303(f)(1) (Real Estate Cooperative Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -422,16 +1014,46 @@
                     "registered_reliable": true,
                     "registered_citation": "15 Pa.C.S. \u00a7 5728 (Interested directors or officers; quorum)",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20434,
+                    "output_tokens": 1713,
+                    "query": "Pennsylvania nonprofit corporation act duty of loyalty conflict of interest self-dealing interested director transaction disclosure of interest",
+                    "search_queries": [
+                        "68 Pa.C.S. 5303 executive board members officers standard of care planned community conflict of interest",
+                        "15 Pa.C.S. 5728 interested directors or officers nonprofit corporation"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act), Executive board members and officers: powers and fiduciary status",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5303"
+                    ],
+                    "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                    "notes": "Section 5303(a) says HOA officers and executive board members stand in a fiduciary relation to the association. They must act in good faith and in a manner they reasonably believe to be in the association's best interests. This is the general duty of loyalty for planned communities. It has no express conflict-of-interest or self-dealing prohibition, so the topic is only partly covered. The Uniform Planned Community Act has no separate interested-transaction provision in what I retrieved. A related provision applies if the HOA is incorporated as a nonprofit. 15 Pa.C.S. \u00a7 5728 (Interested directors or officers; quorum) says a transaction between the corporation and its directors or officers is not void or voidable solely for that reason if safe-harbor conditions are met. The sources I retrieved show that section is subject to the bylaws. I retrieved \u00a7 5728 through FindLaw and the legis.state.pa.us section page (https://legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.028.000..HTM). Related duty: 15 Pa.C.S. \u00a7 5712 (director fiduciary standard). The palegis.us URL is a chapter 53 page that displays the full text of \u00a7 5303. The 5303 text comes from search-result excerpts, not a full-page read.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
+                        "68 Pa.C.S. \u00a7 4303(f)(1) (Real Estate Cooperative Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -440,16 +1062,45 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3311",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.013.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20842,
+                    "output_tokens": 1054,
+                    "query": "Pennsylvania nonprofit corporation act personal liability of directors indemnification volunteer immunity limitation of liability directors and officers insurance not personally liable immunity from civil liability indemnify and hold harmless",
+                    "search_queries": [
+                        "68 Pa.C.S. 5303 executive board members officers liability planned community",
+                        "15 Pa.C.S. 5713 limitation of liability of directors nonprofit corporation"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "15 Pa.C.S. \u00a7 5713 (Personal liability of directors), Nonprofit Corporation Law",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.013.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.6,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5713"
+                    ],
+                    "content_hash": "afbdfdde05fdb8840cfc704d315357bb697dec1f69641a59b6f5f7127d630be1",
+                    "notes": "Under \u00a7 5713(a), if a bylaw adopted by the members so provides, a director is not personally liable for monetary damages for any action taken. The exception is where the director breached or failed to perform the duties of office and the breach or failure constitutes self-dealing, willful misconduct or recklessness. Under \u00a7 5713(b), the protection does not cover criminal liability or tax liability. This applies to HOAs organized as nonprofit corporations. It covers personal liability only, and the pages retrieved do not address D&O insurance. For planned communities, 68 Pa.C.S. \u00a7 5303(a) separately makes board members and officers fiduciaries of the association and sets a standard of care. The pages I retrieved do not show an HOA-specific immunity or D&O insurance requirement. I did not retrieve the indemnification provisions (15 Pa.C.S. Subch. 85D) or the volunteer immunity statutes, so this answer does not cover them.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 5311 (Uniform Planned Community Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -458,68 +1109,165 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
                     "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 20348,
+                    "output_tokens": 1436,
+                    "query": "Pennsylvania nonprofit corporation act standard of care duty of care ordinarily prudent person in a like position good faith best interests of the corporation standards of conduct for directors under similar circumstances reasonably believes",
+                    "search_queries": [
+                        "68 Pa.C.S. 5303 executive board standard of care officers members planned community",
+                        "15 Pa.C.S. 5712 standard of care and justifiable reliance directors nonprofit"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "yes",
+                    "topic_match": "yes",
+                    "coverage": "full",
+                    "sections_observed": [
+                        "5303"
+                    ],
+                    "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
+                    "notes": "Section 5303(a), as reproduced by a code publisher (communitypay.us), makes officers and executive board members fiduciaries of the association. They must act in good faith, in a manner they reasonably believe is in the association's best interests, and with the care, including reasonable inquiry, skill and diligence, of a person of ordinary prudence under similar circumstances. The official palegis.us URL is the Chapter 53 page, which contains \u00a7 5303. I did not retrieve a page showing only that section. The palegis snippet did not display the fiduciary-standard sentence itself, and I took that text from the publisher copies. For an HOA that is a nonprofit corporation but not a planned community under the UPCA, the parallel standard is 15 Pa.C.S. \u00a7 5712(a) (official page: https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.012.000..HTM). A Carbon County court opinion describes the two standards as substantially the same.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3303 (Uniform Condominium Act), Executive board members and officers \u2014 unit owners may reject a budget or capital expenditure approved by the executive board within 30 days",
+                        "68 Pa.C.S. \u00a7 4303(f)(1) (Real Estate Cooperative Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "meetings/executive_session",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 10, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21795,
+                    "output_tokens": 765,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act executive session closed meeting closed session may be closed to discuss closed to the members employment and personnel matters alleged violations of the declaration collection of unpaid assessments attorney-client privileged communications reconvene in open session general subject matter noted in the minutes disciplinary hearing of a member",
+                    "search_queries": [
+                        "Pennsylvania Uniform Planned Community Act 5308 meetings of executive board executive session",
+                        "Pennsylvania Uniform Condominium Act 3308 meetings executive session 68 Pa.C.S."
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Pennsylvania provision on closed executive sessions in the Uniform Planned Community Act (68 Pa.C.S. \u00a7 5308) or the Uniform Condominium Act (68 Pa.C.S. \u00a7 3308). The \u00a7 3308 text I retrieved covers annual and special meetings, notice, remote participation, pre-election candidate sessions and recording of meetings, with nothing on permitted executive-session topics or procedures. For \u00a7 5308, the legis.state.pa.us page and the palegis.us chapter 53 page showed only subsections on timing and notice, pre-election sessions and election of the board after declarant control. The text I retrieved did not show the rest of \u00a7 5308 (subsections (b), (c) and (e)). Secondary sources describe it as covering delivery of notice, remote participation and recording, and one says the Act has no executive-session framework. One secondary source (minutesmith.com) claims \u00a7 5308(c)-(d) lists executive-session topics. That conflicts with the statutory text I retrieved, so I did not rely on it. I did not retrieve the Real Estate Cooperative Act (\u00a7 4308) or the Nonprofit Corporation Law, so I cannot rule out a related provision there."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "meetings/member_participation",
                     "registered": true,
-                    "registered_reliable": true,
+                    "registered_reliable": false,
                     "registered_citation": "68 Pa.C.S. \u00a7 5308 (Uniform Planned Community Act \u2013 Meetings)",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49532,
+                    "output_tokens": 1605,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act right to attend right to speak meetings shall be open to all members reasonable opportunity to be heard designated period for owner comment prior to a vote on an agenda item rules governing member comments subject to reasonable rules of order before board action is taken",
+                    "search_queries": [
+                        "68 Pa.C.S. 5308 meetings executive board unit owners attend planned community",
+                        "68 Pa.C.S. 3308 meetings of unit owners association executive board open to unit owners",
+                        "68 Pa.C.S. \u00a7 5308 Meetings legis.state.pa.us pre-election sessions recorded meeting"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5308 (Uniform Planned Community Act \u2013 Meetings); the parallel condominium provision is 68 Pa.C.S. \u00a7 3308",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.45,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5308"
+                    ],
+                    "content_hash": "d9abdede0824026bbb90c1e4364447b9415902147f2403b58d232d400cb053f0",
+                    "notes": "The retrieved text of \u00a7 5308 covers meeting timing and notice (a), remote participation (c), pre-election candidate sessions (d), and recording of meetings (e). The excerpts I retrieved do not include a general right for members to attend or speak at open board meetings, and I found no comment-period requirement. The only speaking right I saw is in (d). Where there are more candidates than open board seats, the bylaws must provide a special session on a candidate's request, and each candidate gets equal time to address the owners. Subsection (b) was not displayed in the excerpts, so I could not check it. A secondary site (minutesmith.com) says \u00a7 5308(c) makes board meetings open, but the official text I retrieved shows (c) is about remote participation, so I did not rely on that claim. Another secondary site (myhoabudget.com) says the UPCA does not address open meetings. The same \u00a7 5308 text appears in the Condominium Act at \u00a7 3308, whose official page is https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.033.008.000..HTM. The Real Estate Cooperative Act equivalent is \u00a7 4308, which I did not retrieve. Any open-meeting or speaking right is therefore likely to come from the association's bylaws or declaration, not from the statute.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3308",
+                        "68 Pa.C.S. \u00a7 4308"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "meetings/minutes_requirement",
                     "registered": true,
-                    "registered_reliable": true,
+                    "registered_reliable": false,
                     "registered_citation": "68 Pa.C.S. \u00a7 5316 (Uniform Planned Community Act, Association records)",
                     "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 49580,
+                    "output_tokens": 1793,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act minutes of the meeting keep minutes minutes shall be maintained record of the votes cast action taken by the board made available within a reasonable time written record of the proceedings minute book retained for a period of request for a copy of the minutes",
+                    "search_queries": [
+                        "68 Pa.C.S. 5316 books and records association planned community minutes of meetings",
+                        "68 Pa.C.S. 3316 records condominium association minutes",
+                        "palegis.us 68 Pa.C.S. 5316 \"Association records\" executive board minutes \"reasonably available for examination\" \"executive board\" records inspect copy"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5316 (Uniform Planned Community Act, Association records)",
+                    "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "authority_tier": "official",
+                    "confidence": 0.5,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5316"
+                    ],
+                    "content_hash": "637c0f9fc3a5531a3216405c0096d8afcdecab32ec3a7ba2df346930f54bb7b5",
+                    "notes": "The URL is the official General Assembly page for Chapter 53, which includes \u00a7 5316 (Association records). Search snippets showed that \u00a7 5316(a) requires the association to keep financial records, and that other records are to be reasonably available for examination. The Uniform Planned Community Act reproductions I retrieved (Attorney General PDF, a community PDF) list executive board minutes among the association records delivered at turnover. I did not retrieve a statutory sentence that expressly requires minutes to be recorded or sets a deadline for making them available. A snippet from the official Title 68 index text also read 'A board shall keep minutes and a record of its proceedings', but I could not tell which section it belongs to, so I did not rely on it. A section on meetings (\u00a7 5308) may contain a more direct minutes duty. The condominium equivalent is 68 Pa.C.S. \u00a7 3316 (legis.state.pa.us Chapter 33 page). For associations that are nonprofit corporations, 15 Pa.C.S. \u00a7 5508 may also apply, but I did not retrieve it.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -528,16 +1276,43 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3308",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 21877,
+                    "output_tokens": 1021,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act notice of the meeting notice of a board meeting at least ten days before the meeting days before the meeting hand delivery or first-class mail notice by electronic mail posted on the association website time date and location of the meeting emergency meeting without notice notice shall state affidavit of mailing or posting",
+                    "search_queries": [
+                        "68 Pa.C.S. 5308 Meetings executive board open to unit owners notice planned community",
+                        "68 Pa.C.S. 3308 Meetings condominium executive board notice 3 days"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5308 (Uniform Planned Community Act \u2013 Meetings), subsections (a)\u2013(b)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.7,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5308"
+                    ],
+                    "content_hash": "d9abdede0824026bbb90c1e4364447b9415902147f2403b58d232d400cb053f0",
+                    "notes": "The retrieved text of \u00a7 5308(a) says the bylaws must name the officer who, not less than 10 nor more than 60 days before any meeting, causes notice to be hand delivered or sent prepaid by U.S. mail. Delivery goes to each unit's mailing address or another address the owner designates in writing. Subsection (b)(2) allows fax, e-mail or other electronic notice if the owner agreed in writing or the bylaws expressly permit it. Electronic notice is deemed given when sent. The section covers meetings of the association (unit owners) and does not set a separate notice period for executive board meetings. Subsection (c) allows remote participation in board or association meetings. I did not retrieve any text on emergency meetings, posting on a website, or affidavits of mailing. The condominium equivalent is 68 Pa.C.S. \u00a7 3308 and the cooperative equivalent is \u00a7 4308. Planned communities created before Feb. 2, 1997 may not be covered by this Act.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -546,16 +1321,44 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3308",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 50459,
+                    "output_tokens": 916,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act without a physical location deemed present in person electronic means telephonically video conference remote participation concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
+                    "search_queries": [
+                        "Pennsylvania Uniform Planned Community Act 5308 meetings of association electronic means",
+                        "68 Pa.C.S. 3308 meetings condominium association telephone video conference",
+                        "Justia Pennsylvania Title 68 Chapter 53 Section 5308 Meetings use of remote technology"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5308(c) (Uniform Planned Community Act, Meetings \u2013 Use of remote technology)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.85,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5308"
+                    ],
+                    "content_hash": "d9abdede0824026bbb90c1e4364447b9415902147f2403b58d232d400cb053f0",
+                    "notes": "The retrieved official page for \u00a7 5308 includes subsection (c). Unless the bylaws provide otherwise, a person may take part in a meeting of the executive board or the association by conference telephone or other remote electronic technology, including the Internet. The technology must let each participant hear the others. Participation this way counts as in-person attendance. The page also shows subsection (e) on recording meetings. The statute does not address the other items in the topic description. It does not mention hybrid meetings, a designated platform, identity-verification measures, or a physical meeting location. The same text appears for condominiums at 68 Pa.C.S. \u00a7 3308(c), which the search results showed on legis.state.pa.us (Title 68 page) and on Justia. I did not retrieve a separate page for it. \u00a7 5308 applies to planned communities, which is the HOA case, so I chose it over \u00a7 3308.",
+                    "reasons": [],
+                    "parallels_admitted": []
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -564,48 +1367,96 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 3407",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.054..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 19796,
+                    "output_tokens": 1224,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act public offering statement reserve information resale package statement of reserves statement of the balance of reserve accounts estimated current replacement cost of components budget summary delivered to unit owners disclosure of deferred maintenance notice that reserves are not funded certificate of assessments and reserve balances reserve disclosure summary of the reserve study",
+                    "search_queries": [
+                        "68 Pa.C.S. 5407 resales of units certificate capital expenditures reserves planned community",
+                        "68 Pa.C.S. 3407 resales of units certificate condominium reserves statement"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5407(a)(4)-(5) (Uniform Planned Community Act, resales of units)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.054..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.8,
+                    "governs_topic": "partial",
+                    "topic_match": "yes",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5407"
+                    ],
+                    "content_hash": "7eee6ae6a1d9f971fb50d5eda17ecc461b8f87827b055ae1a5ce50f7845ab93f",
+                    "notes": "Section 5407 applies to planned communities, which is the usual HOA form. Within 10 days of a unit owner's request, the association must furnish a resale certificate. The certificate must include a statement of capital expenditures proposed for the current and next two fiscal years, (a)(4). It must also include a statement of the amount of any reserves for capital expenditures and any portions designated for specific projects, (a)(5). It must also include the most recent balance sheet and income and expense statement, (a)(6). The condominium counterpart is 68 Pa.C.S. \u00a7 3407, with the same items. It is partial because the disclosure is limited to the reserve balance and capital expenditure projections for prospective buyers. I did not find a reserve-study requirement or a separate disclosure of reserve adequacy or deferred maintenance. The reserve text in subsections (a)(4)-(5) was displayed in the retrieved Justia 2010 version of \u00a7 5407, not in the snippets of the official page or the 2025 Justia page. The official page is a chapter-level page that contains \u00a7 5407, not a page for that section alone.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3402(a)(6) (Pennsylvania Uniform Condominium Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 10, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 45736,
+                    "output_tokens": 1562,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act percent funded minimum annual reserve contribution reserve fund reserve account funding plan waiver of reserve funding by vote of the members baseline funding threshold funding special assessment in lieu of reserve contributions reserves for major repair and replacement establish a reserve account for capital expenditures reduce or waive reserve contributions",
+                    "search_queries": [
+                        "68 Pa.C.S. 5314 planned community common expenses assessments reserves capital expenditures",
+                        "68 Pa.C.S. 3314 condominium common expenses reserves budget capital expenditures",
+                        "68 Pa.C.S. \u00a7 5302 Power of unit owners' association legis.state.pa.us"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "topic_not_governed",
+                    "citation": "68 Pa.C.S. \u00a7 5302(a)(2) (Uniform Planned Community Act); the parallel provision for condominiums is 68 Pa.C.S. \u00a7 3302(a)(2)",
+                    "governs_topic": "no",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "The retrieved text of \u00a7 5302(a)(2) only lets the association adopt and amend budgets for revenues, expenditures and reserves. It sets no required funding level, percentage, minimum contribution or funding plan. The pages I retrieved for \u00a7\u00a7 5314 and 3314 require an annual budget and assessments but also set no reserve funding standard. Disclosure provisions (\u00a7\u00a7 5402(a)(7)(ii) and 3402(a)(6)(ii) for offering statements, and \u00a7\u00a7 5407 and 3407 for resale certificates) only require reporting reserves, according to secondary sources. I did not retrieve those sections from an official site. I found no Pennsylvania statute that mandates a reserve funding standard. A secondary source (propfusion.com) says the same, but I did not rely on it for the citation. Any funding requirement would come from the association's own governing documents. I did not retrieve the \u00a7 3302 page itself."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 10, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
+                    "regime": "",
                     "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 22397,
+                    "output_tokens": 1081,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act structural integrity reserve study reserve analysis reserve study study of the reserves conducted at least once every three years qualifications of the person preparing the study identification of common element components estimated cost of repair or replacement of components date of the last reserve study on-site inspection of components scope of the study",
+                    "search_queries": [
+                        "68 Pa.C.S. 5314 planned community reserves capital expenditures",
+                        "68 Pa.C.S. 3314 condominium reserve study association budget"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "status": "no_authority_found",
+                    "reason_code": "no_authority_found",
+                    "fallback_recommendation": "",
+                    "reasons": [
+                        "I found no Pennsylvania statute requiring a reserve study, or setting its frequency or scope, under the Uniform Condominium Act (68 Pa.C.S. Pt. II Subpt. B), the Uniform Planned Community Act (Subpt. D) or the Real Estate Cooperative Act. The related provisions I retrieved only authorize or disclose reserves. Condominium associations may adopt budgets for revenues, expenditures and reserves (\u00a7 3302(a)(2)). Resale certificates must state the amount of reserves for capital expenditures (\u00a7\u00a7 3407, 5407). Public offering statements must describe budgeted reserves, or say there are none (\u00a7\u00a7 3402, 5402). Budgets are adopted at least annually (\u00a7\u00a7 3314, 5314). None of these require a reserve study. My conclusion that no mandate exists rests partly on secondary commentary, not on a full read of the official text. Governing documents may impose study requirements."
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
@@ -614,40 +1465,102 @@
                     "registered_reliable": true,
                     "registered_citation": "68 Pa.C.S. \u00a7 5302(a)(1) (Uniform Planned Community Act, Power of unit owners' association)",
                     "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 3,
+                    "input_tokens": 45420,
+                    "output_tokens": 1455,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act adopt amend or repeal rules notice of proposed rule change thirty days before adoption rule becomes effective members may petition for reversal rule adopted at open meeting notice of rule change to members board authority to adopt rules operating rules rule change",
+                    "search_queries": [
+                        "68 Pa.C.S. 5302 planned community powers of executive board adopt and amend bylaws and rules and regulations",
+                        "68 Pa.C.S. 3302 condominium powers of unit owners' association adopt and amend rules and regulations",
+                        "68 Pa.C.S. 5306 bylaws planned community procedure rules amendment notice"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5302(a)(1) (Uniform Planned Community Act, Power of unit owners' association)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.5,
+                    "governs_topic": "partial",
+                    "topic_match": "uncertain",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5302"
+                    ],
+                    "content_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
+                    "notes": "Section 5302(a)(1) gives the association, subject to the declaration, the power to adopt and amend bylaws and rules and regulations. The pages I retrieved show no statutory notice period, open-meeting requirement, or member-petition procedure for adopting or amending rules, so those procedures are left to the declaration and bylaws. The condominium counterpart is 68 Pa.C.S. \u00a7 3302(a)(1), with the same wording. Section 5306(a)(6) requires the bylaws to state the method of amending the bylaws. That covers bylaws, not rules. I did not retrieve a Pennsylvania Real Estate Cooperative Act section on rule adoption.",
+                    "reasons": [],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3302",
+                        "68 Pa.C.S. \u00a7 4302(a)(1) (Real Estate Cooperative Act)"
+                    ]
                 },
                 {
                     "jurisdiction": "us/pa",
                     "topic_key": "rules/enforcement_consistency",
                     "registered": true,
-                    "registered_reliable": true,
+                    "registered_reliable": false,
                     "registered_citation": "68 Pa.C.S. \u00a7 5113 (Uniform Planned Community Act) \u2014 Obligation of good faith",
                     "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/00.051..htm",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                    "regime": "",
+                    "candidates_tried": [
+                        {
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                            "origin": "model_choice",
+                            "authority_tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
                     ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
+                    "search_requests": 2,
+                    "input_tokens": 19783,
+                    "output_tokens": 1409,
+                    "query": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums) or Uniform Planned Community Act or Real Estate Cooperative Act enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive uniform enforcement selective enforcement arbitrary and capricious",
+                    "search_queries": [
+                        "68 Pa.C.S. 5302 powers of unit owners' association planned community rules regulations enforcement",
+                        "Pennsylvania Uniform Planned Community Act 5302 palegis.us OR legis.state.pa.us OR pacodeandbulletin"
+                    ],
+                    "legs": 1,
+                    "model": "claude-sonnet-5-5",
+                    "authority_preference": "official_first",
+                    "status": "admitted",
+                    "reason_code": "admitted",
+                    "citation": "68 Pa.C.S. \u00a7 5302(a)(1), (a)(11) (Uniform Planned Community Act, power of unit owners' association)",
+                    "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                    "authority_tier": "official",
+                    "confidence": 0.3,
+                    "governs_topic": "partial",
+                    "topic_match": "no",
+                    "coverage": "partial",
+                    "sections_observed": [
+                        "5302"
+                    ],
+                    "content_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
+                    "notes": "The retrieved pages show no express requirement of uniform, non-arbitrary or non-capricious enforcement in the Pennsylvania planned-community statute. Section 5302 is the closest provision I found. It lets the association adopt rules (a)(1). It also lets the association levy only reasonable fines for violations after notice and an opportunity to be heard (a)(11). That addresses reasonableness and procedural fairness, not consistent enforcement across owners. I did not retrieve the condominium or cooperative acts, or any good-faith or selective-enforcement provision. Any such duty may come from case law or the governing documents rather than a statute.",
+                    "reasons": [
+                        "The section text on the page does not appear to address this topic: Section 5302(a)(1) and (a)(11) only grant the association general powers, including adopting rules and regulations. Nothing in the fetched text requires uniform, non-arbitrary, or non-capricious enforcement, so it does not address the topic."
+                    ],
+                    "parallels_admitted": [
+                        "68 Pa.C.S. \u00a7 3302"
+                    ]
                 }
             ],
             "url_patterns": {
                 "us/pa": {
-                    "status": "settled",
-                    "detail": "Already attempted with this many official links; tried again once more are on file."
+                    "status": "failed",
+                    "detail": "No consistent pattern could be inferred from the stored links."
                 }
             }
         },
@@ -656,5 +1569,5 @@
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-10T14:32:35-07:00"
+    "updated_at": "2026-10-10T14:58:08-07:00"
 }

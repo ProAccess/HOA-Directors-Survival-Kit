@@ -108,7 +108,37 @@ function documentIngestDesignation(string $jKey, string $layer, string $url, ?st
         $fits[$designation] = ($fits[$designation] ?? 0) + count($cited);
     }
     uksort($counts, static fn(string $a, string $b): int => [$fits[$b] ?? 0, $counts[$b]] <=> [$fits[$a] ?? 0, $counts[$a]]);
-    return (string)(array_key_first($counts) ?? '');
+    $chosen = (string)(array_key_first($counts) ?? '');
+
+    // A page recorded as an act's own text page belongs to that act, but nothing may cite it yet: Pennsylvania's
+    // nonprofit Chapter 55 page (15 Pa.C.S.) took the state's most-cited code, 68 Pa.C.S., and read as no sections at
+    // all (2026-10-10). The act's own code is used when it reads more of the page than the guess does.
+    $own = documentIngestTextPageDesignation($jKey, $url);
+    if ($own !== '' && $own !== $chosen && $text !== null
+        && count(documentIngestSegment($jKey, $text, $own)) > count(documentIngestSegment($jKey, $text, $chosen))) {
+        return $own;
+    }
+    return $chosen;
+}
+
+/** The code designation ("15 Pa.C.S.") of the act whose own text page $url is, from its recorded citation; '' when none or ambiguous. */
+function documentIngestTextPageDesignation(string $jKey, string $url): string
+{
+    $key = strtolower((string)preg_replace('/#.*$/', '', trim($url)));
+    $found = [];
+    $entry = loadRegimeRegistry()[$jKey] ?? [];
+    foreach (['regimes', 'overlays'] as $bucket) {
+        foreach ((array)($entry[$bucket] ?? []) as $node) {
+            if (!is_array($node)) continue;
+            $pages = array_map(static fn($p): string => strtolower((string)preg_replace('/#.*$/', '', trim((string)$p))), (array)($node['text_pages'] ?? []));
+            if (!in_array($key, $pages, true)) continue;
+            $prefix = (string)($node['citation_prefix'] ?? '');
+            if (!str_contains($prefix, '§')) continue;
+            $designation = trim((string)strstr($prefix, '§', true), " ,");
+            if ($designation !== '' && preg_match_all('/[A-Za-z]/', $designation) >= 2) $found[$designation] = true;
+        }
+    }
+    return count($found) === 1 ? (string)array_key_first($found) : '';
 }
 
 /** One citation for a run of adjacent sections: "O.C.G.A. §§ 14-3-851 to 14-3-859", or "765 ILCS 160/1-30 to 1-35" where the designation names an act. */

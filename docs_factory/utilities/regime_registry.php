@@ -27,10 +27,20 @@ function regimeRegistryPath(): string
 
 function loadRegimeRegistry(): array
 {
+    // Decoding the registry (~870 KB) costs ~4 ms, and act matching calls this once per citation: a health check of
+    // one state spent seconds here. Reading the file is ~0.04 ms, so the decoded copy is reused only while the text is
+    // byte-for-byte the same; any writer, in this request or another, is seen at once.
+    static $raw = null;
+    static $decoded = [];
     $path = regimeRegistryPath();
     if (!is_file($path)) return [];
-    $data = json_decode((string)file_get_contents($path), true);
-    return is_array($data['jurisdictions'] ?? null) ? $data['jurisdictions'] : [];
+    $text = (string)file_get_contents($path);
+    if ($text !== $raw) {
+        $data = json_decode($text, true);
+        $decoded = is_array($data['jurisdictions'] ?? null) ? $data['jurisdictions'] : [];
+        $raw = $text;
+    }
+    return $decoded;
 }
 
 /**

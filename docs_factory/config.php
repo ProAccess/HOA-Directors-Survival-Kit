@@ -558,6 +558,26 @@ $ai_cost_estimates = [
     'per_web_search_usd' => (float)(getenv('AI_COST_PER_WEB_SEARCH_USD') ?: 0.01),
 ];
 
+// Spending limit for one 'Process Selected Jurisdictions' batch run, in approximate US dollars.
+//
+// A batch can carry many jurisdictions through several paid steps (searching for sources, reading documents already
+// on file, comparing matching sections, the automatic fixes, drafting Adaptive Topics), one request per state and
+// step, so no single step can see what the whole run has cost. Every AI call the batch makes is counted against this
+// limit, estimated at the rates in $ai_cost_estimates above: an estimate, not a bill.
+//
+// When the estimate reaches the limit, the batch stops sending AI requests. Steps under way stop cleanly, as they do
+// for Stop, so nothing refused is recorded as an answer, and everything found so far is kept. The page then asks how
+// much more to allow, offering this amount (the admin may type another, up to BATCH_SPEND_STEP_MAX_USD below); Cancel
+// leaves the run paused, and 'Resume' asks the same question. The state that was interrupted is picked up again from
+// its start; its finished steps are skipped or cheap the second time. A call already under way when the limit is
+// reached completes, so a run can end slightly above it.
+//
+// Searches and drafting started outside a batch are not counted here. 0 turns the limit off (spending is still counted).
+$max_batch_dollar_limit = max(0.0, (float)(getenv('MAX_BATCH_DOLLAR_LIMIT') !== false ? getenv('MAX_BATCH_DOLLAR_LIMIT') : 200));
+// When a run reaches its limit, the admin may type how much more to allow (offered as $max_batch_dollar_limit). This
+// caps one such entry, so a mistyped extra zero cannot authorise a fortune; a larger total is reached by continuing again.
+if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (float)(getenv('BATCH_SPEND_STEP_MAX_USD') ?: 1000));
+
 // Jurisdiction table indicator thresholds: whether source coverage (Src) is substantial
 // enough to generate a jurisdiction-aligned document version, and the matched-source
 // share at which the Authority gauge turns green (below it stays neutral gray).

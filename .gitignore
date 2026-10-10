@@ -85,6 +85,8 @@ docs_factory/gendocs/legal_packages/cache/last_saved/
 docs_factory/gendocs/legal_packages/cache/dependency_index_*.json
 # Per-machine: this machine's AI account state, never another's.
 docs_factory/gendocs/legal_packages/cache/ai_account_status.json
+# One batch run's running spend against its limit; pruned after 30 days. Raises are kept in the audit log.
+docs_factory/gendocs/legal_packages/cache/spend_ledgers/
 *.lock
 
 # Backup and temporary files

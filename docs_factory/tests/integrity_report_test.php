@@ -49,8 +49,9 @@ $check('no source is listed twice', count($seen) === count(array_unique($seen)),
 $check('internal index list is not leaked', !array_key_exists('source_indexes', (array)$g), 'leaked');
 
 $check('severity is its own category', (string)($g['severity'] ?? '') === 'changed', (string)($g['severity'] ?? ''));
-$check('label does not accuse the record', str_contains((string)($g['label'] ?? ''), 'law changed'), (string)($g['label'] ?? ''));
-$check('detail says nothing is broken', str_contains((string)($g['detail'] ?? ''), 'Nothing here is broken'), '');
+$check('label does not accuse the record', str_contains((string)($g['label'] ?? ''), 'text changed') && !str_contains(strtolower((string)($g['label'] ?? '')), 'record'), (string)($g['label'] ?? ''));
+$check('detail says nothing is broken', str_contains((string)($g['detail'] ?? ''), 'Nothing on file is broken'), '');
+$check('an uncompared change is not called a change in the law', str_contains((string)($g['detail'] ?? ''), 'have not been compared yet') && !str_contains((string)($g['detail'] ?? ''), 'The law itself has moved on'), (string)($g['detail'] ?? ''));
 $check('law changes are tallied separately', (int)($rep['counts']['changed'] ?? 0) === 3, (string)($rep['counts']['changed'] ?? 0));
 // This fixture declares no acts, so it also raises act_not_recorded per subject - genuine
 // review findings. What matters is that no LAW CHANGE is filed among them.
