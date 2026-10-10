@@ -10509,6 +10509,119 @@ function checkRunKeepSkippedRecords(array $replaced, array $records, array $skip
     return $records;
 }
 
+/**
+ * Topics this jurisdiction has authority of its own for. Soft-rejected records are excluded so an
+ * unlinked source cannot keep a topic looking grounded.
+ */
+function topicsWithLocalAuthority(array $rules): array
+{
+    $topics = [];
+    foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
+        if (!is_array($ruleSource)) continue;
+        if ((string)($ruleSource['admission_status'] ?? '') === 'rejected') continue;
+        foreach ((array)($ruleSource['topic_keys'] ?? []) as $ruleTopicKey) {
+            $topics[strtolower(trim((string)$ruleTopicKey))] = true;
+        }
+    }
+    return $topics;
+}
+
+/**
+ * Why a synthesis run leaves this inventory topic undrafted, as a skipped_topics entry, or null when it should be
+ * drafted. The single decision behind both the drafting loop and synthesisDraftPlan()'s up-front count.
+ */
+function synthesisTopicSkip(array $item, string $jKey, array $rules, array $topicsWithLocalAuthority, bool $onlyMissingOrStale): ?array
+{
+    $itemTopicKey = strtolower(trim((string)($item['topic_key'] ?? '')));
+
+    // This topic resolved to a PARENT tier's file and this jurisdiction has no source of
+    // its own for it, so there is nothing local to say. Synthesizing here would paraphrase
+    // the parent text into a local file, and because LegalPackageResolver returns the first
+    // tier with a file, that copy would permanently shadow the parent - blocking every
+    // later improvement to the shared guidance from ever reaching this jurisdiction, while
+    // presenting general guidance as though it were local law. Inheriting is the correct
+    // finished state (see the 'inherited' bucket in jurisdictionReadinessSummary), so skip
+    // it and leave the resolver to do its job. A jurisdiction that later gains a source for
+    // this topic passes this gate and gets its own entry then.
+    $resolvedFromParentTier = !str_contains((string)($item['full_path'] ?? ''), '/jurisdictions/' . $jKey . '/');
+    $hasLocalAuthority = isset($topicsWithLocalAuthority[$itemTopicKey]);
+    // A local file whose sources were since split away or rejected has nothing local to rest
+    // on either: drafting it fed the AI every source in the state (us/or, 2026-09-25). Fallback
+    // jurisdictions are exempt, since general guidance is what they hold.
+    $isFallbackJurisdiction = str_ends_with($jKey, '/default');
+    if (!$hasLocalAuthority && ($resolvedFromParentTier || !$isFallbackJurisdiction)) {
+        $topicStatus = is_array($rules['topic_status'][$itemTopicKey] ?? null) ? $rules['topic_status'][$itemTopicKey] : [];
+        $statusCode = (string)($topicStatus['status'] ?? '');
+        return [
+            'topic_key' => (string)($item['topic_key'] ?? ''),
+            'reason_code' => in_array($statusCode, ['no_authority_found', 'topic_not_governed'], true) ? $statusCode : 'no_local_source',
+            'detail' => $resolvedFromParentTier
+                ? (string)($topicStatus['detail'] ?? '')
+                : 'This jurisdiction has its own text for this subject, but no source of its own supports it any more, so it was not redrafted.',
+            'checked_at' => (string)($topicStatus['checked_at'] ?? ''),
+        ];
+    }
+
+    // 'Missing' = no local file yet (resolved from a parent tier despite having its
+    // own sources). 'Stale' = a linked source's cited text changed since this topic's
+    // text was accepted - the same per-topic signal source_integrity.php surfaces as
+    // "The law changed", not merely a source being re-verified with no text change.
+    if ($onlyMissingOrStale && !$resolvedFromParentTier) {
+        $isStale = false;
+        // The sources this text was written from changed (added, split, narrowed or rejected),
+        // or were never recorded, which is every topic accepted before bases were kept.
+        $basis = (string)($rules['topic_basis'][$itemTopicKey]['sources_signature'] ?? '');
+        $sourcesNow = normalizeSourcesForCheck($rules);
+        if ($basis === '' || !in_array($basis, [topicSourceBasisSignature($sourcesNow, $itemTopicKey), topicSourceBasisSignatureLegacy($sourcesNow, $itemTopicKey)], true)) {
+            $isStale = true;
+        }
+        foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
+            if (!is_array($ruleSource)) continue;
+            if (!in_array($itemTopicKey, array_map('strtolower', (array)($ruleSource['topic_keys'] ?? [])), true)) continue;
+            if (!empty($ruleSource['topic_discovery'][$itemTopicKey]['verification']['change'])) {
+                $isStale = true;
+                break;
+            }
+        }
+        if (!$isStale) {
+            return [
+                'topic_key' => (string)($item['topic_key'] ?? ''),
+                'reason_code' => 'not_missing_or_stale',
+                'detail' => 'This jurisdiction\'s text already exists, its sources are the ones it was written from, and none of their wording has changed since it was accepted.',
+                'checked_at' => '',
+            ];
+        }
+    }
+    return null;
+}
+
+/**
+ * A synthesis run's drafting workload, counted before any AI request: topics it will draft ('planned'), and those it
+ * passes over because their text is current ('skipped_current') or they have no source of their own
+ * ('skipped_no_source'). 'drafted' counts up as the run goes. Topics already done in this run are not counted.
+ */
+function synthesisDraftPlan(array $inv, string $jKey, array $rules, string $topicKeyFilter, string $categoryScope, bool $onlyMissingOrStale, array $processed = [], string $contextKey = '', ?int $sourceIndex = null): array
+{
+    $plan = ['planned' => 0, 'skipped_current' => 0, 'skipped_no_source' => 0, 'drafted' => 0, 'only_missing' => $onlyMissingOrStale];
+    $topicsWithLocalAuthority = topicsWithLocalAuthority($rules);
+    foreach ($inv as $item) {
+        if (!is_array($item) || empty($item['found']) || empty($item['full_path'])) continue;
+        $topicKey = (string)($item['topic_key'] ?? '');
+        if ($topicKeyFilter !== '' && $topicKey !== $topicKeyFilter) continue;
+        if ($categoryScope !== 'all' && $categoryScope !== '' && (string)($item['category'] ?? '') !== $categoryScope) continue;
+        if (isset($processed[buildCheckRecordKey($item, 'adaptive_topic', $sourceIndex, $contextKey, 'synthesis')])) continue;
+        $skip = synthesisTopicSkip($item, $jKey, $rules, $topicsWithLocalAuthority, $onlyMissingOrStale);
+        if ($skip === null) {
+            $plan['planned']++;
+        } elseif ($skip['reason_code'] === 'not_missing_or_stale') {
+            $plan['skipped_current']++;
+        } else {
+            $plan['skipped_no_source']++;
+        }
+    }
+    return $plan;
+}
+
 function buildPlaceholderCheckRecords(string $jKey, string $layer, string $category, array $rules, array $manifest, string $topicKeyFilter = '', array $existingRun = [], ?int $sourceIndex = null, string $sourceContext = '', bool $strictSourceMatch = false, string $contextKey = '', string $runMode = 'full', array $supersededRecords = [], ?string $progressCategoryFilter = null, bool $onlyMissingOrStale = false): array
 {
     // A "verify all" request calls this function once PER CATEGORY, with $category set to
@@ -10607,17 +10720,13 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
     $aborted = false;
     $eligibleTotal = 0;
     $skippedTopics = [];
-    $topicStatuses = is_array($rules['topic_status'] ?? null) ? $rules['topic_status'] : [];
+    $topicsWithLocalAuthority = topicsWithLocalAuthority($rules);
 
-    // Topics this jurisdiction has authority of its own for. Soft-rejected records are
-    // excluded so an unlinked source cannot keep a topic looking grounded.
-    $topicsWithLocalAuthority = [];
-    foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
-        if (!is_array($ruleSource)) continue;
-        if ((string)($ruleSource['admission_status'] ?? '') === 'rejected') continue;
-        foreach ((array)($ruleSource['topic_keys'] ?? []) as $ruleTopicKey) {
-            $topicsWithLocalAuthority[strtolower(trim((string)$ruleTopicKey))] = true;
-        }
+    // How many topics this run will actually draft, counted before the first slow AI request, so progress can
+    // read "drafting 3 of 12" instead of counting every topic in the inventory, skipped ones included.
+    // Counted once per run; the caller carries it across the per-category calls.
+    if ($runMode !== 'evidence_only' && !is_array($existingRun['draft_plan'] ?? null)) {
+        $existingRun['draft_plan'] = synthesisDraftPlan($inv, $jKey, $rules, $topicKeyFilter, $progressCategory, $onlyMissingOrStale, $processed, $occurrenceContext ? 'occurrence' : $contextKey, $sourceIndex);
     }
 
     foreach ($inv as $item) {
@@ -10638,7 +10747,6 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             continue;
         }
 
-        $fullPath = (string)$item['full_path'];
         $type = 'adaptive_topic';
         // Keep explicit occurrence-scoped mode on records. Canonical file writes are
         // blocked for occurrence-scoped results at apply time.
@@ -10785,66 +10893,10 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
             continue;
         }
 
-        // This topic resolved to a PARENT tier's file and this jurisdiction has no source of
-        // its own for it, so there is nothing local to say. Synthesizing here would paraphrase
-        // the parent text into a local file, and because LegalPackageResolver returns the first
-        // tier with a file, that copy would permanently shadow the parent - blocking every
-        // later improvement to the shared guidance from ever reaching this jurisdiction, while
-        // presenting general guidance as though it were local law. Inheriting is the correct
-        // finished state (see the 'inherited' bucket in jurisdictionReadinessSummary), so skip
-        // it and leave the resolver to do its job. A jurisdiction that later gains a source for
-        // this topic passes this gate and gets its own entry then.
-        $resolvedFromParentTier = !str_contains($fullPath, '/jurisdictions/' . $jKey . '/');
-        $itemTopicKey = strtolower(trim((string)($item['topic_key'] ?? '')));
-        $hasLocalAuthority = isset($topicsWithLocalAuthority[$itemTopicKey]);
-        // A local file whose sources were since split away or rejected has nothing local to rest
-        // on either: drafting it fed the AI every source in the state (us/or, 2026-09-25). Fallback
-        // jurisdictions are exempt, since general guidance is what they hold.
-        $isFallbackJurisdiction = str_ends_with($jKey, '/default');
-        if (!$hasLocalAuthority && ($resolvedFromParentTier || !$isFallbackJurisdiction)) {
-            $topicStatus = is_array($topicStatuses[$itemTopicKey] ?? null) ? $topicStatuses[$itemTopicKey] : [];
-            $statusCode = (string)($topicStatus['status'] ?? '');
-            $skippedTopics[] = [
-                'topic_key' => (string)($item['topic_key'] ?? ''),
-                'reason_code' => in_array($statusCode, ['no_authority_found', 'topic_not_governed'], true) ? $statusCode : 'no_local_source',
-                'detail' => $resolvedFromParentTier
-                    ? (string)($topicStatus['detail'] ?? '')
-                    : 'This jurisdiction has its own text for this subject, but no source of its own supports it any more, so it was not redrafted.',
-                'checked_at' => (string)($topicStatus['checked_at'] ?? ''),
-            ];
+        $skip = synthesisTopicSkip($item, $jKey, $rules, $topicsWithLocalAuthority, $onlyMissingOrStale);
+        if ($skip !== null) {
+            $skippedTopics[] = $skip;
             continue;
-        }
-
-        // 'Missing' = no local file yet (resolved from a parent tier despite having its
-        // own sources). 'Stale' = a linked source's cited text changed since this topic's
-        // text was accepted - the same per-topic signal source_integrity.php surfaces as
-        // "The law changed", not merely a source being re-verified with no text change.
-        if ($onlyMissingOrStale && !$resolvedFromParentTier) {
-            $isStale = false;
-            // The sources this text was written from changed (added, split, narrowed or rejected),
-            // or were never recorded, which is every topic accepted before bases were kept.
-            $basis = (string)($rules['topic_basis'][$itemTopicKey]['sources_signature'] ?? '');
-            $sourcesNow = normalizeSourcesForCheck($rules);
-            if ($basis === '' || !in_array($basis, [topicSourceBasisSignature($sourcesNow, $itemTopicKey), topicSourceBasisSignatureLegacy($sourcesNow, $itemTopicKey)], true)) {
-                $isStale = true;
-            }
-            foreach ((array)($rules['sources'] ?? []) as $ruleSource) {
-                if (!is_array($ruleSource)) continue;
-                if (!in_array($itemTopicKey, array_map('strtolower', (array)($ruleSource['topic_keys'] ?? [])), true)) continue;
-                if (!empty($ruleSource['topic_discovery'][$itemTopicKey]['verification']['change'])) {
-                    $isStale = true;
-                    break;
-                }
-            }
-            if (!$isStale) {
-                $skippedTopics[] = [
-                    'topic_key' => (string)($item['topic_key'] ?? ''),
-                    'reason_code' => 'not_missing_or_stale',
-                    'detail' => 'This jurisdiction\'s text already exists, its sources are the ones it was written from, and none of their wording has changed since it was accepted.',
-                    'checked_at' => '',
-                ];
-                continue;
-            }
         }
 
         $recommendationContext = buildRecommendationContext($item, $rules, $jKey, $layer);
@@ -10932,6 +10984,9 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         ];
 
         $processed[$recordKey] = true;
+        if (is_array($existingRun['draft_plan'] ?? null)) {
+            $existingRun['draft_plan']['drafted'] = (int)($existingRun['draft_plan']['drafted'] ?? 0) + 1;
+        }
         $currentRun = $existingRun;
         $currentRun['run_id'] = (string)($currentRun['run_id'] ?? '');
         $currentRun['checked_at'] = (string)($currentRun['checked_at'] ?? date('c'));
@@ -10962,6 +11017,7 @@ function buildPlaceholderCheckRecords(string $jKey, string $layer, string $categ
         'processed_count' => count($records),
         'total_count' => $eligibleTotal,
         'skipped_topics' => $skippedTopics,
+        'draft_plan' => is_array($existingRun['draft_plan'] ?? null) ? $existingRun['draft_plan'] : null,
     ];
 }
 
@@ -12134,6 +12190,7 @@ switch ($action) {
                 $existingRun['source_index'] = $sourceIndex;
                 $existingRun['context_key'] = $contextKey;
                 $existingRun['updated_at'] = date('c');
+                unset($existingRun['draft_plan']);
             }
 
             saveCheckRun($jKey, $layer, $existingRun);
@@ -12184,6 +12241,8 @@ switch ($action) {
             $skippedTopicsAll = [];
             $runSeed = $existingRun;
             $runSeed['records'] = $records;
+            // A plan left by an earlier run that stopped mid-way describes that run's workload, not this one's.
+            unset($runSeed['draft_plan']);
             foreach ($sourceIndexesToRun as $sourceIndexToRun) {
                 $sourceContextToRun = (string)($sourceContextsByIndex[$sourceIndexToRun] ?? '');
                 foreach ($categoriesToRun as $catToRun) {
@@ -12206,6 +12265,7 @@ switch ($action) {
                         $onlyMissingOrStale
                     );
                     $records = $result['records'] ?? $records;
+                    if (is_array($result['draft_plan'] ?? null)) $runSeed['draft_plan'] = $result['draft_plan'];
                     $totalCount += (int)($result['total_count'] ?? 0);
                     foreach ((array)($result['skipped_topics'] ?? []) as $skippedTopic) {
                         $skippedTopicsAll[] = $skippedTopic;
@@ -12228,6 +12288,11 @@ switch ($action) {
             $run['total_count'] = $totalCount > 0 ? $totalCount : count($records);
             $run['records'] = $records;
             unset($run['current_activity']);
+            if (is_array($runSeed['draft_plan'] ?? null)) {
+                $run['draft_plan'] = $runSeed['draft_plan'];
+            } else {
+                unset($run['draft_plan']);
+            }
             if (!$verifyAll && !empty($records) && array_filter($records, static function ($record) {
                 return isset($record['source_index']) && $record['source_index'] !== null;
             })) {
@@ -12466,6 +12531,7 @@ switch ($action) {
                 'count' => count($records),
                 'stage_counts' => $stageCounts,
                 'current_activity' => (is_array($run['current_activity'] ?? null)) ? $run['current_activity'] : null,
+                'draft_plan' => (is_array($run['draft_plan'] ?? null)) ? $run['draft_plan'] : null,
             ]);
         }
 

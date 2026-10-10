@@ -1,0 +1,9 @@
+Pennsylvania's meetings provision for planned communities, 68 Pa.C.S. § 5308, does not require that executive board meetings be open to owners or that owners be given time to speak. Those rights come from our {docs_abbrev} and board policy. Even where not required, open board meetings with a designated owner comment period are sound practice. A board that hears objections early usually avoids litigating them later.
+
+Set ground rules in advance and apply them evenly. A time limit per speaker, a total time for owner comment, a sign-up procedure, and a rule that comments go to the board rather than to other owners will handle almost every meeting. Announce the rules at the start so enforcing them never looks personal. Taking comment before the board votes on an agenda item lets owners be heard while it still matters.
+
+Listening is not acting. For association meetings, § 5308 requires the notice to list the agenda items. These include the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment change, and any proposal to remove a director or officer that requires owner approval. The board should not act on such matters when they are raised from the floor. Instead, place them on a properly noticed future agenda.
+
+Unless our bylaws provide otherwise, § 5308 lets an individual join a board or association meeting by telephone or other remote technology that allows every participant to hear each other. That participation counts as in-person attendance. Make sure remote attendees can hear and be heard during the comment period.
+
+Executive session is a closed session for confidential matters such as litigation or personnel. Best practice is to keep it limited to directors and invited advisors. Committee meetings need not be open unless our {docs_abbrev} says so. Confirm whether our {docs_abbrev} grants owners broader attendance or comment rights.

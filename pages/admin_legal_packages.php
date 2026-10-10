@@ -5875,6 +5875,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return '<span class="text-muted" style="margin-left:6px">' + escapeHtml(pieces.join(' · ')) + '</span>';
         }
 
+        // "Drafting 3 of 12 out-of-date topics · 18 current, skipped" from a run's draft_plan, which the server counts
+        // before drafting starts; null when the run has no plan (evidence-only runs, or one started before plans existed).
+        // The inventory-wide total_count counts skipped topics too, so it made a run that drafts 12 look like it drafts 35.
+        function _draftPlanProgress(p) {
+            const plan = p && p.draft_plan;
+            if (!plan || typeof plan !== 'object') return null;
+            const planned = Number(plan.planned || 0);
+            const drafted = Math.min(Number(plan.drafted || 0), planned);
+            const act = p.current_activity || {};
+            const inFlight = act.stage === 'synthesis' && !act.completed_at && drafted < planned ? 1 : 0;
+            const noun = plan.only_missing ? 'out-of-date topic' : 'topic';
+            const notes = [];
+            if (Number(plan.skipped_current || 0)) notes.push(plan.skipped_current + ' current, skipped');
+            if (Number(plan.skipped_no_source || 0)) notes.push(plan.skipped_no_source + ' with no source of their own, skipped');
+            const head = planned ?
+                'Drafting ' + (drafted + inFlight) + ' of ' + planned + ' ' + noun + (planned === 1 ? '' : 's') :
+                'No ' + noun + 's to draft';
+            return {
+                text: [head].concat(notes).join(' \u00b7 '),
+                fraction: planned ? drafted / planned : 1
+            };
+        }
+
         function _synthesisProgressLabel(processed, total, scopeMeta = null) {
             const expected = Number(scopeMeta && scopeMeta.expected_total || 0);
             const effectiveTotal = expected > 0 ? expected : total;
@@ -5969,7 +5992,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const batch = opLabel ? _ecSynthesisBatch : null;
             if (batch && Number(batch.runTotal) > 1) {
                 const currentRunFraction = progress ?
-                    _synthesisProgressFraction(Number(progress.processed_count || 0), Number(progress.total_count || 0), scopeMeta) :
+                    (_draftPlanProgress(progress) || {
+                        fraction: _synthesisProgressFraction(Number(progress.processed_count || 0), Number(progress.total_count || 0), scopeMeta)
+                    }).fraction :
                     0;
                 const batchFraction = ((Number(batch.runIndex) - 1) + currentRunFraction) / Number(batch.runTotal);
                 lines.push('<span class="text-muted">Overall: run ' + batch.runIndex + ' of ' + batch.runTotal + '</span>' +
@@ -5979,14 +6004,15 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (progress) {
                 const processed = Number(progress.processed_count || 0);
                 const total = Number(progress.total_count || 0);
+                const planProgress = opLabel ? _draftPlanProgress(progress) : null;
 
-                const progressLine = _synthesisProgressLabel(processed, total, scopeMeta);
+                const progressLine = planProgress ? planProgress.text : _synthesisProgressLabel(processed, total, scopeMeta);
 
                 const meta = [];
                 if (progressLine) meta.push(progressLine);
                 if (meta.length) {
                     lines.push('<span class="text-muted">' + escapeHtml(meta.join(' · ')) + '</span>' +
-                        (progressLine ? _renderProgressBar(_synthesisProgressFraction(processed, total, scopeMeta)) : ''));
+                        (progressLine ? _renderProgressBar(planProgress ? planProgress.fraction : _synthesisProgressFraction(processed, total, scopeMeta)) : ''));
                 }
             }
 
@@ -11702,6 +11728,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         checked_at: String(snapshot && snapshot.checked_at || ''),
                         status: String(snapshot && snapshot.status || ''),
                         current_activity: (snapshot && snapshot.current_activity && typeof snapshot.current_activity === 'object') ? snapshot.current_activity : null,
+                        draft_plan: (snapshot && snapshot.draft_plan && typeof snapshot.draft_plan === 'object') ? snapshot.draft_plan : null,
                     };
                     if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
                         lastProgressAt = Date.now();
@@ -11927,6 +11954,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         checked_at: String(snapshot && snapshot.checked_at || ''),
                         status: String(snapshot && snapshot.status || ''),
                         current_activity: (snapshot && snapshot.current_activity && typeof snapshot.current_activity === 'object') ? snapshot.current_activity : null,
+                        draft_plan: (snapshot && snapshot.draft_plan && typeof snapshot.draft_plan === 'object') ? snapshot.draft_plan : null,
                     };
                     if (processed > lastProcessed || (updatedAt !== '' && updatedAt !== lastUpdatedAt)) {
                         lastProgressAt = Date.now();
@@ -14747,8 +14775,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const activityLabel = _currentActivityLabel(p.current_activity).replace(/^Currently /, '');
                 const processed = Number(p.processed_count || 0);
                 const totalTopics = Number(p.total_count || 0);
-                run.actionFraction = totalTopics ? processed / totalTopics : 0;
-                run.itemText = totalTopics ? processed + ' of ' + totalTopics + ' topics' : '';
+                const planProgress = _draftPlanProgress(p);
+                if (planProgress) {
+                    run.actionFraction = planProgress.fraction;
+                    run.itemText = planProgress.text;
+                } else {
+                    run.actionFraction = totalTopics ? processed / totalTopics : 0;
+                    run.itemText = totalTopics ? processed + ' of ' + totalTopics + ' topics' : '';
+                }
                 if (run.itemText || activityLabel) statusEl.innerHTML = _estateHealthStatusHtml(escapeHtml(activityLabel || 'Working\u2026'), i / total);
             }, 1000);
             let outcome;

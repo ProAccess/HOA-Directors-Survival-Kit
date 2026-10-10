@@ -1361,8 +1361,8 @@
             }
         },
         "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm": {
-            "designation": "",
-            "read_at": "2026-10-04T17:55:06-07:00",
+            "designation": "68 Pa.C.S.",
+            "read_at": "2026-10-10T14:03:03-07:00",
             "sections": {
                 "3113": {
                     "heading": "§ 3113. Remedies to be liberally administered. (a) General rule.--The remedies provided by this subpart shall be liberally administered to t",
@@ -1519,8 +1519,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:14-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:04-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4113": {
                     "heading": "§ 4113. Remedies to be liberally administered. (a) General rule.--The remedies provided by this subpart shall be liberally administered to t",
@@ -1677,8 +1678,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:24-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:05-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5115": {
                     "heading": "§ 5115. Businesses operated by minors. (a) Restrictions on licenses.--Notwithstanding any other provision of law, an association or an agenc",
@@ -1726,8 +1728,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:26-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:08-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5223": {
                     "heading": "§ 5223. Merger or consolidation of planned community. (a) General rule.--Any two or more planned communities by agreement of the unit owners",
@@ -1775,8 +1778,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:29-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:10-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5322": {
                     "heading": "§ 5322. Complaints filed with Bureau of Consumer Protection. (a) General rule.--A unit owner in good standing may file a complaint with the ",
@@ -1884,8 +1888,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:35-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:12-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3101": {
                     "heading": "§ 3101. Short title of subpart. This subpart shall be known and may be cited as the \"Uniform Condominium Act.\" 68c3102s",
@@ -2037,8 +2042,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:47-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:14-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3106": {
                     "heading": "§ 3106. Applicability of local ordinances, regulations and building codes. (a) General rule.--A zoning, subdivision, building code or other ",
@@ -2086,8 +2092,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:49-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:15-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3108": {
                     "heading": "§ 3108. Supplemental general principles of law. The principles of law and equity, including the law of corporations and unincorporated assoc",
@@ -2233,8 +2240,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:55:57-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:17-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3112": {
                     "heading": "§ 3112. Obligation of good faith. Every contract or duty governed by this subpart imposes an obligation of good faith in its performance or ",
@@ -2331,8 +2339,59 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:03-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:19-07:00"
+                    },
+                    "read_by": 2
+                },
+                "3201": {
+                    "heading": "§ 3201. Creation of condominium. A condominium may be created pursuant to this subpart only by recording a declaration executed, in the same",
+                    "text_hash": "f192ed43d76e6c9a498629b744da0b8d310accbb",
+                    "words": 205,
+                    "first_seen": "2026-10-10T14:03:03-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-10T14:03:21-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3202": {
                     "heading": "§ 3202. Unit boundaries. Except as provided by the declaration: (1) If walls, floor or ceilings are designated as boundaries of a unit, all ",
@@ -2380,8 +2439,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:05-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:22-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3203": {
                     "heading": "§ 3203. Construction and validity of declaration and bylaws. (a) Provisions severable.--All provisions of the declaration and bylaws are sev",
@@ -2489,8 +2549,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:12-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:24-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3206": {
                     "heading": "§ 3206. Contents of declaration; flexible condominiums. The declaration for a flexible condominium shall include, in addition to the matters",
@@ -2538,8 +2599,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:13-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:25-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3208": {
                     "heading": "§ 3208. Allocation of common element interests, votes and common expense liabilities. (a) General rule.--The declaration shall allocate a fr",
@@ -2587,8 +2649,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:27-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3209": {
                     "heading": "§ 3209. Limited common elements. (a) Allocation.--Except for the limited common elements described in section 3202(2) and (4) (relating to u",
@@ -2636,8 +2699,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:17-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:29-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3211": {
                     "heading": "§ 3211. Conversion and expansion of flexible condominiums. (a) General rule.--To convert convertible real estate or add additional real esta",
@@ -2685,8 +2749,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:19-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:31-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3212": {
                     "heading": "§ 3212. Withdrawal of withdrawable real estate. (a) General rule.--To withdraw withdrawable real estate from a flexible condominium pursuant",
@@ -2734,8 +2799,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:21-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:32-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3213": {
                     "heading": "§ 3213. Alterations of units. Subject to the provisions of the declaration and other provisions of law, a unit owner: (1) May make any impro",
@@ -2843,8 +2909,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:28-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:33-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3215": {
                     "heading": "§ 3215. Subdivision or conversion of units. (a) General rule.--If the declaration expressly so permits, a unit may be subdivided into two or",
@@ -2892,8 +2959,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:30-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:35-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3217": {
                     "heading": "§ 3217. Declarant's offices, models and signs. (a) Common elements.--A declarant may maintain offices and models in the common element porti",
@@ -2941,8 +3009,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:32-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:36-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3218": {
                     "heading": "§ 3218. Easement to facilitate completion, conversion and expansion. (1) Subject to the provisions of the declaration, a declarant has an ea",
@@ -2990,8 +3059,59 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:34-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:38-07:00"
+                    },
+                    "read_by": 2
+                },
+                "3220": {
+                    "heading": "§ 3220. Termination of condominium. (a) Number of votes required.--Except in the case of a taking of all the units by eminent domain (sectio",
+                    "text_hash": "35a25976d98547e147885e2c35b0e79214695bb4",
+                    "words": 1203,
+                    "first_seen": "2026-10-10T14:03:03-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-10T14:03:39-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3221": {
                     "heading": "§ 3221. Rights of secured lenders. (a) Secured lender approval.--The declaration may require that all or a specified number or percentage of",
@@ -3039,8 +3159,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:36-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:41-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3302": {
                     "heading": "§ 3302. Powers of unit owners' association. (a) General rule.--Subject to the provisions of the declaration, the association, even if uninco",
@@ -3169,12 +3290,99 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Board members and officers must act in good faith, in the association's best interests, with the care, inquiry, skill and diligence of an ordinarily prudent person.",
+                            "at": "2026-10-10T14:03:47-07:00"
+                        },
+                        "fiduciary/due_diligence": {
+                            "verdict": "proposed",
+                            "reason": "Requires reasonable inquiry and permits good-faith reliance on information from officers, employees, counsel, accountants and committees, but not where the member has knowledge making reliance unwarranted.",
+                            "at": "2026-10-10T14:03:47-07:00"
+                        },
+                        "fiduciary/business_judgment": {
+                            "verdict": "proposed",
+                            "reason": "Board members have no liability for exercising their powers if they act in good faith, in the association's best interest and with the required care.",
+                            "at": "2026-10-10T14:03:47-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Limits liability of the board and its members when powers are exercised in good faith and with the required care.",
+                            "at": "2026-10-10T14:03:47-07:00"
+                        },
+                        "reserves/funding_standard": {
+                            "verdict": "no",
+                            "reason": "Section 4303 covers fiduciary duties of board members and budget ratification, and it mentions prudent investment of reserve funds. It sets no required reserve funding level or percentage.",
+                            "at": "2026-10-10T14:03:49-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Requires the board to give the adopted budget to lessees within 30 days and set a ratification meeting 14 to 30 days after mailing, and the budget is ratified unless a majority rejects it.",
+                            "at": "2026-10-10T14:03:47-07:00"
+                        },
+                        "corp_structure/entity_type": {
+                            "verdict": "proposed",
+                            "reason": "States that corporate and nonprofit corporation law supplements the subsection to the extent not inconsistent with the subpart.",
+                            "at": "2026-10-10T14:03:47-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-10T14:03:43-07:00"
+                    },
+                    "read_by": 2
+                },
+                "3304": {
+                    "heading": "§ 3304. Transfer of special declarant rights. (a) Execution and recording instrument of transfer.--No special declarant rights (section 3103",
+                    "text_hash": "47bd8f017e67b259f19627c38ab6bb40600cc4c0",
+                    "words": 1047,
+                    "first_seen": "2026-10-10T14:03:03-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
                     "topics": [],
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:50-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:49-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3305": {
                     "heading": "§ 3305. Termination of contracts and leases of declarant. If entered into before the executive board elected by the unit owners pursuant to ",
@@ -3222,8 +3430,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:54-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:50-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3306": {
                     "heading": "§ 3306. Bylaws. (a) Mandatory provisions.--The bylaws of the association must provide for: (1) The number of members of the executive board ",
@@ -3271,8 +3480,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:56-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:53-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3307": {
                     "heading": "§ 3307. Upkeep of condominium. (a) General rule.--Except to the extent provided by the declaration or section 3312(d) (relating to insurance",
@@ -3320,8 +3530,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:56:58-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:03:56-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3308": {
                     "heading": "§ 3308. Meetings. (a) Timing and notice.--The bylaws must require that meetings of the association be held at least once each year and provi",
@@ -3578,6 +3789,62 @@
                         "checked_at": "2026-10-04T17:57:26-07:00"
                     }
                 },
+                "3315": {
+                    "heading": "§ 3315. Lien for assessments. (a) General rule.--The association has a lien on a unit for any assessment levied against that unit or fines i",
+                    "text_hash": "355fef1d5b708e745a015e723aa8040346a755a3",
+                    "words": 936,
+                    "first_seen": "2026-10-10T14:03:03-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Establishes the association's lien on a unit for assessments and fines, its priority, foreclosure, perfection by recording the declaration, and a four-year limitation period for enforcement.",
+                            "at": "2026-10-10T14:04:00-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-10T14:03:58-07:00"
+                    },
+                    "read_by": 2
+                },
                 "3316": {
                     "heading": "§ 3316. Association records. During the period of declarant control, the association shall keep detailed financial records, including, witho",
                     "text_hash": "e8f11f0144a88fdee21af8f51631b202f3d6a1c2",
@@ -3673,8 +3940,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:57:33-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:00-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3318": {
                     "heading": "§ 3318. Conveyance or encumbrance of common elements. (a) General rule.--Portions of the common elements may be conveyed or subjected to a s",
@@ -3722,8 +3990,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:57:35-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:02-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3319": {
                     "heading": "§ 3319. Other liens affecting the condominium. (a) General rule.--Except as provided in subsection (b), a judgment for money against the ass",
@@ -3771,8 +4040,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:57:38-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:03-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3320": {
                     "heading": "§ 3320. Declarant delivery of items to association. Except as set forth in paragraph (9), not later than 60 days after the required terminat",
@@ -3820,8 +4090,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:57:40-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:05-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3321": {
                     "heading": "§ 3321. Alternative dispute resolution in condominiums. (a) Applicability.-- (1) A condominium established after the effective date of this ",
@@ -4063,6 +4334,56 @@
                         "checked_at": "2026-10-04T17:58:00-07:00"
                     }
                 },
+                "3411": {
+                    "heading": "§ 3411. Warranty against structural defects. (a) Definition.--As used in this section, \"structural defects\" means those defects in component",
+                    "text_hash": "2c214fff8d914d3c0ef690930b9df8b734a29bd7",
+                    "words": 344,
+                    "first_seen": "2026-10-10T14:03:03-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-10T14:04:07-07:00"
+                    },
+                    "read_by": 2
+                },
                 "3412": {
                     "heading": "§ 3412. Effect of violations on rights of action. If a declarant or any other person subject to this subpart violates any provision thereof ",
                     "text_hash": "3ea2498ddbb98026a8832fd155f03421e56c06df",
@@ -4109,8 +4430,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:07-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:09-07:00"
+                    },
+                    "read_by": 2
                 },
                 "3413": {
                     "heading": "§ 3413. Labeling of promotional material. If any improvement contemplated in a condominium is required by section 3210(b)(3) (relating to pl",
@@ -4256,8 +4578,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:13-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:11-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4103": {
                     "heading": "§ 4103. Definitions. Subject to additional definitions contained in subsequent provisions of this subpart which are applicable to specific p",
@@ -4305,8 +4628,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:13-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4202": {
                     "heading": "4202(2) and (4) (relating to unit boundaries). (7) A description of any real estate, except real estate subject to development rights, which",
@@ -4354,8 +4678,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:17-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:14-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4104": {
                     "heading": "§ 4104. Variation by agreement. Except as expressly provided in this subpart, provisions of this subpart may not be varied by agreement, and",
@@ -4501,8 +4826,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:24-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:16-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4107": {
                     "heading": "§ 4107. Eminent domain. (a) General rule.--If a unit is acquired by eminent domain or if part of a unit is acquired by eminent domain leavin",
@@ -4550,8 +4876,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:27-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:17-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4108": {
                     "heading": "§ 4108. Supplemental general principles of law applicable. The principles of law and equity, including the law of corporations and nonprofit",
@@ -4746,8 +5073,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:37-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:20-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4112": {
                     "heading": "§ 4112. Obligation of good faith. Every contract or duty governed by this subpart imposes an obligation of good faith in its performance or ",
@@ -4899,8 +5227,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:49-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:22-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4203": {
                     "heading": "§ 4203. Construction and validity of declaration and bylaws. (a) Provisions severable.--All provisions of the declaration and bylaws are sev",
@@ -5008,8 +5337,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:56-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:25-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4205": {
                     "heading": "4205(a)(10)), proceeds of the sale must be distributed to holders of liens against the association, against the cooperative interests and to",
@@ -5057,8 +5387,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:58:58-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:26-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4206": {
                     "heading": "§ 4206. Leasehold cooperatives. (a) Recording lease and contents of declaration.--Any lease the expiration or termination of which may termi",
@@ -5106,8 +5437,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:00-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:28-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4207": {
                     "heading": "§ 4207. Allocation of ownership interests, votes and common expense liabilities. (a) General rule.--The declaration shall allocate an owners",
@@ -5155,8 +5487,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:02-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:30-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4208": {
                     "heading": "4208(b), 4211(a), 4212(b) or 4217(b) (relating to termination of cooperative ownership), and except as limited by subsection (d) and section",
@@ -5204,8 +5537,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:04-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:31-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4209": {
                     "heading": "§ 4209. Exercise of development rights. (a) General rule.--To exercise any development right reserved under section 4205(a)(8) (relating to ",
@@ -5253,8 +5587,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:07-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:34-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4210": {
                     "heading": "§ 4210. Alterations of units. Subject to the provisions of the declaration, section 4321(c) (relating to limited equity cooperatives) and ot",
@@ -5357,8 +5692,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:35-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4212": {
                     "heading": "§ 4212. Subdivision of units. (a) General rule.--Subject to the provisions of the declaration and other provisions of law, a unit may be sub",
@@ -5406,8 +5742,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:17-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:37-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4213": {
                     "heading": "§ 4213. Easement for encroachments. To the extent that any unit or common element encroaches on any other unit or common element, a valid ea",
@@ -5504,8 +5841,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:21-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:39-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4215": {
                     "heading": "§ 4215. Easement rights. Subject to the provisions of the declaration, a declarant has an easement through the common elements as may be rea",
@@ -5651,8 +5989,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:28-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:40-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4218": {
                     "heading": "§ 4218. Rights of secured lenders and secured creditors. (a) Secured lender approval.--The declaration may provide that all or a specified n",
@@ -5700,8 +6039,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:30-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:42-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4219": {
                     "heading": "§ 4219. Master associations. (a) General rule.--If the declaration provides that any of the powers described in section 4302 (relating to po",
@@ -5804,8 +6144,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:37-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:44-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4301": {
                     "heading": "§ 4301. Organization of association. An association must be organized prior to the date the first cooperative interest in the cooperative is",
@@ -6033,8 +6374,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T17:59:58-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:47-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4305": {
                     "heading": "§ 4305. Termination of contracts and leases of declarant. If entered into before the executive board elected by the proprietary lessees purs",
@@ -6078,12 +6420,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/duty_of_loyalty": {
+                            "verdict": "proposed",
+                            "reason": "Lets the association terminate without penalty, on 90 days' notice within one year after the unit-owner-elected board takes office, any declarant or affiliate contract or any non-bona fide or unconscionable contract.",
+                            "at": "2026-10-10T14:04:52-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:00:00-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:49-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4306": {
                     "heading": "§ 4306. Bylaws. (a) Mandatory provisions.--The bylaws of the association must provide for: (1) The number of members of the executive board ",
@@ -6186,8 +6535,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:00:09-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:52-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4308": {
                     "heading": "§ 4308. Meetings. (a) Timing and notice.--A meeting of the association must be held at least once each year. Special meetings of the associa",
@@ -6436,12 +6786,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Allocates tort and contract liability among the association, proprietary lessees and the declarant who controlled the association, including notice, litigation expenses and tolling.",
+                            "at": "2026-10-10T14:04:59-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:00:37-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:55-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4312": {
                     "heading": "§ 4312. Conveyance or encumbrance of cooperative. (a) General rule.--Except as is otherwise provided in section 4321(h) (relating to limited",
@@ -6489,8 +6846,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:00:40-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:04:59-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4313": {
                     "heading": "§ 4313. Insurance. (a) Insurance to be carried by association.--Commencing not later than the time of the first conveyance of a cooperative ",
@@ -6534,12 +6892,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "If required property or liability insurance is not reasonably available, the association must promptly notify all proprietary lessees by hand delivery or prepaid mail.",
+                            "at": "2026-10-10T14:05:04-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:00:42-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:01-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4314": {
                     "heading": "§ 4314. Assessments for common expenses. (a) General rule.--Until the association makes a common expense assessment, the declarant shall pay",
@@ -6758,12 +7123,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "The association must promptly send each affected proprietary lessee and first security interest holder a copy of any notice of impending foreclosure on association real estate.",
+                            "at": "2026-10-10T14:05:07-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:01:08-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:04-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4317": {
                     "heading": "§ 4317. Association records. (a) General rule.--During the period of declarant control, the association shall keep detailed financial record",
@@ -6860,8 +7232,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:01:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:07-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4319": {
                     "heading": "§ 4319. Termination of cooperative interest. (a) General rule.--The association's right to terminate a cooperative interest shall be exercis",
@@ -6909,8 +7282,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:01:17-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:09-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4320": {
                     "heading": "§ 4320. Declarant delivery of items to association. Except as set forth in paragraph (9), not later than 60 days after the required terminat",
@@ -6958,8 +7332,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:01:19-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:11-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4322": {
                     "heading": "§ 4322. Alternative dispute resolution in cooperatives. (a) Applicability.-- (1) A cooperative established after the effective date of this ",
@@ -7282,8 +7657,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:01:50-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:13-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4407": {
                     "heading": "§ 4407. Public offering statement; cooperative securities. If a cooperative interest is registered with the Securities and Exchange Commissi",
@@ -7505,8 +7881,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:08-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:15-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4411": {
                     "heading": "§ 4411. Release of liens. (a) Sale of cooperative interest.--In the case of a sale of a cooperative interest where delivery of a public offe",
@@ -7554,8 +7931,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:10-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:17-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4412": {
                     "heading": "§ 4412. Cooperatives containing conversion buildings. (a) Notice of conversion.--The declarant of every cooperative containing one or more c",
@@ -7603,8 +7981,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:13-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:20-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4413": {
                     "heading": "§ 4413. Express warranties of quality. (a) General rule.--Express warranties made by any seller to a purchaser of a cooperative interest, if",
@@ -7652,8 +8031,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:22-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4414": {
                     "heading": "§ 4414. Implied warranty against structural defects. (a) Definition.--As used in this section, \"structural defects\" means those defects in c",
@@ -7701,8 +8081,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:17-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:23-07:00"
+                    },
+                    "read_by": 2
                 },
                 "4415": {
                     "heading": "§ 4415. Effect of violations on rights of action. If a declarant or any other person subject to this subpart fails to comply with any provis",
@@ -7854,8 +8235,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:26-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:25-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5101": {
                     "heading": "§ 5101. Short title of subpart. This subpart shall be known and may be cited as the Uniform Planned Community Act. 68c5102s",
@@ -7948,12 +8330,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "For limited-scope planned communities, the declarant must put association and assessment statements in sales agreements and give purchasers the declaration or covenants and a budget.",
+                            "at": "2026-10-10T14:05:30-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:29-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:27-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5402": {
                     "heading": "§ 5402. Public offering statement; general provisions. (a) General rule.--Except as provided in subsection (b), a public offering statement ",
@@ -8066,8 +8455,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:42-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:30-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5410": {
                     "heading": "5410(a) (relating to planned communities containing conversion buildings). \"Conversion notice date.\" The date on which the conversion notice",
@@ -8115,8 +8505,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:44-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:32-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5104": {
                     "heading": "§ 5104. Variation by agreement. Except as expressly provided in this subpart, provisions of this subpart may not be varied by agreement, and",
@@ -8213,8 +8604,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:48-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:34-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5106": {
                     "heading": "§ 5106. Applicability of local ordinances, regulations and building codes. (a) General rule.--A zoning, subdivision, building code or other ",
@@ -8317,8 +8709,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:02:56-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:38-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5108": {
                     "heading": "§ 5108. Supplemental general principles of law applicable. The principles of law and equity, including the law of corporations and unincorpo",
@@ -8562,8 +8955,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:07-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:39-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5113": {
                     "heading": "§ 5113. Obligation of good faith. Every contract or duty governed by this subpart imposes an obligation of good faith in its performance or ",
@@ -8709,8 +9103,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:41-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5202": {
                     "heading": "§ 5202. Unit boundaries. Except as provided by the declaration: (1) Subject to the provisions of paragraph (2), all space, fixtures and impr",
@@ -8758,8 +9153,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:16-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:42-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5203": {
                     "heading": "§ 5203. Construction and validity of declaration and bylaws. (a) Provisions severable.--All provisions of the declaration and bylaws are sev",
@@ -8867,8 +9263,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:23-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:44-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5205": {
                     "heading": "§ 5205. Contents of declaration; all planned communities. The declaration for a planned community must contain: (1) The name of the planned ",
@@ -8916,8 +9313,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:25-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:46-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5222": {
                     "heading": "5222. (14) If the declarant wishes to retain the special declarant right to merge or consolidate the planned community pursuant to section 5",
@@ -8965,8 +9363,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:27-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:47-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5206": {
                     "heading": "§ 5206. Contents of declaration for flexible planned communities. The declaration for a flexible planned community shall include, in additio",
@@ -9014,8 +9413,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:29-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:49-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5207": {
                     "heading": "§ 5207. Leasehold planned communities. (a) Recording lease and contents of declaration.--A lease the expiration or termination of which may ",
@@ -9063,8 +9463,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:30-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:51-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5208": {
                     "heading": "§ 5208. Allocation of votes and common expense liabilities. (a) General rule.--The declaration shall allocate a fraction or percentage of th",
@@ -9112,8 +9513,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:32-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:52-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5209": {
                     "heading": "§ 5209. Limited common elements. (a) Allocation.--Except for the limited common elements described in section 5202 (relating to unit boundar",
@@ -9161,8 +9563,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:36-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:54-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5210": {
                     "heading": "§ 5210. Plats and plans. (a) General rule.--Plats and plans are a part of the declaration. Separate plats and plans are not required by this",
@@ -9210,8 +9613,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:38-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:56-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5211": {
                     "heading": "§ 5211. Conversion and expansion of flexible planned communities. (a) General rule.--To convert convertible real estate or add additional re",
@@ -9259,8 +9663,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:39-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:57-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5212": {
                     "heading": "§ 5212. Withdrawal of withdrawable real estate. (a) General rule.--To withdraw withdrawable real estate from a flexible planned community pu",
@@ -9308,8 +9713,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:41-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:05:59-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5213": {
                     "heading": "§ 5213. Alteration of units. Subject to the provisions of the declaration and other provisions of law, all of the following apply: (1) A uni",
@@ -9417,8 +9823,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:48-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:01-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5215": {
                     "heading": "§ 5215. Subdivision or conversion of units. (a) General rule.--If the declaration expressly so permits, a unit may be subdivided into two or",
@@ -9466,8 +9873,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:50-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:03-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5216": {
                     "heading": "§ 5216. Easement for encroachments. To the extent that any unit or common element encroaches on any other unit or common element, a valid ea",
@@ -9564,8 +9972,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:54-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:04-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5218": {
                     "heading": "§ 5218. Easement to facilitate completion, conversion and expansion. Subject to the provisions of the declaration, a declarant has an easeme",
@@ -9613,8 +10022,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:56-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:06-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5219": {
                     "heading": "§ 5219. Amendment of declaration. (a) Number of votes required.-- (1) The declaration, including the plats and plans, may be amended only by",
@@ -9658,12 +10068,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets the unit-owner vote thresholds (67% by default), unanimous-consent cases, recording requirements and a one-year challenge limit for amending the declaration.",
+                            "at": "2026-10-10T14:06:11-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:03:58-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:08-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5220": {
                     "heading": "§ 5220. Termination of planned community. (a) Number of votes required.--Except in the case of a taking of all the units by eminent domain i",
@@ -9711,8 +10128,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:04:01-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:12-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5221": {
                     "heading": "§ 5221. Rights of secured lenders. (a) Secured lender approval.--The declaration may require that all or a specified number or percentage of",
@@ -9966,12 +10384,39 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "fiduciary/standard_of_care": {
+                            "verdict": "proposed",
+                            "reason": "Officers and board members must act in good faith, in the association's best interests, and with the care of an ordinarily prudent person, including reasonable inquiry.",
+                            "at": "2026-10-10T14:06:18-07:00"
+                        },
+                        "fiduciary/business_judgment": {
+                            "verdict": "proposed",
+                            "reason": "Board members are shielded from liability when they act in good faith, in the association's best interest and with care, and may rely on reports from officers, counsel and committees unless they know reliance is unwarranted.",
+                            "at": "2026-10-10T14:06:18-07:00"
+                        },
+                        "fiduciary/due_diligence": {
+                            "verdict": "proposed",
+                            "reason": "Duties must be performed with reasonable inquiry, and reliance on information from others is allowed only where reasonably believed reliable and competent.",
+                            "at": "2026-10-10T14:06:18-07:00"
+                        },
+                        "fiduciary/liability_exposure": {
+                            "verdict": "proposed",
+                            "reason": "Board members have no liability for exercising their powers if they act in good faith, in the association's best interest and with care.",
+                            "at": "2026-10-10T14:06:18-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "The board must deliver each approved budget to owners promptly, and owners may reject a budget within 30 days of approval by majority or larger specified vote.",
+                            "at": "2026-10-10T14:06:18-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:04:29-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:14-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5304": {
                     "heading": "§ 5304. Transfer of special declarant rights. (a) Execution and recording instrument of transfer.--No special declarant right created or res",
@@ -10019,8 +10464,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:04:33-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:18-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5305": {
                     "heading": "§ 5305. Termination of contracts and leases of declarant. (a) General rule.--If entered into before the executive board elected by the unit ",
@@ -10192,8 +10638,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:04:49-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:19-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5308": {
                     "heading": "§ 5308. Meetings. (a) Timing and notice.--The bylaws shall require that meetings of the association be held at least once each year and shal",
@@ -10547,12 +10994,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires assessment surplus beyond actual expenses and reserves to be credited to units in proportion to their shares and applied to upcoming monthly assessments unless the declaration provides otherwise.",
+                            "at": "2026-10-10T14:06:23-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:05:28-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:21-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5314": {
                     "heading": "§ 5314. Assessments for common expenses. (a) General rule.--Until the association makes a common expense assessment, the declarant shall pay",
@@ -10785,8 +11239,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:05:49-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:23-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5318": {
                     "heading": "§ 5318. Conveyance or encumbrance of common facilities. (a) General rule.--Portions of the common facilities may be conveyed or subjected to",
@@ -10834,8 +11289,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:05:50-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:25-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5319": {
                     "heading": "§ 5319. Other liens affecting planned community. (a) General rule.--Except as provided in subsection (b), a judgment for money against the a",
@@ -10883,8 +11339,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:05:52-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:26-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5320": {
                     "heading": "§ 5320. Declarant delivery of items to association. Except as set forth in paragraph (9), not later than 60 days after the required terminat",
@@ -10932,8 +11389,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:05:54-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:28-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5321": {
                     "heading": "§ 5321. Alternative dispute resolution in planned communities. (a) Applicability.-- (1) A planned community established after the effective ",
@@ -11156,8 +11614,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:06:13-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:29-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5405": {
                     "heading": "§ 5405. Public offering statement; planned community securities. If an interest in a planned community is currently registered with the Secu",
@@ -11201,12 +11660,19 @@
                         "rules/amendment_procedures",
                         "rules/enforcement_consistency"
                     ],
-                    "topics": [],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "A declarant of an SEC-registered planned community meets public offering statement requirements by delivering the SEC-filed statement to the purchaser.",
+                            "at": "2026-10-10T14:06:34-07:00"
+                        }
+                    },
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:06:15-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:31-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5406": {
                     "heading": "§ 5406. Purchaser's right to cancel. (a) General rule.--In cases where delivery of a public offering statement is required under section 540",
@@ -11379,8 +11845,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:06:31-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:34-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5409": {
                     "heading": "§ 5409. Release of liens. (a) General rule.--Before conveying a unit, other than by deed in lieu of foreclosure, to a purchaser other than a",
@@ -11428,8 +11895,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:06:33-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:36-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5411": {
                     "heading": "§ 5411. Warranty against structural defects. (a) Scope.--Nothing in this section shall be construed to make the declarant responsible for an",
@@ -11477,8 +11945,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:06:35-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:37-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5412": {
                     "heading": "§ 5412. Effect of violations on rights of action. If a declarant or any other person subject to this subpart violates any provision of this ",
@@ -11526,8 +11995,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-04T18:06:37-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:39-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5413": {
                     "heading": "§ 5413. Labeling of promotional material. If any improvement contemplated in a planned community is required by section 5210 (relating to pl",
@@ -11586,7 +12056,7 @@
             "sections": []
         },
         "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM": {
-            "read_at": "2026-10-10T11:49:22-07:00",
+            "read_at": "2026-10-10T14:32:33-07:00",
             "designation": "15 Pa.C.S.",
             "sections": {
                 "5703": {
@@ -12857,8 +13327,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:42:23-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:44-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5725": {
                     "heading": "§ 5725. Selection of directors. (a) General rule.--Except as otherwise provided in this section, directors of a nonprofit corporation, other",
@@ -12906,8 +13377,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:42:24-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:47-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5726": {
                     "heading": "§ 5726. Removal of directors. (a) Removal by the members.-- (1) Unless otherwise provided in a bylaw adopted by the members, the entire boar",
@@ -13010,8 +13482,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:42:31-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:50-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5728": {
                     "heading": "§ 5728. Interested directors or officers; quorum. (a) General rule.--A contract or transaction between a nonprofit corporation and one or mo",
@@ -13114,8 +13587,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:42:35-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:52-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5730": {
                     "heading": "§ 5730. Compensation of directors. (a) General rule.--Except as otherwise restricted in the bylaws, the board of directors of a nonprofit co",
@@ -13218,8 +13692,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:42:40-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:54-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5732": {
                     "heading": "§ 5732. Officers. (a) General rule.--Every nonprofit corporation shall have a president, a secretary, and a treasurer, or persons who shall ",
@@ -13267,8 +13742,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:42:42-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:55-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5733": {
                     "heading": "§ 5733. Removal of officers and agents. Unless otherwise provided in the bylaws, any officer or agent of a nonprofit corporation may be remo",
@@ -13930,8 +14406,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:10-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:57-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5749": {
                     "heading": "§ 5749. Application to employee benefit plans. For the purposes of this subchapter: (1) References to \"other enterprises\" shall include empl",
@@ -13979,8 +14456,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:12-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:06:59-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5770": {
                     "heading": "§ 5770. Voting powers and other rights of certain securityholders and other entities. The power to vote in respect to the corporate affairs ",
@@ -14028,8 +14506,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:14-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:02-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5751": {
                     "heading": "§ 5751. Classes and qualifications of membership. (a) General rule.--Membership in a nonprofit corporation shall be of the classes, and shal",
@@ -14244,8 +14723,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:24-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:05-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5755": {
                     "heading": "§ 5755. Time of holding meetings of members. (a) Regular meetings.--The bylaws of a nonprofit corporation may provide for the number and the",
@@ -14408,8 +14888,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:30-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:06-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5504": {
                     "heading": "5504(d) (relating to adoption, amendment and contents of bylaws) and 5914(d) (relating to adoption of amendments). (c) Expenses.--Unless oth",
@@ -14457,8 +14938,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:31-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:11-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5758": {
                     "heading": "§ 5758. Voting rights of members. (a) General rule.--Unless otherwise provided in a bylaw adopted by the members, every member of a nonprofi",
@@ -14566,8 +15048,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:35-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:13-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5762": {
                     "heading": "§ 5762. Voting by corporations. (a) Voting in nonprofit corporation matters.--Unless otherwise provided in a bylaw of a nonprofit corporatio",
@@ -14615,8 +15098,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:37-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:15-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5763": {
                     "heading": "§ 5763. Determination of members of record. (a) Fixing record date.--Unless otherwise restricted in the bylaws, the board of directors of a ",
@@ -14664,8 +15148,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:39-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:17-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5764.1": {
                     "heading": "§ 5764.1. Actions by members to enforce a secondary right (Repealed). 15c5764.1v 2001 Repeal. Section 5764.1 was repealed June 22, 2001, P.L",
@@ -14822,8 +15307,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:44-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:19-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5767": {
                     "heading": "§ 5767. Appointment of custodian of corporation on deadlock or other cause. (a) General rule.--Upon application of any member, the court may",
@@ -14871,8 +15357,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:48-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:22-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5768": {
                     "heading": "§ 5768. Reduction of membership below stated number. Whenever the membership of a nonprofit corporation having a stated number of members is",
@@ -15024,8 +15511,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:56-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:24-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5781": {
                     "heading": "§ 5781. Derivative action. (a) General rule.--Subject to section 5782 (relating to eligible member plaintiffs and security for costs) and su",
@@ -15073,8 +15561,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:57-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:26-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5783": {
                     "heading": "§ 5783. Special litigation committee. (a) General rule.--If a nonprofit corporation or the board of directors receives a demand to bring an ",
@@ -15122,8 +15611,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:58-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:27-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5782": {
                     "heading": "§ 5782. Eligible member plaintiffs and security for costs. (a) General rule.--Except as provided in subsection (b), in any action or proceed",
@@ -15171,8 +15661,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:44:00-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:29-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5793": {
                     "heading": "§ 5793. Review of contested corporate action. (a) General rule.--Upon application of any person aggrieved by any corporate action, the court",
@@ -15220,8 +15711,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:44:02-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:31-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5791": {
                     "heading": "§ 5791. Corporate action subject to subchapter. (a) General rule.--This subchapter shall apply to, and the term \"corporate action\" in this s",
@@ -15269,8 +15761,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:44:04-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:33-07:00"
+                    },
+                    "read_by": 2
                 },
                 "5792": {
                     "heading": "§ 5792. Proceedings prior to corporate action. (a) General rule.--Where under applicable law or the bylaws of a nonprofit corporation there ",
@@ -15318,8 +15811,9 @@
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:44:05-07:00"
-                    }
+                        "checked_at": "2026-10-10T14:07:34-07:00"
+                    },
+                    "read_by": 2
                 }
             },
             "too_few": 1,
