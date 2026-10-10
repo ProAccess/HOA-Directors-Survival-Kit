@@ -62,7 +62,7 @@ function sourceIntegrityCondemningLinkStatuses(): array
  */
 function sourceIntegritySearchExhaustedReasons(): array
 {
-    return ['no_verifiable_page', 'no_authority_found', 'topic_not_governed'];
+    return ['no_verifiable_page', 'citation_set_aside', 'no_authority_found', 'topic_not_governed'];
 }
 
 /**

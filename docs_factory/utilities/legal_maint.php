@@ -2629,7 +2629,9 @@ function retrievalSourceSearchPrompt(array $jurisdiction, array $topic, string $
         'governs_topic is a separate judgement from confidence: confidence is about whether the citation and page are correct, governs_topic is about whether this jurisdiction actually imposes the duty the topic describes.',
         'confidence is a number from 0 to 1 reflecting how certain you are that this section governs the topic in this jurisdiction.',
         'If no authority governs this topic in this jurisdiction, set source_found to "no" and leave citation, url, and section_number empty.',
-    ]));
+    ], !empty($topic['set_aside_citations']) ? [
+        'set_aside_citations lists citations already reviewed for this topic in this jurisdiction and set aside because their text does not address it. Do not report any of them, or the same section reworded. Report a different section that does address the topic, or set source_found to "no".',
+    ] : []));
 
     $user = json_encode([
         'jurisdiction' => (string)($jurisdiction['label'] ?? $jurisdiction['key'] ?? ''),
@@ -2637,7 +2639,7 @@ function retrievalSourceSearchPrompt(array $jurisdiction, array $topic, string $
         'topic_description' => (string)($topic['description'] ?? ''),
         'suggested_search_query' => $query,
         'official_domains' => $domains,
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    ] + (!empty($topic['set_aside_citations']) ? ['set_aside_citations' => array_values((array)$topic['set_aside_citations'])] : []), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
     return [$system, (string)$user];
 }
@@ -3930,6 +3932,7 @@ function sourceDiscoverySettledAnswer(string $jKey, string $layer, string $topic
         'topic_not_governed' => 'This jurisdiction imposes no requirement of this kind — settled on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         'no_authority_found' => 'No official source governs this subject here — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         'no_verifiable_page' => 'A citation was found but no page displayed it — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
+        'citation_set_aside' => 'The search found only a citation already set aside for this subject — searched ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         'admitted' => 'A source was accepted for this subject on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         'no_relevant_section' => 'A source was found for this subject, but reading its sections showed none addresses it — checked ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
         default => 'Already answered on ' . $askedOnText . '. Due to be re-checked ' . $dueText . '.',
@@ -3956,6 +3959,27 @@ function sourceDiscoveryRejectedCitations(string $jKey, string $layer, bool $inc
         if ($key !== '') $out[$key] = (string)($source['citation'] ?? '');
     }
     return $out;
+}
+
+/**
+ * Citations set aside for this subject, which its search is told not to propose again. Without
+ * this the model re-proposes the very section a split or reviewer set aside (us/pa § 5314 for
+ * special assessments, 2026-10-10), the gate refuses it, and the subject stays uncovered.
+ * Pages that failed to show the section ('auto_exhausted') are left out: those may be proposed again.
+ *
+ * @return string[]
+ */
+function sourceDiscoverySetAsideForTopic(string $jKey, string $layer, string $topicKey): array
+{
+    $out = [];
+    foreach ((array)(loadRulesJson($jKey, $layer)['sources'] ?? []) as $source) {
+        if (!is_array($source) || (string)($source['admission_status'] ?? '') !== 'rejected') continue;
+        if ((string)($source['admission_rejected_by'] ?? '') === 'auto_exhausted') continue;
+        if (!in_array($topicKey, array_map('strval', (array)($source['topic_keys'] ?? [])), true)) continue;
+        $citation = trim((string)($source['citation'] ?? ''));
+        if ($citation !== '') $out[] = $citation;
+    }
+    return array_slice(array_values(array_unique($out)), 0, 10);
 }
 
 function recordTopicDiscoveryStatus(string $jKey, string $layer, string $topicKey, array $outcome, string $regimeKey = ''): bool
@@ -4129,6 +4153,7 @@ function sourceDiscoveryIsUncodifiedLawUrl(string $url): bool
  *   no_authority_found   the model reports no governing authority exists
  *   topic_not_governed   authority exists nearby but this jurisdiction imposes no such duty
  *   no_verifiable_page   a citation was proposed but no candidate page proved it
+ *   citation_set_aside   the only citation proposed had already been set aside here
  *   regime_unverified    a regime was requested but its registry entry is not ratified
  *
  * Passing a `$regime` from the registry restricts the search to one act. Without it the
@@ -4174,6 +4199,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
         }
     }
 
+    $topic['set_aside_citations'] = sourceDiscoverySetAsideForTopic($jKey, $layer, $topicKey);
     $search = runRetrievalSourceSearch($client, $jurisdiction, $topic, $domains, jurisdictionAuthorityPreference($jKey, $rules));
     $base['query'] = (string)($search['query'] ?? '');
     $base['search_requests'] = (int)($search['search_requests'] ?? 0);
@@ -4227,6 +4253,8 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
     }
 
     $tried = 0;
+    $sectionDisplayed = false;
+    $setAsideRefused = false;
     $candidates = (array)($search['candidates'] ?? []);
     $authorityPreference = jurisdictionAuthorityPreference($jKey, $rules);
     $base['authority_preference'] = $authorityPreference;
@@ -4329,6 +4357,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             }
             continue;
         }
+        $sectionDisplayed = true;
 
         // A citation this jurisdiction already rejected is not re-admitted. Rejection makes
         // the subject look uncovered, so without this the next search proposes the same
@@ -4354,6 +4383,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
             $base['candidates_tried'][count($base['candidates_tried']) - 1]['passed'] = false;
             $base['candidates_tried'][count($base['candidates_tried']) - 1]['reason'] =
                 'This citation was already set aside for this jurisdiction, so it was not accepted again.';
+            $setAsideRefused = true;
             continue;
         }
 
@@ -4459,6 +4489,18 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
         ];
     }
 
+    // A page did display the section, so the site is reachable: saying none did misleads, and
+    // would spend this state's one publisher probe on a problem it does not have.
+    if ($setAsideRefused) {
+        return $base + [
+            'status' => 'no_authority_found',
+            'reason_code' => 'citation_set_aside',
+            'citation' => $claimedCitation,
+            'fallback_recommendation' => (string)($proposal['fallback_recommendation'] ?? ''),
+            'reasons' => ['The search proposed ' . $claimedCitation . ', which was set aside earlier for this jurisdiction, so it was not accepted again. No other section was proposed.'],
+        ];
+    }
+
     // A citation with no page to prove it is exactly the class that used to reach a
     // reviewer as "needs review"; it is rejected here instead.
     //
@@ -4466,7 +4508,7 @@ function discoverSourceForTopic($client, array $jurisdiction, array $topic, stri
     // publisher carries this code. Capped at one attempt per jurisdiction, recorded either
     // way, so the question costs a single search however many topics go on to fail.
     $probeNote = [];
-    if (sourceDiscoveryPublisherProbeAllowed($jKey, $rules)) {
+    if (!$sectionDisplayed && sourceDiscoveryPublisherProbeAllowed($jKey, $rules)) {
         $probe = sourceDiscoveryProbePublisherGate($client, $jKey, $layer, $jurisdiction, $topic, $claimedCitation);
         sourceDiscoveryRecordPublisherProbe($jKey, $layer, $probe);
         $probeNote = [!empty($probe['ok'])
@@ -15909,6 +15951,7 @@ switch ($action) {
                             $reportDiscoveryProgress(
                                 match ((string)$found['reason_code']) {
                                     'no_verifiable_page' => 'Proposed citation could not be verified on any retrieved page — recorded and using fallback guidance. ',
+                                    'citation_set_aside' => 'The only citation found had already been set aside for this subject — recorded and using fallback guidance. ',
                                     'topic_not_governed' => 'This jurisdiction imposes no requirement of this kind — recorded as a finding so it is not searched again. ',
                                     default => 'No official source governs this topic here — recorded and using fallback guidance. ',
                                 }
@@ -15934,6 +15977,7 @@ switch ($action) {
                                     . ' (' . ((string)($found['authority_tier'] ?? '') === 'secondary' ? 'secondary source' : 'official') . ')',
                                 (string)($found['reason_code'] ?? '') === 'topic_not_governed' => 'No such requirement in this jurisdiction',
                                 (string)($found['reason_code'] ?? '') === 'no_verifiable_page' => 'Citation found but no page verified it',
+                                (string)($found['reason_code'] ?? '') === 'citation_set_aside' => 'Only an already set-aside citation was found',
                                 $status === 'no_authority_found' => 'No governing authority found',
                                 default => 'Search could not complete (will retry)',
                             },

@@ -8,6 +8,7 @@
 chdir(dirname(__DIR__, 2));   // repo root, so the suite runs from any checkout
 require_once 'docs_factory/config.php';
 require_once 'docs_factory/utilities/legal_maint.php';
+require_once 'docs_factory/utilities/source_integrity.php';
 
 $pass = 0;
 $fail = 0;
@@ -96,6 +97,20 @@ $check(
     json_encode(array_keys($r))
 );
 
+echo "\n7: a search is told which citations were set aside for its subject\n";
+$write([], [
+    ['citation' => '68 Pa.C.S. § 5314', 'url' => 'https://e.gov/a', 'admission_status' => 'rejected', 'admission_rejected_by' => 'auto_split', 'topic_keys' => ['assessments/special_assessment_procedures', 'assessments/general_and_notices']],
+    ['citation' => '68 Pa.C.S. § 5320', 'url' => 'https://e.gov/b', 'admission_status' => 'rejected', 'admission_rejected_by' => 'auto_exhausted', 'topic_keys' => ['assessments/special_assessment_procedures']],
+    ['citation' => '68 Pa.C.S. § 5302', 'url' => 'https://e.gov/c', 'admission_status' => 'rejected', 'topic_keys' => ['meetings/notice']],
+    ['citation' => '68 Pa.C.S. § 5303', 'url' => 'https://e.gov/d', 'admission_status' => 'admitted', 'topic_keys' => ['assessments/special_assessment_procedures']],
+]);
+$set = sourceDiscoverySetAsideForTopic($jKey, 'system', 'assessments/special_assessment_procedures');
+$check('only the citation set aside for this subject is listed', $set === ['68 Pa.C.S. § 5314'], json_encode($set));
+[$sys, $user] = retrievalSourceSearchPrompt(['label' => 'Pennsylvania'], ['topic_key' => 't', 'description' => 'd', 'set_aside_citations' => $set], 'q', []);
+$check('the prompt lists it and says not to report it', str_contains($user, '5314') && str_contains($sys, 'Do not report any of them'), $user);
+[$sys, $user] = retrievalSourceSearchPrompt(['label' => 'Pennsylvania'], ['topic_key' => 't', 'description' => 'd'], 'q', []);
+$check('a subject with none set aside gets no such instruction', !str_contains($user, 'set_aside') && !str_contains($sys, 'set_aside'), $sys);
+$check('a set-aside-only search counts as a search that found nothing', in_array('citation_set_aside', sourceIntegritySearchExhaustedReasons(), true), '');
 @unlink($dir . '/rules.json');
 @rmdir($dir);
 @rmdir(dirname($dir));
