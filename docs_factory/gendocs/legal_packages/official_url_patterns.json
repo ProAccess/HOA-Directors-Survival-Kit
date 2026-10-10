@@ -967,5 +967,19 @@
             "evidence": 28,
             "ai_used": true
         }
+    },
+    "us/pa": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-10T11:50:03-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-10T11:50:03-07:00",
+            "evidence": 61,
+            "ai_used": true
+        }
     }
 }

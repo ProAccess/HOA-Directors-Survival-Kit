@@ -9157,10 +9157,14 @@
                     ],
                     "text_pages_by": "person:1",
                     "text_pages_on": "2026-10-09T17:00:00-07:00",
-                    "person_confirmed": {
-                        "by": "person:1",
-                        "on": "2026-10-09T19:38:43-07:00"
-                    }
+                    "confirmation_withdrawn": [
+                        {
+                            "by": "person:1",
+                            "on": "2026-10-09T19:38:43-07:00",
+                            "withdrawn_by": "person:1",
+                            "withdrawn_on": "2026-10-10T10:56:42-07:00"
+                        }
+                    ]
                 }
             ],
             "bootstrap": {
@@ -9302,15 +9306,15 @@
                     }
                 ]
             },
-            "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T01:40:33-07:00",
             "citation_profile": {
                 "code_names": {
                     "PaCS68": "\\b68\\s*Pa\\.?\\s*C\\.?\\s*S\\b|\\b68\\s*Pa\\.?\\s*Cons\\.?\\s*Stat|\\b(?:Title|tit\\.?)\\s*68\\b",
                     "PaCS15": "\\b15\\s*Pa\\.?\\s*C\\.?\\s*S\\b|\\b15\\s*Pa\\.?\\s*Cons\\.?\\s*Stat|\\b(?:Title|tit\\.?)\\s*15\\b",
                     "PaCS": "\\b\\d+\\s*Pa\\.?\\s*C\\.?\\s*S\\b|\\b\\d+\\s*Pa\\.?\\s*Cons\\.?\\s*Stat|\\b\\d+\\s*P\\.?\\s*S\\b"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-10T10:56:44-07:00"
         },
         "us/ok": {
             "label": "Oklahoma",

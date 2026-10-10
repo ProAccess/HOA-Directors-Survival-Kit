@@ -1,12 +1,8 @@
 {
-    "checked_at": "2026-10-09T14:36:02-07:00",
+    "checked_at": "2026-10-10T11:06:53-07:00",
     "states": 52,
     "changes": [],
     "needs_person": [
-        {
-            "jurisdiction": "us/wy",
-            "text": "Only an additional act (such as the nonprofit corporation act) is recorded. The main act for condominiums or planned communities is not, so use 'Add an act...' under this state's governing acts if you know it."
-        },
         {
             "jurisdiction": "au/act",
             "text": "/condominium has no match rule (needs section_prefixes, section_ranges, chapters, citation_patterns or acts)"

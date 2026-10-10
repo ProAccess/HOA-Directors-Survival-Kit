@@ -1,9 +1,11 @@
 {
     "value": {
         "jurisdictions": [
-            "us/tx"
+            "us/pa"
         ],
-        "topics": []
+        "topics": [
+            "assessments/special_assessment_procedures"
+        ]
     },
-    "updated_at": "2026-10-09T20:35:12-07:00"
+    "updated_at": "2026-10-10T11:36:51-07:00"
 }

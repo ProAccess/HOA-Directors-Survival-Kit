@@ -11586,7 +11586,7 @@
             "sections": []
         },
         "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM": {
-            "read_at": "2026-10-09T19:41:23-07:00",
+            "read_at": "2026-10-10T11:49:22-07:00",
             "designation": "15 Pa.C.S.",
             "sections": {
                 "5703": {
@@ -14077,13 +14077,15 @@
                         "rules/enforcement_consistency": {
                             "verdict": "proposed",
                             "reason": "Membership admission, retention, suspension and expulsion rules must be reasonable, germane to the corporation's purposes and equally enforced as to all members of the same class.",
-                            "at": "2026-10-09T19:43:19-07:00"
+                            "at": "2026-10-10T11:37:21-07:00"
                         }
                     },
+                    "changed_at": "2026-10-10T11:37:18-07:00",
+                    "previous_hash": "f776aa1cd6e09a3e5be2424c5d8b56458ebae104",
                     "page": {
                         "contains": true,
                         "reason": "",
-                        "checked_at": "2026-10-09T19:43:16-07:00"
+                        "checked_at": "2026-10-10T11:37:19-07:00"
                     }
                 },
                 "5752": {
@@ -15332,6 +15334,30 @@
             "designation": "68 Pa.C.S.",
             "read_at": "2026-10-09T19:44:10-07:00",
             "sections": []
+        },
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.008.000..HTM": {
+            "read_at": "2026-10-10T11:37:22-07:00",
+            "designation": "68 Pa.C.S.",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM": {
+            "read_at": "2026-10-10T11:37:23-07:00",
+            "designation": "68 Pa.C.S.",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.014.000..HTM": {
+            "read_at": "2026-10-10T11:37:24-07:00",
+            "designation": "68 Pa.C.S.",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }
