@@ -66,7 +66,8 @@ $check('a Civil Code 7233 is not the Corporations Code overlay', matchDeclaredRe
 $caEntry = ['regimes' => [['key' => 'a', 'match' => ['code' => 'Civ', 'section_ranges' => [['min' => 4000, 'max' => 6150]]]]], 'overlays' => []];
 $check('the code rule also governs an entry not yet saved', matchRegimesInEntry($caEntry, 'Cal. Corp. Code § 5047', 'us/ca') === [] && matchRegimesInEntry($caEntry, 'Cal. Civ. Code § 4100', 'us/ca') === ['a']);
 $check('chapter keys take the code named nearest before each section', citationRegimeKeys('Tex. Prop. Code § 82.102; Tex. Bus. Orgs. Code § 22.221', 'us/tx') === ['BusOrgs|22', 'Prop|82']);
-$check('PA Title 15 section in the Planned Community range is not that act', matchDeclaredRegimes('us/pa', '15 Pa.C.S. § 5303') === [] && matchDeclaredRegimes('us/pa', '68 Pa.C.S. § 5303') === ['planned_community']);
+$check('PA Title 15 section in the Planned Community range is the nonprofit act, not that act', matchDeclaredRegimes('us/pa', '15 Pa.C.S. § 5303') === ['nonprofit_corp'] && matchDeclaredRegimes('us/pa', '68 Pa.C.S. § 5303') === ['planned_community']);
+$check('PA nonprofit act starts at chapter 51', matchDeclaredRegimes('us/pa', '15 Pa.C.S. § 5102') === ['nonprofit_corp'] && matchDeclaredRegimes('us/pa', '68 Pa.C.S. § 5102') === ['planned_community']);
 $check('PA Title 15 nonprofit section is the nonprofit act', matchDeclaredRegimes('us/pa', '15 Pa.C.S. § 5712') === ['nonprofit_corp']);
 $check('MD Corps. & Ass\'ns 11-101 is not the Condominium Act', matchDeclaredRegimes('us/md', "Md. Code, Corps. & Ass'ns § 11-101") === [] && matchDeclaredRegimes('us/md', 'Md. Code, Real Property § 11-101') === ['condominium']);
 $check('MD another code\'s same number is not the Condominium Act', matchDeclaredRegimes('us/md', 'Md. Code, Health-Gen. § 11-101') === []);

@@ -9123,18 +9123,19 @@
             "overlays": [
                 {
                     "key": "nonprofit_corp",
-                    "label": "Pennsylvania Nonprofit Corporation Law (15 Pa.C.S. Chapters 55-59)",
-                    "citation_prefix": "15 Pa.C.S. §§ 5501–5998",
+                    "label": "Pennsylvania Nonprofit Corporation Law (15 Pa.C.S. Chapters 51-59)",
+                    "citation_prefix": "15 Pa.C.S. §§ 5101–5998",
                     "match": {
                         "code": "PaCS15",
                         "section_ranges": [
                             {
-                                "min": 5501,
+                                "min": 5101,
                                 "max": 5998
                             }
                         ]
                     },
-                    "applies_when": "Associations incorporated as nonprofit corporations. The range starts at 5501 because 15 Pa.C.S. §§ 5101-5414 carry the same numbers as the Uniform Planned Community Act (68 Pa.C.S. §§ 5101-5414), which this state's citations do not tell apart; the stored sources cite 15 Pa.C.S. §§ 5712 and 5728.",
+                    "applies_when": "Associations incorporated as nonprofit corporations.",
+                    "range_note": "Chapters 51 (General Provisions, §§ 5101-5110) through 59 (Amendments, Sale of Assets and Dissolution, §§ 5901-5998), per the official chapter pages read 2026-10-10. Title 68's Planned Community Act reuses §§ 5101-5414; match.code keeps the two apart.",
                     "qualifier": "",
                     "bootstrap_status": "person_added",
                     "evidence": [
