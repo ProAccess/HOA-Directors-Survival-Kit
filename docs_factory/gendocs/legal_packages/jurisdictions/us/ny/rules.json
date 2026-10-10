@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/ny",
     "jurisdiction_label": "United States \u2014 New York",
-    "version": "0.2",
+    "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-09T17:56:52-07:00",
+    "last_verified": "2026-10-09T19:16:05-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
-            "last_verified": "2026-10-09T17:54:11-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
             "notes": "New York has no statute with a dedicated HOA election timeline. That means no first and second election notices, no candidate nomination period, and no ballot-return deadline. For an HOA incorporated under the N-PCL, \u00a7 605 is the general notice rule for member meetings, including annual meetings where directors are elected. Notice must state the place, date and hour. Under the Justia text, notice given personally, by first-class mail, fax or email must go out not less than 10 nor more than 50 days before the meeting. Notice sent by any other class of mail must go out not less than 30 nor more than 60 days before. The nysenate.gov search snippet was truncated, so I read the 10\u201350 and 30\u201360 day periods on the Justia pages (2014, 2019 and 2022 editions), not on the official page. Other timing and nomination procedures, such as ballot deadlines and candidate lists, come from the corporation's bylaws. N-PCL \u00a7 611 (record date) and \u00a7 610 (inspectors of election) also bear on election preparation. Condominiums (Real Property Law Art. 9-B) and cooperatives (Business Corporation Law) are governed by different statutes, which I did not retrieve.",
@@ -48,7 +48,7 @@
                         "excerpt_opening": "\u00a7 605. Notice of meeting of members's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public Service We will alw",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-09T18:20:34-07:00",
+                        "last_change_check": "2026-10-09T18:49:02-07:00",
                         "baseline_accepted_from": "500889ddcf552a430bb641e4b3adbe107585e5f694456af306769dd0f24321f5",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
@@ -104,13 +104,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "072d9670458e19feb3255d616028d5b2c6576d02a1984e5cba1a874510b9e525",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:27-07:00"
+                    "checked_at": "2026-10-09T18:49:03-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -142,8 +142,8 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
-            "last_verified": "2026-10-09T17:54:11-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
             "notes": "Section 726 lets a not-for-profit corporation buy and maintain D&O insurance. That insurance can cover the corporation's indemnification obligations, directors and officers where the corporation may indemnify them, and (with a retention amount and co-insurance) cases where it may not. It also requires the corporation to mail members a statement about the insurance. This covers only the D&O insurance part of the topic. New York has no HOA-specific statute on director liability, so \u00a7 726 applies only if the HOA is incorporated under the N-PCL. The personal-liability side sits in N-PCL \u00a7\u00a7 719, 720 and 720-a. Search results describe \u00a7 720-a as limiting liability for unpaid directors and officers of 501(c)(3) organizations, mainly against third-party claims. Many HOAs would not qualify, and I did not retrieve the official \u00a7 720-a text. The nysenate.gov page appeared in search results with the \u00a7 726 text. The alternate URLs show the same section text.",
@@ -181,7 +181,7 @@
                         "excerpt_opening": "\u00a7 726. Ins. for indemnification of directors & officers's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public",
                         "topic_match": "uncertain",
                         "topic_match_reason": "The fetched text shows only the title of NY N-PCL \u00a7 726 (Insurance for indemnification of directors and officers) plus site boilerplate, with no statutory text. The title fits the D&O insurance topic, but the actual provisions are not in the fetched content, so I can't confirm it.",
-                        "last_change_check": "2026-10-09T18:20:34-07:00",
+                        "last_change_check": "2026-10-09T18:49:02-07:00",
                         "baseline_accepted_from": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
@@ -272,13 +272,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "7f52611da6858734c5a651237492d1e977ea7f053830098ef840b59077cc3e26",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:28-07:00"
+                    "checked_at": "2026-10-09T18:49:03-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -310,8 +310,8 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
-            "last_verified": "2026-10-09T17:54:11-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
             "notes": "Subdivision (a) requires every not-for-profit corporation to keep minutes of the proceedings of its members, board and executive committee at its office. The minutes may be kept in written form or in a form that can be converted to written form within a reasonable time. Subdivision (b) lets a member of record for at least six months examine the minutes of member proceedings and make extracts. The demand must be in writing, with at least five days' notice. The page I retrieved at nysenate.gov showed only subdivision (a). I took the text of (b) from the Justia copy. The Attorney General's HOA guidance says most HOAs are incorporated under this law. The section therefore applies to HOAs only if they are N-PCL corporations. The statutory inspection right covers member-meeting minutes, not board minutes. It sets no deadline for producing copies and no retention period. Condominiums and cooperatives are governed separately (Real Property Law Art. 9-B for condominiums, Business Corporation Law \u00a7 624 for cooperative corporations), and I did not retrieve those provisions.",
@@ -349,7 +349,7 @@
                         "excerpt_opening": "\u00a7 621. Books & records's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public Service We will always provide f",
                         "topic_match": "uncertain",
                         "topic_match_reason": "",
-                        "last_change_check": "2026-10-09T18:20:34-07:00",
+                        "last_change_check": "2026-10-09T18:49:02-07:00",
                         "baseline_accepted_from": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
@@ -433,13 +433,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "ad8c37ffd97d173cb987110439cc16232def2a2a27d46f67c7cfaefb6eee4d35",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:28-07:00"
+                    "checked_at": "2026-10-09T18:49:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -471,8 +471,8 @@
         {
             "citation": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
             "url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
-            "last_verified": "2026-10-09T17:54:11-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
             "notes": "This is the closest authority I found. It requires a sponsor's condominium offering plan to state whether there are reserve or working-capital funds. If there are, the plan must give the amount, who contributes, any restrictions on use, and when the funds become available. It must also discuss whether the reserve will cover capital items likely to be needed in the first five years, and state that the Department of Law has not passed on the fund's adequacy. It covers only initial sponsor offerings, not resales or ongoing disclosure to members. The retrieved pages did not show a general New York statute requiring a reserve-study or reserve-balance disclosure to members or resale buyers. Related rules: 13 NYCRR 23.3(ac) for condominium conversions, 13 NYCRR 18.3(y) and 21.3(t) for cooperatives, and the NYC Reserve Fund Law (Admin. Code 26-701 et seq.), which applies to NYC conversions. I did not retrieve RPL Art. 9-B \u00a7 339-mm, which concerns reserve funds only for certain affordable-housing conversions. The AG PDF is on a zh.ag.ny.gov subdomain, which appears to mirror the AG's regulatory documents. The Cornell LII page reproduces the same section.",
@@ -511,7 +511,7 @@
                         "excerpt_opening": "20.3(p) of this Part. (4) State whether a purchaser is required to pay any portion of the fee of sponsor's attorney or the fee of the lender's attorneys, and estimate such fees. (5) If units have not been separately assessed for real estate tax purposes prior to the closing of title to the first unit, sponsor may place in escrow, in the name of the board of managers, an amount equal to the unpaid ",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text is about closing costs, attorney fees, and escrow of real estate taxes before units are separately assessed. It does not address reserve fund or working capital fund disclosure to members or buyers, and the claimed citation (20.3(z)) is not the section shown.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": [
                         {
@@ -568,13 +568,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
             "link_url_status": {
                 "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:29-07:00"
+                    "checked_at": "2026-10-09T18:49:04-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -606,8 +606,8 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 610",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610",
-            "last_verified": "2026-10-09T17:54:11-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
             "last_verified_method": "ai",
             "content_hash": "f22fd8fdfee8730a66bd9b7af821f821367fe9afe487d5011aa20fc6e1096894",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
@@ -644,7 +644,7 @@
                         "excerpt_opening": "\u00a7 610. Selection of inspectors at meetings of members's source at nysenate\u200b.gov Link Style Pragmatic Pedantic Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal Help The New York State Bar Association runs a service for finding an attorney in good standing. Initial consultations are usually free or discounted: Lawyer Referral Service Committed to Public S",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched page is N.Y. Not-for-Profit Corporation Law \u00a7 610, titled 'Selection of inspectors at meetings of members; duties,' which is the statute on inspectors of elections. The statutory body text was not captured, but the title confirms the section addresses the inspector's selection and duties",
-                        "last_change_check": "2026-10-09T18:20:34-07:00",
+                        "last_change_check": "2026-10-09T18:49:02-07:00",
                         "baseline_accepted_from": "f22fd8fdfee8730a66bd9b7af821f821367fe9afe487d5011aa20fc6e1096894",
                         "baseline_auto_accepted": {
                             "at": "2026-10-09T18:20:34-07:00",
@@ -657,13 +657,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "aa28bdddf51424745c5a6fcfecfd6c6c7717290e58804c576158d66818e75c65",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:29-07:00"
+                    "checked_at": "2026-10-09T18:49:05-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -691,9 +691,9 @@
         {
             "citation": "N.Y. Real Property Law \u00a7 339-ll",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-ll",
-            "last_verified": "2026-10-09T17:55:20-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "d147ae9fa47dc1d1c5f3f6a24f281106eaa7ef287d79dc1260f6e0391fe6222d",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -729,20 +729,20 @@
                         "excerpt_opening": "\u00a7 339-LL. Electric vehicle charging station installation 1. As used in this section: (a) \u201cReasonable restrictions\u201d means restrictions that do not significantly increase the cost of the station or significantly decrease its efficiency or specified performance. (b) \u201cElectric vehicle charging station\u201d means a station that delivers electricity from a source outside an electric vehicle into one or more",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-LL(2)(d) sets a decision timeframe: an application for an EV charging station must be approved or denied in writing, and is deemed approved if not denied within sixty days of receipt, unless the delay stems from a reasonable request for additional information. This addresses the decision",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "d147ae9fa47dc1d1c5f3f6a24f281106eaa7ef287d79dc1260f6e0391fe6222d",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-ll": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:29-07:00"
+                    "checked_at": "2026-10-09T18:49:06-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -770,9 +770,9 @@
         {
             "citation": "N.Y. Real Property Law \u00a7 339-mm",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-mm",
-            "last_verified": "2026-10-09T17:55:20-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "2d96299887a2be40f0457783a577cb4a386acdf3cb129b051b9e72826110c667",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -808,20 +808,20 @@
                         "excerpt_opening": "\u00a7 339-MM. Establishment of reserve fund and dedicated capital fund for buildings converting to condominium ownership under section three hundred fi... * \u00a7 339-mm. Establishment of reserve fund and dedicated capital fund for buildings converting to condominium ownership under General Business Law \u00a7 352-EEEEE (Conversions to condominium ownership for the preservation of expiring affordable housing i",
                         "topic_match": "yes",
                         "topic_match_reason": "The section sets required reserve fund levels (e.g., three percent of total price, one percent minimum, supplemental contributions) for condominium conversions under a preservation plan, which addresses a required funding level or percentage, though only for a specific conversion context.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "2d96299887a2be40f0457783a577cb4a386acdf3cb129b051b9e72826110c667",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-mm": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:30-07:00"
+                    "checked_at": "2026-10-09T18:49:07-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -849,9 +849,9 @@
         {
             "citation": "N.Y. Real Property Law \u00a7 339-v",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-v",
-            "last_verified": "2026-10-09T17:55:20-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -889,7 +889,7 @@
                         "excerpt_opening": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least the following: (a) The nomination and election of a board of managers, the number of persons constituting the same, and that the terms of at least one-third of the members of such board shall expire annually; the powers and duties of the board; the compensation, if any, of the members of the board; the method of removal from of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-v(1)(h) requires condominium by-laws to state the method of adopting and amending administrative rules and regulations governing operation and use of common elements, and (1)(j) sets the percentage needed to amend the by-laws. Both are procedural requirements for adopting or amending ope",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 },
@@ -919,7 +919,7 @@
                         "excerpt_opening": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least the following: (a) The nomination and election of a board of managers, the number of persons constituting the same, and that the terms of at least one-third of the members of such board shall expire annually; the powers and duties of the board; the compensation, if any, of the members of the board; the method of removal from of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-v(1)(b) expressly allows the board of managers to hold unit owner meetings solely or partially by electronic communication, and to offer a hybrid option of attending in person or electronically. This directly addresses virtual and hybrid meeting authority.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 },
@@ -949,20 +949,20 @@
                         "excerpt_opening": "\u00a7 339-V. Contents of by-laws 1. The by-laws shall provide for at least the following: (a) The nomination and election of a board of managers, the number of persons constituting the same, and that the terms of at least one-third of the members of such board shall expire annually; the powers and duties of the board; the compensation, if any, of the members of the board; the method of removal from of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 339-v(1)(b) requires the by-laws to state what percentage of unit owners, if other than a majority, constitutes a quorum, and what percentage is needed to adopt binding decisions. Section 339-v(1)(a) covers nomination and election of the board. Both bear on quorum for director elections and ",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "1f15c826190c5dc2b3f0d20dac446c562bd81efd8bc540e9dfe1988092b7931d",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-v": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:30-07:00"
+                    "checked_at": "2026-10-09T18:49:07-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -994,9 +994,9 @@
         {
             "citation": "N.Y. Real Property Law \u00a7 339-w",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-w",
-            "last_verified": "2026-10-09T17:55:20-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "b3b8d30b8b8398721615282b8485cb8ffacc8af94061570ad4b84899ff3aae54",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1032,20 +1032,20 @@
                         "excerpt_opening": "\u00a7 339-W. Books of receipts and expenditures availability for examination The manager or board of managers, as the case may be, shall keep detailed, accurate records, in chronological order, of the receipts and expenditures arising from the operation of the property. Such records and the vouchers authorizing the payments shall be available for examination by the unit owners at convenient hours of w",
                         "topic_match": "yes",
                         "topic_match_reason": "The section requires the board to keep records of receipts and expenditures, make them available for owner examination, and give all unit owners an annual written summary report. These are general disclosure obligations covering annual reports and member-requested records access, and it is not a res",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "b3b8d30b8b8398721615282b8485cb8ffacc8af94061570ad4b84899ff3aae54",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-w": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:31-07:00"
+                    "checked_at": "2026-10-09T18:49:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1073,9 +1073,9 @@
         {
             "citation": "N.Y. Real Property Law \u00a7 339-z",
             "url": "https://newyork.public.law/laws/n.y._real_property_law_section_339-z",
-            "last_verified": "2026-10-09T17:55:20-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "6f0d5fe019b97c2f32a18c94653613f7c8322d06c6b1f8d1da5548e46cb6f415",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1111,20 +1111,20 @@
                         "excerpt_opening": "\u00a7 339-Z. Lien for common charges priority exoneration of grantor and grantee The board of managers, on behalf of the unit owners, shall have a lien on each unit for the unpaid common charges thereof, together with interest thereon, prior to all other liens except only (i) liens for taxes on the unit in favor of any assessing unit, school district, special district, county or other taxing unit, (ii",
                         "topic_match": "yes",
                         "topic_match_reason": "The section entitles a grantor or grantee on a unit sale to a statement from the board of managers setting out unpaid common charges, and limits liability to that amount. That is a document required at resale, though it is a lien and payoff statement and not a full resale disclosure package.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "6f0d5fe019b97c2f32a18c94653613f7c8322d06c6b1f8d1da5548e46cb6f415",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._real_property_law_section_339-z": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:31-07:00"
+                    "checked_at": "2026-10-09T18:49:08-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1152,9 +1152,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 701",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_701",
-            "last_verified": "2026-10-09T17:56:39-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c6138053daf8e5dd395838bfd07fa645539d17d0e3b9fa5def300d6f29c1b4ff",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1190,20 +1190,20 @@
                         "excerpt_opening": "\u00a7 701. Board of directors (a) Except as otherwise provided in the certificate of incorporation, a corporation shall be managed by its board of directors. Each director shall be at least eighteen years of age; provided, however, that a member of the board of directors of any girl scout council chartered by Girl Scouts of the United States of America, Inc., or any Camp Fire Girls club member serving",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 701(a) sets a minimum director age of eighteen, with limited exceptions for sixteen-year-olds, and allows the certificate of incorporation or by-laws to prescribe other director qualifications. These are candidate eligibility and qualification rules.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "c6138053daf8e5dd395838bfd07fa645539d17d0e3b9fa5def300d6f29c1b4ff",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_701": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:32-07:00"
+                    "checked_at": "2026-10-09T18:49:09-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1231,9 +1231,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 711",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_711",
-            "last_verified": "2026-10-09T17:56:39-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "7fc12eaedff411b0813cb95ff18aeb5f1037ac0ba7a3820101f61c52c3e539e1",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1269,20 +1269,20 @@
                         "excerpt_opening": "\u00a7 711. Notice of meetings of the board (a) Unless otherwise provided by the by-laws, regular meetings of the board may be held without notice if the time and place of such meetings are fixed by the by-laws or the board. Special meetings of the board shall be held upon notice to the directors. (b) The by-laws may prescribe what shall constitute notice of meeting of the board. A notice, or waiver of",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 711 governs notice of board meetings: regular meetings may be held without notice if fixed by by-laws or the board, special meetings require notice, by-laws may define what constitutes notice, and it covers waiver and adjournment notice. It does not set a specific advance period, but it dire",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "7fc12eaedff411b0813cb95ff18aeb5f1037ac0ba7a3820101f61c52c3e539e1",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_711": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:32-07:00"
+                    "checked_at": "2026-10-09T18:49:09-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1310,9 +1310,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 715",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715",
-            "last_verified": "2026-10-09T17:56:39-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "c9186376323cdf3b3902cfa51b0ed72f5c8edb69568f8d4ad2cf1c70a8f7e380",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1348,20 +1348,20 @@
                         "excerpt_opening": "\u00a7 715. Related party transactions (a) No corporation shall enter into any related party transaction unless the transaction is determined by the board, or an authorized committee thereof, to be fair, reasonable and in the corporation\u2019s best interest at the time of such determination. Any director, officer or key person who has an interest in a related party transaction shall disclose in good faith ",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 715 governs related party transactions: it requires disclosure of director/officer interests, board fairness determinations, recusal from deliberation and voting, and attorney general remedies against self-dealing. This directly addresses conflict-of-interest avoidance and self-dealing prohi",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "c9186376323cdf3b3902cfa51b0ed72f5c8edb69568f8d4ad2cf1c70a8f7e380",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:33-07:00"
+                    "checked_at": "2026-10-09T18:49:09-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1389,9 +1389,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 716",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_716",
-            "last_verified": "2026-10-09T17:56:39-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "36a8ffd57bd4e5737ee5277f31cef736dbabc9970763e335973391b813914c90",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1427,20 +1427,20 @@
                         "excerpt_opening": "\u00a7 716. Loans to directors, officers and key persons No loans, other than through the purchase of bonds, debentures, or similar obligations of the type customarily sold in public offerings, or through ordinary deposit of funds in a bank, shall be made by a corporation to its directors, officers or key persons, or to any other corporation, firm, association or other entity in which one or more of it",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 716 prohibits corporate loans to directors, officers, key persons, or entities in which they hold office or a substantial financial interest, and treats a violation as a breach of duty. This is a self-dealing prohibition and falls within the duty of loyalty and conflict-of-interest avoidance",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "36a8ffd57bd4e5737ee5277f31cef736dbabc9970763e335973391b813914c90",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_716": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:33-07:00"
+                    "checked_at": "2026-10-09T18:49:10-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1468,9 +1468,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 715-a",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715-a",
-            "last_verified": "2026-10-09T17:56:39-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "a0a72480427bc1e4c1fabab1861dbc6580ad74ea02b345971a24afdf2a15bb06",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1506,20 +1506,20 @@
                         "excerpt_opening": "\u00a7 715-A. Conflict of interest policy (a) Except as provided in paragraph (d) of this section, the board shall adopt, and oversee the implementation of, and compliance with, a conflict of interest policy to ensure that its directors, officers and key persons act in the corporation\u2019s best interest and comply with applicable legal requirements, including but not limited to the requirements set forth ",
                         "topic_match": "yes",
                         "topic_match_reason": "The fetched section, N.Y. N-PCL \u00a7 715-a, requires boards to adopt a conflict of interest policy covering disclosure, recusal, and related party transactions. This addresses conflict-of-interest avoidance and self-dealing, which is the topic of the duty of loyalty.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "a0a72480427bc1e4c1fabab1861dbc6580ad74ea02b345971a24afdf2a15bb06",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_715-a": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:34-07:00"
+                    "checked_at": "2026-10-09T18:49:10-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1547,9 +1547,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 717",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717",
-            "last_verified": "2026-10-09T17:56:39-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1587,7 +1587,7 @@
                         "excerpt_opening": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge the duties of their respective positions in good faith and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. The factors set forth in subparagraph one of paragraph (e) of section 552 (Standard of conduct in managing and investing an inst",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717(a) sets the standard of care for directors: good faith and the care an ordinarily prudent person in a like position would exercise under similar circumstances. Subsection (b) adds the related reliance protections. This is the director duty of care standard.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 },
@@ -1617,7 +1617,7 @@
                         "excerpt_opening": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge the duties of their respective positions in good faith and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. The factors set forth in subparagraph one of paragraph (e) of section 552 (Standard of conduct in managing and investing an inst",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717 sets the standard of care for directors and officers (good faith, ordinarily prudent person) and protects good-faith reliance on information from officers, experts, and committees, with limits where reliance is unwarranted. These are the core elements of business judgment protection and ",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 },
@@ -1647,20 +1647,20 @@
                         "excerpt_opening": "\u00a7 717. Duty of directors, officers and key persons (a) Directors, officers and key persons shall discharge the duties of their respective positions in good faith and with the care an ordinarily prudent person in a like position would exercise under similar circumstances. The factors set forth in subparagraph one of paragraph (e) of section 552 (Standard of conduct in managing and investing an inst",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 717 sets the duty of care for directors and officers (good faith and ordinary prudence) and conditions reliance on reports and experts on good faith and absence of contrary knowledge. This is the legal basis for a duty to investigate and make informed decisions.",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "53adc70a3ba835d2e53330f10403aad75445af1b5c5d20bf2ee73ba3e3a6aa7e",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_717": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:34-07:00"
+                    "checked_at": "2026-10-09T18:49:11-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -1692,9 +1692,9 @@
         {
             "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 507",
             "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507",
-            "last_verified": "2026-10-09T17:56:52-07:00",
-            "last_change_check": "2026-10-09T18:20:27-07:00",
-            "last_verified_method": "",
+            "last_verified": "2026-10-09T18:54:58-07:00",
+            "last_change_check": "2026-10-09T18:54:58-07:00",
+            "last_verified_method": "ai",
             "content_hash": "cbf2511afbe1e7baded750e7351872358dbffb01cd64c54610f8bc33e4998239",
             "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
             "topic_keys": [
@@ -1731,7 +1731,7 @@
                         "excerpt_opening": "\u00a7 507. Fees, dues and assessments fines and penalties (a) If authorized by its certificate of incorporation or by-laws and subject to any limitations stated therein a corporation may levy initiation fees, dues and assessments on its members, whether or not they are voting members, and may impose reasonable fines or other penalties upon its members for violations of its rules and regulations. (b) I",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 507 governs a not-for-profit corporation's authority to levy dues and assessments on members, including class uniformity and enforcement, which addresses the purpose of assessments. It has only a passing reference to notice (reasonable notice before termination for nonpayment), so coverage o",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 },
@@ -1761,20 +1761,20 @@
                         "excerpt_opening": "\u00a7 507. Fees, dues and assessments fines and penalties (a) If authorized by its certificate of incorporation or by-laws and subject to any limitations stated therein a corporation may levy initiation fees, dues and assessments on its members, whether or not they are voting members, and may impose reasonable fines or other penalties upon its members for violations of its rules and regulations. (b) I",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 507(a) authorizes a corporation, if its certificate or by-laws permit, to impose 'reasonable fines or other penalties' on members for rule violations, and 507(c) covers enforcement of fines. This is statutory guidance on fine amounts (reasonableness, authorization by governing documents), th",
-                        "last_change_check": "2026-10-09T18:20:27-07:00"
+                        "last_change_check": "2026-10-09T18:49:02-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-09T18:20:27-07:00",
+            "link_checked_at": "2026-10-09T18:49:02-07:00",
             "link_content_hash": "cbf2511afbe1e7baded750e7351872358dbffb01cd64c54610f8bc33e4998239",
             "link_url_status": {
                 "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_507": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-09T18:20:34-07:00"
+                    "checked_at": "2026-10-09T18:49:12-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -2311,23 +2311,83 @@
     "topic_basis": {
         "election/inspector": {
             "sources_signature": "v2:01ce4b291ad3ecd240be71870340051b755e74e91e05d5c5baa0d7830c1b75d4",
-            "recorded_at": "2026-10-09T17:57:13-07:00"
+            "recorded_at": "2026-10-09T19:16:05-07:00"
         },
         "election/timeline": {
             "sources_signature": "v2:90b5bc7f03c840b2efddb22ffdfc37dd12cb391b49aa0fc8751726c04d32ff30",
-            "recorded_at": "2026-10-09T17:57:13-07:00"
+            "recorded_at": "2026-10-09T19:16:05-07:00"
         },
         "fiduciary/liability_exposure": {
             "sources_signature": "v2:9dcbe7e30f0bd60827341113108a55f86b604f921e0792418a9810075dbf3d22",
-            "recorded_at": "2026-10-09T17:57:13-07:00"
+            "recorded_at": "2026-10-09T19:16:05-07:00"
         },
         "meetings/minutes_requirement": {
             "sources_signature": "v2:dcb8c02abfc7d3da6dbe596d800e5e4854e4243e6d74dba7b49d579983c05eaa",
-            "recorded_at": "2026-10-09T17:57:13-07:00"
+            "recorded_at": "2026-10-09T19:16:05-07:00"
         },
         "reserves/disclosures": {
             "sources_signature": "v2:acca0e02f6310a3e74e79f17f00d13867d83ddbeb4a2235c36c1895b22d9e5b8",
-            "recorded_at": "2026-10-09T17:57:13-07:00"
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "architectural/decision_timeline": {
+            "sources_signature": "v2:f2c73f0c34e1ad1eab26180fa7790975c937f25b9e3b2b2eb001581ec8fa08f2",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "assessments/general_and_notices": {
+            "sources_signature": "v2:a435270b90e9b7091c77f478df0b8f78dddd32079b75698b8de902061f74efaf",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "v2:c4b4419dd4691a6f52f1793fea16c4f2e080fff54df4e7c2046448116d113ec1",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "v2:bee936a1ece1f707c35fa17afc1162b6edb53969c6f54574576695f65f9cc63a",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "v2:290a0b92873bdf4e47986dc5208037bad7527653bff700dc53c1e57eb98103c1",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "v2:bbe221fca9ace951db2c9ae07f2cfa0f21939a1ee7c5a014f2c0c0a8b2b74157",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "v2:a435270b90e9b7091c77f478df0b8f78dddd32079b75698b8de902061f74efaf",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "v2:7496d542aa1b870c0eacfe325c093b9b27667a729c3c8e1de53edddd176777c1",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "v2:d536a8c1664fec0bc85615cf3cb2645871e8b2935c9642c534c67ac85315cd35",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "v2:2499d690642faa4da2a67b078236d1c031217f3c31cf2da2142c8e84e3d617f1",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "v2:bbe221fca9ace951db2c9ae07f2cfa0f21939a1ee7c5a014f2c0c0a8b2b74157",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "reserves/funding_standard": {
+            "sources_signature": "v2:7181687b534c4a191681edd13dc5a1b5e3954aeb828ca5a4b8cbcef22ad6e664",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "v2:bbe221fca9ace951db2c9ae07f2cfa0f21939a1ee7c5a014f2c0c0a8b2b74157",
+            "recorded_at": "2026-10-09T19:16:05-07:00"
         }
     }
 }

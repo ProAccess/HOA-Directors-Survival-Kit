@@ -352,7 +352,7 @@ You can work on different states at the same time by opening this page in more t
 
 Keep two things in mind:
 
-- **Give each tab its own states.** Working on the *same* state in two tabs at once is not supported: the app will refuse the second tab's request for that state with a message that it is "already being worked on in another tab or by another admin," rather than risk the two tabs overwriting each other's changes. If you see that message, wait a short while and try again — the first tab is still working on it. Splitting states across tabs so none overlap avoids the message entirely.
+- **Give each tab its own states.** Working on the *same* state in two tabs at once is not supported, and the app prevents it. While something is changing a state's sources or topics, in this tab, another tab or by another admin, the buttons that would start a conflicting task for that state are greyed out. Hover over one, or click it, to see what is running and since when; it becomes available again by itself when that task finishes. Other states stay available, so you can keep working on them in parallel. Splitting states across tabs so none overlap avoids waiting entirely.
 - **A handful of tabs at a time, not dozens.** Four tabs is a reasonable practical limit. Beyond that, the browser itself limits how many requests it will make to the site at once, and a state's health check or topic generation already takes a while on its own; running many at once mostly makes each one slower rather than saving time. Running several states also means the AI is billing for all of them at once — if the provider starts refusing requests because of that, each tab will report it separately, the same message you would see in one tab alone.
 
 ### Quick Reference: Symptom To Likely Cause
@@ -368,7 +368,8 @@ Keep two things in mind:
 | A search ends with "N item(s) need a look" | The automatic check found something in the saved sources | Open that jurisdiction's Sources accordion; the report is already there |
 | Accepted text is greyed out | The review is settled and locked for the audit trail | Edit the topic directly, or regenerate it for a new recommendation |
 | A red dot on a topic cell | The topic has text but no confirmed source at that level | Confirm a source in the Jurisdiction Sources tab, then regenerate or review the text |
-| "Already being worked on in another tab or by another admin" | Two tabs (or two admins) tried to act on the same state at the same time | Wait a short while and try again; work that state from one tab only |
+| A button is greyed out and its tooltip says a task "is running for" a state | Another task is changing that state's sources or topics, here or in another tab | Nothing to do; it becomes available when that task finishes. Work on another state meanwhile |
+| "…is already running for…, in this tab, another tab, or by another admin" | Two tabs (or two admins) tried to act on the same state at the same moment | Wait for the first task to finish; work that state from one tab only |
 
 ## Chapter Draft Outline
 

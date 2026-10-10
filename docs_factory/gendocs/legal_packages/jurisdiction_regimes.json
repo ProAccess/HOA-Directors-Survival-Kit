@@ -12276,8 +12276,9 @@
                             "superseded_because": "its page could not be read"
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:19:09-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_searched_on": "2026-10-09T18:51:24-07:00",
+                    "text_pages_finder": 8,
+                    "text_pages_probed_on": "2026-10-09T18:51:24-07:00"
                 }
             ],
             "bootstrap": {

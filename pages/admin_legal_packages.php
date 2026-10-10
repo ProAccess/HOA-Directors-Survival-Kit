@@ -3184,15 +3184,22 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const body = Object.assign({
                 action
             }, params);
-            const resp = await fetch(ENDPOINT, {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(body),
-                signal: options.signal || undefined
-            });
+            const lockedHere = _runLockKeysFor(action, params);
+            if (lockedHere.length) _runLockLocalStart(lockedHere, action);
+            let resp;
+            try {
+                resp = await fetch(ENDPOINT, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(body),
+                    signal: options.signal || undefined
+                });
+            } finally {
+                if (lockedHere.length) _runLockLocalEnd(lockedHere);
+            }
             // Only a lost sign-in answers 401 here (a missing permission is 403), and an expired one is
             // redirected to the login page. Either way every later call would fail, so say so once.
             if (resp.status === 401 || (resp.redirected && /\/login\.php/.test(resp.url))) {
@@ -3209,9 +3216,199 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 throw new Error('Bad JSON from server: ' + text.substring(0, 200));
             }
             _aiAccountNote(data);
+            if (data && data.code === 'jurisdiction_locked') _refreshRunLocks();
             if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
             return data;
         }
+
+        // ---- Greying out what a running process would refuse -------------------------------------------------
+        // The server locks a state while one of these writes to it and refuses a second (409 'jurisdiction_locked').
+        // The page mirrors that lock so a conflicting button is greyed with the reason before it is clicked.
+        const RUN_LOCK_ACTIONS = new Set(['runSourceValidityCheck', 'runAiSourceDiscovery', 'checkSourceLinks', 'sourceIntegrityCheck',
+            'sourceIntegrityRepair', 'sourceIntegrityFixContentsLinks', 'sourceSplitBundled', 'sourceReadDocument', 'upgradeToOfficial',
+            'sourceReviewTextChanges', 'confirmJurisdictionActs', 'applyAcceptedDecisions'
+        ]);
+        const RUN_LOCK_LABELS = {
+            runSourceValidityCheck: 'Generating Adaptive Topics or checking sources',
+            runAiSourceDiscovery: 'Searching for sources',
+            checkSourceLinks: 'Screening source pages',
+            sourceIntegrityCheck: 'Checking source health',
+            sourceIntegrityRepair: 'Repairing sources',
+            sourceIntegrityFixContentsLinks: 'Fixing contents-page links',
+            sourceSplitBundled: 'Splitting bundled sources',
+            sourceReadDocument: 'Reading a statute document',
+            upgradeToOfficial: 'Moving sources to official pages',
+            sourceReviewTextChanges: 'Reviewing changes in the law',
+            confirmJurisdictionActs: 'Confirming governing acts',
+            applyAcceptedDecisions: 'Writing accepted topics to file',
+        };
+        // Buttons whose handler, given a state first, starts one of those processes.
+        const RUN_LOCK_TRIGGERS = ['_runNextStep', '_generateTopicsFromNextStep', '_writeAcceptedFromNextStep', '_srcReadDocument',
+            '_applyAcceptedDecisions', '_runFixContentsLinks', '_runSourceIntegrityRepair', '_runSourceSplit', '_runConfirmJurisdictionActs',
+            '_runSourceIntegrityCheck', '_runFullSourceHealthCheck', '_srcRunAutomaticFixes', '_runCheckSourceLinks', '_srcRescreenOneSource',
+            '_srcRestartLinkCheck', '_runJurisdictionCheck', '_runSynthesisPass', '_runSourceCheck'
+        ];
+        const RUN_LOCK_TRIGGER_RE = new RegExp('^\\s*(?:' + RUN_LOCK_TRIGGERS.join('|') + ')\\(\\s*[\'"]([^\'"]+)[\'"]');
+        let _runLocksServer = [];
+        const _runLocksLocal = new Map();
+        let _runLocksTick = 0;
+
+        function _runLockKeysFor(action, params) {
+            if (!RUN_LOCK_ACTIONS.has(action) || (params && params.dry_run)) return [];
+            const keys = Array.isArray(params && params.jurisdictions) ? params.jurisdictions : [params && params.jurisdiction];
+            return keys.map(k => String(k || '').trim()).filter(Boolean);
+        }
+
+        function _runLockLocalStart(keys, action) {
+            keys.forEach(k => _runLocksLocal.set(k, {
+                action,
+                started: Date.now(),
+                count: ((_runLocksLocal.get(k) || {}).count || 0) + 1
+            }));
+            _applyRunLocks();
+        }
+
+        function _runLockLocalEnd(keys) {
+            keys.forEach(k => {
+                const e = _runLocksLocal.get(k);
+                if (e && e.count > 1) e.count--;
+                else _runLocksLocal.delete(k);
+            });
+            // The server releases its lock just after it answers, so asking at once could still see it held.
+            setTimeout(_refreshRunLocks, 700);
+        }
+
+        // What holds each state now: this tab's requests first (they are known before the server answers), then the server's.
+        function _runLocksByState() {
+            const map = new Map();
+            _runLocksServer.forEach(l => map.set(String(l.jurisdiction), {
+                label: String(l.label || 'Another task'),
+                at: Date.parse(String(l.started_at_iso || '')) || null,
+                by: String(l.started_by || '')
+            }));
+            _runLocksLocal.forEach((e, k) => {
+                if (!map.has(k)) map.set(k, {
+                    label: RUN_LOCK_LABELS[e.action] || 'Another task',
+                    at: e.started,
+                    by: ''
+                });
+            });
+            return map;
+        }
+
+        function _runLockReason(states, locks) {
+            return states.map(j => {
+                const l = locks.get(j);
+                const at = l.at ? ' (started ' + new Date(l.at).toLocaleTimeString([], {
+                    hour: 'numeric',
+                    minute: '2-digit'
+                }) + ')' : '';
+                return '\'' + l.label + '\' is running for ' + _jurisdictionName(j) + at;
+            }).join('; ') + '. This will be available when that finishes.';
+        }
+
+        // The states an element would act on, or [] when it starts nothing that locks.
+        function _runLockTargets(el) {
+            if (el.id === 'ecBtnGenerateLanguage') {
+                let j = '';
+                try {
+                    j = _ecCurrentSynthesisJurisdiction();
+                } catch (_) {}
+                return j ? [j] : [];
+            }
+            if (['btnFindProposedSources', 'btnRunNextStepsSelected', 'btnEstateHealthStart'].includes(el.id)) {
+                // The selection is declared further down this script; a request made while it loads must not fail on it.
+                try {
+                    return _discoverySelection.jurisdictions.slice();
+                } catch (_) {
+                    return [];
+                }
+            }
+            const m = RUN_LOCK_TRIGGER_RE.exec(el.getAttribute('onclick') || '');
+            return m ? [m[1]] : [];
+        }
+
+        function _applyRunLocks() {
+            const locks = _runLocksByState();
+            const marked = document.querySelectorAll('.lp-run-locked');
+            if (!locks.size && !marked.length) return;
+            const candidates = document.querySelectorAll('button[onclick], a[onclick], #ecBtnGenerateLanguage, #btnFindProposedSources, #btnRunNextStepsSelected, #btnEstateHealthStart');
+            candidates.forEach(el => {
+                const busy = _runLockTargets(el).filter(j => locks.has(j));
+                if (busy.length) {
+                    if (!el.classList.contains('lp-run-locked')) {
+                        el.dataset.lpTitleOrig = el.getAttribute('title') || '';
+                        el.classList.add('lp-run-locked', 'disabled');
+                        el.setAttribute('aria-disabled', 'true');
+                    }
+                    el.dataset.lpLockReason = _runLockReason(busy, locks);
+                    el.setAttribute('title', el.dataset.lpLockReason);
+                } else if (el.classList.contains('lp-run-locked')) {
+                    el.classList.remove('lp-run-locked', 'disabled');
+                    el.removeAttribute('aria-disabled');
+                    el.setAttribute('title', el.dataset.lpTitleOrig || '');
+                    delete el.dataset.lpTitleOrig;
+                    delete el.dataset.lpLockReason;
+                }
+            });
+        }
+
+        async function _refreshRunLocks() {
+            try {
+                const r = await call('getRunLocks', {});
+                _runLocksServer = Array.isArray(r && r.locks) ? r.locks : [];
+            } catch (_) {}
+            _applyRunLocks();
+        }
+
+        function _runLockNotice(text) {
+            let el = document.getElementById('lpRunLockNotice');
+            if (!el) {
+                el = document.createElement('div');
+                el.id = 'lpRunLockNotice';
+                el.setAttribute('role', 'status');
+                el.className = 'alert alert-warning shadow-sm';
+                el.style.cssText = 'position:fixed;bottom:16px;right:16px;max-width:420px;z-index:2000;font-size:0.9rem';
+                document.body.appendChild(el);
+            }
+            el.textContent = text;
+            el.style.display = '';
+            clearTimeout(el._hideTimer);
+            el._hideTimer = setTimeout(() => {
+                el.style.display = 'none';
+            }, 6000);
+        }
+
+        // A greyed button still receives the click (so its reason can be shown); this stops it before its handler.
+        document.addEventListener('click', ev => {
+            const el = ev.target && ev.target.closest ? ev.target.closest('.lp-run-locked') : null;
+            if (!el) return;
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            _runLockNotice(el.dataset.lpLockReason || 'This is not available while another task is running for this state.');
+        }, true);
+
+        // Re-applied whenever the page redraws, since a redraw replaces the buttons.
+        let _runLockApplyQueued = false;
+        new MutationObserver(() => {
+            if (_runLockApplyQueued || (!_runLocksServer.length && !_runLocksLocal.size && !document.querySelector('.lp-run-locked'))) return;
+            _runLockApplyQueued = true;
+            requestAnimationFrame(() => {
+                _runLockApplyQueued = false;
+                _applyRunLocks();
+            });
+        }).observe(document.documentElement, {
+            childList: true,
+            subtree: true
+        });
+
+        // Every 5 s while anything is held (here or elsewhere), every 30 s otherwise to notice another tab or admin.
+        setInterval(() => {
+            if (document.hidden) return;
+            _runLocksTick++;
+            if (_runLocksServer.length || _runLocksLocal.size || _runLocksTick % 6 === 0) _refreshRunLocks();
+        }, 5000);
+        document.addEventListener('DOMContentLoaded', () => _refreshRunLocks());
 
         // Set when a request in progress was refused for an account reason; automatic steps stop on it.
         let _aiAccountBlocked = false;
@@ -4122,7 +4319,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             try {
                 // One page per request, as full screening does: a slow site must not time out the batch.
                 for (let n = 0; n < indexes.length; n++) {
-                    const text = 'Screening ' + (n + 1) + ' of ' + indexes.length + ' page(s) never screened\u2026';
+                    const text = _stateTagHtml(jKey) + 'Screening ' + (n + 1) + ' of ' + indexes.length + ' page(s) never screened\u2026';
                     if (nextCell) nextCell.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin verify-spinner"></i> ' + text + '</span>';
                     if (panel) panel.innerHTML = '<span class="text-info"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + text + '</span>';
                     await call('checkSourceLinks', {
@@ -6075,6 +6272,11 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             return name && name !== jKey ? name + ' (' + jKey + ')' : String(jKey || '');
         }
 
+        // Leads a progress line with the state it is about, since several states can be worked on at once.
+        function _stateTagHtml(jKey) {
+            return jKey ? '<strong>' + escapeHtml(_jurisdictionName(jKey)) + '</strong> \u00b7 ' : '';
+        }
+
         function _setSynthesisRunning(jKey, running, scopeLabel = '') {
             // Language synthesis is a distinct operation from source relevance
             // checking (Verify Source / Verify All Source Relevance). It must not disable
@@ -6111,15 +6313,31 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             if (running) {
                 _ecToggleLangSynthesisCollapse(true);
             }
+            if (running) _ecSynthesisRunningStates.add(String(jKey || ''));
+            else _ecSynthesisRunningStates.delete(String(jKey || ''));
+            _ecSyncGenerateButton();
+        }
 
-            if (String((_ecState && _ecState.jurisdiction) || '') === String(jKey || '')) {
-                const btn = document.getElementById('ecBtnGenerateLanguage');
-                if (btn) {
-                    btn.disabled = !!running;
-                    btn.innerHTML = running ?
-                        '<i class="fa fa-spinner fa-spin verify-spinner"></i> Generating…' :
-                        '<i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language';
-                }
+        // The state this tab is generating Adaptive Topics for, or ''. One batch at a time per tab: its progress is one shared record.
+        let _ecGeneratingFor = '';
+        // Every state with a generation request in flight from this tab, however it was started (Next step, batch, this tab's button).
+        const _ecSynthesisRunningStates = new Set();
+
+        // The button describes the state on screen: a run for another state (or one that ended while another was shown) must not leave it spinning.
+        function _ecSyncGenerateButton() {
+            const btn = document.getElementById('ecBtnGenerateLanguage');
+            if (!btn) return;
+            const shown = String((_ecState && _ecState.jurisdiction) || '');
+            const here = !!shown && (_ecGeneratingFor === shown || _ecSynthesisRunningStates.has(shown));
+            btn.disabled = here || !!_ecGeneratingFor;
+            btn.innerHTML = here ?
+                '<i class="fa fa-spinner fa-spin verify-spinner"></i> Generating…' :
+                '<i class="fa fa-magic"></i> Generate Jurisdiction-aligned Language';
+            if (!btn.dataset.lpGenTitle) btn.dataset.lpGenTitle = btn.getAttribute('title') || '';
+            if (!btn.classList.contains('lp-run-locked')) {
+                btn.setAttribute('title', _ecGeneratingFor && !here ?
+                    'Adaptive Topics are being generated for ' + _jurisdictionName(_ecGeneratingFor) + ' in this tab. This will be available when that finishes.' :
+                    btn.dataset.lpGenTitle);
             }
         }
 
@@ -7843,14 +8061,14 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
 
             const progressId = 'rdoc_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
             const startedAt = Date.now();
-            show('<div class="alert alert-info py-2 px-3 mb-2"><i class="fa fa-spinner fa-spin"></i> Reading the document\u2026 leave this tab open</div>');
+            show('<div class="alert alert-info py-2 px-3 mb-2"><i class="fa fa-spinner fa-spin"></i> ' + _stateTagHtml(jKey) + 'Reading the document\u2026 leave this tab open</div>');
             const poll = setInterval(async () => {
                 try {
                     const p = ((await call('getSourceDiscoveryProgress', {
                         progress_id: progressId
                     })) || {}).progress || {};
                     if (!p.activity) return;
-                    show('<div class="alert alert-info py-2 px-3 mb-2"><i class="fa fa-spinner fa-spin"></i> ' + escapeHtml(String(p.activity)) +
+                    show('<div class="alert alert-info py-2 px-3 mb-2"><i class="fa fa-spinner fa-spin"></i> ' + _stateTagHtml(jKey) + escapeHtml(String(p.activity)) +
                         ' \u00b7 ' + Math.round((Date.now() - startedAt) / 1000) + 's elapsed \u00b7 leave this tab open' +
                         (Number(p.total) > 1 ? _renderProgressBar(Number(p.processed) / Number(p.total)) : '') + '</div>');
                 } catch (_) {}
@@ -8493,7 +8711,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const applyBtn = document.getElementById('auto-apply-btn-' + safeId);
             const applyStatus = document.getElementById('auto-apply-status-' + safeId);
             if (applyBtn) applyBtn.disabled = true;
-            if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> Accepting ' + eligible.length + ' draft(s)\u2026 please wait.</span>';
+            if (applyStatus) applyStatus.innerHTML = '<span class="lp-long-op-status"><i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + _stateTagHtml(jKey) + 'Accepting ' + eligible.length + ' draft(s)\u2026 please wait.</span>';
             try {
                 await call('bulkUpdateCheckResultDecisions', {
                     jurisdiction: jKey,
@@ -10338,7 +10556,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const btn = document.getElementById('integrity-fixlinks-' + safeId + '-' + groupIndex);
             const status = document.getElementById('integrity-fixlinks-status-' + safeId + '-' + groupIndex);
             if (btn) btn.disabled = true;
-            if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Rebuilding…';
+            if (status) status.innerHTML = '<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + _stateTagHtml(jKey) + 'Rebuilding…';
 
             try {
                 const r = await call('sourceIntegrityFixContentsLinks', {
@@ -10605,9 +10823,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<div class="d-flex align-items-center">' +
                 '<i class="fa fa-spinner fa-spin lp-status-spinner-xl" style="color:#17a2b8"></i>' +
                 '<div style="flex:1">' +
-                '<div><strong>Searching ' + (done + 1) + ' of ' + p.total + '</strong>' +
+                '<div><strong>Searching ' + (done + 1) + ' of ' + p.total + (p.place ? ' for ' + escapeHtml(p.place) : '') + '</strong>' +
                 (p.passes > 1 ? ' <span class="text-muted">· ' + p.passes + ' acts per subject, so about ' +
-                    (p.total * p.passes) + ' searches for ' + escapeHtml(p.place) + '</span>' : '') +
+                    (p.total * p.passes) + ' searches</span>' : '') +
                 '</div>' +
                 '<div style="font-size:0.95em">Now searching: <strong>' + escapeHtml(_srcTruncate(p.topic, 60)) + '</strong></div>' +
                 '<div class="progress mt-1" style="height:8px">' +
@@ -10716,8 +10934,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             let progressStopped = false;
             if (status) {
                 status.innerHTML = withSearch ?
-                    ('<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="32" height="32" alt="" style="vertical-align:middle;margin-right:12px"> <span class="lp-long-op-status">Searching official sources\u2026</span>') :
-                    ('<i class="fa fa-spinner fa-spin lp-status-spinner"></i> Checking the proof already on file…');
+                    ('<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="32" height="32" alt="" style="vertical-align:middle;margin-right:12px"> <span class="lp-long-op-status">' + _stateTagHtml(jKey) + 'Searching official sources\u2026</span>') :
+                    ('<i class="fa fa-spinner fa-spin lp-status-spinner"></i> ' + _stateTagHtml(jKey) + 'Checking the proof already on file…');
             }
             if (progressId) {
                 progressTimer = setInterval(async () => {
@@ -10732,7 +10950,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         const processed = Number(progress.processed || 0);
                         const countText = total > 0 ? (' (' + processed + ' of ' + total + ')') : '';
                         status.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" width="32" height="32" alt="" style="vertical-align:middle;margin-right:12px"> ' +
-                            '<span class="lp-long-op-status">' + escapeHtml(String(progress.activity)) + countText + '</span>';
+                            '<span class="lp-long-op-status">' + _stateTagHtml(jKey) + escapeHtml(String(progress.activity)) + countText + '</span>';
                     } catch (_) {}
                 }, 1200);
             }
@@ -10907,7 +11125,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 // One oversized spinner leads every step's line; mirrored text brings its own smaller
                 // spinners or none at all (the relevance step's detail has none), so those are removed.
                 const holder = document.createElement('div');
-                holder.innerHTML = content;
+                holder.innerHTML = _stateTagHtml(jKey) + content;
                 holder.querySelectorAll('.fa-spinner, img[src*="processing.gif"]').forEach(el => el.remove());
                 // Built once and only the text replaced: re-creating the spinner every redraw
                 // restarts its animation, so it would twitch in place instead of turning.
@@ -11120,7 +11338,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _srcShowLinkCheckProgress(jKey) {
             const el = document.getElementById('link-check-status-' + _safeId(jKey));
             const html = _srcLinkCheckProgressHtml(_srcAccordionState[jKey]);
-            if (el && html) el.innerHTML = html;
+            if (el && html) el.innerHTML = _stateTagHtml(jKey) + html;
         }
 
         async function _runCheckSourceLinks(jKey, options = {}) {
@@ -13759,7 +13977,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="">' +
                 '<span style="min-width:320px;font-weight:400;text-align:left">' +
                 _lpProgressHtml({
-                    title: 'Searching for proposed sources',
+                    title: 'Searching for proposed sources' + (progress && progress.jurisdiction ? ' \u2014 ' + escapeHtml(_jurisdictionName(String(progress.jurisdiction))) : ''),
                     detail: lastLine + doing + (retryBits.length ? '<span class="d-block text-muted" style="font-size:0.82em">' + escapeHtml(retryBits.join(' · ')) + '</span>' : ''),
                     item,
                 }) + '</span>' +
@@ -14103,7 +14321,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         function _estateProgressBarsHtml(detailHtml, fallbackFraction) {
             const run = _estateHealthRun;
             if (!(run && run.running && Array.isArray(run.actions) && run.actions.length)) {
-                return '<span class="text-info">' + detailHtml + '</span>' + _renderProgressBar(fallbackFraction);
+                return '<span class="text-info">' + (run && run.running ? _stateTagHtml(String(run.currentJKey || '')) : '') + detailHtml + '</span>' + _renderProgressBar(fallbackFraction);
             }
             const states = run.jurisdictions.length;
             const actions = run.actions.length;
@@ -14111,7 +14329,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             const at = Math.min(run.actionIndex, actions - 1);
             return _lpProgressHtml({
                 states: {
-                    text: 'Jurisdiction ' + Math.min(states, run.currentIndex + 1) + ' of ' + states + ' \u00b7 ' + escapeHtml(String(run.currentJKey || '')),
+                    text: 'Jurisdiction ' + Math.min(states, run.currentIndex + 1) + ' of ' + states + ' \u00b7 ' + escapeHtml(_jurisdictionName(String(run.currentJKey || ''))),
                     fraction: (run.currentIndex + (at + sub) / actions) / states
                 },
                 step: 'Step ' + (at + 1) + ' of ' + actions + ' \u00b7 ' + escapeHtml(String(run.actions[at][1])),
@@ -18043,6 +18261,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecSyncSynthesisLevelCheckboxes(next);
             ecLoadContentGrid(next);
             _ecRenderLanguageSynthesisHost();
+            _ecSyncGenerateButton();
             return true;
         }
 
@@ -18682,6 +18901,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             _ecAllLevelDefs(jKey).forEach(level => {
                 levelLabelByKey[level.key] = level.label || level.key;
             });
+            _ecGeneratingFor = jKey;
+            _ecSyncGenerateButton();
             try {
                 let runIndex = 0;
                 let levelIndex = 0;
@@ -18725,6 +18946,8 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 }
             } finally {
                 _ecSynthesisBatch = null;
+                _ecGeneratingFor = '';
+                _ecSyncGenerateButton();
             }
             console.log('[synthesis] all runs complete. Messages:', levelMessages);
             if (levelMessages.length) {

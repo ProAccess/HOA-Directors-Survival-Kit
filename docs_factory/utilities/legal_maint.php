@@ -8099,16 +8099,22 @@ function effectiveRulesLastVerified(array $rules): string
 // jurisdiction forever. register_shutdown_function releases it on every exit path -
 // jsonExit()'s exit, a thrown exception, or a fatal error - without needing a release call at
 // every return site.
-function acquireJurisdictionRunLock(string $jKey, string $layer): array
+// Must exceed the longest legitimate single request: the client aborts a synthesis run at 90 minutes
+// (absoluteTimeoutMs in _runSynthesisPass), so a shorter window would let a second tab reclaim a working run's lock.
+const JURISDICTION_RUN_LOCK_STALE_SECS = 6300;
+
+function jurisdictionRunLockDir(): string
 {
-    // Must exceed the longest legitimate single request: the client aborts a synthesis run at
-    // 90 minutes (absoluteTimeoutMs in _runSynthesisPass), so a shorter window would let a second
-    // tab reclaim the lock of a run that is still working.
-    $staleSecs = 6300;
-    $safeKey = preg_replace('/[^a-z0-9_\-]/', '_', strtolower($jKey . '__' . $layer));
     $dir = __DIR__ . '/../gendocs/legal_packages/cache/locks';
     if (!is_dir($dir)) @mkdir($dir, 0775, true);
-    $path = $dir . '/' . $safeKey . '.lock';
+    return $dir;
+}
+
+function acquireJurisdictionRunLock(string $jKey, string $layer): array
+{
+    $staleSecs = JURISDICTION_RUN_LOCK_STALE_SECS;
+    $safeKey = preg_replace('/[^a-z0-9_\-]/', '_', strtolower($jKey . '__' . $layer));
+    $path = jurisdictionRunLockDir() . '/' . $safeKey . '.lock';
 
     if (is_file($path)) {
         $raw = @file_get_contents($path);
@@ -8123,14 +8129,77 @@ function acquireJurisdictionRunLock(string $jKey, string $layer): array
     if ($handle === false) {
         $raw = @file_get_contents($path);
         $info = is_string($raw) ? json_decode($raw, true) : null;
-        return ['ok' => false, 'held_since' => is_array($info) ? (string)($info['started_at_iso'] ?? '') : ''];
+        return ['ok' => false, 'held_since' => is_array($info) ? (string)($info['started_at_iso'] ?? '') : '', 'action' => is_array($info) ? (string)($info['action'] ?? '') : ''];
     }
-    fwrite($handle, json_encode(['started_at' => time(), 'started_at_iso' => date('c'), 'pid' => getmypid()]));
+    fwrite($handle, json_encode([
+        'started_at' => time(),
+        'started_at_iso' => date('c'),
+        'pid' => getmypid(),
+        // What holds it and for whom, so the page can say what is running instead of only refusing.
+        'jurisdiction' => $jKey,
+        'layer' => $layer,
+        'action' => (string)($GLOBALS['action'] ?? ''),
+        'started_by' => (string)($_SESSION['user_email'] ?? ''),
+    ], JSON_UNESCAPED_SLASHES));
     fclose($handle);
     register_shutdown_function(static function () use ($path) {
         @unlink($path);
     });
     return ['ok' => true];
+}
+
+/** The plain name of a locked process, as the page shows it. */
+function jurisdictionRunLockLabel(string $action): string
+{
+    return [
+        'runSourceValidityCheck' => 'Generating Adaptive Topics or checking sources',
+        'runAiSourceDiscovery' => 'Searching for sources',
+        'checkSourceLinks' => 'Screening source pages',
+        'sourceIntegrityCheck' => 'Checking source health',
+        'sourceIntegrityRepair' => 'Repairing sources',
+        'sourceIntegrityFixContentsLinks' => 'Fixing contents-page links',
+        'sourceSplitBundled' => 'Splitting bundled sources',
+        'sourceReadDocument' => 'Reading a statute document',
+        'upgradeToOfficial' => 'Moving sources to official pages',
+        'sourceReviewTextChanges' => 'Reviewing changes in the law',
+        'confirmJurisdictionActs' => 'Confirming governing acts',
+        'applyAcceptedDecisions' => 'Writing accepted topics to file',
+    ][$action] ?? 'Another task';
+}
+
+/**
+ * The state locks held now, newest first. A stale lock (a crashed run) is left out, as acquiring would clear it.
+ * Read-only: the page uses it to grey out what would be refused.
+ *
+ * @return array<int,array{jurisdiction:string,layer:string,action:string,label:string,started_at_iso:string,started_by:string}>
+ */
+function jurisdictionRunLocksHeld(): array
+{
+    $out = [];
+    foreach (glob(jurisdictionRunLockDir() . '/*__*.lock') ?: [] as $path) {
+        $info = json_decode((string)@file_get_contents($path), true);
+        if (!is_array($info) || empty($info['started_at'])) continue;
+        if (time() - (int)$info['started_at'] >= JURISDICTION_RUN_LOCK_STALE_SECS) continue;
+        // Locks written before the lock recorded its state are named by it: "us_ny__system.lock".
+        $jKey = (string)($info['jurisdiction'] ?? '');
+        $layer = (string)($info['layer'] ?? '');
+        if ($jKey === '' && preg_match('/^([a-z]+)_([a-z0-9_\-]+)__(system|author)\.lock$/', basename($path), $m)) {
+            $jKey = $m[1] . '/' . $m[2];
+            $layer = $m[3];
+        }
+        if ($jKey === '') continue;
+        $action = (string)($info['action'] ?? '');
+        $out[] = [
+            'jurisdiction' => $jKey,
+            'layer' => $layer,
+            'action' => $action,
+            'label' => jurisdictionRunLockLabel($action),
+            'started_at_iso' => (string)($info['started_at_iso'] ?? ''),
+            'started_by' => (string)($info['started_by'] ?? ''),
+        ];
+    }
+    usort($out, static fn(array $a, array $b): int => strcmp($b['started_at_iso'], $a['started_at_iso']));
+    return $out;
 }
 
 function checkRunCancelPath(string $jKey, string $layer): string
@@ -8165,9 +8234,11 @@ function requireJurisdictionRunLock(array|string $jKeys, string $layer): void
     foreach ((array)$jKeys as $jKey) {
         $lock = acquireJurisdictionRunLock((string)$jKey, $layer);
         if (!$lock['ok']) {
+            $what = $lock['action'] !== '' ? jurisdictionRunLockLabel($lock['action']) : '';
             jsonExit([
-                'error' => (string)$jKey . ' is already being worked on in another tab or by another admin' .
-                    ($lock['held_since'] !== '' ? ' (since ' . $lock['held_since'] . ')' : '') . '. Try again in a moment.',
+                'error' => ($what !== '' ? $what . ' is' : 'Another task is') . ' already running for ' . (string)$jKey .
+                    ($lock['held_since'] !== '' ? ' (since ' . date('g:i A', strtotime($lock['held_since']) ?: time()) . ')' : '') .
+                    ', in this tab, another tab, or by another admin. This will be available when it finishes.',
                 'code' => 'jurisdiction_locked',
                 'jurisdiction' => $jKey,
             ], 409);
@@ -12193,6 +12264,11 @@ switch ($action) {
             ]);
         }
 
+    case 'getRunLocks': {
+            requireLegalMaint();
+            jsonExit(['ok' => true, 'locks' => jurisdictionRunLocksHeld()]);
+        }
+
     case 'cancelCheckRun': {
             requireLegalMaint();
             $jKey  = preg_replace('/[^a-z0-9_\-\/]/', '', (string)($params['jurisdiction'] ?? ''));
@@ -12785,6 +12861,8 @@ switch ($action) {
 
             if ($layer === 'system') requireSystemLegalMaint();
             if ($jKey === '') jsonExit(['error' => 'Missing jurisdiction.'], 400);
+            // A preview writes nothing; writing topic files would collide with a run drafting them.
+            if (!$dryRun) requireJurisdictionRunLock($jKey, $layer);
 
             $run = loadCheckRun($jKey, $layer);
             if (empty($run) || !is_array($run['records'] ?? null)) {
@@ -14800,6 +14878,7 @@ switch ($action) {
             if ($layer === 'system') requireSystemLegalMaint();
             $topicKey = trim((string)($params['topic_key'] ?? ''));
             if (!$jKey || $topicKey === '') jsonExit(['error' => 'Missing jurisdiction or subject.'], 400);
+            requireJurisdictionRunLock($jKey, $layer);
 
             require_once __DIR__ . '/source_integrity.php';
 

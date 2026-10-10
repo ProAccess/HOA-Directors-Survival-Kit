@@ -1,0 +1,11 @@
+A fine is enforceable only if the groundwork exists first. {ifThenElse(incorporated, "Under N.Y. Not-for-Profit Corporation Law § 507(a), our board may impose fines only if our certificate of incorporation or bylaws authorize them, only within any limits those documents set, and only for violations of our rules and regulations. Each fine must also be reasonable.", "Because we are not incorporated, N.Y. Not-for-Profit Corporation Law § 507 does not govern us directly. Its standard is still sound practice: impose fines only where our governing documents authorize them, within any limits they set, for violations of our rules, and in reasonable amounts.")} Before adopting a schedule, confirm that authority exists and note every limit.
+
+Next, adopt a written fine schedule and send it to members before enforcing it. Section 507 does not require this step, but it is best practice. A penalty imposed under a schedule members never received invites a fairness challenge.
+
+Build the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized. Specific ones prevent them.
+
+Section 507 sets no dollar cap, so "reasonable" is our working test. Tie amounts to the seriousness of the violation and the cost of correcting it. A fine far out of proportion to the harm is the one most likely to be overturned. Giving the owner notice and a chance to be heard before a fine takes effect is also best practice.
+
+Plan for collection. {ifThen(incorporated, "Section 507(c) allows our certificate of incorporation or bylaws to include collection provisions, such as terminating membership on reasonable notice for nonpayment and providing for reinstatement. These remedies apply only if our documents contain them. ")}Whether an unpaid fine can become a lien depends on our declaration and other New York law, not § 507. Confirm this with counsel before treating a fine like an assessment.
+
+Revise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case. Recheck our certificate of incorporation, bylaws, and declaration whenever we amend it.
