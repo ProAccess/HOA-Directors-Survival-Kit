@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/mt",
     "jurisdiction_label": "United States \u2014 Montana",
-    "version": "0.2",
+    "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-06T18:18:56-07:00",
+    "last_verified": "2026-10-09T15:44:50-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-501 (Unit Ownership Act -- Condominiums), Common profits and expenses",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
             "notes": "The page I retrieved says common expenses are charged to condominium unit owners in proportion to each owner's percentage of undivided interest in the common elements. That covers how assessments are allocated. It says nothing about notice of assessments. I found no Montana statute with an assessment notice requirement. Other Unit Ownership Act sections are only tangential: 70-23-102(5) defines common expenses, 70-23-607 gives the lien for unpaid common expenses, and the bylaws provision lists how common expenses are collected. The Unit Ownership Act covers condominiums only. Montana has no general HOA statute, so non-condominium associations rely on their declarations and the Nonprofit Corporation Act (Title 35, ch. 2). The topic's suggested reference to Title 35, chapter 15 does not match what I found, and I did not verify it.",
@@ -48,7 +48,7 @@
                         "excerpt_opening": "70-23-501. Common profits and expenses. The common profits of the property shall be distributed among and the common expenses shall be charged to the unit owners according to the percentage of undivided interest of each in the common elements. 70-23-502. Certain work on unit by owner prohibited. A unit owner may not make a repair or alteration or perform any other work on the owner's unit that wou",
                         "topic_match": "uncertain",
                         "topic_match_reason": "Section 70-23-501 says common expenses are charged to unit owners by percentage of undivided interest, which concerns how assessments are allocated. It says nothing about the purpose of assessments or notice requirements, so it only partly covers the topic.",
-                        "last_change_check": "2026-10-02T23:12:00-07:00",
+                        "last_change_check": "2026-10-09T17:19:31-07:00",
                         "baseline_accepted_from": "74a70e5f01904072c7948d859b33c9eb1f12b97490a5f029a2e5446e9cad8d3d",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:12:00-07:00",
@@ -125,13 +125,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
             "link_content_hash": "cc903d0990f40a762348a922e9ef07f1a970f307a491042fd1cb8f9e46234e76",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:33:12-07:00"
+                    "checked_at": "2026-10-09T17:19:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -159,8 +159,8 @@
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-504 (Unit Ownership Act, Title 70, ch. 23), maintenance and improvement of common elements",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
             "notes": "The only esign.com page I retrieved is a PDF of the whole Unit Ownership Act (condominiums), not a page for this one section. The retrieved text of \u00a7 70-23-504(1) says maintenance, repair and replacement of common elements, and additions or improvements to them, are done only as provided in the bylaws. It sets no special-assessment procedure, cap, notice rule or member-vote trigger. The retrieved excerpts also show a lien for unpaid common expenses (section number not visible in the excerpt) and \u00a7 70-23-308 on bylaw contents. Neither excerpt covers special assessments, and the excerpts were truncated. I found no Montana provision in the retrieved text that governs special assessments directly. Those rules appear to be left to each association's bylaws and declaration. I did not retrieve anything on non-condominium HOAs or on Title 35 nonprofit corporations.",
@@ -199,7 +199,7 @@
                         "excerpt_opening": "70-23-504. Maintenance and improvement of common elements. (1) The necessary work of maintenance, repair, and replacement of the common elements and additions or improvements to the common elements shall be carried out only as provided in the bylaws. (2) The association of unit owners shall have the right, to be exercised by the manager, to have access to each unit as may be necessary for the main",
                         "topic_match": "no",
                         "topic_match_reason": "The fetched text (\u00a7 70-23-504) only says maintenance, repair, replacement and improvements of common elements follow the bylaws, and covers unit access. It says nothing about special assessment authority, procedures, limits, or member-vote triggers.",
-                        "last_change_check": "2026-10-02T23:12:00-07:00",
+                        "last_change_check": "2026-10-09T17:19:31-07:00",
                         "baseline_accepted_from": "859c9ef48845cef0a7a570374d24cf814c75ad96af90002eb4eaa39e01f4b550",
                         "baseline_auto_accepted": {
                             "at": "2026-10-02T23:12:00-07:00",
@@ -220,13 +220,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
             "link_content_hash": "727386fa9822202718c98e02673000d6871ca232a105002a49915804ba2ccfa5",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:33:12-07:00"
+                    "checked_at": "2026-10-09T17:19:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -254,8 +254,8 @@
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-606 (Unit Ownership Act): Records of receipts and expenditures affecting common elements -- inspection",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "ddbc02ab2c4dc697b1eac906a724ca4b03db0db566d00107c52e3508c223a627",
             "notes": "The retrieved page is a PDF of all of Title 70, ch. 23 (Unit Ownership Act, condominiums) hosted on esign.com. It is not a page for the single section, and esign.com is a forms publisher, so I could not confirm it is an official code publisher. Section 70-23-606 requires the manager to keep detailed, chronological records of receipts and expenditures affecting the common elements. Under it, unit owners can examine those records and the supporting vouchers and receipts at the manager's place of business at convenient hours on weekdays. It covers only the member-inspection part of the topic. It has no annual budget, financial statement, assessment-increase notice, reserve study, or insurance disclosure requirement. I found no general Montana HOA statute with those duties. I did not retrieve anything under Title 35, ch. 15, so I cannot say whether it contains a relevant provision. Section 70-23-613, which I saw cited only on an esign.com summary page, covers disclosures to buyers on resale, which is excluded from this topic.",
@@ -293,7 +293,7 @@
                         "excerpt_opening": "70-23-606. Records of receipts and expenditures affecting common elements -- inspection. (1) The manager shall keep detailed accurate records in chronological order of the receipts and expenditures affecting the common elements, itemizing the maintenance and repair expenses of the common elements and any other expenses incurred. (2) Such records and the vouchers authorizing the payments and receip",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 70-23-606 requires the manager to keep detailed records of receipts and expenditures affecting common elements and make them available for unit owner examination. This is a member-requested records disclosure, which fits the general disclosures topic, though it sets no annual disclosure or d",
-                        "last_change_check": "2026-10-02T20:33:11-07:00"
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
                     },
                     "candidates": [
                         {
@@ -308,13 +308,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
             "link_content_hash": "ddbc02ab2c4dc697b1eac906a724ca4b03db0db566d00107c52e3508c223a627",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:33:12-07:00"
+                    "checked_at": "2026-10-09T17:19:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -342,8 +342,8 @@
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-611 (Unit Ownership Act, Title 70, ch. 23) \u2014 Joint liability of grantor and grantee for unpaid common expenses",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "4a5a6ae98069142df000147aba36359d5e600155d39733f96197490ef0b4f08d",
             "notes": "The retrieved text of \u00a7 70-23-611 says that on a prospective purchaser's request, the manager must make and deliver a statement of unpaid charges against the prospective grantor. The grantee is not liable, and the unit is not subject to a lien, for unpaid charges above the amount in that statement. This covers only the unpaid-assessment statement. It does not cover a full resale package, a fee, a deadline, litigation or violation disclosures, or a right to cancel. The esign.com page is a PDF of the whole Unit Ownership Act (condominiums only), not a page for the single section. The search snippet also showed a separate provision, in a section whose number I could not read, requiring the seller or the seller's agent to give a prospective buyer certain documents before a buy-sell agreement is signed. I could not confirm its text or section number. I found no Montana provision requiring resale disclosure for non-condominium HOAs, and the Title 35, ch. 15 reference in the query was not verified.",
@@ -381,7 +381,7 @@
                         "excerpt_opening": "70-23-611. Joint liability of grantor and grantee for unpaid common expenses. In a voluntary conveyance of a unit, the grantee is jointly and severally liable with the grantor for all unpaid charges against the grantor for the grantor's proportionate share of the common expenses up to the time of the grant or conveyance, without prejudice to the grantee's right to recover from the grantor the amou",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 70-23-611 requires the manager, on a prospective purchaser's request, to deliver a statement of unpaid charges against the seller. That is a document supplied at resale, and it limits the grantee's liability to the amount stated, so it addresses resale disclosure. It is narrow, covering only",
-                        "last_change_check": "2026-10-02T20:33:11-07:00"
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
                     },
                     "candidates": [
                         {
@@ -396,13 +396,13 @@
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
             "link_content_hash": "4a5a6ae98069142df000147aba36359d5e600155d39733f96197490ef0b4f08d",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:33:12-07:00"
+                    "checked_at": "2026-10-09T17:19:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -430,8 +430,8 @@
         {
             "citation": "Mont. Code Ann. \u00a7 70-23-307 (Unit Ownership Act, Title 70, ch. 23, part 3). The bylaw-contents text on directors appears to follow this heading in the retrieved PDF.",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
             "notes": "The only retrieved page is a chapter-wide PDF of the Unit Ownership Act on esign.com, not a page for one section. It prints the heading 70-23-307 (Bylaws -- adoption, recording, and amendment). Right after it, the text says the bylaws must provide for election of the board 'from among the unit owners', with at least one-third of director terms expiring annually. The extracted text does not show a separate section number for that contents list, so it may be a different section, such as the next one. I did not verify that. The Act's only eligibility rule is that directors are chosen from among unit owners, which is a partial answer to the topic. I found no felony disqualification, self-nomination rule, co-owner rule or term-limit rule in the retrieved text. Montana has no general HOA statute for planned communities, and the Act covers condominiums only. Title 35, ch. 15 (cooperative associations) was not retrieved or checked.",
@@ -562,8 +562,8 @@
         {
             "citation": "Mont. Code Ann \u00a7 70-23-307",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
             "notes": "Narrowed on 2026-09-30 from: Mont. Code Ann. \u00a7 70-23-307 (Unit Ownership Act, Title 70, ch. 23, part 3). The bylaw-contents text on directors appears to follow this heading in the retrieved PDF. \u2014 The only retrieved page is a chapter-wide PDF of the Unit Ownership Act on esign.com, not a page for one section. It prints the heading 70-23-307 (Bylaws -- adoption, recording, and amendment). Right after it, the text says the bylaws must provide for election of the board 'from among the unit owners', with at least one-third of director terms expiring annually. The extracted text does not show a separate section number for that contents list, so it may be a different section, such as the next one. I did not verify that. The Act's only eligibility rule is that directors are chosen from among unit owners, which is a partial answer to the topic. I found no felony disqualification, self-nomination rule, co-owner rule or term-limit rule in the retrieved text. Montana has no general HOA statute for planned communities, and the Act covers condominiums only. Title 35, ch. 15 (cooperative associations) was not retrieved or checked.",
@@ -600,20 +600,20 @@
                         "excerpt_opening": "70-23-307. Bylaws -- adoption, recording, and amendment. (1) The unit owners of each property shall adopt bylaws to govern the administration of the property. (2) A copy of the bylaws, certified by the presiding officer and secretary of the association, shall be recorded simultaneously with the declaration of the property to which the bylaws relate. (3) An amendment of the bylaws shall not be effe",
                         "topic_match": "yes",
                         "topic_match_reason": "Section 70-23-307 sets requirements for adopting and amending bylaws (75% owner approval, certified copy recorded), and the adjacent 70-23-308(7) requires bylaws to provide a method for adopting and amending administrative rules. This addresses procedural requirements for adopting or amending operat",
-                        "last_change_check": "2026-10-02T20:33:11-07:00"
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
             "link_content_hash": "07977b5a0fb24a04a2597be27c0eb6e1e6c9b26d120a5899afef094a82507630",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:33:12-07:00"
+                    "checked_at": "2026-10-09T17:19:31-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -645,8 +645,8 @@
         {
             "citation": "Mont. Code Ann \u00a7 70-23-308",
             "url": "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf",
-            "last_verified": "2026-10-07T12:29:01-07:00",
-            "last_change_check": "2026-10-07T12:29:01-07:00",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
             "last_verified_method": "ai",
             "content_hash": "9a9a9528ca243fb57cf02af90cfa2423e55469aa405a134f4304663723ad9f62",
             "notes": "Found by reading the whole document at esign.com.",
@@ -683,20 +683,1404 @@
                         "excerpt_opening": "70-23-308. Contents of bylaws. Subject to 70-1-522, the bylaws must provide for: (1) the election from among the unit owners of a board of directors, the number of persons constituting the board, and that the terms of at least one-third of the directors expire annually, the powers and duties of the board, the compensation, if any, of the directors, the method of removal from office of the director",
                         "topic_match": "yes",
                         "topic_match_reason": "The section covers required bylaw contents for condominium associations, including election of the board of directors and the method of calling owner meetings and the percentage that constitutes a quorum (subsection 2, default is a majority). This directly addresses quorum for owner votes and meetin",
-                        "last_change_check": "2026-10-02T20:33:11-07:00"
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
                     },
                     "candidates": []
                 }
             },
             "link_status": "ok",
             "link_status_detail": "Cited section is still displayed on this page.",
-            "link_checked_at": "2026-10-02T20:33:11-07:00",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
             "link_content_hash": "9a9a9528ca243fb57cf02af90cfa2423e55469aa405a134f4304663723ad9f62",
             "link_url_status": {
                 "https://esign.com/wp-content/uploads/Montana-Unit-Ownership-Act.pdf": {
                     "status": "ok",
                     "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-02T20:33:12-07:00"
+                    "checked_at": "2026-10-09T17:19:31-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-213",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "32037fb8c73451362c524f1693fdfb7271805ea2e32ba1c0fdaebb0ee161bde8",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (2)(e) lets the articles eliminate or limit directors' personal liability for monetary damages, with specific exceptions (loyalty breaches, bad faith, improper personal benefit). This directly addresses personal liability exposure for nonprofit/HOA directors, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:44-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "32037fb8c73451362c524f1693fdfb7271805ea2e32ba1c0fdaebb0ee161bde8",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-213",
+                        "sections_observed": [
+                            "35-2-213"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2536,
+                        "excerpt_opening": "\u00a7 35-2-213 Articles of incorporation (1) The articles of incorporation must set forth: (a) a corporate name for the corporation that satisfies the requirements of 35-2-305; (b) a statement that: (i) the corporation is a public benefit corporation; (ii) the corporation is a mutual benefit corporation; or (iii) the corporation is a religious corporation; (c) the information required by 35-7-105(1); ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (2)(e) lets the articles eliminate or limit directors' personal liability for monetary damages, with specific exceptions (loyalty breaches, bad faith, improper personal benefit). This directly addresses personal liability exposure for nonprofit/HOA directors, though it does not mention D&",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                },
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 35-2-213(1)(b) requires articles of incorporation to state whether the corporation is a public benefit, mutual benefit, or religious corporation. That is the legal entity classification the topic covers."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "32037fb8c73451362c524f1693fdfb7271805ea2e32ba1c0fdaebb0ee161bde8",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-213",
+                        "sections_observed": [
+                            "35-2-213"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2536,
+                        "excerpt_opening": "\u00a7 35-2-213 Articles of incorporation (1) The articles of incorporation must set forth: (a) a corporate name for the corporation that satisfies the requirements of 35-2-305; (b) a statement that: (i) the corporation is a public benefit corporation; (ii) the corporation is a mutual benefit corporation; or (iii) the corporation is a religious corporation; (c) the information required by 35-7-105(1); ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 35-2-213(1)(b) requires articles of incorporation to state whether the corporation is a public benefit, mutual benefit, or religious corporation. That is the legal entity classification the topic covers.",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "32037fb8c73451362c524f1693fdfb7271805ea2e32ba1c0fdaebb0ee161bde8",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-09T15:39:53-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-416",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:46-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets director standards of conduct and expressly addresses personal liability: subsection (4) shields directors from liability when they comply, and subsection (6) preserves other statutory limits on director liability. This bears directly on personal liability exposure, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:44-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-416",
+                        "sections_observed": [
+                            "35-2-416"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2195,
+                        "excerpt_opening": "\u00a7 35-2-416 General standards for directors (1) A director shall discharge the duties as a director, including the director\u2019s duties as a member of a committee: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the director reasonably believes to be in the best interests of the corporation. (2) In ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets director standards of conduct and expressly addresses personal liability: subsection (4) shields directors from liability when they comply, and subsection (6) preserves other statutory limits on director liability. This bears directly on personal liability exposure, though it does n",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section sets out the general standards for directors, including good faith and the care an ordinarily prudent person in a similar position would exercise, which is the director duty of care standard. It is part of Montana's nonprofit corporation act, which applies to HOAs organized as nonprofit corporations."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-416",
+                        "sections_observed": [
+                            "35-2-416"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2195,
+                        "excerpt_opening": "\u00a7 35-2-416 General standards for directors (1) A director shall discharge the duties as a director, including the director\u2019s duties as a member of a committee: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the director reasonably believes to be in the best interests of the corporation. (2) In ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets out the general standards for directors, including good faith and the care an ordinarily prudent person in a similar position would exercise, which is the director duty of care standard. It is part of Montana's nonprofit corporation act, which applies to HOAs organized as no",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets the director standard of care (ordinarily prudent person) and governs reliance on information, reports, and experts, with reliance unwarranted if the director has contrary knowledge. This addresses informed decision-making and, implicitly, the duty to investigate, though it does not use the word 'investigation'."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-416",
+                        "sections_observed": [
+                            "35-2-416"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2195,
+                        "excerpt_opening": "\u00a7 35-2-416 General standards for directors (1) A director shall discharge the duties as a director, including the director\u2019s duties as a member of a committee: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the director reasonably believes to be in the best interests of the corporation. (2) In ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets the director standard of care (ordinarily prudent person) and governs reliance on information, reports, and experts, with reliance unwarranted if the director has contrary knowledge. This addresses informed decision-making and, implicitly, the duty to investigate, though it does not",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets director standards of conduct (good faith, ordinary prudence, reasonable belief in corporation's best interests), permits reliance on experts and reports, removes reliance protection where the director has contrary knowledge, and shields compliant directors from liability. This is the Montana nonprofit corporation counterpart to business judgment protection and its limits."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-416",
+                        "sections_observed": [
+                            "35-2-416"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2195,
+                        "excerpt_opening": "\u00a7 35-2-416 General standards for directors (1) A director shall discharge the duties as a director, including the director\u2019s duties as a member of a committee: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the director reasonably believes to be in the best interests of the corporation. (2) In ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets director standards of conduct (good faith, ordinary prudence, reasonable belief in corporation's best interests), permits reliance on experts and reports, removes reliance protection where the director has contrary knowledge, and shields compliant directors from liability. This is t",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-09T15:40:03-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-436",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "37be88b24c8643b7c37eade57037d59fa1c2e5ba1a2275618cdadeaf08713e2f",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:44-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section imposes personal liability on directors who vote for or assent to unlawful distributions and provides contribution rights. This is a direct example of director personal liability exposure under Montana's nonprofit corporation law, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:44-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "37be88b24c8643b7c37eade57037d59fa1c2e5ba1a2275618cdadeaf08713e2f",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-436",
+                        "sections_observed": [
+                            "35-2-436"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 890,
+                        "excerpt_opening": "\u00a7 35-2-436 Liability for unlawful distributions (1) Unless a director complies with the applicable standards of conduct described in 35-2-416, a director who votes for or assents to a distribution made in violation of this chapter is personally liable to the corporation for the amount of the distribution that exceeds what could have been distributed without violating this chapter. (2) A director h",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section imposes personal liability on directors who vote for or assent to unlawful distributions and provides contribution rights. This is a direct example of director personal liability exposure under Montana's nonprofit corporation law, though it does not mention D&O insurance.",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "37be88b24c8643b7c37eade57037d59fa1c2e5ba1a2275618cdadeaf08713e2f",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-441",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:46-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets officers' standards of conduct and expressly addresses personal liability, stating an officer is not liable for actions taken in compliance and noting other limitations of liability under Title 27. This directly bears on personal liability exposure, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:44-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:44-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-441",
+                        "sections_observed": [
+                            "35-2-441"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1731,
+                        "excerpt_opening": "\u00a7 35-2-441 Standards of conduct for officers (1) An officer with discretionary authority shall discharge the duties under that authority: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the officer reasonably believes to be in the best interests of the corporation and its members, if any. (2) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets officers' standards of conduct and expressly addresses personal liability, stating an officer is not liable for actions taken in compliance and noting other limitations of liability under Title 27. This directly bears on personal liability exposure, though it does not mention D&O in",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 35-2-441 sets officers' standard of care (good faith, ordinary prudence) and addresses informed decision-making through reasonable reliance on reports and experts, with no reliance when the officer has contrary knowledge. This supports a due diligence and informed-decisions requirement, although it does not expressly say 'investigation' and it covers officers rather than directors."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-441",
+                        "sections_observed": [
+                            "35-2-441"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1731,
+                        "excerpt_opening": "\u00a7 35-2-441 Standards of conduct for officers (1) An officer with discretionary authority shall discharge the duties under that authority: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the officer reasonably believes to be in the best interests of the corporation and its members, if any. (2) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 35-2-441 sets officers' standard of care (good faith, ordinary prudence) and addresses informed decision-making through reasonable reliance on reports and experts, with no reliance when the officer has contrary knowledge. This supports a due diligence and informed-decisions requirement, alth",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets officer standards of conduct (good faith, prudent care, reasonable belief in corporation's best interests), permits reliance on information from reliable sources, and shields officers from liability when they comply. These are the core elements of business judgment protection, and subsection (3) limits that protection where reliance is unwarranted given the officer's knowledge. It applies to nonprofit corporations, which include HOAs, though it covers officers rather than directors."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-441",
+                        "sections_observed": [
+                            "35-2-441"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1731,
+                        "excerpt_opening": "\u00a7 35-2-441 Standards of conduct for officers (1) An officer with discretionary authority shall discharge the duties under that authority: (a) in good faith; (b) with the care an ordinarily prudent person in a similar position would exercise under similar circumstances; and (c) in a manner the officer reasonably believes to be in the best interests of the corporation and its members, if any. (2) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets officer standards of conduct (good faith, prudent care, reasonable belief in corporation's best interests), permits reliance on information from reliable sources, and shields officers from liability when they comply. These are the core elements of business judgment protection, and s",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-09T15:40:10-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7\u00a7 35-2-447 to 35-2-454",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ee55a2f9cc1daa85254be0a8c6e2754d18762ca4ba47c5c4eac72562f33e47bc",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Each of 8 adjacent sections addresses the subject. The section is part of Montana's Nonprofit Corporation Act and governs when a corporation may indemnify directors against liability incurred in proceedings. It sets the standards of conduct and the limits on indemnification, which bear directly on directors' personal liability exposure. It does not mention D&O insurance, but indemnification is closely tied to that topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "ee55a2f9cc1daa85254be0a8c6e2754d18762ca4ba47c5c4eac72562f33e47bc",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7\u00a7 35-2-447 to 35-2-454",
+                        "sections_observed": [
+                            "35-2-447",
+                            "35-2-454"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2773,
+                        "excerpt_opening": "\u00a7 35-2-447 Authority to indemnify (1) Except as provided in subsection (4), an individual made a party to a proceeding because the individual is or was a director may be indemnified against liability incurred in the proceeding if the individual: (a) engaged in good faith conduct; (b) reasonably believed: (i) in the case of conduct in the individual\u2019s official capacity with the corporation, that th",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Each of 8 adjacent sections addresses the subject. The section is part of Montana's Nonprofit Corporation Act and governs when a corporation may indemnify directors against liability incurred in proceedings. It sets the standards of conduct and the limits on indemnification, which bear directly on d",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "ee55a2f9cc1daa85254be0a8c6e2754d18762ca4ba47c5c4eac72562f33e47bc",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-427",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e0339336098351a94179054de18085f0d9aa03724d3d330bb12131805d81d1cf",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (3) expressly authorizes a board to let directors participate in regular or special meetings by any communication means that lets all participants hear each other simultaneously, and treats them as present in person. This addresses virtual and hybrid board meetings, though it covers director meetings only, not member meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "e0339336098351a94179054de18085f0d9aa03724d3d330bb12131805d81d1cf",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-427",
+                        "sections_observed": [
+                            "35-2-427"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 750,
+                        "excerpt_opening": "\u00a7 35-2-427 Regular and special meetings (1) If the time and place of a directors\u2019 meeting is fixed by the bylaws or the board, the meeting is a regular meeting. All other meetings are special meetings. (2) A board of directors may hold regular or special meetings in the state or out of the state. (3) Unless the articles or bylaws provide otherwise, a board may permit any or all directors to partic",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (3) expressly authorizes a board to let directors participate in regular or special meetings by any communication means that lets all participants hear each other simultaneously, and treats them as present in person. This addresses virtual and hybrid board meetings, though it covers direc",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "e0339336098351a94179054de18085f0d9aa03724d3d330bb12131805d81d1cf",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-525",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4b7ed7ff84eb761de9fd6e07984b23d5a46a9467f9839027e8bd9965808071ad",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section expressly authorizes homeowners' associations and associations of unit owners to hold meetings by remote means (telephone, teleconference, videoconference), subject to articles or bylaws, which directly addresses authority for virtual meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "4b7ed7ff84eb761de9fd6e07984b23d5a46a9467f9839027e8bd9965808071ad",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-525",
+                        "sections_observed": [
+                            "35-2-525"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1181,
+                        "excerpt_opening": "\u00a7 35-2-525 Homeowners association -- remote meetings (1) Unless the terms of the articles of incorporation or bylaws provide otherwise, a homeowners\u2019 association or an association of unit owners may hold a meeting by remote means. (2) For the purposes of this section, the following definitions apply: (a) \u201cAssociation of unit owners\u201d has the meaning provided in 70-23-102, except that the unit owner",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section expressly authorizes homeowners' associations and associations of unit owners to hold meetings by remote means (telephone, teleconference, videoconference), subject to articles or bylaws, which directly addresses authority for virtual meetings.",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "4b7ed7ff84eb761de9fd6e07984b23d5a46a9467f9839027e8bd9965808071ad",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-526",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0ac951eb303c98636e2a9be818a12e5b754144cd1e12b9e02fd6c09e5beb6afd",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 35-2-526 expressly addresses remote meetings: subsection (3) lets the board hold an annual meeting solely by remote communication if the articles or bylaws authorize it, and subsection (7) lets members participate by conference call or similar remote communication, which counts as presence in person. This is directly relevant to virtual and hybrid meetings for nonprofit corporations with members, which include HOAs."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "0ac951eb303c98636e2a9be818a12e5b754144cd1e12b9e02fd6c09e5beb6afd",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-526",
+                        "sections_observed": [
+                            "35-2-526"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1859,
+                        "excerpt_opening": "\u00a7 35-2-526 Annual and regular meetings (1) A corporation with members shall hold a membership meeting annually at a time stated in or fixed in accordance with the bylaws. (2) A corporation with members may hold regular membership meetings at the times stated in or fixed in accordance with the bylaws. (3) Annual and regular membership meetings may be held in the state or out of the state, at the pl",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 35-2-526 expressly addresses remote meetings: subsection (3) lets the board hold an annual meeting solely by remote communication if the articles or bylaws authorize it, and subsection (7) lets members participate by conference call or similar remote communication, which counts as presence i",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "0ac951eb303c98636e2a9be818a12e5b754144cd1e12b9e02fd6c09e5beb6afd",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-550",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "55036285868e1934e4a5949f44f35224ce302c0d018164e09dcc68db884fa8b6",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section expressly authorizes unincorporated homeowners' associations to hold meetings by remote means (telephone, teleconference, videoconference) unless governing documents provide otherwise, which directly addresses virtual meeting authority."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "55036285868e1934e4a5949f44f35224ce302c0d018164e09dcc68db884fa8b6",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-550",
+                        "sections_observed": [
+                            "35-2-550"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 908,
+                        "excerpt_opening": "\u00a7 35-2-550 Unincorporated homeowners\u2019 association -- remote meetings (1) Unless the bylaws or other governing documents adopted by the members of the association provide otherwise, an unincorporated homeowners\u2019 association may hold a meeting by remote means. (2) For the purposes of this section, the following definitions apply: (a) \u201cRemote means\u201d includes telephone audio, teleconference, or videoc",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section expressly authorizes unincorporated homeowners' associations to hold meetings by remote means (telephone, teleconference, videoconference) unless governing documents provide otherwise, which directly addresses virtual meeting authority.",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "55036285868e1934e4a5949f44f35224ce302c0d018164e09dcc68db884fa8b6",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-126",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "07447c7c70fb09be56efabbdd9ba42345e668ddaef11057ab25193f7130b2967",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section requires nonprofit corporations to be designated as public benefit, mutual benefit, or religious, and explains how that designation is determined. This directly addresses legal entity classification."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "07447c7c70fb09be56efabbdd9ba42345e668ddaef11057ab25193f7130b2967",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-126",
+                        "sections_observed": [
+                            "35-2-126"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1689,
+                        "excerpt_opening": "\u00a7 35-2-126 Designation of status of nonprofit corporations (1) A domestic corporation must be designated as either a public benefit, mutual benefit, or religious corporation. The specific designation of a corporation is as follows: (a) A corporation designated by its articles of incorporation as a public benefit corporation, a mutual benefit corporation, or a religious corporation is the type of c",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires nonprofit corporations to be designated as public benefit, mutual benefit, or religious, and explains how that designation is determined. This directly addresses legal entity classification.",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "07447c7c70fb09be56efabbdd9ba42345e668ddaef11057ab25193f7130b2967",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-415",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a15bef09630970c84d7a9008350f6176ed3f96a18d1681c3613a1d2b7636c138",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:45-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets director qualifications: directors must be individuals and the articles or bylaws may prescribe additional qualifications. That is directly relevant to candidate eligibility. It does not address disqualification in detail, but it does cover the qualification rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:45-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:45-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "a15bef09630970c84d7a9008350f6176ed3f96a18d1681c3613a1d2b7636c138",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-415",
+                        "sections_observed": [
+                            "35-2-415"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 528,
+                        "excerpt_opening": "\u00a7 35-2-415 Qualifications and numbers of directors (1) All directors must be individuals. The articles or bylaws may prescribe other qualifications for directors. (2) A board of directors must consist of three or more individuals, with the number specified in or fixed in accordance with the articles or bylaws. (3) The number of directors may be increased or decreased, but to not fewer than three, ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets director qualifications: directors must be individuals and the articles or bylaws may prescribe additional qualifications. That is directly relevant to candidate eligibility. It does not address disqualification in detail, but it does cover the qualification rules.",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "a15bef09630970c84d7a9008350f6176ed3f96a18d1681c3613a1d2b7636c138",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-418",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4003177890d434382e8d4db0ff6b37dc38394cebb14d848560e4e1f894f31c2a",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:46-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section governs director conflict-of-interest transactions, covering disclosure, approval requirements, and when self-dealing transactions are voidable or give rise to liability. This matches the topic of conflict-of-interest avoidance and self-dealing prohibitions for nonprofit corporations, including HOAs."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "4003177890d434382e8d4db0ff6b37dc38394cebb14d848560e4e1f894f31c2a",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-418",
+                        "sections_observed": [
+                            "35-2-418"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3935,
+                        "excerpt_opening": "\u00a7 35-2-418 Director conflict of interest (1) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable or the basis for imposing liability on the director if the transaction was fair at the time it was entered into or is approved as provided in subsection (2) ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section governs director conflict-of-interest transactions, covering disclosure, approval requirements, and when self-dealing transactions are voidable or give rise to liability. This matches the topic of conflict-of-interest avoidance and self-dealing prohibitions for nonprofit corporat",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "4003177890d434382e8d4db0ff6b37dc38394cebb14d848560e4e1f894f31c2a",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-429",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4142741504eb077b7126aabce9bd4e2d185287ad6f564e2ad1b6dffe6c8f527d",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:46-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section governs notice for board meetings: regular meetings may proceed without notice unless the articles or bylaws require it, special meetings need at least 2 days' notice of date, time, and place, and certain actions need 7 days' written notice. This directly addresses the required advance notice period for board meetings. It does not say much about delivery method, but the notice-period topic is covered."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "4142741504eb077b7126aabce9bd4e2d185287ad6f564e2ad1b6dffe6c8f527d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-429",
+                        "sections_observed": [
+                            "35-2-429"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1048,
+                        "excerpt_opening": "\u00a7 35-2-429 Call and notice of meetings (1) Unless the articles or bylaws provide otherwise or unless the provisions of subsection (3) apply, regular meetings of the board may be held without notice. (2) Unless the articles, bylaws, or subsection (3) provide otherwise, special meetings of the board must be preceded by at least 2 days\u2019 notice to each director of the date, time, and place, but not th",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section governs notice for board meetings: regular meetings may proceed without notice unless the articles or bylaws require it, special meetings need at least 2 days' notice of date, time, and place, and certain actions need 7 days' written notice. This directly addresses the required advance n",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "4142741504eb077b7126aabce9bd4e2d185287ad6f564e2ad1b6dffe6c8f527d",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-533",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "844fcde8b4f27502b58978e6fdfbedd4e008900a1959a04424f793a61b7bf228",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:46-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section governs action by written (mail/electronic) ballot, covering ballot contents, delivery, quorum and approval thresholds, solicitation requirements, and revocation, which falls within ballot requirements. It does not address secret ballots or double envelopes specifically, but it directly governs written ballot rules."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:46-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "844fcde8b4f27502b58978e6fdfbedd4e008900a1959a04424f793a61b7bf228",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-533",
+                        "sections_observed": [
+                            "35-2-533"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1658,
+                        "excerpt_opening": "\u00a7 35-2-533 Action by written ballot (1) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, regular, or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. (2) A corporation may deliver a written ballot by electronic communication as long as a member gi",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section governs action by written (mail/electronic) ballot, covering ballot contents, delivery, quorum and approval thresholds, solicitation requirements, and revocation, which falls within ballot requirements. It does not address secret ballots or double envelopes specifically, but it d",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "844fcde8b4f27502b58978e6fdfbedd4e008900a1959a04424f793a61b7bf228",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Mont. Code Ann. \u00a7 35-2-906",
+            "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+            "last_verified": "2026-10-09T17:19:34-07:00",
+            "last_change_check": "2026-10-09T17:19:34-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e70a62b0d422fedf04c15f6c43fd73a489dfb7178f0c60ae882a0e0a804a683e",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:39:47-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 35-2-906(1) requires a corporation to keep permanent minutes of all member and board meetings, and subsection (5)(d) requires member meeting minutes for the past 3 years to be kept at the principal office or be recoverable within 2 business days. This covers both minutes recording and availability."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:39:47-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:39:47-07:00",
+                        "verified_url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                        "content_hash": "e70a62b0d422fedf04c15f6c43fd73a489dfb7178f0c60ae882a0e0a804a683e",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Mont. Code Ann. \u00a7 35-2-906",
+                        "sections_observed": [
+                            "35-2-906"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1779,
+                        "excerpt_opening": "\u00a7 35-2-906 Corporate records (1) A corporation shall keep as permanent records minutes of all meetings of its members and board of directors, a record of all actions taken by the members or directors without a meeting, and a record of all actions taken by committees of the board of directors as authorized by 35-2-433(4). (2) A corporation shall maintain appropriate accounting records. (3) A corpor",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 35-2-906(1) requires a corporation to keep permanent minutes of all member and board meetings, and subsection (5)(d) requires member meeting minutes for the past 3 years to be kept at the principal office or be recoverable within 2 business days. This covers both minutes recording and availa",
+                        "last_change_check": "2026-10-09T17:19:31-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-09T17:19:31-07:00",
+            "link_content_hash": "e70a62b0d422fedf04c15f6c43fd73a489dfb7178f0c60ae882a0e0a804a683e",
+            "link_url_status": {
+                "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-09T17:19:34-07:00"
                 }
             },
             "link_unanswered_count": 0,
@@ -808,18 +2192,18 @@
             "attempts": 1
         },
         "corp_structure/entity_type": {
-            "status": "no_authority_found",
-            "reason_code": "topic_not_governed",
-            "detail": "The retrieved esign.com PDF reproduces the Montana Unit Ownership Act (70-23-101 short title, 70-23-102 definitions, 70-23-307 bylaws). The visible text of 70-23-102 defines the 'association of unit owners' only as all the unit owners acting as a group under the bylaws. The excerpt I retrieved did not show any provision requiring an association to be a particular entity type, such as a mutual benefit corporation, nonprofit corporation, trust or LLC. It also did not show any provision requiring incorporation. So Montana appears to impose no entity-classification duty here. This is the closest related provision, not a governing one. Other possibly relevant law is the Montana Nonprofit Corporation Act (Title 35, ch. 2), which would apply only if an association chooses to incorporate. I did not retrieve that text, so I haven't cited it. The PDF is a forms-site copy of the code, and the URL is a whole-chapter PDF, not a page for the single section. I could not verify that it matches the current official text.",
-            "citation_proposed": "Mont. Code Ann. \u00a7 70-23-102 (Unit Ownership Act, Title 70, ch. 23), definition of \"association of unit owners\"",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-213",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:42:09-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:45-07:00",
+            "recheck_after": "2026-11-08T14:39:45-08:00",
+            "attempts": 3
         },
         "corp_structure/governing_hierarchy": {
             "status": "no_authority_found",
@@ -878,32 +2262,32 @@
             "attempts": 1
         },
         "election/ballot_requirements": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "The only domain given, esign.com, is an e-signature and legal-forms site. It does not publish the Montana Code Annotated. Two searches returned only forms and templates, such as eviction notices, NDAs and powers of attorney. None of the pages showed codified Montana text on HOA secret ballots, double envelopes or mail ballots. I did not cite any statute from memory. Montana has no general HOA election statute that I could confirm here.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-533",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:43:07-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:46-07:00",
+            "recheck_after": "2026-11-08T14:39:46-08:00",
+            "attempts": 2
         },
         "election/candidate_eligibility": {
-            "status": "no_authority_found",
-            "reason_code": "no_relevant_section",
-            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
-            "citation_proposed": "Mont. Code Ann. \u00a7 70-23-307 (Unit Ownership Act, Title 70, ch. 23, part 3). The bylaw-contents text on directors appears to follow this heading in the retrieved PDF.",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-415",
             "authority_tier": "secondary",
             "fallback_recommendation": "",
-            "candidates_tried": 1,
+            "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:47:25-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:45-07:00",
+            "recheck_after": "2026-11-08T14:39:45-08:00",
+            "attempts": 2
         },
         "election/inspector": {
             "status": "no_authority_found",
@@ -1004,74 +2388,74 @@
             "attempts": 1
         },
         "fiduciary/business_judgment": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "Three searches, including one aimed at esign.com, found no page that reproduces the Montana codified text on business judgment or director standards. esign.com returned only form templates and commentary, such as bylaws, LLC agreements and powers of attorney, and none is a code publisher. I did not retrieve the text of Mont. Code Ann. 35-2-416 (general standards for directors, nonprofit corporations), which I believe is the relevant section. Because I could not retrieve it, I am not reporting a citation or URL for it.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-441",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:44:56-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:46-07:00",
+            "recheck_after": "2026-11-08T14:39:46-08:00",
+            "attempts": 3
         },
         "fiduciary/due_diligence": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I ran three searches. The only permitted code-publisher domain, esign.com, returned form templates for bylaws, LLC agreements, NDAs and similar. It returned no codified Montana statute text, and none of its pages displayed a section on directors' standard of care, reasonable inquiry, or reliance on reports or experts. I did not retrieve the Montana Nonprofit Corporation Act text (Title 35, ch. 2) from any code publisher, so I am not citing a section from memory or an unretrieved page.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-441",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:45:05-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:46-07:00",
+            "recheck_after": "2026-11-08T14:39:46-08:00",
+            "attempts": 3
         },
         "fiduciary/duty_of_loyalty": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "The only code-publisher domain I was given was esign.com. It is a forms and template site, and it does not display the codified text of any Montana nonprofit-corporation or HOA conflict-of-interest provision. Across three searches, the Montana pages I retrieved were bylaws, LLC, NDA and power-of-attorney templates. The bylaws page cites only \u00a7 35-14-206(1), which concerns whether bylaws are required. That section does not address director loyalty, conflicts of interest or self-dealing. I did not retrieve the statute text for any section on this topic, and I did not use any URL from memory. So I cannot report a codified section from the permitted publisher.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-418",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:45:16-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:46-07:00",
+            "recheck_after": "2026-11-08T14:39:46-08:00",
+            "attempts": 2
         },
         "fiduciary/liability_exposure": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I couldn't find the codified text. The only permitted domain, esign.com, is a forms and template site, not a code publisher. Its pages only had generic bylaw, LLC and NDA templates, with no Montana Code Annotated text on director or officer liability, indemnification, or D&O insurance. I did not retrieve any page showing a Montana statute section. I won't give a citation or URL from memory. The Montana provisions most likely to apply are in the Montana Nonprofit Corporation Act (Title 35, ch. 2, MCA) and the volunteer-immunity provisions in Title 27, MCA, but I could not verify any of them.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7\u00a7 35-2-447 to 35-2-454",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:45:25-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:45-07:00",
+            "recheck_after": "2026-11-08T14:39:45-08:00",
+            "attempts": 6
         },
         "fiduciary/standard_of_care": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I ran three searches. The only code-publisher domain I was given, esign.com, returned only commercial form templates (bylaws, LLC agreements, leases and similar) for Montana. None of the pages reproduce the Montana Code Annotated text on the standard of care for nonprofit or HOA directors. I did not retrieve any page showing the codified section, so I am not reporting a citation or URL. The Montana Nonprofit Corporation Act is the likely home of this topic, but I could not verify any section number from retrieved pages.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-416",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:45:34-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:46-07:00",
+            "recheck_after": "2026-11-08T14:39:46-08:00",
+            "attempts": 2
         },
         "meetings/executive_session": {
             "status": "no_authority_found",
@@ -1102,46 +2486,46 @@
             "attempts": 1
         },
         "meetings/minutes_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I ran two searches of esign.com, the only code-publisher domain given. They returned only form templates: bylaws, LLC operating agreements, NDAs and similar. None of them reproduces the codified text of a Montana statute on minutes of meetings, and none concerns a homeowners association. The bylaws page only mentions \u00a7 35-14-206(1) for bylaws. I did not retrieve any Montana Code Annotated section on minutes. Because esign.com did not display the statute text, I am not reporting a citation, and I am not supplying one from memory.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-906",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:45:57-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:47-07:00",
+            "recheck_after": "2026-11-08T14:39:47-08:00",
+            "attempts": 2
         },
         "meetings/notice_requirement": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I found no codified Montana section on esign.com that sets an advance-notice period and delivery method for HOA board meetings. The only code reproduction retrieved was a PDF of the Unit Ownership Act (Title 70, ch. 23, condominiums). The excerpt I saw covers required bylaw contents, including the method of calling unit-owner meetings, but not board-meeting notice. I did not retrieve the full text, so this is not a confirmed absence. I did not retrieve Montana's nonprofit corporation provisions (Title 35, ch. 2), which might apply to incorporated associations. The other esign.com results were templates, not codified statute text, so I did not report them as the law.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-429",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:46:06-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:46-07:00",
+            "recheck_after": "2026-11-08T14:39:46-08:00",
+            "attempts": 2
         },
         "meetings/virtual_meetings": {
-            "status": "no_authority_found",
-            "reason_code": "no_authority_found",
-            "detail": "I ran two searches restricted to esign.com. Neither returned codified Montana statute text. The pages that came back were form templates, such as bylaws, LLC agreements and leases, and they only mention remote participation in generic bylaw language. esign.com is a template publisher, not a code publisher, so none of those pages is a source of law. I did not retrieve any section of the Montana Code Annotated that addresses virtual or hybrid HOA meetings, and I did not cite one from memory.",
-            "citation_proposed": "",
-            "authority_tier": "",
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Mont. Code Ann. \u00a7 35-2-550",
+            "authority_tier": "secondary",
             "fallback_recommendation": "",
             "candidates_tried": 0,
             "regime": "",
             "acts_searched": [],
-            "checked_at": "2026-09-30T22:46:14-07:00",
-            "recheck_after": "2027-01-01T00:00:00-08:00",
-            "attempts": 1
+            "checked_at": "2026-10-09T15:39:45-07:00",
+            "recheck_after": "2026-11-08T14:39:45-08:00",
+            "attempts": 5
         },
         "reserves/disclosures": {
             "status": "no_authority_found",
@@ -1230,33 +2614,77 @@
         "learned": true
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-07T12:29:08-07:00",
+        "checked_at": "2026-10-09T17:22:56-07:00",
         "healthy": true
     },
     "topic_basis": {
         "assessments/general_and_notices": {
-            "sources_signature": "5be09531be926d2e2f95c1a3dd12be843664e64236ea910728eeb864a1e6318b",
-            "recorded_at": "2026-10-06T22:47:16-07:00"
+            "sources_signature": "v2:432b4138c59770d0f2c8d9b100e020707d03ec779f88f4990e81b18991a7dd2e",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
         },
         "assessments/special_assessment_procedures": {
-            "sources_signature": "4a0dd22df0b0d9aa78b7debdd1479140156c3b7c4b21b188db8c87f41dc7e96d",
-            "recorded_at": "2026-10-06T22:47:16-07:00"
+            "sources_signature": "v2:e6d90c7d0180f0696610ce24e7352427731455a7f125a8904ed22ab18f952b7e",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
         },
         "disclosures/general_disclosures": {
-            "sources_signature": "74cc68fc0803f157377b319d903fc015e1b004a9f1917f6f41501334a11ffa11",
-            "recorded_at": "2026-10-06T22:47:16-07:00"
+            "sources_signature": "v2:37c7b621d8c26a68c1183ebf029d40145a5bf4da88b1ef8eeb1a4c9ba3548da8",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
         },
         "disclosures/resale_disclosure": {
-            "sources_signature": "ea8b79921075a3bbab68f2d90e19d218627b04a60c43b127bff82b7f098806aa",
-            "recorded_at": "2026-10-06T22:47:16-07:00"
+            "sources_signature": "v2:b687dd3b414d40c6c5c95cd08aba1e631796b081f896d9e503b33d0231ff0c12",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
         },
         "election/quorum": {
-            "sources_signature": "13021e935e084b0ae6f791b3aba427eec58acf23c08842781a1ad0d3e320ef7f",
-            "recorded_at": "2026-10-06T22:47:16-07:00"
+            "sources_signature": "v2:07fcf0d4fc49039e12af6f07283d28383b2d1a7861a7a8141a873c360e677bbf",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
         },
         "rules/amendment_procedures": {
-            "sources_signature": "2dd439500262f6af500692e39eca0c2f8c3d33a29325339df93e2fb15f66c35a",
-            "recorded_at": "2026-10-06T22:47:16-07:00"
+            "sources_signature": "v2:9e0f2ada646b4565da1e37ca31114f812cbd0297dcba6268b0faa77c2ae2dc84",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "v2:9615298190b84da6a1bf77bb9d22e7f2cfbfafdd55b483dc430ea0e13322f8c0",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "v2:67142a878e4564da4300f42d9efb5ddced13a9c915ddff52fdc077f46e521731",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "v2:e6cb560d9a4abe4c406a30f991b009f1310dd79f2b7e87838573686f5672b4da",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "v2:85b6a9065ed06a9c2172a6e029af6078fce6c3339b285b6e04ffffba34253c63",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "v2:85b6a9065ed06a9c2172a6e029af6078fce6c3339b285b6e04ffffba34253c63",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "v2:5295fa1039d1abdb07234d4887e2b8ed75fee06f1241e356783490e5c4c79193",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "v2:89d3546b379f15336d9e11c102d2b2b652a3f50d88ce7b3700f0c46641d6f678",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "v2:a4aa30a32358534f567769fb51cb6eb81a5b131ee7d6e0abf307a7f957ab9354",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "v2:ab55cca2e179e9ce3094b93a3b846b230eabfd9d0fe82158e5cb51e705431cb7",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "v2:184ced6ca16e881d20e690ca53661656b3812fb8adf2bef7c15ce80f8904d829",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "v2:2070cc9f92aaf75b4e14cd5acae64b7c1c0b59c029402137591f118d1a0d61d1",
+            "recorded_at": "2026-10-09T15:44:50-07:00"
         }
     }
 }

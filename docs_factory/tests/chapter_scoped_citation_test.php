@@ -90,5 +90,22 @@ $check('an unlisted section gives none', officialUpgradeIndexUrl('us/ky', 'KRS �
 $maIndex = ['documents' => ['https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B' => ['contents' => ['5' => ['title' => 'x', 'url' => 'https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157B/Section5']]]]];
 $check('a section number alone does not match another chapter\'s page', officialUpgradeIndexUrl('us/ma', 'M.G.L. c. 183A, § 5', $maIndex) === '' && officialUpgradeIndexUrl('us/ma', 'M.G.L. c. 157B, § 5', $maIndex) !== '');
 
+
+echo "\nH: New York's lettered sections (\"339-f\") are sections\n";
+$check('a lettered section is read whole', extractCitedSectionTokens('N.Y. Real Property Law § 339-f') === ['339-f'], json_encode(extractCitedSectionTokens('N.Y. Real Property Law § 339-f')));
+$check('a range of them is read whole', extractCitedSectionTokens('RPL §§ 339-d to 339-mm') === ['339-d', '339-mm'], json_encode(extractCitedSectionTokens('RPL §§ 339-d to 339-mm')));
+$check('a lettered title is still a title', extractCitedSectionTokens('Me. Rev. Stat. Title 13-B, § 713') === ['713'], json_encode(extractCitedSectionTokens('Me. Rev. Stat. Title 13-B, § 713')));
+$check('a contents label with a non-breaking hyphen opens a section', documentIngestEntryParts('us/ny', "339\u{2011}D\nShort title") === ['339-d', 'Short title'], json_encode(documentIngestEntryParts('us/ny', "339\u{2011}D\nShort title")));
+$check('New Hampshire\'s chapter-qualified label is not read as lettered', documentIngestEntryParts('us/nh', 'Section: 356-B:1 Short Title.') === ['356-B:1', 'Short Title']);
+$check('a page prints the capital and the citation the small letter', (bool)preg_match(citedSectionHeadingRegex('339-f', false), "Section 339-F Application of article"));
+
+
+echo "\nI: public.law's statute block is read, not its sidebar\n";
+$page = "N.Y. Not-for-Profit Corporation Law Section 717 – Duty of directors (2026)\nLaws\nArt. 7. Dirs.\nN.Y.\nNot-for-Profit Corporation Law Section 717\nDuty of directors, officers and key persons\n(a)\nDirectors, officers and key persons shall discharge the duties of their respective positions in good faith.\nSource:\nSection 717 — Duty of directors\n§ 717. Duty of directors, officers & key persons's source at nysenate.gov Link Style Pragmatic Pedantic";
+$block = publicLawSectionBlock('newyork.public.law', $page);
+$check('the block is headed as a citation reads and holds the text', str_starts_with($block, '§ 717. Duty of directors, officers and key persons') && str_contains($block, 'shall discharge the duties') && !str_contains($block, 'Pragmatic'), $block);
+$check('another host is left alone', publicLawSectionBlock('law.justia.com', $page) === '');
+$check('a page with no statute block gives none', publicLawSectionBlock('newyork.public.law', "Laws\nArticle 9-B\n339-D\nShort title") === '');
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

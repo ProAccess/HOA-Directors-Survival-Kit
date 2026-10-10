@@ -1,0 +1,9 @@
+Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.
+
+Some dates are set by law or by our own documents, not by convenience. These include the window for giving notice of the meeting, any minimum interval between ballot distribution and the return deadline, and any advance notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, "Because " + assn_name + " is incorporated, N.Y. Not-for-Profit Corporation Law § 605 also governs notice of member meetings. Its requirements apply in addition to those in our " + docs_abbrev + " and bylaws, not in place of them. ")}When more than one source sets a deadline for the same step, the safe practice is to meet the most demanding one.
+
+Build in margin. Mail delivery, printing errors, and address corrections routinely consume days that a tight schedule does not have. A missed notice deadline can force us to postpone the meeting and start the process over. Set internal working deadlines several days ahead of each required deadline. Confirm the membership list and mailing addresses before ballots are printed.
+
+Assign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as you go.
+
+Each cycle, confirm the current election notice and timing requirements that apply in {state_abbr}, since statutes and our own amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.

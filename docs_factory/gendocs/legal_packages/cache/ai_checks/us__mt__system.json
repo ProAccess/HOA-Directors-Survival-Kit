@@ -1,18 +1,1051 @@
 {
-    "run_id": "run_f96d82358e872b09",
-    "checked_at": "2026-10-02T20:33:12-07:00",
+    "run_id": "run_f981f18a90a94514",
+    "checked_at": "2026-10-09T15:40:17-07:00",
     "jurisdiction": "us/mt",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 6,
-    "completed_count": 6,
+    "record_count": 17,
+    "completed_count": 17,
     "total_count": 35,
     "status": "completed",
     "run_mode": "synthesis_only",
     "records": [
+        {
+            "record_id": "chk_f3baf4283b2a799ba4c6",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:40:49-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/entity_type",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/entity_type.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-213",
+                    "consulted_at": "2026-10-09T15:40:17-07:00",
+                    "source_index": 7,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "32037fb8c73451362c524f1693fdfb7271805ea2e32ba1c0fdaebb0ee161bde8",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "corp_structure/entity_type",
+                        "fiduciary/liability_exposure"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-126",
+                    "consulted_at": "2026-10-09T15:40:17-07:00",
+                    "source_index": 16,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "07447c7c70fb09be56efabbdd9ba42345e668ddaef11057ab25193f7130b2967",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "corp_structure/entity_type"
+                    ]
+                }
+            ],
+            "previous_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
+            "canonical_text": "{formal_name}\u2014known to us as {assn_name}\u2014is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, \"incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate\", \"an unincorporated association, so our governing documents and applicable common-interest ownership law\u2014including the Uniform Common Interest Ownership Act where adopted\u2014shape how we operate\")}.\n\nPractically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.\n\nConsistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, \"file required annual or biennial reports and maintain a registered agent, \")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.",
+            "superseded_record_id": "",
+            "recommended_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(incorporated, \"We are a Montana nonprofit corporation, which must be designated a public benefit, mutual benefit, or religious corporation (Mont. Code Ann. \u00a7 35-2-126). Associations like ours are typically mutual benefit corporations. The board should confirm our designation in our articles of incorporation (\u00a7 35-2-213) or, if they are silent, in our 1995 annual report.\", \"We are unincorporated, so our governing documents and Montana law govern us. The board should periodically ask counsel whether incorporating would serve us.\")}\n\nOur {num_directors} directors act only as a board, in properly noticed meetings, with care, loyalty, and good faith. {ifThen(incorporated, \"Our articles may limit directors' personal liability for money damages, but never for disloyalty, bad faith, or improper personal benefit (\u00a7 35-2-213(2)(e)). \")}As best practice, we file required reports, keep minutes of every meeting, hold funds in accounts titled to the association, and sign contracts in its name.",
+            "accepted_text": "{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. {ifThenElse(incorporated, \"We are a Montana nonprofit corporation, which must be designated a public benefit, mutual benefit, or religious corporation (Mont. Code Ann. \u00a7 35-2-126). Associations like ours are typically mutual benefit corporations. The board should confirm our designation in our articles of incorporation (\u00a7 35-2-213) or, if they are silent, in our 1995 annual report.\", \"We are unincorporated, so our governing documents and Montana law govern us. The board should periodically ask counsel whether incorporating would serve us.\")}\n\nOur {num_directors} directors act only as a board, in properly noticed meetings, with care, loyalty, and good faith. {ifThen(incorporated, \"Our articles may limit directors' personal liability for money damages, but never for disloyalty, bad faith, or improper personal benefit (\u00a7 35-2-213(2)(e)). \")}As best practice, we file required reports, keep minutes of every meeting, hold funds in accounts titled to the association, and sign contracts in its name.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "Clarify corporate form and general governance consequences for directors and members.",
+                "target_length_words_max": 150,
+                "must_include": [
+                    "jurisdiction-appropriate authority framing without undue repetition",
+                    "plain-language general governance guidance",
+                    "publication-ready prose suitable for direct insertion"
+                ],
+                "search_terms_reference": [
+                    "mutual benefit corporation",
+                    "articles of incorporation shall",
+                    "nonstock corporation",
+                    "membership corporation",
+                    "corporate existence of the association",
+                    "profit or nonprofit corporation",
+                    "trust or limited liability company",
+                    "status as a corporation does not affect"
+                ],
+                "topic_description_reference": "Legal entity classification (mutual benefit corp, nonprofit, etc.)"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "The excerpts directly support the designation, articles, and liability-limitation statements, while the records practices are framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_2cfbc9e7441a08379269",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:41:18-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/ballot_requirements",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/ballot_requirements.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-533",
+                    "consulted_at": "2026-10-09T15:40:50-07:00",
+                    "source_index": 20,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "844fcde8b4f27502b58978e6fdfbedd4e008900a1959a04424f793a61b7bf228",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "election/ballot_requirements"
+                    ]
+                }
+            ],
+            "previous_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\nMany states have adopted specific mechanics for association elections, and states that have adopted the Uniform Common Interest Ownership Act or similar legislation commonly address secret balloting, envelope procedures that separate the voter's identity from the ballot, counting in the presence of members, and minimum retention of election materials. Where those requirements apply they are not optional, and we cannot substitute a simpler method because it is more convenient or less expensive.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. {ifThen(incorporated, \"Because we are incorporated, the nonprofit corporation statutes of our state also supply default rules on quorum, written ballots, and proxy authority that fill gaps our documents leave open. \")}Read the statute and our documents together before printing a single ballot.\n\nSound practice, consistent with Community Associations Institute guidance, is to adopt the ballot procedure by board resolution well before the notice goes out; appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested; publish the deadline and delivery methods to members in the meeting notice; count in open session so any member may observe; and record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones: ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide the treatment of those cases in advance and apply it uniformly to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election requirements are amended frequently, confirm the current rules for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
+            "canonical_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\nMany states have adopted specific mechanics for association elections, and states that have adopted the Uniform Common Interest Ownership Act or similar legislation commonly address secret balloting, envelope procedures that separate the voter's identity from the ballot, counting in the presence of members, and minimum retention of election materials. Where those requirements apply they are not optional, and we cannot substitute a simpler method because it is more convenient or less expensive.\n\nOur {docs_abbrev} and bylaws add another layer. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. {ifThen(incorporated, \"Because we are incorporated, the nonprofit corporation statutes of our state also supply default rules on quorum, written ballots, and proxy authority that fill gaps our documents leave open. \")}Read the statute and our documents together before printing a single ballot.\n\nSound practice, consistent with Community Associations Institute guidance, is to adopt the ballot procedure by board resolution well before the notice goes out; appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested; publish the deadline and delivery methods to members in the meeting notice; count in open session so any member may observe; and record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones: ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide the treatment of those cases in advance and apply it uniformly to every ballot.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and state law require, and longer if a challenge is pending. Because election requirements are amended frequently, confirm the current rules for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
+            "superseded_record_id": "",
+            "recommended_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, Montana's Nonprofit Corporation Act sets baseline rules for voting by written ballot without a meeting. Unless our articles or bylaws prohibit or limit it, any action members could take at a meeting may instead be taken by a written ballot delivered to every member entitled to vote (Mont. Code Ann. \u00a7 35-2-533).\", \"Because we are not incorporated, Montana's Nonprofit Corporation Act does not directly govern our voting. Its written-ballot section, Mont. Code Ann. \u00a7 35-2-533, is still a sensible model when we vote by mail rather than at a meeting.\")} Under that section:\n\n- Each ballot must list every proposed action and let members vote for or against each one.\n- Ballots may be delivered electronically only to members who have consented. A member who agreed to receive notices electronically has also agreed to receive ballots the same way.\n- Every solicitation must state three things: how many responses are needed to meet quorum, what percentage of approvals each matter other than a director election needs, and the deadline by which the ballot must be received to count.\n- The result is valid only if two tests are met. The ballots cast must at least equal the quorum required at a meeting. The approvals must at least equal what a meeting with the same number of votes cast would require.\n- A ballot cannot be revoked once cast unless our articles or bylaws allow it.\n\nSection 35-2-533 does not itself require a secret ballot or a double-envelope method. Our {docs_abbrev} and bylaws may require one, and they add other rules as well. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. Read the statute and our documents together before printing a single ballot.\n\nSound practice is to protect ballot secrecy with two envelopes. The unmarked ballot goes in a sealed inner envelope, and the voter signs the outer envelope. Inspectors check the signature against the voter list before they separate and open the inner envelopes.\n\nOther sound practices:\n\n- Adopt the ballot procedure by board resolution well before the notice goes out.\n- Appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested.\n- Count in open session so any member may observe.\n- Record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones. They include ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide in advance how to handle those cases, and treat every ballot the same way.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and applicable law require, and longer if a challenge is pending. Election rules change often, so confirm the current requirements for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
+            "accepted_text": "An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.\n\n{ifThenElse(incorporated, \"Because we are incorporated, Montana's Nonprofit Corporation Act sets baseline rules for voting by written ballot without a meeting. Unless our articles or bylaws prohibit or limit it, any action members could take at a meeting may instead be taken by a written ballot delivered to every member entitled to vote (Mont. Code Ann. \u00a7 35-2-533).\", \"Because we are not incorporated, Montana's Nonprofit Corporation Act does not directly govern our voting. Its written-ballot section, Mont. Code Ann. \u00a7 35-2-533, is still a sensible model when we vote by mail rather than at a meeting.\")} Under that section:\n\n- Each ballot must list every proposed action and let members vote for or against each one.\n- Ballots may be delivered electronically only to members who have consented. A member who agreed to receive notices electronically has also agreed to receive ballots the same way.\n- Every solicitation must state three things: how many responses are needed to meet quorum, what percentage of approvals each matter other than a director election needs, and the deadline by which the ballot must be received to count.\n- The result is valid only if two tests are met. The ballots cast must at least equal the quorum required at a meeting. The approvals must at least equal what a meeting with the same number of votes cast would require.\n- A ballot cannot be revoked once cast unless our articles or bylaws allow it.\n\nSection 35-2-533 does not itself require a secret ballot or a double-envelope method. Our {docs_abbrev} and bylaws may require one, and they add other rules as well. They may govern who is eligible to vote (including whether delinquent owners are suspended), how many votes each {dwelling_type} carries, whether cumulative voting applies, whether proxies or absentee ballots are permitted, and what quorum the election requires. Read the statute and our documents together before printing a single ballot.\n\nSound practice is to protect ballot secrecy with two envelopes. The unmarked ballot goes in a sealed inner envelope, and the voter signs the outer envelope. Inspectors check the signature against the voter list before they separate and open the inner envelopes.\n\nOther sound practices:\n\n- Adopt the ballot procedure by board resolution well before the notice goes out.\n- Appoint neutral inspectors of election who are not candidates, candidates' household members, or otherwise interested.\n- Count in open session so any member may observe.\n- Record the tally and the outcome in the minutes.\n\nThe common failures are avoidable ones. They include ballots that reveal the voter, counting behind closed doors, ballots discarded before the challenge window closes, and inconsistent treatment of late, unsigned, or disputed returns. Decide in advance how to handle those cases, and treat every ballot the same way.\n\nRetain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our governing documents and applicable law require, and longer if a challenge is pending. Election rules change often, so confirm the current requirements for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "secret ballot",
+                    "double envelope",
+                    "written ballot",
+                    "voting by absentee ballot",
+                    "ballot shall be mailed to each member",
+                    "identity of the voter",
+                    "ballots shall not be identifiable to the voter",
+                    "sealed ballot deposited",
+                    "ballot without a meeting",
+                    "voting by electronic ballot"
+                ],
+                "topic_description_reference": "Secret ballot, double-envelope, and mail ballot rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Montana written-ballot rules track the supplied \u00a7 35-2-533 excerpt directly, and secrecy and retention guidance is framed as best practice or document-driven rather than statutory.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_be0410b08b36036b597a",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:41:33-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/candidate_eligibility.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-415",
+                    "consulted_at": "2026-10-09T15:40:50-07:00",
+                    "source_index": 17,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "a15bef09630970c84d7a9008350f6176ed3f96a18d1681c3613a1d2b7636c138",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "election/candidate_eligibility"
+                    ]
+                }
+            ],
+            "previous_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
+            "canonical_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
+            "superseded_record_id": "",
+            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That damages trust even when it is untrue.\n\n{ifThenElse(incorporated, \"As a Montana nonprofit corporation, we are governed by Mont. Code Ann. \u00a7 35-2-415. Every director must be an individual, not a company, trust, or other entity. Any other qualifications must come from our articles of incorporation or bylaws.\", \"Mont. Code Ann. \u00a7 35-2-415 governs incorporated Montana nonprofits, but its approach is sound practice for us too. Every director should be an individual, not a company, trust, or other entity. Any other qualifications should come from our governing documents.\")} Because eligibility rests in those documents, treat any new qualification as a formal amendment rather than a board policy or resolution.\n\nCommon qualifications include the following:\n\n- being an owner of record\n- being current on assessments\n- not being a co-owner of a {dwelling_type} already represented on the board\n\nWhen a {dwelling_type} is owned by an LLC or trust, the entity itself cannot serve. Check whether our bylaws let an individual officer, member, or trustee serve on its behalf.\n\nHandle disqualification carefully. As best practice, take these steps:\n\n- Notify the candidate in writing.\n- Cite the specific provision relied on.\n- Allow a real opportunity to cure where cure is possible, such as paying a delinquent balance before the nomination deadline.\n- Record the decision and its basis in the board's minutes.\n\nIf a provision is ambiguous, read it in the candidate's favor or consult our attorney before rejecting a nomination. A contested exclusion can taint the entire election.",
+            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That damages trust even when it is untrue.\n\n{ifThenElse(incorporated, \"As a Montana nonprofit corporation, we are governed by Mont. Code Ann. \u00a7 35-2-415. Every director must be an individual, not a company, trust, or other entity. Any other qualifications must come from our articles of incorporation or bylaws.\", \"Mont. Code Ann. \u00a7 35-2-415 governs incorporated Montana nonprofits, but its approach is sound practice for us too. Every director should be an individual, not a company, trust, or other entity. Any other qualifications should come from our governing documents.\")} Because eligibility rests in those documents, treat any new qualification as a formal amendment rather than a board policy or resolution.\n\nCommon qualifications include the following:\n\n- being an owner of record\n- being current on assessments\n- not being a co-owner of a {dwelling_type} already represented on the board\n\nWhen a {dwelling_type} is owned by an LLC or trust, the entity itself cannot serve. Check whether our bylaws let an individual officer, member, or trustee serve on its behalf.\n\nHandle disqualification carefully. As best practice, take these steps:\n\n- Notify the candidate in writing.\n- Cite the specific provision relied on.\n- Allow a real opportunity to cure where cure is possible, such as paying a delinquent balance before the nomination deadline.\n- Record the decision and its basis in the board's minutes.\n\nIf a provision is ambiguous, read it in the candidate's favor or consult our attorney before rejecting a nomination. A contested exclusion can taint the entire election.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "disqualified from serving",
+                    "eligible to serve as a director",
+                    "nominee for the board",
+                    "self-nomination",
+                    "convicted of a felony",
+                    "co-owner of the same separate interest",
+                    "term limits for directors",
+                    "not eligible for election to the board"
+                ],
+                "topic_description_reference": "Candidate qualification and disqualification rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "The excerpt directly supports the individual-director and articles/bylaws qualification rules, while the disqualification process is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_fbc455943ed6d5324f51",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:42:02-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/business_judgment",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/business_judgment.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-416",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 8,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-441",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 10,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure"
+                    ]
+                }
+            ],
+            "previous_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
+            "canonical_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. In most states a director who acts in good faith, in what they reasonably believe to be the association's best interests, and on reasonable inquiry is shielded from personal liability for a decision that later proves wrong.\n\nNotice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.\n\nThe protection has boundaries. It does not cover acts outside our authority, decisions made despite an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction in the face of a known hazard. Nor does it protect a decision no informed board could have reached.\n\nThe working rule for us: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Confirm how {state} formulates the standard, since the phrasing and the degree of deference courts extend to association boards differ meaningfully among states.",
+            "superseded_record_id": "",
+            "recommended_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. {ifThenElse(incorporated, \"For our board, Montana sets the standard in Mont. Code Ann. \u00a7 35-2-416.\", \"Montana's Nonprofit Corporation Act governs incorporated associations, but its standard in Mont. Code Ann. \u00a7 35-2-416 is still a sound benchmark for our board.\")} Each director must act:\n\n- in good faith,\n- with the care an ordinarily prudent person in a similar position would use under similar circumstances, and\n- in a manner the director reasonably believes is in the association's best interests.\n\nA director who meets that standard is not liable to the association, a member, or anyone else for action taken or not taken. Section 35-2-441 holds officers with discretionary authority to the same standard.\n\nNotice what the protection rewards: *process, not outcome*. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that settles the same question in a hallway conversation has no record to point to.\n\nDirectors may rely on reports from officers or employees they reasonably believe are reliable and competent. They may also rely on attorneys, accountants, and other professionals within their expertise, and on board committees they reasonably believe merit confidence. That reliance has a limit. A director who knows something that makes reliance unwarranted is not acting in good faith. A red flag in a consultant's report cannot be ignored.\n\nAs a matter of sound practice, we should not count on protection for acts outside our authority, decisions tainted by an undisclosed conflict, or disregard of our governing documents.\n\nOur working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on.",
+            "accepted_text": "The business judgment rule protects directors who decide carefully, not directors who decide casually. {ifThenElse(incorporated, \"For our board, Montana sets the standard in Mont. Code Ann. \u00a7 35-2-416.\", \"Montana's Nonprofit Corporation Act governs incorporated associations, but its standard in Mont. Code Ann. \u00a7 35-2-416 is still a sound benchmark for our board.\")} Each director must act:\n\n- in good faith,\n- with the care an ordinarily prudent person in a similar position would use under similar circumstances, and\n- in a manner the director reasonably believes is in the association's best interests.\n\nA director who meets that standard is not liable to the association, a member, or anyone else for action taken or not taken. Section 35-2-441 holds officers with discretionary authority to the same standard.\n\nNotice what the protection rewards: *process, not outcome*. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that settles the same question in a hallway conversation has no record to point to.\n\nDirectors may rely on reports from officers or employees they reasonably believe are reliable and competent. They may also rely on attorneys, accountants, and other professionals within their expertise, and on board committees they reasonably believe merit confidence. That reliance has a limit. A director who knows something that makes reliance unwarranted is not acting in good faith. A red flag in a consultant's report cannot be ignored.\n\nAs a matter of sound practice, we should not count on protection for acts outside our authority, decisions tainted by an undisclosed conflict, or disregard of our governing documents.\n\nOur working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 250,
+                "search_terms_reference": [
+                    "business judgment rule",
+                    "director liability",
+                    "good faith",
+                    "ordinarily prudent person",
+                    "board of directors",
+                    "discharging the duties of a director",
+                    "reasonably believes to be in the best interests"
+                ],
+                "topic_description_reference": "Business judgment rule protection and its limits"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "Core standard, reliance, bad-faith limit, and liability shield come directly from \u00a7\u00a7 35-2-416 and 35-2-441; the remaining limits are framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_2422ba6d8783eb408811",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:42:15-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/due_diligence",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/due_diligence.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-416",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 8,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-441",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 10,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure"
+                    ]
+                }
+            ],
+            "previous_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
+            "canonical_text": "Due diligence is the work that happens before the vote. For most board decisions it means identifying what we do not know, obtaining that information from a competent source, and considering realistic alternatives.\n\nScale the effort to the stakes. A routine landscaping contract does not require what a roof replacement, an insurance placement, or a construction-defect claim requires. For significant decisions that ordinarily means competitive proposals, a written scope, and, where the subject is technical or legal, an opinion from someone qualified to give one.\n\nReliance on professionals is part of diligence, not a substitute for it. We may rely in good faith on our manager, accountant, engineer, reserve analyst, or counsel, but reliance is unreasonable where we ignore contrary information, where the question falls outside that person's competence, or where we never framed the question clearly enough to get a usable answer.\n\nRecord what we considered. Minutes showing the information before the board, the alternatives weighed, and the reason for the choice are what convert diligence into protection later. Confirm any specific inquiry or competitive-bidding requirements imposed by {state} law or by our {docs_abbrev}.",
+            "superseded_record_id": "",
+            "recommended_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. Scale the effort to the stakes. A roof replacement, insurance placement, or construction-defect claim warrants competitive proposals, a written scope, and, for technical or legal questions, a qualified opinion. A routine landscaping contract does not.\n\n{ifThenElse(incorporated, \"Montana law (Mont. Code Ann. \u00a7\u00a7 35-2-416 and 35-2-441) lets directors and officers\", \"As a best practice drawn from Montana's nonprofit corporation law, our directors and officers may\")} rely on reports from officers, employees, board committees, accountants, attorneys, engineers, and reserve analysts. That reliance covers only matters we reasonably believe are within that source's competence. It is not in good faith when we know something that makes it unwarranted. Frame questions clearly enough to get usable answers.\n\nMinutes should record the information before the board, the alternatives weighed, and the reason for the choice. Confirm any bidding requirements in our governing documents.",
+            "accepted_text": "Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. Scale the effort to the stakes. A roof replacement, insurance placement, or construction-defect claim warrants competitive proposals, a written scope, and, for technical or legal questions, a qualified opinion. A routine landscaping contract does not.\n\n{ifThenElse(incorporated, \"Montana law (Mont. Code Ann. \u00a7\u00a7 35-2-416 and 35-2-441) lets directors and officers\", \"As a best practice drawn from Montana's nonprofit corporation law, our directors and officers may\")} rely on reports from officers, employees, board committees, accountants, attorneys, engineers, and reserve analysts. That reliance covers only matters we reasonably believe are within that source's competence. It is not in good faith when we know something that makes it unwarranted. Frame questions clearly enough to get usable answers.\n\nMinutes should record the information before the board, the alternatives weighed, and the reason for the choice. Confirm any bidding requirements in our governing documents.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 150,
+                "search_terms_reference": [
+                    "reasonable inquiry",
+                    "informed decision",
+                    "reliance on reports",
+                    "reliance on experts",
+                    "officers and directors",
+                    "entitled to rely on information",
+                    "opinions reports or statements",
+                    "professional or expert competence"
+                ],
+                "must_avoid": [
+                    "material common to other fiduciary duties because those are covered elsewhere"
+                ],
+                "topic_description_reference": "Requirement of investigation and informed-decisions"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "The reliance and good-faith statements track \u00a7\u00a7 35-2-416 and 35-2-441 directly, while the scaling, bidding, and minutes guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_0d18b6ff51d9a57c7253",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:42:52-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/duty_of_loyalty",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/duty_of_loyalty.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-418",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 18,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "4003177890d434382e8d4db0ff6b37dc38394cebb14d848560e4e1f894f31c2a",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/duty_of_loyalty"
+                    ]
+                }
+            ],
+            "previous_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nConflicts arise more often than boards expect. A director whose company bids on our work, whose relative is in line for a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose unit is affected differently by a proposed rule all hold interests that need to be disclosed.\n\nDisclosure comes first, then abstention where impartiality could reasonably be questioned. Record both in the minutes. Several states and many governing documents prescribe a specific procedure for approving a transaction in which a director has an interest, including disclosure of the material facts and approval by the disinterested directors.\n\nTwo related obligations belong here. Confidential information learned as a director \u2014 member financial details, executive session discussion, legal advice \u2014 is not ours to use or repeat. And association funds, property, and staff time are for association purposes only. Confirm the conflict-of-interest procedures required by {state} law and by our {docs_abbrev} before approving any interested transaction.",
+            "canonical_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, including the one whose motives are beyond question.\n\nConflicts arise more often than boards expect. A director whose company bids on our work, whose relative is in line for a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose unit is affected differently by a proposed rule all hold interests that need to be disclosed.\n\nDisclosure comes first, then abstention where impartiality could reasonably be questioned. Record both in the minutes. Several states and many governing documents prescribe a specific procedure for approving a transaction in which a director has an interest, including disclosure of the material facts and approval by the disinterested directors.\n\nTwo related obligations belong here. Confidential information learned as a director \u2014 member financial details, executive session discussion, legal advice \u2014 is not ours to use or repeat. And association funds, property, and staff time are for association purposes only. Confirm the conflict-of-interest procedures required by {state} law and by our {docs_abbrev} before approving any interested transaction.",
+            "superseded_record_id": "",
+            "recommended_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It binds every director, even one whose motives are beyond question.\n\nConflicts arise often: a director's company bids on our work, a relative seeks a contract, a director has a claim against the association, or a proposed rule affects a director's {dwelling_type} differently. Indirect interests count too. These include deals with an entity in which the director holds a material interest or serves as a director, officer, trustee, or general partner.\n\n{ifThenElse(incorporated, \"For a mutual benefit corporation, Mont. Code Ann. \u00a7 35-2-418 protects such a transaction if it was fair when made. It is also protected if the material facts and the director's interest were disclosed and a majority of the disinterested directors (never a single director) or of the disinterested members approved it.\", \"Although Mont. Code Ann. \u00a7 35-2-418 governs nonprofit corporations, its approach is sound practice for us. Disclose the material facts and the director's interest, and have a majority of disinterested directors (never just one) approve the transaction.\")} As a best practice, the interested director should abstain, and the minutes should record both the disclosure and the abstention.\n\nConfidential information learned as a director, such as member finances, executive session discussion, and legal advice, is not ours to use or repeat. Association funds, property, and staff time serve association purposes only. Our {docs_abbrev} may add conflict-of-interest requirements, so check them before approving any interested transaction.",
+            "accepted_text": "The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It binds every director, even one whose motives are beyond question.\n\nConflicts arise often: a director's company bids on our work, a relative seeks a contract, a director has a claim against the association, or a proposed rule affects a director's {dwelling_type} differently. Indirect interests count too. These include deals with an entity in which the director holds a material interest or serves as a director, officer, trustee, or general partner.\n\n{ifThenElse(incorporated, \"For a mutual benefit corporation, Mont. Code Ann. \u00a7 35-2-418 protects such a transaction if it was fair when made. It is also protected if the material facts and the director's interest were disclosed and a majority of the disinterested directors (never a single director) or of the disinterested members approved it.\", \"Although Mont. Code Ann. \u00a7 35-2-418 governs nonprofit corporations, its approach is sound practice for us. Disclose the material facts and the director's interest, and have a majority of disinterested directors (never just one) approve the transaction.\")} As a best practice, the interested director should abstain, and the minutes should record both the disclosure and the abstention.\n\nConfidential information learned as a director, such as member finances, executive session discussion, and legal advice, is not ours to use or repeat. Association funds, property, and staff time serve association purposes only. Our {docs_abbrev} may add conflict-of-interest requirements, so check them before approving any interested transaction.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 200,
+                "search_terms_reference": [
+                    "duty of loyalty",
+                    "conflict of interest",
+                    "self-dealing",
+                    "interested director transaction",
+                    "disclosure of interest"
+                ],
+                "must_include": [
+                    "material relative to duty of loyalty"
+                ],
+                "must_avoid": [
+                    "material common to other fiduciary duties because those are covered elsewhere"
+                ],
+                "topic_description_reference": "Conflict-of-interest avoidance and self-dealing prohibitions"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.5,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Statutory claims track \u00a7 35-2-418(1)-(5) and (7) directly, while abstention, minutes, and confidentiality guidance are framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_502fee43bb0bf5884997",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:43:38-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/liability_exposure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/liability_exposure.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-213",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 7,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "32037fb8c73451362c524f1693fdfb7271805ea2e32ba1c0fdaebb0ee161bde8",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "corp_structure/entity_type",
+                        "fiduciary/liability_exposure"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-416",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 8,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-436",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 9,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "37be88b24c8643b7c37eade57037d59fa1c2e5ba1a2275618cdadeaf08713e2f",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/liability_exposure"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-441",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 10,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "9a43fd78a0ec315b4d0014a24eb3fad8f1a63d64be58d61229c21f4c2e436944",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7\u00a7 35-2-447 to 35-2-454",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 11,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "ee55a2f9cc1daa85254be0a8c6e2754d18762ca4ba47c5c4eac72562f33e47bc",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/liability_exposure"
+                    ]
+                }
+            ],
+            "previous_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
+            "canonical_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
+            "superseded_record_id": "",
+            "recommended_text": "Volunteer directors who act carefully are well protected. Knowing the limits of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Under Mont. Code Ann. \u00a7 35-2-416, a director is not personally liable for action taken or not taken if the director acted in good faith, with the care of an ordinarily prudent person in a similar position, and in a way the director reasonably believed served the association's best interests. Officers with discretionary authority meet the same standard under \u00a7 35-2-441.\", \"Although we are not incorporated, the Montana nonprofit director standard in Mont. Code Ann. \u00a7 35-2-416 is sound practice for us: act in good faith, with the care of an ordinarily prudent person, and in the association's best interests.\")}\n\nDirectors may rely on officers, attorneys, accountants, and board committees they reasonably believe are competent. That reliance is not allowed when a director knows something that makes it unwarranted.\n\nProtection ends where loyalty or honesty fails. Even a liability-limiting provision in a nonprofit corporation's articles (\u00a7 35-2-213) cannot shield a director who:\n- breaches the duty of loyalty\n- acts in bad faith or knowingly breaks the law\n- takes an improper personal benefit\n\nA director who votes for an unlawful distribution of association funds can be personally liable for the excess (\u00a7 35-2-436). The association may indemnify a director who acted in good faith. It may not indemnify one adjudged liable to the association or liable for an improper personal benefit (\u00a7 35-2-447).\n\nOur practical steps:\n- Disclose conflicts and recuse.\n- Document the advice we relied on.\n- Confirm that the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws are consistent with \u00a7\u00a7 35-2-447 to 35-2-454.\n- Verify each year that directors-and-officers insurance is in force, and review its exclusions.\n- Involve counsel before litigation, employment, or major construction decisions.",
+            "accepted_text": "Volunteer directors who act carefully are well protected. Knowing the limits of that protection is part of the job.\n\n{ifThenElse(incorporated, \"Under Mont. Code Ann. \u00a7 35-2-416, a director is not personally liable for action taken or not taken if the director acted in good faith, with the care of an ordinarily prudent person in a similar position, and in a way the director reasonably believed served the association's best interests. Officers with discretionary authority meet the same standard under \u00a7 35-2-441.\", \"Although we are not incorporated, the Montana nonprofit director standard in Mont. Code Ann. \u00a7 35-2-416 is sound practice for us: act in good faith, with the care of an ordinarily prudent person, and in the association's best interests.\")}\n\nDirectors may rely on officers, attorneys, accountants, and board committees they reasonably believe are competent. That reliance is not allowed when a director knows something that makes it unwarranted.\n\nProtection ends where loyalty or honesty fails. Even a liability-limiting provision in a nonprofit corporation's articles (\u00a7 35-2-213) cannot shield a director who:\n- breaches the duty of loyalty\n- acts in bad faith or knowingly breaks the law\n- takes an improper personal benefit\n\nA director who votes for an unlawful distribution of association funds can be personally liable for the excess (\u00a7 35-2-436). The association may indemnify a director who acted in good faith. It may not indemnify one adjudged liable to the association or liable for an improper personal benefit (\u00a7 35-2-447).\n\nOur practical steps:\n- Disclose conflicts and recuse.\n- Document the advice we relied on.\n- Confirm that the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws are consistent with \u00a7\u00a7 35-2-447 to 35-2-454.\n- Verify each year that directors-and-officers insurance is in force, and review its exclusions.\n- Involve counsel before litigation, employment, or major construction decisions.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 250,
+                "search_terms_reference": [
+                    "personal liability of directors",
+                    "indemnification",
+                    "volunteer immunity",
+                    "limitation of liability",
+                    "directors and officers insurance",
+                    "not personally liable",
+                    "immunity from civil liability",
+                    "indemnify and hold harmless"
+                ],
+                "topic_description_reference": "Personal liability risks and D&O insurance context"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.5,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Each legal claim traces directly to the supplied Montana nonprofit corporation excerpts, though their application to unincorporated associations is framed only as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_36c0db01d1f089359478",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:43:52-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/standard_of_care",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/standard_of_care.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-416",
+                    "consulted_at": "2026-10-09T15:41:34-07:00",
+                    "source_index": 8,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "701b034c7d84b9ba545cbbb4ffcb2cecb76d3ba22a46c3eefa3249fe209f6219",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care"
+                    ]
+                }
+            ],
+            "previous_text": "Every director owes the association a duty of care: act in good faith, in what you reasonably believe to be the association's best interests, and with the care an ordinarily prudent person would use in a like position under similar circumstances, including reasonable inquiry.\n\nIn practice that is a short list of habits. Read the materials before the meeting. Ask the question you are unsure about rather than deferring to the most confident voice in the room. Understand our budget and reserve position well enough to recognize when a proposal is unaffordable. Attend consistently, since a director who misses most meetings cannot meaningfully exercise judgment.\n\nThe standard is objective, and good intentions do not satisfy it on their own. But it does not demand expertise. Directors are expected to be diligent volunteers, not engineers or attorneys, which is why reasonable reliance on qualified professionals is part of meeting the standard rather than an admission of inadequacy.\n\nNote that the duty runs to the association as a whole, not to the members who elected us or to our own section of the community. Confirm how {state} states the standard for association directors, and read it alongside any provision in our {docs_abbrev} or bylaws.",
+            "canonical_text": "Every director owes the association a duty of care: act in good faith, in what you reasonably believe to be the association's best interests, and with the care an ordinarily prudent person would use in a like position under similar circumstances, including reasonable inquiry.\n\nIn practice that is a short list of habits. Read the materials before the meeting. Ask the question you are unsure about rather than deferring to the most confident voice in the room. Understand our budget and reserve position well enough to recognize when a proposal is unaffordable. Attend consistently, since a director who misses most meetings cannot meaningfully exercise judgment.\n\nThe standard is objective, and good intentions do not satisfy it on their own. But it does not demand expertise. Directors are expected to be diligent volunteers, not engineers or attorneys, which is why reasonable reliance on qualified professionals is part of meeting the standard rather than an admission of inadequacy.\n\nNote that the duty runs to the association as a whole, not to the members who elected us or to our own section of the community. Confirm how {state} states the standard for association directors, and read it alongside any provision in our {docs_abbrev} or bylaws.",
+            "superseded_record_id": "",
+            "recommended_text": "Mont. Code Ann. \u00a7 35-2-416 requires each director, including when serving on a committee, to act in good faith, with the care an ordinarily prudent person in a similar position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests. {ifThenElse(incorporated, \"\", \"Because we are not incorporated, the statute may not bind us directly, but it remains the right benchmark.\")}\n\nIn practice, that means reading materials before meetings, asking questions, understanding our budget and reserves, and attending consistently.\n\nThe standard does not demand expertise. Directors may rely on information and financial data from three sources: officers or employees they reasonably believe competent; attorneys, accountants, or other experts within their professional field; and board committees that merit confidence. That reliance does not count as good faith if the director knows something that makes it unwarranted. A director who meets this standard is not liable for actions taken or not taken as a director.",
+            "accepted_text": "Mont. Code Ann. \u00a7 35-2-416 requires each director, including when serving on a committee, to act in good faith, with the care an ordinarily prudent person in a similar position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests. {ifThenElse(incorporated, \"\", \"Because we are not incorporated, the statute may not bind us directly, but it remains the right benchmark.\")}\n\nIn practice, that means reading materials before meetings, asking questions, understanding our budget and reserves, and attending consistently.\n\nThe standard does not demand expertise. Directors may rely on information and financial data from three sources: officers or employees they reasonably believe competent; attorneys, accountants, or other experts within their professional field; and board committees that merit confidence. That reliance does not count as good faith if the director knows something that makes it unwarranted. A director who meets this standard is not liable for actions taken or not taken as a director.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 150,
+                "search_terms_reference": [
+                    "standard of care",
+                    "duty of care",
+                    "ordinarily prudent person in a like position",
+                    "good faith",
+                    "best interests of the corporation",
+                    "standards of conduct for directors",
+                    "under similar circumstances",
+                    "reasonably believes"
+                ],
+                "must_avoid": [
+                    "material common to other fiduciary duties because those are covered elsewhere"
+                ],
+                "topic_description_reference": "Applicable legal standard for director duty of care"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "Every legal claim tracks the supplied text of \u00a7 35-2-416. Applying it to unincorporated associations is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_224594197315177ee09b",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:44:12-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/minutes_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-906",
+                    "consulted_at": "2026-10-09T15:43:53-07:00",
+                    "source_index": 21,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "e70a62b0d422fedf04c15f6c43fd73a489dfb7178f0c60ae882a0e0a804a683e",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "meetings/minutes_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "canonical_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "superseded_record_id": "",
+            "recommended_text": "Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so we should draft them with that audience in mind.\n\nRecord the essentials:\n- the date, time, and place\n- who attended, and that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(incorporated, \"Because we are a Montana nonprofit corporation, Mont. Code Ann. \u00a7 35-2-906 requires us to\", \"Mont. Code Ann. \u00a7 35-2-906 applies to nonprofit corporations, and although we are not incorporated, following it is sound practice. It directs a corporation to\")} keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting (for example, by written consent), and a record of actions taken by board committees. *Permanent* means we never discard the minute book.\n\nThese records may be kept electronically, as long as they can be converted to written form within a reasonable time. The same section also calls for keeping minutes of member meetings, and records of actions members approved, for the past three years. They must be at our principal office or somewhere they can be retrieved within two business days.\n\nSection 35-2-906 does not set a deadline for making minutes available to members. Members' inspection rights come from other provisions and from our governing documents, so the board should confirm those terms. As a matter of good practice:\n- adopt a consistent format\n- label drafts clearly as unapproved\n- approve minutes at the next meeting so the record does not fall behind\n- file approved minutes and written-consent actions promptly in the permanent minute book",
+            "accepted_text": "Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so we should draft them with that audience in mind.\n\nRecord the essentials:\n- the date, time, and place\n- who attended, and that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the opinion. That is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.\n\n{ifThenElse(incorporated, \"Because we are a Montana nonprofit corporation, Mont. Code Ann. \u00a7 35-2-906 requires us to\", \"Mont. Code Ann. \u00a7 35-2-906 applies to nonprofit corporations, and although we are not incorporated, following it is sound practice. It directs a corporation to\")} keep three kinds of permanent records: minutes of all board and member meetings, a record of every action the board or members take without a meeting (for example, by written consent), and a record of actions taken by board committees. *Permanent* means we never discard the minute book.\n\nThese records may be kept electronically, as long as they can be converted to written form within a reasonable time. The same section also calls for keeping minutes of member meetings, and records of actions members approved, for the past three years. They must be at our principal office or somewhere they can be retrieved within two business days.\n\nSection 35-2-906 does not set a deadline for making minutes available to members. Members' inspection rights come from other provisions and from our governing documents, so the board should confirm those terms. As a matter of good practice:\n- adopt a consistent format\n- label drafts clearly as unapproved\n- approve minutes at the next meeting so the record does not fall behind\n- file approved minutes and written-consent actions promptly in the permanent minute book",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "minutes of the meeting",
+                    "keep minutes",
+                    "minutes shall be maintained",
+                    "record of the votes cast",
+                    "action taken by the board",
+                    "made available within a reasonable time",
+                    "written record of the proceedings",
+                    "minute book",
+                    "retained for a period of",
+                    "request for a copy of the minutes"
+                ],
+                "topic_description_reference": "Minutes recording and availability obligations"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Retention and location requirements come directly from the \u00a7 35-2-906 excerpt; availability guidance is framed as best practice because the excerpt does not cover inspection deadlines.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_83ea409ae452e402a511",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:44:32-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-429",
+                    "consulted_at": "2026-10-09T15:43:53-07:00",
+                    "source_index": 19,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "4142741504eb077b7126aabce9bd4e2d185287ad6f564e2ad1b6dffe6c8f527d",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "meetings/notice_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
+            "superseded_record_id": "",
+            "recommended_text": "Notice to directors starts with our {docs_abbrev}, because Montana law lets the articles and bylaws set their own notice rules. {ifThenElse(incorporated, \"Because we are incorporated, the Montana Nonprofit Corporation Act supplies the default rules when our documents are silent.\", \"The Montana Nonprofit Corporation Act governs incorporated associations, but its default rules are a sound baseline for us as well.\")}\n\nUnder Mont. Code Ann. \u00a7 35-2-429, unless the articles or bylaws provide otherwise:\n\n- Regular board meetings may be held without notice. These are meetings held on a schedule the board has already adopted.\n- Special meetings require at least 2 days' notice to each director of the date, time, and place. The statute does not require the notice to state the meeting's purpose.\n- The presiding officer, the president, or 20% of the directors then in office may call a board meeting and give notice of it.\n\nOur {docs_abbrev} may demand more, such as a longer notice period, a specific delivery method like mail or email, or a statement of purpose. Where they do, follow the stricter rule. A convenient method is not necessarily a sufficient one, and the deadline does not bend for scheduling pressure.\n\nIf a matter cannot wait the required notice period, directors may waive notice as Mont. Code Ann. \u00a7 35-2-430 permits. Record each waiver in the minutes.\n\nThe statute covers notice to directors, not owners. As best practice, we should keep owners informed by posting the regular meeting schedule and any special meetings on our website or community board. We should also follow any owner-notice provisions in our {docs_abbrev}.\n\nKeep proof. Retain a dated copy of each notice, along with a record of who sent it and how and when it was delivered. File it with the minutes. That record resolves most later challenges to a meeting's validity.",
+            "accepted_text": "Notice to directors starts with our {docs_abbrev}, because Montana law lets the articles and bylaws set their own notice rules. {ifThenElse(incorporated, \"Because we are incorporated, the Montana Nonprofit Corporation Act supplies the default rules when our documents are silent.\", \"The Montana Nonprofit Corporation Act governs incorporated associations, but its default rules are a sound baseline for us as well.\")}\n\nUnder Mont. Code Ann. \u00a7 35-2-429, unless the articles or bylaws provide otherwise:\n\n- Regular board meetings may be held without notice. These are meetings held on a schedule the board has already adopted.\n- Special meetings require at least 2 days' notice to each director of the date, time, and place. The statute does not require the notice to state the meeting's purpose.\n- The presiding officer, the president, or 20% of the directors then in office may call a board meeting and give notice of it.\n\nOur {docs_abbrev} may demand more, such as a longer notice period, a specific delivery method like mail or email, or a statement of purpose. Where they do, follow the stricter rule. A convenient method is not necessarily a sufficient one, and the deadline does not bend for scheduling pressure.\n\nIf a matter cannot wait the required notice period, directors may waive notice as Mont. Code Ann. \u00a7 35-2-430 permits. Record each waiver in the minutes.\n\nThe statute covers notice to directors, not owners. As best practice, we should keep owners informed by posting the regular meeting schedule and any special meetings on our website or community board. We should also follow any owner-notice provisions in our {docs_abbrev}.\n\nKeep proof. Retain a dated copy of each notice, along with a record of who sent it and how and when it was delivered. File it with the minutes. That record resolves most later challenges to a meeting's validity.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.75,
+            "ai_self_confidence_reason": "Director-notice rules come directly from the \u00a7 35-2-429 excerpt, but the waiver reference relies only on the excerpt's cross-reference to \u00a7 35-2-430, and the owner-notice guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_f28403effa58b61820b1",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T15:44:49-07:00",
+            "jurisdiction": "us/mt",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/virtual_meetings",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/virtual_meetings.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-427",
+                    "consulted_at": "2026-10-09T15:43:53-07:00",
+                    "source_index": 12,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "e0339336098351a94179054de18085f0d9aa03724d3d330bb12131805d81d1cf",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "meetings/virtual_meetings"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-525",
+                    "consulted_at": "2026-10-09T15:43:53-07:00",
+                    "source_index": 13,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "4b7ed7ff84eb761de9fd6e07984b23d5a46a9467f9839027e8bd9965808071ad",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "meetings/virtual_meetings"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-526",
+                    "consulted_at": "2026-10-09T15:43:53-07:00",
+                    "source_index": 14,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "0ac951eb303c98636e2a9be818a12e5b754144cd1e12b9e02fd6c09e5beb6afd",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "meetings/virtual_meetings"
+                    ]
+                },
+                {
+                    "citation": "Mont. Code Ann. \u00a7 35-2-550",
+                    "consulted_at": "2026-10-09T15:43:53-07:00",
+                    "source_index": 15,
+                    "url": "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2",
+                    "snapshot_hash": "55036285868e1934e4a5949f44f35224ce302c0d018164e09dcc68db884fa8b6",
+                    "notes": "Found by reading the whole document at www.hopb.co.",
+                    "topic_keys": [
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
+            "canonical_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
+            "superseded_record_id": "",
+            "recommended_text": "Montana law expressly allows our association to meet remotely. {ifThenElse(incorporated, \"Under Mont. Code Ann. \u00a7 35-2-525, a nonprofit homeowners' or unit owners' association may hold a meeting by remote means unless its articles of incorporation or bylaws provide otherwise. For board meetings, \u00a7 35-2-427 also lets directors participate through any means by which all participating directors can simultaneously hear each other. A director participating this way is considered present in person.\", \"Under Mont. Code Ann. \u00a7 35-2-550, an unincorporated homeowners' association may hold a meeting by remote means unless its bylaws or other governing documents adopted by the members provide otherwise.\")} \"Remote means\" includes telephone audio, teleconference, and videoconference. Before scheduling a virtual or hybrid meeting, confirm that nothing in our {docs_abbrev} or bylaws restricts the format.\n\nAs best practice, put the access details in the notice itself, alongside the agenda. Include the link or dial-in numbers and any instructions members need. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide in advance:\n\n- how participants will be identified\n- how quorum will be confirmed\n- how votes will be taken and recorded\n- how member comment will be managed\n- what happens if the connection fails mid-meeting\n\nMake sure our bylaws or a board resolution states that remote participants count toward quorum. Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nTwo cautions:\n\n- *Executive session* needs a channel members cannot access, so plan a separate, secure session.\n- *Recording* creates retention and privacy obligations, so decide deliberately whether to record rather than recording by default.",
+            "accepted_text": "Montana law expressly allows our association to meet remotely. {ifThenElse(incorporated, \"Under Mont. Code Ann. \u00a7 35-2-525, a nonprofit homeowners' or unit owners' association may hold a meeting by remote means unless its articles of incorporation or bylaws provide otherwise. For board meetings, \u00a7 35-2-427 also lets directors participate through any means by which all participating directors can simultaneously hear each other. A director participating this way is considered present in person.\", \"Under Mont. Code Ann. \u00a7 35-2-550, an unincorporated homeowners' association may hold a meeting by remote means unless its bylaws or other governing documents adopted by the members provide otherwise.\")} \"Remote means\" includes telephone audio, teleconference, and videoconference. Before scheduling a virtual or hybrid meeting, confirm that nothing in our {docs_abbrev} or bylaws restricts the format.\n\nAs best practice, put the access details in the notice itself, alongside the agenda. Include the link or dial-in numbers and any instructions members need. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide in advance:\n\n- how participants will be identified\n- how quorum will be confirmed\n- how votes will be taken and recorded\n- how member comment will be managed\n- what happens if the connection fails mid-meeting\n\nMake sure our bylaws or a board resolution states that remote participants count toward quorum. Assign someone other than the chair to monitor the electronic channel so that no one is overlooked.\n\nTwo cautions:\n\n- *Executive session* needs a channel members cannot access, so plan a separate, secure session.\n- *Recording* creates retention and privacy obligations, so decide deliberately whether to record rather than recording by default.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "without a physical location",
+                    "deemed present in person",
+                    "electronic means",
+                    "telephonically",
+                    "video conference",
+                    "remote participation",
+                    "concurrently hear one another",
+                    "hybrid meeting",
+                    "designated electronic platform",
+                    "reasonable measures to verify identification",
+                    "opportunity to participate and to vote"
+                ],
+                "topic_description_reference": "Authority and considerations for virtual and hybrid meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "The authority statements track the supplied Montana excerpts closely, while the notice, mechanics, quorum, and caution items are framed as best practice and the incorporated variable is assumed available.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T15:44:50-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T15:44:50-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
         {
             "record_id": "chk_c2964a192cf4cdc7a8f6",
             "record_stage": "synthesis",
@@ -532,7 +1565,7 @@
             }
         }
     ],
-    "updated_at": "2026-10-02T20:35:14-07:00",
-    "sources_fingerprint": "3ac348de3eb123112d811f91cb139e50d5384db0f7a91c8975cff3be78107280",
-    "evidence_fingerprint": "8db30d6b3bf4fd31b3438d3709e093453bd3b87a8b81c286c1cd3284b3c27102"
+    "updated_at": "2026-10-09T15:44:49-07:00",
+    "sources_fingerprint": "62df85dec7d82baceaa2420ca1b8e9d32f974f2b9cfc443513be7a902d548c66",
+    "evidence_fingerprint": "ee133d82723361c15ab03a7d4c8a696582df59504ca1d276664c842725bde1c2"
 }

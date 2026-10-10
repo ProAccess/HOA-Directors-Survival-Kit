@@ -1,0 +1,5 @@
+Mont. Code Ann. § 35-2-416 requires each director, including when serving on a committee, to act in good faith, with the care an ordinarily prudent person in a similar position would exercise under similar circumstances, and in a manner the director reasonably believes is in our association's best interests. {ifThenElse(incorporated, "", "Because we are not incorporated, the statute may not bind us directly, but it remains the right benchmark.")}
+
+In practice, that means reading materials before meetings, asking questions, understanding our budget and reserves, and attending consistently.
+
+The standard does not demand expertise. Directors may rely on information and financial data from three sources: officers or employees they reasonably believe competent; attorneys, accountants, or other experts within their professional field; and board committees that merit confidence. That reliance does not count as good faith if the director knows something that makes it unwarranted. A director who meets this standard is not liable for actions taken or not taken as a director.

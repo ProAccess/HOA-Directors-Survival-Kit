@@ -1,17 +1,17 @@
 {
-    "run_id": "run_91d7ff0d6c60fef4",
-    "checked_at": "2026-10-06T22:19:39-07:00",
+    "run_id": "run_747d3809eca52d17",
+    "checked_at": "2026-10-09T17:40:00-07:00",
     "jurisdiction": "us/ny",
     "level": "system",
     "category": "all",
     "topic_key": "",
     "source_index": null,
     "context_key": "",
-    "record_count": 140,
-    "completed_count": 35,
+    "record_count": 145,
+    "completed_count": 5,
     "total_count": 35,
     "status": "completed",
-    "run_mode": "evidence_only",
+    "run_mode": "synthesis_only",
     "records": [
         {
             "record_id": "chk_4986cb507a49521f713d",
@@ -9252,9 +9252,412 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_6fbcff35be5b562e1bd7",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T17:40:18-07:00",
+            "jurisdiction": "us/ny",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/inspector",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/inspector.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 610",
+                    "consulted_at": "2026-10-09T17:40:00-07:00",
+                    "source_index": 4,
+                    "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_610",
+                    "snapshot_hash": "f22fd8fdfee8730a66bd9b7af821f821367fe9afe487d5011aa20fc6e1096894",
+                    "notes": "Found from the contents list at newyork.public.law, then the section's own page.",
+                    "topic_keys": [
+                        "election/inspector"
+                    ]
+                }
+            ],
+            "previous_text": "Someone impartial must run the election. Depending on our documents and state law the role may be called an inspector of elections, an election committee, or an administrator, but the function is the same: take custody of ballots, verify eligibility, resolve routine challenges, supervise the count, and report the result.\n\nIndependence is the point. The inspector should not be a candidate, a director standing for election, or a person under the direct control of one, and in several states those exclusions are statutory. Our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate depending on the size and temperature of the election.\n\nDefine the duties in writing before appointment: who holds the ballots and where, how challenges are decided, who may observe the count, how a tie is resolved, and how results are certified and retained.\n\nConfirm the current requirements in {state} for who may serve, what the inspector must do, and how long ballots and related records must be kept. Where our {docs_abbrev} is stricter than the statute, follow our documents.",
+            "canonical_text": "Someone impartial must run the election. Depending on our documents and state law the role may be called an inspector of elections, an election committee, or an administrator, but the function is the same: take custody of ballots, verify eligibility, resolve routine challenges, supervise the count, and report the result.\n\nIndependence is the point. The inspector should not be a candidate, a director standing for election, or a person under the direct control of one, and in several states those exclusions are statutory. Our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate depending on the size and temperature of the election.\n\nDefine the duties in writing before appointment: who holds the ballots and where, how challenges are decided, who may observe the count, how a tie is resolved, and how results are certified and retained.\n\nConfirm the current requirements in {state} for who may serve, what the inspector must do, and how long ballots and related records must be kept. Where our {docs_abbrev} is stricter than the statute, follow our documents.",
+            "superseded_record_id": "",
+            "recommended_text": "Someone impartial must run the election. Depending on our documents and state law, the role may be called an inspector of elections, an election committee, or an administrator. The function is the same: take custody of ballots, verify eligibility, resolve routine challenges, supervise the count, and report the result.\n\nIndependence is the point. As a matter of best practice, the inspector should not be a candidate, a director standing for election, or a person under the direct control of one. Our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate, depending on the size and temperature of the election.\n\nDefine the duties in writing before appointment:\n- who holds the ballots and where\n- how challenges are decided\n- who may observe the count\n- how a tie is resolved\n- how results are certified and retained\n\n{ifThenElse(incorporated, \"Because we are incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 610 likely applies to our elections. It addresses how inspectors are selected for members' meetings and what they must do. Before each election, confirm its current requirements for who appoints the inspector, who may serve, and what the inspector must do.\", \"Because we are not incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 610 may not apply to us directly. That section addresses how inspectors are selected for members' meetings of not-for-profit corporations and what they must do. It remains a sound model for appointing our inspector and defining the role.\")}\n\nAlso confirm how long ballots and related records must be kept in {state}. Where our {docs_abbrev} is stricter than the applicable law, follow our documents.",
+            "accepted_text": "Someone impartial must run the election. Depending on our documents and state law, the role may be called an inspector of elections, an election committee, or an administrator. The function is the same: take custody of ballots, verify eligibility, resolve routine challenges, supervise the count, and report the result.\n\nIndependence is the point. As a matter of best practice, the inspector should not be a candidate, a director standing for election, or a person under the direct control of one. Our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate, depending on the size and temperature of the election.\n\nDefine the duties in writing before appointment:\n- who holds the ballots and where\n- how challenges are decided\n- who may observe the count\n- how a tie is resolved\n- how results are certified and retained\n\n{ifThenElse(incorporated, \"Because we are incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 610 likely applies to our elections. It addresses how inspectors are selected for members' meetings and what they must do. Before each election, confirm its current requirements for who appoints the inspector, who may serve, and what the inspector must do.\", \"Because we are not incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 610 may not apply to us directly. That section addresses how inspectors are selected for members' meetings of not-for-profit corporations and what they must do. It remains a sound model for appointing our inspector and defining the role.\")}\n\nAlso confirm how long ballots and related records must be kept in {state}. Where our {docs_abbrev} is stricter than the applicable law, follow our documents.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "duties of the inspector",
+                    "sign the certification of results",
+                    "custody of the ballots",
+                    "verify eligibility to vote",
+                    "impartial third party",
+                    "retention of election materials",
+                    "count and tabulate",
+                    "inspector of elections",
+                    "independent third party",
+                    "neutral third party"
+                ],
+                "topic_description_reference": "Inspector of elections role, qualifications, duties"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.35,
+            "ai_self_confidence": 0.35,
+            "ai_self_confidence_reason": "The supplied excerpt contained only the section title of \u00a7 610 and no statutory text, so the specific requirements could not be verified.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T17:41:20-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T17:41:20-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_82db4d10ca5b93225b80",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T17:40:34-07:00",
+            "jurisdiction": "us/ny",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/timeline",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/timeline.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 605 (Notice of meeting of members)",
+                    "consulted_at": "2026-10-09T17:40:00-07:00",
+                    "source_index": 0,
+                    "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_605",
+                    "snapshot_hash": "e1c5022f6651aae30c0c9f18a008801fddfff7437b207b46cef0e708f123e5e3",
+                    "notes": "New York has no statute with a dedicated HOA election timeline. That means no first and second election notices, no candidate nomination period, and no ballot-return deadline. For an HOA incorporated under the N-PCL, \u00a7 605 is the general notice rule for member meetings, including annual meetings where directors are elected. Notice must state the place, date and hour. Under the Justia text, notice given personally, by first-class mail, fax or email must go out not less than 10 nor more than 50 days before the meeting. Notice sent by any other class of mail must go out not less than 30 nor more than 60 days before. The nysenate.gov search snippet was truncated, so I read the 10\u201350 and 30\u201360 day periods on the Justia pages (2014, 2019 and 2022 editions), not on the official page. Other timing and nomination procedures, such as ballot deadlines and candidate lists, come from the corporation's bylaws. N-PCL \u00a7 611 (record date) and \u00a7 610 (inspectors of election) also bear on election preparation. Condominiums (Real Property Law Art. 9-B) and cooperatives (Business Corporation Law) are governed by different statutes, which I did not retrieve.",
+                    "topic_keys": [
+                        "election/timeline"
+                    ]
+                }
+            ],
+            "previous_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "canonical_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date \u2014 ours is held in {month_annual_meeting} \u2014 and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSeveral dates are fixed by law or by our own documents rather than by convenience: the notice window for the meeting, the minimum interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, the state nonprofit corporation act also sets minimum and maximum notice periods for member meetings, and those run alongside \u2014 not instead of \u2014 the requirements in our \" + docs_abbrev + \" and bylaws. \")}Where the governing documents and the statute differ, follow the more demanding requirement.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a missed statutory deadline generally cannot be cured after the fact. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person \u2014 a director, the manager, or an independent inspector of election \u2014 so no task sits unowned, and document completion dates as you go.\n\nConfirm the current election notice and timing requirements applicable in {state_abbr} each cycle, since statutes and adopted amendments change. Then keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "superseded_record_id": "",
+            "recommended_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSome dates are set by law or by our own documents, not by convenience. These include the window for giving notice of the meeting, any minimum interval between ballot distribution and the return deadline, and any advance notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 605 also governs notice of member meetings. Its requirements apply in addition to those in our \" + docs_abbrev + \" and bylaws, not in place of them. \")}When more than one source sets a deadline for the same step, the safe practice is to meet the most demanding one.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days that a tight schedule does not have. A missed notice deadline can force us to postpone the meeting and start the process over. Set internal working deadlines several days ahead of each required deadline. Confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as you go.\n\nEach cycle, confirm the current election notice and timing requirements that apply in {state_abbr}, since statutes and our own amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "accepted_text": "Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.\n\nSome dates are set by law or by our own documents, not by convenience. These include the window for giving notice of the meeting, any minimum interval between ballot distribution and the return deadline, and any advance notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, \"Because \" + assn_name + \" is incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 605 also governs notice of member meetings. Its requirements apply in addition to those in our \" + docs_abbrev + \" and bylaws, not in place of them. \")}When more than one source sets a deadline for the same step, the safe practice is to meet the most demanding one.\n\nBuild in margin. Mail delivery, printing errors, and address corrections routinely consume days that a tight schedule does not have. A missed notice deadline can force us to postpone the meeting and start the process over. Set internal working deadlines several days ahead of each required deadline. Confirm the membership list and mailing addresses before ballots are printed.\n\nAssign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as you go.\n\nEach cycle, confirm the current election notice and timing requirements that apply in {state_abbr}, since statutes and our own amendments change. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "first notice of election",
+                    "second notice of election",
+                    "not less than thirty days prior",
+                    "candidate nomination period",
+                    "date time and place of the election",
+                    "deadline for receipt of ballots",
+                    "list of candidates delivered to members",
+                    "notice of election",
+                    "days before the election"
+                ],
+                "topic_description_reference": "Required election notice and preparation timeline"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.4,
+            "ai_self_confidence": 0.4,
+            "ai_self_confidence_reason": "The supplied excerpt contained only website boilerplate and none of \u00a7 605's text, so the statutory reference rests on the section title alone.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T17:41:20-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T17:41:20-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_ff29b22cce980aea4ace",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T17:40:51-07:00",
+            "jurisdiction": "us/ny",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "fiduciary/liability_exposure",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/fiduciary/liability_exposure.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 726 (Insurance for indemnification of directors and officers)",
+                    "consulted_at": "2026-10-09T17:40:34-07:00",
+                    "source_index": 1,
+                    "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_726",
+                    "snapshot_hash": "6fec60b6eb696d1cd2592f74d20916f65002be2e1545829489caa4cb6a311814",
+                    "notes": "Section 726 lets a not-for-profit corporation buy and maintain D&O insurance. That insurance can cover the corporation's indemnification obligations, directors and officers where the corporation may indemnify them, and (with a retention amount and co-insurance) cases where it may not. It also requires the corporation to mail members a statement about the insurance. This covers only the D&O insurance part of the topic. New York has no HOA-specific statute on director liability, so \u00a7 726 applies only if the HOA is incorporated under the N-PCL. The personal-liability side sits in N-PCL \u00a7\u00a7 719, 720 and 720-a. Search results describe \u00a7 720-a as limiting liability for unpaid directors and officers of 501(c)(3) organizations, mainly against third-party claims. Many HOAs would not qualify, and I did not retrieve the official \u00a7 720-a text. The nysenate.gov page appeared in search results with the \u00a7 726 text. The alternate URLs show the same section text.",
+                    "topic_keys": [
+                        "fiduciary/liability_exposure"
+                    ]
+                }
+            ],
+            "previous_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
+            "canonical_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.\n\nMost states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.\n\nExposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nConcrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.",
+            "superseded_record_id": "",
+            "recommended_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is part of the job.\n\nMany states shield unpaid association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Some states condition that shield on the association carrying directors-and-officers (D&O) liability insurance.\n\nIn New York, Not-for-Profit Corporation Law \u00a7 726 governs a corporation's purchase of insurance to indemnify (reimburse) its directors and officers. {ifThenElse(incorporated, \"We should confirm with counsel how \u00a7 726 applies to our corporation and our policy.\", \"Because we are not incorporated, we should confirm with counsel whether \u00a7 726 applies to us at all.\")}\n\nExposure rarely comes from an honest judgment call. It comes from:\n- acting outside our authority\n- ignoring our {docs_abbrev} or a statute\n- deciding a matter under an undisclosed conflict\n- failing to address a known safety hazard\n- letting insurance lapse\n- enforcing rules selectively\n\nFair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nTo protect ourselves, we should:\n- Confirm each year that our D&O policy is in force, and review its exclusions. Construction-defect claims, discrimination claims, and claims made after coverage ends are commonly excluded.\n- Review the indemnification provisions in our {ifThen(incorporated, \"certificate of incorporation and \")}bylaws.\n- Disclose conflicts and step aside from those decisions.\n- Document the basis for consequential decisions.\n- Confirm the volunteer-immunity and insurance requirements that apply in {state_abbr}.\n- Involve counsel before decisions involving litigation, employment, or major construction.",
+            "accepted_text": "Volunteer directors are generally well protected, and understanding the conditions of that protection is part of the job.\n\nMany states shield unpaid association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Some states condition that shield on the association carrying directors-and-officers (D&O) liability insurance.\n\nIn New York, Not-for-Profit Corporation Law \u00a7 726 governs a corporation's purchase of insurance to indemnify (reimburse) its directors and officers. {ifThenElse(incorporated, \"We should confirm with counsel how \u00a7 726 applies to our corporation and our policy.\", \"Because we are not incorporated, we should confirm with counsel whether \u00a7 726 applies to us at all.\")}\n\nExposure rarely comes from an honest judgment call. It comes from:\n- acting outside our authority\n- ignoring our {docs_abbrev} or a statute\n- deciding a matter under an undisclosed conflict\n- failing to address a known safety hazard\n- letting insurance lapse\n- enforcing rules selectively\n\nFair-housing and discrimination claims and mishandled member records are also recurring sources.\n\nTo protect ourselves, we should:\n- Confirm each year that our D&O policy is in force, and review its exclusions. Construction-defect claims, discrimination claims, and claims made after coverage ends are commonly excluded.\n- Review the indemnification provisions in our {ifThen(incorporated, \"certificate of incorporation and \")}bylaws.\n- Disclose conflicts and step aside from those decisions.\n- Document the basis for consequential decisions.\n- Confirm the volunteer-immunity and insurance requirements that apply in {state_abbr}.\n- Involve counsel before decisions involving litigation, employment, or major construction.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 250,
+                "search_terms_reference": [
+                    "personal liability of directors",
+                    "indemnification",
+                    "volunteer immunity",
+                    "limitation of liability",
+                    "directors and officers insurance",
+                    "not personally liable",
+                    "immunity from civil liability",
+                    "indemnify and hold harmless"
+                ],
+                "topic_description_reference": "Personal liability risks and D&O insurance context"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.3,
+            "ai_self_confidence_reason": "The supplied excerpt contained only website boilerplate and none of \u00a7 726's text, so the New York references rely on general knowledge and are hedged toward counsel review.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T17:41:20-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T17:41:20-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_8c0f1e8b0b54e62fee15",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T17:41:09-07:00",
+            "jurisdiction": "us/ny",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/minutes_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/minutes_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "N.Y. Not-for-Profit Corporation Law \u00a7 621(a)-(b) (Books and records; right of inspection; prima facie evidence)",
+                    "consulted_at": "2026-10-09T17:40:51-07:00",
+                    "source_index": 2,
+                    "url": "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_621",
+                    "snapshot_hash": "126e475690578dacbc93b2d5af4a6a562d36160620e707686de443f054b94e0e",
+                    "notes": "Subdivision (a) requires every not-for-profit corporation to keep minutes of the proceedings of its members, board and executive committee at its office. The minutes may be kept in written form or in a form that can be converted to written form within a reasonable time. Subdivision (b) lets a member of record for at least six months examine the minutes of member proceedings and make extracts. The demand must be in writing, with at least five days' notice. The page I retrieved at nysenate.gov showed only subdivision (a). I took the text of (b) from the Justia copy. The Attorney General's HOA guidance says most HOAs are incorporated under this law. The section therefore applies to HOAs only if they are N-PCL corporations. The statutory inspection right covers member-meeting minutes, not board minutes. It sets no deadline for producing copies and no retention period. Condominiums and cooperatives are governed separately (Real Property Law Art. 9-B for condominiums, Business Corporation Law \u00a7 624 for cooperative corporations), and I did not retrieve those provisions.",
+                    "topic_keys": [
+                        "meetings/minutes_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "canonical_text": "Minutes are the association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.\n\nRecord the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on \u2014 the bid, the study, the opinion \u2014 because that is what later demonstrates diligence.\n\nLeave out the transcript. Minutes are not a record of who said what, and verbatim accounts of debate invite disputes over accuracy while exposing candid discussion. Never record executive session content, attorney-client advice, or member personal and financial details in open-meeting minutes.\n\nMost states require that minutes be made available to members within a defined period after the meeting, sometimes in draft form before approval. Confirm the availability deadline and permitted redactions in {state}, adopt a consistent format, and approve minutes promptly so the record does not fall behind.",
+            "superseded_record_id": "",
+            "recommended_text": "Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so we draft them with that audience in mind.\n\n{ifThenElse(incorporated, \"Because we are incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 621 governs our books and records. It requires us to keep minutes of meetings of our members, board, and executive committee and gives members the right to inspect them on written demand. It also treats our minutes as prima facie evidence, meaning they are presumed accurate unless someone proves otherwise. That presumption is a strong reason to keep them carefully.\", \"N.Y. Not-for-Profit Corporation Law \u00a7 621 governs the minutes and member inspection rights of incorporated associations. Although we are not incorporated, following its approach is sound practice: keep minutes of every member, board, and committee meeting and let members inspect them on request.\")}\n\nRecord the essentials:\n- the date, time, and place\n- who attended, and that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note what the board relied on, such as the bid, the study, or the professional opinion. That record is what later demonstrates diligence.\n\nLeave out the transcript. Minutes record actions, not who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion.\n\nBecause members can inspect our minutes, never record executive session content, attorney-client advice, or members' personal or financial details in open-meeting minutes.\n\nAs best practice, we:\n- adopt a consistent format\n- approve minutes at the next meeting so the record does not fall behind\n- keep approved minutes permanently in a single minute book\n- respond promptly to member requests to inspect or copy them",
+            "accepted_text": "Minutes are our association's official record of what the board decided. In a dispute, they are often the only evidence of how a decision was made, so we draft them with that audience in mind.\n\n{ifThenElse(incorporated, \"Because we are incorporated, N.Y. Not-for-Profit Corporation Law \u00a7 621 governs our books and records. It requires us to keep minutes of meetings of our members, board, and executive committee and gives members the right to inspect them on written demand. It also treats our minutes as prima facie evidence, meaning they are presumed accurate unless someone proves otherwise. That presumption is a strong reason to keep them carefully.\", \"N.Y. Not-for-Profit Corporation Law \u00a7 621 governs the minutes and member inspection rights of incorporated associations. Although we are not incorporated, following its approach is sound practice: keep minutes of every member, board, and committee meeting and let members inspect them on request.\")}\n\nRecord the essentials:\n- the date, time, and place\n- who attended, and that a quorum was present\n- each motion, who moved and seconded it if our documents require that detail, and the vote\n- that an executive session occurred, with the general nature of the matter\n\nFor consequential decisions, briefly note what the board relied on, such as the bid, the study, or the professional opinion. That record is what later demonstrates diligence.\n\nLeave out the transcript. Minutes record actions, not who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion.\n\nBecause members can inspect our minutes, never record executive session content, attorney-client advice, or members' personal or financial details in open-meeting minutes.\n\nAs best practice, we:\n- adopt a consistent format\n- approve minutes at the next meeting so the record does not fall behind\n- keep approved minutes permanently in a single minute book\n- respond promptly to member requests to inspect or copy them",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "minutes of the meeting",
+                    "keep minutes",
+                    "minutes shall be maintained",
+                    "record of the votes cast",
+                    "action taken by the board",
+                    "made available within a reasonable time",
+                    "written record of the proceedings",
+                    "minute book",
+                    "retained for a period of",
+                    "request for a copy of the minutes"
+                ],
+                "topic_description_reference": "Minutes recording and availability obligations"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.4,
+            "ai_self_confidence": 0.4,
+            "ai_self_confidence_reason": "The supplied excerpt contained only website boilerplate and the section title, so the details of \u00a7 621's minutes and inspection requirements rest on general knowledge.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T17:41:20-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T17:41:20-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_0dac178417cf3fa95712",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T17:41:19-07:00",
+            "jurisdiction": "us/ny",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "reserves/disclosures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/reserves/disclosures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "13 NYCRR \u00a7 20.3(z) (Condominium offering plans: Format and content, reserve fund and/or working capital fund disclosure)",
+                    "consulted_at": "2026-10-09T17:41:09-07:00",
+                    "source_index": 3,
+                    "url": "https://www.law.cornell.edu/regulations/new-york/13-NYCRR-20.3",
+                    "snapshot_hash": "acc596d62afa46692d5669a606bd11ac381d76351f39580309cb01f5317dbc00",
+                    "notes": "This is the closest authority I found. It requires a sponsor's condominium offering plan to state whether there are reserve or working-capital funds. If there are, the plan must give the amount, who contributes, any restrictions on use, and when the funds become available. It must also discuss whether the reserve will cover capital items likely to be needed in the first five years, and state that the Department of Law has not passed on the fund's adequacy. It covers only initial sponsor offerings, not resales or ongoing disclosure to members. The retrieved pages did not show a general New York statute requiring a reserve-study or reserve-balance disclosure to members or resale buyers. Related rules: 13 NYCRR 23.3(ac) for condominium conversions, 13 NYCRR 18.3(y) and 21.3(t) for cooperatives, and the NYC Reserve Fund Law (Admin. Code 26-701 et seq.), which applies to NYC conversions. I did not retrieve RPL Art. 9-B \u00a7 339-mm, which concerns reserve funds only for certain affordable-housing conversions. The AG PDF is on a zh.ag.ny.gov subdomain, which appears to mirror the AG's regulatory documents. The Cornell LII page reproduces the same section.",
+                    "topic_keys": [
+                        "reserves/disclosures"
+                    ]
+                }
+            ],
+            "previous_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "canonical_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "superseded_record_id": "",
+            "recommended_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "accepted_text": "Reserve disclosure lets members and prospective buyers judge whether we are funding the replacement of what we are obligated to maintain. A useful disclosure identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.\n\nDisclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.\n\nReconcile before distributing. The reserve study, the budget, the actual reserve account balances, and the resale package should agree, because members and buyers compare them and inconsistencies invite challenge.\n\nDisclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it. Confirm the required contents and timing in {state} and any additional requirements in our {docs_abbrev}.",
+            "adaptive_topic_parameters": {
+                "search_terms_reference": [
+                    "public offering statement reserve information",
+                    "resale package statement of reserves",
+                    "statement of the balance of reserve accounts",
+                    "estimated current replacement cost of components",
+                    "budget summary delivered to unit owners",
+                    "disclosure of deferred maintenance",
+                    "notice that reserves are not funded",
+                    "certificate of assessments and reserve balances",
+                    "reserve disclosure",
+                    "summary of the reserve study"
+                ],
+                "topic_description_reference": "Reserve disclosure to members and prospective buyers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.4,
+            "ai_self_confidence": 0.4,
+            "ai_self_confidence_reason": "The supplied excerpt shows \u00a7 20.3(s) and (t), not the cited (z) reserve provision, so the text stays best-practice guidance without excerpt support.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T17:41:20-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T17:41:20-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-10-06T22:19:40-07:00",
-    "sources_fingerprint": "ef5bb3a8065eced3fac2187e54dc6797498c524cd396a1578712295b7d4afbb2",
-    "evidence_fingerprint": "68c463f5eca83f87e2416978ba0c5c5e34fd2b4e6b6f3dc498ea097982c7dbc9"
+    "updated_at": "2026-10-09T17:41:19-07:00",
+    "sources_fingerprint": "999daad089a619d052c666ce81e18bf306d7fcd20703697df4c23983d63ff003",
+    "evidence_fingerprint": "3c29d20c539c97f606c17b4e7cfb395607d15a2f464bc94786452c3fa236027b"
 }

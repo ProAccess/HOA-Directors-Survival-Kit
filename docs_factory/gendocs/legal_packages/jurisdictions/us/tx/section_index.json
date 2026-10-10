@@ -6316,7 +6316,7 @@
         },
         "https://texas.public.law/statutes/tex._prop._code_title_11_chapter_209": {
             "kind": "contents",
-            "designation": "Tex. Prop. Code",
+            "designation": "",
             "read_at": "2026-10-06T22:50:09-07:00",
             "contents": {
                 "209.001": {
@@ -8117,61 +8117,11 @@
                     ]
                 }
             },
-            "sections": {
-                "209.002": {
-                    "heading": "§ 209.002. Definitions's source at texas​.gov Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal ",
-                    "text_hash": "f9989ff82154baaad1dab0f7f6d20424df73a3fb",
-                    "words": 252,
-                    "first_seen": "2026-10-06T20:10:01-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-06T20:10:01-07:00"
-                    }
-                }
-            }
+            "sections": []
         },
         "https://texas.public.law/statutes/tex._prop._code_title_7_chapter_82": {
             "kind": "contents",
-            "designation": "Tex. Prop. Code",
+            "designation": "",
             "read_at": "2026-10-06T20:10:13-07:00",
             "contents": {
                 "82.001": {
@@ -11044,208 +10994,11 @@
                     ]
                 }
             },
-            "sections": {
-                "82.003": {
-                    "heading": "§ 82.003. Definitions's source at texas​.gov Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Legal H",
-                    "text_hash": "b0d7155392286da6b6ec85512a9904f23e53a7d9",
-                    "words": 252,
-                    "first_seen": "2026-10-06T20:10:13-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-06T20:10:13-07:00"
-                    }
-                },
-                "82.101": {
-                    "heading": "§ 82.101. Org. of Unit Owners' Ass’n's source at texas​.gov Stay Connected Join thousands of people who receive monthly site updates. Subscr",
-                    "text_hash": "2dc5cafd43ffd64b9ffdef4514e1f75fe543218d",
-                    "words": 261,
-                    "first_seen": "2026-10-06T20:10:13-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-06T20:10:15-07:00"
-                    }
-                },
-                "82.112": {
-                    "heading": "§ 82.112. Assessments for Common Expenses's source at texas​.gov Stay Connected Join thousands of people who receive monthly site updates. S",
-                    "text_hash": "3da5949f9787f8c01bde6df7ca084cdaed185591",
-                    "words": 258,
-                    "first_seen": "2026-10-06T20:10:13-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-06T20:10:18-07:00"
-                    }
-                },
-                "82.115": {
-                    "heading": "§ 82.115. Ass’n as Trustee's source at texas​.gov Stay Connected Join thousands of people who receive monthly site updates. Subscribe Get Le",
-                    "text_hash": "7e8bf56f23a9c3a4467193cd2709fd8763846c12",
-                    "words": 257,
-                    "first_seen": "2026-10-06T20:10:13-07:00",
-                    "examined": [
-                        "architectural/appeal_rights",
-                        "architectural/approval_authority",
-                        "architectural/decision_timeline",
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures",
-                        "assessments/special_assessment_procedures",
-                        "corp_structure/entity_type",
-                        "corp_structure/governing_hierarchy",
-                        "corp_structure/quasi_government",
-                        "disclosures/general_disclosures",
-                        "disclosures/resale_disclosure",
-                        "election/ballot_requirements",
-                        "election/candidate_eligibility",
-                        "election/inspector",
-                        "election/quorum",
-                        "election/timeline",
-                        "enforcement/adrs",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule",
-                        "enforcement/idrs",
-                        "fiduciary/business_judgment",
-                        "fiduciary/due_diligence",
-                        "fiduciary/duty_of_loyalty",
-                        "fiduciary/liability_exposure",
-                        "fiduciary/standard_of_care",
-                        "meetings/executive_session",
-                        "meetings/member_participation",
-                        "meetings/minutes_requirement",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings",
-                        "reserves/disclosures",
-                        "reserves/funding_standard",
-                        "reserves/study_requirement",
-                        "rules/amendment_procedures",
-                        "rules/enforcement_consistency"
-                    ],
-                    "topics": [],
-                    "page": {
-                        "contains": true,
-                        "reason": "",
-                        "checked_at": "2026-10-06T20:10:20-07:00"
-                    }
-                }
-            }
+            "sections": []
         },
         "https://texas.public.law/statutes/tex._prop._code_section_81.204": {
             "kind": "contents",
-            "designation": "Tex. Prop. Code",
+            "designation": "",
             "read_at": "2026-10-06T20:10:26-07:00",
             "contents": {
                 "81.001S": {
@@ -12357,21 +12110,7 @@
                     "candidates": []
                 }
             },
-            "sections": {
-                "81.201A": {
-                    "heading": "uthority of Council of Owners",
-                    "text_hash": "99d9df096900549fda2efa551e53d6e9554040c2",
-                    "words": 5,
-                    "first_seen": "2026-10-06T20:10:26-07:00",
-                    "examined": [],
-                    "topics": [],
-                    "page": {
-                        "contains": false,
-                        "reason": "The cited section does not appear on this page as a locatable section heading.",
-                        "checked_at": "2026-10-06T20:10:26-07:00"
-                    }
-                }
-            }
+            "sections": []
         }
     }
 }

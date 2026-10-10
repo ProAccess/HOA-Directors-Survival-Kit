@@ -7639,7 +7639,8 @@ function extractCitedSectionTokens(string $citation): array
     // AL "10A-3-2.41"), so each dot/hyphen-delimited segment allows one trailing letter.
     // Without it the leading segment is skipped and only the tail ("3-102") is captured,
     // which then anchors to the wrong section — or to nothing at all — on the source page.
-    if (!preg_match_all('/\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/', $citation, $m, PREG_PATTERN_ORDER | PREG_OFFSET_CAPTURE)) {
+    // "§ 339-f" (New York) is a section whose number ends in a lettered suffix; only after a section sign or "Section", so "Title 13-B" stays a title.
+    if (!preg_match_all('/(?:§+\s*|\bSection\s+|\b(?:to|through|thru|and)\s+(?:§+\s*)?)\K\d{1,4}-[A-Za-z]{1,3}\b|\b\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+\b|\b\d{3,6}[A-Za-z]?\b/u', $citation, $m, PREG_PATTERN_ORDER | PREG_OFFSET_CAPTURE)) {
         return [];
     }
 
@@ -8594,6 +8595,30 @@ function extractPdfTextWithGhostscript(string $pdfBytes): string
  * @return array{ok:bool,status:int,content_type:string,html:string,text:string}
  */
 /**
+ * The statute text of a public.law section page, headed as a citation reads ("§ 717. Duty of directors..."), or ''.
+ * The page prints the code and section number, then the title, then the text, and ends it at "Source:".
+ */
+function publicLawSectionBlock(string $host, string $text): string
+{
+    if (!preg_match('/(?:^|\.)public\.law$/i', $host)) return '';
+    $lines = array_map('trim', explode("\n", $text));
+    foreach ($lines as $i => $line) {
+        if ($i > 150) return '';
+        if (!preg_match('/\bSection\s+(\d[\w.\-\x{2010}\x{2011}]*)$/u', $line, $m) || !isset($lines[$i + 1])) continue;
+        $title = $lines[$i + 1];
+        $body = [];
+        for ($k = $i + 2; $k < count($lines); $k++) {
+            if (preg_match('/^Source:?$/i', $lines[$k])) break;
+            if ($lines[$k] !== '') $body[] = $lines[$k];
+        }
+        $text = implode("\n", $body);
+        if ($title === '' || strlen($text) < 40 || $k >= count($lines)) return '';
+        return '§ ' . str_replace(["\u{2010}", "\u{2011}"], '-', $m[1]) . '. ' . $title . "\n" . $text;
+    }
+    return '';
+}
+
+/**
  * Whether the last fetch of $url failed certificate verification even after chain repair.
  *
  * Kept apart from ordinary fetch failures because it is permanent until the site's operator
@@ -8703,6 +8728,11 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
     $text = (string)preg_replace('/\s*\n\s*/', "\n", $text);
     $text = trim($text);
 
+    // public.law prints a section's text under an unnumbered title and puts the numbered heading in a sidebar, so the
+    // heading-anchored excerpt read the sidebar. Read the statute block itself, headed as a citation reads.
+    $block = publicLawSectionBlock((string)(parse_url($url, PHP_URL_HOST) ?: ''), $text);
+    if ($block !== '') return ['ok' => true, 'status' => $status, 'content_type' => $contentType, 'html' => '', 'text' => $block];
+
     return ['ok' => $text !== '', 'status' => $status, 'content_type' => $contentType, 'html' => $html, 'text' => $text];
 }
 
@@ -8724,6 +8754,8 @@ function fetchUrlDocument(string $url, int $timeoutSecs = 0): array
 function citedSectionHeadingRegex(string $token, bool $lineAnchored, string $jKey = ''): string
 {
     $escaped = preg_quote($token, '/');
+    // New York cites "339-f" where its pages print "339-F".
+    if (preg_match('/^\d+-[A-Za-z]+$/', $token)) $escaped = '(?i:' . $escaped . ')';
     $prefix = $lineAnchored ? '(?:^|\n)' : '^';
     // Pure ASCII, no /u modifier: callers rely on byte offsets, and a /u pattern fails
     // to match anywhere in a subject containing any invalid UTF-8 byte.

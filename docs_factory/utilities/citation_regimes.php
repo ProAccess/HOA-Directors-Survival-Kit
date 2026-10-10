@@ -140,7 +140,7 @@ function citationSectionSignature(string $citation, string $jKey = ''): array
     $clean = citationStripNonSectionNumbers($citation, $jKey);
 
     if (!preg_match_all(
-        '/\b(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)\b((?:\s*\([0-9a-zA-Z]{1,4}\))*)/',
+        '/(?:(?:§+\s*|\bSection\s+)(\d{1,4}-[A-Za-z]{1,3})\b|\b(\d+[A-Za-z]?(?:[.\-]\d+[A-Za-z]?)+|\d{3,6}[A-Za-z]?)\b)((?:\s*\([0-9a-zA-Z]{1,4}\))*)/u',
         $clean,
         $matches,
         PREG_SET_ORDER
@@ -150,7 +150,8 @@ function citationSectionSignature(string $citation, string $jKey = ''): array
 
     $out = [];
     foreach ($matches as $m) {
-        $out[$m[1] . preg_replace('/\s+/', '', (string)($m[2] ?? ''))] = true;
+        $section = ($m[1] ?? '') !== '' ? $m[1] : (string)($m[2] ?? '');
+        $out[$section . preg_replace('/\s+/', '', (string)($m[3] ?? ''))] = true;
     }
 
     $out = array_map('strval', array_keys($out));

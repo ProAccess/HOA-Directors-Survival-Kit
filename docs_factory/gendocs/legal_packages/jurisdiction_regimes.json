@@ -3290,9 +3290,14 @@
                         "on": "2026-09-27T14:31:47-07:00",
                         "carried_over": true
                     },
-                    "text_pages_searched_on": "2026-10-08T22:10:08-07:00",
+                    "text_pages_searched_on": "2026-10-09T15:09:48-07:00",
                     "text_pages_probed_on": "2026-10-05T13:54:24-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T15:10:02-07:00"
                 }
             ],
             "ratify_last": {
@@ -7409,7 +7414,7 @@
         "us/ny": {
             "label": "us/ny",
             "model": "unified",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -7452,7 +7457,16 @@
                     },
                     "text_pages_searched_on": "2026-10-08T22:14:06-07:00",
                     "text_pages_probed_on": "2026-10-06T19:13:29-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T17:26:53-07:00"
+                    },
+                    "text_pages": [
+                        "https://newyork.public.law/laws/n.y._real_property_law_article_9-b"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T17:30:06-07:00"
                 }
             ],
             "bootstrap": {
@@ -7563,16 +7577,14 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-10-06T19:12:59-07:00",
+                "at": "2026-10-09T17:26:57-07:00",
                 "transient": false,
                 "blockers_plain": [
-                    "Condominium Act (Real Property Law Article 9-B) has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
-                    "Not-for-Profit Corporation Law (\"N-PCL\"), Consolidated Laws Chapter 35 has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
                     "Nothing has been recorded showing that New York Attorney General Offering Plan Regulations applies to associations in this state."
                 ],
                 "acts": {
-                    "condominium": "unreadable",
-                    "nonprofit_corp": "unreadable",
+                    "condominium": "person_confirmed",
+                    "nonprofit_corp": "person_confirmed",
                     "new_york_attorney_general_offering_plan_": "no_evidence"
                 }
             },
@@ -7617,10 +7629,16 @@
                     "text_pages_searched_on": "2026-10-08T22:20:39-07:00",
                     "text_pages_finder": 8,
                     "text_pages": [
-                        "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_section_603"
+                        "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_article_6",
+                        "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_article_7",
+                        "https://newyork.public.law/laws/n.y._not-for-profit_corporation_law_article_5"
                     ],
-                    "text_pages_by": "auto",
-                    "text_pages_on": "2026-10-08T22:20:39-07:00"
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T17:28:19-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T17:26:57-07:00"
+                    }
                 },
                 {
                     "key": "new_york_attorney_general_offering_plan_",
@@ -7653,9 +7671,15 @@
                     ],
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-08T22:14:14-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T17:36:53-07:00"
+                    }
                 }
-            ]
+            ],
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-09T17:36:53-07:00"
         },
         "us/tn": {
             "label": "Tennessee",
@@ -8468,7 +8492,33 @@
             "label": "Wyoming",
             "model": "unified",
             "verified": true,
-            "regimes": [],
+            "regimes": [
+                {
+                    "key": "wyoming_condominium_ownership_act_wyo_st",
+                    "label": "Wyoming Condominium Ownership Act (Wyo. Stat. § 34-20-101 et seq.)",
+                    "citation_prefix": "34-20-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "34-20"
+                        ]
+                    },
+                    "applies_when": "Condominium Associations",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "person:1",
+                    "added_on": "2026-10-09T18:10:18-07:00",
+                    "text_pages": [
+                        "https://www.hopb.co/wyoming-condominium-ownership-act-title-34-chapter-20"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T18:16:50-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T18:16:54-07:00"
+                    }
+                }
+            ],
             "bootstrap": {
                 "generated_on": "2026-10-04T14:45:19-07:00",
                 "findings": [
@@ -8611,7 +8661,7 @@
                 }
             ],
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-10-04T14:45:21-07:00"
+            "verified_on": "2026-10-09T18:16:58-07:00"
         },
         "us/ri": {
             "label": "us/ri",
@@ -8979,6 +9029,32 @@
                     "text_pages_searched_on": "2026-10-08T22:17:07-07:00",
                     "text_pages_probed_on": "2026-10-04T17:53:58-07:00",
                     "text_pages_finder": 8
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Pennsylvania Nonprofit Corporation Law (15 Pa.C.S. Chapters 55-59)",
+                    "citation_prefix": "15 Pa.C.S. §§ 5501–5998",
+                    "match": {
+                        "section_ranges": [
+                            {
+                                "min": 5501,
+                                "max": 5998
+                            }
+                        ]
+                    },
+                    "applies_when": "Associations incorporated as nonprofit corporations. The range starts at 5501 because 15 Pa.C.S. §§ 5101-5414 carry the same numbers as the Uniform Planned Community Act (68 Pa.C.S. §§ 5101-5414), which this state's citations do not tell apart; the stored sources cite 15 Pa.C.S. §§ 5712 and 5728.",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [],
+                    "added_by": "assistant:requested-by-person:1",
+                    "added_on": "2026-10-09T17:00:00-07:00",
+                    "text_pages": [
+                        "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T17:00:00-07:00"
                 }
             ],
             "bootstrap": {
@@ -10990,8 +11066,8 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:18:07-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:18:39-07:00",
+                    "text_pages_searched_on": "2026-10-09T15:31:55-07:00",
+                    "text_pages_probed_on": "2026-10-09T15:31:55-07:00",
                     "text_pages_finder": 8
                 },
                 {
@@ -11027,9 +11103,47 @@
                             }
                         }
                     ],
-                    "text_pages_searched_on": "2026-10-08T22:18:08-07:00",
-                    "text_pages_probed_on": "2026-10-06T18:18:54-07:00",
+                    "text_pages_searched_on": "2026-10-09T15:32:05-07:00",
+                    "text_pages_probed_on": "2026-10-09T15:32:05-07:00",
                     "text_pages_finder": 8
+                }
+            ],
+            "overlays": [
+                {
+                    "key": "nonprofit_corp",
+                    "label": "Montana Nonprofit Corporation Act (MCA Title 35, Chapter 2)",
+                    "citation_prefix": "Mont. Code Ann. § 35-2-101 et seq.",
+                    "match": {
+                        "section_prefixes": [
+                            "35-2-"
+                        ]
+                    },
+                    "applies_when": "Associations incorporated as nonprofit corporations.",
+                    "qualifier": "",
+                    "bootstrap_status": "person_added",
+                    "evidence": [
+                        {
+                            "claim": "Montana Nonprofit Corporation Act",
+                            "authority": "35-2-117",
+                            "url": "https://mca.legmt.gov/bills/mca/title_0350/chapter_0020/part_0010/section_0170/0350-0020-0010-0170.html",
+                            "quote": "A corporation incorporated under this chapter has the purpose of engaging in any lawful activity",
+                            "checked_on": "2026-10-09",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "official"
+                        }
+                    ],
+                    "added_by": "assistant:requested-by-person:1",
+                    "added_on": "2026-10-09T18:00:00-07:00",
+                    "text_pages": [
+                        "https://www.hopb.co/montana-nonprofit-corporation-act-title-35-chapter-2"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T15:29:47-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T17:22:52-07:00"
+                    }
                 }
             ],
             "bootstrap": {
@@ -11993,7 +12107,7 @@
         "us/nm": {
             "label": "us/nm",
             "model": "parallel",
-            "verified": false,
+            "verified": true,
             "regimes": [
                 {
                     "key": "condominium",
@@ -12038,7 +12152,16 @@
                         "for_unreadable_proof": true
                     },
                     "text_pages_searched_on": "2026-10-08T22:19:08-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T17:41:20-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T17:41:29-07:00"
+                    }
                 },
                 {
                     "key": "planned_community",
@@ -12083,7 +12206,16 @@
                         "for_unreadable_proof": true
                     },
                     "text_pages_searched_on": "2026-10-08T22:19:08-07:00",
-                    "text_pages_finder": 8
+                    "text_pages_finder": 8,
+                    "text_pages": [
+                        "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16"
+                    ],
+                    "text_pages_by": "person:1",
+                    "text_pages_on": "2026-10-09T17:44:58-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T17:45:00-07:00"
+                    }
                 },
                 {
                     "key": "cooperative",
@@ -12288,18 +12420,19 @@
                 ]
             },
             "ratify_last": {
-                "at": "2026-10-02T17:42:31-07:00",
+                "at": "2026-10-09T17:41:32-07:00",
                 "transient": false,
                 "blockers_plain": [
-                    "Condominium Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way.",
                     "Homeowner Association Act has a passage on file, but its page could not be read, so the passage could not be checked. Until it can be read, there is no way to tell whether the passage is still good, so this is not yet evidence either way."
                 ],
                 "acts": {
-                    "condominium": "unreadable",
+                    "condominium": "person_confirmed",
                     "planned_community": "unreadable",
                     "cooperative": "confirmed"
                 }
-            }
+            },
+            "verified_by": "auto:corroborated",
+            "verified_on": "2026-10-09T17:45:01-07:00"
         },
         "us/wi": {
             "label": "us/wi",

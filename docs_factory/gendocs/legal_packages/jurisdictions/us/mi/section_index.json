@@ -41,7 +41,7 @@
         },
         "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-162-of-1982.pdf": {
             "designation": "MCL",
-            "read_at": "2026-10-02T12:57:01-07:00",
+            "read_at": "2026-10-09T14:29:25-07:00",
             "sections": {
                 "450.2101": {
                     "heading": "450.2101 Short title. Sec. 101. This act shall be known and may be cited as the \"nonprofit corporation act\". History: 1982, Act 162, Eff. Ja",
@@ -2948,9 +2948,9 @@
                     ],
                     "topics": {
                         "assessments/regular_assessment_procedures": {
-                            "verdict": "proposed",
-                            "reason": "Allows the corporation to fix fees or dues in the bylaws, or authorize the board to fix them, payable initially or periodically as a condition of membership.",
-                            "at": "2026-10-02T12:58:42-07:00"
+                            "verdict": "uncertain",
+                            "reason": "MCL 450.2311 is part of the Michigan Nonprofit Corporation Act and lets bylaws fix, or authorize the board to fix, fees or dues as a condition of membership. That partly overlaps with regular assessment authority. However, it says nothing about annual assessment procedures, increase percentage limits, or member-vote triggers, and it is not specific to homeowners associations.",
+                            "at": "2026-10-09T14:29:28-07:00"
                         }
                     },
                     "page": {
@@ -10871,15 +10871,17 @@
                 },
                 "450.2935": {
                     "heading": "450.2935 Repealed. 2014, Act 557, Imd. Eff. Jan. 15, 2015. Compiler's Notes: The repealed section pertained to authorizing, signing, or maki",
-                    "text_hash": "9ca6e3f51992a79ed680be0e7d8db30ebeed8966",
-                    "words": 38,
+                    "text_hash": "d2bb209529a9c6ced646df782540a18be944c309",
+                    "words": 10215,
                     "first_seen": "2026-10-02T12:57:01-07:00",
                     "examined": [],
                     "topics": [],
+                    "changed_at": "2026-10-09T14:29:25-07:00",
+                    "previous_hash": "9ca6e3f51992a79ed680be0e7d8db30ebeed8966",
                     "page": {
                         "contains": false,
                         "reason": "The official page shows this section as repealed, so it is no longer the law (450.2935).",
-                        "checked_at": "2026-10-02T13:03:02-07:00"
+                        "checked_at": "2026-10-09T14:29:26-07:00"
                     }
                 },
                 "450.3001": {
@@ -10929,7 +10931,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:02-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3002": {
                     "heading": "450.3002 Foreign corporation receiving certificate of authority under act; rights and privileges; duties, restrictions, penalties, and liabi",
@@ -10978,7 +10981,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:03-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3003": {
                     "heading": "450.3003 Foreign corporation conducting affairs without certificate of authority; duties, restrictions, penalties, and liabilities. Sec. 100",
@@ -11027,7 +11031,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:05-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3011": {
                     "heading": "450.3011 Foreign corporation; certificate of authority required; extent of authorization to conduct affairs in state. Sec. 1011. A foreign c",
@@ -11076,7 +11081,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:06-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3012": {
                     "heading": "450.3012 Foreign corporation not considered to be conducting affairs in state; activities; applicability of section. Sec. 1012. (1) Without ",
@@ -11125,7 +11131,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:07-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3013": {
                     "heading": "450.3013 Acquisition of federally insured or guaranteed loan by foreign corporation. Sec. 1013. (1) A foreign corporation may acquire, or th",
@@ -11174,7 +11181,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:09-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3015": {
                     "heading": "450.3015 Application of foreign corporation for certificate of authority to conduct affairs in state; contents. Sec. 1015. To procure a cert",
@@ -11223,7 +11231,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:10-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3016": {
                     "heading": "450.3016 Application of foreign corporation to conduct affairs in state; certificate; attachment; fees; issuance of certificate; duration of",
@@ -11272,7 +11281,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:11-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3021": {
                     "heading": "450.3021 Foreign corporation authorized to conduct affairs in state; filing with administrator copy of amended application; contents; surviv",
@@ -11321,7 +11331,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:13-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3031": {
                     "heading": "450.3031 Foreign corporation authorized to conduct affairs in state; withdrawal; certificate; application. Sec. 1031. A foreign corporation ",
@@ -11370,7 +11381,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:14-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3032": {
                     "heading": "450.3032 Issuance of certificate of withdrawal to foreign corporation; conditions; effect. Sec. 1032. If a foreign corporation files an appl",
@@ -11419,7 +11431,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:15-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3035": {
                     "heading": "450.3035 Foreign corporation authorized to conduct affairs in state; dissolution; termination or cancellation of authority or existence; mer",
@@ -11468,7 +11481,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:16-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3041": {
                     "heading": "450.3041 Revocation of certificate of authority of foreign corporation to conduct affairs in state; grounds. Sec. 1041. In addition to any o",
@@ -11517,7 +11531,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:18-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3042": {
                     "heading": "450.3042 Revocation of certificate of authority of foreign corporation to conduct affairs in state; notice of default; certificate of revoca",
@@ -11566,7 +11581,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:20-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3051": {
                     "heading": "450.3051 Action commenced by foreign corporation without certificate of authority prohibited; order of dismissal; effect of failure to obtai",
@@ -11615,7 +11631,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:21-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3055": {
                     "heading": "450.3055 Foreign corporation conducting affairs in state without certificate of authority; penalty. Sec. 1055. In addition to any other liab",
@@ -11664,7 +11681,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:23-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3060": {
                     "heading": "450.3060 Fees; payment; certification of file or record; waiver; form of payment. Sec. 1060. (1) When delivering a document described in thi",
@@ -11713,7 +11731,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:25-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3061": {
                     "heading": "450.3061 Fee for privilege of exercising franchises in state. Sec. 1061. Every corporation organized or conducting affairs in this state sha",
@@ -11762,7 +11781,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:27-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3098": {
                     "heading": "450.3098 Repeal of acts and parts of acts. Sec. 1098. The following acts and parts of acts are repealed: (a) Act No. 213 of the Public Acts ",
@@ -11811,7 +11831,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:28-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3099": {
                     "heading": "450.3099 Effective date of act. Sec. 1099. This act shall take effect January 1, 1983. History: 1982, Act 162, Eff. Jan. 1, 1983 Chapter 11",
@@ -11860,7 +11881,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:29-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3100": {
                     "heading": "450.3100 Short title. Sec. 1100. This chapter shall be known and may be cited as the \"consumer cooperative act\". History: Add. 1984, Act 209",
@@ -11909,7 +11931,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:31-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3101": {
                     "heading": "450.3101 Applicability of act and chapter; amendment of articles or bylaws; exemption. Sec. 1101. (1) Except as otherwise provided in this a",
@@ -11958,7 +11981,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:32-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3102": {
                     "heading": "450.3102 Controlling definitions. Rendered Thursday, September 24, 2026 Page 129 of 141 Michigan Compiled Laws Complete Through PA 103 of 20",
@@ -12007,7 +12031,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:34-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3103": {
                     "heading": "450.3103 Definitions; C to F. Sec. 1103. (1) \"Consumer\" means a natural person who acquires, or commits to acquire in the future from the co",
@@ -12056,7 +12081,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:35-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3104": {
                     "heading": "450.3104 Definitions; I to U. Sec. 1104. As used in this chapter: (a) \"Insolvent\" means being unable to pay debts as they become due in the ",
@@ -12105,7 +12131,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:36-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3107": {
                     "heading": "450.3107 Inconsistent provisions inapplicable to chapter. Sec. 1107. To the extent that sections 301(4) and 301(5), 855, and 901 are inconsi",
@@ -12154,7 +12181,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:38-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3109": {
                     "heading": "450.3109 Requirements of MCL 460.1 et seq. not modified; effect of economic activity conducted by cooperative. Sec. 1109. (1) This chapter d",
@@ -12203,7 +12231,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:39-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3121": {
                     "heading": "450.3121 Articles of incorporation; requirement. Sec. 1121. Rendered Thursday, September 24, 2026 Page 131 of 141 Michigan Compiled Laws Com",
@@ -12252,7 +12281,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:40-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3123": {
                     "heading": "450.3123 Use of term “cooperative,”“co-op,”“consumer cooperative,” or any variation thereof. Sec. 1123. (1) The term \"cooperative\", \"co-op\",",
@@ -12301,7 +12331,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:42-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3125": {
                     "heading": "450.3125 Adoption of initial bylaws; ratification or amendment; contents of bylaws. Sec. 1125. (1) Notwithstanding section 231, the initial ",
@@ -12350,7 +12381,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:44-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3131": {
                     "heading": "450.3131 Organization on nonstock membership basis. Sec. 1131. Rendered Thursday, September 24, 2026 Page 132 of 141 Michigan Compiled Laws ",
@@ -12405,7 +12437,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:45-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3132": {
                     "heading": "450.3132 Membership; notice of qualifications. Sec. 1132. Subject to section 304(7), membership in a consumer cooperative subject to this ac",
@@ -12454,7 +12487,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:51-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3133": {
                     "heading": "450.3133 Classification. Sec. 1133. If a cooperative has classes of members pursuant to section 304, classification shall be based only on 1",
@@ -12503,7 +12537,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:52-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3134": {
                     "heading": "450.3134 Cooperative organized on member capital basis, member fee basis, or basis combining member capital and membership fee; powers. Sec.",
@@ -12558,7 +12593,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:53-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3135": {
                     "heading": "450.3135 Net savings; determination, allocation, distribution, and use; apportionment of losses. Sec. 1135. (1) At least once each year, a c",
@@ -12607,7 +12643,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:56-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3136": {
                     "heading": "450.3136 Certificate; issuance; contents; restrictions on dividends. Sec. 1136. (1) If a cooperative is to be financed in whole or in part o",
@@ -12656,7 +12693,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:03:58-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3137": {
                     "heading": "450.3137 Nonvoting investment certificate or bond. Sec. 1137. Subject to the uniform securities act, 1964 PA 265, MCL 451.501 to 451.818, an",
@@ -12705,7 +12743,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:00-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3138": {
                     "heading": "450.3138 Advising persons in writing; statement on membership certificate. Sec. 1138. Prior to accepting a person as a member or any members",
@@ -12765,7 +12804,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:01-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3139": {
                     "heading": "450.3139 Redemption of member capital; failure to patronize cooperative; notice of redemption; failure to respond and claim payment; failure",
@@ -12814,7 +12854,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:09-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3141": {
                     "heading": "450.3141 Meetings; petitions; signatures; quorum. Sec. 1141. Regular meetings of members shall be held at a time and place prescribed in the",
@@ -12869,7 +12910,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:10-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3143": {
                     "heading": "450.3143 Alternative notice of regular meeting. Sec. 1143. Instead of the notice required in section 404, written notice of the time, place,",
@@ -12924,7 +12966,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:12-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3144": {
                     "heading": "450.3144 Proxies; voting by mail ballot, referendum, or electronic transmission. Sec. 1144. (1) Notwithstanding section 421, there shall be ",
@@ -12979,7 +13022,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:15-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3145": {
                     "heading": "450.3145 Amendments; affirmative vote of majority. Sec. 1145. Notwithstanding section 611(4), 703a(2)(d), 753(4), or 804(6), unless the arti",
@@ -13034,7 +13078,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:17-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3146": {
                     "heading": "450.3146 Effective date of adopted action; confirmation vote; filing with administrator. Sec. 1146. (1) An action subject to the vote requir",
@@ -13083,7 +13128,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:22-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3147": {
                     "heading": "450.3147 Dispute resolution body. Sec. 1147. A cooperative may authorize in its articles or bylaws the establishment of a neutral dispute re",
@@ -13138,7 +13184,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:23-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3148": {
                     "heading": "450.3148 Purchase or sale under execution, in course of bankruptcy, or by legal process or operation of law; pledge of certificate; assignme",
@@ -13187,7 +13234,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:27-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3149": {
                     "heading": "450.3149 Books for recording operations; annual report, balance sheet, and income statement; certified report of condition; copies of report",
@@ -13242,7 +13290,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:28-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3151": {
                     "heading": "450.3151 Initial board of directors; membership; term. Sec. 1151. Notwithstanding section 505, the initial board of directors of a cooperati",
@@ -13291,7 +13340,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:30-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3152": {
                     "heading": "450.3152 Board of directors; election or appointment other than by vote of membership. Sec. 1152. Notwithstanding section 505, the bylaws of",
@@ -13340,7 +13390,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:31-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3153": {
                     "heading": "450.3153 Affiliation with another organization; section inapplicable to allocations of net savings. Sec. 1153. A vote of the membership shal",
@@ -13389,7 +13440,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:34-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3161": {
                     "heading": "450.3161 Amendment to articles of incorporation; calling special meeting; consideration of proposed amendment. Sec. 1161. An amendment to th",
@@ -13438,7 +13490,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:35-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3162": {
                     "heading": "450.3162 Distribution of assets generally. Sec. 1162. In the event of an amendment to the articles of incorporation or bylaws, merger, or di",
@@ -13487,7 +13540,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:36-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3183": {
                     "heading": "450.3183 Distribution of assets upon dissolution; distribution of assets held for charitable or similar purpose; redemption of investment ce",
@@ -13536,7 +13590,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:38-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3191": {
                     "heading": "450.3191 Foreign cooperative. Sec. 1191. A foreign cooperative shall be entitled to conduct its affairs in this state upon complying with th",
@@ -13585,7 +13640,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:39-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 },
                 "450.3192": {
                     "heading": "450.3192 Election by corporation to accept act and chapter; procedure; effect of filing certificate of election. Sec. 1192. (1) Any corporat",
@@ -13634,7 +13690,8 @@
                         "contains": true,
                         "reason": "",
                         "checked_at": "2026-10-02T13:04:40-07:00"
-                    }
+                    },
+                    "missing_since": "2026-10-09T14:29:25-07:00"
                 }
             }
         },
@@ -13651,10 +13708,12 @@
             "too_few": 1
         },
         "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-559-206.pdf": {
-            "read_at": "2026-10-02T13:05:09-07:00",
+            "read_at": "2026-10-09T14:29:34-07:00",
             "designation": "MCL",
             "sections": [],
-            "too_few": 1
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         },
         "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-Act-59-of-1978.pdf": {
             "designation": "MCL",
@@ -20803,6 +20862,38 @@
                     }
                 }
             }
+        },
+        "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-147A": {
+            "read_at": "2026-10-09T14:29:30-07:00",
+            "designation": "MCL",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.legislature.mi.gov/Laws/MCL?objectName=MCL-559-157": {
+            "read_at": "2026-10-09T14:29:31-07:00",
+            "designation": "MCL",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-559-205.pdf": {
+            "read_at": "2026-10-09T14:29:32-07:00",
+            "designation": "MCL",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-207": {
+            "read_at": "2026-10-09T14:29:33-07:00",
+            "designation": "MCL",
+            "sections": [],
+            "too_few": 1,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

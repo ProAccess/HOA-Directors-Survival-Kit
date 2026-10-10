@@ -1,0 +1,5 @@
+Due diligence is the work before the vote: identifying what we do not know, getting that information from a competent source, and weighing realistic alternatives. Scale the effort to the stakes. A roof replacement, insurance placement, or construction-defect claim warrants competitive proposals, a written scope, and, for technical or legal questions, a qualified opinion. A routine landscaping contract does not.
+
+{ifThenElse(incorporated, "Montana law (Mont. Code Ann. §§ 35-2-416 and 35-2-441) lets directors and officers", "As a best practice drawn from Montana's nonprofit corporation law, our directors and officers may")} rely on reports from officers, employees, board committees, accountants, attorneys, engineers, and reserve analysts. That reliance covers only matters we reasonably believe are within that source's competence. It is not in good faith when we know something that makes it unwarranted. Frame questions clearly enough to get usable answers.
+
+Minutes should record the information before the board, the alternatives weighed, and the reason for the choice. Confirm any bidding requirements in our governing documents.

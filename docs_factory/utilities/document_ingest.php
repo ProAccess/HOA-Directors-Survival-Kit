@@ -52,6 +52,15 @@ function documentIngestDesignation(string $jKey, string $layer, string $url, ?st
     $scoped = citationChapterDesignation($url, $jKey);
     if ($scoped !== '') return $scoped;
 
+    // public.law titles its pages with the code ("N.Y. Real Property Law Article 9-B - Condominium Act"); in a state with several
+    // codes the sources already on file may all cite another one.
+    if (
+        $text !== null && preg_match('/(?:^|\.)public\.law$/i', (string)(parse_url($url, PHP_URL_HOST) ?: ''))
+        && preg_match('/^\s*(\S.{2,60}?\b(?:Law|Laws|Code|Statutes))\s+(?:Article|Section|Chapter|Title|Part)\b/u', $text, $title)
+    ) {
+        return trim($title[1]);
+    }
+
     // A document that names its own act ("(765 ILCS 605/9.1)") says which act it is; sources citing the page can be wrong about that.
     if ($text !== null) {
         $named = [];
@@ -206,7 +215,11 @@ function documentIngestResolveUrl(string $base, string $href): string
 /** The section number and title in a contents entry's label ("Section 5311.081 | Powers and duties"), or ['', ''] when it opens no section. */
 function documentIngestEntryParts(string $jKey, string $label): array
 {
-    $label = trim(normalizeLegalTextWhitespace($label));
+    $label = trim(normalizeLegalTextWhitespace(str_replace(["\u{2010}", "\u{2011}"], '-', $label)));
+    // A lettered suffix (New York's "339-D Short title") belongs to the number, or the title would start "D"; "356-B:1" is New Hampshire's.
+    if (preg_match('/^(?:(?:Sec(?:tion)?\.?:?|§)\s*)?(\d{1,4}-[A-Za-z]{1,3})(?![A-Za-z0-9:])[.:]?\s*(?:[|\-:]\s*)?(.*)$/isu', $label, $lm)) {
+        return [strtolower((string)$lm[1]), trim((string)$lm[2], " \t.|-:;")];
+    }
     // Within a chapter the numbers are small ("Section 5"), so only a labelled one is a section; some states print the chapter too ("Section: 356-B:45").
     if (citationIsChapterScoped($jKey) && preg_match('/^(?:Sec(?:tion)?\.?:?|§)\s*(\d+(?:-[A-Za-z])?:\d+[A-Za-z]?(?:-[A-Za-z]+)?|\d{1,3}[A-Za-z]?)(?![\d.\-:])[.:]?\s*(?:[|\-:]\s*)?(.*)$/isu', $label, $m)) {
         return [(string)$m[1], trim((string)$m[2], " \t.|-:;")];
