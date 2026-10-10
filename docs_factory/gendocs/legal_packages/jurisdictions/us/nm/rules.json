@@ -1,16 +1,16 @@
 {
     "jurisdiction": "us/nm",
     "jurisdiction_label": "United States \u2014 New Mexico",
-    "version": "0.2",
+    "version": "0.3",
     "effective_date": "",
-    "last_verified": "2026-10-09T19:30:30-07:00",
+    "last_verified": "2026-10-09T20:20:34-07:00",
     "next_review_due": "2028-01-01",
     "sources": [
         {
             "citation": "NMSA 1978 \u00a7 47-7A-4",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "955231fa078fac54a8fb540a1a7453f60f17789785ff8385fa4fb061e6edf86f",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -100,8 +100,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7B-3",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "409fcce0f6f4987e8a1c7f586ece62e259976007176f11e23982dc8348b72c68",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -191,8 +191,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7B-11",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "82991d8c22d72027e7499c3ded44696cfd2b1a026302af6bc47ca49cba0092d3",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -282,8 +282,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-1",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "0aefb9111ce2b5c8cbfd6302b2de830871f6aabeca1727abe340e9ba20b18e9c",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -373,8 +373,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-2",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "bce64b62efdd02a1293e650866a18b7fcc988284f3256da208196ffb43b14e83",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -530,8 +530,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-15",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "5415f27ff8d2ddbd1fff7a6023808014f23f6dd18c1a5eaf139b8550f38ae89e",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -621,8 +621,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-11",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "c871cb42698e90e9ae91a2755838e6938f159b9be3898d18f3ac939cf73564ab",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -712,8 +712,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-3",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "19e157037ab0f165c93179e27c3345068bf29ed4265bc3aaa4f3a8623a5ebbce",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -803,8 +803,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-9",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "b70a2851f6ec1822fe0d41234349e00d6275ac1ea77ba2ec7f86539cfdc3390f",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -894,8 +894,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7C-18",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "5d2216ac7fb2b2c457c3b6ab0216ea27a0153d73989eef1549d2c5a67a454fcd",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -985,8 +985,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7D-1",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "dafd0e022ad417c4caba7bb55d90334ac5d152df504f7ba9aa15415c6b211640",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1076,8 +1076,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7D-9",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "c406ee00580297faaa53f3caa209f7d2b6989f0bd28a353f10f6b050f05570d9",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1202,8 +1202,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-7D-3",
             "url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a52a6876a220f41dd5855e9b29c63c09657225a6557bec9c041784bbbe34e07",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1293,8 +1293,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-18",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "ea9d7276f755d2a4a46b2cf023163d0b1df4ebe8606d17c02efff73a2803cc67",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1384,8 +1384,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-5",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "c89b52941b91be542f8e61eff171a1feb2125bc53637bbe3edd8fa778bcab321",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1475,8 +1475,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-17",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "af99101b39ab4cf95eddff65483414b480df66cf93b552aeb5621b4e83bb65c8",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1694,8 +1694,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-7",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "8f657f56573715aa447d53d3ea44d254ca910781f3758fa31fda0a22d76cfa92",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1785,8 +1785,8 @@
         {
             "citation": "NMSA 1978 \u00a7 47-16-9",
             "url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "655ae793ce3fc104b96e58c575b9363984e9fa4364d826d043c8a8378792ca59",
             "notes": "Found by reading the whole document at www.hopb.co.",
@@ -1876,8 +1876,8 @@
         {
             "citation": "NMSA 1978, \u00a7 47-7C-9 (Condominium Act, Quorums), as amended by Laws 2025, ch. 62 (SB 72)",
             "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf",
-            "last_verified": "2026-10-09T19:18:21-07:00",
-            "last_change_check": "2026-10-09T19:18:21-07:00",
+            "last_verified": "2026-10-09T20:19:59-07:00",
+            "last_change_check": "2026-10-09T20:19:59-07:00",
             "last_verified_method": "ai",
             "content_hash": "52086b46b481c3d7fe26c4c28911a81760af07455bab801874b2454f4f2b7556",
             "notes": "The search results showed this section only through the 2025 SB 72 bill text and secondary summaries. I did not retrieve a codified page for \u00a7 47-7C-9 from nmonesource, nmlegis.gov or a code publisher, so I give no URL. From the bill text, \u00a7 47-7C-9(A) counts owners present 'via simultaneous, remote electronic means' toward the 20% quorum. This covers only condominium associations, and only quorum and voting. It is not a full authority for virtual or hybrid meetings. It does not cover platform requirements, identity verification or hybrid-meeting procedures. The Homeowner Association Act meeting section, \u00a7 47-16-17 (Justia page: https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-17/), requires notice of the time, date and location of meetings. The retrieved text does not address virtual or remote attendance. The Nonprofit Corporation Act (\u00a7\u00a7 53-8-15, 53-8-16, 53-8-22) was also amended, but I did not retrieve codified text for it. The authority should be confirmed against the current codified \u00a7 47-7C-9.",
@@ -2476,83 +2476,83 @@
     "topic_basis": {
         "architectural/approval_authority": {
             "sources_signature": "v2:b97af69bec9fcd91d1271fe24ce7ffe98a5f03c57f5c79dadaea045a56003825",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "assessments/regular_assessment_procedures": {
             "sources_signature": "v2:7357de1cf7bcbb729e70454641a4a92e4917367136dbb87edd149ba819c31d6c",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "corp_structure/entity_type": {
             "sources_signature": "v2:f2d541de7ada2d2b68e57ec942e2a8a7ddd57c99f4c7d6e4fe392e472514a7c4",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "corp_structure/governing_hierarchy": {
             "sources_signature": "v2:a372cc61ac53f65c723098895ee4b9488975153f1ebb27d74d4f5565e916ee1d",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "disclosures/general_disclosures": {
             "sources_signature": "v2:a58ae2a088044a4e39e8f04a091c1e2ca8b4d74e15223061088295a46ed806da",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "disclosures/resale_disclosure": {
             "sources_signature": "v2:a3302626c9dae366039d3ebc0585dcdbf59ae82a0384ff754bba87c296027904",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "election/ballot_requirements": {
             "sources_signature": "v2:087e09045174ecee1c205ee988f2fb2a6f3a6f179de735034b6344cd9f54dd6c",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "election/quorum": {
             "sources_signature": "v2:69c9c03f8b3c32eb4b4f843ecb34658640ae54d1e3d9bc55840638ac9685e220",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "election/timeline": {
             "sources_signature": "v2:84c98c0001c0d67a9326833b42f8fb234aa1d8d667178bc91eb09fb1d20f5cd9",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "enforcement/due_process": {
             "sources_signature": "v2:e5c2c1ba34c74da780392ebd2cbc620cf57fe531d009db7e0e885aa0bebe411c",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "enforcement/fine_schedule": {
             "sources_signature": "v2:44af2f180a4953afc17ab703e4416c42cea64963f33d91a915b387c57c3a5dd1",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "fiduciary/duty_of_loyalty": {
             "sources_signature": "v2:1d8094ed79cd77e401fb133fb5607e22e9bbf94eeeb295d79460604c8364eabb",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "fiduciary/liability_exposure": {
             "sources_signature": "v2:35472fb9bc1350c23543b89dfb827b87f62584166869c1c33b9f0887ff5584ee",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "fiduciary/standard_of_care": {
             "sources_signature": "v2:7bfbdb28a6ab03da3a7f5e2fe63fe0d33d75a5db5f05bcc1ae89635c55a1c4c8",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "meetings/executive_session": {
             "sources_signature": "v2:84c98c0001c0d67a9326833b42f8fb234aa1d8d667178bc91eb09fb1d20f5cd9",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "meetings/member_participation": {
             "sources_signature": "v2:84c98c0001c0d67a9326833b42f8fb234aa1d8d667178bc91eb09fb1d20f5cd9",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "meetings/minutes_requirement": {
             "sources_signature": "v2:f36aa2c9eac109cd0ffcd8470df9e40ab68c11baebafab06351b0f1a5cdec67a",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "meetings/notice_requirement": {
             "sources_signature": "v2:84c98c0001c0d67a9326833b42f8fb234aa1d8d667178bc91eb09fb1d20f5cd9",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "meetings/virtual_meetings": {
             "sources_signature": "v2:69c9c03f8b3c32eb4b4f843ecb34658640ae54d1e3d9bc55840638ac9685e220",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         },
         "reserves/disclosures": {
             "sources_signature": "v2:93b50e820b3ed4205af1c4c08e5fc3067c5d10e9a61b343c460b971d30e25c46",
-            "recorded_at": "2026-10-09T19:30:30-07:00"
+            "recorded_at": "2026-10-09T20:20:34-07:00"
         }
     }
 }

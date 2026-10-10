@@ -13,7 +13,7 @@ Under the Act, the seller must give the buyer, before conveyance (the transfer o
 - Insurance coverage provided for owners' benefit
 - The remaining term of any leasehold affecting the property, and how it may be extended or renewed
 
-*Deadline.* We must furnish the certificate within ten working days after receiving an owner's request. If we are late, the seller is not liable to the buyer for our delay, but the buyer may cancel the purchase contract until the certificate is delivered and for seven days afterward, or until closing, whichever comes first. A late certificate can unwind a neighbor's sale.
+*Deadline.* We must furnish the certificate within ten working days after receiving an owner's request. If we are late, the seller is not liable to the buyer for our delay. However, the buyer may cancel the purchase contract until the certificate is delivered and for seven days afterward, or until closing, whichever comes first. A late certificate can unwind a neighbor's sale.
 
 *Accuracy.* A buyer is not liable for unpaid assessments or fees above the amount shown on our certificate, so an understated balance may be uncollectible from the new owner. The seller is not liable for errors in information we supply, which puts responsibility for accuracy on us. Verify every balance against the ledger, and confirm that reserve and budget figures match our adopted budget and reserve records before release.
 

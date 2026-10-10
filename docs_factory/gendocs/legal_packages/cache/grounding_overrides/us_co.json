@@ -28,5 +28,15 @@
             "role": "author"
         },
         "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "corp_structure/quasi_government": {
+        "sources_signature": "55f18ba6d7840d262f4725379d6ffdcff0e88c1ac24628c849dee51507698025",
+        "approved_at": "2026-10-09T20:28:01-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
     }
 }

@@ -1,15 +1,15 @@
 {
-    "run_id": "run_defbf03fb61a047d",
-    "checked_at": "2026-10-04T18:22:05-07:00",
+    "run_id": "run_eb082f12c0effcd6",
+    "checked_at": "2026-10-09T20:22:33-07:00",
     "jurisdiction": "us/pa",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "meetings",
+    "topic_key": "meetings/virtual_meetings",
     "source_index": null,
     "context_key": "",
     "record_count": 1428,
-    "completed_count": 28,
-    "total_count": 35,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
     "run_mode": "synthesis_only",
     "records": [
@@ -93505,132 +93505,6 @@
             }
         },
         {
-            "record_id": "chk_2c85d71fcb9175244dc4",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-04T18:23:35-07:00",
-            "jurisdiction": "us/pa",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "assessments/regular_assessment_procedures",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/assessments/regular_assessment_procedures.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "\u00a7 3302",
-                    "consulted_at": "2026-10-04T18:22:42-07:00",
-                    "source_index": 11,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "a35a102a7b3fe436b79e16cba12ac603d40e14f17aa634067349a2f1f93aa5ab",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule"
-                    ]
-                },
-                {
-                    "citation": "\u00a7 5302",
-                    "consulted_at": "2026-10-04T18:22:42-07:00",
-                    "source_index": 12,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule"
-                    ]
-                },
-                {
-                    "citation": "\u00a7 4314",
-                    "consulted_at": "2026-10-04T18:22:42-07:00",
-                    "source_index": 13,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "a630c6478ae79824e2610d89196aaa6435b55a1571f3f5b22589d7aca89bea74",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "assessments/regular_assessment_procedures"
-                    ]
-                },
-                {
-                    "citation": "\u00a7 5314",
-                    "consulted_at": "2026-10-04T18:22:42-07:00",
-                    "source_index": 14,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "648f00a197ff8cf7495c12dd073a22cccd912802c58604ccc296d9b588466764",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "assessments/general_and_notices",
-                        "assessments/regular_assessment_procedures"
-                    ]
-                }
-            ],
-            "previous_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
-            "canonical_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our study supports, then allocate it according to the formula in our {docs_name}.\n\nThat allocation formula matters more than boards sometimes realize. Our {docs_abbrev} specifies how the burden is shared, and the board cannot reallocate it informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, confirm three things: whether our {docs_abbrev} caps it, whether state law caps it, and whether either requires a member vote above a threshold. Where a cap or vote requirement applies and we miss it, the increase is exposed even if the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for the change. That record is what shows the board acted on information rather than impulse. Verify the current notice period and delivery requirements in {state} before distributing the budget and assessment notice.",
-            "superseded_record_id": "",
-            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
-            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
-            "adaptive_topic_parameters": {
-                "must_include": [
-                    "any regular dues increase limits, considering both statutes and governing documents"
-                ],
-                "must_avoid": [
-                    "material unrelated to regular assessments"
-                ],
-                "search_terms_reference": [
-                    "adopt annual budget",
-                    "summary of the budget",
-                    "budget ratification meeting",
-                    "annual assessment increase limit",
-                    "percentage increase over previous fiscal year",
-                    "fiscal year assessment levied",
-                    "budget rejected by owners",
-                    "reserve study budget",
-                    "regular assessment",
-                    "ratify the budget",
-                    "assessment increase"
-                ],
-                "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.6,
-            "ai_self_confidence_reason": "Excerpts support the planned-community and cooperative budget and allocation rules, but no condominium \u00a7 3314 or \u00a7 4303(c) text was supplied, and the absence of a statutory cap is inferred from the excerpts.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-06T20:09:07-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-06T20:09:08-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
             "record_id": "chk_6195af166c18fe5ab9db",
             "record_stage": "synthesis",
             "source_index": null,
@@ -95565,215 +95439,6 @@
             }
         },
         {
-            "record_id": "chk_261a21818911f1d80903",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-04T18:34:05-07:00",
-            "jurisdiction": "us/pa",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "meetings/notice_requirement",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/notice_requirement.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "\u00a7 3308",
-                    "consulted_at": "2026-10-04T18:33:17-07:00",
-                    "source_index": 15,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "d17b1cc3c76f455702cd1e9015fcb9d74a0592f360577cb6c88e6d27b0d8841d",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                },
-                {
-                    "citation": "\u00a7 4308",
-                    "consulted_at": "2026-10-04T18:33:17-07:00",
-                    "source_index": 16,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "daf893ee43ce24cbdc4d97b9044b1f6fc740bdf9127959e6532785e219c27296",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                }
-            ],
-            "previous_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
-            "canonical_text": "A board meeting is valid only if the required notice went out correctly. Notice should state the date, time, and place \u2014 or the electronic access information \u2014 and, in most states, be accompanied by an agenda identifying the items to be considered.\n\nTwo details cause most problems. The first is the delivery method: posting, mail, email, or a website may each be required or merely permitted depending on the statute and our {docs_abbrev}, and a method that is convenient is not necessarily sufficient. The second is the deadline, which is typically counted in days before the meeting and does not bend for scheduling pressure.\n\nEmergency meetings are the recognized exception, and they are narrower than boards assume. An emergency generally means a circumstance requiring immediate action that could not have been reasonably foreseen, not a decision the board would prefer to make quickly. Where we use that route, record the nature of the emergency in the minutes.\n\nKeep proof. A dated copy of the notice and agenda, plus a record of how and when they were delivered, resolves most later challenges. Confirm the current notice period, agenda, and delivery requirements in {state} before scheduling, and follow our {docs_abbrev} where it demands more.",
-            "superseded_record_id": "",
-            "recommended_text": "A meeting's actions are only as solid as its notice. For board meetings, our {docs_abbrev} usually set the notice period and delivery method, so check them first and follow them exactly.\n\nFor meetings of the membership, {ifThenElse(hasText(assn_type, \"ondo\"), \"68 Pa.C.S. \u00a7 3308 sets the rules\", ifThenElse(hasText(assn_type, \"ooperative\"), \"68 Pa.C.S. \u00a7 4308 sets the rules\", \"Pennsylvania's condominium and cooperative statutes (68 Pa.C.S. \u00a7\u00a7 3308 and 4308) offer a sound benchmark alongside our \" + docs_abbrev))}. These standards call for the following:\n\n- *Timing:* Notice goes out not less than 10 days and not more than 60 days before the meeting.\n- *Delivery:* Notice is hand delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing. Email or other electronic notice is allowed only if the owner has agreed in writing to receive it or our bylaws permit electronic notice. Notice is treated as given when it is mailed or sent electronically.\n- *Content:* Notice states the time, place, and agenda items. The agenda must describe the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment change, and any proposal to remove a board member or officer when owner approval is required.\n\nDirectors and owners may join by phone or other technology that lets participants hear each other, unless our bylaws say otherwise. Remote participation counts as attending in person, so the notice should include call-in or login details.\n\nThese sections do not provide an emergency exception. If our {docs_abbrev} allow short-notice board action, we should reserve it for urgent, unforeseeable matters and record the reason in the minutes.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how, when, and to whom it was delivered, resolves most later challenges. Keep each owner's written consent to electronic notice on file as well.",
-            "accepted_text": "A meeting's actions are only as solid as its notice. For board meetings, our {docs_abbrev} usually set the notice period and delivery method, so check them first and follow them exactly.\n\nFor meetings of the membership, {ifThenElse(hasText(assn_type, \"ondo\"), \"68 Pa.C.S. \u00a7 3308 sets the rules\", ifThenElse(hasText(assn_type, \"ooperative\"), \"68 Pa.C.S. \u00a7 4308 sets the rules\", \"Pennsylvania's condominium and cooperative statutes (68 Pa.C.S. \u00a7\u00a7 3308 and 4308) offer a sound benchmark alongside our \" + docs_abbrev))}. These standards call for the following:\n\n- *Timing:* Notice goes out not less than 10 days and not more than 60 days before the meeting.\n- *Delivery:* Notice is hand delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing. Email or other electronic notice is allowed only if the owner has agreed in writing to receive it or our bylaws permit electronic notice. Notice is treated as given when it is mailed or sent electronically.\n- *Content:* Notice states the time, place, and agenda items. The agenda must describe the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment change, and any proposal to remove a board member or officer when owner approval is required.\n\nDirectors and owners may join by phone or other technology that lets participants hear each other, unless our bylaws say otherwise. Remote participation counts as attending in person, so the notice should include call-in or login details.\n\nThese sections do not provide an emergency exception. If our {docs_abbrev} allow short-notice board action, we should reserve it for urgent, unforeseeable matters and record the reason in the minutes.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how, when, and to whom it was delivered, resolves most later challenges. Keep each owner's written consent to electronic notice on file as well.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 300,
-                "search_terms_reference": [
-                    "notice of the meeting",
-                    "notice of a board meeting",
-                    "at least ten days before the meeting",
-                    "days before the meeting",
-                    "hand delivery or first-class mail",
-                    "notice by electronic mail",
-                    "posted on the association website",
-                    "time date and location of the meeting",
-                    "emergency meeting without notice",
-                    "notice shall state",
-                    "affidavit of mailing or posting"
-                ],
-                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.62,
-            "ai_self_confidence": 0.62,
-            "ai_self_confidence_reason": "The excerpts directly support the membership-meeting rules for condos and co-ops, but they do not address board-meeting notice or planned communities.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-06T20:09:07-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-06T20:09:08-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_621d089024c63d2be3fa",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-04T18:34:24-07:00",
-            "jurisdiction": "us/pa",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "meetings/virtual_meetings",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/meetings/virtual_meetings.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "\u00a7 3308",
-                    "consulted_at": "2026-10-04T18:33:17-07:00",
-                    "source_index": 15,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "d17b1cc3c76f455702cd1e9015fcb9d74a0592f360577cb6c88e6d27b0d8841d",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                },
-                {
-                    "citation": "\u00a7 4308",
-                    "consulted_at": "2026-10-04T18:33:17-07:00",
-                    "source_index": 16,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "daf893ee43ce24cbdc4d97b9044b1f6fc740bdf9127959e6532785e219c27296",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/notice_requirement",
-                        "meetings/virtual_meetings"
-                    ]
-                },
-                {
-                    "citation": "\u00a7 5308",
-                    "consulted_at": "2026-10-04T18:33:17-07:00",
-                    "source_index": 17,
-                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-                    "snapshot_hash": "a108edc98f30c43074b8cd01392dff9c09f33ba3c369b6369c5784c3282c1cb2",
-                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
-                    "topic_keys": [
-                        "election/timeline",
-                        "meetings/virtual_meetings"
-                    ]
-                }
-            ],
-            "previous_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
-            "canonical_text": "Virtual and hybrid meetings are now expressly authorized in many states, and they materially improve member attendance. Before adopting one, confirm that our {docs_abbrev} and bylaws permit it and that state law supports the format we intend to use.\n\nNotice carries extra weight in this format. State the access method, the link or dial-in details, and any instructions members need in the notice itself, alongside the agenda. For a hybrid meeting, give both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it. Decide how directors and members will be identified, how quorum will be confirmed, how votes will be taken and recorded, how member comment will be managed, and what happens if the connection fails mid-meeting. Assign someone other than the chair to monitor the electronic channel so that participants are not overlooked.\n\nTwo cautions: executive session requires a channel members cannot access, so plan a separate secure session; and recording introduces retention and privacy obligations, so decide deliberately whether to record rather than doing so by default. Confirm the current requirements in {state}, since statutes in this area have changed frequently.",
-            "superseded_record_id": "",
-            "recommended_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.",
-            "accepted_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.",
-            "adaptive_topic_parameters": {
-                "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
-                "target_length_words_max": 300,
-                "search_terms_reference": [
-                    "without a physical location",
-                    "deemed present in person",
-                    "electronic means",
-                    "telephonically",
-                    "video conference",
-                    "remote participation",
-                    "concurrently hear one another",
-                    "hybrid meeting",
-                    "designated electronic platform",
-                    "reasonable measures to verify identification",
-                    "opportunity to participate and to vote"
-                ],
-                "topic_description_reference": "Authority and considerations for virtual and hybrid meetings"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.85,
-            "ai_self_confidence_reason": "Remote participation, notice, and recording rules come directly from the supplied \u00a7\u00a7 3308, 4308, and 5308 excerpts; the executive session and logistics points are framed as best practice.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-06T20:09:07-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-06T20:09:08-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
             "record_id": "chk_e20294aac00ecdd97db1",
             "record_stage": "synthesis",
             "source_index": null,
@@ -95981,9 +95646,345 @@
                 "uid": 1,
                 "email": "georgemarkle@icloud.com"
             }
+        },
+        {
+            "record_id": "chk_6d870699fd03eecff5f5",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:21:56-07:00",
+            "jurisdiction": "us/pa",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/pa/assessments/regular_assessment_procedures.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "68 Pa.C.S. \u00a7 3302",
+                    "consulted_at": "2026-10-09T20:21:30-07:00",
+                    "source_index": 11,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "a35a102a7b3fe436b79e16cba12ac603d40e14f17aa634067349a2f1f93aa5ab",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule"
+                    ]
+                },
+                {
+                    "citation": "68 Pa.C.S. \u00a7 5302",
+                    "consulted_at": "2026-10-09T20:21:30-07:00",
+                    "source_index": 12,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule"
+                    ]
+                },
+                {
+                    "citation": "68 Pa.C.S. \u00a7 4314",
+                    "consulted_at": "2026-10-09T20:21:30-07:00",
+                    "source_index": 13,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "a630c6478ae79824e2610d89196aaa6435b55a1571f3f5b22589d7aca89bea74",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "assessments/regular_assessment_procedures"
+                    ]
+                },
+                {
+                    "citation": "68 Pa.C.S. \u00a7 5314",
+                    "consulted_at": "2026-10-09T20:21:30-07:00",
+                    "source_index": 14,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "648f00a197ff8cf7495c12dd073a22cccd912802c58604ccc296d9b588466764",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures"
+                    ]
+                }
+            ],
+            "previous_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
+            "canonical_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula requires an amendment.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. Any cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse. Finally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
+            "superseded_record_id": "chk_2c85d71fcb9175244dc4",
+            "recommended_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go in equal shares to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula generally requires an amendment to our declaration.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. {ifThenElse(hasText(assn_type, \"oop\"), \"Apart from the budget ratification step under \u00a7 4303(c), any\", \"Any\")} cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse.\n\nFinally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
+            "accepted_text": "Our regular assessment should be the arithmetic result of a budget, not a number chosen for its political comfort. Build the budget from expected operating costs, insurance, contractual obligations, and the reserve contribution our reserve study supports. Then allocate it exactly as our {docs_name} and the governing statute require.\n\n{ifThenElse(hasText(assn_type, \"oop\"), \"Under 68 Pa.C.S. \u00a7 4314(a), once we have made any common expense assessment, we must assess at least annually, based on a budget adopted at least annually. That budget is subject to ratification by the association under \u00a7 4303(c), so the board should calendar that step before assessments take effect.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Under 68 Pa.C.S. \u00a7 3302(a)(2), and subject to our declaration, we may adopt and amend budgets for revenues, expenditures and reserves and collect common expense assessments from unit owners.\", \"Under 68 Pa.C.S. \u00a7\u00a7 5302(a)(2) and 5314(a), and subject to our declaration, we may adopt budgets for revenues, expenditures and reserves and collect common expense assessments. Once any assessment has been made, we must assess at least annually, based on a budget adopted at least annually. Where appropriate, that budget must show limited common expenses separately from general common expenses.\"))}\n\nThe allocation formula matters more than boards sometimes realize. {ifThenElse(hasText(assn_type, \"oop\"), \"Section 4314(b) requires common expenses to be assessed according to the allocations in our declaration.\", ifThenElse(hasText(assn_type, \"ondo\"), \"Our declaration fixes each unit's share of common expenses.\", \"Section 5314(b) and (c) require general common expenses to be assessed by each unit's allocated common expense liability. Unless our declaration provides otherwise, certain costs fall only on the units involved. Limited common element costs go in equal shares to the units assigned that element, and costs benefiting fewer than all units go to the units benefited. Insurance is assessed by risk, and separately metered utilities by usage.\"))} The board cannot reallocate these shares informally, however sensible an alternative may seem. Changing the formula generally requires an amendment to our declaration.\n\nBefore adopting an increase, check for limits. The Pennsylvania provisions cited here do not set a percentage cap on regular assessment increases. {ifThenElse(hasText(assn_type, \"oop\"), \"Apart from the budget ratification step under \u00a7 4303(c), any\", \"Any\")} cap, or any requirement for a member vote above a set threshold, will come from our {docs_abbrev}. Read it before each budget cycle. If we exceed a cap or skip a required vote, the increase is open to challenge even when the budget behind it is sound.\n\nThen document the basis. Record in the minutes the budget the board reviewed, the assumptions behind material line items, and the reason for any change. That record shows the board acted on information rather than impulse.\n\nFinally, confirm the notice and delivery requirements in our {docs_abbrev} before distributing the budget and assessment notice. Sending notice well before the new amount takes effect is sound practice.",
+            "adaptive_topic_parameters": {
+                "must_include": [
+                    "any regular dues increase limits, considering both statutes and governing documents"
+                ],
+                "must_avoid": [
+                    "material unrelated to regular assessments"
+                ],
+                "search_terms_reference": [
+                    "adopt annual budget",
+                    "summary of the budget",
+                    "budget ratification meeting",
+                    "annual assessment increase limit",
+                    "percentage increase over previous fiscal year",
+                    "fiscal year assessment levied",
+                    "budget rejected by owners",
+                    "reserve study budget",
+                    "regular assessment",
+                    "ratify the budget",
+                    "assessment increase"
+                ],
+                "topic_description_reference": "Annual regular assessment authority, process, any dues increase percentage limits and member-vote triggers"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.74,
+            "ai_self_confidence_reason": "Planned community and cooperative claims track the supplied \u00a7\u00a7 5302, 5314, and 4314 excerpts, but the text of \u00a7 4303(c) and the condominium assessment section (\u00a7 3314) were not supplied.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:23:18-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:23:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_4b63e7a8c47890f0abca",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:22:31-07:00",
+            "jurisdiction": "us/pa",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/pa/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "68 Pa.C.S. \u00a7 3308",
+                    "consulted_at": "2026-10-09T20:21:58-07:00",
+                    "source_index": 15,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "d17b1cc3c76f455702cd1e9015fcb9d74a0592f360577cb6c88e6d27b0d8841d",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                },
+                {
+                    "citation": "68 Pa.C.S. \u00a7 4308",
+                    "consulted_at": "2026-10-09T20:21:58-07:00",
+                    "source_index": 16,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "daf893ee43ce24cbdc4d97b9044b1f6fc740bdf9127959e6532785e219c27296",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "A meeting's actions are only as solid as its notice. For board meetings, our {docs_abbrev} usually set the notice period and delivery method, so check them first and follow them exactly.\n\nFor meetings of the membership, {ifThenElse(hasText(assn_type, \"ondo\"), \"68 Pa.C.S. \u00a7 3308 sets the rules\", ifThenElse(hasText(assn_type, \"ooperative\"), \"68 Pa.C.S. \u00a7 4308 sets the rules\", \"Pennsylvania's condominium and cooperative statutes (68 Pa.C.S. \u00a7\u00a7 3308 and 4308) offer a sound benchmark alongside our \" + docs_abbrev))}. These standards call for the following:\n\n- *Timing:* Notice goes out not less than 10 days and not more than 60 days before the meeting.\n- *Delivery:* Notice is hand delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing. Email or other electronic notice is allowed only if the owner has agreed in writing to receive it or our bylaws permit electronic notice. Notice is treated as given when it is mailed or sent electronically.\n- *Content:* Notice states the time, place, and agenda items. The agenda must describe the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment change, and any proposal to remove a board member or officer when owner approval is required.\n\nDirectors and owners may join by phone or other technology that lets participants hear each other, unless our bylaws say otherwise. Remote participation counts as attending in person, so the notice should include call-in or login details.\n\nThese sections do not provide an emergency exception. If our {docs_abbrev} allow short-notice board action, we should reserve it for urgent, unforeseeable matters and record the reason in the minutes.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how, when, and to whom it was delivered, resolves most later challenges. Keep each owner's written consent to electronic notice on file as well.",
+            "canonical_text": "A meeting's actions are only as solid as its notice. For board meetings, our {docs_abbrev} usually set the notice period and delivery method, so check them first and follow them exactly.\n\nFor meetings of the membership, {ifThenElse(hasText(assn_type, \"ondo\"), \"68 Pa.C.S. \u00a7 3308 sets the rules\", ifThenElse(hasText(assn_type, \"ooperative\"), \"68 Pa.C.S. \u00a7 4308 sets the rules\", \"Pennsylvania's condominium and cooperative statutes (68 Pa.C.S. \u00a7\u00a7 3308 and 4308) offer a sound benchmark alongside our \" + docs_abbrev))}. These standards call for the following:\n\n- *Timing:* Notice goes out not less than 10 days and not more than 60 days before the meeting.\n- *Delivery:* Notice is hand delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing. Email or other electronic notice is allowed only if the owner has agreed in writing to receive it or our bylaws permit electronic notice. Notice is treated as given when it is mailed or sent electronically.\n- *Content:* Notice states the time, place, and agenda items. The agenda must describe the general nature of any proposed amendment to the declaration or bylaws, any budget or assessment change, and any proposal to remove a board member or officer when owner approval is required.\n\nDirectors and owners may join by phone or other technology that lets participants hear each other, unless our bylaws say otherwise. Remote participation counts as attending in person, so the notice should include call-in or login details.\n\nThese sections do not provide an emergency exception. If our {docs_abbrev} allow short-notice board action, we should reserve it for urgent, unforeseeable matters and record the reason in the minutes.\n\nKeep proof. A dated copy of each notice and agenda, plus a record of how, when, and to whom it was delivered, resolves most later challenges. Keep each owner's written consent to electronic notice on file as well.",
+            "superseded_record_id": "chk_261a21818911f1d80903",
+            "recommended_text": "A meeting's actions are only as solid as its notice. For board meetings, our {docs_abbrev} usually set the notice period and delivery method, so check them first and follow them exactly.\n\nFor meetings of the membership, {ifThenElse(hasText(assn_type, \"ondo\"), \"68 Pa.C.S. \u00a7 3308 sets the rules\", ifThenElse(hasText(assn_type, \"ooperative\"), \"68 Pa.C.S. \u00a7 4308 sets the rules\", \"Pennsylvania's condominium and cooperative statutes (68 Pa.C.S. \u00a7\u00a7 3308 and 4308) offer a sound benchmark alongside our \" + docs_abbrev))}. These standards call for the following:\n\n- *Timing:* The officer our bylaws designate sends notice not less than 10 days and not more than 60 days before the meeting.\n- *Delivery:* Notice is hand delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing. Email or other electronic notice is allowed only if the owner has agreed in writing to receive it or our bylaws permit electronic notice.\n- *Virtual meetings:* Notice may go by first-class or express mail, prepaid courier, or approved electronic means. It counts as given when deposited for delivery or when sent electronically.\n- *Content:* Notice states the time, place, and agenda items. The agenda must describe the general nature of any proposed amendment to the declaration or bylaws and any budget or assessment change. It must also describe any proposal to remove a board member or officer when owner approval is required.\n\nDirectors and owners may join by phone or other technology that lets participants hear each other, unless our bylaws say otherwise. Remote participation counts as attending in person, so the notice should include call-in or login details.\n\nThese sections contain no emergency exception. If our {docs_abbrev} allow short-notice board action, we should reserve it for urgent, unforeseeable matters and record the reason in the minutes.\n\nKeep proof. A dated copy of each notice and agenda resolves most later challenges, especially with a record of how, when, and to whom it was delivered. Keep each owner's written consent to electronic notice on file as well.",
+            "accepted_text": "A meeting's actions are only as solid as its notice. For board meetings, our {docs_abbrev} usually set the notice period and delivery method, so check them first and follow them exactly.\n\nFor meetings of the membership, {ifThenElse(hasText(assn_type, \"ondo\"), \"68 Pa.C.S. \u00a7 3308 sets the rules\", ifThenElse(hasText(assn_type, \"ooperative\"), \"68 Pa.C.S. \u00a7 4308 sets the rules\", \"Pennsylvania's condominium and cooperative statutes (68 Pa.C.S. \u00a7\u00a7 3308 and 4308) offer a sound benchmark alongside our \" + docs_abbrev))}. These standards call for the following:\n\n- *Timing:* The officer our bylaws designate sends notice not less than 10 days and not more than 60 days before the meeting.\n- *Delivery:* Notice is hand delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another address the owner designated in writing. Email or other electronic notice is allowed only if the owner has agreed in writing to receive it or our bylaws permit electronic notice.\n- *Virtual meetings:* Notice may go by first-class or express mail, prepaid courier, or approved electronic means. It counts as given when deposited for delivery or when sent electronically.\n- *Content:* Notice states the time, place, and agenda items. The agenda must describe the general nature of any proposed amendment to the declaration or bylaws and any budget or assessment change. It must also describe any proposal to remove a board member or officer when owner approval is required.\n\nDirectors and owners may join by phone or other technology that lets participants hear each other, unless our bylaws say otherwise. Remote participation counts as attending in person, so the notice should include call-in or login details.\n\nThese sections contain no emergency exception. If our {docs_abbrev} allow short-notice board action, we should reserve it for urgent, unforeseeable matters and record the reason in the minutes.\n\nKeep proof. A dated copy of each notice and agenda resolves most later challenges, especially with a record of how, when, and to whom it was delivered. Keep each owner's written consent to electronic notice on file as well.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Membership-meeting notice rules map directly to \u00a7\u00a7 3308 and 4308, while board-meeting and emergency guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:23:18-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:23:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_10b62b8ebb527db35894",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:22:49-07:00",
+            "jurisdiction": "us/pa",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/virtual_meetings",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/pa/meetings/virtual_meetings.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "68 Pa.C.S. \u00a7 3308",
+                    "consulted_at": "2026-10-09T20:22:33-07:00",
+                    "source_index": 15,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "d17b1cc3c76f455702cd1e9015fcb9d74a0592f360577cb6c88e6d27b0d8841d",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                },
+                {
+                    "citation": "68 Pa.C.S. \u00a7 4308",
+                    "consulted_at": "2026-10-09T20:22:33-07:00",
+                    "source_index": 16,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "daf893ee43ce24cbdc4d97b9044b1f6fc740bdf9127959e6532785e219c27296",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings"
+                    ]
+                },
+                {
+                    "citation": "68 Pa.C.S. \u00a7 5308",
+                    "consulted_at": "2026-10-09T20:22:33-07:00",
+                    "source_index": 17,
+                    "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "snapshot_hash": "a108edc98f30c43074b8cd01392dff9c09f33ba3c369b6369c5784c3282c1cb2",
+                    "notes": "Found by reading the whole document at www.legis.state.pa.us.",
+                    "topic_keys": [
+                        "election/timeline",
+                        "meetings/virtual_meetings"
+                    ]
+                }
+            ],
+            "previous_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.",
+            "canonical_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, directors and owners may join board and association meetings by conference telephone or other remote technology, including the Internet, as long as all participants can hear each other. Remote participation counts as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our {docs_abbrev} and bylaws do not restrict it.\n\nThe usual notice rules still apply. We must send notice 10 to 60 days before the meeting, and it must state the time, place, and agenda items. For virtual meetings, the law requires our bylaws to provide for notice either by first-class or express mail or courier, or by email or other electronic means. Electronic notice is allowed for owners who have agreed in writing to accept it or where our bylaws expressly permit it.\n\nAs best practice, include the link or dial-in details and any participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan the mechanics before the meeting rather than during it:\n\n- How directors and members will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails mid-meeting\n\nAssign someone other than the chair to monitor the electronic channel so that no participant is overlooked.\n\nTwo cautions. First, executive session requires a channel members cannot access, so plan a separate secure session.\n\nSecond, unless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded, and we must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than doing so by default.",
+            "superseded_record_id": "chk_621d089024c63d2be3fa",
+            "recommended_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, anyone may participate in a board or association meeting by conference telephone or other remote technology, including the Internet, as long as participants can hear each other. The law treats remote participation as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our declaration and bylaws do not restrict it.\n\nThe usual notice rules still apply. Notice must go out 10 to 60 days before the meeting. It must state the time, place, and agenda items, including the general nature of any proposed amendment, any budget or assessment changes, and any proposal to remove a director or officer. For virtual meetings, our bylaws must provide for notice by first-class or express mail or courier, or by email or other electronic means. Electronic notice is valid only for owners who have agreed to it in writing or where our bylaws expressly permit it.\n\nAs best practice, put the link or dial-in details and participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan these mechanics in advance:\n\n- How participants will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails\n\nAssign someone other than the chair to monitor the electronic channel so no one is overlooked. Hold any executive session on a separate, secure connection that members cannot access.\n\nUnless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded. We must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than recording by default.",
+            "accepted_text": "Pennsylvania law permits virtual and hybrid meetings. Under 68 Pa.C.S. {ifThenElse(hasText(assn_type, \"ondo\"), \"\u00a7 3308\", ifThenElse(hasText(assn_type, \"oop\"), \"\u00a7 4308\", \"\u00a7 5308\"))}, unless our bylaws provide otherwise, anyone may participate in a board or association meeting by conference telephone or other remote technology, including the Internet, as long as participants can hear each other. The law treats remote participation as in-person attendance, so remote participants count toward quorum and may vote. Before adopting a virtual format, confirm that our declaration and bylaws do not restrict it.\n\nThe usual notice rules still apply. Notice must go out 10 to 60 days before the meeting. It must state the time, place, and agenda items, including the general nature of any proposed amendment, any budget or assessment changes, and any proposal to remove a director or officer. For virtual meetings, our bylaws must provide for notice by first-class or express mail or courier, or by email or other electronic means. Electronic notice is valid only for owners who have agreed to it in writing or where our bylaws expressly permit it.\n\nAs best practice, put the link or dial-in details and participation instructions in the notice itself. For a hybrid meeting, list both the physical location and the electronic access information.\n\nPlan these mechanics in advance:\n\n- How participants will be identified\n- How quorum will be confirmed\n- How votes will be taken and recorded\n- How member comment will be managed\n- What happens if the connection fails\n\nAssign someone other than the chair to monitor the electronic channel so no one is overlooked. Hold any executive session on a separate, secure connection that members cannot access.\n\nUnless our bylaws provide otherwise, the board may record association meetings by audio or video. The presiding officer must announce at the start that the meeting is being recorded. We must keep the recording available to owners for at least six months. Decide deliberately whether to record rather than recording by default.",
+            "adaptive_topic_parameters": {
+                "entry_purpose": "Explain whether virtual and hybrid meetings are permitted and, if so, authority, requirements and considerations for them.",
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "without a physical location",
+                    "deemed present in person",
+                    "electronic means",
+                    "telephonically",
+                    "video conference",
+                    "remote participation",
+                    "concurrently hear one another",
+                    "hybrid meeting",
+                    "designated electronic platform",
+                    "reasonable measures to verify identification",
+                    "opportunity to participate and to vote"
+                ],
+                "topic_description_reference": "Authority and considerations for virtual and hybrid meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "Remote participation, notice, and recording rules come directly from the supplied \u00a7\u00a7 3308/4308/5308 excerpts; the quorum/voting inference and the planning and executive-session items are framed as consequences or best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:23:18-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:23:28-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-10-04T18:35:28-07:00",
-    "sources_fingerprint": "5836f365ff09df3782274bf94ef1be935cd10fd24222e6315db7d90c7cc8aae1",
-    "evidence_fingerprint": "af094f56dc94fa3eab10ca1bd0f1b2a0281c1e37f4a51b536a2f891199219140"
+    "last_source_index": null,
+    "updated_at": "2026-10-09T20:22:50-07:00",
+    "sources_fingerprint": "728cb9ffe88366a11f39f0a3e6f1654bac52fdbbbcfbf9d8cb9ee17bdd9aee5b",
+    "evidence_fingerprint": "1a58224b9e2cdd85d7161d08963966aae1b67170de81a7b96772676dc182f694"
 }

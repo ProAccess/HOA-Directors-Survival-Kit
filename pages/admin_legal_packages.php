@@ -8464,7 +8464,9 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         (isActivatedDecision ? '<span class="badge badge-success border">Activated</span>' :
                             (isAcceptedDecision ? '<span class="badge badge-light border">Accepted</span>' :
                                 (dec === 'rejected' ? '<span class="badge badge-light border text-muted">Rejected</span>' : '<span class="badge badge-warning">Change recommended</span>'))) :
-                        '<span class="badge badge-secondary">Unchanged</span>';
+                        (isActivatedDecision ?
+                            '<span class="badge badge-success border" title="The draft kept the existing text, which is in effect.">Unchanged \u00b7 in effect</span>' :
+                            '<span class="badge badge-secondary" title="The draft keeps the existing text; accepting it confirms that text.">Unchanged</span>');
                     const recordId = r.record_id || '';
                     const sourceLabel = sourceLabelForRecord(r);
                     const contextKey = String(r.context_key || '');
@@ -8750,6 +8752,29 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
 
             if (preview.applied_count === 0) {
+                const skips = Array.isArray(preview.skipped) ? preview.skipped : [];
+                const current = skips.filter(s => s.code === 'already_current');
+                // Every accepted draft keeps the text already on file: nothing to write, and that is the success case.
+                if (current.length && current.length === skips.length && !preview.error_count) {
+                    const fresh = current.filter(s => s.newly_current);
+                    if (fresh.length) {
+                        try {
+                            await call('applyAcceptedDecisions', {
+                                jurisdiction: jKey,
+                                layer,
+                                dry_run: false
+                            });
+                            await _loadCheckResults(jKey, true);
+                        } catch (e) {
+                            alert(_friendlyActionError('apply_changes', e.message));
+                            return;
+                        }
+                    }
+                    alert('Nothing needed writing for ' + _jurisdictionName(jKey) + ': every accepted topic\'s text is already in effect.' +
+                        (fresh.length ? '\n\n' + fresh.length + ' accepted draft(s) kept the existing text unchanged and are now marked Activated: ' +
+                            fresh.map(s => s.topic_key).join(', ') + '.' : ''));
+                    return;
+                }
                 const skippedMsg = preview.skipped_count > 0 ?
                     '\n\n' + preview.skipped_count + ' record(s) skipped: ' +
                     preview.skipped.map(s => s.topic_key + ' — ' + s.reason).join('; ') :

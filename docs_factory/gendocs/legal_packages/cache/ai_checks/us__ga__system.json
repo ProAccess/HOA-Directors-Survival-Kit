@@ -1,17 +1,17 @@
 {
-    "run_id": "run_d856e227abbf8fa0",
-    "checked_at": "2026-10-05T14:41:04-07:00",
+    "run_id": "run_83bea162053a50c6",
+    "checked_at": "2026-10-09T20:28:52-07:00",
     "jurisdiction": "us/ga",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "enforcement",
+    "topic_key": "enforcement/fine_schedule",
     "source_index": null,
     "context_key": "",
     "record_count": 373,
-    "completed_count": 13,
-    "total_count": 35,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
-    "run_mode": "evidence_only",
+    "run_mode": "synthesis_only",
     "records": [
         {
             "record_id": "chk_befac436c746b0952093",
@@ -910,89 +910,6 @@
             "confidence": 0.75,
             "ai_self_confidence": 0.75,
             "ai_self_confidence_reason": "The default one-third quorum and the \"throughout the meeting\" rule come directly from \u00a7 44-3-228, while the guidance on proxy counting and adjournment is framed as best practice.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T14:44:07-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T14:44:07-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_713ce3e34a760ea3f929",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-02T18:31:03-07:00",
-            "jurisdiction": "us/ga",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "enforcement/fine_schedule",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/enforcement/fine_schedule.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "\u00a7 44-3-223",
-                    "consulted_at": "2026-10-02T18:30:43-07:00",
-                    "source_index": 8,
-                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
-                    "snapshot_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
-                    "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
-                    "topic_keys": [
-                        "corp_structure/quasi_government",
-                        "enforcement/fine_schedule"
-                    ]
-                }
-            ],
-            "previous_text": "A fine is enforceable only if the groundwork exists first. Adopt a written schedule of monetary penalties, distribute it to members before enforcing under it, and keep it current. Many states require both adoption and distribution as preconditions, and a penalty imposed under a schedule members never received is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized; specific ones prevent them.\n\nKnow the limits. Some states cap fine amounts, restrict daily or continuing fines, require a hearing before each penalty, or prohibit treating a fine as an assessment for lien and foreclosure purposes. That last restriction surprises boards regularly, and our collection policy should reflect it.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case. Confirm the current requirements in {state} on adoption, distribution, caps, and collection before adopting or enforcing the schedule, and read our {docs_abbrev} alongside them.",
-            "canonical_text": "A fine is enforceable only if the groundwork exists first. Adopt a written schedule of monetary penalties, distribute it to members before enforcing under it, and keep it current. Many states require both adoption and distribution as preconditions, and a penalty imposed under a schedule members never received is vulnerable from the outset.\n\nBuild the schedule around violations we actually enforce. State the amount or range for each, and say plainly whether penalties escalate for continuing or repeated violations. Vague categories produce arguments about whether a particular fine was authorized; specific ones prevent them.\n\nKnow the limits. Some states cap fine amounts, restrict daily or continuing fines, require a hearing before each penalty, or prohibit treating a fine as an assessment for lien and foreclosure purposes. That last restriction surprises boards regularly, and our collection policy should reflect it.\n\nRevise the schedule deliberately, with member notice before changes take effect, rather than adjusting amounts case by case. Confirm the current requirements in {state} on adoption, distribution, caps, and collection before adopting or enforcing the schedule, and read our {docs_abbrev} alongside them.",
-            "superseded_record_id": "",
-            "recommended_text": "Before we fine anyone, we should confirm that our declaration authorizes fines. Under the Georgia Property Owners' Association Act, \u00a7 44-3-223, an association may impose fines only \"if and to the extent provided in the instrument.\" This is the recorded declaration that submits the community to the Act. Any amounts, procedures, or limits the declaration sets control our schedule.\n\nAdopt the schedule as a written rule and deliver it to every owner before enforcing it. The statute binds owners and occupants only to *reasonable* rules that \"have been provided to the lot owners.\" A fine under a schedule owners never received is vulnerable from the start. Keep proof of distribution in our records.\n\nBuild the schedule around violations we actually enforce:\n\n- State the amount or range for each violation.\n- Say plainly whether penalties escalate for continuing or repeated violations.\n- Keep amounts proportionate so the rule stays defensible as reasonable.\n\nVague categories invite arguments about whether a particular fine was authorized. Specific ones prevent them.\n\nKnow the statutory limits on enforcement:\n\n- Fines may not affect voting rights. We may not deny an owner the right to vote in board elections because of unpaid fines.\n- Voting rights may be suspended temporarily only for failure to pay regular or special assessments.\n- We may suspend use of certain common areas and services paid for as a common expense. No suspension may deny an owner or occupant access to the lot.\n\nFines are one tool among several. Section 44-3-223 also allows lawsuits to recover sums due, damages, and injunctive relief (a court order to stop or correct a violation). We may seek an injunction after giving the notice the declaration requires, or ten days' written notice if it is silent. No notice is needed for a clear and imminent danger to life, person, or property, or where waiting would make relief moot.\n\nSection 44-3-223 does not address whether unpaid fines may be collected as a lien. Confirm that with our declaration and counsel before writing our collection policy. Revise the schedule deliberately, giving owners notice before changes take effect, rather than adjusting amounts case by case.",
-            "accepted_text": "Before we fine anyone, we should confirm that our declaration authorizes fines. Under the Georgia Property Owners' Association Act, \u00a7 44-3-223, an association may impose fines only \"if and to the extent provided in the instrument.\" This is the recorded declaration that submits the community to the Act. Any amounts, procedures, or limits the declaration sets control our schedule.\n\nAdopt the schedule as a written rule and deliver it to every owner before enforcing it. The statute binds owners and occupants only to *reasonable* rules that \"have been provided to the lot owners.\" A fine under a schedule owners never received is vulnerable from the start. Keep proof of distribution in our records.\n\nBuild the schedule around violations we actually enforce:\n\n- State the amount or range for each violation.\n- Say plainly whether penalties escalate for continuing or repeated violations.\n- Keep amounts proportionate so the rule stays defensible as reasonable.\n\nVague categories invite arguments about whether a particular fine was authorized. Specific ones prevent them.\n\nKnow the statutory limits on enforcement:\n\n- Fines may not affect voting rights. We may not deny an owner the right to vote in board elections because of unpaid fines.\n- Voting rights may be suspended temporarily only for failure to pay regular or special assessments.\n- We may suspend use of certain common areas and services paid for as a common expense. No suspension may deny an owner or occupant access to the lot.\n\nFines are one tool among several. Section 44-3-223 also allows lawsuits to recover sums due, damages, and injunctive relief (a court order to stop or correct a violation). We may seek an injunction after giving the notice the declaration requires, or ten days' written notice if it is silent. No notice is needed for a clear and imminent danger to life, person, or property, or where waiting would make relief moot.\n\nSection 44-3-223 does not address whether unpaid fines may be collected as a lien. Confirm that with our declaration and counsel before writing our collection policy. Revise the schedule deliberately, giving owners notice before changes take effect, rather than adjusting amounts case by case.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 325,
-                "search_terms_reference": [
-                    "may not exceed per violation",
-                    "levy reasonable fines for violations",
-                    "fine for each day the violation continues",
-                    "aggregate amount of the fines",
-                    "adopted and distributed schedule of fines",
-                    "fine may not constitute a lien",
-                    "increase in the amount of the fine",
-                    "schedule of fines",
-                    "monetary penalty",
-                    "continuing violation"
-                ],
-                "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "ai_self_confidence": 0.8,
-            "ai_self_confidence_reason": "Every statutory claim tracks the supplied \u00a7 44-3-223 excerpt; schedule-design and revision guidance is framed as best practice, and lien treatment is deliberately left unasserted.",
             "grounding_overridden": false,
             "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
@@ -25302,9 +25219,93 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_e2a008e49816d496dd2d",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:29:41-07:00",
+            "jurisdiction": "us/ga",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "enforcement/fine_schedule",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/ga/enforcement/fine_schedule.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "O.C.G.A. \u00a7 44-3-223",
+                    "consulted_at": "2026-10-09T20:28:52-07:00",
+                    "source_index": 8,
+                    "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
+                    "snapshot_hash": "2606a458877e4a097ef70321be8693c8ca91032c3f39ffb59c8c8cc30b242f23",
+                    "notes": "Narrowed on 2026-09-29 from: O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act) \u2014 compliance with the instrument and with rules and regulations; penalties for noncompliance \u2014 The search snippets I retrieved did not show a Georgia statute that requires general 'mini-government' due process for associations. That would include a mandatory notice-and-hearing before fines, uniform enforcement, open meetings, or limits on sign display. Section 44-3-223 is the closest provision. It requires owners to follow the instrument and reasonable rules. It says the association may impose fines and suspend voting or common-area use only if and to the extent the instrument provides. It says fines cannot impact voting rights. It lets the association seek injunctive relief after notice under the instrument, or 10 days' written notice if the instrument is silent. The Justia snippet was cut off partway through the fines sentence, so I did not see the full current text, including any hearing language. The condominium counterpart is \u00a7 44-3-76: https://law.justia.com/codes/georgia/title-44/chapter-3/article-3/section-44-3-76/. I did not verify the pages on the official Georgia General Assembly site. Justia and FindLaw are code publishers. The FindLaw snippet appears to show an older version of the text. I did not retrieve the other POA Act sections, such as 44-3-231 on association powers, in full.",
+                    "topic_keys": [
+                        "corp_structure/quasi_government",
+                        "enforcement/fine_schedule"
+                    ]
+                }
+            ],
+            "previous_text": "Before we fine anyone, we should confirm that our declaration authorizes fines. Under the Georgia Property Owners' Association Act, \u00a7 44-3-223, an association may impose fines only \"if and to the extent provided in the instrument.\" This is the recorded declaration that submits the community to the Act. Any amounts, procedures, or limits the declaration sets control our schedule.\n\nAdopt the schedule as a written rule and deliver it to every owner before enforcing it. The statute binds owners and occupants only to *reasonable* rules that \"have been provided to the lot owners.\" A fine under a schedule owners never received is vulnerable from the start. Keep proof of distribution in our records.\n\nBuild the schedule around violations we actually enforce:\n\n- State the amount or range for each violation.\n- Say plainly whether penalties escalate for continuing or repeated violations.\n- Keep amounts proportionate so the rule stays defensible as reasonable.\n\nVague categories invite arguments about whether a particular fine was authorized. Specific ones prevent them.\n\nKnow the statutory limits on enforcement:\n\n- Fines may not affect voting rights. We may not deny an owner the right to vote in board elections because of unpaid fines.\n- Voting rights may be suspended temporarily only for failure to pay regular or special assessments.\n- We may suspend use of certain common areas and services paid for as a common expense. No suspension may deny an owner or occupant access to the lot.\n\nFines are one tool among several. Section 44-3-223 also allows lawsuits to recover sums due, damages, and injunctive relief (a court order to stop or correct a violation). We may seek an injunction after giving the notice the declaration requires, or ten days' written notice if it is silent. No notice is needed for a clear and imminent danger to life, person, or property, or where waiting would make relief moot.\n\nSection 44-3-223 does not address whether unpaid fines may be collected as a lien. Confirm that with our declaration and counsel before writing our collection policy. Revise the schedule deliberately, giving owners notice before changes take effect, rather than adjusting amounts case by case.",
+            "canonical_text": "Before we fine anyone, we should confirm that our declaration authorizes fines. Under the Georgia Property Owners' Association Act, \u00a7 44-3-223, an association may impose fines only \"if and to the extent provided in the instrument.\" This is the recorded declaration that submits the community to the Act. Any amounts, procedures, or limits the declaration sets control our schedule.\n\nAdopt the schedule as a written rule and deliver it to every owner before enforcing it. The statute binds owners and occupants only to *reasonable* rules that \"have been provided to the lot owners.\" A fine under a schedule owners never received is vulnerable from the start. Keep proof of distribution in our records.\n\nBuild the schedule around violations we actually enforce:\n\n- State the amount or range for each violation.\n- Say plainly whether penalties escalate for continuing or repeated violations.\n- Keep amounts proportionate so the rule stays defensible as reasonable.\n\nVague categories invite arguments about whether a particular fine was authorized. Specific ones prevent them.\n\nKnow the statutory limits on enforcement:\n\n- Fines may not affect voting rights. We may not deny an owner the right to vote in board elections because of unpaid fines.\n- Voting rights may be suspended temporarily only for failure to pay regular or special assessments.\n- We may suspend use of certain common areas and services paid for as a common expense. No suspension may deny an owner or occupant access to the lot.\n\nFines are one tool among several. Section 44-3-223 also allows lawsuits to recover sums due, damages, and injunctive relief (a court order to stop or correct a violation). We may seek an injunction after giving the notice the declaration requires, or ten days' written notice if it is silent. No notice is needed for a clear and imminent danger to life, person, or property, or where waiting would make relief moot.\n\nSection 44-3-223 does not address whether unpaid fines may be collected as a lien. Confirm that with our declaration and counsel before writing our collection policy. Revise the schedule deliberately, giving owners notice before changes take effect, rather than adjusting amounts case by case.",
+            "superseded_record_id": "chk_713ce3e34a760ea3f929",
+            "recommended_text": "Before fining anyone, confirm that our declaration authorizes fines. Under O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act), an association may impose fines only \"if and to the extent provided in the instrument,\" meaning our recorded declaration. The statute sets no dollar cap or daily limit, so the declaration's amounts, procedures, and limits control our schedule.\n\nAdopt the schedule as a written rule and deliver it to every owner before enforcing it. The statute binds owners and occupants only to *reasonable* rules that \"have been provided to the lot owners.\" A fine under a schedule owners never received is vulnerable. Keep proof of distribution.\n\nBuild the schedule around violations we actually enforce:\n\n- State the amount or range for each violation.\n- Say whether penalties escalate for continuing or repeated violations.\n- Keep amounts proportionate so the rule stays defensible as reasonable.\n\nSpecific categories prevent disputes over whether a fine was authorized.\n\nEach of these tools is available only if and to the extent our declaration provides for it:\n\n- Fines may not affect voting rights, including the right to vote in board elections.\n- Voting rights may be suspended temporarily only for failure to pay regular or special assessments.\n- Use of certain common areas and services paid for as a common expense may be suspended. No suspension may deny an owner or occupant access to the lot.\n\nSection 44-3-223 also allows lawsuits to recover sums due, damages, and injunctive relief (a court order to stop or correct a violation). We may seek an injunction without first trying other remedies, after giving the notice our declaration requires, or ten days' written notice if it is silent. No notice is needed for a clear and imminent danger to life, person, or property, or where waiting would make relief moot.\n\nThe statute is silent on whether unpaid fines may become a lien; confirm with our declaration and counsel before writing our collection policy. Revise the schedule deliberately, with advance notice to owners, rather than case by case.",
+            "accepted_text": "Before fining anyone, confirm that our declaration authorizes fines. Under O.C.G.A. \u00a7 44-3-223 (Georgia Property Owners' Association Act), an association may impose fines only \"if and to the extent provided in the instrument,\" meaning our recorded declaration. The statute sets no dollar cap or daily limit, so the declaration's amounts, procedures, and limits control our schedule.\n\nAdopt the schedule as a written rule and deliver it to every owner before enforcing it. The statute binds owners and occupants only to *reasonable* rules that \"have been provided to the lot owners.\" A fine under a schedule owners never received is vulnerable. Keep proof of distribution.\n\nBuild the schedule around violations we actually enforce:\n\n- State the amount or range for each violation.\n- Say whether penalties escalate for continuing or repeated violations.\n- Keep amounts proportionate so the rule stays defensible as reasonable.\n\nSpecific categories prevent disputes over whether a fine was authorized.\n\nEach of these tools is available only if and to the extent our declaration provides for it:\n\n- Fines may not affect voting rights, including the right to vote in board elections.\n- Voting rights may be suspended temporarily only for failure to pay regular or special assessments.\n- Use of certain common areas and services paid for as a common expense may be suspended. No suspension may deny an owner or occupant access to the lot.\n\nSection 44-3-223 also allows lawsuits to recover sums due, damages, and injunctive relief (a court order to stop or correct a violation). We may seek an injunction without first trying other remedies, after giving the notice our declaration requires, or ten days' written notice if it is silent. No notice is needed for a clear and imminent danger to life, person, or property, or where waiting would make relief moot.\n\nThe statute is silent on whether unpaid fines may become a lien; confirm with our declaration and counsel before writing our collection policy. Revise the schedule deliberately, with advance notice to owners, rather than case by case.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 325,
+                "search_terms_reference": [
+                    "may not exceed per violation",
+                    "levy reasonable fines for violations",
+                    "fine for each day the violation continues",
+                    "aggregate amount of the fines",
+                    "adopted and distributed schedule of fines",
+                    "fine may not constitute a lien",
+                    "increase in the amount of the fine",
+                    "schedule of fines",
+                    "monetary penalty",
+                    "continuing violation"
+                ],
+                "topic_description_reference": "Statutory limits or guidance on setting fine amounts for infractions"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.75,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "Every legal claim tracks the supplied \u00a7 44-3-223 text, and the remaining guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:29:54-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:30:02-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-10-05T14:41:06-07:00",
-    "sources_fingerprint": "08099955c6e52d2916a95f19c15b346f9ab4767cefcb2fe005274808aaf3df55",
-    "evidence_fingerprint": "7cb139bc2e337d549a6d021c28ef63a7ebebe1d8b2ad3a7306bffe3416389eb4"
+    "last_source_index": null,
+    "updated_at": "2026-10-09T20:29:41-07:00",
+    "sources_fingerprint": "539b6be50ef304c37341743c76260c105348aa620a07c140340942010030e35a",
+    "evidence_fingerprint": "917b283ca493705906e720eb8a35907f6a3dd1509996897b2af49b6f13126778"
 }

@@ -1,17 +1,17 @@
 {
-    "run_id": "run_304fd54c9ec8bb56",
-    "checked_at": "2026-10-06T11:11:20-07:00",
+    "run_id": "run_039f5ced96c91bfd",
+    "checked_at": "2026-10-09T20:24:52-07:00",
     "jurisdiction": "us/az",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "meetings",
+    "topic_key": "meetings/notice_requirement",
     "source_index": null,
     "context_key": "",
-    "record_count": 1429,
-    "completed_count": 34,
-    "total_count": 35,
+    "record_count": 1431,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
-    "run_mode": "evidence_only",
+    "run_mode": "synthesis_only",
     "records": [
         {
             "record_id": "chk_7c56574b418dafdec6c4",
@@ -96362,9 +96362,211 @@
                     "notes": "Evidence relevance scoring record generated during source verification."
                 }
             ]
+        },
+        {
+            "record_id": "chk_de48076753cb8786b81d",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:24:50-07:00",
+            "jurisdiction": "us/az",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/member_participation",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/az/meetings/member_participation.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "A.R.S. \u00a7 33-1248",
+                    "consulted_at": "2026-10-09T20:24:17-07:00",
+                    "source_index": 28,
+                    "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+                    "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1248, 33-1804 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/notice_requirement"
+                    ]
+                },
+                {
+                    "citation": "A.R.S. \u00a7 33-1804",
+                    "consulted_at": "2026-10-09T20:24:17-07:00",
+                    "source_index": 29,
+                    "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "3a042f861de6bcd73b781478e49ed8d59614b0904ab0ea487f85acdc420279f1",
+                    "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1248, 33-1804 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "meetings/executive_session",
+                        "meetings/member_participation"
+                    ]
+                }
+            ],
+            "previous_text": "Members of ours have a statutory right to be present and to be heard. Under A.R.S. {ifThenElse(hasText(assn_type, \"condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, and regardless of anything in our governing documents, meetings of the members, meetings of the board, and any *regularly scheduled committee meetings* are open to every member or to a representative the member designates in writing. Those attending must be allowed to speak at an appropriate time during the proceedings.\n\nTwo protections are specific. First, after the board discusses an agenda item but before it takes formal action, a member or designated representative must be allowed to speak once. This is in addition to any other chance to speak. Second, the board must provide for a reasonable number of persons to speak on each side of an issue. A board that hears objections early usually avoids litigating them later.\n\nSet ground rules in advance and apply them evenly. The statute allows reasonable time limits on speakers. A per-speaker time limit, a sign-up sheet, and a rule that comments go to the board rather than to other members will handle almost every meeting. Announce the rules at the start so enforcing them does not look personal.\n\nAttendees may audiotape or videotape the open portions of board and member meetings. We may not require advance notice. Our reasonable recording rules may not prevent recording, unless the board records the meeting itself and gives members the unedited recording on request.\n\nSpeaking is not deciding: the board listens, then votes. When a member raises something not on the agenda, hear the concern and place it on a future agenda rather than acting on the spot.\n\nMembers may be excluded only from portions of a meeting limited to the narrow subjects the statute lists. These include legal advice, litigation, and individual personal or employee matters{ifThenElse(hasText(assn_type, \"condo\"), \"\", \", and those closed portions are limited to consideration without action\")}. A member appealing a cited violation or penalty may ask that the appeal be heard in open session.",
+            "canonical_text": "Members of ours have a statutory right to be present and to be heard. Under A.R.S. {ifThenElse(hasText(assn_type, \"condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, and regardless of anything in our governing documents, meetings of the members, meetings of the board, and any *regularly scheduled committee meetings* are open to every member or to a representative the member designates in writing. Those attending must be allowed to speak at an appropriate time during the proceedings.\n\nTwo protections are specific. First, after the board discusses an agenda item but before it takes formal action, a member or designated representative must be allowed to speak once. This is in addition to any other chance to speak. Second, the board must provide for a reasonable number of persons to speak on each side of an issue. A board that hears objections early usually avoids litigating them later.\n\nSet ground rules in advance and apply them evenly. The statute allows reasonable time limits on speakers. A per-speaker time limit, a sign-up sheet, and a rule that comments go to the board rather than to other members will handle almost every meeting. Announce the rules at the start so enforcing them does not look personal.\n\nAttendees may audiotape or videotape the open portions of board and member meetings. We may not require advance notice. Our reasonable recording rules may not prevent recording, unless the board records the meeting itself and gives members the unedited recording on request.\n\nSpeaking is not deciding: the board listens, then votes. When a member raises something not on the agenda, hear the concern and place it on a future agenda rather than acting on the spot.\n\nMembers may be excluded only from portions of a meeting limited to the narrow subjects the statute lists. These include legal advice, litigation, and individual personal or employee matters{ifThenElse(hasText(assn_type, \"condo\"), \"\", \", and those closed portions are limited to consideration without action\")}. A member appealing a cited violation or penalty may ask that the appeal be heard in open session.",
+            "superseded_record_id": "",
+            "recommended_text": "Our members have a statutory right to be present and to be heard. Under A.R.S. {ifThenElse(hasText(assn_type, \"condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, and regardless of anything in our governing documents, meetings of the members, meetings of the board, and any *regularly scheduled committee meetings* are open to every member and to any representative a member designates in writing. Those attending must be allowed to speak at an appropriate time during the proceedings.\n\nTwo protections are specific. First, after the board discusses an agenda item but before it takes formal action, a member or designated representative must be allowed to speak once on that item, in addition to any other chance to speak. Second, the board must provide for a reasonable number of persons to speak on each side of an issue. A board that hears objections early usually avoids litigating them later.\n\nThe statute allows reasonable time limits on speakers. A per-speaker time limit, a sign-up sheet, and a rule that comments go to the board rather than to other members will handle almost every meeting. Announce the rules at the start and apply them evenly so enforcement never looks personal.\n\nAttendees may audiotape or videotape the open portions of board and member meetings without giving advance notice. Our recording rules must be reasonable. They may not prevent attendees from recording unless the board records the meeting itself and gives members the unedited recording on request, with no restriction on its use as evidence in a dispute.\n\nWhen a member raises something not on the agenda, hear the concern and schedule it for a future agenda rather than acting on the spot.\n\nMembers may be excluded only from portions of a meeting limited to the narrow subjects the statute lists. These include legal advice, litigation, and individual personal or employee matters{ifThenElse(hasText(assn_type, \"condo\"), \"\", \", and those closed portions are limited to consideration without action\")}. A member appealing a cited violation or penalty may ask that the appeal be heard in open session.",
+            "accepted_text": "Our members have a statutory right to be present and to be heard. Under A.R.S. {ifThenElse(hasText(assn_type, \"condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, and regardless of anything in our governing documents, meetings of the members, meetings of the board, and any *regularly scheduled committee meetings* are open to every member and to any representative a member designates in writing. Those attending must be allowed to speak at an appropriate time during the proceedings.\n\nTwo protections are specific. First, after the board discusses an agenda item but before it takes formal action, a member or designated representative must be allowed to speak once on that item, in addition to any other chance to speak. Second, the board must provide for a reasonable number of persons to speak on each side of an issue. A board that hears objections early usually avoids litigating them later.\n\nThe statute allows reasonable time limits on speakers. A per-speaker time limit, a sign-up sheet, and a rule that comments go to the board rather than to other members will handle almost every meeting. Announce the rules at the start and apply them evenly so enforcement never looks personal.\n\nAttendees may audiotape or videotape the open portions of board and member meetings without giving advance notice. Our recording rules must be reasonable. They may not prevent attendees from recording unless the board records the meeting itself and gives members the unedited recording on request, with no restriction on its use as evidence in a dispute.\n\nWhen a member raises something not on the agenda, hear the concern and schedule it for a future agenda rather than acting on the spot.\n\nMembers may be excluded only from portions of a meeting limited to the narrow subjects the statute lists. These include legal advice, litigation, and individual personal or employee matters{ifThenElse(hasText(assn_type, \"condo\"), \"\", \", and those closed portions are limited to consideration without action\")}. A member appealing a cited violation or penalty may ask that the appeal be heard in open session.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "must_include": [
+                    "Succinct description of members rights and opportunity to be heard, limits on participation."
+                ],
+                "must_avoid": [
+                    "Meeting topics covered elsewhere."
+                ],
+                "search_terms_reference": [
+                    "right to attend",
+                    "right to speak",
+                    "meetings shall be open to all members",
+                    "reasonable opportunity to be heard",
+                    "designated period for owner comment",
+                    "prior to a vote on an agenda item",
+                    "rules governing member comments",
+                    "subject to reasonable rules of order",
+                    "before board action is taken"
+                ],
+                "topic_description_reference": "Member rights to attend and speak at open meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.5,
+            "ai_self_confidence": 0.88,
+            "ai_self_confidence_reason": "Every legal claim is directly supported by the supplied subsection A text of both statutes.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:25:52-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:25:59-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
+        },
+        {
+            "record_id": "chk_440b69db88894f805003",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:25:14-07:00",
+            "jurisdiction": "us/az",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "meetings/notice_requirement",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/az/meetings/notice_requirement.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "A.R.S. \u00a7 33-1248",
+                    "consulted_at": "2026-10-09T20:24:52-07:00",
+                    "source_index": 28,
+                    "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "75813d6353c41e5f52693993a1be1bf2a836c03cbbad357a41bbff64d41efd2a",
+                    "notes": "Split on 2026-09-26 from: A.R.S. \u00a7\u00a7 33-1248, 33-1804 \u2014 Section-level draft mapping for AZ; verify exact subsection applicability during human legal review.",
+                    "topic_keys": [
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/notice_requirement"
+                    ]
+                },
+                {
+                    "citation": "Ariz. Rev. Stat. \u00a7 33-1804(B), (D)",
+                    "consulted_at": "2026-10-09T20:24:52-07:00",
+                    "source_index": 57,
+                    "url": "https://www.azleg.gov/ars/33/01804.htm",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "3a042f861de6bcd73b781478e49ed8d59614b0904ab0ea487f85acdc420279f1",
+                    "notes": "A.R.S. \u00a7 33-1804 is the open meetings/notice statute for Arizona planned communities under Title 33, Chapter 16 (the Planned Communities Act), distinct from the Condominium Act (\u00a7 33-1248). Subsection (B) requires that notice of a members' meeting be hand-delivered or sent prepaid by U.S. mail not fewer than ten nor more than fifty days in advance, and state the date, time, and place of the meeting (and purpose for annual/regular/special meetings). Subsection (D) separately requires that notice of board of directors meetings (after termination of declarant control) be given at least forty-eight hours in advance by newsletter, conspicuous posting, or any other reasonable means as determined by the board. An affidavit of notice by an officer is prima facie evidence that notice was given, and notice is not required for board meetings in emergency circumstances. The Arizona Ombudsman-Citizens' Aide office confirms that 'A.R.S. \u00a7 33-1804 governs the open meetings of planned communities.'",
+                    "topic_keys": [
+                        "meetings/notice_requirement"
+                    ]
+                }
+            ],
+            "previous_text": "Under A.R.S. {ifThenElse(hasText(assn_type, \"Condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, notice of each board meeting must reach members at least *48 hours* in advance, by newsletter, conspicuous posting, or any other reasonable means the board determines. The notice must state the date, time, and place of the meeting. If our {docs_abbrev} call for longer notice or a specific method, sound practice is to follow the stricter standard.\n\nA few habits keep us compliant:\n\n- Adopt one or two delivery methods and use them every time. Options include a fixed posting location, an email list, the community website, or a newsletter.\n- Count the 48 hours back from the meeting's start time, and add a cushion so a late agenda item never shortens the notice period.\n- Send the agenda with the notice. Members may attend and speak at an appropriate time, including once after the board discusses an item but before it takes formal action. An advance agenda makes that right meaningful.\n\nEmergency meetings are a narrow exception. They are limited to business or action that cannot wait 48 hours. The minutes must state the reason for the emergency, and the board reads and approves them at the next regularly scheduled meeting.\n\nKeep proof of every notice. Save a dated copy of the notice and agenda, a photo of the posting or a record of the email distribution, and the minutes. An officer's signed statement that notice was given (an affidavit of notice) is also useful evidence.\n\nMembers' meetings follow a different schedule. The statute requires notice at least 10 but not more than 50 days in advance, and all meetings must be held in Arizona. Confirm those requirements, and any added bylaw terms, before calling an annual or special meeting.",
+            "canonical_text": "Under A.R.S. {ifThenElse(hasText(assn_type, \"Condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, notice of each board meeting must reach members at least *48 hours* in advance, by newsletter, conspicuous posting, or any other reasonable means the board determines. The notice must state the date, time, and place of the meeting. If our {docs_abbrev} call for longer notice or a specific method, sound practice is to follow the stricter standard.\n\nA few habits keep us compliant:\n\n- Adopt one or two delivery methods and use them every time. Options include a fixed posting location, an email list, the community website, or a newsletter.\n- Count the 48 hours back from the meeting's start time, and add a cushion so a late agenda item never shortens the notice period.\n- Send the agenda with the notice. Members may attend and speak at an appropriate time, including once after the board discusses an item but before it takes formal action. An advance agenda makes that right meaningful.\n\nEmergency meetings are a narrow exception. They are limited to business or action that cannot wait 48 hours. The minutes must state the reason for the emergency, and the board reads and approves them at the next regularly scheduled meeting.\n\nKeep proof of every notice. Save a dated copy of the notice and agenda, a photo of the posting or a record of the email distribution, and the minutes. An officer's signed statement that notice was given (an affidavit of notice) is also useful evidence.\n\nMembers' meetings follow a different schedule. The statute requires notice at least 10 but not more than 50 days in advance, and all meetings must be held in Arizona. Confirm those requirements, and any added bylaw terms, before calling an annual or special meeting.",
+            "superseded_record_id": "",
+            "recommended_text": "Under A.R.S. {ifThenElse(hasText(assn_type, \"Condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, notice of each board meeting must reach members at least *48 hours* in advance, by newsletter, conspicuous posting, or any other reasonable means the board determines. The notice must state the date, time, and place of the meeting, and every board meeting must be held in Arizona. If our {docs_abbrev} call for longer notice or a specific method, sound practice is to follow the stricter standard.\n\nA few habits keep us compliant:\n\n- Adopt one or two delivery methods and use them every time. Options include a fixed posting location, an email list, the community website, or a newsletter.\n- Count the 48 hours back from the meeting's start time, and add a cushion so a late agenda item never shortens the notice period.\n- Send the agenda with the notice. Members may attend and speak at an appropriate time, including once after the board discusses an item but before it takes formal action. An advance agenda makes that right meaningful.\n\nEmergency meetings are a narrow exception. They are limited to business or action that cannot wait 48 hours. The minutes must state the reason for the emergency, and the board reads and approves them at the next regularly scheduled meeting.\n\nKeep proof of every notice. Save a dated copy of the notice and agenda, a photo of the posting or a record of the email distribution, and the minutes. An officer's signed affidavit of notice is especially valuable. The law treats it as *prima facie evidence*, meaning it is accepted as proof that notice was given unless someone shows otherwise.\n\nMembers' meetings follow a different schedule. The secretary must send notice at least 10 but not more than 50 days in advance. Confirm that timing, the required delivery method, and any added bylaw terms before calling an annual or special meeting.",
+            "accepted_text": "Under A.R.S. {ifThenElse(hasText(assn_type, \"Condo\"), \"\u00a7 33-1248\", \"\u00a7 33-1804\")}, notice of each board meeting must reach members at least *48 hours* in advance, by newsletter, conspicuous posting, or any other reasonable means the board determines. The notice must state the date, time, and place of the meeting, and every board meeting must be held in Arizona. If our {docs_abbrev} call for longer notice or a specific method, sound practice is to follow the stricter standard.\n\nA few habits keep us compliant:\n\n- Adopt one or two delivery methods and use them every time. Options include a fixed posting location, an email list, the community website, or a newsletter.\n- Count the 48 hours back from the meeting's start time, and add a cushion so a late agenda item never shortens the notice period.\n- Send the agenda with the notice. Members may attend and speak at an appropriate time, including once after the board discusses an item but before it takes formal action. An advance agenda makes that right meaningful.\n\nEmergency meetings are a narrow exception. They are limited to business or action that cannot wait 48 hours. The minutes must state the reason for the emergency, and the board reads and approves them at the next regularly scheduled meeting.\n\nKeep proof of every notice. Save a dated copy of the notice and agenda, a photo of the posting or a record of the email distribution, and the minutes. An officer's signed affidavit of notice is especially valuable. The law treats it as *prima facie evidence*, meaning it is accepted as proof that notice was given unless someone shows otherwise.\n\nMembers' meetings follow a different schedule. The secretary must send notice at least 10 but not more than 50 days in advance. Confirm that timing, the required delivery method, and any added bylaw terms before calling an annual or special meeting.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice of the meeting",
+                    "notice of a board meeting",
+                    "at least ten days before the meeting",
+                    "days before the meeting",
+                    "hand delivery or first-class mail",
+                    "notice by electronic mail",
+                    "posted on the association website",
+                    "time date and location of the meeting",
+                    "emergency meeting without notice",
+                    "notice shall state",
+                    "affidavit of mailing or posting"
+                ],
+                "topic_description_reference": "Required advance notice period and delivery method for board meetings"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.45,
+            "ai_self_confidence_reason": "The excerpts are truncated and support only the open-meeting, in-state, and 10\u201350-day member notice rules, so the 48-hour, emergency, and affidavit provisions rely on general knowledge of the statute.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:25:52-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:25:59-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-10-06T11:11:37-07:00",
-    "sources_fingerprint": "b133051eea4f3da6dfa8366192d2ad917e70858eac91f8fa2b965b5863621ce5",
-    "evidence_fingerprint": "a526ee5d41b9c749c4bde1a74792450b1855ea8b58c56db85deca7ab0c144126"
+    "last_source_index": null,
+    "updated_at": "2026-10-09T20:25:15-07:00",
+    "sources_fingerprint": "9c46cb2b121feb054e324395884cd983a9796edc1759919bfce1551401d9fdbc",
+    "evidence_fingerprint": "2867f33cd16119991a86a8529a86fc31dcdd8ce11117c778586a0ee4da0706de"
 }

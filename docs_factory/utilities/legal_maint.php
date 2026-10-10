@@ -12879,6 +12879,7 @@ switch ($action) {
             $skipped = [];
             $errors  = [];
             $topicBases = [];
+            $markedCurrent = 0;
 
             $acceptedCandidates = [];
             foreach ($run['records'] as $idx => $record) {
@@ -12976,7 +12977,16 @@ switch ($action) {
                 if ($previousContent === $acceptedText) {
                     // Already on disk, so the text now rests on the sources it was generated from.
                     if (!$dryRun) $topicBases[$topicKey] = topicSourceBasisSignature((array)($record['sources_consulted'] ?? []), $topicKey);
-                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'reason' => 'Content already matches accepted text.'];
+                    // Accepting a draft that keeps the text unchanged leaves nothing to write, but it is in effect: recorded as activated.
+                    $newlyCurrent = empty($record['auto_applied']);
+                    if (!$dryRun && $newlyCurrent) {
+                        $record['auto_applied'] = true;
+                        $record['applied_at'] = date('c');
+                        $record['applied_by'] = ['uid' => (int)($_SESSION['uid'] ?? 0), 'email' => (string)($_SESSION['user_email'] ?? '')];
+                        $record['applied_unchanged'] = true;
+                        $markedCurrent++;
+                    }
+                    $skipped[] = ['topic_key' => $topicKey, 'context_key' => $contextKey, 'code' => 'already_current', 'newly_current' => $newlyCurrent, 'reason' => 'Content already matches accepted text.'];
                     continue;
                 }
 
@@ -13034,6 +13044,7 @@ switch ($action) {
             }
             unset($record);
             if (!$dryRun) recordTopicSourceBases($jKey, $layer, $topicBases);
+            if (!$dryRun && count($applied) === 0 && $markedCurrent > 0) saveCheckRun($jKey, $layer, $run);
 
             if (!$dryRun && count($applied) > 0) {
                 // Bump rules.json minor version
@@ -13067,6 +13078,7 @@ switch ($action) {
                 'applied'       => $applied,
                 'skipped'       => $skipped,
                 'errors'        => $errors,
+                'marked_current' => $markedCurrent,
             ]);
         }
 

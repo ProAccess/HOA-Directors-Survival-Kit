@@ -1,51 +1,89 @@
 {
     "value": {
-        "saved_at": "2026-10-10T02:44:12.148Z",
+        "saved_at": "2026-10-10T03:36:41.499Z",
         "data": {
             "ok": true,
             "layer": "system",
             "run_status": "completed",
-            "processed": 70,
-            "total_requested": 70,
+            "processed": 105,
+            "total_requested": 105,
             "topics_used": 35,
             "topics_available": 35,
             "topics_truncated": 0,
             "summary": {
-                "requested": 70,
+                "requested": 35,
                 "admitted": 0,
                 "needs_review": 0,
                 "blocked": 0,
                 "no_authority_found": 0,
                 "request_errors": 0,
-                "skipped_already_reliable": 54,
-                "skipped_recently_searched": 16
+                "skipped_already_reliable": 39,
+                "skipped_recently_searched": 66
             },
-            "sources_saved": 0,
+            "sources_saved": 1,
             "caps_reached": [],
             "outcomes": [
                 {
-                    "jurisdiction": "us/ks",
+                    "jurisdiction": "us/tx",
                     "topic_key": "architectural/appeal_rights",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00505",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/ks",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "architectural/appeal_rights",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00505",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 2, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "architectural/appeal_rights",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00505",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 2, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "architectural/approval_authority",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+                    "registered_citation": "Tex. Prop. Code \u00a7 202.004",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -55,609 +93,15 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "architectural/decision_timeline",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "assessments/general_and_notices",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "assessments/regular_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "assessments/special_assessment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "corp_structure/entity_type",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 17-6014",
-                    "registered_url": "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article/017_060_0014_section/017_060_0014_k/",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "corp_structure/governing_hierarchy",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 58-4622",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "corp_structure/quasi_government",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4608 (Kansas Uniform Common Interest Owners Bill of Rights Act) - Association duties; restrictions; board of directors discretion",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "disclosures/general_disclosures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "disclosures/resale_disclosure",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-3124 (Kansas Apartment Ownership Act) \u2014 Joint and several liability of grantor and grantee for unpaid common expenses",
-                    "registered_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_031_0024.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "election/ballot_requirements",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4614 (Kansas Uniform Common Interest Owners Bill of Rights Act, unit owner voting procedures)",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0014.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "election/candidate_eligibility",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4610(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Bylaws",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0010.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "election/inspector",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "election/quorum",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4613 (Kansas Uniform Common Interest Owners Bill of Rights Act), Quorum requirements; rules of order",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0013.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "election/timeline",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4611 (Kansas Uniform Common Interest Owners Bill of Rights Act), Association meetings; notice",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "enforcement/adrs",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4608(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "enforcement/due_process",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "enforcement/fine_schedule",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "enforcement/idrs",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "fiduciary/business_judgment",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "fiduciary/due_diligence",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "A citation was found but no page displayed it \u2014 searched Oct 9, 2026. Due to be re-checked Nov 8, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "fiduciary/duty_of_loyalty",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "fiduciary/liability_exposure",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 17-6305 (Kansas General Corporation Code, which also governs Kansas nonprofit corporations) \u2013 Indemnification of officers, directors, employees and agents; advancement of expenses; insurance; definitions; district court jurisdiction",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0005.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "fiduciary/standard_of_care",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "meetings/executive_session",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "meetings/member_participation",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "meetings/minutes_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "meetings/notice_requirement",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4612(e) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "meetings/virtual_meetings",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4612(g)\u2013(h) (Kansas Uniform Common Interest Owners Bill of Rights Act), read with K.S.A. 58-4611(f) for unit owner meetings",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "reserves/disclosures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "reserves/funding_standard",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "reserves/study_requirement",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "rules/amendment_procedures",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/ks",
-                    "topic_key": "rules/enforcement_consistency",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
-                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/pa",
-                    "topic_key": "architectural/appeal_rights",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
-                    "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
-                    ],
-                    "candidates_tried": [],
-                    "search_requests": 0,
-                    "input_tokens": 0,
-                    "output_tokens": 0,
-                    "regime": ""
-                },
-                {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
                     "topic_key": "architectural/approval_authority",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3213",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 202.004",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -667,31 +111,81 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "architectural/approval_authority",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 202.004",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "architectural/decision_timeline",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "assessments/general_and_notices",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 5314",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0064 (Third Party Collections)",
+                    "registered_url": "https://tcss.legis.texas.gov/resources/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -701,15 +195,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0064 (Third Party Collections)",
+                    "registered_url": "https://tcss.legis.texas.gov/resources/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0064 (Third Party Collections)",
+                    "registered_url": "https://tcss.legis.texas.gov/resources/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "assessments/regular_assessment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3302",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051 (Open Board Meetings)",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm#209.0051",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -719,33 +249,117 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
-                    "topic_key": "assessments/special_assessment_procedures",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/regular_assessment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5314 (Uniform Planned Community Act), Assessments for common expenses",
-                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.014.000..HTM",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051 (Open Board Meetings)",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm#209.0051",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051 (Open Board Meetings)",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm#209.0051",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "corp_structure/entity_type",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 4301",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Texas Property Code \u00a7 82.101",
+                    "registered_url": "https://texas.public.law/statutes/tex._prop._code_section_82.101",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was accepted for this subject on Oct 9, 2026. Due to be re-checked Nov 8, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Texas Property Code \u00a7 82.101",
+                    "registered_url": "https://texas.public.law/statutes/tex._prop._code_section_82.101",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -755,15 +369,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Texas Property Code \u00a7 82.101",
+                    "registered_url": "https://texas.public.law/statutes/tex._prop._code_section_82.101",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was accepted for this subject on Oct 9, 2026. Due to be re-checked Nov 8, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "corp_structure/governing_hierarchy",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3203",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.053",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was accepted for this subject on Oct 2, 2026. Due to be re-checked Nov 1, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.053",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -773,15 +423,33 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.053",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was accepted for this subject on Oct 2, 2026. Due to be re-checked Nov 1, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "corp_structure/quasi_government",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5302 (Uniform Planned Community Act, Power of unit owners' association)",
-                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.006 (Notice Required Before Enforcement Action), Texas Residential Property Owners Protection Act, ch. 209",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -791,15 +459,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.006 (Notice Required Before Enforcement Action), Texas Residential Property Owners Protection Act, ch. 209",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.006 (Notice Required Before Enforcement Action), Texas Residential Property Owners Protection Act, ch. 209",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "disclosures/general_disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 5316",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.005 (Association Records)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -809,15 +513,69 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.005 (Association Records)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.005 (Association Records)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "disclosures/resale_disclosure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3407",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.157",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.157",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -827,15 +585,33 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.157",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "election/ballot_requirements",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S \u00a7 5310",
-                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0058",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -845,15 +621,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0058",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0058",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "election/candidate_eligibility",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 5306",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00591 (Board Membership)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -863,15 +675,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00591 (Board Membership)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00591 (Board Membership)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "election/inspector",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5222(d) (Uniform Planned Community Act, master associations: independent reviewer for unit owner votes)",
-                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.052.022.000..HTM",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00594 (Tabulation of and Access to Ballots), Texas Residential Property Owners Protection Act. Related: \u00a7 209.0057 (Recount of Votes).",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -881,15 +729,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/inspector",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00594 (Tabulation of and Access to Ballots), Texas Residential Property Owners Protection Act. Related: \u00a7 209.0057 (Recount of Votes).",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/inspector",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.00594 (Tabulation of and Access to Ballots), Texas Residential Property Owners Protection Act. Related: \u00a7 209.0057 (Recount of Votes).",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "election/quorum",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 4309",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.109",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -899,15 +783,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/quorum",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.109",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/quorum",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.109",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "election/timeline",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3308",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0056",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -917,15 +837,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/timeline",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0056",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "election/timeline",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0056",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "enforcement/adrs",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3321",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -935,15 +891,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/adrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/adrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "enforcement/due_process",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3302",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -953,15 +945,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/due_process",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/due_process",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "enforcement/fine_schedule",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3302",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0061 (Association Policy; Fines), Texas Residential Property Owners Protection Act",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -971,15 +999,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0061 (Association Policy; Fines), Texas Residential Property Owners Protection Act",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0061 (Association Policy; Fines), Texas Residential Property Owners Protection Act",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4ZCq0ZC/document.name=/Texas%20Laws%20Governing%20HOAs%202023%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "enforcement/idrs",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act",
-                    "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -989,15 +1053,69 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/idrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 2, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "enforcement/idrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.007",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 2, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "fiduciary/business_judgment",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "15 Pa.C.S. \u00a7 5712 (Nonprofit Corporation Law) \u2014 Standard of care, justifiable reliance and business judgment rule",
-                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/business_judgment",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1007,15 +1125,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/business_judgment",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "fiduciary/due_diligence",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
-                    "registered_url": "https://palrb.gov/getfile.cfm?file=resources%2Fpreservation-project%2Fpltiftopdf%2F20002099%2F2004%2F0%2Fact%2F0189.pdf&view=true",
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was accepted for this subject on Oct 2, 2026. Due to be re-checked Nov 1, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/due_diligence",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1025,15 +1179,33 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/due_diligence",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "A source was accepted for this subject on Oct 2, 2026. Due to be re-checked Nov 1, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "15 Pa.C.S. \u00a7 5728 (Interested directors or officers; quorum)",
-                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0052 (Association Contracts)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1043,15 +1215,69 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0052 (Association Contracts)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0052 (Association Contracts)",
+                    "registered_url": "https://www.winstead.com/portalresource/lookup/poid/Z1tOl9NPluKPtDNIqLMRVPMQiLsSw4JCv0ZC/document.name=/Texas%20Laws%20Governing%20HOAs_2022_Web%20Book.pdf",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3311",
-                    "registered_url": "https://jsg.legis.state.pa.us/resources/documents/ftp/publications/1978-09-01%201978%20condominiums%20a%20new%20generation.pdf",
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/liability_exposure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1061,15 +1287,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/liability_exposure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
-                    "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1079,47 +1341,141 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Bus. Orgs. Code \u00a7 22.221",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.22.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "meetings/executive_session",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/executive_session",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/executive_session",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "meetings/member_participation",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "status": "skipped_recently_searched",
-                    "reason_code": "already_answered",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "A verified source already covers this subject, so it was not searched again."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/member_participation",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/member_participation",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "meetings/minutes_requirement",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5316 (Uniform Planned Community Act, Association records)",
-                    "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1129,15 +1485,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "meetings/notice_requirement",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3308",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1147,15 +1539,51 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "meetings/virtual_meetings",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3308",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1165,15 +1593,69 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 209.0051",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "reserves/disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 3407",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.157",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "reserves/disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.157",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1183,63 +1665,147 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "reserves/disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.157",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "poa"
                 },
                 {
-                    "jurisdiction": "us/pa",
-                    "topic_key": "rules/amendment_procedures",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
                     "status": "skipped_recently_searched",
                     "reason_code": "already_answered",
                     "reasons": [
-                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
                 },
                 {
-                    "jurisdiction": "us/pa",
-                    "topic_key": "rules/enforcement_consistency",
+                    "jurisdiction": "us/tx",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "rules/amendment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "68 Pa.C.S. \u00a7 5113 (Uniform Planned Community Act) \u2014 Obligation of good faith",
-                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/00.051..htm",
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.102",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.102",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1249,21 +1815,92 @@
                     "search_requests": 0,
                     "input_tokens": 0,
                     "output_tokens": 0,
-                    "regime": ""
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 82.102",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.82.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 202.004",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "poa"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 202.004",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "condominium"
+                },
+                {
+                    "jurisdiction": "us/tx",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "Tex. Prop. Code \u00a7 202.004",
+                    "registered_url": "https://statutes.capitol.texas.gov/Docs/PR/htm/PR.202.htm",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Sep 28, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": "legacy_condominium"
                 }
             ],
             "url_patterns": {
-                "us/ks": {
-                    "status": "settled",
-                    "detail": "Already attempted with this many official links; tried again once more are on file."
+                "us/tx": {
+                    "status": "hand_built",
+                    "detail": "A hand-written link builder is on file."
                 }
             }
         },
         "jurisdictions": [
-            "us/ks",
-            "us/pa"
+            "us/tx"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-09T19:44:12-07:00"
+    "updated_at": "2026-10-09T20:36:41-07:00"
 }

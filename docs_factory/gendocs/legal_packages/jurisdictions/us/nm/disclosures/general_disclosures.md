@@ -1,6 +1,6 @@
-{ifThenElse(hasText(lowerCase(assn_type), "condo"), "As a New Mexico condominium, we are subject to the New Mexico Condominium Act, whose records provision, § 47-7C-18, sets our baseline for keeping records and opening them to owners.", "The New Mexico Condominium Act's records provision, § 47-7C-18, governs condominiums rather than associations like ours, but it sets a sound baseline that we follow as best practice.")} It imposes two duties:
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "As a New Mexico condominium, we are subject to the New Mexico Condominium Act, whose records provision, § 47-7C-18, sets our baseline for keeping records and opening them to owners.", "The New Mexico Condominium Act's records provision, § 47-7C-18, governs condominiums rather than associations like ours, but it sets a sound baseline that we follow as best practice.")} It places two duties on a condominium association:
 
-- *Keep adequate financial records.* Our financial records must be detailed enough for us to comply with § 47-7D-9 of the Act, which covers the information owners need when selling. (Resale disclosures are covered separately in this manual.)
+- *Keep adequate financial records.* Financial records must be detailed enough for the association to comply with § 47-7D-9 of the Act, which covers the information owners need when selling. (Resale disclosures are covered separately in this manual.)
 - *Make records available.* All financial and other records must be "reasonably available" for examination by any owner and the owner's authorized agents, such as an attorney, accountant, or real estate agent acting for the owner.
 
 The statute sets no deadline or procedure, so our board should adopt a simple, consistent process:

@@ -1,15 +1,15 @@
 {
-    "run_id": "run_718b041ac8511428",
-    "checked_at": "2026-10-06T17:47:52-07:00",
+    "run_id": "run_d84c44517b64a970",
+    "checked_at": "2026-10-09T20:32:24-07:00",
     "jurisdiction": "us/me",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "election",
+    "topic_key": "election/candidate_eligibility",
     "source_index": null,
     "context_key": "",
     "record_count": 345,
-    "completed_count": 26,
-    "total_count": 35,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
     "run_mode": "synthesis_only",
     "records": [
@@ -22288,97 +22288,6 @@
             }
         },
         {
-            "record_id": "chk_fe5812055c2c9b5b0ff0",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-02T19:50:11-07:00",
-            "jurisdiction": "us/me",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "election/candidate_eligibility",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/election/candidate_eligibility.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "33 M.R.S. \u00a7 1603-103(e) (Maine Condominium Act, Executive board members and officers; declarant control)",
-                    "consulted_at": "2026-10-02T19:49:16-07:00",
-                    "source_index": 7,
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html",
-                    "snapshot_hash": "bc38820cf9655e9f0591bbf5ae7aa2ca5b0496710b70d9b483fa399e637b1d8d",
-                    "notes": "Subsection (e), as shown in the PDF text I retrieved, requires unit owners to elect an executive board of at least 3 persons. At least a majority of the board must be unit owners, spouses of unit owners, or, for an entity owner, its designated agent. Subsection (b) bars the executive board from determining board qualifications or terms. Section 1603-106(a)(3) requires the bylaws to set the qualifications, terms and election procedures for board members. I found no Maine statute on felony disqualification, term limits or self-nomination for condominium boards. The retrieved HTML page snippet showed subsections (a)-(d) but not (e), so the text of (e) comes from the PDF. For cooperative affordable housing corporations, 13 M.R.S. \u00a7 1752(2) lets members elect nonmember directors, up to 1/3 of the board, and 13-C M.R.S. \u00a7 802 lets the articles or bylaws prescribe director qualifications. I did not retrieve the full text of those sections.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                },
-                {
-                    "citation": "33 M.R.S. \u00a7 1603-106(a)(3) (Maine Condominium Act, Bylaws)",
-                    "consulted_at": "2026-10-02T19:49:16-07:00",
-                    "source_index": 21,
-                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-106.html",
-                    "snapshot_hash": "7e8c666dd5233bee26c0ed5508e8c038109c1d4ec3ab8c964e966963a59da79f",
-                    "notes": "Maine sets no statutory eligibility or disqualification criteria for condominium board candidates, such as felony bars, term limits or nomination rules. Section 1603-106(a)(3) requires the bylaws to provide for the qualifications, powers and duties, terms of office, and manner of electing and removing executive board members and officers, and for filling vacancies. Candidate eligibility is therefore left to each association's bylaws. Related provisions: \u00a7 1603-103(b) says the executive board cannot determine board members' qualifications or terms of office, and \u00a7 1603-103(e) covers owner election of the board after declarant control. For older condominiums, 33 M.R.S. \u00a7 576(1) says the board is elected from among the unit owners. I did not retrieve a page showing that this section was repealed or limited, but I did not check its current applicability. This answer rests on search-result excerpts of the section page. I did not open and read the full page.",
-                    "topic_keys": [
-                        "election/candidate_eligibility"
-                    ]
-                }
-            ],
-            "previous_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
-            "canonical_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.\n\nEligibility usually comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or not be a co-owner of a unit already represented on the board. Several states now restrict which disqualifications an association may impose and require that a disqualified candidate receive notice and an opportunity to respond.\n\nHandle disqualification carefully. Notify the candidate in writing, state the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance. Record the decision and its basis.\n\nConfirm the current rules in {state} on permitted qualifications, required notice, and any right to be reinstated before rejecting a nomination. In several states this is among the most litigated aspects of association elections.",
-            "superseded_record_id": "",
-            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"As a condominium, we follow the Maine Condominium Act. Our bylaws must state the qualifications of executive board members (33 M.R.S. \u00a7 1603-106(a)(3)). The board itself may not determine those qualifications (\u00a7 1603-103(b)), so any change requires a bylaw amendment rather than a board resolution. The Act also requires an elected board of at least three people. At least a majority must be unit owners, spouses of unit owners, or the designated agent of an owner that is a corporation, partnership, trust, or estate (\u00a7 1603-103(e)).\", \"Our eligibility rules come from our governing documents, usually the bylaws. Treat them as fixed during an election, because changing them belongs to the amendment process rather than to a board decision. The Maine Condominium Act applies only to condominiums, but its approach is sound practice for us too: board qualifications belong in the bylaws, not in board policy.\")}\n\nCommon qualifications include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board. Apply only the qualifications our documents actually contain.\n\nHandle disqualification carefully:\n\n- Notify the candidate in writing and cite the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance.\n- Record the decision and its basis in the minutes.\n\nWhen a nomination is genuinely questionable, consult association counsel before rejecting it. A disputed disqualification can taint the entire election.",
-            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"As a condominium, we follow the Maine Condominium Act. Our bylaws must state the qualifications of executive board members (33 M.R.S. \u00a7 1603-106(a)(3)). The board itself may not determine those qualifications (\u00a7 1603-103(b)), so any change requires a bylaw amendment rather than a board resolution. The Act also requires an elected board of at least three people. At least a majority must be unit owners, spouses of unit owners, or the designated agent of an owner that is a corporation, partnership, trust, or estate (\u00a7 1603-103(e)).\", \"Our eligibility rules come from our governing documents, usually the bylaws. Treat them as fixed during an election, because changing them belongs to the amendment process rather than to a board decision. The Maine Condominium Act applies only to condominiums, but its approach is sound practice for us too: board qualifications belong in the bylaws, not in board policy.\")}\n\nCommon qualifications include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board. Apply only the qualifications our documents actually contain.\n\nHandle disqualification carefully:\n\n- Notify the candidate in writing and cite the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance.\n- Record the decision and its basis in the minutes.\n\nWhen a nomination is genuinely questionable, consult association counsel before rejecting it. A disputed disqualification can taint the entire election.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 300,
-                "search_terms_reference": [
-                    "disqualified from serving",
-                    "eligible to serve as a director",
-                    "nominee for the board",
-                    "self-nomination",
-                    "convicted of a felony",
-                    "co-owner of the same separate interest",
-                    "term limits for directors",
-                    "not eligible for election to the board"
-                ],
-                "topic_description_reference": "Candidate qualification and disqualification rules"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.3,
-            "ai_self_confidence": 0.85,
-            "ai_self_confidence_reason": "Maine-specific claims (bylaws set qualifications, board cannot determine them, majority-owner composition) are directly supported by \u00a7\u00a7 1603-103(b), (e) and 1603-106(a)(3); disqualification process steps are framed as best practice.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-06T16:42:46-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-06T16:42:47-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
             "record_id": "chk_20493037682f34f839eb",
             "record_stage": "synthesis",
             "source_index": null,
@@ -23482,9 +23391,102 @@
                 "uid": 1,
                 "email": "georgemarkle@icloud.com"
             }
+        },
+        {
+            "record_id": "chk_8a7732ddd9bab7352bd2",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:32:35-07:00",
+            "jurisdiction": "us/me",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "election/candidate_eligibility",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/me/election/candidate_eligibility.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "33 M.R.S. \u00a7 1603-103(e) (Maine Condominium Act, Executive board members and officers; declarant control)",
+                    "consulted_at": "2026-10-09T20:32:24-07:00",
+                    "source_index": 7,
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html",
+                    "snapshot_hash": "bc38820cf9655e9f0591bbf5ae7aa2ca5b0496710b70d9b483fa399e637b1d8d",
+                    "notes": "Subsection (e), as shown in the PDF text I retrieved, requires unit owners to elect an executive board of at least 3 persons. At least a majority of the board must be unit owners, spouses of unit owners, or, for an entity owner, its designated agent. Subsection (b) bars the executive board from determining board qualifications or terms. Section 1603-106(a)(3) requires the bylaws to set the qualifications, terms and election procedures for board members. I found no Maine statute on felony disqualification, term limits or self-nomination for condominium boards. The retrieved HTML page snippet showed subsections (a)-(d) but not (e), so the text of (e) comes from the PDF. For cooperative affordable housing corporations, 13 M.R.S. \u00a7 1752(2) lets members elect nonmember directors, up to 1/3 of the board, and 13-C M.R.S. \u00a7 802 lets the articles or bylaws prescribe director qualifications. I did not retrieve the full text of those sections.",
+                    "topic_keys": [
+                        "election/candidate_eligibility"
+                    ]
+                },
+                {
+                    "citation": "33 M.R.S. \u00a7 1603-106(a)(3) (Maine Condominium Act, Bylaws)",
+                    "consulted_at": "2026-10-09T20:32:24-07:00",
+                    "source_index": 21,
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-106.html",
+                    "snapshot_hash": "7e8c666dd5233bee26c0ed5508e8c038109c1d4ec3ab8c964e966963a59da79f",
+                    "notes": "Maine sets no statutory eligibility or disqualification criteria for condominium board candidates, such as felony bars, term limits or nomination rules. Section 1603-106(a)(3) requires the bylaws to provide for the qualifications, powers and duties, terms of office, and manner of electing and removing executive board members and officers, and for filling vacancies. Candidate eligibility is therefore left to each association's bylaws. Related provisions: \u00a7 1603-103(b) says the executive board cannot determine board members' qualifications or terms of office, and \u00a7 1603-103(e) covers owner election of the board after declarant control. For older condominiums, 33 M.R.S. \u00a7 576(1) says the board is elected from among the unit owners. I did not retrieve a page showing that this section was repealed or limited, but I did not check its current applicability. This answer rests on search-result excerpts of the section page. I did not open and read the full page.",
+                    "topic_keys": [
+                        "election/candidate_eligibility"
+                    ]
+                }
+            ],
+            "previous_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"As a condominium, we follow the Maine Condominium Act. Our bylaws must state the qualifications of executive board members (33 M.R.S. \u00a7 1603-106(a)(3)). The board itself may not determine those qualifications (\u00a7 1603-103(b)), so any change requires a bylaw amendment rather than a board resolution. The Act also requires an elected board of at least three people. At least a majority must be unit owners, spouses of unit owners, or the designated agent of an owner that is a corporation, partnership, trust, or estate (\u00a7 1603-103(e)).\", \"Our eligibility rules come from our governing documents, usually the bylaws. Treat them as fixed during an election, because changing them belongs to the amendment process rather than to a board decision. The Maine Condominium Act applies only to condominiums, but its approach is sound practice for us too: board qualifications belong in the bylaws, not in board policy.\")}\n\nCommon qualifications include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board. Apply only the qualifications our documents actually contain.\n\nHandle disqualification carefully:\n\n- Notify the candidate in writing and cite the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance.\n- Record the decision and its basis in the minutes.\n\nWhen a nomination is genuinely questionable, consult association counsel before rejecting it. A disputed disqualification can taint the entire election.",
+            "canonical_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"As a condominium, we follow the Maine Condominium Act. Our bylaws must state the qualifications of executive board members (33 M.R.S. \u00a7 1603-106(a)(3)). The board itself may not determine those qualifications (\u00a7 1603-103(b)), so any change requires a bylaw amendment rather than a board resolution. The Act also requires an elected board of at least three people. At least a majority must be unit owners, spouses of unit owners, or the designated agent of an owner that is a corporation, partnership, trust, or estate (\u00a7 1603-103(e)).\", \"Our eligibility rules come from our governing documents, usually the bylaws. Treat them as fixed during an election, because changing them belongs to the amendment process rather than to a board decision. The Maine Condominium Act applies only to condominiums, but its approach is sound practice for us too: board qualifications belong in the bylaws, not in board policy.\")}\n\nCommon qualifications include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board. Apply only the qualifications our documents actually contain.\n\nHandle disqualification carefully:\n\n- Notify the candidate in writing and cite the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance.\n- Record the decision and its basis in the minutes.\n\nWhen a nomination is genuinely questionable, consult association counsel before rejecting it. A disputed disqualification can taint the entire election.",
+            "superseded_record_id": "chk_b4b0bf47a33e46a1859a",
+            "recommended_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"As a condominium, we follow the Maine Condominium Act. Our bylaws must state the qualifications of executive board members (33 M.R.S. \u00a7 1603-106(a)(3)). The board itself may not determine those qualifications (\u00a7 1603-103(b)), so any change requires a bylaw amendment rather than a board resolution. The Act also requires an elected board of at least three people. At least a majority must be unit owners, spouses of unit owners, or the designated agent of an owner that is a corporation, partnership, trust, or estate (\u00a7 1603-103(e)).\", \"Our eligibility rules come from our governing documents, usually the bylaws. Treat them as fixed during an election, because changing them belongs to the amendment process rather than to a board decision. The Maine Condominium Act applies only to condominiums, but its approach is sound practice for us too: board qualifications belong in the bylaws, not in board policy.\")}\n\nCommon qualifications include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board. Apply only the qualifications our documents actually contain.\n\nHandle disqualification carefully:\n\n- Notify the candidate in writing and cite the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance.\n- Record the decision and its basis in the minutes.\n\nWhen a nomination is genuinely questionable, consult association counsel before rejecting it. A disputed disqualification can taint the entire election.",
+            "accepted_text": "Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome. That suspicion is corrosive even when untrue.\n\n{ifThenElse(hasText(assn_type, \"ondo\"), \"As a condominium, we follow the Maine Condominium Act. Our bylaws must state the qualifications of executive board members (33 M.R.S. \u00a7 1603-106(a)(3)). The board itself may not determine those qualifications (\u00a7 1603-103(b)), so any change requires a bylaw amendment rather than a board resolution. The Act also requires an elected board of at least three people. At least a majority must be unit owners, spouses of unit owners, or the designated agent of an owner that is a corporation, partnership, trust, or estate (\u00a7 1603-103(e)).\", \"Our eligibility rules come from our governing documents, usually the bylaws. Treat them as fixed during an election, because changing them belongs to the amendment process rather than to a board decision. The Maine Condominium Act applies only to condominiums, but its approach is sound practice for us too: board qualifications belong in the bylaws, not in board policy.\")}\n\nCommon qualifications include being an owner of record, being current on assessments, or not co-owning a {dwelling_type} already represented on the board. Apply only the qualifications our documents actually contain.\n\nHandle disqualification carefully:\n\n- Notify the candidate in writing and cite the specific provision relied on.\n- Give a real opportunity to cure where cure is possible, such as paying a delinquent balance.\n- Record the decision and its basis in the minutes.\n\nWhen a nomination is genuinely questionable, consult association counsel before rejecting it. A disputed disqualification can taint the entire election.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "disqualified from serving",
+                    "eligible to serve as a director",
+                    "nominee for the board",
+                    "self-nomination",
+                    "convicted of a felony",
+                    "co-owner of the same separate interest",
+                    "term limits for directors",
+                    "not eligible for election to the board"
+                ],
+                "topic_description_reference": "Candidate qualification and disqualification rules"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.85,
+            "ai_self_confidence_reason": "The supplied excerpts of \u00a7\u00a7 1603-103(b), (e) and 1603-106(a)(3) directly support each statutory claim, and the remaining guidance is framed as best practice.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:42:19-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:52:23-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            },
+            "applied_unchanged": true
         }
     ],
-    "updated_at": "2026-10-06T17:49:15-07:00",
-    "sources_fingerprint": "d62311e684cd531ccfd6c3954db4794313c8c7180437de8e6ebbfd5756179593",
-    "evidence_fingerprint": "f4962279b47e6b89c8ccfce64ed3094ce62e865d1a034940bbb2801e7b1d6dbb"
+    "last_source_index": null,
+    "updated_at": "2026-10-09T20:32:35-07:00",
+    "sources_fingerprint": "f4eb104f1cdafb8a2aed7751d9d2cfcd136add2632ec2fda188c7cc530b9289a",
+    "evidence_fingerprint": "05d12096f4d5d8397b761dc090efd0a57c0987ba3bca6ec7d508da7e23995232"
 }

@@ -1,17 +1,17 @@
 {
-    "run_id": "run_c392a19ad612bd29",
-    "checked_at": "2026-10-09T13:05:41-07:00",
+    "run_id": "run_bb8566970e3fafd1",
+    "checked_at": "2026-10-09T20:27:22-07:00",
     "jurisdiction": "us/co",
     "level": "system",
-    "category": "all",
-    "topic_key": "",
+    "category": "corp_structure",
+    "topic_key": "corp_structure/quasi_government",
     "source_index": null,
     "context_key": "",
     "record_count": 35,
-    "completed_count": 0,
-    "total_count": 35,
+    "completed_count": 1,
+    "total_count": 1,
     "status": "completed",
-    "run_mode": "evidence_only",
+    "run_mode": "synthesis_only",
     "records": [
         {
             "record_id": "chk_0e0ce47064f0fc819961",
@@ -710,103 +710,6 @@
             "confidence": 0.7,
             "ai_self_confidence": 0.7,
             "ai_self_confidence_reason": "The excerpt directly supports declaration-over-bylaws and statutory supremacy, but not the placement of articles or rules in the order.",
-            "grounding_overridden": false,
-            "decision": "accepted",
-            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
-            "reviewed_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com",
-                "role": "author"
-            },
-            "reviewed_at": "2026-10-05T13:03:33-07:00",
-            "provider": "anthropic",
-            "model": "claude-opus-5",
-            "prompt_version": "1.0",
-            "token_usage": {
-                "input_tokens": 0,
-                "output_tokens": 0,
-                "estimated_cost_usd": 0
-            },
-            "auto_applied": true,
-            "evidence": [
-                {
-                    "type": "other",
-                    "path_or_url": "phase1-skeleton://placeholder",
-                    "notes": "No external fetch performed in Phase 1 skeleton mode."
-                }
-            ],
-            "applied_at": "2026-10-05T13:03:34-07:00",
-            "applied_by": {
-                "uid": 1,
-                "email": "georgemarkle@icloud.com"
-            }
-        },
-        {
-            "record_id": "chk_07242d8faf9b4ed94af7",
-            "record_stage": "synthesis",
-            "source_index": null,
-            "context_key": "",
-            "checked_at": "2026-10-04T21:06:54-07:00",
-            "jurisdiction": "us/co",
-            "level": "system",
-            "entity": {
-                "type": "adaptive_topic",
-                "topic_key": "corp_structure/quasi_government",
-                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/default/corp_structure/quasi_government.md"
-            },
-            "sources_consulted": [
-                {
-                    "citation": "Colo. Rev. Stat. \u00a7 38-33.3-302",
-                    "consulted_at": "2026-10-04T21:05:40-07:00",
-                    "source_index": 16,
-                    "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "a0abe0db66d44579ca9c1eb338e4929e0204ecc13bdbd791443b66aa7d0e4074",
-                    "notes": "This CCIOA section, 'Powers of unit owners' association,' is the core provision granting the association its quasi-governmental authority: it may adopt and amend bylaws and rules, regulate use of common elements, and 'after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations of the association.' It thus directly establishes the association's dual nature as a private corporate entity vested with rule-making, enforcement, and due-process obligations analogous to a mini-government over its members.",
-                    "topic_keys": [
-                        "corp_structure/quasi_government",
-                        "enforcement/due_process",
-                        "enforcement/fine_schedule"
-                    ]
-                },
-                {
-                    "citation": "C.R.S. \u00a7 38-33.3-117 (Colorado Common Interest Ownership Act, applicability to preexisting common interest communities)",
-                    "consulted_at": "2026-10-04T21:05:40-07:00",
-                    "source_index": 40,
-                    "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
-                    "change_effective_date": "2026-05-30",
-                    "snapshot_hash": "f93188c4a678f5a1a386106e2a598b155f805ea480158e07888de08749525b51",
-                    "notes": "I found no Colorado statute that addresses the business-versus-mini-government tension directly. Section 38-33.3-117 decides which CCIOA governance rules reach a condominium created before July 1, 1992. Subsection (3) says CCIOA generally does not apply to those communities except as this section provides. The retrieved text lists the sections that do apply, including 38-33.3-302(3) and (4), 303(1)(b), (3)(b), (4)(b) and (4)(a), 308(1), (2)(b), (2.5), (4.5) and (2)-(7), 310(1)-(2), 310.5, 315(7), 317 and 401. It also applies 303.5 to all communities. Section 302(3) requires that architectural decisions not be arbitrary or capricious. Section 302(4) makes the managing-agent contract terminable for cause. The general power to levy fines after notice and an opportunity to be heard is in \u00a7 38-33.3-302(1)(k)(I), which does not appear in the retrieved list, so it may not apply by its own force to a pre-1992 community. The retrieved text also says the listed sections yield to conflicting express terms in pre-1992 governing documents, except \u00a7 217(7). The pages are Justia, FindLaw and Goodman Law Group reproductions. I could not retrieve the official leg.colorado.gov page. The 2022 Justia version may lag the current codification, and I did not retrieve the Condominium Ownership Act (38-33-101 et seq.) text. I could not confirm that it addresses this topic.",
-                    "topic_keys": [
-                        "corp_structure/quasi_government"
-                    ]
-                }
-            ],
-            "previous_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
-            "canonical_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. Courts and legislatures in many states have recognized that resemblance, and it explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.\n\nThe useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them: adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.\n\nWhere the law of {state} imposes specific open-meeting, records-access, or due-process requirements on associations, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
-            "superseded_record_id": "",
-            "recommended_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes from our recorded {docs_name} and from Colorado law, not from a charter or police power.\n\nThe Colorado Common Interest Ownership Act (CCIOA) gives us core powers, subject to our declaration. These include adopting rules, adopting budgets and collecting assessments, hiring managers and contractors, making contracts, and regulating use of the common elements (C.R.S. \u00a7 38-33.3-302(1)). These core powers apply even to communities created before July 1, 1992 (\u00a7 38-33.3-117(1)).\n\nThose powers still have boundaries. We cannot:\n\n- regulate conduct that our documents and the statute do not reach,\n- spend assessments on purposes they do not authorize, or\n- impose penalties they do not permit.\n\nFines show the government-like duty most clearly. CCIOA lets us levy reasonable fines only after notice and an opportunity to be heard (\u00a7 38-33.3-302(1)(k)). Before imposing any fine, the board should give the owner written notice of the violation, offer a hearing, and document the decision and its basis.\n\nThe broader takeaway is a standard of conduct. Our decisions affect members' homes and finances whether they agree or not. So we should adopt the habits of good government even where a statute does not require them:\n\n- adequate notice,\n- meetings members may observe,\n- decisions made on a record,\n- consistent enforcement, and\n- reasons that can be stated plainly.\n\nWhere Colorado law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
-            "accepted_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes from our recorded {docs_name} and from Colorado law, not from a charter or police power.\n\nThe Colorado Common Interest Ownership Act (CCIOA) gives us core powers, subject to our declaration. These include adopting rules, adopting budgets and collecting assessments, hiring managers and contractors, making contracts, and regulating use of the common elements (C.R.S. \u00a7 38-33.3-302(1)). These core powers apply even to communities created before July 1, 1992 (\u00a7 38-33.3-117(1)).\n\nThose powers still have boundaries. We cannot:\n\n- regulate conduct that our documents and the statute do not reach,\n- spend assessments on purposes they do not authorize, or\n- impose penalties they do not permit.\n\nFines show the government-like duty most clearly. CCIOA lets us levy reasonable fines only after notice and an opportunity to be heard (\u00a7 38-33.3-302(1)(k)). Before imposing any fine, the board should give the owner written notice of the violation, offer a hearing, and document the decision and its basis.\n\nThe broader takeaway is a standard of conduct. Our decisions affect members' homes and finances whether they agree or not. So we should adopt the habits of good government even where a statute does not require them:\n\n- adequate notice,\n- meetings members may observe,\n- decisions made on a record,\n- consistent enforcement, and\n- reasons that can be stated plainly.\n\nWhere Colorado law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
-            "adaptive_topic_parameters": {
-                "target_length_words_max": 300,
-                "search_terms_reference": [
-                    "notice and opportunity to be heard",
-                    "levy reasonable fines",
-                    "uniformly enforced against all members",
-                    "adopt and amend rules regulating use",
-                    "meetings open to all members",
-                    "records available for examination",
-                    "reasonable restrictions on display of signs",
-                    "procedures for imposing sanctions",
-                    "powers of the association",
-                    "general powers"
-                ],
-                "topic_description_reference": "Consequences of being both a business but also with requirements to operate as a mini-government"
-            },
-            "risk_classification": "substantive",
-            "confidence": 0.75,
-            "ai_self_confidence": 0.75,
-            "ai_self_confidence_reason": "Powers, fine-hearing requirement, and pre-1992 applicability are directly supported by the excerpts; open-meeting and records points remain framed generally because those sections were not excerpted.",
             "grounding_overridden": false,
             "decision": "accepted",
             "decision_notes": "Claude-generated recommendation based on consulted source authority.",
@@ -3197,9 +3100,94 @@
                 "uid": 1,
                 "email": "georgemarkle@icloud.com"
             }
+        },
+        {
+            "record_id": "chk_a8e228fc51930733e50d",
+            "record_stage": "synthesis",
+            "source_index": null,
+            "context_key": "",
+            "checked_at": "2026-10-09T20:27:39-07:00",
+            "jurisdiction": "us/co",
+            "level": "system",
+            "entity": {
+                "type": "adaptive_topic",
+                "topic_key": "corp_structure/quasi_government",
+                "path": "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/gendocs/legal_packages/jurisdictions/us/co/corp_structure/quasi_government.md"
+            },
+            "sources_consulted": [
+                {
+                    "citation": "Colo. Rev. Stat. \u00a7 38-33.3-302",
+                    "consulted_at": "2026-10-09T20:27:22-07:00",
+                    "source_index": 16,
+                    "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
+                    "change_effective_date": "2026-05-30",
+                    "snapshot_hash": "a0abe0db66d44579ca9c1eb338e4929e0204ecc13bdbd791443b66aa7d0e4074",
+                    "notes": "This CCIOA section, 'Powers of unit owners' association,' is the core provision granting the association its quasi-governmental authority: it may adopt and amend bylaws and rules, regulate use of common elements, and 'after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules and regulations of the association.' It thus directly establishes the association's dual nature as a private corporate entity vested with rule-making, enforcement, and due-process obligations analogous to a mini-government over its members.",
+                    "topic_keys": [
+                        "corp_structure/quasi_government",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule"
+                    ]
+                }
+            ],
+            "previous_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes from our recorded {docs_name} and from Colorado law, not from a charter or police power.\n\nThe Colorado Common Interest Ownership Act (CCIOA) gives us core powers, subject to our declaration. These include adopting rules, adopting budgets and collecting assessments, hiring managers and contractors, making contracts, and regulating use of the common elements (C.R.S. \u00a7 38-33.3-302(1)). These core powers apply even to communities created before July 1, 1992 (\u00a7 38-33.3-117(1)).\n\nThose powers still have boundaries. We cannot:\n\n- regulate conduct that our documents and the statute do not reach,\n- spend assessments on purposes they do not authorize, or\n- impose penalties they do not permit.\n\nFines show the government-like duty most clearly. CCIOA lets us levy reasonable fines only after notice and an opportunity to be heard (\u00a7 38-33.3-302(1)(k)). Before imposing any fine, the board should give the owner written notice of the violation, offer a hearing, and document the decision and its basis.\n\nThe broader takeaway is a standard of conduct. Our decisions affect members' homes and finances whether they agree or not. So we should adopt the habits of good government even where a statute does not require them:\n\n- adequate notice,\n- meetings members may observe,\n- decisions made on a record,\n- consistent enforcement, and\n- reasons that can be stated plainly.\n\nWhere Colorado law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "canonical_text": "We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits, and they matter. We are not a government. Our authority comes from our recorded {docs_name} and from Colorado law, not from a charter or police power.\n\nThe Colorado Common Interest Ownership Act (CCIOA) gives us core powers, subject to our declaration. These include adopting rules, adopting budgets and collecting assessments, hiring managers and contractors, making contracts, and regulating use of the common elements (C.R.S. \u00a7 38-33.3-302(1)). These core powers apply even to communities created before July 1, 1992 (\u00a7 38-33.3-117(1)).\n\nThose powers still have boundaries. We cannot:\n\n- regulate conduct that our documents and the statute do not reach,\n- spend assessments on purposes they do not authorize, or\n- impose penalties they do not permit.\n\nFines show the government-like duty most clearly. CCIOA lets us levy reasonable fines only after notice and an opportunity to be heard (\u00a7 38-33.3-302(1)(k)). Before imposing any fine, the board should give the owner written notice of the violation, offer a hearing, and document the decision and its basis.\n\nThe broader takeaway is a standard of conduct. Our decisions affect members' homes and finances whether they agree or not. So we should adopt the habits of good government even where a statute does not require them:\n\n- adequate notice,\n- meetings members may observe,\n- decisions made on a record,\n- consistent enforcement, and\n- reasons that can be stated plainly.\n\nWhere Colorado law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "superseded_record_id": "chk_07242d8faf9b4ed94af7",
+            "recommended_text": "We perform functions that resemble a small local government: we collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance is why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits. We are not a government. Our authority comes from our recorded {docs_name} and from Colorado law, not from a charter or police power.\n\nThe Colorado Common Interest Ownership Act (CCIOA) gives us core powers even where our declaration does not spell them out, though always subject to the declaration. These include:\n\n- adopting rules and budgets,\n- collecting assessments,\n- hiring managers and contractors,\n- making contracts, and\n- regulating use of the common elements (C.R.S. \u00a7 38-33.3-302(1)).\n\nThose powers have boundaries. We should not regulate conduct that our documents and the statute do not reach. Nor should we spend assessments on purposes they do not authorize or impose penalties they do not permit.\n\nFines show the government-like duty most clearly. CCIOA lets us levy reasonable fines only after notice and an opportunity to be heard (\u00a7 38-33.3-302(1)(k)(I)). Before fining, the board should give the owner written notice of the violation, offer a hearing, and document the decision and its basis.\n\nThe statute also bars fines for inadequate watering when an owner is following local water restrictions. We may, however, ask for proof of compliance (\u00a7 38-33.3-302(1)(k)(II)).\n\nThe broader takeaway is a standard of conduct. Our decisions affect members' homes and finances whether they agree or not. So we should practice good government even where no statute requires it:\n\n- adequate notice,\n- meetings members may observe,\n- decisions made on a record,\n- consistent enforcement, and\n- reasons that can be stated plainly.\n\nWhere Colorado law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "accepted_text": "We perform functions that resemble a small local government: we collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance is why members expect procedural fairness from us rather than the discretion a private club might exercise.\n\nThe comparison has limits. We are not a government. Our authority comes from our recorded {docs_name} and from Colorado law, not from a charter or police power.\n\nThe Colorado Common Interest Ownership Act (CCIOA) gives us core powers even where our declaration does not spell them out, though always subject to the declaration. These include:\n\n- adopting rules and budgets,\n- collecting assessments,\n- hiring managers and contractors,\n- making contracts, and\n- regulating use of the common elements (C.R.S. \u00a7 38-33.3-302(1)).\n\nThose powers have boundaries. We should not regulate conduct that our documents and the statute do not reach. Nor should we spend assessments on purposes they do not authorize or impose penalties they do not permit.\n\nFines show the government-like duty most clearly. CCIOA lets us levy reasonable fines only after notice and an opportunity to be heard (\u00a7 38-33.3-302(1)(k)(I)). Before fining, the board should give the owner written notice of the violation, offer a hearing, and document the decision and its basis.\n\nThe statute also bars fines for inadequate watering when an owner is following local water restrictions. We may, however, ask for proof of compliance (\u00a7 38-33.3-302(1)(k)(II)).\n\nThe broader takeaway is a standard of conduct. Our decisions affect members' homes and finances whether they agree or not. So we should practice good government even where no statute requires it:\n\n- adequate notice,\n- meetings members may observe,\n- decisions made on a record,\n- consistent enforcement, and\n- reasons that can be stated plainly.\n\nWhere Colorado law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.",
+            "adaptive_topic_parameters": {
+                "target_length_words_max": 300,
+                "search_terms_reference": [
+                    "notice and opportunity to be heard",
+                    "levy reasonable fines",
+                    "uniformly enforced against all members",
+                    "adopt and amend rules regulating use",
+                    "meetings open to all members",
+                    "records available for examination",
+                    "reasonable restrictions on display of signs",
+                    "procedures for imposing sanctions",
+                    "powers of the association",
+                    "general powers"
+                ],
+                "topic_description_reference": "Consequences of being both a business but also with requirements to operate as a mini-government"
+            },
+            "risk_classification": "substantive",
+            "confidence": 0.3,
+            "ai_self_confidence": 0.8,
+            "ai_self_confidence_reason": "Powers and fine claims are directly supported by the \u00a7 38-33.3-302 excerpt, and I removed the unsupported \u00a7 38-33.3-117 citation, but the open-meeting and records references rest on general framing.",
+            "grounding_overridden": false,
+            "decision": "accepted",
+            "decision_notes": "Claude-generated recommendation based on consulted source authority.",
+            "reviewed_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com",
+                "role": "author"
+            },
+            "reviewed_at": "2026-10-09T20:28:01-07:00",
+            "provider": "anthropic",
+            "model": "claude-opus-5",
+            "prompt_version": "1.0",
+            "token_usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "estimated_cost_usd": 0
+            },
+            "auto_applied": true,
+            "evidence": [
+                {
+                    "type": "other",
+                    "path_or_url": "phase1-skeleton://placeholder",
+                    "notes": "No external fetch performed in Phase 1 skeleton mode."
+                }
+            ],
+            "applied_at": "2026-10-09T20:30:26-07:00",
+            "applied_by": {
+                "uid": 1,
+                "email": "georgemarkle@icloud.com"
+            }
         }
     ],
-    "updated_at": "2026-10-09T13:05:42-07:00",
-    "sources_fingerprint": "8f952014bcff67d58bebe0dee3341b008369c9d53b82a42b415ace568333f95c",
-    "evidence_fingerprint": "be561828aa7136cbb9a55695d8764af26ba644da902022ab419e674a6d75cdb4"
+    "updated_at": "2026-10-09T20:27:39-07:00",
+    "sources_fingerprint": "d1da3baacca9052784f0def9ca3d4b91c957f3397a4482f6756ffe81649441b4",
+    "evidence_fingerprint": "3d168cab563e31a417b40741d0fa050a14388200c85413e50db133e7355145fa"
 }
