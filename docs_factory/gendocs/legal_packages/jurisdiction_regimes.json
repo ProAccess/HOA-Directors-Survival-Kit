@@ -7185,6 +7185,7 @@
                     "label": "Corporations and Associations Article, Title 5, Subtitle 6B (governing cooperative housing corporations; no formal short title found on the pages retrieved)",
                     "citation_prefix": "Md. Code, Corps. & Ass'ns §§ 5-6B-01 to 5-6B-33 (first section and § 5-6B-32 confirmed; the last section number was not directly verified)",
                     "match": {
+                        "code": "CorpsAssns",
                         "section_ranges": [
                             {
                                 "min": "5-6B-01",
@@ -7227,6 +7228,7 @@
                     "label": "Maryland Condominium Act",
                     "citation_prefix": "Md. Code, Real Property §§ 11-101 to 11-143",
                     "match": {
+                        "code": "RealProp",
                         "section_ranges": [
                             {
                                 "min": "11-101",
@@ -7270,6 +7272,7 @@
                     "label": "Maryland Homeowners Association Act",
                     "citation_prefix": "Md. Code, Real Property §§ 11B-101 to 11B-119",
                     "match": {
+                        "code": "RealProp",
                         "section_ranges": [
                             {
                                 "min": "11B-101",
@@ -7441,6 +7444,7 @@
                     "label": "Maryland Non-Stock Corporation Act (Corporations and Associations Article, Title 5, Subtitle 2, as labeled by the publisher)",
                     "citation_prefix": "Md. Code, Corps. & Ass'ns §§ 5-201 et seq. (last section not confirmed)",
                     "match": {
+                        "code": "CorpsAssns",
                         "section_prefixes": [
                             "5-2"
                         ]
@@ -7463,7 +7467,14 @@
                     "text_pages_by": "auto",
                     "text_pages_on": "2026-10-08T22:20:39-07:00"
                 }
-            ]
+            ],
+            "citation_profile": {
+                "code_names": {
+                    "RealProp": "\\bReal\\s*Prop(?:erty)?\\b",
+                    "CorpsAssns": "\\bCorp(?:s|orations)?\\.?\\s*(?:&|and)\\s*Ass",
+                    "MdCode": "\\bMd\\.?\\s*Code\\b|\\bMaryland\\s*Code\\b"
+                }
+            }
         },
         "us/ny": {
             "label": "us/ny",
@@ -8152,6 +8163,7 @@
                     "label": "Vermont Common Interest Ownership Act (Title 27A, Uniform Common Interest Ownership Act (1994))",
                     "citation_prefix": "27A V.S.A. § 1-101 to § 4-118",
                     "match": {
+                        "code": "VSA27A",
                         "section_prefixes": [
                             "1-1",
                             "1-2",
@@ -8199,6 +8211,7 @@
                     "label": "Cooperative Housing Ownership Act",
                     "citation_prefix": "11 V.S.A. §§ 1581–1610",
                     "match": {
+                        "code": "VSA11",
                         "section_ranges": [
                             {
                                 "min": 1581,
@@ -8355,7 +8368,14 @@
                 }
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-10-06T20:21:44-07:00"
+            "verified_on": "2026-10-06T20:21:44-07:00",
+            "citation_profile": {
+                "code_names": {
+                    "VSA27A": "\\b27A\\s*V\\.?\\s*S\\.?\\s*A\\b|\\b(?:Title|tit\\.?)\\s*27A\\b",
+                    "VSA11": "\\b11\\s*V\\.?\\s*S\\.?\\s*A\\b|\\b(?:Title|tit\\.?)\\s*11\\b",
+                    "VSA": "\\b\\d+[A-Z]?\\s*V\\.?\\s*S\\.?\\s*A\\b"
+                }
+            }
         },
         "us/wv": {
             "label": "us/wv",
@@ -8973,6 +8993,7 @@
                     "label": "Pennsylvania Uniform Condominium Act (Title 68, Part II, Subpart B. Condominiums)",
                     "citation_prefix": "68 Pa.C.S. §§ 3101 et seq. (Subpart B, Chapters 31–34)",
                     "match": {
+                        "code": "PaCS68",
                         "section_ranges": [
                             {
                                 "min": 3101,
@@ -9016,6 +9037,7 @@
                     "label": "Uniform Planned Community Act",
                     "citation_prefix": "68 Pa.C.S. §§ 5101–5414",
                     "match": {
+                        "code": "PaCS68",
                         "section_ranges": [
                             {
                                 "min": 5101,
@@ -9059,6 +9081,7 @@
                     "label": "Real Estate Cooperative Act",
                     "citation_prefix": "68 Pa.C.S. §§ 4101–4418",
                     "match": {
+                        "code": "PaCS68",
                         "section_ranges": [
                             {
                                 "min": 4101,
@@ -9103,6 +9126,7 @@
                     "label": "Pennsylvania Nonprofit Corporation Law (15 Pa.C.S. Chapters 55-59)",
                     "citation_prefix": "15 Pa.C.S. §§ 5501–5998",
                     "match": {
+                        "code": "PaCS15",
                         "section_ranges": [
                             {
                                 "min": 5501,
@@ -9278,7 +9302,14 @@
                 ]
             },
             "verified_by": "auto:corroborated",
-            "verified_on": "2026-09-30T01:40:33-07:00"
+            "verified_on": "2026-09-30T01:40:33-07:00",
+            "citation_profile": {
+                "code_names": {
+                    "PaCS68": "\\b68\\s*Pa\\.?\\s*C\\.?\\s*S\\b|\\b68\\s*Pa\\.?\\s*Cons\\.?\\s*Stat|\\b(?:Title|tit\\.?)\\s*68\\b",
+                    "PaCS15": "\\b15\\s*Pa\\.?\\s*C\\.?\\s*S\\b|\\b15\\s*Pa\\.?\\s*Cons\\.?\\s*Stat|\\b(?:Title|tit\\.?)\\s*15\\b",
+                    "PaCS": "\\b\\d+\\s*Pa\\.?\\s*C\\.?\\s*S\\b|\\b\\d+\\s*Pa\\.?\\s*Cons\\.?\\s*Stat|\\b\\d+\\s*P\\.?\\s*S\\b"
+                }
+            }
         },
         "us/ok": {
             "label": "Oklahoma",
