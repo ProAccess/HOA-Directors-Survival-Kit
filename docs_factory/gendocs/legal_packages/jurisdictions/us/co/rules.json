@@ -3229,7 +3229,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 38-33.3-310.5",
+            "citation": "C.R.S. \u00a7 38-33.3-310.5",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
             "last_verified": "2026-10-09T13:05:43-07:00",
             "last_change_check": "2026-10-09T13:05:43-07:00",
@@ -3308,7 +3308,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 38-33.3-310.5",
+                    "after": "C.R.S. \u00a7 38-33.3-310.5",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -3321,7 +3329,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 7-128-501",
+            "citation": "C.R.S. \u00a7 7-128-501",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-07.pdf",
             "last_verified": "2026-10-09T13:05:43-07:00",
             "last_change_check": "2026-10-09T13:05:43-07:00",
@@ -3399,7 +3407,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 7-128-501",
+                    "after": "C.R.S. \u00a7 7-128-501",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -5180,7 +5196,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 38-33.3-209.4",
+            "citation": "C.R.S. \u00a7 38-33.3-209.4",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
             "last_verified": "2026-10-09T13:05:43-07:00",
             "last_change_check": "2026-10-09T13:05:43-07:00",
@@ -5288,7 +5304,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 38-33.3-209.4",
+                    "after": "C.R.S. \u00a7 38-33.3-209.4",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -6178,7 +6202,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 38-33.3-117",
+            "citation": "C.R.S. \u00a7 38-33.3-117",
             "url": "https://content.leg.colorado.gov/sites/default/files/images/olls/crs2024-title-38.pdf",
             "last_verified": "2026-10-09T13:05:58-07:00",
             "last_change_check": "2026-10-09T13:05:58-07:00",
@@ -6247,7 +6271,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 38-33.3-117",
+                    "after": "C.R.S. \u00a7 38-33.3-117",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,

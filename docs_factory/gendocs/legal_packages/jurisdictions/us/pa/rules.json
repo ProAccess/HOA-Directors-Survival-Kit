@@ -7,10 +7,10 @@
     "next_review_due": "2028-01-01",
     "sources": [
         {
-            "citation": "\u00a7 3311",
-            "url": "https://jsg.legis.state.pa.us/resources/documents/ftp/publications/1978-09-01%201978%20condominiums%20a%20new%20generation.pdf",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "citation": "68 Pa.C.S. \u00a7 3311",
+            "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "f7c328ddf635ba3e15c56cd7866d28298cce8fa3b2ad75ad855a7c8688113e04",
             "notes": "Found by reading the whole document at jsg.legis.state.pa.us.",
@@ -56,13 +56,6 @@
             "link_status_detail": "Cited section is still displayed on this page.",
             "link_checked_at": "2026-10-04T18:21:45-07:00",
             "link_content_hash": "f7c328ddf635ba3e15c56cd7866d28298cce8fa3b2ad75ad855a7c8688113e04",
-            "link_url_status": {
-                "https://jsg.legis.state.pa.us/resources/documents/ftp/publications/1978-09-01%201978%20condominiums%20a%20new%20generation.pdf": {
-                    "status": "ok",
-                    "detail": "Cited section is still displayed on this page.",
-                    "checked_at": "2026-10-04T18:21:51-07:00"
-                }
-            },
             "link_unanswered_count": 0,
             "link_unanswered_at": "",
             "admission_rejected_reason": "",
@@ -75,25 +68,33 @@
             "consolidated_citations": [],
             "consolidated_notes": [],
             "consolidated_at": "",
-            "url_rewritten_at": "",
-            "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "url_rewritten_at": "2026-10-09T20:01:18-07:00",
+            "url_rewritten_reason": "The link was a 1978 commission report written before the act was passed; the section is shown on the current code page.",
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3311",
+                    "after": "68 Pa.C.S. \u00a7 3311",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:40-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3321",
+            "citation": "68 Pa.C.S. \u00a7 3321",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "5c2633287eb3607cadb3a20ab57121a0f59c327e20946f6eda6515de96f5be23",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -160,23 +161,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3321",
+                    "after": "68 Pa.C.S. \u00a7 3321",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:48-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3322",
+            "citation": "68 Pa.C.S. \u00a7 3322",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "6500e35c301444538010d7445cd268ce2cd75c373db7e4b0978e31047f9bd2bb",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -243,23 +252,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3322",
+                    "after": "68 Pa.C.S. \u00a7 3322",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4323",
+            "citation": "68 Pa.C.S. \u00a7 4323",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "912420eb38faba7c92a6fa6bfcd513a2cbb3320c0d5bf50f0567bf06b832aa40",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -326,23 +343,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4323",
+                    "after": "68 Pa.C.S. \u00a7 4323",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5321",
+            "citation": "68 Pa.C.S. \u00a7 5321",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "d03dcfbc747ae10c4f21762f2fe6075585d4761b59c203f24112a5e6ab2d3a90",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -409,23 +434,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5321",
+                    "after": "68 Pa.C.S. \u00a7 5321",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5322",
+            "citation": "68 Pa.C.S. \u00a7 5322",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "2e945f87b1fbbbcd83f1de8f764ec4dd3ed8c8d1c04bcbbc2792cebe28ecd46e",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -492,23 +525,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5322",
+                    "after": "68 Pa.C.S. \u00a7 5322",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3203",
+            "citation": "68 Pa.C.S. \u00a7 3203",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "11a9ded82c07541eb38e6b3022d53c64305cac9e45dc7405785cad47974a1301",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -575,23 +616,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3203",
+                    "after": "68 Pa.C.S. \u00a7 3203",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4203",
+            "citation": "68 Pa.C.S. \u00a7 4203",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "96cc608e7509141ae0c25ecb6d62f2622af9981d2d0790829d121e3215e8a423",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -658,23 +707,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4203",
+                    "after": "68 Pa.C.S. \u00a7 4203",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5203",
+            "citation": "68 Pa.C.S. \u00a7 5203",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "117ded59c139dc559575e1d40ae0fdedb480dbe8d5f5be8d2ca07d0a6ff573a1",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -741,23 +798,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5203",
+                    "after": "68 Pa.C.S. \u00a7 5203",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3213",
+            "citation": "68 Pa.C.S. \u00a7 3213",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "1df0ed7b169ceec43db1ca36f18807357eeb44f58688bfda96b1c96dcdaa19cb",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -824,23 +889,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3213",
+                    "after": "68 Pa.C.S. \u00a7 3213",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5213",
+            "citation": "68 Pa.C.S. \u00a7 5213",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "33ad522a864ed82c93d2fde25262271f6b87bb072aea28cbc0f484d01cbbe30c",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -907,23 +980,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5213",
+                    "after": "68 Pa.C.S. \u00a7 5213",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3302",
+            "citation": "68 Pa.C.S. \u00a7 3302",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "a35a102a7b3fe436b79e16cba12ac603d40e14f17aa634067349a2f1f93aa5ab",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1052,7 +1133,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3302",
+                    "after": "68 Pa.C.S. \u00a7 3302",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1062,17 +1151,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5302",
+            "citation": "68 Pa.C.S. \u00a7 5302",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1201,7 +1290,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5302",
+                    "after": "68 Pa.C.S. \u00a7 5302",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1211,17 +1308,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4314",
+            "citation": "68 Pa.C.S. \u00a7 4314",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "a630c6478ae79824e2610d89196aaa6435b55a1571f3f5b22589d7aca89bea74",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1288,23 +1385,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4314",
+                    "after": "68 Pa.C.S. \u00a7 4314",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5314",
+            "citation": "68 Pa.C.S. \u00a7 5314",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "648f00a197ff8cf7495c12dd073a22cccd912802c58604ccc296d9b588466764",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1402,7 +1507,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5314",
+                    "after": "68 Pa.C.S. \u00a7 5314",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1412,17 +1525,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3308",
+            "citation": "68 Pa.C.S. \u00a7 3308",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "d17b1cc3c76f455702cd1e9015fcb9d74a0592f360577cb6c88e6d27b0d8841d",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1551,7 +1664,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3308",
+                    "after": "68 Pa.C.S. \u00a7 3308",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1561,17 +1682,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4308",
+            "citation": "68 Pa.C.S. \u00a7 4308",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "daf893ee43ce24cbdc4d97b9044b1f6fc740bdf9127959e6532785e219c27296",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1700,7 +1821,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4308",
+                    "after": "68 Pa.C.S. \u00a7 4308",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1710,17 +1839,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5308",
+            "citation": "68 Pa.C.S. \u00a7 5308",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "a108edc98f30c43074b8cd01392dff9c09f33ba3c369b6369c5784c3282c1cb2",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1818,7 +1947,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5308",
+                    "after": "68 Pa.C.S. \u00a7 5308",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1828,17 +1965,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 3407",
+            "citation": "68 Pa.C.S. \u00a7 3407",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "9dbf86d69e62d9e09235226053194b3260fb8edd115077670074594c4648f36a",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -1936,7 +2073,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 3407",
+                    "after": "68 Pa.C.S. \u00a7 3407",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1946,17 +2091,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4409",
+            "citation": "68 Pa.C.S. \u00a7 4409",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "56d7d1e08d858891a0ee4698d611b260013754d26f501b8b9b6eea6fb129f304",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2054,7 +2199,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4409",
+                    "after": "68 Pa.C.S. \u00a7 4409",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2064,17 +2217,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5407",
+            "citation": "68 Pa.C.S. \u00a7 5407",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "7eee6ae6a1d9f971fb50d5eda17ecc461b8f87827b055ae1a5ce50f7845ab93f",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2172,7 +2325,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5407",
+                    "after": "68 Pa.C.S. \u00a7 5407",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2182,17 +2343,17 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4403",
+            "citation": "68 Pa.C.S. \u00a7 4403",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "693aae254ac9b0fd6e3e3ccce31e832b82335a41590eba8591c4774725d9f42a",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2259,23 +2420,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4403",
+                    "after": "68 Pa.C.S. \u00a7 4403",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5402",
+            "citation": "68 Pa.C.S. \u00a7 5402",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "c2676782cbac9f831568d14e335cef4f19f55b98e2484d12639514ebefc3f0ae",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2342,23 +2511,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5402",
+                    "after": "68 Pa.C.S. \u00a7 5402",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4301",
+            "citation": "68 Pa.C.S. \u00a7 4301",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "01ffa652a8f35144b1807ad4ec38857dabc185f272a31adde1ddd3ea8ed8752e",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2425,23 +2602,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4301",
+                    "after": "68 Pa.C.S. \u00a7 4301",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5301",
+            "citation": "68 Pa.C.S. \u00a7 5301",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "13b2ee590de65743c1746d0227928efb9d89c1b45aebe5d02bbf7eb5d3cb21d7",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2508,23 +2693,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5301",
+                    "after": "68 Pa.C.S. \u00a7 5301",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 4309",
+            "citation": "68 Pa.C.S. \u00a7 4309",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "0fbc0d44ac1910f428b3c43f30f11a421db6d0c927aa5742a95977cd424df5f1",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2591,23 +2784,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 4309",
+                    "after": "68 Pa.C.S. \u00a7 4309",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5309",
+            "citation": "68 Pa.C.S. \u00a7 5309",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "ce3234070e20866c4c48baa543161bb548908c4d73680bd61263c37e8a61ad34",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2674,23 +2875,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5309",
+                    "after": "68 Pa.C.S. \u00a7 5309",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5306",
+            "citation": "68 Pa.C.S. \u00a7 5306",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "9c5eb5f88c8338bdb716ab2c83709fcd0d1b75717af037009e160b2887635741",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2757,23 +2966,31 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5306",
+                    "after": "68 Pa.C.S. \u00a7 5306",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
             }
         },
         {
-            "citation": "\u00a7 5316",
+            "citation": "68 Pa.C.S. \u00a7 5316",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "637c0f9fc3a5531a3216405c0096d8afcdecab32ec3a7ba2df346930f54bb7b5",
             "notes": "Found by reading the whole document at www.legis.state.pa.us.",
@@ -2840,13 +3057,21 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:01:18-07:00",
+                    "before": "\u00a7 5316",
+                    "after": "68 Pa.C.S. \u00a7 5316",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked its title; every section in that document is in Title 68 (Real and Personal Property)."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": [],
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -2855,8 +3080,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5314 (Uniform Planned Community Act), Assessments for common expenses",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.014.000..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "b74b00eab2af2b5d1edadf8426b149cefa031d397d853353052cb9e5e74f84b3",
             "notes": "Pennsylvania has no section dedicated to special assessments. Section 5314(a), as retrieved, says assessments are made at least annually, based on an annually adopted budget. Section 5314(b)-(c) covers allocation of common expenses. The owner vote trigger is in 68 Pa.C.S. \u00a7 5303(b), which I could not retrieve in full for planned communities. The condominium counterpart, \u00a7 3303(b), as retrieved from legis.state.pa.us Chapter 33, lets unit owners reject a budget or capital expenditure approved by the board. The owner vote needed is a majority or any larger vote set in the declaration, and the rejection must come within 30 days. A secondary source (hoaweekly.com) says \u00a7 5303(b) has the same 30-day right, but I did not confirm this on the official page. For condominiums the parallel section is \u00a7 3314. Both acts defer to the declaration and bylaws for special assessment limits.",
@@ -2945,7 +3170,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -2954,8 +3179,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5302 (Uniform Planned Community Act, Power of unit owners' association)",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "863d7a9d08ee55e02a1ae7e00172fa21a0e599241b63e9d1c0a4b8f776390743",
             "notes": "The legislature's page for \u00a7 5302 says an association, even if unincorporated, may adopt and amend bylaws and rules and regulations, and may adopt budgets and collect assessments. The Justia copy of the same section says fines for violations of the declaration, bylaws and rules may be levied only after notice and an opportunity to be heard. Together these are the government-like powers and due-process limits on an association. Pennsylvania has no single provision that addresses the business-versus-mini-government duality as such. This section covers planned communities only. Condominiums are governed by the parallel provision of the Uniform Condominium Act, 68 Pa.C.S. \u00a7 3302, which I did not retrieve.",
@@ -3044,7 +3269,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3053,8 +3278,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5310 (Voting; proxies), Uniform Planned Community Act, subsection (e) on approved methods of voting. The parallel provisions are \u00a7 3310 for condominiums and \u00a7 4310 for cooperatives.",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "e010ac158a904e4b066e2333adcb957012cf56d2faa080ac8ed093a42bc94a98",
             "notes": "The official page is the Chapter 53 page on legis.state.pa.us. It displays \u00a7 5310, but I could not retrieve a page showing only that section. Section 5310 authorizes voting in person or by proxy, by absentee or electronic ballot 'in accordance with this subpart', or by another method in the declaration or bylaws. In the retrieved Justia text for the parallel \u00a7 3310, an absentee or electronic ballot counts toward a quorum and is superseded by an in-person vote. 'Electronic ballot' is defined there as a ballot where the owner's identity can be confirmed and a receipt is given. In the retrieved excerpts, I found no statutory requirement for a secret ballot or double-envelope procedure, and none for mailing ballots to each member. The retrieved Chapter 53 text also mentions an independent reviewer for certain votes, and a \u00a7 5310 provision for planned communities with at least 500 units, which I did not fully retrieve. So the section covers absentee and electronic balloting only in part. Secret-ballot and double-envelope rules, if any, would come from the governing documents.",
@@ -3164,13 +3389,13 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         },
         {
             "citation": "68 Pa.C.S \u00a7 5310",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "e010ac158a904e4b066e2333adcb957012cf56d2faa080ac8ed093a42bc94a98",
             "notes": "Split on 2026-10-04 from: 68 Pa.C.S. \u00a7 5310 (Voting; proxies), Uniform Planned Community Act, subsection (e) on approved methods of voting. The parallel provisions are \u00a7 3310 for condominiums and \u00a7 4310 for cooperatives. \u2014 The official page is the Chapter 53 page on legis.state.pa.us. It displays \u00a7 5310, but I could not retrieve a page showing only that section. Section 5310 authorizes voting in person or by proxy, by absentee or electronic ballot 'in accordance with this subpart', or by another method in the declaration or bylaws. In the retrieved Justia text for the parallel \u00a7 3310, an absentee or electronic ballot counts toward a quorum and is superseded by an in-person vote. 'Electronic ballot' is defined there as a ballot where the owner's identity can be confirmed and a receipt is given. In the retrieved excerpts, I found no statutory requirement for a secret ballot or double-envelope procedure, and none for mailing ballots to each member. The retrieved Chapter 53 text also mentions an independent reviewer for certain votes, and a \u00a7 5310 provision for planned communities with at least 500 units, which I did not fully retrieve. So the section covers absentee and electronic balloting only in part. Secret-ballot and double-envelope rules, if any, would come from the governing documents.",
@@ -3247,7 +3472,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3256,8 +3481,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5222(d) (Uniform Planned Community Act, master associations: independent reviewer for unit owner votes)",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.052.022.000..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "1aac6aeb96c281137d02f3c35d52b59b2d4a08328ec011413b44585cc15e6372",
             "notes": "I found no Pennsylvania provision in the Condominium, Planned Community or Cooperative Acts that creates an 'inspector of elections' with defined qualifications and duties. The general voting section, 68 Pa.C.S. \u00a7 5310 (parallel \u00a7\u00a7 3310 and 4310), covers proxies and absentee or electronic ballots but does not mention an inspector. The closest analogue is the 'independent reviewer'. In \u00a7 5222(d), all unit owner votes for the master association governing body must go to the independent reviewer. That applies only to planned communities with at least 500 units, or smaller ones that opt in by a 51% vote. The chapter 53 page also shows an absentee-ballot rule for a removal vote, which requires ballots to reach an independent reviewer by the start of the meeting. That text appeared only in a chapter-level result, so I did not confirm its section number. I did not retrieve a definition of 'independent reviewer', or any rules on qualifications, certification of results, ballot custody or record retention. The duty is therefore limited and partial. The Pennsylvania Election Code's 'inspector of election' is a public-election role and does not apply to associations.",
@@ -3389,7 +3614,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3398,8 +3623,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act",
             "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "d03dcfbc747ae10c4f21762f2fe6075585d4761b59c203f24112a5e6ab2d3a90",
             "notes": "Section 5321 requires planned communities established after its effective date (Act 17 of 2018) to adopt bylaws setting up alternative dispute resolution procedures for disputes between unit owners, or between a unit owner and the association. Older communities may adopt such bylaws but are not required to. ADR applies only where all parties agree to it. Costs and fees other than attorney fees are split equally among the parties. The section does not preserve a private cause of action or other relief. It does not contain the California-style informal internal procedure, such as a designated director or committee, a binding written agreement, a no-fee rule, or a disclosure in the annual report. The condominium equivalent is \u00a7 3321 and the cooperative equivalent is in Chapter 43. The URL is the official General Assembly page for Chapter 53, which displays the full text of \u00a7 5321. I did not retrieve a page showing only \u00a7 5321.",
@@ -3523,7 +3748,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3532,8 +3757,8 @@
         {
             "citation": "15 Pa.C.S. \u00a7 5712 (Nonprofit Corporation Law) \u2014 Standard of care, justifiable reliance and business judgment rule",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "50970f66a1bf56c3f11697291681f432c5ee8bf5ce0a8bfa52330a39a3089016",
             "notes": "The retrieved official Pennsylvania General Assembly page is the Chapter 57 text, not a single-section page, so it shows the \u00a7 5712 heading and cross-references but not the full section text. The heading includes 'business judgment rule', and \u00a7 5717 limits enforcement of the \u00a7 5712 duty to the corporation. The older Justia 2020 version of \u00a7 5712 shows the good-faith, reasonable-belief, ordinary-prudence standard and the reliance protections. It predates the 'business judgment rule' heading, so I did not list it as an alternate. This section applies to HOAs organized as nonprofit corporations. For HOAs that are planned communities, the parallel provision is 68 Pa.C.S. \u00a7 5303(a), which sets a fiduciary standard and a good-faith reliance provision but, on the text I retrieved, has no express business judgment rule.",
@@ -3627,7 +3852,7 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3636,8 +3861,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
             "url": "https://palrb.gov/getfile.cfm?file=resources%2Fpreservation-project%2Fpltiftopdf%2F20002099%2F2004%2F0%2Fact%2F0189.pdf&view=true",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "0a9b5291a0758e46fe391f0213d69ae32c48b419118bd8aff3fae6ba65481010",
             "notes": "Section 5303(a) makes planned-community officers and executive board members fiduciaries. They must act in good faith and in a manner they reasonably believe is in the association's best interests. They must use care, including reasonable inquiry, skill and diligence, as a person of ordinary prudence would use under similar circumstances. The same subsection allows them to rely in good faith on information, opinions, reports or statements, including financial statements, prepared by officers, employees or other qualified persons. This text comes from the retrieved snippets: the full reliance clause was cut off, and the palegis snippet showed only part of the section. For an HOA incorporated as a nonprofit that is not a planned community, the parallel provision is 15 Pa.C.S. \u00a7 5712(a), which also requires reasonable inquiry and permits justifiable reliance. The URL is the official legislature page for Chapter 53, which displays \u00a7 5303.",
@@ -3730,8 +3955,8 @@
         {
             "citation": "15 Pa.C.S. \u00a7 5728 (Interested directors or officers; quorum)",
             "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "c0a562547dca4229c3a7541b5477a48feb5a48d0824b4e371fe8a381e4bab758",
             "notes": "Section 5728 is in the Nonprofit Corporation Law. It governs contracts or transactions between a nonprofit corporation and its directors or officers, or entities in which they have a financial or other interest. Such a transaction is not void or voidable solely because of the interest if it meets a safe harbor. The safe harbors include disclosure plus approval by disinterested directors or members, or fairness to the corporation. So it regulates and permits conflicted transactions; it does not flatly prohibit them. It applies to an HOA only if the HOA is incorporated as a nonprofit. The official URL is the legislature's Chapter 57 page, which displays \u00a7 5728 within the chapter; I did not retrieve a page showing only that section. The Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5303(a), separately imposes a general fiduciary standard on executive board members and officers (good faith, best interests of the association, ordinary prudence). It has no express conflict-of-interest or self-dealing provision, so it is not the primary citation.",
@@ -3819,7 +4044,7 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3828,8 +4053,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
             "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "ac9c9503392b414d2b9e7b13e028dc0c5d002bbba6c6756ed087a8e15a7f8e0c",
             "notes": "The retrieved text of \u00a7 5303(a) says planned-community executive board members and officers stand in a fiduciary relation to the association. They must act in good faith and in a manner they reasonably believe is in the association's best interests. They must also use care, including reasonable inquiry, skill and diligence, as a person of ordinary prudence would use under similar circumstances. The same section lets them rely in good faith on information from officers, employees, counsel, accountants and board committees. The official palegis URL is the Chapter 53 page, which contains \u00a7 5303 along with other sections. The FindLaw page displays \u00a7 5303 alone. For condominiums the parallel provision is 68 Pa.C.S. \u00a7 3303. For associations incorporated as nonprofits, 15 Pa.C.S. \u00a7 5712(a) sets a substantially similar director standard. A Pennsylvania trial-court opinion describes the two standards as substantially the same.",
@@ -3931,7 +4156,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -3940,8 +4165,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5316 (Uniform Planned Community Act, Association records)",
             "url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "637c0f9fc3a5531a3216405c0096d8afcdecab32ec3a7ba2df346930f54bb7b5",
             "notes": "Section 5316(a) says all financial and other records must be reasonably available for examination by any unit owner and authorized agents. Section 5316(c) lets an owner file a complaint with the Attorney General's Bureau of Consumer Protection if records are not made available. The retrieved text does not mention minutes and does not require them to be kept, set content or retention rules, or give a deadline for providing them. Minutes are covered only indirectly, as part of 'other records'. The official URL is the full Chapter 53 text, which includes \u00a7 5316. The condominium equivalent is 68 Pa.C.S. \u00a7 3316, which I saw only in the findlaw search snippet and did not retrieve in full. Meetings are governed by \u00a7 5308. A separate source claims \u00a7 5316 requires 'minutes of all meetings'. The retrieved \u00a7 5316 text does not support that, so I disregarded it. Nonprofit-corporation associations may have a separate minutes duty under 15 Pa.C.S. \u00a7 5508, but I did not retrieve that section.",
@@ -4058,7 +4283,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -4067,8 +4292,8 @@
         {
             "citation": "68 Pa.C.S. \u00a7 5113 (Uniform Planned Community Act) \u2014 Obligation of good faith",
             "url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/00.051..htm",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "754c31d4bce5a6b7e8f0a705c3b511f5ccb98f98338ef7bf4cd1dfa714c49089",
             "notes": "The General Assembly's Chapter 51 page displays \u00a7 5113. It says every contract or duty governed by the subpart imposes an obligation of good faith in its performance or enforcement. This is a general good-faith duty that reaches association enforcement. In the pages I retrieved, I found no Pennsylvania provision that expressly requires uniform, non-arbitrary or non-capricious enforcement or addresses selective enforcement. The URL is a chapter page, not a page for the single section; I did not retrieve a section-specific legis.state.pa.us page. Parallel good-faith sections exist for condominiums (\u00a7 3112) and cooperatives (\u00a7 4112). \u00a7 5302(a)(11) allows only 'reasonable fines' after notice and an opportunity to be heard. Any broader uniform-enforcement duty would come from case law or the governing documents, not from a statute I retrieved.",
@@ -4164,7 +4389,7 @@
             "repair_checked": [],
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary",
+            "authority_tier": "official",
             "official_upgrade": {
                 "probe_checked_at": "2026-10-04T18:11:57-07:00",
                 "probe_result": "none_found"
@@ -4173,8 +4398,8 @@
         {
             "citation": "15 Pa.C.S. \u00a7 5728 (Interested directors or officers; quorum), Nonprofit Corporation Law",
             "url": "https://legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057.028.000..HTM",
-            "last_verified": "2026-10-06T22:49:25-07:00",
-            "last_change_check": "2026-10-06T22:49:25-07:00",
+            "last_verified": "2026-10-09T19:41:20-07:00",
+            "last_change_check": "2026-10-09T19:41:20-07:00",
             "last_verified_method": "ai",
             "content_hash": "cf299170e414f6fb0f1ca15839bef1bb8fd097ea7428c6621a5b0a0d80e59697",
             "notes": "The official PA legislature page for \u00a7 5728 says a contract or transaction between a nonprofit corporation and its directors or officers, or an entity in which they have a financial or other interest, is not void or voidable solely for that reason. The snippet I retrieved was truncated, so I did not see the full conditions. A secondary summary (Independent Sector) describes them as good-faith disclosure of the material facts, approval by disinterested directors, and fairness to the corporation. This is a safe-harbor rule for interested transactions, not a flat self-dealing ban. It reaches an HOA only if the HOA is incorporated as a nonprofit corporation. For HOAs under the Uniform Planned Community Act, 68 Pa.C.S. \u00a7 5303(a) makes officers and executive board members fiduciaries to the association. It requires them to act in good faith and in the association's best interests. That section has no express conflict-of-interest or self-dealing rule, and I found none elsewhere in the UPCA. For that reason \u00a7 5728 is the closest provision, but it only partly governs the topic.",
@@ -4262,7 +4487,7 @@
             },
             "admission_replaced": null,
             "folded_into": null,
-            "authority_tier": "secondary"
+            "authority_tier": "official"
         }
     ],
     "topic_status": {
@@ -4758,121 +4983,121 @@
         }
     },
     "integrity_last_check": {
-        "checked_at": "2026-10-06T22:49:27-07:00",
+        "checked_at": "2026-10-09T19:41:21-07:00",
         "healthy": true
     },
     "topic_basis": {
         "architectural/approval_authority": {
-            "sources_signature": "081de6d70968595660a784a17638296207b688f3e7242f996e176a099533ec5d",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:a459a8f7614f8802c2b9e7fc6e66706db56c513c37ea04fa7cb7cf759cfce59e",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "assessments/general_and_notices": {
-            "sources_signature": "aee68926e65ce9e2d99a8ced9beb3db84c797fa3be5c548c4ad3daaf0382278d",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:1e0b605fa2f516aeb49c0c00351ad830e380076acd92fffc0e851f1895f46a6f",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "assessments/regular_assessment_procedures": {
-            "sources_signature": "935b99725878e22b3d366b287bca8a87de12ff0ccb0621e6240a3601f895a845",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:1a0a402cf5cb241929517d5835004ce4e571bbd9d4f2d3051e5e60ece0f20053",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "assessments/special_assessment_procedures": {
-            "sources_signature": "85b073c6893d09e4b51231b4bcaa8bedf42decd5b132ab81edf30c864d67e1cd",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:1e0b605fa2f516aeb49c0c00351ad830e380076acd92fffc0e851f1895f46a6f",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "corp_structure/entity_type": {
-            "sources_signature": "b7de2951991a8f37467fbbdbbd3db69806faa1f4ed9a772e93baa3ddd60b5873",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:2cced8b33b11aec5ade44b019f8eba7f423531d7820c171584215704435892d5",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "corp_structure/governing_hierarchy": {
-            "sources_signature": "82393294601cccc28dece713e970cf6e4312456abac8815d3a967c3c6f12888c",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:15ee6ab237c60d5daea1b0483212a018d44c77ce55c561c0f0622869024b43b8",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "corp_structure/quasi_government": {
-            "sources_signature": "85e01b98725c8d34252d5fc769f1f04ee423996deb28841d1f05d5ca5d2b8670",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:43219ea99d4f6b23a85b1c0276ba48a3e6b8ce1e8a2131632f18643882f948ce",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "disclosures/general_disclosures": {
-            "sources_signature": "b4ad6565936b452040885be686ca78785157f4677f85c0480caf36332bb3fd04",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:2928e19655343ce1fd9d1b299e9853b8ec8feb37ddbd21c29a918c00618a2908",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "disclosures/resale_disclosure": {
-            "sources_signature": "9d882e324d534591ab369b9021ae0332abde0f34332e1f80f0add8a310af3ead",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:2e5d039baa649f34931c7a128ff35c236aff335c10a659f2e5a4a31b4de729bd",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "election/ballot_requirements": {
-            "sources_signature": "06dc43b325116ebeb7073519fccf6d5d344c06142ee78eeecc35edb774fcf4fb",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:8134f1627e2c580f588265d4bb8db0e21e1461b1d95c2ca6f0cc23dec0715be8",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "election/candidate_eligibility": {
-            "sources_signature": "f7f0a238ea550ef004f263fcf6332285201096ad1f8a07a970f0017bab301c4a",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:d4038d81b261ec584a1fc9f9cecad7f70406e39fa0df3400757e22f333780f4b",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "election/inspector": {
-            "sources_signature": "7d4d7890d036abb8366cb8aca0e7ff9aa2f5d0d8161e0d5f22ac6029d6cbdcef",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:010163ee9ab39a75d8bddb58f1374aa78c6887c46f4a3aa60169ac008bd2e4f8",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "election/quorum": {
-            "sources_signature": "6ee54a8d2a981823db288c832e5332b718691df4528da1c217b628a4957b3f89",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:e80d79ee335c7f54fea3987eeb2c550b77360a208a4a562dd4f26c4d9e2f5869",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "election/timeline": {
-            "sources_signature": "fb449f1760c8a53cad995a990ac6e25a0a6021074031efa23fef8981cd76b3fc",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:07d89401dec0f8deed82d7694d755de62165d90804d150e1fce9945bf044e11f",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "enforcement/adrs": {
-            "sources_signature": "213e540e5d5ebd57d08a043c7f0388c0db98aa0a29493320200d4a2183b19361",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:1ecbb700c667dce63869aba7738d5736c5ef65da293e59a805fb4546e3f457b3",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "enforcement/due_process": {
-            "sources_signature": "74a6319219e652208fbc4edc86123c7bf57ddf7958c35e3a6e5e9b50902c71fe",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:3273568864141fc99a9f48e8ce81cdc3879b5187592aa6eedd2020c9933bcf87",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "enforcement/fine_schedule": {
-            "sources_signature": "74a6319219e652208fbc4edc86123c7bf57ddf7958c35e3a6e5e9b50902c71fe",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:3273568864141fc99a9f48e8ce81cdc3879b5187592aa6eedd2020c9933bcf87",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "enforcement/idrs": {
-            "sources_signature": "60f15c5814855ac21be50e927ddbd0f3bd6e683861aa648a063886f309a1d399",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:b7375a47bf38e66f67034c91f3b44179be18978de85d9fc97ed2b1d570038b19",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "fiduciary/business_judgment": {
-            "sources_signature": "bb6f889599fb59cc84478c7f8e8d04ebd25d75bdc144c859d558c52bce4c4cb5",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:65882b931b71f92c83f059412d3cc0e8772ab13c7c35d8d73f452cddb1ab3cea",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "fiduciary/due_diligence": {
-            "sources_signature": "06dfbbde14d88bdeaf71d839d6a3f8a088de56ceb2dcf633a09815e67aa1920f",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:cd5e2af0cad8a33f6e4d145f712f1ad1054981bedb15de6f4a44e327998d505a",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "fiduciary/duty_of_loyalty": {
-            "sources_signature": "6b77f951ecf05b54014e45e5457910e2546c34133130b8185527750d126c07d5",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:015dd044ee9f809cdf83b19270e5eca74ece7684050fc3eb545b7734cbbff52f",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "fiduciary/liability_exposure": {
-            "sources_signature": "d2f85a44aef55517fcf055b90fff1696d4f510005598ee0fdad7f5d24f0304f8",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:250167ca15ad02fc5b107a24e5b6bce36ffcd53c4a0b9b24dc2caab639e05e09",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "fiduciary/standard_of_care": {
-            "sources_signature": "79e5b9622ecaf6e9d409f5f4f34c94dee06e36a9d20dc1ec586c5c5cac35010e",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:cd5e2af0cad8a33f6e4d145f712f1ad1054981bedb15de6f4a44e327998d505a",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "meetings/minutes_requirement": {
-            "sources_signature": "6443804f746ab2709e7b487ca087b1662b3685096ea26910cdfce94ed51bd275",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:2928e19655343ce1fd9d1b299e9853b8ec8feb37ddbd21c29a918c00618a2908",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "meetings/notice_requirement": {
-            "sources_signature": "32667fb8306437494f5c53feef3dc1cc6fcf9100354f4d6834d7990d55bb7929",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:2a26612873c37ae7fbab5967c64e6a732222efadfb8ac2f77575d5e2f8a96be4",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "meetings/virtual_meetings": {
-            "sources_signature": "fb449f1760c8a53cad995a990ac6e25a0a6021074031efa23fef8981cd76b3fc",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:07d89401dec0f8deed82d7694d755de62165d90804d150e1fce9945bf044e11f",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "reserves/disclosures": {
-            "sources_signature": "d33f667d355399fa190d46312335097b639b02fdac6647dde1c1a7c13dd371e5",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:43c8a8b558051df9ef89358e88ea660f7d195ed0b8f74ecf523d166a1895fb93",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         },
         "rules/enforcement_consistency": {
-            "sources_signature": "78e698fd956c7771052183313fdf58d528e1ba2221fddf6316a22a4eeebdc52f",
-            "recorded_at": "2026-10-06T22:49:31-07:00"
+            "sources_signature": "v2:aa2503cabc449c80a7a67a5d635855ab6035dea89e208cd1d790416f2c0364af",
+            "recorded_at": "2026-10-09T19:44:14-07:00"
         }
     }
 }

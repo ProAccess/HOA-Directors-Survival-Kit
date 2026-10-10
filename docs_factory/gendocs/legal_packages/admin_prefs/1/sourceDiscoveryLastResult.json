@@ -1,59 +1,51 @@
 {
     "value": {
-        "saved_at": "2026-10-10T02:02:17.961Z",
+        "saved_at": "2026-10-10T02:44:12.148Z",
         "data": {
             "ok": true,
             "layer": "system",
             "run_status": "completed",
-            "processed": 35,
-            "total_requested": 35,
+            "processed": 70,
+            "total_requested": 70,
             "topics_used": 35,
             "topics_available": 35,
             "topics_truncated": 0,
             "summary": {
-                "requested": 35,
-                "admitted": 1,
+                "requested": 70,
+                "admitted": 0,
                 "needs_review": 0,
                 "blocked": 0,
-                "no_authority_found": 15,
+                "no_authority_found": 0,
                 "request_errors": 0,
-                "skipped_already_reliable": 19,
-                "skipped_recently_searched": 0
+                "skipped_already_reliable": 54,
+                "skipped_recently_searched": 16
             },
-            "sources_saved": 26,
+            "sources_saved": 0,
             "caps_reached": [],
             "outcomes": [
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "architectural/appeal_rights",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 23292,
-                    "output_tokens": 748,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act architectural review design review committee denial of application appeal hearing before the board written decision reconsideration right to appeal notice of disapproval appeal procedure",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act architectural review denial appeal NMSA 47-16",
-                        "New Mexico Homeowner Association Act 47-16-7 47-16-8 47-16-9 text nmonesource"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "I found no New Mexico statute giving members a right to appeal a denied architectural or design review application. The Homeowner Association Act (NMSA 47-16-1 to 47-16-18) does not set up an architectural-review system. One secondary source, hoaweekly.com, says review authority comes from the recorded declaration and not from the statute. The Act's sections that I saw listed cover records access, board duties and budget, declarant control, voting, audit, resale disclosure, attorney fees, flags, meetings and enforcement. The closest provision is 47-16-18(B). It gives notice and an opportunity to dispute an alleged violation before fines or suspension of common-area use. That applies to enforcement, not to a denied application, and I did not retrieve its text from an official page. My searches returned only Justia, FindLaw and secondary sites, not nmonesource.com or nmlegis.gov. I also did not check the Condominium Act (47-7A to 47-7D) directly. Any appeal right would therefore come from the community's declaration or design guidelines."
-                    ]
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "architectural/approval_authority",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7B-11",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -66,122 +58,48 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "architectural/decision_timeline",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4617(c) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Rules; adoption procedures; notice",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
                     "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 52507,
-                    "output_tokens": 647,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act architectural review days after receipt of application deemed approved failure to act written notice of decision time for approval expeditious procedure approve or disapprove within response deadline",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act architectural review application decision days deemed approved",
-                        "NMSA 47-16 Homeowner Association Act architectural control approval timeline",
-                        "New Mexico statute homeowners association architectural committee must respond within days nmonesource OR nmlegis"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
-                    "reasons": [
-                        "I found no New Mexico statute or regulation that sets a decision deadline for architectural review applications. I did not retrieve the text of the Homeowner Association Act (NMSA 47-16-1 to 47-16-18) or the Condominium Act from an official source. Secondary sources say the Homeowner Association Act sets up no architectural-review regime and leaves review procedure and timing to the recorded declaration. These sources were hoaweekly.com and hopb.co. The searches also surfaced no timeline provision. Absence is therefore inferred from secondary sources and not confirmed against the statutory text. A deadline, if any, would be in the association's declaration, bylaws or rules."
-                    ]
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "assessments/general_and_notices",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.nmlegis.gov/Sessions/09%20Regular/firs/SB0624.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799%2F0720%2FSections%2F0720.303.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-7/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-7/",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://ipropertymanagement.com/laws/new-mexico-hoa-rules-regulations",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-6/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-11/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/2021/chapter-47/article-16/section-47-16-2/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 51524,
-                    "output_tokens": 993,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act assessment liability begins common expense liability allocated statement of assessments due assessments payable in installments surplus funds common expenses delivery of notice to unit owners assessment for common expenses shall be common expense assessment notice of assessment assessments levied allocated interests",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act 47-16 assessments notice NMSA",
-                        "NMSA 47-16-8 homeowner association assessments budget",
-                        "nmonesource 47-16-7 Board members and officers; duties; budget Homeowner Association Act"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "NMSA 1978, \u00a7 47-16-7 (Homeowner Association Act) \u2013 Board members and officers; duties; budget",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
-                        "No code publisher carrying this state's code could be found either, so this was recorded and will not be retried."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "assessments/regular_assessment_procedures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-2",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -194,39 +112,30 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "assessments/special_assessment_procedures",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 49725,
-                    "output_tokens": 1439,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act capital improvement assessment assessment in excess of emergency special assessment vote of owners required for assessment one-time assessment extraordinary expense assessment special assessment notice and meeting special assessment levy a special assessment unbudgeted expense",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act special assessment NMSA 47-16",
-                        "New Mexico Condominium Act 47-7C assessments special assessment limits",
-                        "47-16-7 Board members duties budget Homeowner Association Act New Mexico Justia"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "topic_not_governed",
-                    "citation": "NMSA 1978, \u00a7 47-7C-15 (Condominium Act, Assessments for common expenses)",
-                    "governs_topic": "no",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4620 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Adoption of budget; special assessments",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0020.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "I found no New Mexico provision on special assessment procedures, limits or owner-vote triggers. Section 47-7C-15 is the closest condominium provision. The 2014 version I retrieved says assessments are made at least annually, based on an annually adopted budget. It also says assessments to pay a judgment fall only on the units in the condominium when the judgment was entered. It sets no notice, vote or cap rules for special assessments. The Homeowner Association Act (non-condo HOAs) covers budgets in \u00a7 47-16-7(E), which requires annual budget adoption by the board or the owners and delivery of the budget to owners within 30 days. It also has no special-assessment procedure, so any such limits would come from the community documents. The 2021 and 2014 Justia pages are older annual versions of the section. I did not retrieve the current-year page or an official nmlegis.gov page for this section, so the current text is unverified."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "corp_structure/entity_type",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-1",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "\u00a7 17-6014",
+                    "registered_url": "https://www.kslegislature.gov/b2023_24/laws/017_000_0000_chapter/017_060_0000_article/017_060_0014_section/017_060_0014_k/",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -239,12 +148,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "corp_structure/governing_hierarchy",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7A-4",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "\u00a7 58-4622",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0022.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -257,95 +166,30 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "corp_structure/quasi_government",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-18/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://ipropertymanagement.com/laws/new-mexico-hoa-rules-regulations",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-6/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://www.steadily.com/blog/new-mexico-hoa-laws-regulations",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://hoa.com/articles/hoa-laws-new-mexico.html",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.legalfix.com/statutes/state-codes/new-mexico/chapter-47/article-16/section-47-16-6",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://hoarebel.com/new-mexico",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.thepollinatorpatchgarden.com/blog/unenforceable-hoa-rules-new-mexico",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 23273,
-                    "output_tokens": 792,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act notice and opportunity to be heard levy reasonable fines uniformly enforced against all members adopt and amend rules regulating use meetings open to all members records available for examination reasonable restrictions on display of signs procedures for imposing sanctions powers of the association general powers",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act 47-16 powers of association fines notice opportunity to be heard",
-                        "NMSA 47-16-7 homeowner association act association meetings open to members"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "NMSA 1978, \u00a7 47-16-18 (Homeowner Association Act) \u2014 Enforcement of covenants; dispute resolution",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4608 (Kansas Uniform Common Interest Owners Bill of Rights Act) - Association duties; restrictions; board of directors discretion",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "disclosures/general_disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-18",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -358,12 +202,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "disclosures/resale_disclosure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7D-1",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-3124 (Kansas Apartment Ownership Act) \u2014 Joint and several liability of grantor and grantee for unpaid common expenses",
+                    "registered_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_031_0024.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -376,12 +220,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "election/ballot_requirements",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-9",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4614 (Kansas Uniform Common Interest Owners Bill of Rights Act, unit owner voting procedures)",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0014.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -394,204 +238,46 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "election/candidate_eligibility",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://capitol.texas.gov/tlodocs/84R/billtext/html/HB00971I.htm",
-                            "origin": "search_result",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
-                        },
-                        {
-                            "url": "https://capitol.texas.gov/tlodocs/86R/billtext/html/SB00639I.htm",
-                            "origin": "search_result",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
-                        },
-                        {
-                            "url": "https://capitol.texas.gov/tlodocs/84R/billtext/html/HB00971H.htm",
-                            "origin": "search_result",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
-                        },
-                        {
-                            "url": "https://red.nv.gov/uploadedFiles/rednvgov/Content/Meetings/CIC/2020/Orders/Vistana-Condominium-Owners-Association_2019-89.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://hoa.texas.gov/sites/default/files/certificates/109954/12170-19352/mc/San%20Pedro%20Oaks%20bylaws.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://red.nv.gov/uploadedFiles/red.nv.gov/Content/Meetings/CIC/2023/March/Supporting_Materials/candidate-nomination.PDF",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://legis.la.gov/Legis/Law.aspx?d=107225",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB01025F.htm",
-                            "origin": "search_result",
-                            "passed": false,
-                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in force."
-                        },
-                        {
-                            "url": "https://www.ncleg.gov/enactedlegislation/statutes/html/bysection/chapter_47c/gs_47c-3-103.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_47C/GS_47C-3-103.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByArticle/Chapter_47C/Article_3.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-7c/section-47-7c-3/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 48388,
-                    "output_tokens": 1197,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act disqualified from serving eligible to serve as a director nominee for the board self-nomination convicted of a felony co-owner of the same separate interest term limits for directors not eligible for election to the board",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act board of directors election candidate eligibility NMSA 47-16",
-                        "New Mexico Condominium Act Homeowner Association Act director nominee eligible to serve board nlsa.gov OR nmonesource",
-                        "New Mexico 47-7C-3 condominium association executive board members qualifications unit owners elected"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "N.M. Stat. Ann. \u00a7 47-7C-3 (Condominium Act \u2013 Executive board members and officers)",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4610(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Bylaws",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0010.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "election/inspector",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.srca.nm.gov/nmac/nmregister/xxxi/1.10.23amend.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.sos.nm.gov/wp-content/uploads/2021/10/NM-Election-Handbook-SOS.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.sos.nm.gov/voting-and-elections/absentee-and-early-voting/",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.nmlegis.gov/sessions/03%20Regular/FinalVersions/HB0984.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.nmlegis.gov/Sessions/09%20Regular/final/HB0833.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-9/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-9/",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://blog.hignellhoa.com/how-an-hoa-board-can-ask-for-members-help-as-inspectors-of-election",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 45724,
-                    "output_tokens": 824,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act duties of the inspector sign the certification of results custody of the ballots verify eligibility to vote impartial third party retention of election materials count and tabulate inspector of elections independent third party neutral third party",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act election inspector of elections ballots",
-                        "New Mexico Statutes 47-16 Homeowner Association Act meetings voting nmonesource",
-                        "NM Stat \u00a7 47-16-9 Proxy and absentee voting; ballot counting volunteers count ballots"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "NMSA 1978, \u00a7 47-16-9(F) (Homeowner Association Act) \u2013 ballot counting by a neutral third party or a committee of volunteers",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
+                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "election/quorum",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-9",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-4613 (Kansas Uniform Common Interest Owners Bill of Rights Act), Quorum requirements; rules of order",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0013.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -604,12 +290,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "election/timeline",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-17",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4611 (Kansas Uniform Common Interest Owners Bill of Rights Act), Association meetings; notice",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0011.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -622,43 +308,32 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "enforcement/adrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4608(a)(3) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0008.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ks",
+                    "topic_key": "enforcement/due_process",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 51092,
-                    "output_tokens": 1090,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act alternative dispute resolution certificate of compliance with prefiling requirements acceptance of the request for resolution tolling of the applicable statute of limitations costs and fees of the dispute resolution proceeding service of the request on the other party refusal to participate considered by the court",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act 47-16 dispute resolution NMSA",
-                        "New Mexico Homeowner Association Act 47-16-13 alternative dispute resolution prior to litigation",
-                        "nmonesource 47-16-18 Enforcement of covenants; dispute resolution NMSA 1978"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "topic_not_governed",
-                    "citation": "NMSA 1978, \u00a7 47-16-18(E) (Homeowner Association Act) \u2014 Enforcement of covenants; dispute resolution",
-                    "governs_topic": "no",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "Subsection E only lets a lot owner or the association use a non-litigation process (mediation, arbitration, etc.) for complaints between them, or where the community documents require it. It does not require ADR before litigation. I found no New Mexico provision on a prefiling certificate, tolling of limitations, service of a request, cost allocation, or the court weighing a refusal to participate. I retrieved only the Justia and FindLaw copies, not the official legislative or NMOneSource page. The FindLaw page says it was last updated 1 January 2024 and may not reflect the latest law. A 2026 bill (SB 96) proposes to amend this section for child care homes, but it is a bill, not the codified law."
-                    ]
-                },
-                {
-                    "jurisdiction": "us/nm",
-                    "topic_key": "enforcement/due_process",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-2",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
-                    "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -667,16 +342,14 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "enforcement/fine_schedule",
-                    "registered": true,
-                    "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-18",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
-                    "status": "skipped_already_reliable",
-                    "reason_code": "already_reliable",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A verified source already covers this subject, so it was not searched again."
+                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
                     ],
                     "candidates_tried": [],
                     "search_requests": 0,
@@ -685,204 +358,62 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "enforcement/idrs",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
                     "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 24180,
-                    "output_tokens": 1321,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act internal dispute resolution informal procedure to resolve a dispute written agreement reached by the parties is binding no fee charged for participation in the procedure director or committee designated to meet with the member either party may refuse to participate deemed to have satisfied the procedure explanation of the internal procedure in the annual disclosure",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act 47-16 internal dispute resolution procedure",
-                        "NMSA 47-16-10 homeowner association dispute resolution"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "topic_not_governed",
-                    "citation": "N.M. Stat. Ann. \u00a7 47-16-18 (Homeowner Association Act: Enforcement of covenants; dispute resolution)",
-                    "governs_topic": "no",
-                    "fallback_recommendation": "",
-                    "reasons": [
-                        "The search results did not include an official nmlegis.gov page for this section. I relied on Justia (2025 NM Statutes) and FindLaw, both code publishers. This is the closest provision, but it does not impose the internal dispute resolution (IDR) duty the topic describes. It requires written notice and an opportunity to dispute before fines or suspensions. Subsection E lets a lot owner or the association use a non-litigation process, including mediation or arbitration, for complaints between them or if the community documents require it. I found no requirements for a fee-free internal meeting procedure, a binding written agreement, a right to refuse, or an annual-disclosure explanation. I saw no such requirements for condominiums or cooperatives either, though I did not retrieve those acts. A 2026 bill (SB 96) proposes amending this section, but I did not treat it as law."
-                    ]
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "fiduciary/business_judgment",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.srca.nm.gov/parts/title12/12.003.0003.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-53/article-8/section-53-8-25-1/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-7/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://codes.findlaw.com/nm/chapter-47-property-law/nm-st-sect-47-16-7/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://www.caionline.org/advocacy/new-mexico-legislative-resources/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://www.hopb.co/new-mexico",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://ipropertymanagement.com/laws/new-mexico-hoa-rules-regulations",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.runhoa.com/new-mexico-laws/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 22547,
-                    "output_tokens": 1298,
-                    "query": "New Mexico nonprofit corporation act business judgment rule director liability good faith ordinarily prudent person board of directors discharging the duties of a director reasonably believes to be in the best interests",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act board member standard of care good faith NMSA 47-16",
-                        "New Mexico Nonprofit Corporation Act 53-8-25.1 standards of conduct for directors"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "N.M. Stat. Ann. \u00a7 53-8-25.1 (Nonprofit Corporation Act, Duties of directors)",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "fiduciary/due_diligence",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/2021/chapter-53/article-8/section-53-8-25-1/",
-                            "origin": "model_choice",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/2013/chapter-53/article-8/section-53-8-25.1",
-                            "origin": "model_alternate",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/2006/nmrc/jd_ch53art8-115b7.html",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/2011/chapter53/article8/section53-8-25.3/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/chapter-53/article-8/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://codes.findlaw.com/nm/chapter-53-corporations/nm-st-sect-53-8-25-3.html",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://law.justia.com/codes/new-mexico/2009/chapter-53/article-8",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        },
-                        {
-                            "url": "https://codes.findlaw.com/nm/chapter-53-corporations/nm-st-sect-53-8-25-2/",
-                            "origin": "search_result",
-                            "authority_tier": "secondary",
-                            "passed": false,
-                            "reason": "Page could not be retrieved."
-                        }
-                    ],
-                    "search_requests": 2,
-                    "input_tokens": 21102,
-                    "output_tokens": 1252,
-                    "query": "New Mexico nonprofit corporation act reasonable inquiry informed decision reliance on reports reliance on experts officers and directors entitled to rely on information opinions reports or statements professional or expert competence",
-                    "search_queries": [
-                        "New Mexico Statutes 53-8-25.1 nonprofit director standards of conduct rely on information opinions reports",
-                        "New Mexico Homeowner Association Act 47-16 board duties good faith ordinarily prudent person"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "no_authority_found",
-                    "reason_code": "no_verifiable_page",
-                    "citation": "NMSA 1978, \u00a7 53-8-25.1 (Nonprofit Corporation Act \u2013 Duties of directors)",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "A citation was proposed but no retrieved page displayed that section, so it could not be verified."
-                    ]
+                        "A citation was found but no page displayed it \u2014 searched Oct 9, 2026. Due to be re-checked Nov 8, 2026. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "fiduciary/duty_of_loyalty",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-7",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -895,12 +426,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "fiduciary/liability_exposure",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-2",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 17-6305 (Kansas General Corporation Code, which also governs Kansas nonprofit corporations) \u2013 Indemnification of officers, directors, employees and agents; advancement of expenses; insurance; definitions; district court jurisdiction",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch17/017_063_0005.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -913,12 +444,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "fiduciary/standard_of_care",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7C-3",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-4609(a) (Kansas Uniform Common Interest Owners Bill of Rights Act), Officers, board of directors duties; restrictions",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0009.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -931,12 +462,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "meetings/executive_session",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-17",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -949,12 +480,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "meetings/member_participation",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-17",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4612 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2013 Open meetings; executive session restrictions; copies of materials to owners; declarant control, special procedures",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -967,12 +498,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "meetings/minutes_requirement",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-5",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4616 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Record keeping requirements; records open to unit owners; copy fees",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0016.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -985,12 +516,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "meetings/notice_requirement",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-16-17",
-                    "registered_url": "https://www.hopb.co/new-mexico-homeowner-association-act-chapter-47-article-16",
+                    "registered_citation": "K.S.A. 58-4612(e) (Kansas Uniform Common Interest Owners Bill of Rights Act)",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1003,62 +534,12 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "meetings/virtual_meetings",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [
-                        {
-                            "url": "https://www.srca.nm.gov/nmac/nmregister/xxxiii/RLD-HIBnotice2_xxxiii22.html",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": false,
-                            "reason": "The cited section does not appear on this page as a locatable section heading."
-                        },
-                        {
-                            "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf",
-                            "origin": "search_result",
-                            "authority_tier": "official",
-                            "passed": true,
-                            "reason": ""
-                        }
-                    ],
-                    "search_requests": 3,
-                    "input_tokens": 47280,
-                    "output_tokens": 1398,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act without a physical location deemed present in person electronic means telephonically video conference remote participation concurrently hear one another hybrid meeting designated electronic platform reasonable measures to verify identification opportunity to participate and to vote",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act meeting electronic means board meeting remote participation nmonesource",
-                        "New Mexico Homeowner Association Act 47-16 meetings of the association telephonic electronic",
-                        "Section 47-7C-8 Meetings New Mexico Condominium Act simultaneous, remote electronic means quorum"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "authority_preference": "official_first",
-                    "status": "admitted",
-                    "reason_code": "admitted",
-                    "citation": "NMSA 1978, \u00a7 47-7C-9 (Condominium Act, Quorums), as amended by Laws 2025, ch. 62 (SB 72)",
-                    "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0072.pdf",
-                    "authority_tier": "official",
-                    "confidence": 0.45,
-                    "governs_topic": "partial",
-                    "topic_match": "yes",
-                    "coverage": "partial",
-                    "sections_observed": [
-                        "47-7C-9"
-                    ],
-                    "content_hash": "52086b46b481c3d7fe26c4c28911a81760af07455bab801874b2454f4f2b7556",
-                    "notes": "The search results showed this section only through the 2025 SB 72 bill text and secondary summaries. I did not retrieve a codified page for \u00a7 47-7C-9 from nmonesource, nmlegis.gov or a code publisher, so I give no URL. From the bill text, \u00a7 47-7C-9(A) counts owners present 'via simultaneous, remote electronic means' toward the 20% quorum. This covers only condominium associations, and only quorum and voting. It is not a full authority for virtual or hybrid meetings. It does not cover platform requirements, identity verification or hybrid-meeting procedures. The Homeowner Association Act meeting section, \u00a7 47-16-17 (Justia page: https://law.justia.com/codes/new-mexico/chapter-47/article-16/section-47-16-17/), requires notice of the time, date and location of meetings. The retrieved text does not address virtual or remote attendance. The Nonprofit Corporation Act (\u00a7\u00a7 53-8-15, 53-8-16, 53-8-22) was also amended, but I did not retrieve codified text for it. The authority should be confirmed against the current codified \u00a7 47-7C-9.",
-                    "reasons": []
-                },
-                {
-                    "jurisdiction": "us/nm",
-                    "topic_key": "reserves/disclosures",
                     "registered": true,
                     "registered_reliable": true,
-                    "registered_citation": "\u00a7 47-7D-9",
-                    "registered_url": "https://www.hopb.co/new-mexico-condominium-act-chapter-47-articles-7a-7b-7c-and-7d",
+                    "registered_citation": "K.S.A. 58-4612(g)\u2013(h) (Kansas Uniform Common Interest Owners Bill of Rights Act), read with K.S.A. 58-4611(f) for unit owner meetings",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
                     "status": "skipped_already_reliable",
                     "reason_code": "already_reliable",
                     "reasons": [
@@ -1071,116 +552,718 @@
                     "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
+                    "topic_key": "reserves/disclosures",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ks",
                     "topic_key": "reserves/funding_standard",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 22405,
-                    "output_tokens": 657,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act percent funded minimum annual reserve contribution reserve fund reserve account funding plan waiver of reserve funding by vote of the members baseline funding threshold funding special assessment in lieu of reserve contributions reserves for major repair and replacement establish a reserve account for capital expenditures reduce or waive reserve contributions",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act reserve fund statute 47-16",
-                        "New Mexico Condominium Act reserve funds 47-7 association budget reserves"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "I found no New Mexico statute that sets a required reserve funding level or percentage for HOAs, condominiums, or cooperatives. The closest provisions only authorize or disclose reserves. Condominium Act \u00a7 47-7C-2 lets an association adopt budgets for reserves. Condominium Act \u00a7 47-7D-3 requires the disclosure statement to state the budgeted reserve amount, or to state that there is none. Homeowner Association Act \u00a7 47-16-2 defines common expenses to include allocations to reserves. Secondary sources (CAI, Propfusion, SmartProperty) agree that New Mexico does not mandate reserve studies or reserve funding. I did not retrieve an official legislative page showing the current text of any of these sections, so this conclusion rests on secondary sources plus partial code-publisher snippets (Justia, FindLaw). I did not search the Cooperative Association Act or the nonprofit corporation statutes."
-                    ]
+                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
                     "topic_key": "reserves/study_requirement",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 22010,
-                    "output_tokens": 539,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act structural integrity reserve study reserve analysis reserve study study of the reserves conducted at least once every three years qualifications of the person preparing the study identification of common element components estimated cost of repair or replacement of components date of the last reserve study on-site inspection of components scope of the study",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act reserve study requirement statute",
-                        "New Mexico Condominium Act reserve fund study 47-7 nmonesource"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "I found no New Mexico statute or regulation that requires a reserve study or sets its frequency or scope. This covers the Condominium Act (47-7A to 47-7D), the Homeowner Association Act (47-16-1 et seq.) and the Building Ownership Act. I could not retrieve any official legislative or code-publisher page that says this directly. The conclusion rests on secondary sources, which agree with each other. They say New Mexico does not require reserve studies or minimum reserve funding. They also say the law only lets associations adopt budgets that include reserves (47-7C-2) and requires disclosure of reserve amounts to purchasers (47-7D-3 and 47-7D-9). I did not retrieve the text of those sections, so I am not citing them as the governing authority."
-                    ]
+                        "No official source governs this subject here \u2014 searched Oct 9, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/ks",
+                    "topic_key": "rules/amendment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/ks",
+                    "topic_key": "rules/enforcement_consistency",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "K.S.A. 58-4617 (Kansas Uniform Common Interest Owners Bill of Rights Act) \u2014 Rules; adoption procedures; notice",
+                    "registered_url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0017.html",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "architectural/appeal_rights",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "architectural/approval_authority",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3213",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "architectural/decision_timeline",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "assessments/general_and_notices",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 5314",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "assessments/regular_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3302",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "assessments/special_assessment_procedures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5314 (Uniform Planned Community Act), Assessments for common expenses",
+                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.014.000..HTM",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "corp_structure/entity_type",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 4301",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "corp_structure/governing_hierarchy",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3203",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "corp_structure/quasi_government",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5302 (Uniform Planned Community Act, Power of unit owners' association)",
+                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053.002.000..HTM",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "disclosures/general_disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 5316",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "disclosures/resale_disclosure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3407",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "election/ballot_requirements",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S \u00a7 5310",
+                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.053..HTM",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "election/candidate_eligibility",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 5306",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "election/inspector",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5222(d) (Uniform Planned Community Act, master associations: independent reviewer for unit owner votes)",
+                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/68/00.052.022.000..HTM",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "election/quorum",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 4309",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "election/timeline",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3308",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "enforcement/adrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3321",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "enforcement/due_process",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3302",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "enforcement/fine_schedule",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3302",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "enforcement/idrs",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5321 (Alternative dispute resolution in planned communities), Uniform Planned Community Act",
+                    "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "fiduciary/business_judgment",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "15 Pa.C.S. \u00a7 5712 (Nonprofit Corporation Law) \u2014 Standard of care, justifiable reliance and business judgment rule",
+                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "fiduciary/due_diligence",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Executive board members and officers: powers and fiduciary status)",
+                    "registered_url": "https://palrb.gov/getfile.cfm?file=resources%2Fpreservation-project%2Fpltiftopdf%2F20002099%2F2004%2F0%2Fact%2F0189.pdf&view=true",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "fiduciary/duty_of_loyalty",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "15 Pa.C.S. \u00a7 5728 (Interested directors or officers; quorum)",
+                    "registered_url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "fiduciary/liability_exposure",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3311",
+                    "registered_url": "https://jsg.legis.state.pa.us/resources/documents/ftp/publications/1978-09-01%201978%20condominiums%20a%20new%20generation.pdf",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "fiduciary/standard_of_care",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5303(a) (Uniform Planned Community Act, Powers and fiduciary status)",
+                    "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "meetings/executive_session",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "meetings/member_participation",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "meetings/minutes_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5316 (Uniform Planned Community Act, Association records)",
+                    "registered_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=68&div=0&chpt=53",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "meetings/notice_requirement",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3308",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "meetings/virtual_meetings",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3308",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "reserves/disclosures",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "\u00a7 3407",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/68.htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
+                    "reasons": [
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "reserves/funding_standard",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
+                    "topic_key": "reserves/study_requirement",
+                    "registered": false,
+                    "registered_reliable": false,
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
+                    "reasons": [
+                        "No official source governs this subject here \u2014 searched Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
+                },
+                {
+                    "jurisdiction": "us/pa",
                     "topic_key": "rules/amendment_procedures",
                     "registered": false,
                     "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 3,
-                    "input_tokens": 48477,
-                    "output_tokens": 1074,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act adopt amend or repeal rules notice of proposed rule change thirty days before adoption rule becomes effective members may petition for reversal rule adopted at open meeting notice of rule change to members board authority to adopt rules operating rules rule change",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act adopt amend rules notice to members 47-16",
-                        "New Mexico Statutes 47-16-6 homeowner association act rules adopted board",
-                        "New Mexico Condominium Act 47-7C association rules adopt amend notice unit owners"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "no_authority_found",
-                    "fallback_recommendation": "",
+                    "status": "skipped_recently_searched",
+                    "reason_code": "already_answered",
                     "reasons": [
-                        "The pages I retrieved show no New Mexico statute that sets a procedure for adopting or amending association operating rules. That covers notice periods before a rule takes effect, owner petitions to reverse a rule, and open-meeting adoption requirements. The Homeowner Association Act (NMSA 47-16-1 to 47-16-18) has no such provision. Section 47-16-7(A) says the board acts for the association except as the community documents or the Act provide. Section 47-16-6(A) says the association exercises the powers its community documents give it. The Condominium Act, section 47-7C-2(A)(1), only lets the unit owners' association adopt and amend bylaws and rules, subject to the declaration. It sets no procedure. Section 47-7C-8 sets meeting notice that includes the general nature of proposed bylaw or declaration amendments, not rules. The Condominium Act text came from a non-official site (hoapulse.com). The HOA Act pages came from Justia, which is a code publisher. I did not retrieve nmonesource.com or nmlegis.gov pages for these sections. Rule-change procedure is therefore left to each association's declaration and bylaws. This conclusion rests on a limited search and did not cover every NM association statute, such as the Cooperative Association Act."
-                    ]
+                        "This jurisdiction imposes no requirement of this kind \u2014 settled on Oct 4, 2026. Due to be re-checked Jan 1, 2027. Tick 'Also search subjects that already have a source, or that were searched in the last 30 days' to ask again now."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 },
                 {
-                    "jurisdiction": "us/nm",
+                    "jurisdiction": "us/pa",
                     "topic_key": "rules/enforcement_consistency",
-                    "registered": false,
-                    "registered_reliable": false,
-                    "regime": "",
-                    "candidates_tried": [],
-                    "search_requests": 2,
-                    "input_tokens": 22845,
-                    "output_tokens": 1104,
-                    "query": "New Mexico Condominium Act or Homeowner Association Act or Cooperative Association Act enforced uniformly against all members reasonable and not arbitrary applied in good faith waiver of enforcement discriminatory application of rules similarly situated members failure to enforce does not waive uniform enforcement selective enforcement arbitrary and capricious",
-                    "search_queries": [
-                        "New Mexico Homeowner Association Act rules enforcement uniformly arbitrary NMSA 47-16",
-                        "New Mexico Homeowner Association Act 47-16-4 rules adopted by association"
-                    ],
-                    "legs": 1,
-                    "model": "claude-sonnet-5-5",
-                    "status": "no_authority_found",
-                    "reason_code": "topic_not_governed",
-                    "citation": "NMSA 1978, \u00a7 47-16-18 (Homeowner Association Act) - Enforcement of covenants; dispute resolution",
-                    "governs_topic": "no",
-                    "fallback_recommendation": "",
+                    "registered": true,
+                    "registered_reliable": true,
+                    "registered_citation": "68 Pa.C.S. \u00a7 5113 (Uniform Planned Community Act) \u2014 Obligation of good faith",
+                    "registered_url": "https://www.legis.state.pa.us/wu01/li/li/ct/htm/68/00.051..htm",
+                    "status": "skipped_already_reliable",
+                    "reason_code": "already_reliable",
                     "reasons": [
-                        "The retrieved text of \u00a7 47-16-18 does not require uniform, non-arbitrary or non-capricious enforcement. It requires associations and owners to comply with the Act and the community documents. It also requires written notice and an opportunity to dispute an alleged violation, with a hearing or written statement before any fine or suspension. A board majority must approve the fine or suspension. I did not retrieve the full text of subsections B and C, and the Justia and FindLaw pages are code publishers, not the official nmlegis.gov site. I found no express uniform-enforcement or anti-selective-enforcement provision in the Homeowner Association Act (\u00a7\u00a7 47-16-1 to 47-16-18). I did not search the Condominium Act (ch. 47-7A to 47-7D), so I cannot say whether it has one. Section 47-16-18 is the closest related provision, and it provides only procedural fairness."
-                    ]
+                        "A verified source already covers this subject, so it was not searched again."
+                    ],
+                    "candidates_tried": [],
+                    "search_requests": 0,
+                    "input_tokens": 0,
+                    "output_tokens": 0,
+                    "regime": ""
                 }
             ],
             "url_patterns": {
-                "us/nm": {
-                    "status": "too_few_links",
-                    "detail": "Only 1 working official link(s) are on file; 5 are needed to learn and test a pattern."
+                "us/ks": {
+                    "status": "settled",
+                    "detail": "Already attempted with this many official links; tried again once more are on file."
                 }
             }
         },
         "jurisdictions": [
-            "us/nm"
+            "us/ks",
+            "us/pa"
         ],
         "topic_keys": []
     },
-    "updated_at": "2026-10-09T19:02:18-07:00"
+    "updated_at": "2026-10-09T19:44:12-07:00"
 }

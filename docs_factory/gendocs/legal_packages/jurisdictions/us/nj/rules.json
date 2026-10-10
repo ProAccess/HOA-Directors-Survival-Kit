@@ -1065,7 +1065,7 @@
             "authority_tier": "secondary"
         },
         {
-            "citation": "\u00a7 22A-45.2",
+            "citation": "N.J.S.A. 45:22A-45.2",
             "url": "https://codes.findlaw.com/nj/title-45-professions-and-occupations/nj-st-sect-45-22a-45-2/",
             "last_verified": "2026-10-07T12:46:50-07:00",
             "last_change_check": "2026-10-07T12:46:50-07:00",
@@ -1135,7 +1135,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 22A-45.2",
+                    "after": "N.J.S.A. 45:22A-45.2",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,

@@ -107,5 +107,11 @@ $check('the block is headed as a citation reads and holds the text', str_starts_
 $check('another host is left alone', publicLawSectionBlock('law.justia.com', $page) === '');
 $check('a page with no statute block gives none', publicLawSectionBlock('newyork.public.law', "Laws\nArticle 9-B\n339-D\nShort title") === '');
 
+
+echo "\nJ: a state's own .us domain is official\n";
+$check('legis.state.pa.us is official', sourceDiscoveryIsLikelyOfficialHost('www.legis.state.pa.us'));
+$check('palegis.us is official', sourceDiscoveryIsLikelyOfficialHost('www.palegis.us'));
+$check('a publisher is not', !sourceDiscoveryIsLikelyOfficialHost('www.hopb.co') && !sourceDiscoveryIsLikelyOfficialHost('www.esign.com'));
+
 echo "\n$pass passed, $fail failed\n";
 exit($fail === 0 ? 0 : 1);

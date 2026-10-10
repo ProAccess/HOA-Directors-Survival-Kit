@@ -1,7 +1,10 @@
 {
     "value": {
-        "jurisdictions": [],
+        "jurisdictions": [
+            "us/ks",
+            "us/pa"
+        ],
         "topics": []
     },
-    "updated_at": "2026-10-09T19:29:55-07:00"
+    "updated_at": "2026-10-09T19:39:35-07:00"
 }

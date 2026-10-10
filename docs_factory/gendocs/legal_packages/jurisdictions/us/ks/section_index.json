@@ -5998,6 +5998,14 @@
                     }
                 }
             }
+        },
+        "https://www.kslegislature.gov/li_2016/b2015_16/statute/058_000_0000_chapter/058_031_0000_article/058_031_0024_section/058_031_0024_k/": {
+            "read_at": "2026-10-09T19:41:16-07:00",
+            "designation": "K.S.A.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
         }
     }
 }

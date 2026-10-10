@@ -2121,6 +2121,9 @@ function sourceDiscoveryIsLikelyOfficialHost(string $host): bool
         str_ends_with($host, '.gov.ae') ||
         str_contains($host, 'legislature') ||
         str_contains($host, 'leg.state.') ||
+        // A state's own domain under .us (Pennsylvania's legis.state.pa.us, and its palegis.us).
+        preg_match('/\.state\.[a-z]{2}\.us$/', $host) === 1 ||
+        preg_match('/^(?:www\.)?[a-z]{2}legis\.us$/', $host) === 1 ||
         str_contains($host, 'parliament');
 }
 

@@ -1901,7 +1901,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 1603-103",
+            "citation": "33 M.R.S. \u00a7 1603-103",
             "url": "https://legislature.maine.gov/statutes/33/title33sec1603-103.html",
             "last_verified": "2026-10-06T17:53:30-07:00",
             "last_change_check": "2026-10-06T17:53:30-07:00",
@@ -1971,7 +1971,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 1603-103",
+                    "after": "33 M.R.S. \u00a7 1603-103",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,

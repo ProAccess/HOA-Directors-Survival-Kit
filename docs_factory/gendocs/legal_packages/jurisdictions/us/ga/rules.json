@@ -1100,7 +1100,7 @@
             "authority_tier": "secondary"
         },
         {
-            "citation": "\u00a7 44-3-223",
+            "citation": "O.C.G.A. \u00a7 44-3-223",
             "url": "https://www.hopb.co/georgia-property-owners-association-act-title-44-chapter-3-article-6",
             "last_verified": "2026-10-05T14:41:07-07:00",
             "last_change_check": "2026-10-05T14:41:07-07:00",
@@ -1201,7 +1201,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:07-07:00",
+                    "before": "\u00a7 44-3-223",
+                    "after": "O.C.G.A. \u00a7 44-3-223",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,

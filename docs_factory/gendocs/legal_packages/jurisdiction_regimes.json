@@ -6134,7 +6134,11 @@
                         "https://www.ksrevisor.gov/statutes/ksa_ch58.html"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-09T14:00:00-07:00"
+                    "text_pages_on": "2026-10-09T14:00:00-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T19:39:49-07:00"
+                    }
                 },
                 {
                     "key": "townhouse",
@@ -6158,7 +6162,11 @@
                         "https://www.ksrevisor.gov/statutes/ksa_ch58.html"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-09T14:00:00-07:00"
+                    "text_pages_on": "2026-10-09T14:00:00-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T19:39:51-07:00"
+                    }
                 }
             ],
             "bootstrap": {
@@ -9047,14 +9055,29 @@
                     "applies_when": "Associations incorporated as nonprofit corporations. The range starts at 5501 because 15 Pa.C.S. §§ 5101-5414 carry the same numbers as the Uniform Planned Community Act (68 Pa.C.S. §§ 5101-5414), which this state's citations do not tell apart; the stored sources cite 15 Pa.C.S. §§ 5712 and 5728.",
                     "qualifier": "",
                     "bootstrap_status": "person_added",
-                    "evidence": [],
+                    "evidence": [
+                        {
+                            "claim": "Nonprofit Corporation Law of 1988",
+                            "authority": "15 Pa.C.S. § 5102 (Application of subpart)",
+                            "url": "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.051..HTM",
+                            "quote": "the words \"corporation\" or \"nonprofit corporation\" in this subpart shall mean a domestic corporation not-for-profit",
+                            "checked_on": "2026-10-09",
+                            "proposed_by": "bootstrap_jurisdiction_regimes.php",
+                            "adopted_from": "bootstrap.findings",
+                            "authority_tier": "secondary"
+                        }
+                    ],
                     "added_by": "assistant:requested-by-person:1",
                     "added_on": "2026-10-09T17:00:00-07:00",
                     "text_pages": [
                         "https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/15/00.057..HTM"
                     ],
                     "text_pages_by": "person:1",
-                    "text_pages_on": "2026-10-09T17:00:00-07:00"
+                    "text_pages_on": "2026-10-09T17:00:00-07:00",
+                    "person_confirmed": {
+                        "by": "person:1",
+                        "on": "2026-10-09T19:38:43-07:00"
+                    }
                 }
             ],
             "bootstrap": {

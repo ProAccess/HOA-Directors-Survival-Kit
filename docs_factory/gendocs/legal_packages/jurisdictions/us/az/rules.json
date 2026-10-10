@@ -1146,7 +1146,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1817",
+            "citation": "A.R.S. \u00a7 33-1817",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01817.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1216,7 +1216,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1817",
+                    "after": "A.R.S. \u00a7 33-1817",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1229,7 +1237,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1803",
+            "citation": "A.R.S. \u00a7 33-1803",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01803.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1392,7 +1400,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1803",
+                    "after": "A.R.S. \u00a7 33-1803",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1405,7 +1421,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1255",
+            "citation": "A.R.S. \u00a7 33-1255",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01255.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1475,7 +1491,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1255",
+                    "after": "A.R.S. \u00a7 33-1255",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1488,7 +1512,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1241",
+            "citation": "A.R.S. \u00a7 33-1241",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01241.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1589,7 +1613,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1241",
+                    "after": "A.R.S. \u00a7 33-1241",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1602,7 +1634,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1213",
+            "citation": "A.R.S. \u00a7 33-1213",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01213.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1672,7 +1704,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1213",
+                    "after": "A.R.S. \u00a7 33-1213",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1685,7 +1725,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1260",
+            "citation": "A.R.S. \u00a7 33-1260",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01260.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1755,7 +1795,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1260",
+                    "after": "A.R.S. \u00a7 33-1260",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1768,7 +1816,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1806",
+            "citation": "A.R.S. \u00a7 33-1806",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01806.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1838,7 +1886,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1806",
+                    "after": "A.R.S. \u00a7 33-1806",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1851,7 +1907,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1250",
+            "citation": "A.R.S. \u00a7 33-1250",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01250.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -1921,7 +1977,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1250",
+                    "after": "A.R.S. \u00a7 33-1250",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -1934,7 +1998,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1812",
+            "citation": "A.R.S. \u00a7 33-1812",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01812.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -2004,7 +2068,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1812",
+                    "after": "A.R.S. \u00a7 33-1812",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2017,7 +2089,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1248",
+            "citation": "A.R.S. \u00a7 33-1248",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01248.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -2149,7 +2221,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1248",
+                    "after": "A.R.S. \u00a7 33-1248",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2162,7 +2242,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1804",
+            "citation": "A.R.S. \u00a7 33-1804",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01804.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -2263,7 +2343,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1804",
+                    "after": "A.R.S. \u00a7 33-1804",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2276,7 +2364,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1242",
+            "citation": "A.R.S. \u00a7 33-1242",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01242.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -2346,7 +2434,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1242",
+                    "after": "A.R.S. \u00a7 33-1242",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2359,7 +2455,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1243",
+            "citation": "A.R.S. \u00a7 33-1243",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01243.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -2468,7 +2564,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1243",
+                    "after": "A.R.S. \u00a7 33-1243",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -2481,7 +2585,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1811",
+            "citation": "A.R.S. \u00a7 33-1811",
             "url": "https://www.azleg.gov/viewdocument/?docName=https://www.azleg.gov/ars/33/01811.htm",
             "last_verified": "2026-10-06T11:11:38-07:00",
             "last_change_check": "2026-10-06T11:11:38-07:00",
@@ -2551,7 +2655,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1811",
+                    "after": "A.R.S. \u00a7 33-1811",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
@@ -5271,7 +5383,7 @@
             "authority_tier": "official"
         },
         {
-            "citation": "\u00a7 33-1255",
+            "citation": "A.R.S. \u00a7 33-1255",
             "url": "https://www.azleg.gov/ars/33/01255.htm",
             "last_verified": "2026-10-06T11:11:39-07:00",
             "last_change_check": "2026-10-06T11:11:39-07:00",
@@ -5341,7 +5453,15 @@
             "consolidated_at": "",
             "url_rewritten_at": "",
             "url_rewritten_reason": "",
-            "citation_corrections": [],
+            "citation_corrections": [
+                {
+                    "at": "2026-10-09T20:02:06-07:00",
+                    "before": "\u00a7 33-1255",
+                    "after": "A.R.S. \u00a7 33-1255",
+                    "removed": [],
+                    "reason": "Read from a document with no code name, so the citation lacked it; the code name is the one this state's other sources cite."
+                }
+            ],
             "nonexistent_sections": [],
             "split_checked": {
                 "version": 1,
